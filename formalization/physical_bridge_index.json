@@ -5763,6 +5763,34 @@
         "canonical_physical_parent_optimum_converges_to_explicit",
         "exists_canonical_attained_explicit_parent_limit",
         "exists_attained_explicit_physical_parent_limit"
+      ],
+      "formalization/weighted/ParentWaveBoundedFoliation.lean": [
+        "reflectedFamily_parentWave_ball",
+        "exists_parentWave_of_chart_ball",
+        "parent_width_lower_of_chart_ball"
+      ],
+      "formalization/weighted/ParentWaveEllipticTail.lean": [
+        "primitive_inverse_tail",
+        "uniformLimit_of_inverse_tail",
+        "inverse_tail_closure",
+        "closed_primitive_inverse_tail",
+        "physical_forward_tail",
+        "physicalInverse_mem_ball_of_row"
+      ],
+      "formalization/weighted/ParentWaveExhaustionRate.lean": [
+        "exists_parentWave_of_tail",
+        "canonical_parent_inverse_sqrt_exhaustion",
+        "canonical_parent_inverse_sqrt_exhaustion_ennreal",
+        "canonical_parent_closedDisk_inverse_sqrt_exhaustion"
+      ],
+      "formalization/weighted/ActualParentExponential.lean": [
+        "physical_comparison_of_radius",
+        "physical_error_of_radius",
+        "exponential_radius_fits",
+        "inverse_sqrt_radius",
+        "exponential_ratio_bounds",
+        "physical_parent_exponential_error",
+        "canonical_parent_exponential_error"
       ]
     },
     "obligations": []

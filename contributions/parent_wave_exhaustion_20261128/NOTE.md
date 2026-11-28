@@ -7,7 +7,7 @@ human_review: none
 
 <a id="parent-wave-exhaustion-20261128"></a>
 
-# Exact attained limiting parent Wave optimum
+# Exact limiting parent Wave optimum and geometric convergence
 
 ## Claim
 
@@ -33,8 +33,19 @@ The parameter sequence is also identified with the unique root in F16's
 literal signed kneading chart for every p>=17; no arbitrary IVT choice
 or assumed invariant interval remains in that identification.
 
-The new research endpoint is the exact canonical maximum and its
-attainment, with the physical and parameter links proved. Previously
+In addition, there exist C>0 and N>=30 such that every p>=N and every
+actual signed tip satisfy
+
+    |physicalParentWidth(p).toReal - limitCoefficient(k)| <= C*(1/sqrt(2))^p.
+
+The constant is independent of p and of the actual signed tip. This
+strengthens the archived O(1/p) physical error bound. The canonical fixed-mark
+disk exhaustion error is O(1/sqrt(R)), with actual bounded parent-wave
+witnesses. The constants and threshold are proved to exist; no effective
+numerical values or optimality of the exponent are asserted.
+
+The new research endpoint is the exact canonical maximum, its attainment,
+and geometric convergence, with the physical and parameter links proved. Previously
 archived convergence, estimates, elliptic quadrilateral envelopes, and
 classical special-function identities are inputs, not claimed discoveries.
 
@@ -54,6 +65,12 @@ The principal Lean declarations are:
 - `ActualParentSelection.signed_chart_root_iff_actual_tip` and
   `exists_unique_signed_chart_root`: equivalence and uniqueness in the
   source's literal equation-free signed chart.
+
+- `ParentWaveExhaustionRate.canonical_parent_inverse_sqrt_exhaustion`: a
+  two-sided O(1/sqrt(R)) bound for the complete canonical disk suprema.
+- `ActualParentExponential.physical_parent_exponential_error` and
+  `canonical_parent_exponential_error`: geometric convergence in the actual
+  physical period, uniformly over the named signed family.
 
 ### Why the comparison is sharp for the canonical objects
 
@@ -86,6 +103,22 @@ The literal rectangle side lengths are evaluated by trigonometric
 substitution and the fundamental theorem of calculus. They are
 2*K(m)/sqrt(c-a) and 2*K(1-m)/sqrt(c-a), respectively.
 
+### Faster exhaustion of the actual optimizer
+
+Analytic regularity at the inverse quadrant coordinate gives
+|F(z)-F(infinity)| <= K/sqrt(|z|) in the literal physical plane, including
+its boundary. Every complete inverse horizontal row whose distance from
+the infinity corner exceeds K/sqrt(R) lies in the disk of radius R.
+The reflected trimmed family is an actual bounded ParentWave, with exact
+modulus (J-K/sqrt(R))/(2I). Comparing it with the attained whole-plane
+maximum proves the canonical disk estimate.
+
+The proved finite-mark map transports these entire bounded families to
+the actual normalized slit disks. Its distortion differs from one by
+O(4^(-p)); the available radius is at least 2^p/12. Choosing source radius
+2^p/32 and combining the two errors gives C*(1/sqrt(2))^p for the original
+physical supremum, using its existing exact conformal dilation.
+
 ### The selected physical parameter
 
 `SignedKneadingChart` uses the source's strict 14*4^(-p) and 16*4^(-p)
@@ -99,11 +132,12 @@ chart-root condition and `ActualTip`, not just one inclusion.
 
 ### Validation
 
-The final equality, attainment, and physical-limit modules compile locally
-with pinned Lean 4.32.0. The complete committed checkpoint fb082802 passed
-both the full weighted build and transitive dependency audit in GitHub
-Actions. The stronger endpoint is being submitted to the same unchanged
-CI. Final CI confirmation is still required for this draft.
+The exact equality, attainment, named-parameter identification, and physical
+limit at commit 9e88e3ef passed the complete unchanged GitHub CI, including
+the full weighted Lean build, transitive axiom audit, source registration,
+and research checks. The stronger geometric error modules compile locally
+with pinned Lean 4.32.0 and their principal declarations depend only on
+propext, Classical.choice, and Quot.sound. Their final CI is pending.
 
 ## Dependencies
 
@@ -120,8 +154,10 @@ CI. Final CI confirmation is still required for this draft.
 ## Boundary
 
 This is partial progress on the composite ledger row. Exact finite-disk
-values W_p*, equality with the narrower paired-parent optimum W_p,2*,
-and the full parent/child comparison remain outside this theorem.
+values W_p*, the comparison with the narrower paired-parent optimum
+W_p,2*, and the full parent/child comparison remain outside this theorem.
+The ledger equality clause is stale relative to the v2 source, which
+records a strict paired-class comparison; no paired equality is asserted.
 No ledger or gate status is changed.
 
 The conclusion is exactly the repository's pre-existing ParentWave
