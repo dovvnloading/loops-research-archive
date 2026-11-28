@@ -5403,6 +5403,17 @@
         "mandelbrot_isCompact",
         "fiber_singleton_of_common_core",
         "locallyConnectedAt_of_common_core"
+      ],
+      "formalization/weighted/QuadraticRecurrentOmega.lean": [
+        "criticalOmega_isClosed",
+        "criticalOmega_nonempty",
+        "criticalOmega_isCompact",
+        "criticalOmega_forward",
+        "criticalOmega_predecessor",
+        "criticalOmega_image_eq",
+        "parameter_eq_of_equal_criticalOmega",
+        "fiber_singleton_of_same_omega",
+        "locallyConnectedAt_of_same_omega"
       ]
     },
     "obligations": [
