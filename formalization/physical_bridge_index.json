@@ -5413,7 +5413,10 @@
         "criticalOmega_image_eq",
         "parameter_eq_of_equal_criticalOmega",
         "fiber_singleton_of_same_omega",
-        "locallyConnectedAt_of_same_omega"
+        "locallyConnectedAt_of_same_omega",
+        "exists_omega_exit_of_distinct",
+        "fiber_singleton_of_preserved_omega",
+        "locallyConnectedAt_of_preserved_omega"
       ]
     },
     "obligations": [
