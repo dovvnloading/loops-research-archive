@@ -162,22 +162,24 @@ private theorem arccos_lipschitz_small {u v : ℝ}
       (by linarith [hx.2])).differentiableAt
   have hderiv (x : ℝ) (hx : x ∈ Icc (-1/10 : ℝ) (1/10)) :
       ‖deriv Real.arccos x‖ ≤ (2 : ℝ) := by
-    have hsq : x^2 ≤ (1/10 : ℝ)^2 := sq_le_sq' hx.1 hx.2
+    have hsq : x^2 ≤ (1/10 : ℝ)^2 :=
+      sq_le_sq' (by linarith [hx.1] : -(1/10 : ℝ) ≤ x) hx.2
     have hrad : 0 ≤ 1-x^2 := by nlinarith only [hsq]
     have hsquare := Real.sq_sqrt hrad
     have hn := Real.sqrt_nonneg (1-x^2)
     have hlo : (1/2 : ℝ) ≤ Real.sqrt (1-x^2) := by
       nlinarith only [hsq,hsquare,hn]
     have hpos : 0 < Real.sqrt (1-x^2) := by linarith only [hlo]
-    have hd := (Real.hasDerivAt_arccos (by linarith [hx.1])
-      (by linarith [hx.2])).deriv
+    have hd : deriv Real.arccos x = -(1 / Real.sqrt (1-x^2)) :=
+      (Real.hasDerivAt_arccos (x := x) (by linarith [hx.1])
+        (by linarith [hx.2])).deriv
     rw [hd]
     change |-(1 / Real.sqrt (1-x^2))| ≤ (2 : ℝ)
     rw [abs_neg, abs_div, abs_one, abs_of_pos hpos]
     exact (div_le_iff₀ hpos).mpr (by linarith only [hlo])
   have h := Convex.norm_image_sub_le_of_norm_deriv_le
     (f := Real.arccos) (s := Icc (-1/10 : ℝ) (1/10)) (C := 2)
-    hdiff hderiv (convex_Icc _ _) hu hv
+    hdiff hderiv (convex_Icc _ _) hv hu
   simpa only [Real.norm_eq_abs] using h
 
 /-- Even at the ends of the entire certified angular corridor, the
@@ -187,7 +189,8 @@ private theorem arccos_one_le {u : ℝ}
   have hzero : (0 : ℝ) ∈ Icc (-1/10 : ℝ) (1/10) := by constructor <;> norm_num
   have h := arccos_lipschitz_small hu hzero
   rw [Real.arccos_zero, sub_zero] at h
-  have hsmall : |u| ≤ (1/10 : ℝ) := abs_le.mpr hu
+  have hsmall : |u| ≤ (1/10 : ℝ) :=
+    abs_le.mpr ⟨by linarith [hu.1],hu.2⟩
   have hlow := (abs_le.mp h).1
   linarith only [hlow,hsmall,Real.pi_gt_three]
 
@@ -209,7 +212,7 @@ private theorem radialIntegrand_angle_lipschitz {s u v : ℝ}
   have hden : (1/16 : ℝ) ≤ s*Real.arccos u*Real.arccos v := by
     have h1 := mul_le_mul hs.1 ha (by norm_num : (0 : ℝ) ≤ 1)
       (by linarith only [hs.1] : (0 : ℝ) ≤ s)
-    have h2 := mul_le_mul h1 hb (by norm_num : (0 : ℝ) ≤ 1/16)
+    have h2 := mul_le_mul h1 hb (by norm_num : (0 : ℝ) ≤ 1)
       (mul_nonneg hspos.le hap.le)
     nlinarith only [h2]
   have hdenpos : 0 < s*Real.arccos u*Real.arccos v := by
@@ -219,8 +222,7 @@ private theorem radialIntegrand_angle_lipschitz {s u v : ℝ}
         (Real.arccos v-Real.arccos u) /
           (s*Real.arccos u*Real.arccos v) := by
     unfold radialIntegrand
-    field_simp [hspos.ne', hap.ne', hbp.ne']
-    ring
+    field_simp [hspos.ne', hap.ne', hbp.ne'] <;> ring
   rw [hid, abs_div, abs_of_pos hdenpos]
   apply (div_le_iff₀ hdenpos).mpr
   calc
@@ -300,7 +302,7 @@ private theorem actual_integral_gap_upper {p : ℕ} (hp : 100 ≤ p)
     have hmul := mul_le_mul_of_nonneg_left hlength
       (show (0 : ℝ) ≤ (7566720 : ℝ)*scale p by positivity)
     rw [abs_of_nonneg (sub_nonneg.mpr hr₀.1)] at hcommon
-    linarith only [hmul,(abs_le.mp hcommon).2]
+    linarith only [hmul,(abs_le.mp hcommon).2,hs]
   have htailPoint (s : ℝ) (hst : s ∈ Icc r₀ r) :
       radialIntegrand (realAngle F) s ≤ (16 : ℝ) := by
     have hsWindow : s ∈ radiusInterval :=
@@ -324,9 +326,7 @@ private theorem actual_integral_gap_upper {p : ℕ} (hp : 100 ≤ p)
         IntervalIntegrable (fun _ : ℝ => (16 : ℝ)) volume r₀ r)
       (fun s hst => htailPoint s hst)
     rw [intervalIntegral.integral_const] at hm
-    simpa only [smul_eq_mul] using (show
-      (∫ s in r₀..r, radialIntegrand (realAngle F) s) ≤ 16*(r-r₀) from by
-      nlinarith only [hm])
+    simpa only [smul_eq_mul, mul_comm] using hm
   have hsum := intervalIntegral.integral_add_adjacent_intervals hactual htail
   linarith only [hcommonUpper,htailBound,hb.2,hsum,hs]
 
