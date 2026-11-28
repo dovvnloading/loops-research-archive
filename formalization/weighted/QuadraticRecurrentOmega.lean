@@ -57,7 +57,7 @@ theorem criticalOmega_isCompact (c : ℂ) (hc : c ∈ mandelbrot) :
   obtain ⟨φ, _, hlim⟩ := hz.tendsto_subseq
   apply Metric.isClosed_closedBall.mem_of_tendsto hlim
   exact Eventually.of_forall (fun n => by
-    simpa only [Metric.mem_closedBall, dist_zero_right] using hB (φ n))
+    simpa only [Metric.mem_closedBall, dist_zero_right, Function.comp_apply] using hB (φ n))
 
 private theorem quad_continuous (c : ℂ) : Continuous (quad c) := by
   unfold quad
