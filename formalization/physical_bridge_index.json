@@ -5408,7 +5408,15 @@
         "stationary_rank_exact",
         "pulledSector_transport",
         "stationary_parent_transport",
-        "quadratic_periodic_native_rank"
+        "quadratic_periodic_native_rank",
+        "stable_label_maps",
+        "angular_return_surj_limit",
+        "periodic_root_sector_conjugacy",
+        "periodic_trace_preimage",
+        "fixed_angle_interior_all",
+        "periodic_single_angle_cofinal_iff",
+        "periodic_rank_cofinal_iff",
+        "quadratic_periodic_native_conjugacy"
       ],
       "formalization/weighted/NativePrimeEndTailRank.lean": [
         "angular_rank_le_iff_late_blocks",

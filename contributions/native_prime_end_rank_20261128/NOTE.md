@@ -19,11 +19,15 @@ For arbitrary (not necessarily periodic) addresses, the rank is at most r if and
 
 The arbitrary-address theorem takes all shifted physical cylinder chains Q(a,n), with the actual quadratic return mapping Q(a,n+1) bijectively onto Q(a+1,n). The root-sector label is defined by the angular return to the common root. The first-return geometric sector incidences on shifted addresses force the higher-depth ancestor rules, so the late-block criterion counts actual angles rather than a detached symbolic model.
 
+The periodic classification is stronger than a cardinality equality: the stable root labels are in bijection with the individual limiting angles, each angle in its own root sector, and the parent map is conjugate to inverse angular return. In addition the periodic whole-trace cofinality decision uses only the stable rank-one test and interiority of the unique angle at the first-return footprint. The previously infinite family of interiority tests reduces to that one test because A_(n+1) = A_1 intersect D^{-1}(A_n), and the rank-one limiting angle is fixed by D. These results retain endpoint failure rather than treating endpoints as ordinary interior points.
+
 ## Evidence
 
 Candidate Lean source: [NativePrimeEndPeriodicRank.lean](../../formalization/weighted/NativePrimeEndPeriodicRank.lean). Validation pending exact-head CI; no successful kernel check claimed yet.
 
 Additional candidate Lean source: [NativePrimeEndTailRank.lean](../../formalization/weighted/NativePrimeEndTailRank.lean). The forward implication of the tail criterion uses the eventual exact finite census. In the reverse direction choose a separating depth, then a low-rank block starting after that depth. Every live label is in the image of that block, so the actual limiting angles inject into its finite image. This avoids claiming that a single early low-rank prefix suffices.
+
+The root-sector conjugacy follows by selecting one actual angle in every live root sector and using disjointness to obtain an injection; equality of finite ranks makes this injection onto. Exact angular surjectivity lifts each root angle to its child sector, whose parent is t, proving the claimed conjugacy. The return-preimage identity follows from angular injectivity on A_1. For a fixed angle, openness of the intersection of the first-return interior and the preimage of the depth-n interior proves the endpoint test by induction.
 
 Proof strategy: the image sets of repeated t form a decreasing finite chain, with equality at any step forcing all subsequent equalities. There can be at most s strict decreases. The exact sector-contact/ancestor identity then identifies every live label set with the stable image. The shrinking mesh supplies separation of the finite limiting angles at some depth, where the existing live-sector bijection identifies the full footprint with the same stable image. For the physical statement, the polynomial exterior image identity and the chart relation force angular bijectivity. The pullback definition of the labels forces exact sector transport, and injectivity propagates the first-return containment to every depth. Thus all counts and obstructions refer to the footprint itself.
 
@@ -33,7 +37,7 @@ DIRECT_DECORATION_PULLBACK_COMPACTIFICATION; PrimeEndSectorRank.lean, PrimeEndSe
 
 ## Boundary
 
-The November 26 native counterexample to universal cofinality and the existing existential lookahead theorem are prior work. The new targets are an effective, exact periodic rank law and a necessary-and-sufficient late-block rank law for arbitrary addresses, with the geometric bridge made explicit. This does not construct the Böttcher chart or verify its identities for all physical cylinders, prove the sector mesh for new geometric classes, prove unconditional native geometry for arbitrary addresses, or establish interiority of a singleton limit angle. The theorem has explicit native geometric hypotheses, not a proof of the entire ledger obligation. No ledger status change or MLC claim. Local Lean is unavailable; CI is the validation gate.
+The November 26 native counterexample to universal cofinality and the existing existential lookahead theorem are prior work. The new targets are an effective, exact periodic rank law and a necessary-and-sufficient late-block rank law for arbitrary addresses, with the geometric bridge made explicit. This does not construct the Böttcher chart or verify its identities for all physical cylinders, prove the sector mesh for new geometric classes, prove unconditional native geometry for arbitrary addresses, or supply the actual first-return interiority test for particular periodic addresses. The theorem has explicit native geometric hypotheses, not a proof of the entire ledger obligation. No ledger status change or MLC claim. Local Lean is unavailable; CI is the validation gate.
 
 ## Attribution
 
