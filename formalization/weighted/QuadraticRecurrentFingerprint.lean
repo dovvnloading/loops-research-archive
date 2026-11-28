@@ -59,7 +59,9 @@ theorem parameter_eq_of_common_core (c d : ℂ) (K : Set ℂ)
   have hincrement : height (z + t) = height z + 1 := by
     dsimp [height]
     calc
-      ((z + t) * t⁻¹).re = (z * t⁻¹ + t * t⁻¹).re := by ring
+      ((z + t) * t⁻¹).re = (z * t⁻¹ + t * t⁻¹).re := by
+        congr 1
+        ring
       _ = (z * t⁻¹ + 1).re := by
         rw [mul_inv_cancel₀ (by simpa only [t] using ht)]
       _ = (z * t⁻¹).re + 1 := by simp
