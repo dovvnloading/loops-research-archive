@@ -5392,7 +5392,7 @@
       "MLC"
     ]
   },
-  "physical-crest-exponential-20261128": {
+  "crest-modulus-exponential-20261128": {
     "guide": "contributions/crest_limit_enclosure_20261128/NOTE.md#crest-modulus-exponential-20261128",
     "theorems": {
       "formalization/weighted/ActualCrestWidthDrift.lean": [

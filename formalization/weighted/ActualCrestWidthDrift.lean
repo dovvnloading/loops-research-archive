@@ -223,9 +223,11 @@ private theorem radialIntegrand_angle_lipschitz {s u v : ℝ}
     ring
   rw [hid, abs_div, abs_of_pos hdenpos]
   apply (div_le_iff₀ hdenpos).mpr
-  have hmul := mul_le_mul_of_nonneg_left hden
-    (show 0 ≤ 32*|u-v| by positivity)
-  nlinarith only [hmul,hab,abs_nonneg (u-v)]
+  calc
+    |Real.arccos v-Real.arccos u| ≤ 2*|u-v| := hab
+    _ = (32*|u-v|)*(1/16 : ℝ) := by ring
+    _ ≤ (32*|u-v|)*(s*Real.arccos u*Real.arccos v) :=
+      mul_le_mul_of_nonneg_left hden (by positivity)
 
 /-- A new uniform *upper* exponential error for the complete moving
 actual integral. The previously archived signed lower estimate is kept
@@ -278,7 +280,7 @@ private theorem actual_integral_gap_upper {p : ℕ} (hp : 100 ≤ p)
     change |radialIntegrand (realAngle F) s -
       radialIntegrand (crossingCos k₀) s| ≤ 32*|realAngle F s-crossingCos k₀ s| at hlip
     have hm := mul_le_mul_of_nonneg_left ha (by norm_num : (0 : ℝ) ≤ 32)
-    nlinarith only [hlip,hm]
+    linarith only [hlip,hm]
   have hcommon : |(∫ s in (1/16 : ℝ)..r₀, radialIntegrand (realAngle F) s) -
       (∫ s in (1/16 : ℝ)..r₀, radialIntegrand (crossingCos k₀) s)| ≤
       (7566720 : ℝ)*scale p*|r₀-1/16| := by
