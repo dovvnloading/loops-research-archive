@@ -5948,6 +5948,51 @@
     },
     "obligations": []
   },
+  "native-prime-end-rank-20261128": {
+    "guide": "contributions/native_prime_end_rank_20261128/NOTE.md#native-prime-end-rank-20261128",
+    "theorems": {
+      "formalization/weighted/NativePrimeEndPeriodicRank.lean": [
+        "power_succ_left",
+        "mem_imageLabels",
+        "imageLabels_succ_subset",
+        "imageLabels_succ_image",
+        "imageLabels_stable",
+        "imageLabels_bound",
+        "stationary_ancestor_eq",
+        "range_power_bound",
+        "stationary_live_exact",
+        "stationary_rank_exact",
+        "pulledSector_transport",
+        "stationary_parent_transport",
+        "quadratic_periodic_native_rank",
+        "stable_label_maps",
+        "angular_return_surj_limit",
+        "periodic_root_sector_conjugacy",
+        "periodic_trace_preimage",
+        "fixed_angle_interior_all",
+        "periodic_single_angle_cofinal_iff",
+        "periodic_rank_cofinal_iff",
+        "quadratic_periodic_native_conjugacy",
+        "connected_sector_parent",
+        "canonical_parent_unique",
+        "periodic_fixed_in_first_iff_limit",
+        "periodic_rank_fixed_cofinal_iff",
+        "angular_fixed_iff_root_unity",
+        "quadratic_periodic_native_finite_cofinality"
+      ],
+      "formalization/weighted/NativePrimeEndTailRank.lean": [
+        "angular_rank_le_iff_late_blocks",
+        "shifted_sector_transport",
+        "tail_parent_transport",
+        "quadratic_native_tail_rank",
+        "embedding_fin_one_iff",
+        "ordinary_cofinality_iff_late_resets"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
+  },
   "crest-modulus-exponential-20261128": {
     "guide": "contributions/crest_limit_enclosure_20261128/NOTE.md#crest-modulus-exponential-20261128",
     "theorems": {
