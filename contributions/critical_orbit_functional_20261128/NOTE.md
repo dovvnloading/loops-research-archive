@@ -40,6 +40,16 @@ A weaker, asymmetric **common-core test** also suffices: each fiber pair
 `f_c(K)=K` and `f_d(K)⊆K`. No label preservation is required.
 The omega-fingerprint criterion proves this test by taking `K=Ω(c)`.
 
+**Sharpened one-sided criterion (retained):** The base parameter's
+actual recurrent footprint `Ω(c)` alone suffices. Suppose
+`f_d(Ω(c))⊆Ω(c)` for each `d∈q⁻¹(q(c))`; no equality of
+two omega-limit sets is required. Then the fiber is a singleton and
+the actual Mandelbrot set has a connected-open neighborhood basis at `c`.
+Equivalently, if `d≠c`, then **there exists an actual recurrent point**
+`z∈Ω(c)` such that `z²+d∉Ω(c)`. This one-sided exit is an
+explicit obstruction in the *dynamical plane of the base quadratic*
+rather than a trajectory identity between parameters.
+
 ## Evidence
 
 ### Mathematical argument
@@ -72,7 +82,14 @@ The omega-fingerprint criterion proves this test by taking `K=Ω(c)`.
    `K=Ω(c)` in Step 3. Step 2 supplies `f_c(K)=K`
    and `f_d(K)=K`. Thus `c=d`.
 
-5. **MLC endpoint.** The archive's `QuadraticEscape` proves that
+5. **Stronger one-sided recurrent exit.** The same Step 3 with
+   `K=Ω(c)` proves that whenever `c≠d`, `f_d` must send
+   *some* point of `Ω(c)` outside `Ω(c)`: otherwise every element
+   would be mapped into `K` and Step 3 would give `c=d`. This is
+   a genuine actual-family obstruction and does not require computing
+   the critical orbit of `d` at all.
+
+6. **MLC endpoint.** The archive's `QuadraticEscape` proves that
    `M` is closed. Its second-iterate escape estimate gives
    `|c|≤3` for `c∈M`, so `M` is compact. Each fiber point
    has the same footprint as `c`, hence Step 4 proves the fiber is
@@ -97,7 +114,10 @@ The omega-fingerprint criterion proves this test by taking `K=Ω(c)`.
   `criticalOmega_image_eq`
 - `parameter_eq_of_equal_criticalOmega`
 - `fiber_singleton_of_same_omega`
-- **`locallyConnectedAt_of_same_omega`** (actual MLC-relevant endpoint)
+- **`locallyConnectedAt_of_same_omega`** (first actual MLC-relevant endpoint)
+- `exists_omega_exit_of_distinct` (a recurrent point escapes the base footprint)
+- `fiber_singleton_of_preserved_omega`
+- **`locallyConnectedAt_of_preserved_omega`** (stronger one-sided MLC endpoint)
 
 Both modules are registered in the weighted Lake default targets,
 the physical bridge theorem index, and the source ledger.
@@ -136,9 +156,10 @@ priority is asserted. See [CANDIDATE.md](CANDIDATE.md).
 
 ## Boundary
 
-**MLC remains open.** The new criterion is conditional on the
-**additional** statement that the prescribed monotone quotient is
-constant on each relevant critical omega-limit footprint; it does not
+**MLC remains open.** The new criteria are conditional on the
+**additional** statement that each fiber parameter at least forward-preserves
+the base recurrent footprint (or, for the first criterion, has identical
+critical omega-limit set); it does not
 establish that for a canonical Mandelbrot combinatorial quotient or any
 previously unresolved infinitely renormalizable parameter. It does not
 construct or identify the abstract pinched-disk quotient and gives no
