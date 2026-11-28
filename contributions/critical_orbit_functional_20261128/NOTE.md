@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6
 human_review: none
 ---
 
+<a id="critical-orbit-functional-20261128"></a>
+
 # An independent quadratic critical-orbit criterion
 
 ## Claim
