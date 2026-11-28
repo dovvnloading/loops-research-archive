@@ -5409,6 +5409,14 @@
         "pulledSector_transport",
         "stationary_parent_transport",
         "quadratic_periodic_native_rank"
+      ],
+      "formalization/weighted/NativePrimeEndTailRank.lean": [
+        "angular_rank_le_iff_late_blocks",
+        "shifted_sector_transport",
+        "tail_parent_transport",
+        "quadratic_native_tail_rank",
+        "embedding_fin_one_iff",
+        "ordinary_cofinality_iff_late_resets"
       ]
     },
     "obligations": [

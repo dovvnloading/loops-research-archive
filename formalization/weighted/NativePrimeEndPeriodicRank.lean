@@ -27,8 +27,7 @@ theorem power_succ_left {s : ℕ} (t : Fin s → Fin s) (k : ℕ) (j : Fin s) :
   | zero => rfl
   | succ k ih =>
     change power t (k+1) (t j) = t (power t (k+1) j)
-    rw [ih (t j)]
-    rfl
+    exact ih (t j)
 
 /-- Exact finite descendant census for a repeated return block. -/
 def imageLabels {s : ℕ} (t : Fin s → Fin s) (k : ℕ) : Finset (Fin s) :=

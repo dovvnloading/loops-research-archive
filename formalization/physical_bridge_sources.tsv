@@ -641,3 +641,4 @@ formalization/weighted/QuadraticTwinSemiconjugacy.lean	METADATA
 formalization/weighted/QuadraticTwinMLC.lean	METADATA
 formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
+formalization/weighted/NativePrimeEndTailRank.lean	METADATA
