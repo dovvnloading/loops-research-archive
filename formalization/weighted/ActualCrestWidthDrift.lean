@@ -144,25 +144,25 @@ theorem actual_physical_ratio_gt_limit {p : ℕ} (hp : 100 ≤ p)
     (mul_lt_mul_of_pos_left hstrict hfactorPos)
 
 
-/-! ## Quantitative first-order bridge, under construction
+/-! ## Quantitative first-order bridge
 
-These private estimates use the actual crossing angles and the model angles
-on the *same* physical circle, in preparation for a physical modulus-ratio
-theorem. They are not proxy statements offered as progress on their own.
+The following estimates use literal selected crossings and an existing
+full model root on the same physical circles. They are not a replacement
+for the original dynamical path families.
 -/
 
-/-- Uniform inverse-angle regularity on the certified angular corridor. -/
+/-- Uniform inverse-angle regularity on the complete angular corridor. -/
 private theorem arccos_lipschitz_small {u v : ℝ}
-    (hu : u ∈ Icc (-1/100 : ℝ) (1/100))
-    (hv : v ∈ Icc (-1/100 : ℝ) (1/100)) :
+    (hu : u ∈ Icc (-1/10 : ℝ) (1/10))
+    (hv : v ∈ Icc (-1/10 : ℝ) (1/10)) :
     |Real.arccos u - Real.arccos v| ≤ 2*|u-v| := by
-  have hdiff (x : ℝ) (hx : x ∈ Icc (-1/100 : ℝ) (1/100)) :
+  have hdiff (x : ℝ) (hx : x ∈ Icc (-1/10 : ℝ) (1/10)) :
       DifferentiableAt ℝ Real.arccos x := by
     exact (Real.hasDerivAt_arccos (by linarith [hx.1])
       (by linarith [hx.2])).differentiableAt
-  have hderiv (x : ℝ) (hx : x ∈ Icc (-1/100 : ℝ) (1/100)) :
+  have hderiv (x : ℝ) (hx : x ∈ Icc (-1/10 : ℝ) (1/10)) :
       ‖deriv Real.arccos x‖ ≤ (2 : ℝ) := by
-    have hsq : x^2 ≤ (1/100 : ℝ)^2 := sq_le_sq' hx.1 hx.2
+    have hsq : x^2 ≤ (1/10 : ℝ)^2 := sq_le_sq' hx.1 hx.2
     have hrad : 0 ≤ 1-x^2 := by nlinarith only [hsq]
     have hsquare := Real.sq_sqrt hrad
     have hn := Real.sqrt_nonneg (1-x^2)
@@ -176,26 +176,27 @@ private theorem arccos_lipschitz_small {u v : ℝ}
     rw [abs_neg, abs_div, abs_one, abs_of_pos hpos]
     exact (div_le_iff₀ hpos).mpr (by linarith only [hlo])
   have h := Convex.norm_image_sub_le_of_norm_deriv_le
-    (f := Real.arccos) (s := Icc (-1/100 : ℝ) (1/100)) (C := 2)
+    (f := Real.arccos) (s := Icc (-1/10 : ℝ) (1/10)) (C := 2)
     hdiff hderiv (convex_Icc _ _) hu hv
   simpa only [Real.norm_eq_abs] using h
 
-/-- In the angular corridor the literal inverse-angle denominator never
-degenerates. -/
+/-- Even at the ends of the entire certified angular corridor, the
+inverse-angle denominator has a period-independent lower bound. -/
 private theorem arccos_one_le {u : ℝ}
-    (hu : u ∈ Icc (-1/100 : ℝ) (1/100)) : (1 : ℝ) ≤ Real.arccos u := by
-  have hn : -u ∈ Icc (-1/100 : ℝ) (1/100) :=
-    ⟨by linarith [hu.2], by linarith [hu.1]⟩
-  have h := (LimitingCrest.small_crossing_angle_bound hn).2
-  rw [Real.arccos_neg] at h
-  linarith only [h, Real.pi_gt_three]
+    (hu : u ∈ Icc (-1/10 : ℝ) (1/10)) : (1 : ℝ) ≤ Real.arccos u := by
+  have hzero : (0 : ℝ) ∈ Icc (-1/10 : ℝ) (1/10) := by constructor <;> norm_num
+  have h := arccos_lipschitz_small hu hzero
+  rw [Real.arccos_zero, sub_zero] at h
+  have hsmall : |u| ≤ (1/10 : ℝ) := abs_le.mpr hu
+  have hlow := (abs_le.mp h).1
+  linarith only [hlow,hsmall,Real.pi_gt_three]
 
-/-- Lipschitz modulus density: the original radial factor and true angular
-Jacobian enter, without replacing the variational path-family invariant. -/
+/-- The reciprocal-angle modulus density is uniformly Lipschitz with
+respect to the literal crossing angle on the whole physical collar. -/
 private theorem radialIntegrand_angle_lipschitz {s u v : ℝ}
     (hs : s ∈ radiusInterval)
-    (hu : u ∈ Icc (-1/100 : ℝ) (1/100))
-    (hv : v ∈ Icc (-1/100 : ℝ) (1/100)) :
+    (hu : u ∈ Icc (-1/10 : ℝ) (1/10))
+    (hv : v ∈ Icc (-1/10 : ℝ) (1/10)) :
     |radialIntegrand (fun _ => u) s -
       radialIntegrand (fun _ => v) s| ≤ 32*|u-v| := by
   have ha : (1 : ℝ) ≤ Real.arccos u := arccos_one_le hu
@@ -225,6 +226,129 @@ private theorem radialIntegrand_angle_lipschitz {s u v : ℝ}
   have hmul := mul_le_mul_of_nonneg_left hden
     (show 0 ≤ 32*|u-v| by positivity)
   nlinarith only [hmul,hab,abs_nonneg (u-v)]
+
+/-- A new uniform *upper* exponential error for the complete moving
+actual integral. The previously archived signed lower estimate is kept
+separate: this is the missing half required to pin down the true rate. -/
+private theorem actual_integral_gap_upper {p : ℕ} (hp : 100 ≤ p)
+    {c k₀ r r₀ : ℝ}
+    (hc : ActualTip p c) (hk₀ : k₀ ∈ parameterInterval)
+    (hroot : relation k₀ = 0) (F : Family p c)
+    (hr : r ∈ Icc (1/16 : ℝ) (133/2000)) (he : terminal F r = -1)
+    (hr₀ : r₀ ∈ Icc (1/16 : ℝ) (133/2000))
+    (he₀ : crestTerminal k₀ r₀ = -1) :
+    (∫ s in (1/16 : ℝ)..r, radialIntegrand (realAngle F) s) -
+      (∫ s in (1/16 : ℝ)..r₀, radialIntegrand (crossingCos k₀) s) <
+        (40000 : ℝ)*scale p := by
+  have hp17 : 17 ≤ p := by omega
+  have hs := scale_pos p
+  have hb := actual_endpoint_signed_bounds hp hc hk₀ hroot F hr he hr₀ he₀
+  have horder : r₀ ≤ r := by linarith only [hb.1,hs]
+  have hcont := GlobalCrestCoefficient.actual_integrand_continuousOn hp17 hc F
+  have hactual : IntervalIntegrable (radialIntegrand (realAngle F))
+      volume (1/16) r₀ :=
+    (hcont.mono (fun s hs => ⟨hs.1,hs.2.trans hr₀.2⟩)).intervalIntegrable_of_Icc hr₀.1
+  have htail : IntervalIntegrable (radialIntegrand (realAngle F)) volume r₀ r :=
+    (hcont.mono (fun s hs => ⟨hr₀.1.trans hs.1,hs.2.trans hr.2⟩)).intervalIntegrable_of_Icc horder
+  have hmodel : IntervalIntegrable (radialIntegrand (crossingCos k₀))
+      volume (1/16) r₀ :=
+    ((full_integrand_continuousOn hk₀).mono
+      (fun s hs => ⟨hs.1,by linarith [hs.2,hr₀.2]⟩)).intervalIntegrable_of_Icc hr₀.1
+  have hpoint (s : ℝ) (hst : s ∈ Icc (1/16 : ℝ) r₀) :
+      |radialIntegrand (realAngle F) s -
+        radialIntegrand (crossingCos k₀) s| ≤ 7566720*scale p := by
+    have hsFull : s ∈ GlobalCrestCrossing.Radius :=
+      ⟨hst.1,by linarith [hst.2,hr₀.2]⟩
+    have hsWindow : s ∈ radiusInterval :=
+      ⟨hst.1,by linarith [hst.2,hr₀.2]⟩
+    have hu0 := GlobalCrestCoefficient.actual_angle_small hp17 hc F hsWindow
+    have hu : realAngle F s ∈ Icc (-1/10 : ℝ) (1/10) :=
+      ⟨by linarith [hu0.1], by linarith [hu0.2]⟩
+    have hv0 := (GlobalCrestCrossing.crossingCos_spec hk₀ hsFull).1
+    have hv : crossingCos k₀ s ∈ Icc (-1/10 : ℝ) (1/10) :=
+      ⟨hv0.1.le,hv0.2.le⟩
+    have hzero : (normalizedReturn c p (circlePoint s (realAngle F s))).re = 0 := by
+      change (normalizedReturn c p
+        (circlePoint s (F.angle (radiusProjection s)))).re = 0
+      rw [radiusProjection_eq hsFull]
+      exact F.crossing ⟨s,hsFull⟩
+    have ha := GlobalCrestCrossing.actual_tip_angle_error hp17 hc hk₀ hroot
+      hsFull hu hzero
+    have hlip := radialIntegrand_angle_lipschitz hsWindow hu hv
+    change |radialIntegrand (realAngle F) s -
+      radialIntegrand (crossingCos k₀) s| ≤ 32*|realAngle F s-crossingCos k₀ s| at hlip
+    have hm := mul_le_mul_of_nonneg_left ha (by norm_num : (0 : ℝ) ≤ 32)
+    nlinarith only [hlip,hm]
+  have hcommon : |(∫ s in (1/16 : ℝ)..r₀, radialIntegrand (realAngle F) s) -
+      (∫ s in (1/16 : ℝ)..r₀, radialIntegrand (crossingCos k₀) s)| ≤
+      (7566720 : ℝ)*scale p*|r₀-1/16| := by
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const
+      (a := (1/16 : ℝ)) (b := r₀) (C := (7566720 : ℝ)*scale p)
+      (f := fun s => radialIntegrand (realAngle F) s -
+        radialIntegrand (crossingCos k₀) s) (fun s hst => by
+        rw [Real.norm_eq_abs]
+        rw [uIoc_of_le hr₀.1] at hst
+        exact hpoint s ⟨le_of_lt hst.1,hst.2⟩)
+    rw [intervalIntegral.integral_sub hactual hmodel] at h
+    simpa only [Real.norm_eq_abs] using h
+  have hlength : r₀-(1/16 : ℝ) ≤ 1/200 := by linarith [hr₀.2]
+  have hcommonUpper : (∫ s in (1/16 : ℝ)..r₀, radialIntegrand (realAngle F) s) -
+      (∫ s in (1/16 : ℝ)..r₀, radialIntegrand (crossingCos k₀) s) ≤
+      (37834 : ℝ)*scale p := by
+    have hmul := mul_le_mul_of_nonneg_left hlength
+      (show (0 : ℝ) ≤ (7566720 : ℝ)*scale p by positivity)
+    rw [abs_of_nonneg (sub_nonneg.mpr hr₀.1)] at hcommon
+    linarith only [hmul,(abs_le.mp hcommon).2]
+  have htailPoint (s : ℝ) (hst : s ∈ Icc r₀ r) :
+      radialIntegrand (realAngle F) s ≤ (16 : ℝ) := by
+    have hsWindow : s ∈ radiusInterval :=
+      ⟨hr₀.1.trans hst.1,hst.2.trans hr.2⟩
+    have hu0 := GlobalCrestCoefficient.actual_angle_small hp17 hc F hsWindow
+    have hu : realAngle F s ∈ Icc (-1/10 : ℝ) (1/10) :=
+      ⟨by linarith [hu0.1],by linarith [hu0.2]⟩
+    have hangle := arccos_one_le hu
+    have hden : (1/16 : ℝ) ≤ s*Real.arccos (realAngle F s) := by
+      have hm := mul_le_mul hsWindow.1 hangle
+        (by norm_num : (0 : ℝ) ≤ 1)
+        (by linarith [hsWindow.1] : (0 : ℝ) ≤ s)
+      nlinarith only [hm]
+    have hdenpos : 0 < s*Real.arccos (realAngle F s) := by linarith only [hden]
+    unfold radialIntegrand
+    exact (div_le_iff₀ hdenpos).mpr (by nlinarith only [hden])
+  have htailBound : (∫ s in r₀..r, radialIntegrand (realAngle F) s) ≤
+      16*(r-r₀) := by
+    have hm := intervalIntegral.integral_mono_on horder htail
+      (intervalIntegrable_const :
+        IntervalIntegrable (fun _ : ℝ => (16 : ℝ)) volume r₀ r)
+      (fun s hst => htailPoint s hst)
+    rw [intervalIntegral.integral_const] at hm
+    simpa only [smul_eq_mul] using (show
+      (∫ s in r₀..r, radialIntegrand (realAngle F) s) ≤ 16*(r-r₀) from by
+      nlinarith only [hm])
+  have hsum := intervalIntegral.integral_add_adjacent_intervals hactual htail
+  linarith only [hcommonUpper,htailBound,hb.2,hsum,hs]
+
+/-- New exponential *two-sided* pinching for the literal original-plane
+four-return descendant family. The first inequality is the existing signed
+geometric drift; the second is a new quantitative upper bound, including
+the moving endpoint and all radii of the physical parent collar. -/
+theorem actual_physical_descendant_modulus_exponential_pinching {p : ℕ}
+    (hp : 100 ≤ p) {c k₀ r r₀ : ℝ}
+    (hc : ActualTip p c) (hk₀ : k₀ ∈ parameterInterval)
+    (hroot : relation k₀ = 0) (F : Family p c)
+    (hr : r ∈ Icc (1/16 : ℝ) (133/2000)) (he : terminal F r = -1)
+    (hr₀ : r₀ ∈ Icc (1/16 : ℝ) (133/2000))
+    (he₀ : crestTerminal k₀ r₀ = -1) :
+    (3/50 : ℝ)*scale p <
+      (modulus (descendants (by omega) hc F r)).toReal -
+        (∫ s in (1/16 : ℝ)..r₀, radialIntegrand (crossingCos k₀) s) ∧
+    (modulus (descendants (by omega) hc F r)).toReal -
+        (∫ s in (1/16 : ℝ)..r₀, radialIntegrand (crossingCos k₀) s) <
+          (40000 : ℝ)*scale p := by
+  rw [descendants_width_eq_integral (by omega) hc
+    (UniformCrestSupport.actual_strict_support (by omega) hc) F hr]
+  exact ⟨actual_integral_signed_gap hp hc hk₀ hroot F hr he hr₀ he₀,
+    actual_integral_gap_upper hp hc hk₀ hroot F hr he hr₀ he₀⟩
 
 end
 end ActualCrestWidthDrift
