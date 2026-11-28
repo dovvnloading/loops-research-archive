@@ -420,7 +420,9 @@ theorem fixed_angle_interior_all (D : X → X) (A : ℕ → Set X)
       exact ih
     have hsub : U ⊆ A 1 ∩ D ⁻¹' A n := by
       intro x hx
-      exact ⟨interior_subset hx.1, interior_subset hx.2⟩
+      refine ⟨interior_subset hx.1, ?_⟩
+      change D x ∈ A n
+      exact interior_subset (show D x ∈ interior (A n) from hx.2)
     exact interior_maximal hsub hU hθU
 
 /-- Exact periodic endpoint test at a singleton limiting angle: it is
@@ -476,11 +478,12 @@ theorem periodic_rank_cofinal_iff {s : ℕ} (D : X → X)
       hc ha hp hh hsmall ht).1 hθ).1
     have hsub : (Set.range (power t s)).Subsingleton := by
       intro i hi j hj
-      have hi' := (e ⟨i, hi⟩).property
-      have hj' := (e ⟨j, hj⟩).property
-      rw [hL] at hi' hj'
-      have he : e ⟨i, hi⟩ = e ⟨j, hj⟩ :=
-        Subtype.ext ((mem_singleton_iff.mp hi').trans (mem_singleton_iff.mp hj').symm)
+      have hLsub := PrimeEndSectorFilters.forward_forces_unique_angle A H θ hp hθ.1
+      have hi' : (e ⟨i, hi⟩).val = θ :=
+        mem_singleton_iff.mp (hLsub (e ⟨i, hi⟩).property)
+      have hj' : (e ⟨j, hj⟩).val = θ :=
+        mem_singleton_iff.mp (hLsub (e ⟨j, hj⟩).property)
+      have he : e ⟨i, hi⟩ = e ⟨j, hj⟩ := Subtype.ext (hi'.trans hj'.symm)
       exact congrArg Subtype.val (e.injective he)
     exact ⟨hsub, θ, ht, (periodic_single_angle_cofinal_iff D A H θ
       ha hc hb hD hp hh hsmall hL).1 hθ⟩
