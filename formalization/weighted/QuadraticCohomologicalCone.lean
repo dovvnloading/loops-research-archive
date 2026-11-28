@@ -94,7 +94,7 @@ theorem normalized_step (c d : ℂ) (h : OrbitAvoidsZero c)
   unfold normalized correction
   rw [displacement_succ, derivativeCocycle]
   field_simp [hD, hX, h n]
-  ring
+  all_goals ring
 
 /-- If every nonlinear correction through a finite horizon has nonnegative
 real projection in the displacement direction, normalized transport retains
