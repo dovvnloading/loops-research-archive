@@ -5992,5 +5992,15 @@
     "obligations": [
       "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
     ]
+  },
+  "shrinking-three-return-modulus-20261128": {
+    "guide": "contributions/shrinking_three_return_modulus_20261128/NOTE.md#shrinking-three-return-modulus-20261128",
+    "theorems": {
+      "formalization/weighted/ThreeReturnShrinkingStrip.lean": [
+        "strip_curveModulus_lower",
+        "strip_extremalLength_upper"
+      ]
+    },
+    "obligations": []
   }
 }

@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="shrinking-three-return-modulus-20261128"></a>
+
 # Actual shrinking three-return collars: modulus degeneration
 
 ## Claim
@@ -26,3 +28,7 @@ No closure of F04, no MLC claim, no new theorem yet. Local Lean is unavailable; 
 ## Attribution
 
 Builds on the archive's actual three-return geometry and standard curve modulus.
+
+## First proof checkpoint (CI pending)
+
+The registered ThreeReturnShrinkingStrip module gives a lower bound 2h/(R-x) for the standard two-modulus of a disk collar whose compact inner plate contains the vertical segment from x-ih to x+ih. The corresponding joining extremal length is at most (R-x)/(2h). This is an intermediate estimate, not yet a result about the critical return family. The next step must link the segment to the literal physical pullback, not posit it.
