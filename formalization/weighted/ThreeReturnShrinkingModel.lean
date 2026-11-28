@@ -170,7 +170,7 @@ theorem model_radial_expansion {k x y : ℝ} (hk : k ∈ Icc (179/100 : ℝ) (9/
     simp only [iterate_succ_apply',iterate_zero,id_eq,complexMap,Q]
     push_cast
     rfl
-  rw [cast_model y,cast_model x,Complex.ofReal_re,Complex.ofReal_re]
+  simp only [cast_model,Complex.ofReal_re]
   have hreal : 2*(y-x) ≤ Q (Q (Q y))-Q (Q (Q x)) := by
     rw [hid]
     nlinarith only [hm,hs,sub_nonneg.mpr hxy]

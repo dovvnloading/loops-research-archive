@@ -361,6 +361,7 @@ formalization/weighted/ThreeReturnParent.lean	METADATA
 formalization/weighted/ThreeReturnParentTopology.lean	METADATA
 formalization/weighted/ThreeReturnPhysical.lean	METADATA
 formalization/weighted/ThreeReturnRealization.lean	METADATA
+formalization/weighted/ThreeReturnShrinkingDegeneration.lean	METADATA
 formalization/weighted/ThreeReturnShrinkingModel.lean	METADATA
 formalization/weighted/ThreeReturnShrinkingPhysical.lean	METADATA
 formalization/weighted/ThreeReturnShrinkingStrip.lean	METADATA

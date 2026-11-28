@@ -151,11 +151,11 @@ private theorem real_carrier_mem {p : ℕ} (hp : 17 ≤ p) {c : ℝ}
   let r := criticalRadius c p
   have hr : 0 < r := radius_pos hp hc
   have he : physicalInterval c p = Complex.ofReal '' Icc (-r) r := by
-    rw [physicalInterval_eq hp hc, critical_third_eq_negative_scale hp hc,
-      critical_sixth_eq_scale hp hc]
-    dsimp [r, criticalRadius]
-    rw [critical_sixth_eq_scale hp hc]
-    congr 2 <;> ring
+    have hneg : criticalValue c (3*p) = -r := by
+      dsimp [r, criticalRadius]
+      linarith only [hc.2.2.2.2.1]
+    rw [physicalInterval_eq hp hc, hneg]
+    rfl
   have hpre : IsPreconnected (physicalInterval c p) := by
     rw [he]
     exact isPreconnected_Icc.image _ Complex.continuous_ofReal.continuousOn
@@ -229,7 +229,7 @@ theorem physical_critical_strip {p : ℕ} (hp : 17 ≤ p) {c : ℝ}
   have hrS := real_carrier_mem hp hc hR
   have hsub := hVconn.subset_connectedComponentIn hVr hVsub
   have heq : connectedComponentIn (((quadraticMap c)^[3*p]) ⁻¹' ball 0 R) (r : ℂ) =
-      shrinkingSource c p R := connectedComponentIn_eq hrS
+      shrinkingSource c p R := (connectedComponentIn_eq hrS).symm
   rw [heq] at hsub
   intro y hy
   exact hsub ⟨y, hy, rfl⟩

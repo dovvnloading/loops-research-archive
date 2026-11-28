@@ -6009,6 +6009,9 @@
         "model_four_squared_roots",
         "model_circle_minimum",
         "model_radial_expansion"
+      ],
+      "formalization/weighted/ThreeReturnShrinkingDegeneration.lean": [
+        "actual_shrunk_collar_arbitrarily_small"
       ]
     },
     "obligations": []
