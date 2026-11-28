@@ -5416,7 +5416,13 @@
         "fixed_angle_interior_all",
         "periodic_single_angle_cofinal_iff",
         "periodic_rank_cofinal_iff",
-        "quadratic_periodic_native_conjugacy"
+        "quadratic_periodic_native_conjugacy",
+        "connected_sector_parent",
+        "canonical_parent_unique",
+        "periodic_fixed_in_first_iff_limit",
+        "periodic_rank_fixed_cofinal_iff",
+        "angular_fixed_iff_root_unity",
+        "quadratic_periodic_native_finite_cofinality"
       ],
       "formalization/weighted/NativePrimeEndTailRank.lean": [
         "angular_rank_le_iff_late_blocks",

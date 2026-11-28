@@ -539,4 +539,194 @@ theorem quadratic_periodic_native_conjugacy {s : ℕ} (c : ℂ) (p : ℕ)
   exact ⟨periodic_root_sector_conjugacy D A S t ha hb hSdisj hfirst (hlive 0) hrank,
     periodic_rank_cofinal_iff D A H t ha hc hb hD hH hh hheight hrank⟩
 
+
+/-- A nonempty connected part of a finite disjoint closed sector cover
+belongs to exactly one of its sectors. -/
+theorem connected_sector_parent {s : ℕ} (S : Fin s → Set X) (U : Set X)
+    (hS : ∀ j, IsClosed (S j))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j))
+    (hU : IsPreconnected U) (hne : U.Nonempty)
+    (hcover : U ⊆ ⋃ j, S j) :
+    ∃ j, U ⊆ S j := by
+  classical
+  obtain ⟨x, hx⟩ := hne
+  obtain ⟨j, hj⟩ := mem_iUnion.mp (hcover hx)
+  refine ⟨j, ?_⟩
+  intro y hy
+  by_contra hn
+  let V : Set X := ⋃ i : {i : Fin s // i ≠ j}, S i.val
+  have hVc : IsClosed V := isClosed_iUnion_of_finite (fun i => hS i.val)
+  have hyV : y ∈ V := by
+    obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover hy)
+    have hij : i ≠ j := by
+      intro he
+      exact hn (he ▸ hi)
+    exact mem_iUnion.mpr ⟨⟨i, hij⟩, hi⟩
+  have hUV : U ⊆ S j ∪ V := by
+    intro z hz
+    obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover hz)
+    by_cases he : i = j
+    · exact Or.inl (he ▸ hi)
+    · exact Or.inr (mem_iUnion.mpr ⟨⟨i, he⟩, hi⟩)
+  obtain ⟨z, _, hzS, hzV⟩ := (isPreconnected_closed_iff.mp hU)
+    (S j) V (hS j) hVc hUV ⟨x, hx, hj⟩ ⟨y, hy, hyV⟩
+  obtain ⟨i, hi⟩ := mem_iUnion.mp hzV
+  exact Set.disjoint_left.mp (hdisj i.val j i.property) hi hzS
+
+/-- The finite transition is canonical: connected actual child sectors
+in the disjoint root-sector cover determine a unique parent function. -/
+theorem canonical_parent_unique {s : ℕ} (D : X → X)
+    (A : ℕ → Set X) (S : Fin s → Set X)
+    (ha : Antitone A) (hb : BijOn D (A 1) (A 0))
+    (hroot : A 0 = ⋃ j, S j)
+    (hS : ∀ j, IsCompact (S j))
+    (hSne : ∀ j, (S j).Nonempty)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j))
+    (hpre : ∀ j, IsPreconnected (pulledSector D A S 1 j)) :
+    ∃! t : Fin s → Fin s, ∀ j,
+      pulledSector D A S 1 j ⊆ pulledSector D A S 0 (t j) := by
+  classical
+  have hchild (j : Fin s) : (pulledSector D A S 1 j).Nonempty := by
+    obtain ⟨x, hx⟩ := hSne j
+    have hxA : x ∈ A 0 := by
+      rw [hroot]
+      exact mem_iUnion.mpr ⟨j, hx⟩
+    obtain ⟨y, hy, he⟩ := hb.2.2 hxA
+    refine ⟨y, hy, ?_⟩
+    change D y ∈ S j
+    rw [he]
+    exact hx
+  have hex (j : Fin s) : ∃ k, pulledSector D A S 1 j ⊆
+      pulledSector D A S 0 k := by
+    have hcover : pulledSector D A S 1 j ⊆ ⋃ k, S k := by
+      intro x hx
+      rw [← hroot]
+      exact ha (by omega) hx.1
+    obtain ⟨k, hk⟩ := connected_sector_parent S (pulledSector D A S 1 j)
+      (fun k => (hS k).isClosed) hdisj (hpre j) (hchild j) hcover
+    refine ⟨k, ?_⟩
+    intro x hx
+    exact ⟨ha (by omega) hx.1, hk hx⟩
+  choose t ht using hex
+  refine ⟨t, ht, ?_⟩
+  intro u hu
+  funext j
+  by_contra hne
+  obtain ⟨x, hx⟩ := hchild j
+  exact Set.disjoint_left.mp (hdisj (u j) (t j) hne)
+    (hu j hx).2 (ht j hx).2
+
+/-- For a periodic word, a fixed angle belongs to the entire limiting
+footprint exactly when it belongs to the first-return footprint. -/
+theorem periodic_fixed_in_first_iff_limit (D : X → X)
+    (A : ℕ → Set X) (ha : Antitone A)
+    (hb : ∀ n, BijOn D (A (n+1)) (A n))
+    (θ : X) (hθ : D θ = θ) :
+    θ ∈ A 1 ↔ θ ∈ ⋂ n, A n := by
+  constructor
+  · intro h1
+    apply mem_iInter.mpr
+    intro n
+    induction n with
+    | zero => exact ha (by omega) h1
+    | succ n ih =>
+      rw [periodic_trace_preimage D A ha hb n]
+      refine ⟨h1, ?_⟩
+      change D θ ∈ A n
+      rw [hθ]
+      exact ih
+  · intro h
+    exact mem_iInter.mp h 1
+
+/-- The periodic cofinality test has no infinite-footprint membership
+condition: a rank-one stable census and a first-return interior fixed
+angle are necessary and sufficient. -/
+theorem periodic_rank_fixed_cofinal_iff {s : ℕ} (D : X → X)
+    (A : ℕ → Set X) (H : ℕ → ℝ) (t : Fin s → Fin s)
+    (ha : Antitone A) (hc : ∀ n, IsCompact (A n))
+    (hb : ∀ n, BijOn D (A (n+1)) (A n)) (hD : Continuous D)
+    (hp : ∀ n, 0 < H n) (hh : Antitone H)
+    (hsmall : ∀ ε > 0, ∃ n, H n < ε)
+    (hrank : Nonempty (↥(Set.range (power t s)) ≃ ↥(⋂ k, A k))) :
+    (∃ θ, PrimeEndSectorFilters.Cofinal A H θ) ↔
+      (Set.range (power t s)).Subsingleton ∧
+      (∃ θ, D θ = θ ∧ θ ∈ interior (A 1)) := by
+  rw [periodic_rank_cofinal_iff D A H t ha hc hb hD hp hh hsmall hrank]
+  constructor
+  · rintro ⟨hs, θ, ht, hint⟩
+    have hd : D θ ∈ ⋂ n, A n :=
+      mem_iInter.mpr (fun n => (hb n).1 (mem_iInter.mp ht (n+1)))
+    obtain ⟨e⟩ := hrank
+    obtain ⟨i, hi⟩ := e.surjective ⟨D θ, hd⟩
+    obtain ⟨j, hj⟩ := e.surjective ⟨θ, ht⟩
+    have he : i = j := Subtype.ext (hs i.property j.property)
+    rw [he, hj] at hi
+    exact ⟨hs, θ, (congrArg Subtype.val hi).symm, hint⟩
+  · rintro ⟨hs, θ, hθ, hint⟩
+    exact ⟨hs, θ, (periodic_fixed_in_first_iff_limit D A ha hb θ hθ).1
+      (interior_subset hint), hint⟩
+
+/-- On the canonical multiplicative unit-circle angle coordinate,
+the fixed-angle test is a finite root-of-unity test. -/
+theorem angular_fixed_iff_root_unity (D : X → X) (p : ℕ)
+    (ζ : X → ℂ) (hζ : Function.Injective ζ)
+    (hne : ∀ θ, ζ θ ≠ 0)
+    (hpow : ∀ θ, ζ (D θ) = (ζ θ)^((2:ℕ)^p)) (θ : X) :
+    D θ = θ ↔ (ζ θ)^((2:ℕ)^p-1) = 1 := by
+  have hp : 0 < (2:ℕ)^p := by positivity
+  have heq : (2:ℕ)^p = (2:ℕ)^p-1+1 := by omega
+  constructor
+  · intro h
+    have he : (ζ θ)^((2:ℕ)^p) = ζ θ := by rw [← hpow θ, h]
+    rw [heq, pow_succ] at he
+    have hm : (ζ θ)^((2:ℕ)^p-1) * ζ θ = 1 * ζ θ := by
+      simpa only [one_mul] using he
+    exact mul_right_cancel₀ (hne θ) hm
+  · intro h
+    apply hζ
+    rw [hpow θ, heq, pow_succ, h, one_mul]
+
+/-- The physical periodic cofinality criterion becomes a finite
+root-of-unity census once the external unit-circle coordinate is used. -/
+theorem quadratic_periodic_native_finite_cofinality {s : ℕ} (c : ℂ) (p : ℕ)
+    (D : X → X) (ψ : X × ℝ → ℂ) (A : ℕ → Set X) (H : ℕ → ℝ)
+    (Q : ℕ → Set ℂ) (S : Fin s → Set X) (t : Fin s → Fin s)
+    (ha : Antitone A) (hc : ∀ k, IsCompact (A k))
+    (hH : ∀ k, 0 < H k) (hscale : ∀ k, H k = (2:ℝ)^p * H (k+1))
+    (hD : Continuous D)
+    (hψ : InjOn ψ {u : X × ℝ | 0 < u.2})
+    (hconj : ∀ u : X × ℝ, 0 < u.2 →
+      orbit c p (ψ u) = ψ (D u.1, (2:ℝ)^p*u.2))
+    (htrace : ∀ k, Q k \ filledLocus c =
+      ψ '' PrimeEndSectorFilters.trace (A k) (H k))
+    (honto : ∀ k, orbit c p '' Q (k+1) = Q k)
+    (hinj : ∀ k, InjOn (orbit c p) (Q (k+1)))
+    (hroot : A 0 = ⋃ j, S j)
+    (hS : ∀ j, IsCompact (S j))
+    (hSne : ∀ j, (S j).Nonempty)
+    (hSdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j))
+    (hfirst : ∀ j, pulledSector D A S 1 j ⊆ pulledSector D A S 0 (t j))
+    (hsmall : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ j x y,
+      x ∈ pulledSector D A S n j → y ∈ pulledSector D A S n j → dist x y < ε)
+    (hh : Antitone H) (hheight : ∀ ε > 0, ∃ n, H n < ε)
+    (ζ : X → ℂ) (hζ : Function.Injective ζ)
+    (hne : ∀ θ, ζ θ ≠ 0)
+    (hpow : ∀ θ, ζ (D θ) = (ζ θ)^((2:ℕ)^p)) :
+    (∃ θ, PrimeEndSectorFilters.Cofinal A H θ) ↔
+      (Set.range (power t s)).Subsingleton ∧
+      (∃ θ, (ζ θ)^((2:ℕ)^p-1) = 1 ∧ θ ∈ interior (A 1)) := by
+  have hb (k : ℕ) : BijOn D (A (k+1)) (A k) := by
+    apply quadratic_angular_branch_bijOn c p D ψ (A (k+1)) (A k)
+      (H (k+1)) (hH _) hψ hconj (Q (k+1)) (Q k) (htrace _) _ (honto _) (hinj _)
+    rw [← hscale k]
+    exact htrace k
+  obtain ⟨_, hrank, _⟩ := quadratic_periodic_native_rank c p D ψ A H Q S t
+    ha hc hH hscale hD hψ hconj htrace honto hinj hroot hS hSne hSdisj hfirst hsmall
+  rw [periodic_rank_fixed_cofinal_iff D A H t ha hc hb hD hH hh hheight hrank]
+  constructor
+  · rintro ⟨hs, θ, hθ, hint⟩
+    exact ⟨hs, θ, (angular_fixed_iff_root_unity D p ζ hζ hne hpow θ).1 hθ, hint⟩
+  · rintro ⟨hs, θ, hθ, hint⟩
+    exact ⟨hs, θ, (angular_fixed_iff_root_unity D p ζ hζ hne hpow θ).2 hθ, hint⟩
+
 end NativePrimeEndPeriodicRank
