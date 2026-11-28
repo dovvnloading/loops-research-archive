@@ -179,14 +179,24 @@ here are not obtained by renaming any of those selected-family values.
 
 ### Validation
 
-The exact equality, attainment, named-parameter identification, and physical
-limit at commit 9e88e3ef passed the complete unchanged GitHub CI, including
-the full weighted Lean build, transitive axiom audit, source registration,
-and research checks. The stronger geometric error and native-identification
-modules compile locally with pinned Lean 4.32.0. The principal exact-value,
-attainment, and geometric-rate declarations have also been checked locally
-to depend only on propext, Classical.choice, and Quot.sound. Full CI for
-the completed source chain is pending; this PR remains a draft until it passes.
+The pinned toolchain is Lean 4.32.0. The completed local dependency build
+
+    lake build ActualParentNative ParentWaveSlitCompletion
+
+succeeded with 8,761 build jobs. The repository's full non-draft
+`python code/contribute.py check` passes source registration, theorem
+indexing, contribution scope, and proof-escape checks. Fresh kernel
+queries for the exact value, attainment, geometric rate, and native
+physical equality report only `propext`, `Classical.choice`, and
+`Quot.sound`.
+
+The exact-value checkpoint 9e88e3ef already passed the complete unchanged
+GitHub CI. The unchanged weighted workflow compiles the complete current
+project and audits the transitive axioms of every weighted declaration;
+the research workflow checks the root and standalone Lean sources as
+well. The [PR checks](https://github.com/dovvnloading/loops-research-archive/pull/278/checks)
+record the CI verdict for each committed revision. No workflow,
+canonical-object definition, ledger entry, or gate status was changed.
 
 ## Dependencies
 
