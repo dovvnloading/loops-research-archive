@@ -55,7 +55,8 @@ theorem angular_rank_le_iff_late_blocks (A : ℕ → Set X) (s r : ℕ)
         ↥(Set.range (PrimeEndSectorRank.ancestor t n k)) :=
       ⟨fun j => ⟨j.val, hsub j.property⟩, by
         intro i j he
-        exact Subtype.ext (congrArg Subtype.val he)⟩
+        apply Subtype.ext
+        exact congrArg (fun z : ↥(Set.range (PrimeEndSectorRank.ancestor t n k)) => z.val) he⟩
     exact ⟨(f.symm.toEmbedding.trans g).trans e⟩
 
 /-- Exact transport across the two successive shifted addresses. -/
