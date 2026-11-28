@@ -401,8 +401,7 @@ theorem actual_physical_ratio_exponential_normalization {p : ℕ}
       ((modulus (descendants (by omega) hc F r)).toReal-I₀) *
         (2*Real.pi/Real.log (2-2/(p : ℝ))) := by
     rw [hparent, hcoefficient]
-    field_simp [hlog.ne', hlog2, htwopi]
-    ring
+    field_simp [hlog.ne', hlog2, htwopi] <;> ring
   rw [hnormalize]
   have hgap :=
     actual_physical_descendant_modulus_exponential_pinching hp hc
