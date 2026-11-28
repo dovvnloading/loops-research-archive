@@ -5391,5 +5391,28 @@
     "obligations": [
       "MLC"
     ]
+  },
+  "native-prime-end-rank-20261128": {
+    "guide": "contributions/native_prime_end_rank_20261128/NOTE.md#native-prime-end-rank-20261128",
+    "theorems": {
+      "formalization/weighted/NativePrimeEndPeriodicRank.lean": [
+        "power_succ_left",
+        "mem_imageLabels",
+        "imageLabels_succ_subset",
+        "imageLabels_succ_image",
+        "imageLabels_stable",
+        "imageLabels_bound",
+        "stationary_ancestor_eq",
+        "range_power_bound",
+        "stationary_live_exact",
+        "stationary_rank_exact",
+        "pulledSector_transport",
+        "stationary_parent_transport",
+        "quadratic_periodic_native_rank"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }
