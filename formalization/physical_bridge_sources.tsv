@@ -79,8 +79,12 @@ formalization/weighted/ActualCrestTransportLimit.lean	CREST
 formalization/weighted/ActualCrestUpperGate.lean	METADATA
 formalization/weighted/ActualCrestWidth.lean	CREST
 formalization/weighted/ActualCrestWidthDrift.lean	ALL-PATHS
+formalization/weighted/ActualParentExact.lean	METADATA
+formalization/weighted/ActualParentExponential.lean	ALL-PATHS
 formalization/weighted/ActualParentMarks.lean	SELECTED
+formalization/weighted/ActualParentNative.lean	ALL-PATHS
 formalization/weighted/ActualParentRate.lean	ALL-PATHS
+formalization/weighted/ActualParentSelection.lean	METADATA
 formalization/weighted/ActualParentSupremum.lean	ALL-PATHS
 formalization/weighted/ActualThreeReturnCylinders.lean	CONTOUR-ESCAPE
 formalization/weighted/ActualThreeReturnExpansion.lean	CONTOUR-ESCAPE
@@ -215,6 +219,54 @@ formalization/weighted/ParabolicTipPeriod.lean	PARABOLIC STRAIGHTEN
 formalization/weighted/ParabolicTipRate.lean	PARABOLIC STRAIGHTEN
 formalization/weighted/ParabolicTipShooting.lean	PARABOLIC STRAIGHTEN
 formalization/weighted/ParabolicTipWindow.lean	PARABOLIC STRAIGHTEN
+formalization/weighted/ParentWaveBoundaryInverse.lean	METADATA
+formalization/weighted/ParentWaveBoundedFoliation.lean	ALL-PATHS
+formalization/weighted/ParentWaveCanonicalFoliation.lean	METADATA
+formalization/weighted/ParentWaveConformal.lean	METADATA
+formalization/weighted/ParentWaveCutRay.lean	ALL-PATHS
+formalization/weighted/ParentWaveElliptic.lean	METADATA
+formalization/weighted/ParentWaveEllipticBoundary.lean	METADATA
+formalization/weighted/ParentWaveEllipticChart.lean	METADATA
+formalization/weighted/ParentWaveEllipticClosed.lean	METADATA
+formalization/weighted/ParentWaveEllipticExistence.lean	METADATA
+formalization/weighted/ParentWaveEllipticImage.lean	METADATA
+formalization/weighted/ParentWaveEllipticInfinity.lean	METADATA
+formalization/weighted/ParentWaveEllipticIntegrals.lean	METADATA
+formalization/weighted/ParentWaveEllipticK.lean	METADATA
+formalization/weighted/ParentWaveEllipticSides.lean	METADATA
+formalization/weighted/ParentWaveEllipticTail.lean	ALL-PATHS
+formalization/weighted/ParentWaveExact.lean	METADATA
+formalization/weighted/ParentWaveExhaustionRate.lean	ALL-PATHS
+formalization/weighted/ParentWaveHalfPlane.lean	METADATA
+formalization/weighted/ParentWaveHomotopyBanks.lean	ALL-PATHS
+formalization/weighted/ParentWaveIdealBanks.lean	ALL-PATHS
+formalization/weighted/ParentWaveIdealHomotopy.lean	ALL-PATHS
+formalization/weighted/ParentWaveIdealHomotopyIn.lean	ALL-PATHS
+formalization/weighted/ParentWaveIdealProperArc.lean	ALL-PATHS
+formalization/weighted/ParentWaveLeftCrossing.lean	METADATA
+formalization/weighted/ParentWaveLocalLength.lean	METADATA
+formalization/weighted/ParentWaveNativeClass.lean	ALL-PATHS
+formalization/weighted/ParentWaveNativeClassIn.lean	ALL-PATHS
+formalization/weighted/ParentWaveNativeWave.lean	ALL-PATHS
+formalization/weighted/ParentWaveNativeWaveIn.lean	ALL-PATHS
+formalization/weighted/ParentWavePhysicalBoundary.lean	METADATA
+formalization/weighted/ParentWavePhysicalChart.lean	METADATA
+formalization/weighted/ParentWavePhysicalInverse.lean	METADATA
+formalization/weighted/ParentWaveProperArc.lean	ALL-PATHS
+formalization/weighted/ParentWaveRectangle.lean	METADATA
+formalization/weighted/ParentWaveRectangleFoliation.lean	METADATA
+formalization/weighted/ParentWaveRectangleModulus.lean	METADATA
+formalization/weighted/ParentWaveRectangleTransport.lean	METADATA
+formalization/weighted/ParentWaveReflection.lean	METADATA
+formalization/weighted/ParentWaveReflectionModulus.lean	METADATA
+formalization/weighted/ParentWaveSlitCompletion.lean	ALL-PATHS
+formalization/weighted/ParentWaveThinCollar.lean	ALL-PATHS
+formalization/weighted/ParentWaveThinReference.lean	ALL-PATHS
+formalization/weighted/ParentWaveTraceEndpoints.lean	METADATA
+formalization/weighted/ParentWaveTraceLength.lean	METADATA
+formalization/weighted/ParentWaveUpperBoundary.lean	METADATA
+formalization/weighted/ParentWaveUpperLength.lean	METADATA
+formalization/weighted/ParentWaveUpperModulus.lean	METADATA
 formalization/weighted/Period27FiniteFibers.lean	REAL-FIBERS MARKOV-SPECTRUM
 formalization/weighted/Period27RealCenter.lean	CENTER
 formalization/weighted/Period27RealExactPeriod.lean	CENTER
