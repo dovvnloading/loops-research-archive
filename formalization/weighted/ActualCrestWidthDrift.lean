@@ -352,5 +352,69 @@ theorem actual_physical_descendant_modulus_exponential_pinching {p : ℕ}
   exact ⟨actual_integral_signed_gap hp hc hk₀ hroot F hr he hr₀ he₀,
     actual_integral_gap_upper hp hc hk₀ hroot F hr he hr₀ he₀⟩
 
+
+/-- The *canonical physical modulus ratio* is exponentially close to its
+exact finite-period universal parent normalization. Both moduli here are
+variational all-density path-family moduli of literal polynomial arcs,
+not model energy surrogates.  This upgrades the modulus estimate to the
+same selected maximal circular-collar ratio studied in F17. -/
+theorem actual_physical_ratio_exponential_normalization {p : ℕ}
+    (hp : 100 ≤ p) {c k₀ r r₀ : ℝ}
+    (hc : ActualTip p c) (hk₀ : k₀ ∈ parameterInterval)
+    (hroot : relation k₀ = 0) (F : Family p c)
+    (hr : r ∈ Icc (1/16 : ℝ) (133/2000)) (he : terminal F r = -1)
+    (hr₀ : r₀ ∈ Icc (1/16 : ℝ) (133/2000))
+    (he₀ : crestTerminal k₀ r₀ = -1) :
+    (3/50 : ℝ)*scale p *
+        (2*Real.pi / Real.log (2-2/(p : ℝ))) <
+      (modulus (descendants (by omega) hc F r)).toReal /
+        (modulus (parentFamily c p)).toReal -
+          (Real.log 2 / Real.log (2-2/(p : ℝ))) *
+            fullModelCoefficient k₀ r₀ ∧
+    (modulus (descendants (by omega) hc F r)).toReal /
+        (modulus (parentFamily c p)).toReal -
+          (Real.log 2 / Real.log (2-2/(p : ℝ))) *
+            fullModelCoefficient k₀ r₀ <
+      (40000 : ℝ)*scale p *
+        (2*Real.pi / Real.log (2-2/(p : ℝ))) := by
+  have hp17 : 17 ≤ p := by omega
+  have hlog : 0 < Real.log (2-2/(p : ℝ)) :=
+    (GlobalCrestCoefficient.parent_log_bounds hp17).1
+  have hlog2 : Real.log (2 : ℝ) ≠ 0 :=
+    (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne'
+  have htwopi : (2*Real.pi : ℝ) ≠ 0 :=
+    mul_ne_zero (by norm_num) Real.pi_ne_zero
+  let I₀ : ℝ := ∫ s in (1/16 : ℝ)..r₀,
+      radialIntegrand (crossingCos k₀) s
+  have hcoefficient : fullModelCoefficient k₀ r₀ =
+      (2*Real.pi / Real.log 2)*I₀ := by
+    rfl
+  have hparent :
+      (modulus (parentFamily c p)).toReal =
+        Real.log (2-2/(p : ℝ))/(2*Real.pi) := by
+    rw [← parentWidth_eq_modulus hp17 hc, parentWidth_eq hp17 hc]
+  have hnormalize :
+      (modulus (descendants (by omega) hc F r)).toReal /
+          (modulus (parentFamily c p)).toReal -
+        (Real.log 2 / Real.log (2-2/(p : ℝ))) *
+          fullModelCoefficient k₀ r₀ =
+      ((modulus (descendants (by omega) hc F r)).toReal-I₀) *
+        (2*Real.pi/Real.log (2-2/(p : ℝ))) := by
+    rw [hparent, hcoefficient]
+    field_simp [hlog.ne', hlog2, htwopi]
+    ring
+  rw [hnormalize]
+  have hgap :=
+    actual_physical_descendant_modulus_exponential_pinching hp hc
+      hk₀ hroot F hr he hr₀ he₀
+  change (3/50 : ℝ)*scale p <
+      (modulus (descendants (by omega) hc F r)).toReal-I₀ ∧
+    (modulus (descendants (by omega) hc F r)).toReal-I₀ <
+      (40000 : ℝ)*scale p at hgap
+  have hfactor : 0 < 2*Real.pi/Real.log (2-2/(p : ℝ)) :=
+    div_pos (by positivity) hlog
+  exact ⟨mul_lt_mul_of_pos_right hgap.1 hfactor,
+    mul_lt_mul_of_pos_right hgap.2 hfactor⟩
+
 end
 end ActualCrestWidthDrift

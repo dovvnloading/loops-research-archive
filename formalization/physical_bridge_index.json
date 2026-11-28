@@ -5396,7 +5396,8 @@
     "guide": "contributions/crest_limit_enclosure_20261128/NOTE.md#crest-modulus-exponential-20261128",
     "theorems": {
       "formalization/weighted/ActualCrestWidthDrift.lean": [
-        "actual_physical_descendant_modulus_exponential_pinching"
+        "actual_physical_descendant_modulus_exponential_pinching",
+        "actual_physical_ratio_exponential_normalization"
       ]
     },
     "research_updates": [

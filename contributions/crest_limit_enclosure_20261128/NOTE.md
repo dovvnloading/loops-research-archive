@@ -29,7 +29,7 @@ new two-sided exponential rate is the missing input to prove the predicted
 `1/p` leading correction of the **physical ratio**. All claims are still
 under CI compilation and may need elaboration corrections.
 
-The archive already proves existence, qualitative convergence and
+The new Lean module also proposes the exact physical ratio normalization\n\n    (3/50)*4^(-p)*(2π/log(2-2/p)) < R_p - (log2/log(2-2/p))*L\n    R_p - (log2/log(2-2/p))*L < 40000*4^(-p)*(2π/log(2-2/p)),\n\nwhere R_p uses the literal polynomial parent and descendant moduli, and L\nis the already-archived limiting coefficient. Its derivation cancels the\n**proved** physical parent modulus, not a proxy denominator. The complete\nsource compiles and is awaiting revalidation for this new theorem.\n\nThe archive already proves existence, qualitative convergence and
 `1/3 < fullModelCoefficient κ r`, and this work does not count them
 as discoveries. The previously reported decimal 0.347004986 remains uncertified; it is
 not a theorem in this PR.
