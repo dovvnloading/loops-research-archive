@@ -9,7 +9,15 @@ human_review: none
 
 # Unlabelled critical omega-limit sets separate quadratic parameters
 
-**Status: Lean source and MLC endpoint committed; CI validation pending.**
+**Kernel-validated conditional actual-family theorem.** The complete weighted
+Lean 4.32.0 / mathlib build and strict transitive axiom audit passed on
+proof revision `8e18d48351cbe62e279ecfa2de72ab79043fc193` in
+[weighted CI run 46150812936](https://github.com/dovvnloading/loops-research-archive/actions/runs/46150812936).
+Both new modules compiled, and the audit reported allowed axioms only
+(`propext`, `Classical.choice`, `Quot.sound`) across 373 modules
+and 9,309 declarations. The proof includes the implication to actual
+pointwise Mandelbrot local connectivity, not merely an isolated invariant
+set assertion.
 An earlier finite sign-wall proposal was rejected (closed PR #283);
 a new draft was opened before the theorem source was added:
 [PR #284](https://github.com/dovvnloading/loops-research-archive/pull/284).
@@ -121,10 +129,19 @@ rather than a trajectory identity between parameters.
 
 Both modules are registered in the weighted Lake default targets,
 the physical bridge theorem index, and the source ledger.
-The full GitHub Actions build and transitive axiom audit (allowed:
-`propext`, `Classical.choice`, `Quot.sound`) are the validation
-standard. A committed theorem source is **not** counted as a completed
-Lean proof until those checks pass.
+**CI validation:** both modules passed the full weighted Lake build
+at revision `8e18d48351cbe62e279ecfa2de72ab79043fc193`.
+The [weighted run](https://github.com/dovvnloading/loops-research-archive/actions/runs/46150812936)
+reported `AXIOM_AUDIT weighted QuadraticRecurrentFingerprint:
+13 declarations, 9 theorems; allowed axioms only` and
+`AXIOM_AUDIT weighted QuadraticRecurrentOmega:
+27 declarations, 24 theorems; allowed axioms only`,
+ending with `AXIOM_AUDIT_PASS weighted: 373 modules, 9309 declarations`.
+The coverage check (forbidden proof trust escapes and registration),
+Contribution intake and model-to-geometry coverage passed on this revision.
+The preceding run exposed one simplification error in
+`criticalOmega_isCompact`, corrected by including `Function.comp_apply`;
+no statements, assumptions, or theorems were weakened.
 
 ## Dependencies
 
@@ -166,8 +183,8 @@ construct or identify the abstract pinched-disk quotient and gives no
 uniform tower realization. The common compact-core obstruction by itself
 is elementary; the claim's genuinely quadratic content is the
 nonlabelled critical omega-limit formulation **with an explicit MLC
-implication**. If CI rejects a Lean statement, the theorem must be
-corrected rather than claimed proved. No ledger status changes.
+implication**. Every future change to the Lean source requires a new strict CI pass.
+No ledger status changes.
 
 ## Attribution
 
