@@ -5999,6 +5999,11 @@
       "formalization/weighted/ThreeReturnShrinkingStrip.lean": [
         "strip_curveModulus_lower",
         "strip_extremalLength_upper"
+      ],
+      "formalization/weighted/ThreeReturnShrinkingPhysical.lean": [
+        "physical_vertical_norm_bound",
+        "physical_critical_strip",
+        "physical_shrinking_modulus_obstruction"
       ]
     },
     "obligations": []
