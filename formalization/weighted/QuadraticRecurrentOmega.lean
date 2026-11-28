@@ -26,9 +26,14 @@ def criticalOmega (c : ℂ) : Set ℂ :=
   {z | MapClusterPt z atTop (fun n : ℕ => QuadraticEscape.orbit c n 0)}
 
 theorem criticalOmega_isClosed (c : ℂ) : IsClosed (criticalOmega c) := by
-  change IsClosed {z : ℂ | ClusterPt z (Filter.map
-    (fun n : ℕ => QuadraticEscape.orbit c n 0) atTop)}
-  exact isClosed_setOfPred_clusterPt
+  have heq : criticalOmega c =
+      ⋂ n : ℕ, closure ((fun k : ℕ => QuadraticEscape.orbit c k 0) '' Set.Ici n) := by
+    ext z
+    simpa only [criticalOmega, Set.mem_setOf_eq, Set.mem_iInter] using
+      (mapClusterPt_atTop_iff_forall_mem_closure
+        (x := fun k : ℕ => QuadraticEscape.orbit c k 0) (a := z))
+  rw [heq]
+  exact isClosed_iInter fun _ => isClosed_closure
 
 /-- Every bounded critical orbit has a nonempty asymptotic footprint. -/
 theorem criticalOmega_nonempty (c : ℂ) (hc : c ∈ mandelbrot) :
@@ -40,7 +45,7 @@ theorem criticalOmega_nonempty (c : ℂ) (hc : c ∈ mandelbrot) :
     simpa only [Metric.mem_closedBall, dist_zero_right] using hB n
   obtain ⟨z, _, φ, hφ, hlim⟩ :=
     (isCompact_closedBall (0 : ℂ) B).tendsto_subseq hb
-  exact ⟨z, hlim.mapClusterPt.of_comp hφ.tendsto_atTop⟩
+  exact ⟨z, MapClusterPt.of_comp hφ.tendsto_atTop hlim.mapClusterPt⟩
 
 /-- The critical cluster set is compact for an actual Mandelbrot parameter. -/
 theorem criticalOmega_isCompact (c : ℂ) (hc : c ∈ mandelbrot) :
@@ -75,7 +80,7 @@ theorem criticalOmega_forward (c z : ℂ)
       (fun n => QuadraticEscape.orbit c (φ n + 1) 0)
       atTop (𝓝 (quad c z)) := by
     simpa only [QuadraticEscape.orbit, quad] using hmapped
-  exact hlimnext.mapClusterPt.of_comp hnext.tendsto_atTop
+  exact MapClusterPt.of_comp hnext.tendsto_atTop hlimnext.mapClusterPt
 
 /-- A recurrent point has a recurrent predecessor: the key ONTO
 statement, obtained by taking compact subsequential limits of
@@ -101,7 +106,7 @@ theorem criticalOmega_predecessor (c z : ℂ)
   obtain ⟨w, _, τ, hτ, hwlim⟩ :=
     (isCompact_closedBall (0 : ℂ) B).tendsto_subseq hbounded
   have hwomega : w ∈ criticalOmega c :=
-    hwlim.mapClusterPt.of_comp (hψ.comp hτ).tendsto_atTop
+    MapClusterPt.of_comp (hψ.comp hτ).tendsto_atTop hwlim.mapClusterPt
   have hmap : Tendsto
       (fun n => quad c (QuadraticEscape.orbit c (ψ (τ n)) 0))
       atTop (𝓝 (quad c w)) :=
