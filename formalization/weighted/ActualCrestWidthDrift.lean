@@ -143,5 +143,88 @@ theorem actual_physical_ratio_gt_limit {p : ℕ} (hp : 100 ≤ p)
   exact (mul_le_mul_of_nonneg_right hfactor hI₀).trans_lt
     (mul_lt_mul_of_pos_left hstrict hfactorPos)
 
+
+/-! ## Quantitative first-order bridge, under construction
+
+These private estimates use the actual crossing angles and the model angles
+on the *same* physical circle, in preparation for a physical modulus-ratio
+theorem. They are not proxy statements offered as progress on their own.
+-/
+
+/-- Uniform inverse-angle regularity on the certified angular corridor. -/
+private theorem arccos_lipschitz_small {u v : ℝ}
+    (hu : u ∈ Icc (-1/100 : ℝ) (1/100))
+    (hv : v ∈ Icc (-1/100 : ℝ) (1/100)) :
+    |Real.arccos u - Real.arccos v| ≤ 2*|u-v| := by
+  have hdiff (x : ℝ) (hx : x ∈ Icc (-1/100 : ℝ) (1/100)) :
+      DifferentiableAt ℝ Real.arccos x := by
+    exact (Real.hasDerivAt_arccos (by linarith [hx.1])
+      (by linarith [hx.2])).differentiableAt
+  have hderiv (x : ℝ) (hx : x ∈ Icc (-1/100 : ℝ) (1/100)) :
+      ‖deriv Real.arccos x‖ ≤ (2 : ℝ) := by
+    have hsq : x^2 ≤ (1/100 : ℝ)^2 := sq_le_sq' hx.1 hx.2
+    have hrad : 0 ≤ 1-x^2 := by nlinarith only [hsq]
+    have hsquare := Real.sq_sqrt hrad
+    have hn := Real.sqrt_nonneg (1-x^2)
+    have hlo : (1/2 : ℝ) ≤ Real.sqrt (1-x^2) := by
+      nlinarith only [hsq,hsquare,hn]
+    have hpos : 0 < Real.sqrt (1-x^2) := by linarith only [hlo]
+    have hd := (Real.hasDerivAt_arccos (by linarith [hx.1])
+      (by linarith [hx.2])).deriv
+    rw [hd]
+    change |-(1 / Real.sqrt (1-x^2))| ≤ (2 : ℝ)
+    rw [abs_neg, abs_div, abs_one, abs_of_pos hpos]
+    exact (div_le_iff₀ hpos).mpr (by linarith only [hlo])
+  have h := Convex.norm_image_sub_le_of_norm_deriv_le
+    (f := Real.arccos) (s := Icc (-1/100 : ℝ) (1/100)) (C := 2)
+    hdiff hderiv (convex_Icc _ _) hu hv
+  simpa only [Real.norm_eq_abs] using h
+
+/-- In the angular corridor the literal inverse-angle denominator never
+degenerates. -/
+private theorem arccos_one_le {u : ℝ}
+    (hu : u ∈ Icc (-1/100 : ℝ) (1/100)) : (1 : ℝ) ≤ Real.arccos u := by
+  have hn : -u ∈ Icc (-1/100 : ℝ) (1/100) :=
+    ⟨by linarith [hu.2], by linarith [hu.1]⟩
+  have h := (LimitingCrest.small_crossing_angle_bound hn).2
+  rw [Real.arccos_neg] at h
+  linarith only [h, Real.pi_gt_three]
+
+/-- Lipschitz modulus density: the original radial factor and true angular
+Jacobian enter, without replacing the variational path-family invariant. -/
+private theorem radialIntegrand_angle_lipschitz {s u v : ℝ}
+    (hs : s ∈ radiusInterval)
+    (hu : u ∈ Icc (-1/100 : ℝ) (1/100))
+    (hv : v ∈ Icc (-1/100 : ℝ) (1/100)) :
+    |radialIntegrand (fun _ => u) s -
+      radialIntegrand (fun _ => v) s| ≤ 32*|u-v| := by
+  have ha : (1 : ℝ) ≤ Real.arccos u := arccos_one_le hu
+  have hb : (1 : ℝ) ≤ Real.arccos v := arccos_one_le hv
+  have hab : |Real.arccos v - Real.arccos u| ≤ 2*|u-v| := by
+    simpa only [abs_sub_comm] using arccos_lipschitz_small hu hv
+  have hspos : 0 < s := by linarith [hs.1]
+  have hap : 0 < Real.arccos u := by linarith only [ha]
+  have hbp : 0 < Real.arccos v := by linarith only [hb]
+  have hden : (1/16 : ℝ) ≤ s*Real.arccos u*Real.arccos v := by
+    have h1 := mul_le_mul hs.1 ha (by norm_num : (0 : ℝ) ≤ 1)
+      (by linarith only [hs.1] : (0 : ℝ) ≤ s)
+    have h2 := mul_le_mul h1 hb (by norm_num : (0 : ℝ) ≤ 1/16)
+      (mul_nonneg hspos.le hap.le)
+    nlinarith only [h2]
+  have hdenpos : 0 < s*Real.arccos u*Real.arccos v := by
+    linarith only [hden]
+  have hid : radialIntegrand (fun _ => u) s -
+      radialIntegrand (fun _ => v) s =
+        (Real.arccos v-Real.arccos u) /
+          (s*Real.arccos u*Real.arccos v) := by
+    unfold radialIntegrand
+    field_simp [hspos.ne', hap.ne', hbp.ne']
+    ring
+  rw [hid, abs_div, abs_of_pos hdenpos]
+  apply (div_le_iff₀ hdenpos).mpr
+  have hmul := mul_le_mul_of_nonneg_left hden
+    (show 0 ≤ 32*|u-v| by positivity)
+  nlinarith only [hmul,hab,abs_nonneg (u-v)]
+
 end
 end ActualCrestWidthDrift
