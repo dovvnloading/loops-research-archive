@@ -93,7 +93,7 @@ theorem normalized_step (c d : ℂ) (h : OrbitAvoidsZero c)
     mul_ne_zero (by norm_num) (h n)
   unfold normalized correction
   rw [displacement_succ, derivativeCocycle]
-  field_simp [hD, hX]
+  field_simp [hD, hX, h n]
   ring
 
 /-- If every nonlinear correction through a finite horizon has nonnegative
