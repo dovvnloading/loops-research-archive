@@ -44,6 +44,13 @@ disk exhaustion error is O(1/sqrt(R)), with actual bounded parent-wave
 witnesses. The constants and threshold are proved to exist; no effective
 numerical values or optimality of the exponent are asserted.
 
+The complete family class is also identified with an independently
+defined ideal-slit class: proper simple arcs, the two actual bank ends,
+and subordination in every neighborhood of the left base. For the
+literal finite disk of radius 2^(-p), every intermediate homotopy stays
+in that same disk. Full Borel families and their exact trace moduli
+transport in both directions.
+
 The new research endpoint is the exact canonical maximum, its attainment,
 and geometric convergence, with the physical and parameter links proved. Previously
 archived convergence, estimates, elliptic quadrilateral envelopes, and
@@ -62,6 +69,12 @@ The principal Lean declarations are:
 - `ActualParentExact.exists_canonical_attained_explicit_parent_limit`:
   constructed model root, positive explicit value, canonical physical sequence,
   and actual maximizing limiting wave.
+- `ActualParentNative.physical_parentWave_iff_exists_nativeWave` and
+  `physicalNativeWidth_eq_physical`: exact full-family identification on
+  the original small physical disk, before importing the limit or rate.
+- `ActualParentNative.limiting_nativeWidth_attained` and
+  `canonical_native_exponential_error`: the same optimizer and rate for
+  the independently defined every-collar ideal waves.
 - `ActualParentSelection.signed_chart_root_iff_actual_tip` and
   `exists_unique_signed_chart_root`: equivalence and uniqueness in the
   source's literal equation-free signed chart.
@@ -80,7 +93,8 @@ gives an upper bound by half the modulus of all continuous closed-upper-
 half-plane crossings. This step permits arbitrary real-axis contacts and
 nonrectifiable traces.
 
-The actual differential is q(z)=1/((z-a)(z-b)(z-c)). In the coordinate
+The actual quadratic differential is q(z) dz^2, with
+q(z)=1/((z-a)(z-b)(z-c)). In the coordinate
 t=sqrt(z-a), its primitive has derivative
 2/(sqrt(t^2-(b-a))*sqrt(t^2-(c-a))). A derivative-sign argument proves
 injectivity on the quadrant. Finite square-root extensions and a proved
@@ -102,6 +116,28 @@ the required factor 1/2. Thus the upper estimate is attained.
 The literal rectangle side lengths are evaluated by trigonometric
 substitution and the fundamental theorem of calculus. They are
 2*K(m)/sqrt(c-a) and 2*K(1-m)/sqrt(c-a), respectively.
+
+### Identification of the complete physical class
+
+The ideal slit completion is defined independently as a closed subset of
+C x R by a quadratic equation and a sign constraint. Its open surface
+projects homeomorphically to the original slit complement, and its
+boundary is a circle with two distinct bank accesses at each interior
+slit point. Full physical traces are unchanged by projection.
+
+Continuity at both ideal endpoints and properness are proved, as is
+joint continuity of lifted relative homotopies. The every-neighborhood
+subordination predicate is equivalent to the original left class. These
+statements transport arbitrary Borel wave families, including uncountable
+ones, with exactly the same disjoint interiors and trace moduli.
+
+For the literal physical radius 2^(-p), the actual orbit bounds put the
+entire ideal base inside the disk. The existing physical within-disk
+homotopy theorem then discharges the domain premise. The resulting
+`physicalNativeWidth_eq_physical` has no unproved topological bridge as
+an assumption. This independent native description is precisely scoped;
+its relation to the additional external KKL conventions is recorded in
+[SOURCE_BOUNDARY.md](SOURCE_BOUNDARY.md).
 
 ### Faster exhaustion of the actual optimizer
 
@@ -130,14 +166,27 @@ by the endpoint derivative product. The archive's global physical
 signed-tip uniqueness then applies. This proves equivalence of the named
 chart-root condition and `ActualTip`, not just one inclusion.
 
+### Comparison with the closest archived results
+
+The `marked_wave_supremum_limit_20261127` packet already proves convergence
+of these same complete canonical objects, with an O(1/p) error, and
+explicitly leaves their exact value and optimizer attainment open.
+`H3_WIDTH.md`, section 4.3, gives embedded segment and semidisk lower
+competitors and explicitly does not identify them with the full optimum.
+The selected radial-width and four-push path-width results concern their
+specified circular families. The equality and attained full-class maximum
+here are not obtained by renaming any of those selected-family values.
+
 ### Validation
 
 The exact equality, attainment, named-parameter identification, and physical
 limit at commit 9e88e3ef passed the complete unchanged GitHub CI, including
 the full weighted Lean build, transitive axiom audit, source registration,
-and research checks. The stronger geometric error modules compile locally
-with pinned Lean 4.32.0 and their principal declarations depend only on
-propext, Classical.choice, and Quot.sound. Their final CI is pending.
+and research checks. The stronger geometric error and native-identification
+modules compile locally with pinned Lean 4.32.0. The principal exact-value,
+attainment, and geometric-rate declarations have also been checked locally
+to depend only on propext, Classical.choice, and Quot.sound. Full CI for
+the completed source chain is pending; this PR remains a draft until it passes.
 
 ## Dependencies
 
@@ -161,12 +210,14 @@ records a strict paired-class comparison; no paired equality is asserted.
 No ledger or gate status is changed.
 
 The conclusion is exactly the repository's pre-existing ParentWave
-supremum and its literal physical quadratic incarnation. The external
-KKL A.1 interpretation still requires the archive's written intrinsic
-ideal-boundary identification; a complete Lean equivalence with a
-separately formalized native A.1 ideal-circle Wave class is not claimed.
-We are checking that boundary explicitly rather than substituting a
-new proxy definition.
+supremum and its literal physical quadratic incarnation, now also proved
+equal to the independently defined ideal-slit every-collar supremum.
+This does not by itself formalize every clause of external KKL A.1:
+the hyperbolic ideal-closure identification, the full ten-atom marking,
+all short-class exclusions, and global minimal-base conditions are not
+proved here. [SOURCE_BOUNDARY.md](SOURCE_BOUNDARY.md) gives the precise
+source dictionary and the remaining distinctions. The full composite
+external KKL statement is therefore not claimed closed.
 
 The source signed-chart root is now identified for p>=17. No maximal
 primitive-component identification or new least-period theorem is claimed.
@@ -179,6 +230,7 @@ Complete elliptic integrals, conformal rectangle coordinates, extremal
 length, and the general quadratic-differential method are classical.
 Their formulas alone are not the contribution. The result here proves
 the missing sharp variational equality and attained optimizer for the
-archive's complete canonical objects, with every geometric hypothesis
-discharged in Lean and the selected physical family explicitly linked.
+archive's complete canonical objects, with the hypotheses of these
+exact-width and rate theorems discharged in Lean and the selected
+physical family explicitly linked.
 No claim of worldwide priority is inferred from the archive audit.

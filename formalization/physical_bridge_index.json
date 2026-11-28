@@ -5791,6 +5791,159 @@
         "exponential_ratio_bounds",
         "physical_parent_exponential_error",
         "canonical_parent_exponential_error"
+      ],
+      "formalization/weighted/ParentWaveProperArc.lean": [
+        "ends_mem_slit",
+        "preimage_surface_eq",
+        "interiorCurve_isProperMap",
+        "interiorCurve_injective",
+        "interiorCurve_isClosedEmbedding",
+        "interiorCurve_trace"
+      ],
+      "formalization/weighted/ParentWaveHomotopyBanks.lean": [
+        "uniform_near_endpoint",
+        "im_ne_zero_near_end",
+        "uniform_lower_bank",
+        "uniform_upper_bank"
+      ],
+      "formalization/weighted/ParentWaveIdealBanks.lean": [
+        "radicand_continuous",
+        "radicand_nonneg",
+        "radicand_real",
+        "radicand_real_outside",
+        "radicand_zero_of_real_off_slit",
+        "radicand_pos_on_ending_atom",
+        "height_sq",
+        "graph_mem_completion",
+        "completion_closed",
+        "height_unique_off_slit",
+        "height_continuousOn",
+        "graph_continuousOn",
+        "slit_closed",
+        "curveHeight_continuous",
+        "project_liftCurve",
+        "liftCurve_idealArc",
+        "im_neg_of_lower_coordinate",
+        "im_pos_of_upper_coordinate",
+        "IdealArc.project_lower",
+        "IdealArc.project_upper",
+        "IdealArc.project_simple",
+        "IdealArc.project_parentLeaf_iff",
+        "projectCurve_trace",
+        "projectCurve_interiorTrace"
+      ],
+      "formalization/weighted/ParentWaveIdealProperArc.lean": [
+        "preimage_surface_eq",
+        "interiorCurve_isProperMap",
+        "interiorCurve_injective",
+        "interiorCurve_isClosedEmbedding",
+        "interiorCurve_trace",
+        "interiorCurve_projected_trace"
+      ],
+      "formalization/weighted/ParentWaveIdealHomotopy.lean": [
+        "lower_coordinate",
+        "upper_coordinate",
+        "idealArc_coordinate",
+        "homotopyHeight_continuous",
+        "idealRelHomotopy_iff",
+        "relSlitHomotopy_trans",
+        "leftClass_of_rel"
+      ],
+      "formalization/weighted/ParentWaveIdealHomotopyIn.lean": [
+        "IdealRelHomotopyIn.forget",
+        "IdealRelHomotopyIn.mono",
+        "idealRelHomotopyIn_iff"
+      ],
+      "formalization/weighted/ParentWaveThinReference.lean": [
+        "reference_initial",
+        "reference_terminal",
+        "reference_middle",
+        "realCoordinate_of_le",
+        "realCoordinate_of_ge",
+        "reference_below",
+        "reference_above",
+        "reference_simple",
+        "reference_leftReference",
+        "affine_lt",
+        "leftReference_relSlitHomotopy",
+        "reference_joint_continuous",
+        "leftReference_avoids",
+        "reference_parentLeaf"
+      ],
+      "formalization/weighted/ParentWaveThinCollar.lean": [
+        "nativeHeight_continuous",
+        "nativeReference_project",
+        "nativeReference_initial",
+        "nativeReference_terminal",
+        "nativeJoint_on_surface",
+        "nativeReference_idealArc",
+        "nativeReference_zero_mem_base",
+        "exists_nativeReference_in_neighborhood",
+        "exists_idealArc_in_neighborhood"
+      ],
+      "formalization/weighted/ParentWaveCutRay.lean": [
+        "leftReference_avoids_right_ray",
+        "exists_right_square_root",
+        "square_root_endpoint_signs",
+        "leftClass_of_avoids_right_ray"
+      ],
+      "formalization/weighted/ParentWaveNativeClass.lean": [
+        "everyCollarSubordinate_of_leftClass",
+        "leftClass_of_everyCollarSubordinate",
+        "everyCollarSubordinate_iff",
+        "parentLeaf_iff_everyCollarSubordinate"
+      ],
+      "formalization/weighted/ParentWaveNativeWave.lean": [
+        "projectFamily_support",
+        "projectFamily_traces",
+        "idealArc_eq_of_project_eq",
+        "NativeWave.projection_injective_on_support",
+        "NativeWave.project_borel",
+        "projectFamily_liftFamily",
+        "liftFamily_support",
+        "liftFamily_nativeWave",
+        "NativeWave.project_parentWave",
+        "parentWave_iff_exists_nativeWave",
+        "nativeTraces_eq",
+        "nativeWidth_eq_parent_width"
+      ],
+      "formalization/weighted/ParentWaveNativeClassIn.lean": [
+        "idealArc_mono",
+        "EveryCollarSubordinateIn.forget",
+        "relSlitHomotopyIn_trans",
+        "leftReference_relSlitHomotopyIn",
+        "everyCollarSubordinateIn_of_leftClassIn",
+        "leftBase_project_mem_ball",
+        "parentLeaf_iff_everyCollarSubordinateIn_ball",
+        "everyCollarSubordinateIn_ball_iff_leftClassIn"
+      ],
+      "formalization/weighted/ParentWaveNativeWaveIn.lean": [
+        "NativeWaveIn.forget",
+        "NativeWaveIn.project_parentWave",
+        "exists_nativeWaveIn_ball",
+        "parentWave_ball_iff_exists_nativeWaveIn",
+        "nativeWidthIn_ball_eq_parent_width",
+        "exists_nativeWaveIn",
+        "nativeWidthIn_eq_parent_width"
+      ],
+      "formalization/weighted/ParentWaveSlitCompletion.lean": [
+        "boundary_ellipse",
+        "marking_gap_pos",
+        "circleCoordinates_mem",
+        "physicalCoordinates_mem",
+        "physical_circle_inverse",
+        "circle_physical_inverse"
+      ],
+      "formalization/weighted/ActualParentNative.lean": [
+        "physical_leftBase_in_disk",
+        "physical_parentWave_iff_exists_nativeWave",
+        "physicalNativeWidth_eq_physical",
+        "limiting_nativeWidth_eq_coefficient",
+        "limiting_nativeWidth_attained",
+        "physical_native_optimum_converges",
+        "canonical_physical_native_optimum_converges",
+        "physical_native_exponential_error",
+        "canonical_native_exponential_error"
       ]
     },
     "obligations": []
