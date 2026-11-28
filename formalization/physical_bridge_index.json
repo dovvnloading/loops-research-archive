@@ -5391,5 +5391,22 @@
     "obligations": [
       "MLC"
     ]
+  },
+  "critical-orbit-functional-20261128": {
+    "guide": "contributions/critical_orbit_functional_20261128/NOTE.md#critical-orbit-functional-20261128",
+    "theorems": {
+      "formalization/weighted/QuadraticRecurrentFingerprint.lean": [
+        "parameter_eq_of_common_core",
+        "parameter_eq_of_hasCommonCore",
+        "mandelbrot_isClosed",
+        "mandelbrot_norm_le_three",
+        "mandelbrot_isCompact",
+        "fiber_singleton_of_common_core",
+        "locallyConnectedAt_of_common_core"
+      ]
+    },
+    "obligations": [
+      "UNIVERSAL_PROTECTED_TOWER_CLOSURE"
+    ]
   }
 }
