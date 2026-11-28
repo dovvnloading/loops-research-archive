@@ -7,24 +7,152 @@ human_review: none
 
 <a id="critical-orbit-functional-20261128"></a>
 
-# An independent quadratic critical-orbit criterion
+# Unlabelled critical omega-limit sets separate quadratic parameters
+
+**Status: Lean source and MLC endpoint committed; CI validation pending.**
+An earlier finite sign-wall proposal was rejected (closed PR #283);
+a new draft was opened before the theorem source was added:
+[PR #284](https://github.com/dovvnloading/loops-research-archive/pull/284).
+The pre-formalization statement and classical pre-check are preserved in
+[CANDIDATE.md](CANDIDATE.md).
 
 ## Claim
 
-Work in progress. The standing open gate is `UNIVERSAL_PROTECTED_TOWER_CLOSURE`, conditional on which the archive proves `UPTCR_IMPLIES_MLC`. This draft is a claim on the obligation, not a completed theorem.
+Let `f_c(z)=z²+c` and `P_n(c)=f_c^n(0)`. The *actual* bounded
+critical-orbit locus is
+`M={c∈ℂ:∃ B∈ℝ,∀ n, |P_n(c)|≤B}`.
+For every `c∈M` define the **unlabelled recurrent critical footprint**
+`Ω(c)={z∈ℂ: z is a subsequential limit of P_n(c) along indices tending to ∞}`.
+
+**Quadratic fingerprint theorem:** For every `c,d∈M`,
+`Ω(c)=Ω(d)` implies `c=d`. The invariants are *sets*, not
+parametrized or matched critical orbits; no conjugacy or orbit-difference
+identity is assumed.
+
+**Pointwise MLC criterion:** Suppose `q:M→Y` is a continuous surjection
+onto a Hausdorff locally connected space with connected point fibers.
+If `Ω(d)=Ω(c)` for **every** `d` in the fiber `q⁻¹(q(c))`, then
+`q⁻¹(q(c))={c}`. Moreover, every neighborhood of `c` in the actual
+Mandelbrot set contains an open connected neighborhood of `c`.
+
+A weaker, asymmetric **common-core test** also suffices: each fiber pair
+`(c,d)` has a nonempty compact set `K=K_{c,d}⊆ℂ` for which
+`f_c(K)=K` and `f_d(K)⊆K`. No label preservation is required.
+The omega-fingerprint criterion proves this test by taking `K=Ω(c)`.
 
 ## Evidence
 
-Candidate, nearest classical theorem comparison and Lean proof will be added by successive commits. Existing mixed susceptibility and finite portrait sign separators have been excluded.
+### Mathematical argument
+
+1. **Actual omega-limit sets are nonempty and compact.** Boundedness
+   of `P_n(c)` gives a compact closed disk containing the orbit.
+   A convergent subsequence provides a cluster point. The full set of
+   such subsequential limits is closed (the cluster-point set of the
+   pushforward of `atTop`) and lies in the disk.
+
+2. **Crucial ONTO invariance, not merely forward invariance.**
+   If `z` is a subsequential limit along `n_k→∞`, continuity gives
+   `f_c(z)∈Ω(c)`. Conversely, consider the predecessor values
+   `P_{n_k-1}(c)`. They remain in the same compact disk, so along a
+   sub-subsequence they converge to some `w∈Ω(c)`. Continuity
+   gives `f_c(w)=z`. Hence `f_c(Ω(c))=Ω(c)`.
+
+3. **The compact-translation obstruction.** Suppose nonempty compact
+   `K` satisfies `f_c(K)=K` and `f_d(K)⊆K`. Every `z∈K`
+   has a preimage `w∈K` under `f_c`. Then
+   `f_d(w)=f_c(w)+(d-c)=z+(d-c)∈K`. Therefore
+   `K+(d-c)⊆K`. If `t=d-c≠0`, the continuous height
+   `h(z)=Re(z/t)` attains a maximum on `K`, while
+   `h(z+t)=h(z)+1`, a contradiction. Thus `c=d`.
+   This compares the common invariant **set**, not two critical-orbit
+   trajectories; no telescoping, transport, cohomological, susceptibility,
+   analytic metric, or orbit-secant identity is used.
+
+4. **Full actual-family rigidity.** If `Ω(c)=Ω(d)`, choose
+   `K=Ω(c)` in Step 3. Step 2 supplies `f_c(K)=K`
+   and `f_d(K)=K`. Thus `c=d`.
+
+5. **MLC endpoint.** The archive's `QuadraticEscape` proves that
+   `M` is closed. Its second-iterate escape estimate gives
+   `|c|≤3` for `c∈M`, so `M` is compact. Each fiber point
+   has the same footprint as `c`, hence Step 4 proves the fiber is
+   exactly `{c}`. The existing classical closed-monotone quotient
+   theorem then constructs the open connected neighborhoods.
+
+### Formalized statements
+
+[QuadraticRecurrentFingerprint.lean](../../formalization/weighted/QuadraticRecurrentFingerprint.lean):
+- `parameter_eq_of_common_core`
+- `parameter_eq_of_hasCommonCore`
+- `mandelbrot_isClosed`
+- `mandelbrot_norm_le_three`
+- `mandelbrot_isCompact`
+- `fiber_singleton_of_common_core`
+- `locallyConnectedAt_of_common_core`
+
+[QuadraticRecurrentOmega.lean](../../formalization/weighted/QuadraticRecurrentOmega.lean):
+- `criticalOmega_isClosed`, `criticalOmega_nonempty`,
+  `criticalOmega_isCompact`
+- `criticalOmega_forward`, `criticalOmega_predecessor`,
+  `criticalOmega_image_eq`
+- `parameter_eq_of_equal_criticalOmega`
+- `fiber_singleton_of_same_omega`
+- **`locallyConnectedAt_of_same_omega`** (actual MLC-relevant endpoint)
+
+Both modules are registered in the weighted Lake default targets,
+the physical bridge theorem index, and the source ledger.
+The full GitHub Actions build and transitive axiom audit (allowed:
+`propext`, `Classical.choice`, `Quot.sound`) are the validation
+standard. A committed theorem source is **not** counted as a completed
+Lean proof until those checks pass.
 
 ## Dependencies
 
-See `research/mlc_unified/mlc_closure_proposition.md` and the actual bounded-orbit locus in `formalization/weighted/QuadraticEscape.lean`.
+The standing archive hypothesis is
+`UNIVERSAL_PROTECTED_TOWER_CLOSURE`, the six-clause Universal
+Protected-Tower Compactness and Rigidity Proposition for every infinitely
+renormalizable quadratic. The recorded `UPTCR_IMPLIES_MLC` implication
+remains conditional on it. Our theorem gives an **independent,
+conditional** criterion and does not discharge the UPTCR gate.
+
+The only imported analytic result used by the new modules is the
+archive's existing verified `QuadraticEscape` compactness support;
+the closed-monotone quotient implication is the classical topology
+already proved in `QuadraticMonotoneFiberTopology`.
+
+Closest classical results screened *before* formalization:
+J. Milnor and W. Thurston, *On Iterated Maps of the Interval*, §13
+(real kneading monotonicity); D. Schleicher, *On Fibers and Local
+Connectivity of Mandelbrot and Multibrot Sets* (1999),
+https://arxiv.org/abs/math/9902155 (trivial fiber and local
+connectivity); F. Pakovich, *On polynomials sharing preimages of compact
+sets and related questions*, GAFA 18 (2008),
+https://arxiv.org/abs/math/0603452 (completely invariant compact
+sets, unlike the generally non-backward-invariant critical omega set).
+These do not directly state the unlabelled critical-omega fingerprint
+theorem. The compact translation argument and omega-limit properties
+are elementary classical supporting results; no universal literature
+priority is asserted. See [CANDIDATE.md](CANDIDATE.md).
 
 ## Boundary
 
-No new MLC result or novelty claim has yet been proved. Ledger status is unchanged.
+**MLC remains open.** The new criterion is conditional on the
+**additional** statement that the prescribed monotone quotient is
+constant on each relevant critical omega-limit footprint; it does not
+establish that for a canonical Mandelbrot combinatorial quotient or any
+previously unresolved infinitely renormalizable parameter. It does not
+construct or identify the abstract pinched-disk quotient and gives no
+uniform tower realization. The common compact-core obstruction by itself
+is elementary; the claim's genuinely quadratic content is the
+nonlabelled critical omega-limit formulation **with an explicit MLC
+implication**. If CI rejects a Lean statement, the theorem must be
+corrected rather than claimed proved. No ledger status changes.
 
 ## Attribution
 
-Historical dynamical framework of Fatou, Julia, Douady, Hubbard, Yoccoz, Thurston and Sullivan.
+Fatou, Julia, Douady, Hubbard, Yoccoz, Thurston and Sullivan provided
+the historical framework for quadratic complex dynamics. The archive's
+existing `QuadraticEscape` and `QuadraticMonotoneFiberTopology`
+supply supporting formal results. The proposed criterion, candidate
+screen, Lean development, and this research note were authored by
+OpenAI ChatGPT GPT-6 without human review.
