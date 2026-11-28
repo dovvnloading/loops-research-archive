@@ -196,5 +196,63 @@ theorem locallyConnectedAt_of_same_omega
   exact LoopsQuadraticMonotoneFiberTopology.connected_open_basis_of_singleton_fiber
     q hq hsurj hf c (fiber_singleton_of_same_omega q c hconstant)
 
+
+/-- Two different parameters cannot even forward-preserve the same
+actual critical recurrent footprint. Thus a specific recurrent point
+of c must be mapped OUTSIDE that footprint by the other quadratic. -/
+theorem exists_omega_exit_of_distinct
+    (c d : ℂ) (hc : c ∈ mandelbrot) (hne : c ≠ d) :
+    ∃ z ∈ criticalOmega c, quad d z ∉ criticalOmega c := by
+  by_contra hn
+  have hd : MapsTo (quad d) (criticalOmega c) (criticalOmega c) := by
+    intro z hz
+    by_contra hout
+    exact hn ⟨z, hz, hout⟩
+  exact hne (parameter_eq_of_common_core c d (criticalOmega c)
+    (criticalOmega_isCompact c hc) (criticalOmega_nonempty c hc)
+    (criticalOmega_image_eq c hc) hd)
+
+/-- A one-sided footprint condition, weaker than equality of two
+omega-limit sets: only the fixed set Omega(c) is tested under f_d. -/
+def PreservesOmegaOnFiber {Y : Type*} (q : mandelbrot → Y)
+    (c : mandelbrot) : Prop :=
+  ∀ d : mandelbrot, q d = q c →
+    MapsTo (quad (d : ℂ)) (criticalOmega (c : ℂ)) (criticalOmega (c : ℂ))
+
+/-- One-sided forward preservation of the base critical omega-limit set
+by all parameters in a fiber forces that fiber to be a singleton. -/
+theorem fiber_singleton_of_preserved_omega
+    {Y : Type*} (q : mandelbrot → Y)
+    (c : mandelbrot) (hpres : PreservesOmegaOnFiber q c) :
+    q ⁻¹' ({q c} : Set Y) = {c} := by
+  ext d
+  constructor
+  · intro hd
+    have hqd : q d = q c := hd
+    have heq : (c : ℂ) = (d : ℂ) :=
+      parameter_eq_of_common_core _ _ (criticalOmega (c : ℂ))
+        (criticalOmega_isCompact (c : ℂ) c.property)
+        (criticalOmega_nonempty (c : ℂ) c.property)
+        (criticalOmega_image_eq (c : ℂ) c.property)
+        (hpres d hqd)
+    exact Subtype.ext heq.symm
+  · intro hd
+    change d = c at hd
+    subst d
+    rfl
+
+/-- STRONGER MLC ENDPOINT: it is enough that each parameter in the
+explicit monotone fiber forward-preserves the base critical footprint.
+Equality of omega-limit sets of distinct orbits is NOT a hypothesis. -/
+theorem locallyConnectedAt_of_preserved_omega
+    {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyConnectedSpace Y]
+    (q : mandelbrot → Y) (hq : Continuous q) (hsurj : Function.Surjective q)
+    (hf : ∀ y : Y, IsPreconnected (q ⁻¹' {y}))
+    (c : mandelbrot) (hpres : PreservesOmegaOnFiber q c) :
+    ∀ U ∈ 𝓝 c, ∃ V : Set mandelbrot,
+      V ⊆ U ∧ IsOpen V ∧ c ∈ V ∧ IsConnected V := by
+  exact LoopsQuadraticMonotoneFiberTopology.connected_open_basis_of_singleton_fiber
+    q hq hsurj hf c (fiber_singleton_of_preserved_omega q c hpres)
+
 end
 end QuadraticRecurrentOmega
