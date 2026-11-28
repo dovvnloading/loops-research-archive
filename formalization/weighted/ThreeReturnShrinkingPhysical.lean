@@ -182,7 +182,7 @@ theorem physical_critical_strip {p : ℕ} (hp : 17 ≤ p) {c : ℝ}
     (hc : ActualTip p c) (B : ℝ) (hB : 0 < B) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ R : ℝ, criticalRadius c p < R →
       R < criticalRadius c p+ε →
-      ∀ y ∈ Icc (-B*(R-criticalRadius c p)) (B*(R-criticalRadius c p)),
+      ∀ y ∈ Icc (-(B*(R-criticalRadius c p))) (B*(R-criticalRadius c p)),
         horizontal y (criticalRadius c p) ∈ shrinkingSource c p R := by
   let r := criticalRadius c p
   have hr : 0 < r := radius_pos hp hc
@@ -202,10 +202,12 @@ theorem physical_critical_strip {p : ℕ} (hp : 17 ≤ p) {c : ℝ}
     have h := (le_div_iff₀ hB).mp hδ₁
     nlinarith only [h]
   have hsmall := (le_div_iff₀ hCB).mp hδ₂
-  let V : Set ℂ := (fun v : ℝ => horizontal v r) '' Icc (-B*δ) (B*δ)
+  let V : Set ℂ := (fun v : ℝ => horizontal v r) '' Icc (-(B*δ)) (B*δ)
   have hVconn : IsPreconnected V := by
-    apply isPreconnected_Icc.image
-    fun_prop
+    have hcont : Continuous (fun v : ℝ => horizontal v r) := by
+      unfold horizontal
+      fun_prop
+    exact isPreconnected_Icc.image _ hcont.continuousOn
   have hVr : (r : ℂ) ∈ V := ⟨0, ⟨by linarith, hh.le⟩, by simp [horizontal]⟩
   have hVsub : V ⊆ ((quadraticMap c)^[3*p]) ⁻¹' ball 0 R := by
     rintro _ ⟨y, hy, rfl⟩
@@ -222,7 +224,8 @@ theorem physical_critical_strip {p : ℕ} (hp : 17 ≤ p) {c : ℝ}
     have hbad' := mul_self_le_mul_self hRpos.le hbad
     have hpos := mul_pos hr hδ
     have he : R = r+δ := by dsimp [δ]; ring
-    nlinarith only [hmul, hmul', hb, hbad', hpos, he, sq_nonneg δ]
+    rw [he] at hbad'
+    nlinarith only [hmul, hmul', hb, hbad', hpos, sq_nonneg δ]
   have hrS := real_carrier_mem hp hc hR
   have hsub := hVconn.subset_connectedComponentIn hVr hVsub
   have heq : connectedComponentIn (((quadraticMap c)^[3*p]) ⁻¹' ball 0 R) (r : ℂ) =
@@ -256,13 +259,13 @@ theorem physical_shrinking_modulus_obstruction {p : ℕ} (hp : 17 ≤ p) {c : �
     intro y hy
     apply subset_closure
     apply hstrip R hR hnear y
-    simpa only [neg_mul] using hy
+    exact hy
   have hm := strip_curveModulus_lower hK hinside hr.le hR hh hs
   have hel := strip_extremalLength_upper hK hinside hr.le hR hh hs
   have h₁ : 2*(B*(R-r))/(R-r) = 2*B := by
-    field_simp [ne_of_gt (sub_pos.mpr hR)]
+    field_simp [ne_of_gt (sub_pos.mpr hR)] <;> ring
   have h₂ : (R-r)/(2*(B*(R-r))) = 1/(2*B) := by
-    field_simp [ne_of_gt (sub_pos.mpr hR), ne_of_gt hB]
+    field_simp [ne_of_gt (sub_pos.mpr hR), ne_of_gt hB] <;> ring
   rw [h₁] at hm
   rw [h₂] at hel
   exact ⟨hm, hel⟩

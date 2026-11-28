@@ -6004,6 +6004,11 @@
         "physical_vertical_norm_bound",
         "physical_critical_strip",
         "physical_shrinking_modulus_obstruction"
+      ],
+      "formalization/weighted/ThreeReturnShrinkingModel.lean": [
+        "model_four_squared_roots",
+        "model_circle_minimum",
+        "model_radial_expansion"
       ]
     },
     "obligations": []
