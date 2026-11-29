@@ -172,13 +172,13 @@
       "id": "C1cut",
       "ty": "(.path .cut)",
       "loc": "D.3 universal triple",
-      "expr": "C1 in S"
+      "expr": "C1 in S1"
     },
     {
       "id": "C2cut",
       "ty": "(.path .cut)",
       "loc": "D.3 universal triple",
-      "expr": "C2 in S"
+      "expr": "C2 in S2"
     },
     {
       "id": "rtC",
@@ -611,6 +611,60 @@
       "ty": ".scalar",
       "loc": "D.1 non-Galois proof",
       "expr": "2*dz/n * norm(Wcan) + constZ"
+    },
+    {
+      "id": "S1",
+      "ty": "(.surface .cut)",
+      "loc": "D.3 C1",
+      "expr": "base-cut surface for C1's initial component"
+    },
+    {
+      "id": "S2",
+      "ty": "(.surface .cut)",
+      "loc": "D.3 C2",
+      "expr": "base-cut surface for C2's initial component"
+    },
+    {
+      "id": "R1",
+      "ty": "(.compactFamily .cut)",
+      "loc": "D.3 C1",
+      "expr": "remaining archipelago in S1"
+    },
+    {
+      "id": "R2",
+      "ty": "(.compactFamily .cut)",
+      "loc": "D.3 C2",
+      "expr": "remaining archipelago in S2"
+    },
+    {
+      "id": "trimS",
+      "ty": "(.surface .cut)",
+      "loc": "D.1 Galois proof ∀ leaf",
+      "expr": "base-cut surface for trimmed leaf's initial component"
+    },
+    {
+      "id": "trimR",
+      "ty": "(.compactFamily .cut)",
+      "loc": "D.1 Galois proof ∀ leaf",
+      "expr": "remaining archipelago in trimS"
+    },
+    {
+      "id": "trimCut",
+      "ty": "(.path .cut)",
+      "loc": "D.1 Galois proof ∀ leaf",
+      "expr": "trimLeaf in trimS"
+    },
+    {
+      "id": "Fret",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "union of retained route fibers after buffer removal"
+    },
+    {
+      "id": "widthRet",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "width norm of Fret"
     }
   ],
   "sigs": [
@@ -771,7 +825,7 @@
           "status": "demand"
         }
       ],
-      "conclusion": "KL09 good-path definition for arbitrary retained leaf; source Ccut here ranges over trimmed leaf in its cut surface"
+      "conclusion": "KL09 good-path definition for arbitrary trimmed leaf in its own cut surface"
     },
     {
       "key": "little_rectangles",
@@ -2152,6 +2206,22 @@
         {
           "name": "bound",
           "ty": ".scalar"
+        },
+        {
+          "name": "originalF",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "widthRet",
+          "ty": ".scalar"
+        },
+        {
+          "name": "widthF",
+          "ty": ".scalar"
+        },
+        {
+          "name": "trimWidth",
+          "ty": ".scalar"
         }
       ],
       "hyps": [
@@ -2174,6 +2244,18 @@
             6,
             7,
             8
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "widthRet is the width of the union of retained route fibers; widthF≤trimWidth≤widthRet+loss",
+          "inds": [
+            0,
+            7,
+            10,
+            11,
+            12,
+            13
           ],
           "status": "demand"
         }
@@ -2509,18 +2591,18 @@
       "origin": "occ:537AA405009C55FE0B1B3DBE",
       "signature": "route_def_C1",
       "actual": [
-        "S",
-        "R",
+        "S1",
+        "R1",
         "C1cut"
       ],
       "hypActual": [
         [
-          "S",
-          "R"
+          "S1",
+          "R1"
         ],
         [
-          "S",
-          "R",
+          "S1",
+          "R1",
           "C1cut"
         ]
       ]
@@ -2530,18 +2612,18 @@
       "origin": "occ:537AA405009C55FE0B1B3DBE",
       "signature": "route_def_C2",
       "actual": [
-        "S",
-        "R",
+        "S2",
+        "R2",
         "C2cut"
       ],
       "hypActual": [
         [
-          "S",
-          "R"
+          "S2",
+          "R2"
         ],
         [
-          "S",
-          "R",
+          "S2",
+          "R2",
           "C2cut"
         ]
       ]
@@ -2551,19 +2633,19 @@
       "origin": "occ:808461F2B90A43B35EAB1FE2",
       "signature": "good_trim",
       "actual": [
-        "S",
-        "R",
-        "Ccut"
+        "trimS",
+        "trimR",
+        "trimCut"
       ],
       "hypActual": [
         [
-          "S",
-          "R"
+          "trimS",
+          "trimR"
         ],
         [
-          "S",
-          "R",
-          "Ccut"
+          "trimS",
+          "trimR",
+          "trimCut"
         ]
       ]
     },
@@ -3215,7 +3297,7 @@
       "origin": "prose:length_area",
       "signature": "length_area",
       "actual": [
-        "Ft",
+        "Fret",
         "rhoX",
         "rhoLength",
         "areaX",
@@ -3224,11 +3306,15 @@
         "d",
         "loss",
         "constD",
-        "boundD"
+        "boundD",
+        "F",
+        "widthRet",
+        "widthF",
+        "trimWidth"
       ],
       "hypActual": [
         [
-          "Ft",
+          "Fret",
           "rhoX",
           "rhoLength",
           "areaX",
@@ -3240,6 +3326,14 @@
           "d",
           "loss",
           "constD"
+        ],
+        [
+          "Fret",
+          "loss",
+          "F",
+          "widthRet",
+          "widthF",
+          "trimWidth"
         ]
       ]
     },

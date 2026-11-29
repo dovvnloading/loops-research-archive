@@ -15,7 +15,7 @@ inductive Section where
   deriving DecidableEq, Repr
 
 structure Span where
-  section : Section
+  owner : Section
   file : Nat
   first : Nat
   last : Nat
@@ -40,7 +40,7 @@ def spans : List Span := [
 
 def owners (s : Site) : List Section :=
   (spans.filter fun b => b.file == s.file &&
-    decide (b.first ≤ s.lo) && decide (s.hi ≤ b.last)).map (·.section)
+    decide (b.first ≤ s.lo) && decide (s.hi ≤ b.last)).map (·.owner)
 
 def sectionOccurrences (s : Section) : List Occurrence :=
   occurrences.filter fun o => (owners o.site).contains s
@@ -234,8 +234,8 @@ def wandererBinders : List Binder := [
   ⟨"C1", (.path .x), "D.3 universal triple", "first good path relative to A"⟩,
   ⟨"C2", (.path .x), "D.3 universal triple", "second good path relative to A"⟩,
   ⟨"Ccut", (.path .cut), "D.3 universal triple", "C in base-cut surface S"⟩,
-  ⟨"C1cut", (.path .cut), "D.3 universal triple", "C1 in S"⟩,
-  ⟨"C2cut", (.path .cut), "D.3 universal triple", "C2 in S"⟩,
+  ⟨"C1cut", (.path .cut), "D.3 universal triple", "C1 in S1"⟩,
+  ⟨"C2cut", (.path .cut), "D.3 universal triple", "C2 in S2"⟩,
   ⟨"rtC", (.route .x), "D.3", "KL route of C with its initial boundary component retained"⟩,
   ⟨"rtC1", (.route .x), "D.3", "KL route of C1 with its initial boundary component retained"⟩,
   ⟨"rtC2", (.route .x), "D.3", "KL route of C2 with its initial boundary component retained"⟩,
@@ -307,7 +307,16 @@ def wandererBinders : List Binder := [
   ⟨"dz", .nat, "D.1 non-Galois proof", "d*degree(h)"⟩,
   ⟨"widthFz", .scalar, "D.1 non-Galois proof", "norm of width of Fz"⟩,
   ⟨"constZ", .scalar, "D.1 non-Galois proof", "C(|χ(Y)|,|B|,D!)"⟩,
-  ⟨"boundZ", .scalar, "D.1 non-Galois proof", "2*dz/n * norm(Wcan) + constZ"⟩
+  ⟨"boundZ", .scalar, "D.1 non-Galois proof", "2*dz/n * norm(Wcan) + constZ"⟩,
+  ⟨"S1", (.surface .cut), "D.3 C1", "base-cut surface for C1's initial component"⟩,
+  ⟨"S2", (.surface .cut), "D.3 C2", "base-cut surface for C2's initial component"⟩,
+  ⟨"R1", (.compactFamily .cut), "D.3 C1", "remaining archipelago in S1"⟩,
+  ⟨"R2", (.compactFamily .cut), "D.3 C2", "remaining archipelago in S2"⟩,
+  ⟨"trimS", (.surface .cut), "D.1 Galois proof ∀ leaf", "base-cut surface for trimmed leaf's initial component"⟩,
+  ⟨"trimR", (.compactFamily .cut), "D.1 Galois proof ∀ leaf", "remaining archipelago in trimS"⟩,
+  ⟨"trimCut", (.path .cut), "D.1 Galois proof ∀ leaf", "trimLeaf in trimS"⟩,
+  ⟨"Fret", (.foliation .x), "D.1 Galois proof", "union of retained route fibers after buffer removal"⟩,
+  ⟨"widthRet", .scalar, "D.1 Galois proof", "width norm of Fret"⟩
 ]
 
 def wandererSignatures : List Signature := [
@@ -325,7 +334,7 @@ def wandererSignatures : List Signature := [
     "same formal route constructor at C2"⟩,
   ⟨"good_trim", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cut)⟩, ⟨"A_j", (.compactFamily .cut)⟩, ⟨"C", (.path .cut)⟩],
     [⟨"S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity", [0, 1], "adaptation required"⟩, ⟨"C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago", [0, 1, 2], "demand"⟩],
-    "KL09 good-path definition for arbitrary retained leaf; source Ccut here ranges over trimmed leaf in its cut surface"⟩,
+    "KL09 good-path definition for arbitrary trimmed leaf in its own cut surface"⟩,
   ⟨"little_rectangles", "cite:DED9A6F81117B70548D2AF87", [⟨"route", (.route .x)⟩, ⟨"family", (.foliation .x)⟩, ⟨"truncated", (.foliation .x)⟩, ⟨"k", .nat⟩, ⟨"Q", (.rectangle .xc)⟩, ⟨"Qtilde", (.rectangle .xc)⟩, ⟨"A", (.compactFamily .x)⟩],
     [⟨"same-route leaves parallel, disjoint, suitable rectangle and 1≤k≤route height", [0, 1, 3, 6], "demand"⟩, ⟨"two side buffers removed and surviving family determines nested little rectangle", [1, 2, 4, 5], "adaptation required"⟩],
     "KL09 §2.3, §2.6 and Lemma 2.11: Q_k and truncated Q_k"⟩,
@@ -383,8 +392,8 @@ def wandererSignatures : List Signature := [
   ⟨"area", "", [⟨"g0", (.map .xc .yc)⟩, ⟨"rectangles", (.rectangleFamily .xc)⟩, ⟨"ρX", (.metric .xc)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"m", .nat⟩, ⟨"area", .scalar⟩, ⟨"d", .nat⟩],
     [⟨"area formula on unbranched restriction; multiplicity bound ≤2d; canonical metric area equals norm of canonical WAD", [0, 1, 2, 3, 4, 6], "demand"⟩],
     "areaX ≤2d·norm(Wcan)"⟩,
-  ⟨"length_area", "", [⟨"F", (.foliation .x)⟩, ⟨"ρ", (.metric .xc)⟩, ⟨"length", .scalar⟩, ⟨"area", .scalar⟩, ⟨"n", .nat⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"d", .nat⟩, ⟨"loss", .scalar⟩, ⟨"C", .scalar⟩, ⟨"bound", .scalar⟩],
-    [⟨"metric is admissible on retained family after normalization; length and area bounds apply to same leaf family", [0, 1, 2, 3, 4], "demand"⟩, ⟨"width discarded ≤C; if n≥1 a 1/n² bound implies 1/n bound", [4, 5, 6, 7, 8], "demand"⟩],
+  ⟨"length_area", "", [⟨"F", (.foliation .x)⟩, ⟨"ρ", (.metric .xc)⟩, ⟨"length", .scalar⟩, ⟨"area", .scalar⟩, ⟨"n", .nat⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"d", .nat⟩, ⟨"loss", .scalar⟩, ⟨"C", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"originalF", (.foliation .x)⟩, ⟨"widthRet", .scalar⟩, ⟨"widthF", .scalar⟩, ⟨"trimWidth", .scalar⟩],
+    [⟨"metric is admissible on retained family after normalization; length and area bounds apply to same leaf family", [0, 1, 2, 3, 4], "demand"⟩, ⟨"width discarded ≤C; if n≥1 a 1/n² bound implies 1/n bound", [4, 5, 6, 7, 8], "demand"⟩, ⟨"widthRet is the width of the union of retained route fibers; widthF≤trimWidth≤widthRet+loss", [0, 7, 10, 11, 12, 13], "demand"⟩],
     "width of original F ≤2d/n·norm(Wcan)+C; actual length-area derivation is a demand"⟩,
   ⟨"lift_compacts", "", [⟨"h", (.map .z .x)⟩, ⟨"g", (.map .x .y)⟩, ⟨"gz", (.map .z .y)⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"Ahat", (.compactFamily .x)⟩, ⟨"Az", (.compactFamily .z)⟩, ⟨"Ahz", (.compactFamily .z)⟩],
     [⟨"gz=g∘h, branch values of gz in union B; component refinement of inverse images, selection preserved", [0, 1, 2, 3, 4, 5, 6, 7], "demand"⟩],
@@ -403,9 +412,9 @@ def wandererSignatures : List Signature := [
 def wandererCalls : List Call := [
   ⟨"qa_context", "occ:BA9E5AF2C41990FE249A7FB7", "qa_context", [], []⟩,
   ⟨"route_def_C", "occ:537AA405009C55FE0B1B3DBE", "route_def_C", ["S", "R", "Ccut"], [["S", "R"], ["S", "R", "Ccut"]]⟩,
-  ⟨"route_def_C1", "occ:537AA405009C55FE0B1B3DBE", "route_def_C1", ["S", "R", "C1cut"], [["S", "R"], ["S", "R", "C1cut"]]⟩,
-  ⟨"route_def_C2", "occ:537AA405009C55FE0B1B3DBE", "route_def_C2", ["S", "R", "C2cut"], [["S", "R"], ["S", "R", "C2cut"]]⟩,
-  ⟨"good_trim", "occ:808461F2B90A43B35EAB1FE2", "good_trim", ["S", "R", "Ccut"], [["S", "R"], ["S", "R", "Ccut"]]⟩,
+  ⟨"route_def_C1", "occ:537AA405009C55FE0B1B3DBE", "route_def_C1", ["S1", "R1", "C1cut"], [["S1", "R1"], ["S1", "R1", "C1cut"]]⟩,
+  ⟨"route_def_C2", "occ:537AA405009C55FE0B1B3DBE", "route_def_C2", ["S2", "R2", "C2cut"], [["S2", "R2"], ["S2", "R2", "C2cut"]]⟩,
+  ⟨"good_trim", "occ:808461F2B90A43B35EAB1FE2", "good_trim", ["trimS", "trimR", "trimCut"], [["trimS", "trimR"], ["trimS", "trimR", "trimCut"]]⟩,
   ⟨"little_rectangles", "occ:085B42F69F56264E37BDB8F1", "little_rectangles", ["p", "Fp", "FtP", "k", "Qp", "QtP", "A"], [["p", "Fp", "k", "A"], ["Fp", "FtP", "Qp", "QtP"]]⟩,
   ⟨"four_buffers", "occ:81A05C29BFB24C0E0D9FD994", "four_buffers", ["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4"], [["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ"], ["sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4"]]⟩,
   ⟨"work_backwards", "occ:3B8BF01C5ABC756D943CD048", "work_backwards", ["X", "A", "callC", "callC1", "callC2", "callRt", "callRt1", "callRt2", "k", "callDelta", "callRect"], [["X", "A", "callC", "callC1", "callC2"], ["callRt1", "callRt2"], ["callRt", "callRt1"], ["k", "callDelta", "callRect"], ["A", "callC1", "callC2", "callRt1", "k", "callRect"]]⟩,
@@ -425,7 +434,7 @@ def wandererCalls : List Call := [
   ⟨"same_orientation", "prose:same_orientation", "same_orientation", ["g0", "QtP", "QtQ", "sigma", "p", "q", "sigmaP"], [["g0", "QtP", "QtQ", "sigma", "p", "q", "sigmaP"]]⟩,
   ⟨"deck_count", "prose:deck_count", "deck_count", ["g", "Ah", "d", "p", "q", "rectUnion", "mult"], [["g", "Ah", "d", "p", "q", "rectUnion"], ["d", "rectUnion", "mult"]]⟩,
   ⟨"area", "prose:area", "area", ["g0", "rectUnion", "rhoX", "Wcan", "mult", "areaX", "d"], [["g0", "rectUnion", "rhoX", "Wcan", "mult", "d"]]⟩,
-  ⟨"length_area", "prose:length_area", "length_area", ["Ft", "rhoX", "rhoLength", "areaX", "n", "Wcan", "d", "loss", "constD", "boundD"], [["Ft", "rhoX", "rhoLength", "areaX", "n"], ["n", "Wcan", "d", "loss", "constD"]]⟩,
+  ⟨"length_area", "prose:length_area", "length_area", ["Fret", "rhoX", "rhoLength", "areaX", "n", "Wcan", "d", "loss", "constD", "boundD", "F", "widthRet", "widthF", "trimWidth"], [["Fret", "rhoX", "rhoLength", "areaX", "n"], ["n", "Wcan", "d", "loss", "constD"], ["Fret", "loss", "F", "widthRet", "widthF", "trimWidth"]]⟩,
   ⟨"lift_compacts", "prose:lift_compacts", "lift_compacts", ["h", "g", "gz", "B", "A", "Ah", "Az", "Ahz"], [["h", "g", "gz", "B", "A", "Ah", "Az", "Ahz"]]⟩,
   ⟨"lift_foliation", "prose:lift_foliation", "lift_foliation", ["h", "F", "Fz", "lift", "restriction", "Az", "Ahz", "n"], [["F", "Fz"], ["h", "F", "Fz", "lift", "restriction"], ["Fz", "Az", "Ahz", "n"]]⟩,
   ⟨"lift_degree_width", "prose:lift_degree_width", "lift_degree_width", ["h", "g", "gz", "m", "d", "dz", "Ah", "Ahz", "F", "Fz", "widthF", "widthFz"], [["h", "g", "gz", "m", "d", "dz", "Ah", "Ahz"], ["h", "m", "F", "Fz", "widthF", "widthFz"]]⟩,
@@ -476,7 +485,7 @@ theorem wanderer_atomic_total :
 
 theorem wanderer_table_typed :
     validPackage wandererPackage = true ∧
-    wandererBinders.length = 102 ∧ wandererCalls.length = 29 ∧
+    wandererBinders.length = 111 ∧ wandererCalls.length = 29 ∧
     wandererProse.length = 19 := by
   decide +kernel
 
@@ -488,6 +497,17 @@ theorem distinct_lift_and_restriction :
 
 def SectionMap (s : Section) (p : Package) : Prop :=
   ∀ o ∈ sectionOccurrences s, validAtomic p o = true
+
+/-- A checked section package combines actual manifest coverage with
+the finite call and substitution checks. Prose inventory is a source-audit
+input, not inferred from the absence of unassigned lexical references. -/
+def CheckedSection (s : Section) (p : Package) : Prop :=
+  SectionMap s p ∧ validPackage p = true ∧
+    p.atoms.map (·.id) = (sectionOccurrences s).map (·.id)
+
+theorem wanderers_checked_section : CheckedSection .wanderers wandererPackage := by
+  exact ⟨List.all_eq_true.mp wanderer_atomic_total.1,
+    wanderer_table_typed.1, wanderer_atomic_total.2⟩
 
 def FullAtomicMap (p : Section → Package) : Prop :=
   ∀ o ∈ occurrences, ∃ s, owners o.site = [s] ∧ validAtomic (p s) o = true
@@ -505,7 +525,7 @@ theorem section_owner (o : Occurrence) (ho : o ∈ occurrences) :
   | nil => simp [he] at h
   | cons s rest =>
     cases rest with
-    | nil => exact ⟨s, he⟩
+    | nil => exact ⟨s, rfl⟩
     | cons a tail => simp [he] at h
 
 /-- Actual-manifest assembly, with the D occurrence case discharged and
@@ -537,5 +557,31 @@ theorem assemble_atomic_map (p : Section → Package)
   | translation => exact htr o hin
   | cloning => exact hc o hin
   | wanderers => exact wanderer_section_map o hin
+
+/-- Assembly of the checked finite section tables, without asserting
+that the semantic source audit or remaining eight tables are finished. -/
+theorem assemble_checked_sections (p : Section → Package)
+    (hv : CheckedSection .value (p .value))
+    (ho : CheckedSection .optimism (p .optimism))
+    (hd : CheckedSection .dichotomy (p .dichotomy))
+    (ht : CheckedSection .tame (p .tame))
+    (hw : CheckedSection .wave (p .wave))
+    (hm : CheckedSection .markings (p .markings))
+    (htr : CheckedSection .translation (p .translation))
+    (hc : CheckedSection .cloning (p .cloning)) :
+    FullAtomicMap (withWanderers p) ∧
+      ∀ s, CheckedSection s (withWanderers p s) := by
+  refine ⟨assemble_atomic_map p hv.1 ho.1 hd.1 ht.1 hw.1 hm.1 htr.1 hc.1, ?_⟩
+  intro s
+  cases s with
+  | value => exact hv
+  | optimism => exact ho
+  | dichotomy => exact hd
+  | tame => exact ht
+  | wave => exact hw
+  | markings => exact hm
+  | translation => exact htr
+  | cloning => exact hc
+  | wanderers => exact wanderers_checked_section
 
 end KKLSectionBoundaryMap
