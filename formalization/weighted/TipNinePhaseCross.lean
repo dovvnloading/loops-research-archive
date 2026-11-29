@@ -714,6 +714,7 @@ theorem terminal_in_pulledInventory (L : CrossLengths c a) (hc : TipParameter c)
   obtain ⟨x,hx,he⟩ := hm.2
   exact ⟨x,K_subset_U c a (K_in_spine c a hc ha.1) hx,he⟩
 
+set_option maxHeartbeats 2000000 in
 theorem central_pulled_atom (L : CrossLengths c a) (hc : TipParameter c)
     (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
     connectedComponentIn (pulledInventory L) (0:ℂ)=planar (K c) := by
@@ -812,7 +813,7 @@ theorem quadrant_preconnected (L : CrossLengths c a) (g : Bool×Bool) :
     · rintro ⟨⟨x,y⟩,h,rfl⟩
       change (cart x y).re∈sideInterval g.1 L.r ∧
         (cart x y).im∈sideInterval g.2 L.s
-      simpa only [cart_re,cart_im] using h
+      exact ⟨by rw [cart_re]; exact h.1,by rw [cart_im]; exact h.2⟩
   rw [he]
   exact ((sideInterval_preconnected g.1 L.r).prod
     (sideInterval_preconnected g.2 L.s)).image _ hF.continuousOn
@@ -921,6 +922,8 @@ theorem endpoint_sectors_injective (L : CrossLengths c a) (hc : TipParameter c)
     Injective (fun g : Bool×Bool =>
       connectedComponentIn (box L \ cross L) (endpointGerm c g t)) := by
   intro g h he
+  change connectedComponentIn (box L \\ cross L) (endpointGerm c g t) =
+    connectedComponentIn (box L \\ cross L) (endpointGerm c h t) at he
   rw [quadrant_exact_component L g _ (endpoint_germ_sector L hc g t ht hs),
     quadrant_exact_component L h _ (endpoint_germ_sector L hc h t ht hs)] at he
   by_contra hn
@@ -953,7 +956,8 @@ theorem lifted_germs_different (hc : TipParameter c) (g : Bool×Bool) :
   rw [critical_landing] at h
   change (cart (signed g.1 (P c 18)) (signed g.2 0)).re=0 at h
   rw [cart_re] at h
-  cases g.1 <;> simp [signed] at h <;> linarith [k_pos hc]
+  rcases g with ⟨b,d⟩
+  cases b <;> simp [signed] at h <;> linarith [k_pos hc]
 
 theorem endpoint_landing_image (hc : TipParameter c) (g : Bool×Bool) :
     orbit (c:ℂ) 9 (endpointGerm c g 0)=(P c 18:ℂ) := by
@@ -1053,8 +1057,13 @@ theorem arbitrary_quotient_four_branch_bound
     intro hi
     have hcard := Fintype.card_le_of_injective k hi
     simpa using hcard
-  push_neg at hn
-  obtain ⟨i,j,he,hne⟩ := hn
+  have hpair : ∃ i j : Fin 5, k i=k j ∧ i≠j := by
+    by_contra hh
+    apply hn
+    intro i j he
+    by_contra hne
+    exact hh ⟨i,j,he,hne⟩
+  obtain ⟨i,j,he,hne⟩ := hpair
   let A : Set (cross L) := (Subtype.val : cross L→ℂ) ⁻¹' tailArm L (P c 18) (k i)
   have hA : IsPreconnected A := by
     apply IsInducing.subtypeVal.isPreconnected_image.mp
@@ -1087,7 +1096,361 @@ theorem complete_eight_flag_no_go
   let e : Fin 5→Fin 8 := fun i => ⟨i.val,by omega⟩
   obtain ⟨i,j,hne,hm⟩ := arbitrary_quotient_four_branch_bound L hc p v hp hs hf
     (g∘e) (fun i => hg (e i))
-  have hne' : e i≠e j := fun he => hne (Fin.ext (congrArg Fin.val he))
+  have hne' : e i≠e j := fun he => hne (Fin.ext (congrArg (fun k : Fin 8 => k.val) he))
+  exact h (e i) (e j) hne' hm
+
+
+
+/-! ## Physical transport of the two types of crosscut germs -/
+
+def stageRe (c : ℝ) (n : ℕ) (z : ℂ) : ℝ := (orbit (c:ℂ) n z).re
+
+theorem stageRe_continuous (c : ℝ) (n : ℕ) : Continuous (stageRe c n) :=
+  Complex.continuous_re.comp ((orbit_continuous n).comp
+    (continuous_const.prodMk continuous_id))
+
+def regularRegion (c : ℝ) : Set ℂ :=
+  {z | stageRe c 1 z < 0 ∧ 0 < stageRe c 2 z ∧
+    0 < stageRe c 3 z ∧ stageRe c 4 z < 0 ∧
+    0 < stageRe c 5 z ∧ stageRe c 6 z < 0 ∧
+    stageRe c 7 z < 0 ∧ 0 < stageRe c 8 z}
+
+theorem regularRegion_open (c : ℝ) : IsOpen (regularRegion c) := by
+  exact (isOpen_lt (stageRe_continuous c 1) continuous_const).inter
+    ((isOpen_lt continuous_const (stageRe_continuous c 2)).inter
+      ((isOpen_lt continuous_const (stageRe_continuous c 3)).inter
+        ((isOpen_lt (stageRe_continuous c 4) continuous_const).inter
+          ((isOpen_lt continuous_const (stageRe_continuous c 5)).inter
+            ((isOpen_lt (stageRe_continuous c 6) continuous_const).inter
+              ((isOpen_lt (stageRe_continuous c 7) continuous_const).inter
+                (isOpen_lt continuous_const (stageRe_continuous c 8)))))))
+
+theorem cross_in_regularRegion (L : CrossLengths c a) (hc : TipParameter c) :
+    cross L⊆regularRegion c := by
+  intro z hz
+  rw [←step_preimage_cross L] at hz
+  obtain ⟨x,hx,he⟩ := hz
+  have H (n : ℕ) : stageRe c (n+1) z=R c n x := by
+    unfold stageRe
+    rw [←orbit_shift]
+    change (orbit (c:ℂ) n (step c z)).re=_
+    rw [←he,complex_R,Complex.ofReal_re]
+  obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7⟩ := near_iterate_signs c x hc (firstTarget_near L hx)
+  exact ⟨by rw [H 0]; exact h0,by rw [H 1]; exact h1,by rw [H 2]; exact h2,
+    by rw [H 3]; exact h3,by rw [H 4]; exact h4,by rw [H 5]; exact h5,
+    by rw [H 6]; exact h6,by rw [H 7]; exact h7⟩
+
+def regularGain (c : ℝ) (z : ℂ) : ℝ :=
+  2^8 * (stageRe c 1 z * stageRe c 4 z) *
+    (stageRe c 6 z * stageRe c 7 z) *
+      stageRe c 2 z * stageRe c 3 z * stageRe c 5 z * stageRe c 8 z
+
+theorem regularGain_pos (c : ℝ) (z : ℂ) (hz : z∈regularRegion c) :
+    0 < regularGain c z := by
+  obtain ⟨h1,h2,h3,h4,h5,h6,h7,h8⟩ := hz
+  have h14 : 0 < stageRe c 1 z * stageRe c 4 z := mul_pos_of_neg_of_neg h1 h4
+  have h67 : 0 < stageRe c 6 z * stageRe c 7 z := mul_pos_of_neg_of_neg h6 h7
+  unfold regularGain
+  positivity
+
+theorem orbit_im_step (c : ℝ) (z : ℂ) (n : ℕ) :
+    (orbit (c:ℂ) (n+1) z).im =
+      2*stageRe c n z*(orbit (c:ℂ) n z).im := by
+  change (((orbit (c:ℂ) n z)^2)+(c:ℂ)).im=_
+  simp only [Complex.add_im,Complex.ofReal_im,add_zero,pow_two,Complex.mul_im,stageRe]
+  ring
+
+/-- The sign of the two coordinates of a source crosscut controls its
+actual ninth-iterate target side. The eight regular stages contribute
+a strictly positive gain, so only the critical quadratic step changes
+the sector multiplicity. -/
+theorem ninth_im_formula (c : ℝ) (z : ℂ) :
+    (orbit (c:ℂ) 9 z).im=regularGain c z*(2*z.re*z.im) := by
+  rw [orbit_im_step c z 8,orbit_im_step c z 7,orbit_im_step c z 6,
+    orbit_im_step c z 5,orbit_im_step c z 4,orbit_im_step c z 3,
+    orbit_im_step c z 2,orbit_im_step c z 1,orbit_im_step c z 0]
+  have h0 : stageRe c 0 z=z.re := rfl
+  have h00 : (orbit (c:ℂ) 0 z).im=z.im := rfl
+  rw [h0,h00]
+  unfold regularGain
+  ring
+
+theorem ninth_upper_side_iff (c : ℝ) (z : ℂ) (hz : z∈regularRegion c) :
+    0 < (orbit (c:ℂ) 9 z).im ↔ 0 < z.re*z.im := by
+  rw [ninth_im_formula]
+  have hp := regularGain_pos c z hz
+  constructor
+  · intro h
+    have h' := pos_of_mul_pos_right h hp.le
+    linarith only [show (2:ℝ)*z.re*z.im=2*(z.re*z.im) by ring,h']
+  · intro h
+    exact mul_pos hp (by nlinarith only [h])
+
+private theorem signed_continuous (b : Bool) : Continuous (signed b) := by
+  cases b
+  · exact continuous_id.neg
+  · exact continuous_id
+
+private theorem endpointGerm_continuous (c : ℝ) (g : Bool×Bool) :
+    Continuous (endpointGerm c g) :=
+  continuous_const.add (axis_continuous.comp (signed_continuous g.2))
+
+private theorem criticalGerm_continuous (g : Bool×Bool) : Continuous (criticalGerm g) :=
+  (Complex.continuous_ofReal.comp (signed_continuous g.1)).add
+    (axis_continuous.comp (signed_continuous g.2))
+
+private theorem small_tail_open (O : Set ℂ) (hO : IsOpen O)
+    (F : ℝ→ℂ) (hF : Continuous F) (h0 : F 0∈O) :
+    ∃ e : ℝ, 0 < e ∧ ∀ t : ℝ, 0 < t → t < e → F t∈O := by
+  obtain ⟨e,he,hsub⟩ := Metric.isOpen_iff.mp (hO.preimage hF) 0 h0
+  refine ⟨e,he,fun t ht hte => hsub ?_⟩
+  rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_pos ht]
+  exact hte
+
+private theorem signed_product_pos (b d : Bool) (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
+    0 < signed b x*signed d y ↔ b=d := by
+  have h := mul_pos hx hy
+  cases b <;> cases d <;> simp [signed,mul_neg,neg_mul,h,not_lt_of_ge h.le]
+
+/-- The original endpoint accesses have two distinct local lifts to
+the upper/lower target sides at the periodic endpoint. At the
+critical point the two lifts of each target side alternate in the
+four physical quadrants. Both assertions are polynomial-side
+identities, not an assumed orientation of a symbolic branch. -/
+theorem ninth_gate_side_transport (L : CrossLengths c a) (hc : TipParameter c)
+    (g : Bool×Bool) :
+    ∃ e : ℝ, 0 < e ∧ ∀ t : ℝ, 0 < t → t < e →
+      ((0 < (orbit (c:ℂ) 9 (endpointGerm c g t)).im ↔ g.1=g.2) ∧
+       (0 < (orbit (c:ℂ) 9 (criticalGerm g t)).im ↔ g.1=g.2)) := by
+  have h0E := cross_contains_terminal L hc (endpoint_landing hc g)
+  have h0C : criticalGerm g 0∈cross L := by rw [critical_landing]; exact zero_in_cross L
+  obtain ⟨e,he,hE⟩ := small_tail_open _ (regularRegion_open c)
+    _ (endpointGerm_continuous c g) (cross_in_regularRegion L hc h0E)
+  obtain ⟨d,hd,hC⟩ := small_tail_open _ (regularRegion_open c)
+    _ (criticalGerm_continuous g) (cross_in_regularRegion L hc h0C)
+  refine ⟨min e d,lt_min he hd,?_⟩
+  intro t ht htd
+  have hre := hE t ht (htd.trans_le (min_le_left _ _))
+  have hrc := hC t ht (htd.trans_le (min_le_right _ _))
+  constructor
+  · rw [ninth_upper_side_iff c _ hre]
+    change 0 < (cart (signed g.1 (P c 18)) (signed g.2 t)).re*
+      (cart (signed g.1 (P c 18)) (signed g.2 t)).im ↔ g.1=g.2
+    rw [cart_re,cart_im]
+    exact signed_product_pos _ _ _ _ (k_pos hc) ht
+  · rw [ninth_upper_side_iff c _ hrc]
+    change 0 < (cart (signed g.1 t) (signed g.2 t)).re*
+      (cart (signed g.1 t) (signed g.2 t)).im ↔ g.1=g.2
+    rw [cart_re,cart_im]
+    exact signed_product_pos _ _ _ _ ht ht
+
+def liftedGerm (c : ℝ) (g : Bool×(Bool×Bool)) : ℝ→ℂ :=
+  if g.1 then endpointGerm c g.2 else criticalGerm g.2
+
+theorem eight_lifted_germs_injective (L : CrossLengths c a) (hc : TipParameter c) :
+    Injective (liftedGerm c) := by
+  intro g h he
+  let t := min L.r L.s/2
+  have ht : 0 < t := by
+    dsimp [t]
+    have h := lt_min (by linarith [L.r_lo] : 0 < L.r)
+      (by linarith [L.s_lo] : 0 < L.s)
+    linarith
+  have hr : t < L.r := by dsimp [t]; linarith [min_le_left L.r L.s]
+  have hs : t < L.s := by dsimp [t]; linarith [min_le_right L.r L.s]
+  have H (u : Bool×(Bool×Bool)) : liftedGerm c u t∈quadrant L u.2 := by
+    rcases u with ⟨b,u⟩
+    cases b
+    · exact critical_germ_sector L u t ht hr hs
+    · exact endpoint_germ_sector L hc u t ht hs
+  have hq : g.2=h.2 := by
+    by_contra hn
+    have hm := H g
+    have hm' := H h
+    rw [congrFun he t] at hm
+    exact Set.disjoint_left.mp (distinct_quadrants L g.2 h.2 hn) hm hm'
+  rcases g with ⟨b,g⟩
+  rcases h with ⟨d,h⟩
+  change g=h at hq
+  subst h
+  cases b <;> cases d
+  · rfl
+  · exact (lifted_germs_different hc g he.symm).elim
+  · exact (lifted_germs_different hc g he).elim
+  · rfl
+
+theorem actual_eight_intrinsic_germs :
+    Injective (liftedGerm tip) ∧
+      Fintype.card (Bool×(Bool×Bool))=8 ∧
+      ∀ g : Bool×Bool, ∃ e : ℝ, 0 < e ∧
+        ∀ t : ℝ, 0 < t → t < e →
+          ((0 < (orbit (tip:ℂ) 9 (endpointGerm tip g t)).im ↔ g.1=g.2) ∧
+           (0 < (orbit (tip:ℂ) 9 (criticalGerm g t)).im ↔ g.1=g.2)) := by
+  exact ⟨eight_lifted_germs_injective actualLengths tip_parameter,by decide,
+    ninth_gate_side_transport actualLengths tip_parameter⟩
+
+/-! ## Enlarging a connected terminal fiber cannot increase cut capacity -/
+
+def radialPoint (i : Fin 4) (t : ℝ) : ℂ :=
+  ![(-t:ℂ),axis t,(t:ℂ),axis (-t)] i
+def radialCoord (i : Fin 4) (z : ℂ) : ℝ :=
+  ![-z.re,z.im,z.re,-z.im] i
+def radialCap (L : CrossLengths c a) (i : Fin 4) : ℝ :=
+  ![L.r,L.s,L.r,L.s] i
+
+theorem radialPoint_continuous (i : Fin 4) : Continuous (radialPoint i) := by
+  fin_cases i
+  · exact Complex.continuous_ofReal.comp continuous_id.neg
+  · exact axis_continuous
+  · exact Complex.continuous_ofReal
+  · exact axis_continuous.comp continuous_id.neg
+
+theorem radialCoord_continuous (i : Fin 4) : Continuous (radialCoord i) := by
+  fin_cases i
+  · exact Complex.continuous_re.neg
+  · exact Complex.continuous_im
+  · exact Complex.continuous_re
+  · exact Complex.continuous_im.neg
+
+theorem radial_coord_point (i : Fin 4) (t : ℝ) : radialCoord i (radialPoint i t)=t := by
+  fin_cases i <;> simp [radialCoord,radialPoint]
+
+theorem radial_coord_zero (i : Fin 4) : radialCoord i 0=0 := by
+  fin_cases i <;> simp [radialCoord]
+
+theorem radial_mem_cross (L : CrossLengths c a) (i : Fin 4) (t : ℝ)
+    (ht : t∈Icc 0 (radialCap L i)) : radialPoint i t∈cross L := by
+  fin_cases i
+  · exact Or.inl ⟨-t,⟨by have h := ht.2; change t≤L.r at h; linarith,
+      by have h := ht.1; linarith [L.r_lo]⟩,rfl⟩
+  · exact Or.inr ⟨t,⟨by have h := ht.1; linarith [L.s_lo],ht.2⟩,rfl⟩
+  · exact Or.inl ⟨t,⟨by have h := ht.1; linarith [L.r_lo],ht.2⟩,rfl⟩
+  · exact Or.inr ⟨-t,⟨by have h := ht.2; change t≤L.s at h; linarith,
+      by have h := ht.1; linarith [L.s_lo]⟩,rfl⟩
+
+theorem radial_point_unique (L : CrossLengths c a) (i : Fin 4) (z : ℂ)
+    (hz : z∈cross L) (hp : 0 < radialCoord i z) :
+    radialPoint i (radialCoord i z)=z := by
+  rcases hz with ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩ <;>
+    fin_cases i <;> simp [radialCoord,radialPoint] at hp ⊢
+
+theorem radial_cover_nonzero (L : CrossLengths c a) (z : ℂ)
+    (hz : z∈cross L) (hn : z≠0) :
+    ∃ i : Fin 4, ∃ t∈Ioc 0 (radialCap L i), radialPoint i t=z := by
+  rcases hz with ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩
+  · have hx0 : x≠0 := fun h => hn (by simp [h])
+    rcases lt_or_gt_of_ne hx0 with h | h
+    · exact ⟨0,-x,⟨by linarith,by change -x≤L.r; linarith [hx.1]⟩,by simp [radialPoint]⟩
+    · exact ⟨2,x,⟨h,hx.2⟩,rfl⟩
+  · have hx0 : x≠0 := fun h => hn (by simp [axis,h])
+    rcases lt_or_gt_of_ne hx0 with h | h
+    · exact ⟨3,-x,⟨by linarith,by change -x≤L.s; linarith [hx.1]⟩,by simp [radialPoint]⟩
+    · exact ⟨1,x,⟨h,hx.2⟩,rfl⟩
+
+private theorem five_into_four_collision (k : Fin 5→Fin 4) :
+    ∃ i j : Fin 5, i≠j ∧ k i=k j := by
+  classical
+  by_contra hn
+  have hi : Injective k := by
+    intro i j he
+    by_contra hne
+    exact hn ⟨i,j,hne,he⟩
+  have hc := Fintype.card_le_of_injective k hi
+  simpa using hc
+
+/-- A connected terminal fiber can grow, but on this exact cross its
+intersection with any radial arm is an initial interval. Thus its
+complement has at most four connected arm pieces. -/
+theorem connected_fiber_radial_bound
+    {Y : Type*} [TopologicalSpace Y] (L : CrossLengths c a)
+    (p : cross L→Y) (v : Y) (hp : Continuous p) (hs : Surjective p)
+    (hf : IsPreconnected (p ⁻¹' {v}))
+    (hzero : p ⟨0,zero_in_cross L⟩=v)
+    (g : Fin 5→Y) (hg : ∀ i, g i≠v) :
+    ∃ i j : Fin 5, i≠j ∧ g j∈connectedComponentIn ({v}ᶜ : Set Y) (g i) := by
+  classical
+  let F : Set (cross L) := p ⁻¹' {v}
+  let coord (i : Fin 4) : cross L→ℝ := fun z => radialCoord i z.val
+  let B (i : Fin 4) : Set ℝ := Ioc 0 (radialCap L i) \ (coord i '' F)
+  have hF (i : Fin 4) : IsPreconnected (coord i '' F) :=
+    hf.image _ ((radialCoord_continuous i).comp continuous_subtype_val).continuousOn
+  have h0 (i : Fin 4) : 0∈coord i '' F :=
+    ⟨⟨0,zero_in_cross L⟩,hzero,radial_coord_zero i⟩
+  have hB (i : Fin 4) : IsPreconnected (B i) := by
+    apply isPreconnected_iff_ordConnected.2
+    constructor
+    intro x hx y hy t ht
+    refine ⟨⟨hx.1.1.trans_le ht.1,ht.2.trans hy.1.2⟩,?_⟩
+    intro htF
+    exact hx.2 ((hF i).Icc_subset (h0 i) htF ⟨hx.1.1.le,ht.1⟩)
+  let A (i : Fin 4) : Set (cross L) :=
+    (Subtype.val : cross L→ℂ) ⁻¹' (radialPoint i '' B i)
+  have hsub (i : Fin 4) : radialPoint i '' B i⊆cross L := by
+    rintro _ ⟨t,ht,rfl⟩
+    exact radial_mem_cross L i t ⟨ht.1.1.le,ht.1.2⟩
+  have hA (i : Fin 4) : IsPreconnected (A i) := by
+    apply IsInducing.subtypeVal.isPreconnected_image.mp
+    have he : (Subtype.val : cross L→ℂ) '' A i=radialPoint i '' B i := by
+      apply Subset.antisymm (image_preimage_subset _ _)
+      intro z hz
+      exact ⟨⟨z,hsub i hz⟩,hz,rfl⟩
+    rw [he]
+    exact (hB i).image _ (radialPoint_continuous i).continuousOn
+  have hY (i : Fin 4) : p '' A i⊆({v}ᶜ : Set Y) := by
+    rintro _ ⟨z,hz,rfl⟩ he
+    obtain ⟨t,ht,htz⟩ := hz
+    apply ht.2
+    refine ⟨z,he,?_⟩
+    change radialCoord i z.val=t
+    rw [←htz,radial_coord_point]
+  have hcover (z : cross L) (hz : p z≠v) : ∃ i : Fin 4, z∈A i := by
+    have hn : z.val≠0 := by
+      intro he
+      have he' : z=⟨0,zero_in_cross L⟩ := Subtype.ext he
+      exact hz (he'.symm ▸ hzero)
+    obtain ⟨i,t,ht,htz⟩ := radial_cover_nonzero L z.val z.property hn
+    refine ⟨i,t,⟨ht,?_⟩,htz⟩
+    rintro ⟨w,hw,he⟩
+    have hpos : 0 < radialCoord i w.val := by
+      change radialCoord i w.val=t at he
+      rwa [he]
+    have hww : radialPoint i t=w.val := by
+      change radialCoord i w.val=t at he
+      rw [←he]
+      exact radial_point_unique L i w.val w.property hpos
+    have hwz : w=z := Subtype.ext (hww.symm.trans htz)
+    exact hz (hwz ▸ hw)
+  let x : Fin 5→cross L := fun i => Classical.choose (hs (g i))
+  have hx (i : Fin 5) : p (x i)=g i := Classical.choose_spec (hs (g i))
+  have hchoice (i : Fin 5) : ∃ k : Fin 4, x i∈A k :=
+    hcover (x i) (by rw [hx]; exact hg i)
+  let k : Fin 5→Fin 4 := fun i => Classical.choose (hchoice i)
+  have hk (i : Fin 5) : x i∈A (k i) := Classical.choose_spec (hchoice i)
+  obtain ⟨i,j,hne,he⟩ := five_into_four_collision k
+  have hi : g i∈p '' A (k i) := ⟨x i,hk i,hx i⟩
+  have hj : g j∈p '' A (k i) := ⟨x j,by rw [he]; exact hk j,hx j⟩
+  exact ⟨i,j,hne,((hA (k i)).image _ hp.continuousOn).subset_connectedComponentIn
+    hi (hY (k i)) hj⟩
+
+/-- A monotone quotient of the whole actual central ninth-preimage
+cannot retain all eight intrinsic gates as separate flags at the
+terminal atom, even if its connected fiber absorbs additional arms.
+No finite graph or candidate observation is chosen as a hypothesis. -/
+theorem actual_connected_fiber_eight_flag_no_go
+    {Y : Type*} [TopologicalSpace Y] (p : cross actualLengths→Y)
+    (v : Y) (hp : Continuous p) (hs : Surjective p)
+    (hf : IsPreconnected (p ⁻¹' {v}))
+    (hK : ∀ z : cross actualLengths, z.val∈planar (K tip) → p z=v)
+    (g : Fin 8→Y) (hg : ∀ i, g i≠v) :
+    ¬ ∀ i j : Fin 8, i≠j →
+      g j∉connectedComponentIn ({v}ᶜ : Set Y) (g i) := by
+  intro h
+  have h0 : p ⟨0,zero_in_cross actualLengths⟩=v :=
+    hK _ ⟨0,K_contains_zero tip tip_parameter,by simp⟩
+  let e : Fin 5→Fin 8 := fun i => ⟨i.val,by omega⟩
+  obtain ⟨i,j,hne,hm⟩ := connected_fiber_radial_bound actualLengths p v hp hs hf h0
+    (g∘e) (fun i => hg (e i))
+  have hne' : e i≠e j := fun he => hne (Fin.ext (congrArg (fun k : Fin 8 => k.val) he))
   exact h (e i) (e j) hne' hm
 
 
