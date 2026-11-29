@@ -68,8 +68,8 @@ theorem actual_ambient_escape_one :
     refine ⟨by decide,?_⟩
     have hc := parameter_coarse tip tip_parameter
     have hP : 1<P tip 2 := by
-      change 1<tip^2+tip
-      nlinarith [mul_nonneg (show 0≤ -tip-7/4 by linarith [hc.2])
+      simp [P,R,f]
+      nlinarith [hc.1,mul_nonneg (show 0≤ -tip-7/4 by linarith [hc.2])
         (show 0≤ -tip+7/4 by linarith [hc.2])]
     intro hm
     change -(-ambientAlpha) ≤ P tip 2 ∧ P tip 2 ≤ -ambientAlpha at hm
@@ -149,6 +149,21 @@ theorem actual_G_clock_not_rooted_shift :
     linarith [aTip_spec.1]
   · rw [six_image_U tip aTip tip_parameter aTip_spec]
     exact subset_union_left
+
+/-- Every proposed carrier of the complete physical nine-phase packet
+escapes the central internal G target. This obstruction is not tied
+to the chosen eighteenth-preimage enlargement. -/
+theorem actual_full_packet_escapes_internal_target (A : Set ℂ)
+    (hA : Complex.ofReal '' S tip aTip⊆A) :
+    ¬ A⊆Metric.ball (0:ℂ) (1/4) := by
+  have hc := parameter_coarse tip tip_parameter
+  have htip : (tip:ℂ)∈A := hA
+    ⟨tip,(core_endpoints_in_S tip aTip tip_parameter aTip_spec).1,rfl⟩
+  intro h
+  have hb := Metric.mem_ball.mp (h htip)
+  rw [dist_zero_right,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_neg (show tip<0 by linarith [hc.2])] at hb
+  linarith [hc.2]
 
 end
 end LoopsTipNativeScaleScope

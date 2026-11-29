@@ -6420,7 +6420,8 @@
         "actual_internal_half_decoration",
         "actual_ambient_half_decoration",
         "actual_positive_virtual_copy_exclusion",
-        "actual_G_clock_not_rooted_shift"
+        "actual_G_clock_not_rooted_shift",
+        "actual_full_packet_escapes_internal_target"
       ]
     }
   }
