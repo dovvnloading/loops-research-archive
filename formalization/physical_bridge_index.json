@@ -6180,7 +6180,9 @@
         "assemble_checked_sections",
         "wanderers_source_section",
         "every_section_strict",
-        "assemble_native_source_boundary_map"
+        "assemble_native_source_boundary_map",
+        "locked_wanderers_transcript_typed",
+        "wanderers_source_section_with_transcript"
       ]
     },
     "obligations": [

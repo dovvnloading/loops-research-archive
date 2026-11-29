@@ -34,9 +34,7 @@ Source: KKL, [arXiv:2606.27272v1, Appendix D](https://arxiv.org/html/2606.27272v
 and Kahn–Lyubich, [The quasi-additivity law in conformal geometry](https://annals.math.princeton.edu/wp-content/uploads/annals-v169-n2-p05.pdf)
 (KL09), §§2.2–2.6 and Proposition 3.1. Coordinates and resolved nodes are
 from the repository's locked `research/mlc_unified/kkl_wave_atomic_source_occurrence_manifest.json`.
-Raw locked TeX is not checked into this repository; the prose audit used
-the published v1 rendering, not an independent reconstruction of its TeX
-byte hashes.
+The raw locked TeX is not tracked in the Git tree. The independent lexical transcript in `wanderers_locked_lexical_manifest.json` was transcribed from the published v1 rendering; `verify_locked_wanderers.py` checks it against the actual TeX, using the three files in the generator's `.tmp_wave_audit` directory if present, or fetching the official versioned arXiv source archive. It verifies each SHA-256 before parsing and regenerates the full existing manifest entry by entry. The new checker is automatically run by the existing contribution-intake workflow; absence of source, an unclassified event, an extra or missing event, a formula mismatch, or an incorrect join to the Lean table fails the check. No workflow modification is required.
 
 The partition follows numbered headings, including recursive inputs:
 
@@ -101,7 +99,7 @@ give the actual-manifest case split. The stronger `assemble_native_source_bounda
 `check_section_map.py` compares the archive with the existing Lean
 manifest projection, checks the eight direct assignments, reconstructs
 the generated Lean tables from JSON, and runs the obligation show command.
-The Lean proof uses kernel reduction and elementary list reasoning.
+The additional lexical certificate partitions the active Appendix D event stream into 21 contiguous clauses, with digests of 603 word/math/reference events, exact expected formulae, and 232 scoped symbol-site/actual/type triples for the 83 printed math islands. The checker covers the complete stream (no unmatched tail), verifies the eight atom IDs and 19 prose origins in order, and reconstructs the `lockedWanderersTranscript` Lean list byte-for-byte. `locked_wanderers_transcript_typed` checks its links to the existing binder table by kernel reduction; `wanderers_source_section_with_transcript` combines this check and the section proof. The semantic interpretation of the finite grammar is authored, not inferred by natural-language understanding. Negative fixtures check rejection of omitted, added and changed words, references and formulae. The original 275 sites include implicit construction operands as well as printed expressions; the new stream distinguishes these from actual printed math islands. The Lean proof uses kernel reduction and elementary list reasoning.
 Compilation and contribution checks are run in repository CI because no
 working local checkout or Lean executable is available in this environment.
 
@@ -120,12 +118,7 @@ No open analytic ledger obligation is used as a proved premise.
 
 Do not promote the parent to proved. The proposed finite-map decomposition has exactly eight named open parts: `ValueSectionMap`, `OptimismSectionMap`, `DichotomySectionMap`, `TameSectionMap`, `WaveSectionMap`, `MarkingsSectionMap`, `TranslationSectionMap`, and `CloningSectionMap`. `wanderers_source_section` proves the ninth case outright, and `assemble_native_source_boundary_map` supplies the finite global source-boundary map from those eight parts. `every_section_strict` checks that each named section has fewer actual archived occurrences than the whole. Each remaining section must provide independently source-audited prose and symbol-use inventories and a checked package over its exact occurrences; an empty or self-generated inventory is not a semantic source audit. The checked finite table is a
 strict nonempty subset of the actual source occurrences and is reusable
-in the full source-map construction. A stronger semantic completeness
-theorem still needs independently certified prose and symbol inventories,
-elaboration of the geometric formula strings into actual propositions,
-and cross-section binding compatibility. The finite section theorem does include totality and type checking of the explicit symbol-use binding table; it does not establish that the raw TeX has no further omitted symbol uses. The source-audit input (including the reading-order symbol/expression inventory and TeX line-range anchors) is
-manual; the kernel does not prove that the author's prose inventory
-exhausts every possible implicit invocation. In particular US-05 is
+in the full source-map construction. The new fail-closed checker is intended to certify lexical source coverage and the links of each printed math island and prose clause to the finite table. Its source comparison must succeed in CI before asserting that the transcript matches the locked TeX. It does not prove semantic correctness of the authored finite grammar, infer unstated analytic arguments, elaborate geometric predicate strings into propositions, or establish cross-section binding compatibility. The source was unavailable to the local shell, so the full source comparison is not claimed to have run locally. In particular US-05 is
 the separate localized Wanderers call in §5 at not-all-good2.tex:498,
 not this Appendix D theorem or its internal Galois call, and remains
 open. No proof of MLC or of the Wanderers estimate is claimed. No

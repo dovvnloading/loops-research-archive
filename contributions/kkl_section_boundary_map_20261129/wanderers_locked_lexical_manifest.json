@@ -1,0 +1,1824 @@
+{
+  "schema": 1,
+  "source": "waves-with-Misha.tex",
+  "sourceSha256": "AD4C774806D9902AA54FA31C56AD6146D8034946F19CC5E9CEC3C51A3F94FDD5",
+  "firstLine": 2342,
+  "lastLine": 2410,
+  "transcript": "KKL arXiv:2606.27272v1 Appendix D published rendering, lexical transcription; independently compare exact source bytes",
+  "clauses": [
+    {
+      "name": "context",
+      "events": 43,
+      "sha256": "4145e474418e5e3a83a18a6fd8c84870547409863431b3e018eb7fb7167ee947",
+      "prose": [],
+      "atoms": [
+        "occ:BA9E5AF2C41990FE249A7FB7"
+      ],
+      "math": []
+    },
+    {
+      "name": "D1_inputs",
+      "events": 59,
+      "sha256": "967e9360e9fcb2879f57237278a774e0ef9f4fb8c2aed6abab9104ae2cceced6",
+      "prose": [
+        "prose:theorem_statement"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "X",
+          "bindings": [
+            {
+              "site": "D1.map:01",
+              "actual": "X",
+              "ty": "(.surface .x)"
+            }
+          ]
+        },
+        {
+          "formula": "Y",
+          "bindings": [
+            {
+              "site": "D1.map:02",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            }
+          ]
+        },
+        {
+          "formula": "g\\colon X\\to Y",
+          "bindings": [
+            {
+              "site": "D1.map:03",
+              "actual": "g",
+              "ty": "(.map .x .y)"
+            },
+            {
+              "site": "D1.map:01",
+              "actual": "X",
+              "ty": "(.surface .x)"
+            },
+            {
+              "site": "D1.map:02",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            }
+          ]
+        },
+        {
+          "formula": "D",
+          "bindings": [
+            {
+              "site": "D1.map:06",
+              "actual": "D",
+              "ty": ".nat"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{B}",
+          "bindings": [
+            {
+              "site": "D1.compacts:01",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            }
+          ]
+        },
+        {
+          "formula": "Y",
+          "bindings": [
+            {
+              "site": "D1.map:02",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            }
+          ]
+        },
+        {
+          "formula": "g",
+          "bindings": [
+            {
+              "site": "D1.map:03",
+              "actual": "g",
+              "ty": "(.map .x .y)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{A}",
+          "bindings": [
+            {
+              "site": "D1.compacts:06",
+              "actual": "A",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "g^{-1}(\\bigcup\\mathcal{B})",
+          "bindings": [
+            {
+              "site": "D1.compacts:07",
+              "actual": "preB",
+              "ty": "(.pointSet .x)"
+            },
+            {
+              "site": "D1.map:03",
+              "actual": "g",
+              "ty": "(.map .x .y)"
+            },
+            {
+              "site": "D1.compacts:03",
+              "actual": "unionB",
+              "ty": "(.pointSet .y)"
+            },
+            {
+              "site": "D1.compacts:01",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            }
+          ]
+        },
+        {
+          "formula": "\\hat{\\mathcal{A}}\\subset\\mathcal{A}",
+          "bindings": [
+            {
+              "site": "D1.compacts:10",
+              "actual": "Ah",
+              "ty": "(.compactFamily .x)"
+            },
+            {
+              "site": "D1.compacts:06",
+              "actual": "A",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "g\\colon\\bigcup\\hat{\\mathcal{A}}\\to\\bigcup\\mathcal{B}",
+          "bindings": [
+            {
+              "site": "D1.compacts:12",
+              "actual": "selectedMap",
+              "ty": "(.restrictedMap .x .y)"
+            },
+            {
+              "site": "D1.compacts:13",
+              "actual": "unionAh",
+              "ty": "(.pointSet .x)"
+            },
+            {
+              "site": "D1.compacts:10",
+              "actual": "Ah",
+              "ty": "(.compactFamily .x)"
+            },
+            {
+              "site": "D1.compacts:03",
+              "actual": "unionB",
+              "ty": "(.pointSet .y)"
+            },
+            {
+              "site": "D1.compacts:01",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            }
+          ]
+        },
+        {
+          "formula": "d",
+          "bindings": [
+            {
+              "site": "D1.compacts:17",
+              "actual": "d",
+              "ty": ".nat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "D1_leaves",
+      "events": 48,
+      "sha256": "8d18face05ce967bf75b0b9d2c4900e79b7bb290c4ffcc6494a3383a01eb0b54",
+      "prose": [
+        "prose:leaf_binders"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "D1.foliation:01",
+              "actual": "F",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "X",
+          "bindings": [
+            {
+              "site": "D1.foliation:02",
+              "actual": "X",
+              "ty": "(.surface .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "D1.foliation:01",
+              "actual": "F",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\hat{\\mathcal{A}}",
+          "bindings": [
+            {
+              "site": "D1.foliation:05",
+              "actual": "Ah",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{A}",
+          "bindings": [
+            {
+              "site": "D1.foliation:07",
+              "actual": "A",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "n-1",
+          "bindings": [
+            {
+              "site": "D1.foliation:08",
+              "actual": "minVisits",
+              "ty": ".nat"
+            },
+            {
+              "site": "D1.foliation:09",
+              "actual": "n",
+              "ty": ".nat"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{A}",
+          "bindings": [
+            {
+              "site": "D1.foliation:07",
+              "actual": "A",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\hat{\\mathcal{A}}",
+          "bindings": [
+            {
+              "site": "D1.foliation:05",
+              "actual": "Ah",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "D2_bound",
+      "events": 2,
+      "sha256": "985500e77e403ea015231bf103469156341372757efaf3e2c08561563ecf64d6",
+      "prose": [],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "\\left\\|\\mathcal{W}(\\mathcal{F})\\right\\|\\leq\\frac{2d}{n}\\left\\|W_{\\operatorname{can}}^{h+v}(Y\\setminus\\bigcup\\mathcal{B})\\right\\|+C(|\\chi(Y)|,|\\mathcal{B}|,D)",
+          "bindings": [
+            {
+              "site": "D2.inequality:01",
+              "actual": "widthF",
+              "ty": ".scalar"
+            },
+            {
+              "site": "D2.inequality:02",
+              "actual": "F",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "D2.inequality:03",
+              "actual": "twoD",
+              "ty": ".nat"
+            },
+            {
+              "site": "D2.inequality:04",
+              "actual": "d",
+              "ty": ".nat"
+            },
+            {
+              "site": "D2.inequality:05",
+              "actual": "n",
+              "ty": ".nat"
+            },
+            {
+              "site": "D2.inequality:06",
+              "actual": "wadNorm",
+              "ty": ".scalar"
+            },
+            {
+              "site": "D2.inequality:07",
+              "actual": "Wcan",
+              "ty": "(.wad .yc)"
+            },
+            {
+              "site": "D2.inequality:08",
+              "actual": "Yc",
+              "ty": "(.surface .yc)"
+            },
+            {
+              "site": "D2.inequality:09",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            },
+            {
+              "site": "D2.inequality:10",
+              "actual": "unionB",
+              "ty": "(.pointSet .y)"
+            },
+            {
+              "site": "D2.inequality:11",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            },
+            {
+              "site": "D2.inequality:12",
+              "actual": "errorFunction",
+              "ty": ".errorFunction"
+            },
+            {
+              "site": "D2.inequality:13",
+              "actual": "constD",
+              "ty": ".scalar"
+            },
+            {
+              "site": "D2.inequality:14",
+              "actual": "absChiY",
+              "ty": ".nat"
+            },
+            {
+              "site": "D2.inequality:15",
+              "actual": "chiY",
+              "ty": ".integer"
+            },
+            {
+              "site": "D2.inequality:09",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            },
+            {
+              "site": "D2.inequality:17",
+              "actual": "numB",
+              "ty": ".nat"
+            },
+            {
+              "site": "D2.inequality:11",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            },
+            {
+              "site": "D2.inequality:19",
+              "actual": "D",
+              "ty": ".nat"
+            },
+            {
+              "site": "D2.inequality:20",
+              "actual": "boundD",
+              "ty": ".scalar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "route_reference",
+      "events": 30,
+      "sha256": "08a82ef154501d078e8171a2c856cba5aa473f50c1ef72844669ab9cf6e47063",
+      "prose": [
+        "prose:route_prefix"
+      ],
+      "atoms": [
+        "occ:537AA405009C55FE0B1B3DBE"
+      ],
+      "math": []
+    },
+    {
+      "name": "D3_statement",
+      "events": 19,
+      "sha256": "f75b340e6a3a58551000a96a85b25bdabb32ee2c7a38a97ecd54ba07922ef358",
+      "prose": [
+        "prose:work_backwards_statement"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "C",
+          "bindings": [
+            {
+              "site": "D3.paths:01",
+              "actual": "C",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "C_{1}",
+          "bindings": [
+            {
+              "site": "D3.paths:02",
+              "actual": "C1",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "C_{2}",
+          "bindings": [
+            {
+              "site": "D3.paths:03",
+              "actual": "C2",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "X",
+          "bindings": [
+            {
+              "site": "D3.paths:04",
+              "actual": "X",
+              "ty": "(.surface .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{A}",
+          "bindings": [
+            {
+              "site": "D3.paths:05",
+              "actual": "A",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\operatorname{rt}(C_{1})=\\operatorname{rt}(C_{2})",
+          "bindings": [
+            {
+              "site": "D3.routes:01",
+              "actual": "rtC1",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "D3.paths:02",
+              "actual": "C1",
+              "ty": "(.path .x)"
+            },
+            {
+              "site": "D3.routes:03",
+              "actual": "rtC2",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "D3.paths:03",
+              "actual": "C2",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "|\\operatorname{rt}(C)|=|\\operatorname{rt}(C_{1})|",
+          "bindings": [
+            {
+              "site": "D3.routes:05",
+              "actual": "rtC",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "D3.paths:01",
+              "actual": "C",
+              "ty": "(.path .x)"
+            },
+            {
+              "site": "D3.routes:01",
+              "actual": "rtC1",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "D3.paths:02",
+              "actual": "C1",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\delta_{k}(C)\\subset Q_{k}(C_{1},C_{2})",
+          "bindings": [
+            {
+              "site": "D3.routes:09",
+              "actual": "delta",
+              "ty": "(.path .xc)"
+            },
+            {
+              "site": "D3.routes:10",
+              "actual": "kLemma",
+              "ty": ".nat"
+            },
+            {
+              "site": "D3.paths:01",
+              "actual": "C",
+              "ty": "(.path .x)"
+            },
+            {
+              "site": "D3.routes:12",
+              "actual": "Q12",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "D3.routes:10",
+              "actual": "kLemma",
+              "ty": ".nat"
+            },
+            {
+              "site": "D3.paths:02",
+              "actual": "C1",
+              "ty": "(.path .x)"
+            },
+            {
+              "site": "D3.paths:03",
+              "actual": "C2",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\operatorname{rt}(C)=\\operatorname{rt}(C_{1})",
+          "bindings": [
+            {
+              "site": "D3.routes:05",
+              "actual": "rtC",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "D3.paths:01",
+              "actual": "C",
+              "ty": "(.path .x)"
+            },
+            {
+              "site": "D3.routes:01",
+              "actual": "rtC1",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "D3.paths:02",
+              "actual": "C1",
+              "ty": "(.path .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "trim",
+      "events": 59,
+      "sha256": "12afbccf6564f7d6048e9c85f457e4e7c2483163a71ae76659a7f11325df989b",
+      "prose": [
+        "prose:trim"
+      ],
+      "atoms": [
+        "occ:808461F2B90A43B35EAB1FE2"
+      ],
+      "math": [
+        {
+          "formula": "g",
+          "bindings": [
+            {
+              "site": "Galois.trim:01",
+              "actual": "g",
+              "ty": "(.map .x .y)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "Galois.trim:02",
+              "actual": "F",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "n",
+          "bindings": [
+            {
+              "site": "Galois.trim:05",
+              "actual": "n",
+              "ty": ".nat"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "Galois.trim:06",
+              "actual": "Ft",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "Galois.trim:02",
+              "actual": "F",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "route_partition",
+      "events": 51,
+      "sha256": "c7ef53814668daa7971b36edb61ad196775a7d3d98a45f95fb12e2675a12865f",
+      "prose": [
+        "prose:route_partition"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "Galois.fibers:03",
+              "actual": "Ft",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "p",
+          "bindings": [
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "Galois.fibers:03",
+              "actual": "Ft",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}_{p}",
+          "bindings": [
+            {
+              "site": "Galois.fibers:02",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}_{p}",
+          "bindings": [
+            {
+              "site": "Galois.fibers:02",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "Galois.fibers:03",
+              "actual": "Ft",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "buffers",
+      "events": 34,
+      "sha256": "dbd85e9555346ce2a888819cba70091500e1138aeec1a8fdae693f764162ac46",
+      "prose": [
+        "prose:buffer_loss"
+      ],
+      "atoms": [
+        "occ:085B42F69F56264E37BDB8F1"
+      ],
+      "math": [
+        {
+          "formula": "\\tilde{\\mathcal{F}}_{p}",
+          "bindings": [
+            {
+              "site": "Galois.fibers:10",
+              "actual": "FtP",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}_{p}",
+          "bindings": [
+            {
+              "site": "Galois.fibers:02",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\tilde{Q}_{k}(\\mathcal{F}_{p})",
+          "bindings": [
+            {
+              "site": "Galois.fibers:11",
+              "actual": "QtP",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.fibers:12",
+              "actual": "k",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.fibers:02",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "deck_overlap",
+      "events": 20,
+      "sha256": "e85438d385c10c4a3fb2a9f7212f947c5198fe766b289017a461bb46b3e076d1",
+      "prose": [
+        "prose:deck_overlap"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "p",
+          "bindings": [
+            {
+              "site": "Galois.overlap:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "q",
+          "bindings": [
+            {
+              "site": "Galois.overlap:02",
+              "actual": "q",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\sigma\\in\\Deck(X/Y)",
+          "bindings": [
+            {
+              "site": "Galois.overlap:03",
+              "actual": "sigma",
+              "ty": "(.map .x .x)"
+            },
+            {
+              "site": "Galois.overlap:04",
+              "actual": "deck",
+              "ty": "(.deckGroup .x .y)"
+            },
+            {
+              "site": "Galois.overlap:05",
+              "actual": "X",
+              "ty": "(.surface .x)"
+            },
+            {
+              "site": "Galois.overlap:06",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            }
+          ]
+        },
+        {
+          "formula": "\\sigma Q_{k}(\\mathcal{F}_{p})\\cap Q_{k}(\\mathcal{F}_{q})\\neq\\emptyset",
+          "bindings": [
+            {
+              "site": "Galois.overlap:07",
+              "actual": "sigmaQp",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.overlap:03",
+              "actual": "sigma",
+              "ty": "(.map .x .x)"
+            },
+            {
+              "site": "Galois.overlap:09",
+              "actual": "Qp",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.overlap:10",
+              "actual": "k",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.overlap:11",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.overlap:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "Galois.overlap:12",
+              "actual": "Qq",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.overlap:10",
+              "actual": "k",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.overlap:14",
+              "actual": "Fq",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.overlap:02",
+              "actual": "q",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "Galois.overlap:15",
+              "actual": "classSigma",
+              "ty": "(.pathClass .xc)"
+            },
+            {
+              "site": "Galois.overlap:16",
+              "actual": "classQ",
+              "ty": "(.pathClass .xc)"
+            }
+          ]
+        },
+        {
+          "formula": "X\\setminus\\bigcup\\mathcal{A}",
+          "bindings": [
+            {
+              "site": "Galois.overlap:17",
+              "actual": "Xc",
+              "ty": "(.surface .xc)"
+            },
+            {
+              "site": "Galois.overlap:05",
+              "actual": "X",
+              "ty": "(.surface .x)"
+            },
+            {
+              "site": "Galois.overlap:19",
+              "actual": "unionA",
+              "ty": "(.pointSet .x)"
+            },
+            {
+              "site": "Galois.overlap:20",
+              "actual": "A",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "choose_triple",
+      "events": 59,
+      "sha256": "c7943f9b2b2d81d309a36b726a0e09826e46dc5d86237ce1006f649b56173000",
+      "prose": [
+        "prose:choose_triple"
+      ],
+      "atoms": [
+        "occ:81A05C29BFB24C0E0D9FD994",
+        "occ:3B8BF01C5ABC756D943CD048"
+      ],
+      "math": [
+        {
+          "formula": "\\sigma\\mathcal{F}_{p}",
+          "bindings": [
+            {
+              "site": "Galois.buffers_and_call:01",
+              "actual": "sigmaFp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.buffers_and_call:02",
+              "actual": "sigma",
+              "ty": "(.map .x .x)"
+            },
+            {
+              "site": "Galois.buffers_and_call:03",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.buffers_and_call:23",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}_{q}",
+          "bindings": [
+            {
+              "site": "Galois.buffers_and_call:04",
+              "actual": "Fq",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.buffers_and_call:24",
+              "actual": "q",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "C",
+          "bindings": [
+            {
+              "site": "Galois.buffers_and_call:13",
+              "actual": "callC",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "C_{1}",
+          "bindings": [
+            {
+              "site": "Galois.buffers_and_call:14",
+              "actual": "callC1",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "C_{2}",
+          "bindings": [
+            {
+              "site": "Galois.buffers_and_call:15",
+              "actual": "callC2",
+              "ty": "(.path .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\sigma p=q",
+          "bindings": [
+            {
+              "site": "Galois.buffers_and_call:21",
+              "actual": "sigmaP",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "Galois.buffers_and_call:02",
+              "actual": "sigma",
+              "ty": "(.map .x .x)"
+            },
+            {
+              "site": "Galois.buffers_and_call:23",
+              "actual": "p",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "Galois.buffers_and_call:24",
+              "actual": "q",
+              "ty": "(.route .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inject_canonical",
+      "events": 21,
+      "sha256": "16ee0dcccf730c2116ff2c06f6ab6a0b30bc12c3bf711e92d1d35e8a5474766a",
+      "prose": [
+        "prose:inject_canonical"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "\\tilde{Q}_{k}(\\mathcal{F}_{p})",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:01",
+              "actual": "QtP",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.inject_length:02",
+              "actual": "k",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.inject_length:03",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "g",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:04",
+              "actual": "g0",
+              "ty": "(.map .xc .yc)"
+            }
+          ]
+        },
+        {
+          "formula": "Y\\setminus\\bigcup\\mathcal{B}",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:06",
+              "actual": "Yc",
+              "ty": "(.surface .yc)"
+            },
+            {
+              "site": "Galois.inject_length:07",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            },
+            {
+              "site": "D1.compacts:03",
+              "actual": "unionB",
+              "ty": "(.pointSet .y)"
+            },
+            {
+              "site": "Galois.inject_length:08",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "metric_length",
+      "events": 23,
+      "sha256": "cf211a608e44e81a0f7f1eb2b30d73d5c1d290c6b3a1a52a40cdaddd9e42b7f6",
+      "prose": [
+        "prose:metric_length"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "Q_{k}(\\mathcal{F}_{p})",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:10",
+              "actual": "Qp",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.inject_length:02",
+              "actual": "k",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.inject_length:03",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\tilde{\\mathcal{F}}_{p}",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:15",
+              "actual": "FtP",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.fibers:01",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        },
+        {
+          "formula": "n",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:17",
+              "actual": "n",
+              "ty": ".nat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "same_orientation",
+      "events": 29,
+      "sha256": "9ad81a3fea68f0dd3b78f05b99b6d99e9f7cc4ec984744803b861dbacff9f881",
+      "prose": [
+        "prose:same_orientation"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "\\tilde{Q}_{k}",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:01",
+              "actual": "QtP",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.inject_length:19",
+              "actual": "QtQ",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.inject_length:02",
+              "actual": "k",
+              "ty": ".nat"
+            }
+          ]
+        },
+        {
+          "formula": "g",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:04",
+              "actual": "g0",
+              "ty": "(.map .xc .yc)"
+            }
+          ]
+        },
+        {
+          "formula": "\\sigma",
+          "bindings": [
+            {
+              "site": "Galois.inject_length:22",
+              "actual": "sigma",
+              "ty": "(.map .x .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "deck_count",
+      "events": 37,
+      "sha256": "123e5f32c02761eec8a78bf72b2a9aa944274226ad14714caa10593d73082aa2",
+      "prose": [
+        "prose:deck_count"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "d",
+          "bindings": [
+            {
+              "site": "Galois.count_area:02",
+              "actual": "d",
+              "ty": ".nat"
+            }
+          ]
+        },
+        {
+          "formula": "\\mathcal{F}",
+          "bindings": [
+            {
+              "site": "Galois.count_area:03",
+              "actual": "Ft",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\hat{\\mathcal{A}}",
+          "bindings": [
+            {
+              "site": "Galois.count_area:04",
+              "actual": "Ah",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "g",
+          "bindings": [
+            {
+              "site": "Galois.count_area:05",
+              "actual": "g0",
+              "ty": "(.map .xc .yc)"
+            }
+          ]
+        },
+        {
+          "formula": "2d",
+          "bindings": [
+            {
+              "site": "Galois.count_area:06",
+              "actual": "twoD",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.count_area:02",
+              "actual": "d",
+              "ty": ".nat"
+            }
+          ]
+        },
+        {
+          "formula": "\\bigcup_{p}\\tilde{Q}_{k}(\\mathcal{F}_{p})",
+          "bindings": [
+            {
+              "site": "Galois.count_area:08",
+              "actual": "rectSupport",
+              "ty": "(.pointSet .xc)"
+            },
+            {
+              "site": "Galois.count_area:09",
+              "actual": "rectUnion",
+              "ty": "(.rectangleFamily .xc)"
+            },
+            {
+              "site": "Galois.count_area:10",
+              "actual": "p",
+              "ty": "(.route .x)"
+            },
+            {
+              "site": "Galois.count_area:11",
+              "actual": "QtP",
+              "ty": "(.rectangle .xc)"
+            },
+            {
+              "site": "Galois.count_area:12",
+              "actual": "k",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.count_area:13",
+              "actual": "Fp",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "Galois.count_area:10",
+              "actual": "p",
+              "ty": "(.route .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area",
+      "events": 9,
+      "sha256": "c1e7a3b9bce8c050b974479514fa60091016e5b761eb80b5d1777ab75aa6a641",
+      "prose": [
+        "prose:area"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "2d\\left\\|W_{\\operatorname{can}}(Y\\setminus\\bigcup\\mathcal{B}\\right\\|",
+          "bindings": [
+            {
+              "site": "Galois.count_area:06",
+              "actual": "twoD",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.count_area:02",
+              "actual": "d",
+              "ty": ".nat"
+            },
+            {
+              "site": "Galois.count_area:18",
+              "actual": "wadAllNorm",
+              "ty": ".scalar"
+            },
+            {
+              "site": "Galois.count_area:19",
+              "actual": "WcanAll",
+              "ty": "(.wad .yc)"
+            },
+            {
+              "site": "Galois.count_area:20",
+              "actual": "Yc",
+              "ty": "(.surface .yc)"
+            },
+            {
+              "site": "Galois.count_area:21",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            },
+            {
+              "site": "D1.compacts:03",
+              "actual": "unionB",
+              "ty": "(.pointSet .y)"
+            },
+            {
+              "site": "Galois.count_area:22",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "length_area",
+      "events": 4,
+      "sha256": "3492205fd365e230ca384258b66a78380d8078a8fe2afb4b7f4cebedfb493c1b",
+      "prose": [
+        "prose:length_area"
+      ],
+      "atoms": [],
+      "math": []
+    },
+    {
+      "name": "lift_compacts",
+      "events": 34,
+      "sha256": "8aae3ee3291bd90fb8fca2abde0eae720d44c1aff955d5139b60c4ae91dbb0c1",
+      "prose": [
+        "prose:lift_compacts"
+      ],
+      "atoms": [
+        "occ:6C5E85B8826816D94488D11D"
+      ],
+      "math": [
+        {
+          "formula": "g",
+          "bindings": [
+            {
+              "site": "NonGalois.refinement:01",
+              "actual": "g",
+              "ty": "(.map .x .y)"
+            }
+          ]
+        },
+        {
+          "formula": "h\\colon\\breve{X}\\to X",
+          "bindings": [
+            {
+              "site": "NonGalois.refinement:02",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            },
+            {
+              "site": "NonGalois.refinement:03",
+              "actual": "Z",
+              "ty": "(.surface .z)"
+            },
+            {
+              "site": "NonGalois.refinement:04",
+              "actual": "X",
+              "ty": "(.surface .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\breve{g}:=g\\circ h",
+          "bindings": [
+            {
+              "site": "NonGalois.refinement:05",
+              "actual": "gz",
+              "ty": "(.map .z .y)"
+            },
+            {
+              "site": "NonGalois.refinement:01",
+              "actual": "g",
+              "ty": "(.map .x .y)"
+            },
+            {
+              "site": "NonGalois.refinement:02",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            }
+          ]
+        },
+        {
+          "formula": "D!",
+          "bindings": [
+            {
+              "site": "NonGalois.refinement:09",
+              "actual": "factD",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.refinement:10",
+              "actual": "D",
+              "ty": ".nat"
+            }
+          ]
+        },
+        {
+          "formula": "\\breve{A}=h^{-1}(A)",
+          "bindings": [
+            {
+              "site": "NonGalois.inverse_families:01",
+              "actual": "Az",
+              "ty": "(.compactFamily .z)"
+            },
+            {
+              "site": "NonGalois.refinement:02",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            },
+            {
+              "site": "NonGalois.inverse_families:03",
+              "actual": "A",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\breve{\\hat{A}}=h^{-1}\\hat{A}",
+          "bindings": [
+            {
+              "site": "NonGalois.inverse_families:04",
+              "actual": "Ahz",
+              "ty": "(.compactFamily .z)"
+            },
+            {
+              "site": "NonGalois.refinement:02",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            },
+            {
+              "site": "NonGalois.inverse_families:06",
+              "actual": "Ah",
+              "ty": "(.compactFamily .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lift_foliation",
+      "events": 2,
+      "sha256": "2aefc11e96961d7a633ad049eda82934372574f34890a2bef4cd5796615ea997",
+      "prose": [
+        "prose:lift_foliation"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "\\breve{\\mathcal{F}}=h^{-1}\\hat{\\mathcal{F}}",
+          "bindings": [
+            {
+              "site": "NonGalois.inverse_families:07",
+              "actual": "Fz",
+              "ty": "(.foliation .z)"
+            },
+            {
+              "site": "NonGalois.inverse_families:02",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            },
+            {
+              "site": "NonGalois.inverse_families:09",
+              "actual": "FhatPrinted",
+              "ty": "(.foliation .x)"
+            },
+            {
+              "site": "NonGalois.inverse_families:12",
+              "actual": "lift",
+              "ty": "(.parameterizedLift .z .x)"
+            },
+            {
+              "site": "NonGalois.inverse_families:13",
+              "actual": "restriction",
+              "ty": "(.geometricRestriction .z .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lift_degree_width",
+      "events": 10,
+      "sha256": "868b5df38e313cebfd2c2c71b6f3d54f789b7e4c879cfd62d2fce9dc552890d0",
+      "prose": [
+        "prose:lift_degree_width"
+      ],
+      "atoms": [],
+      "math": [
+        {
+          "formula": "W(\\breve{\\mathcal{F}})=(\\deg h)W(\\mathcal{F})",
+          "bindings": [
+            {
+              "site": "NonGalois.scale:01",
+              "actual": "widthFz",
+              "ty": ".scalar"
+            },
+            {
+              "site": "NonGalois.scale:02",
+              "actual": "Fz",
+              "ty": "(.foliation .z)"
+            },
+            {
+              "site": "NonGalois.scale:03",
+              "actual": "m",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.scale:04",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            },
+            {
+              "site": "NonGalois.scale:05",
+              "actual": "widthF",
+              "ty": ".scalar"
+            },
+            {
+              "site": "NonGalois.scale:06",
+              "actual": "F",
+              "ty": "(.foliation .x)"
+            }
+          ]
+        },
+        {
+          "formula": "\\breve{g}\\colon\\breve{\\hat{A}}\\to\\mathcal{B}",
+          "bindings": [
+            {
+              "site": "NonGalois.scale:07",
+              "actual": "selectedMapZ",
+              "ty": "(.restrictedMap .z .y)"
+            },
+            {
+              "site": "NonGalois.scale:16",
+              "actual": "gz",
+              "ty": "(.map .z .y)"
+            },
+            {
+              "site": "NonGalois.scale:08",
+              "actual": "Ahz",
+              "ty": "(.compactFamily .z)"
+            },
+            {
+              "site": "NonGalois.scale:09",
+              "actual": "unionAhz",
+              "ty": "(.pointSet .z)"
+            },
+            {
+              "site": "NonGalois.scale:10",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            },
+            {
+              "site": "NonGalois.scale:11",
+              "actual": "unionB",
+              "ty": "(.pointSet .y)"
+            }
+          ]
+        },
+        {
+          "formula": "d(\\deg h)",
+          "bindings": [
+            {
+              "site": "NonGalois.scale:12",
+              "actual": "dz",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.scale:13",
+              "actual": "d",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.scale:03",
+              "actual": "m",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.scale:04",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "divide",
+      "events": 10,
+      "sha256": "0888af779783e91f1ee756d7a61c8270f5dbe0c9eb0c7f562b2e923c8db556d0",
+      "prose": [
+        "prose:divide"
+      ],
+      "atoms": [
+        "occ:3041C913B2545087741E7814"
+      ],
+      "math": [
+        {
+          "formula": "\\breve{g}",
+          "bindings": [
+            {
+              "site": "NonGalois.refinement:05",
+              "actual": "gz",
+              "ty": "(.map .z .y)"
+            }
+          ]
+        },
+        {
+          "formula": "\\left\\|\\mathcal{W}(\\breve{\\mathcal{F}})\\right\\|\\leq\\frac{2d(\\deg h)}{n}\\left\\|W_{\\operatorname{can}}^{h+v}(Y\\setminus\\bigcup\\mathcal{B})\\right\\|+C(|\\chi(Y)|,|\\mathcal{B}|,D!)",
+          "bindings": [
+            {
+              "site": "NonGalois.inequality:01",
+              "actual": "widthFz",
+              "ty": ".scalar"
+            },
+            {
+              "site": "NonGalois.inequality:02",
+              "actual": "Fz",
+              "ty": "(.foliation .z)"
+            },
+            {
+              "site": "NonGalois.inequality:03",
+              "actual": "d",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.inequality:04",
+              "actual": "m",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.inequality:05",
+              "actual": "h",
+              "ty": "(.map .z .x)"
+            },
+            {
+              "site": "NonGalois.inequality:06",
+              "actual": "n",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.inequality:07",
+              "actual": "wadNorm",
+              "ty": ".scalar"
+            },
+            {
+              "site": "NonGalois.inequality:08",
+              "actual": "Wcan",
+              "ty": "(.wad .yc)"
+            },
+            {
+              "site": "NonGalois.inequality:09",
+              "actual": "Yc",
+              "ty": "(.surface .yc)"
+            },
+            {
+              "site": "NonGalois.inequality:10",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            },
+            {
+              "site": "NonGalois.inequality:11",
+              "actual": "unionB",
+              "ty": "(.pointSet .y)"
+            },
+            {
+              "site": "NonGalois.inequality:12",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            },
+            {
+              "site": "NonGalois.inequality:13",
+              "actual": "galoisErrorFunction",
+              "ty": ".errorFunction"
+            },
+            {
+              "site": "NonGalois.inequality:14",
+              "actual": "constZ",
+              "ty": ".scalar"
+            },
+            {
+              "site": "NonGalois.inequality:15",
+              "actual": "absChiY",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.inequality:16",
+              "actual": "chiY",
+              "ty": ".integer"
+            },
+            {
+              "site": "NonGalois.inequality:10",
+              "actual": "Y",
+              "ty": "(.surface .y)"
+            },
+            {
+              "site": "NonGalois.inequality:18",
+              "actual": "numB",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.inequality:12",
+              "actual": "B",
+              "ty": "(.compactFamily .y)"
+            },
+            {
+              "site": "NonGalois.inequality:20",
+              "actual": "factD",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.inequality:21",
+              "actual": "D",
+              "ty": ".nat"
+            },
+            {
+              "site": "NonGalois.inequality:22",
+              "actual": "boundZ",
+              "ty": ".scalar"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
