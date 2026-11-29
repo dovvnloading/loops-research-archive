@@ -6175,5 +6175,42 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "h1-rooted-finite-factor-20261128": {
+    "guide": "contributions/h1_rooted_finite_factor_20261128/NOTE.md#h1-rooted-finite-factor-20261128",
+    "theorems": {
+      "formalization/weighted/NativeRootedFiniteFactor.lean": [
+        "liftWord_maps",
+        "liftWord_continuousOn",
+        "liftWord_append",
+        "cylinder_append_subset",
+        "cylinder_compact",
+        "cylinder_preconnected",
+        "prefix_cylinder_antitone",
+        "endFiber_preconnected",
+        "atom_nonempty",
+        "root_mem_finiteAtoms",
+        "finiteAtoms_inside",
+        "liftWord_mem_finiteAtoms",
+        "descendants_inside",
+        "nonroot_lift",
+        "physical_shift",
+        "physical_descendant_image",
+        "word_equality_descends",
+        "prefix_label_saturation_of_word",
+        "native_prefix_label_saturation",
+        "first_physical_prefix_conflict",
+        "missing_prefix_label_forces_conflict",
+        "native_every_end_contains_all_labels",
+        "native_single_end_clustering_forces_constant",
+        "native_nonconstant_factor_splits_every_end",
+        "native_finite_factor_constant",
+        "native_finite_vertex_route_dead",
+        "native_root_guard_finite_depth_budget"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
   }
 }
