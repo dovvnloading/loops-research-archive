@@ -6053,5 +6053,21 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "telescope-obstacle-synchronization-20261128": {
+    "guide": "contributions/telescope_obstacle_synchronization_20261128/NOTE.md#telescope-obstacle-synchronization-20261128",
+    "theorems": {
+      "formalization/weighted/TelescopeObstacleSynchronization.lean": [
+        "return_even",
+        "opposite_components_distinct",
+        "finite_packet_has_excess",
+        "no_finite_synchronized_packet",
+        "covered_packet_card_drop",
+        "cyclic_packet_has_excess"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
   }
 }
