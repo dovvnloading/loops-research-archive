@@ -753,21 +753,37 @@ private theorem component_image_bound_at {X Y : Type*}
   rw [hy,hJ] at h
   exact h
 
+private theorem orbit_re_continuous (c : ℝ) (n : ℕ) :
+    Continuous (fun z : ℂ => (orbit (c:ℂ) n z).re) :=
+  Complex.continuous_re.comp ((orbit_continuous n).comp
+    (continuous_const.prodMk continuous_id))
+
+private theorem pulled_zero_mem (L : CrossLengths c a) (hc : TipParameter c)
+    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
+    (0:ℂ)∈pulledInventory L :=
+  terminal_in_pulledInventory L hc ha ⟨0,K_contains_zero c hc,by simp⟩
+
+private theorem left_terminal_component (hc : TipParameter c)
+    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
+    connectedComponentIn (S c a) (P c 9)=K c := by
+  apply terminal_exact_component c a hc ha
+  exact ⟨le_rfl,le_trans (source_critical_bounds c hc).2.2.2.2.1.le (k_pos hc).le⟩
+
+private theorem orbit_component_bound (c : ℝ) (n : ℕ)
+    (W : Set ℂ) (V J : Set ℝ)
+    (hm : MapsTo (fun z : ℂ => (orbit (c:ℂ) n z).re) W V)
+    (hx : (0:ℂ)∈W) (hJ : connectedComponentIn V (P c n)=J) :
+    MapsTo (fun z : ℂ => (orbit (c:ℂ) n z).re)
+      (connectedComponentIn W (0:ℂ)) J :=
+  component_image_bound_at W V J _ (orbit_re_continuous c n)
+    hm 0 hx (P c n) (orbit_zero_re c n) hJ
+
 private theorem pulled_component_image_K (L : CrossLengths c a) (hc : TipParameter c)
     (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
     MapsTo (fun z : ℂ => (orbit (c:ℂ) 9 z).re)
-      (connectedComponentIn (pulledInventory L) (0:ℂ)) (K c) := by
-  have h0K : (0:ℂ)∈planar (K c) := ⟨0,K_contains_zero c hc,by simp⟩
-  have h0W : (0:ℂ)∈pulledInventory L := terminal_in_pulledInventory L hc ha h0K
-  have hF : Continuous (fun z : ℂ => (orbit (c:ℂ) 9 z).re) :=
-    Complex.continuous_re.comp ((orbit_continuous 9).comp
-      (continuous_const.prodMk continuous_id))
-  have hleft : P c 9∈K c :=
-    ⟨le_rfl,le_trans (source_critical_bounds c hc).2.2.2.2.1.le (k_pos hc).le⟩
-  exact component_image_bound_at (pulledInventory L) (S c a) (K c)
-    (fun z : ℂ => (orbit (c:ℂ) 9 z).re) hF (pulled_image_in_S L)
-    (0:ℂ) h0W (P c 9) (orbit_zero_re c 9)
-    (terminal_exact_component c a hc ha (P c 9) hleft)
+      (connectedComponentIn (pulledInventory L) (0:ℂ)) (K c) :=
+  orbit_component_bound c 9 (pulledInventory L) (S c a) (K c)
+    (pulled_image_in_S L) (pulled_zero_mem L hc ha) (left_terminal_component hc ha)
 
 theorem central_pulled_atom (L : CrossLengths c a) (hc : TipParameter c)
     (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
