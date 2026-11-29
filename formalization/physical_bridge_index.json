@@ -6175,5 +6175,22 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "kkl-nonlc-factorization-20261129": {
+    "guide": "contributions/kkl_nonlc_factorization_20261129/NOTE.md#kkl-nonlc-factorization-20261129",
+    "theorems": {
+      "formalization/weighted/KKLNonLCFiberLocalMaximality.lean": [
+        "admissible_iff_fiberwise",
+        "safe_block_union",
+        "every_maximal_contains_block",
+        "every_maximal_push_contains_model",
+        "arbitrary_maximal_orbit_contains_model",
+        "inner_saturation_of_maximal_orbit",
+        "no_proper_periodic_maximal_orbit"
+      ]
+    },
+    "obligations": [
+      "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
+    ]
   }
 }
