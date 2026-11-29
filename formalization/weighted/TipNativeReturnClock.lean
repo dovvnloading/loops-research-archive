@@ -335,27 +335,21 @@ theorem dividing_integer_bounds :
     10*(pointAfterAt grid 3 tipBracket aUpperBox).hi < grid := by
   decide +kernel
 
-set_option maxHeartbeats 1200000 in
-theorem dividing_fixed_point_exists (c : ℝ) (hc : c ∈ Icc tipLeft tipRight) :
-    ∃ a : ℝ, 3/32 < a ∧ a < 1/10 ∧ realOrbit c 3 a = a := by
-  have hl := scaled_iteration grid grid_positive 3 tipBracket aLowerBox c _
-    (tip_parameter_scaled c hc) a_lower_scaled
-  have hr := scaled_iteration grid grid_positive 3 tipBracket aUpperBox c _
-    (tip_parameter_scaled c hc) a_upper_scaled
-  have hli : 3*(grid : ℝ) < 32*((pointAfterAt grid 3 tipBracket aLowerBox).lo : ℝ) := by
-    exact_mod_cast dividing_integer_bounds.1
-  have hri : 10*((pointAfterAt grid 3 tipBracket aUpperBox).hi : ℝ) < (grid : ℝ) := by
-    exact_mod_cast dividing_integer_bounds.2
-  have hlo : (3/32:ℝ) < realOrbit c 3 (3/32) := by
-    apply (mul_lt_mul_iff_right₀ grid_real_positive).mp
-    linarith [hl.1]
-  have hhi : realOrbit c 3 (1/10) < (1/10:ℝ) := by
-    apply (mul_lt_mul_iff_right₀ grid_real_positive).mp
-    linarith [hr.2]
-  let F : ℝ → ℝ := fun x => x - realOrbit c 3 x
-  have hC : Continuous (fun x : ℝ => realOrbit c 3 x) :=
-    (realOrbit_continuous 3).comp (continuous_const.prodMk continuous_id)
-  have hF : Continuous F := continuous_id.sub hC
+private theorem lower_from_scaled (g l x : ℝ) (hg : 0 < g)
+    (h : l ≤ x*g) (h' : 3*g < 32*l) : 3/32 < x := by
+  apply (mul_lt_mul_iff_right₀ hg).mp
+  linarith only [h,h']
+
+private theorem upper_from_scaled (g u x : ℝ) (hg : 0 < g)
+    (h : x*g ≤ u) (h' : 10*u < g) : x < 1/10 := by
+  apply (mul_lt_mul_iff_right₀ hg).mp
+  linarith only [h,h']
+
+private theorem fixed_of_signs (G : ℝ → ℝ) (hG : Continuous G)
+    (hlo : (3/32:ℝ) < G (3/32)) (hhi : G (1/10) < 1/10) :
+    ∃ a : ℝ, 3/32 < a ∧ a < 1/10 ∧ G a = a := by
+  let F : ℝ → ℝ := fun x => x - G x
+  have hF : Continuous F := continuous_id.sub hG
   have hlF : F (3/32) < 0 := sub_neg.mpr hlo
   have hrF : 0 < F (1/10) := sub_pos.mpr hhi
   obtain ⟨a,ha,he⟩ := (intermediate_value_Icc
@@ -364,8 +358,27 @@ theorem dividing_fixed_point_exists (c : ℝ) (hc : c ∈ Icc tipLeft tipRight) 
   refine ⟨a,?_,?_,?_⟩
   · exact lt_of_le_of_ne ha.1 (fun h => (ne_of_lt hlF) (h ▸ he))
   · exact lt_of_le_of_ne ha.2 (fun h => (ne_of_gt hrF) (h ▸ he))
-  · change a-realOrbit c 3 a = 0 at he
-    linarith
+  · change a-G a = 0 at he
+    linarith only [he]
+
+theorem dividing_fixed_point_exists (c : ℝ) (hc : c ∈ Icc tipLeft tipRight) :
+    ∃ a : ℝ, 3/32 < a ∧ a < 1/10 ∧ realOrbit c 3 a = a := by
+  have hl : Scaled grid (pointAfterAt grid 3 tipBracket aLowerBox)
+      (realOrbit c 3 (3/32)) :=
+    scaled_iteration grid grid_positive 3 tipBracket aLowerBox c (3/32)
+      (tip_parameter_scaled c hc) a_lower_scaled
+  have hr : Scaled grid (pointAfterAt grid 3 tipBracket aUpperBox)
+      (realOrbit c 3 (1/10)) :=
+    scaled_iteration grid grid_positive 3 tipBracket aUpperBox c (1/10)
+      (tip_parameter_scaled c hc) a_upper_scaled
+  have hli : 3*(grid : ℝ) < 32*((pointAfterAt grid 3 tipBracket aLowerBox).lo : ℝ) := by
+    exact_mod_cast dividing_integer_bounds.1
+  have hri : 10*((pointAfterAt grid 3 tipBracket aUpperBox).hi : ℝ) < (grid : ℝ) := by
+    exact_mod_cast dividing_integer_bounds.2
+  exact fixed_of_signs (realOrbit c 3)
+    ((realOrbit_continuous 3).comp (continuous_const.prodMk continuous_id))
+    (lower_from_scaled _ _ _ grid_real_positive hl.1 hli)
+    (upper_from_scaled _ _ _ grid_real_positive hr.2 hri)
 
 /-- The physical planar spine and terminal packet are the exact
 sets named by the accepted source, not a chosen quotient. -/
@@ -533,7 +546,7 @@ theorem complete_terminal_domain_not_two_branch_list (c a : ℝ)
       ([(6,A,false),(6,B,true)] : List (ℕ × Set ℂ × Bool)) := by
   intro h
   have h0 := critical_zero_in_terminal c hc
-  simp only [List.mem_cons,List.mem_singleton] at h
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at h
   rcases h with h | h
   · have he : terminal c = A := congrArg (fun x : ℕ × Set ℂ × Bool => x.2.1) h
     exact Set.disjoint_left.mp (sixth_return_domain_excludes_terminal c a hc hb A hA)
