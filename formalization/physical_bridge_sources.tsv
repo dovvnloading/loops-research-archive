@@ -322,6 +322,7 @@ formalization/weighted/StationaryCompactContact.lean	METADATA
 formalization/weighted/StationaryCriticalRayPair.lean	METADATA
 formalization/weighted/StationaryDeckSeparator.lean	VARIABLE-EXIT
 formalization/weighted/StationaryDepthHSelection.lean	METADATA
+formalization/weighted/StationaryDisconnectedRootOnly.lean	METADATA
 formalization/weighted/StationaryEndpointCover.lean	VARIABLE-EXIT
 formalization/weighted/StationaryEndpointVisits.lean	VARIABLE-EXIT
 formalization/weighted/StationaryFiberDynamics.lean	METADATA
