@@ -1,4 +1,5 @@
 import Mathlib
+import QuadraticEscape
 
 /-!
 # Exact loss-of-scale obstruction for the two-step quadratic pullback
@@ -40,7 +41,7 @@ theorem two_ratios_recover_marks (a b A B : ℂ)
     records another. No differentiability, spectrum or contraction is used. -/
 theorem two_covers_recover_scale
     (c C d D a b A B p q P Q : ℂ)
-    (hc : c ≠ 0) (hC : C ≠ 0) (hd : d ≠ 0) (hD : D ≠ 0)
+    (hc : c ≠ 0) (hC : C ≠ 0) (_hd : d ≠ 0) (_hD : D ≠ 0)
     (ha : a ≠ 1) (hB : B ≠ 1) (hab : a ≠ b)
     (hb : c*b^2+1 = 0) (hb' : C*B^2+1 = 0)
     (hin : (c*a^2+1)*(C+1) = (C*A^2+1)*(c+1))
@@ -148,7 +149,7 @@ theorem two_step_recovers_first_even {m : ℕ} (hm : 3 ≤ m)
     (y.mark 3) (y.mark (2*m-1)) (Y.mark 3) (Y.mark (2*m-1))
     (z.mark 2) (z.mark (2*m-2)) (Z.mark 2) (Z.mark (2*m-2))
     (nc x) (nc X) (nc y) (nc Y) (h3 y) (hl Y) hab hb hB hin hp hq hP hQ hout
-  exact sub_right_inj.mp h
+  linear_combination h
 
 /-- No two-step descent through the renormalized even marking on any
     pair of input configurations with the same even ratios but distinct scale. -/
@@ -185,6 +186,60 @@ theorem rescaling_obstructs_descent {m : ℕ} (hm : 3 ≤ m)
     exact hn ((mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr ht))
   exact no_two_step_even_factor hm x y z X Y Z hxy hyz hXY hYZ hi hscale
 
+
+/-- The actual normalized critical orbit of any center of exact even period
+    is a fixed configuration of the cover relation. Distinctness of the
+    first 2*m iterates expresses exact period. -/
+theorem actual_center_fixed {m : ℕ} (hm : 3 ≤ m) (c : ℂ) (hc : c ≠ 0)
+    (hperiod : QuadraticEscape.orbit c (2*m) 0 = 0)
+    (hdistinct : ∀ {i j : ℕ}, i < 2*m → j < 2*m → i ≠ j →
+      QuadraticEscape.orbit c i 0 ≠ QuadraticEscape.orbit c j 0) :
+    ∃ x : Config m, (∀ i, x.mark i = QuadraticEscape.orbit c i 0 / c) ∧
+      Pullback x x := by
+  let x : Config m :=
+    { mark := fun i => QuadraticEscape.orbit c i 0 / c
+      zero_mark := by simp [QuadraticEscape.orbit]
+      one_mark := by simp [QuadraticEscape.orbit, hc]
+      closing_mark := by simp [hperiod]
+      distinct := by
+        intro i j hi hj hij he
+        apply hdistinct hi hj hij
+        field_simp [hc] at he
+        exact he }
+  have hcoef : x.mark 2-1 = c := by
+    change QuadraticEscape.orbit c 2 0 / c - 1 = c
+    simp only [QuadraticEscape.orbit, zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_add]
+    field_simp [hc] <;> ring
+  refine ⟨x, fun _ => rfl, ?_⟩
+  intro i hi
+  rw [hcoef]
+  change c*(QuadraticEscape.orbit c i 0 / c)^2+1 =
+    ((QuadraticEscape.orbit c i 0)^2+c)/c
+  field_simp [hc] <;> ring
+
+/-- No local two-step factor can exist along a full interval of rescalings
+    of the even marks. The output would have to be constant on this path
+    if it were a function of the normalized retained marks alone. -/
+theorem no_local_even_descent {m : ℕ} (hm : 3 ≤ m)
+    (x y z : Config m) (hxy : Pullback x y) (hyz : Pullback y z)
+    (ε : ℝ) (hε : 0 < ε)
+    (hfactor : ∀ t : ℝ, |t-1| < ε → ∃ X Y Z : Config m,
+      (∀ j : ℕ, j < m → X.mark (2*j) = (t : ℂ)*x.mark (2*j)) ∧
+      Pullback X Y ∧ Pullback Y Z ∧ SameEven z Z) : False := by
+  let s : ℝ := 1+ε/2
+  have hsnon : 0 ≤ s-1 := by dsimp [s]; linarith
+  have hs : |s-1| < ε := by rw [abs_of_nonneg hsnon]; dsimp [s]; linarith
+  have ht : (s : ℂ) ≠ 1 := by
+    intro he
+    have hre : s = 1 := by simpa using congrArg Complex.re he
+    dsimp [s] at hre
+    linarith
+  obtain ⟨X, Y, Z, hsc, hXY, hYZ, ho⟩ := hfactor s hs
+  exact rescaling_obstructs_descent hm x y z X Y Z (s : ℂ) ht
+    hxy hyz hXY hYZ hsc ho
+
+#print axioms actual_center_fixed
+#print axioms no_local_even_descent
 #print axioms two_ratios_recover_marks
 #print axioms two_covers_recover_scale
 #print axioms two_step_recovers_first_even

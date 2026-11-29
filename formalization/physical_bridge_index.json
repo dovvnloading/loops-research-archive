@@ -6001,7 +6001,9 @@
         "two_covers_recover_scale",
         "two_step_recovers_first_even",
         "no_two_step_even_factor",
-        "rescaling_obstructs_descent"
+        "rescaling_obstructs_descent",
+        "actual_center_fixed",
+        "no_local_even_descent"
       ]
     },
     "obligations": [
