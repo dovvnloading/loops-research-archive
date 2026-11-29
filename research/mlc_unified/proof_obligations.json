@@ -1628,13 +1628,102 @@
     },
     {
       "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
-      "statement": "Prove conditional proof-used compatibility through H=b+2: every independently supplied depth-n proper restriction whose deep endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^n and carries its actual-component address w_n. This is a universal compatibility assertion only; it does not construct the restriction, its endpoint occurrence, or its host. Those existential clauses remain in the incoming-window anchor, so no occurrence is assumed circularly.",
+      "statement": "Conditional reduction in the original native stationary Kahn/KKL setting: for H=b+2, assume the missed-contact and disconnected-root-only classes at 1<=n<H and the terminal-depth complementary class at n=H. The proved strict-prefix COMPLEMENT reduction gives the complementary class at 1<=n<H. Together with the proved physical-root classes at 1<=n<H and n=H, the disjoint-case partitions (native_selection_from_complement and depth_H_from_complement) and depth split imply that every independently supplied depth-n proper restriction for 1<=n<=H whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^n and carries its actual-component address w_n=(L_0^1,...,L_0^n), with equality of the ordered actual connected subsets. The reduction alone is proved; the missed-contact and disconnected-root-only classes and the terminal-depth complementary class remain open. This is universal compatibility only; it does not construct the restriction, its endpoint occurrence, or its host. Those existential clauses remain in the incoming-window anchor, so no occurrence is assumed circularly.",
+      "status": "proved",
+      "dependencies": [
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT"
+      ],
+      "hypotheses": [
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
+      ],
+      "evidence": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#exact-case-decomposition"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT",
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected chain and w_n=(L_0^1,...,L_0^n) its actual-component addresses. For an independently supplied depth-n proper restriction with the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint at its specified deep inner ideal endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=n, M_0=I_n and M_n=P_n. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every 1<=n<H, for every such restriction with a not in J_n, J_k intersect D nonempty for every 0<=k<=n, and either T intersect D connected or J_n intersect Q_0 nonempty, the entire deep footprint is contained in the canonical Q_0-selected component L_0^n and the restriction carries the actual-component address w_n, with each entry equal to the whole canonical connected component at the corresponding positive depth.",
+      "status": "proved",
+      "dependencies": [
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
+        "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
+      ],
+      "evidence": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#induction-on-the-selected-physical-components"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected chain and w_n=(L_0^1,...,L_0^n) its actual-component addresses. For an independently supplied depth-n proper restriction with the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint at its specified deep inner ideal endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=n, M_0=I_n and M_n=P_n. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. Conditional reduction: for every 1<=n<H, assume the missed-contact class and the disconnected-root-only class. Together with the proved empty cutpoint-only class, the three disjoint classes exhaust the original COMPLEMENT class (strict_prefix_complement_from_kiwi). Thus for every such restriction with a in J_n, or J_k intersect D empty for some 0<=k<=n, or (T intersect D disconnected and J_n intersect Q_0 empty), the entire deep footprint is contained in the canonical Q_0-selected component L_0^n and the restriction carries the actual-component address w_n, with each entry equal to the whole canonical connected component at the corresponding positive depth. Only the reduction and the cutpoint-only class are proved; the missed-contact and disconnected-root-only classes remain open. Cutpoint records that also miss a contact remain in the missed-contact class.",
+      "status": "proved",
+      "dependencies": [
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_CUTPOINT_ONLY"
+      ],
+      "hypotheses": [
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+      ],
+      "evidence": "contributions/stationary_complement_singleton_20261129/NOTE.md#exact-disjoint-decomposition"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_CUTPOINT_ONLY",
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected chain and w_n=(L_0^1,...,L_0^n) its actual-component addresses. For an independently supplied depth-n proper restriction with the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint at its specified deep inner ideal endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=n, M_0=I_n and M_n=P_n. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every 1<=n<H, for every such restriction with J_k intersect D nonempty for every 0<=k<=n and a in J_n, the entire deep footprint is contained in the canonical Q_0-selected component L_0^n and the restriction carries the actual-component address w_n, with each entry equal to the whole canonical connected component at the corresponding positive depth. This class is empty: native_terminal_hsingle_from_kiwi proves a in J_n implies J_n={a}, and a not in D forces J_n intersect D empty, contradicting the all-contacts condition.",
+      "status": "proved",
+      "dependencies": [
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
+        "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
+      ],
+      "evidence": "contributions/stationary_complement_singleton_20261129/NOTE.md#exact-disjoint-decomposition"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected chain and w_n=(L_0^1,...,L_0^n) its actual-component addresses. For an independently supplied depth-n proper restriction with the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint at its specified deep inner ideal endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=n, M_0=I_n and M_n=P_n. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every 1<=n<H, prove that for every such restriction with J_k intersect D empty for some 0<=k<=n, the entire deep footprint is contained in the canonical Q_0-selected component L_0^n and the restriction carries the actual-component address w_n, with each entry equal to the whole canonical connected component at the corresponding positive depth.",
       "status": "open",
       "dependencies": [
         "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
         "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
       ],
-      "evidence": "kkl_stationary_n2_selected_predecessor_endpoint.md#7-minimal-gate-sufficient-certificate-and-endpoint-coherence"
+      "evidence": "contributions/stationary_complement_singleton_20261129/NOTE.md#exact-disjoint-decomposition"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY",
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected chain and w_n=(L_0^1,...,L_0^n) its actual-component addresses. For an independently supplied depth-n proper restriction with the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint at its specified deep inner ideal endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=n, M_0=I_n and M_n=P_n. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every 1<=n<H, prove that for every such restriction with J_k intersect D nonempty for every 0<=k<=n, a not in J_n, T intersect D disconnected, and J_n intersect Q_0 empty, the entire deep footprint is contained in the canonical Q_0-selected component L_0^n and the restriction carries the actual-component address w_n, with each entry equal to the whole canonical connected component at the corresponding positive depth.",
+      "status": "open",
+      "dependencies": [
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
+        "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
+      ],
+      "evidence": "contributions/stationary_complement_singleton_20261129/NOTE.md#exact-disjoint-decomposition"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
+      "statement": "Conditional reduction in the original native stationary Kahn/KKL setting at H=b+2: assume compatibility on the terminal-depth complementary class. Together with the proved terminal-depth physical-root class, the disjoint exhaustive partition (depth_H_from_complement) implies that for every independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary, the entire deep footprint J_0 is contained in the canonical Q_0-selected component L_0^H and the restriction carries the actual-component address w_H=(L_0^1,...,L_0^H), with each entry equal to the whole canonical connected component at the corresponding positive depth. The reduction alone is proved; the terminal-depth complementary class remains open. No restriction, endpoint occurrence, or Wave execution is constructed.",
+      "status": "proved",
+      "dependencies": [
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT"
+      ],
+      "hypotheses": [
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
+      ],
+      "evidence": "contributions/stationary_depth_h_20261129/NOTE.md#genuine-partition-at-the-terminal-clock"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT",
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected predecessor chain and w_H=(L_0^1,...,L_0^H) its ordered actual-component address. For an independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint of that endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=H, M_0=I_H and M_H=P_H. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every such restriction at n=H with a not in J_H, J_k intersect D nonempty for every 0<=k<=H, and either T intersect D connected or J_H intersect Q_0 nonempty, the entire deep footprint J_0 is contained in the canonical Q_0-selected component L_0^H and the restriction carries the actual-component address w_H=(L_0^1,...,L_0^H), with each entry equal to the whole canonical connected component at the corresponding positive depth.",
+      "status": "proved",
+      "dependencies": [
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
+        "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
+      ],
+      "evidence": "contributions/stationary_depth_h_20261129/NOTE.md#inclusive-specialization-not-a-new-general-induction"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT",
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected predecessor chain and w_H=(L_0^1,...,L_0^H) its ordered actual-component address. For an independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint of that endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=H, M_0=I_H and M_H=P_H. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every such restriction at n=H with a in J_H, or J_k intersect D empty for some 0<=k<=H, or (T intersect D disconnected and J_H intersect Q_0 empty), prove that the entire deep footprint J_0 is contained in the canonical Q_0-selected component L_0^H and the restriction carries the actual-component address w_H=(L_0^1,...,L_0^H), with each entry equal to the whole canonical connected component at the corresponding positive depth.",
+      "status": "open",
+      "dependencies": [
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
+        "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
+      ],
+      "evidence": "contributions/stationary_depth_h_20261129/NOTE.md#genuine-partition-at-the-terminal-clock"
     },
     {
       "id": "KKL_STATIONARY_LC_TERMINAL_SHEET_MCI",
@@ -1747,7 +1836,9 @@
         "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
         "KKL_STATIONARY_SELECTED_ALPHA_PREDECESSOR_CHAIN",
         "KKL_STATIONARY_SELECTED_ENDPOINT_CYCLE_AVOIDANCE",
-        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
       ],
       "evidence": "kkl_stationary_n2_selected_predecessor_endpoint.md#7-minimal-gate-sufficient-certificate-and-endpoint-coherence"
     },
@@ -1789,7 +1880,9 @@
       "dependencies": [
         "KKL_STATIONARY_MAXIMAL_ONE_SIDED_WINDOW_REDUCTION",
         "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
-        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT",
         "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE",
         "KKL_STATIONARY_LINE1598_TREE_DISJOINTNESS_REDUCTION"
       ],
@@ -3291,12 +3384,12 @@
     },
     {
       "id": "DIRECT_DECORATION_END_PRIME_END_COFINALITY",
-      "statement": "For every direct-decoration infinite address, construct the actual multisector Bottcher angular footprint with compatible inverse lifts and prove that the exterior traces of the nested puzzle cylinders form a fundamental chain cofinal at one external prime end, including endpoint addresses, so that its impression is exactly the nested end fiber. Protection against collars, obstacles, and enlargement is separate.",
+      "statement": "For every direct-decoration infinite address, construct the actual nested compact multisector Bottcher angular footprints with compatible inverse lifts, retaining all surviving sector tracks. Prove that the whole exterior traces of the nested puzzle cylinders form a fundamental chain cofinal at one external prime end exactly when the limiting footprint is a singleton and its angle is interior at every finite stage (the criterion in merged PRs #193 and #285). Outside that class, retain the separate surviving prime-end tracks and prove their ordinary or corresponding one-sided angular-height filter cofinality, without identifying distinct ideal points. Prove full impression equality with the nested end fiber for each surviving prime end, including endpoint addresses. Protection against collars, obstacles, and enlargement is separate. Counterexample to the former universal whole-trace clause: merged PR #156, NOTE.md Section 5, accepted by its independent referee (comment 7192034131), gives the actual first ambient q=2,n=1 real 3/9 Misiurewicz tip at the all-left address. Its depth-m footprint is [1/3-1/(6*4^m),1/3] union [2/3,2/3+1/(6*4^m)], with distinct limiting prime ends 1/3 and 2/3, both having impression {alpha}; both tracks are one-sided and the whole trace is not cofinal at any single prime end. The written repair in #156 is restricted to its source-realized native primitive-cycle class with K=J; the general realization and impression-identification obligation remains open.",
       "status": "open",
       "dependencies": [
         "DIRECT_DECORATION_PULLBACK_COMPACTIFICATION"
       ],
-      "evidence": "critical_chronology_and_retimed_telescope.md#152-prime-end-impression-equality"
+      "evidence": "research/independent_audits/decoration_end_cofinality_20261126/NOTE.md#5-exact-actual-quadratic-counterexample-and-complete-two-sector-formula"
     },
     {
       "id": "VIRTUAL_END_BLOWUP_REALIZATION",
@@ -4775,6 +4868,83 @@
         "CONDITIONAL_REDUCTION"
       ],
       "evidence": "dependency_audit.md#1-final-statement"
+    },
+    {
+      "id": "SCHLEICHER_RATIONAL_PARAMETER_RAY_LANDING",
+      "statement": "For f_c(z)=z^2+c and the angle map D(t)=2t mod 1 on R/Z, a parameter ray with periodic angle t lands at a parabolic parameter; the dynamical ray of angle t lands on its parabolic orbit and is a characteristic ray of that orbit. Conversely each parabolic parameter has two landing parameter rays with periodic angles, namely the characteristic angles of the parabolic orbit, counting the single ray at c=1/4 twice as angles 0 and 1. This angle class is fixed by D and belongs to the periodic case. A parameter ray with strictly preperiodic angle t (eventually periodic but not periodic under D) lands at a Misiurewicz parameter, and the dynamical ray of angle t lands at its critical value. Conversely each Misiurewicz parameter has a positive finite number of landing parameter rays with strictly preperiodic angles, exactly the angles of dynamical rays landing at its critical value.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#schleicher-rational-parameter-ray-landing"
+    },
+    {
+      "id": "MILNOR_RATIONAL_DYNAMICAL_RAY_LANDING",
+      "statement": "For a complex polynomial of degree d >= 2 with connected filled Julia set, a dynamical external ray at an angle periodic under multiplication by d lands at a repelling or parabolic periodic point. If its angle is rational but not periodic under multiplication by d, the ray lands at an eventually periodic point which is not periodic.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#milnor-rational-dynamical-ray-landing"
+    },
+    {
+      "id": "MILNOR_BOTTCHER_CONNECTED_POLYNOMIAL",
+      "statement": "Let f be a polynomial of degree d >= 2 and K its filled Julia set. If every finite critical point lies in K, then K and J=boundary(K) are connected, and C minus K admits a conformal isomorphism to the exterior of the closed unit disk conjugating f to w -> w^d. For monic f the Böttcher isomorphism can be normalized by phi(z)/z -> 1 at infinity. If a finite critical point lies outside K, K and J both have uncountably many components.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#milnor-bottcher-connected-polynomial"
+    },
+    {
+      "id": "DOUADY_HUBBARD_TUNING_EMBEDDING",
+      "statement": "For every nontrivial quadratic orbit portrait P (a realized portrait of valence at least two, or the zero portrait {{0}}), the Douady–Hubbard tuning correspondence c' -> P*c' embeds M continuously into M with image the small copy P*M. For P other than the zero portrait, P*(1/4) is the root of the P-wake; the zero portrait acts as identity on M. There is a unique composition operation on nontrivial orbit portraits with (P*Q)*c' = P*(Q*c') for every such P,Q and c' in M. The nontrivial portraits with this composition form a free monoid, with the zero portrait as its identity.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#douady-hubbard-tuning-embedding"
+    },
+    {
+      "id": "DOUADY_TUNING_BINARY_ANGLE_SUBSTITUTION",
+      "statement": "Let W be a hyperbolic component of the Mandelbrot set of period k whose root has two distinct external arguments theta_minus < theta_plus. Write their periodic binary expansions using k-bit blocks A and B, respectively. If a parameter ray at angle t lands at x in M, replace each binary digit of an expansion of t by A for 0 and B for 1; the resulting binary angle is an external argument of the parameter obtained by tuning x by W. At dyadic inputs either binary expansion can be used.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#douady-tuning-binary-angle-substitution"
+    },
+    {
+      "id": "MILNOR_ORBIT_PORTRAIT_WAKE",
+      "statement": "Suppose some quadratic polynomial f_c0 has a periodic orbit with realized orbit portrait P of valence at least two. Let theta_minus and theta_plus be the angles bounding its characteristic critical-value sector, ordered in (0,1). The corresponding parameter rays land at one parameter r_P and together with r_P separate the plane into two open components; there is a wake W_P among these such that f_c has a repelling orbit of portrait P exactly for c in W_P, and a parabolic orbit of portrait P exactly for c=r_P.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#milnor-orbit-portrait-wake"
+    },
+    {
+      "id": "CURGUS_MASCIONI_ROOT_MULTISET_CONTINUITY",
+      "statement": "Fix an integer n >= 1. On monic complex polynomials of degree n use the maximum of the absolute differences of corresponding coefficients as distance. On multisets of n complex numbers use the minimum, over permutations of enumerations with multiplicities, of the maximum paired absolute distance. The map assigning to each polynomial its root multiset, counting multiplicity, is a homeomorphism between these metric spaces.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#curgus-mascioni-root-multiset-continuity"
+    },
+    {
+      "id": "MUNKRES_TYCHONOFF_PRODUCT_COMPACTNESS",
+      "statement": "For any family of compact topological spaces, their Cartesian product equipped with the product topology is compact.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#munkres-tychonoff-product-compactness"
+    },
+    {
+      "id": "RUDIN_ARZELA_ASCOLI",
+      "statement": "Let K be a compact metric space and (f_n) a pointwise bounded, equicontinuous sequence of complex-valued continuous functions on K. Then the sequence is uniformly bounded and has a subsequence converging uniformly on K.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#rudin-arzela-ascoli"
+    },
+    {
+      "id": "RUDIN_HOLOMORPHIC_LOCALLY_UNIFORM_LIMIT",
+      "statement": "Let Omega be open in C and let f_n be holomorphic on Omega. If f_n converges to f uniformly on each compact subset of Omega, then f is holomorphic on Omega and f_n' converges to f' uniformly on each compact subset of Omega.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#rudin-holomorphic-locally-uniform-limit"
+    },
+    {
+      "id": "RUDIN_HOLOMORPHIC_OPEN_MAPPING",
+      "statement": "Let Omega be an open connected subset of C, f holomorphic and nonconstant there, z0 in Omega, w0=f(z0), and m the order of vanishing of f-w0 at z0. There exist an open neighborhood V of z0 contained in Omega, a radius r>0 and a holomorphic bijection phi from V onto the disk of radius r centered at 0, with derivative nowhere zero on V, such that f(z)=w0+phi(z)^m throughout V. In particular phi(z0)=0; f maps V minus {z0} exactly m-to-one onto the punctured disk of radius r^m centered at w0. The image f(Omega) is open (and f is an open map).",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#rudin-holomorphic-open-mapping"
     }
   ]
 }

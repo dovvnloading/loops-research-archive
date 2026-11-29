@@ -6100,6 +6100,82 @@
       "H4_RIGIDITY"
     ]
   },
+  "stationary-proof-used-parent-induction-20261129": {
+    "guide": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#stationary-proof-used-parent-induction-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryProperParentSelection.lean": [
+        "proper_tail_covariance",
+        "proper_path_tail_data",
+        "central_parent_induction",
+        "physical_root_case_selection",
+        "direct_Q_parent_case",
+        "actual_parent_word",
+        "parent_selection_partition",
+        "native_selection_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
+    ]
+  },
+  "stationary-depth-h-20261129": {
+    "guide": "contributions/stationary_depth_h_20261129/NOTE.md#stationary-depth-h-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDepthHSelection.lean": [
+        "depth_H_physical_root_selection",
+        "depth_H_actual_word",
+        "depth_H_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
+    ]
+  },
+  "stationary-complement-singleton-20261129": {
+    "guide": "contributions/stationary_complement_singleton_20261129/NOTE.md#stationary-complement-singleton-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryRelativeCutpoint.lean": [
+        "singleton_fiber_small_carrier_neighborhood",
+        "native_small_carrier_neighborhoods",
+        "impression_from_singleton_fiber",
+        "common_ambient_cap",
+        "relative_cuts_shrink_at_ambient_singleton",
+        "small_crosscut_confines_shadow",
+        "relative_impression_singleton",
+        "ambient_singletons_from_fiber_theorem",
+        "native_relative_impression_from_kiwi",
+        "native_terminal_hsingle",
+        "native_terminal_hsingle_from_kiwi",
+        "native_cutpoint_only_empty",
+        "strict_prefix_complement_from_remaining",
+        "strict_prefix_complement_from_kiwi"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_CUTPOINT_ONLY",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+    ]
+  },
+  "stationary-disconnected-root-only-20261129": {
+    "guide": "contributions/stationary_disconnected_root_only_20261129/NOTE.md#stationary-disconnected-root-only-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDisconnectedRootOnly.lean": [
+        "native_root_connected",
+        "native_disconnected_root_only_empty",
+        "native_disconnected_root_only_selection"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+    ]
+  },
   "virtual-reached-cylinder-assembly-20261128": {
     "guide": "contributions/virtual_reached_cylinder_assembly_20261128/NOTE.md#virtual-reached-cylinder-assembly-20261128",
     "theorems": {
@@ -6120,6 +6196,47 @@
         "native_marked_anchor_implies_ledger",
         "ledger_iff_native_marked_anchor",
         "native_marked_anchor_full_assembly"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "native-marked-anchor-continuation-20261128": {
+    "guide": "contributions/native_marked_anchor_continuation_20261128/NOTE.md#native-marked-anchor-continuation-20261128",
+    "theorems": {
+      "formalization/weighted/NativeMarkedAnchorContinuation.lean": [
+        "wordSection_mapsTo",
+        "wordSection_append",
+        "cylinder_prefix_subset",
+        "wordSection_leftInverse",
+        "actual_prefix_shift",
+        "actual_prefix_membership",
+        "actual_equal_depth_ownership",
+        "cylinder_same_depth_unique",
+        "native_continuation_all_block_times",
+        "native_stage_anchor_from_continuation",
+        "native_fixed_family_address_stable",
+        "target_depth",
+        "anchor_membership_iff",
+        "marked_anchor_iff_root_continuation",
+        "root_continuation_implies_ledger",
+        "native_continuation_unit_phase",
+        "native_unit_stage_anchor",
+        "native_source_image_open",
+        "native_source_iterate_injective",
+        "native_source_prefix_injective",
+        "native_phase_open",
+        "native_phase_preconnected",
+        "native_phase_anchor_mem",
+        "native_phase_image",
+        "native_phase_injective",
+        "native_phase_homeomorph",
+        "native_pre_root_sheet",
+        "native_pre_root_critical_empty",
+        "native_pre_root_step_degree",
+        "native_pre_root_complete_marks",
+        "continuation_with_access_implies_ledger"
       ]
     },
     "obligations": [
