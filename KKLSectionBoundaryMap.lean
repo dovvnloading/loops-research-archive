@@ -87,7 +87,7 @@ inductive Ty where
   | wad (c : Carrier)
   | parameterizedLift (source target : Carrier)
   | geometricRestriction (source target : Carrier)
-  | nat | integer | scalar
+  | nat | integer | scalar | errorFunction
   deriving DecidableEq, BEq
 
 structure Binder where
@@ -177,6 +177,18 @@ structure DemandCallee where
   anchors : List DefinitionAnchor
   deriving DecidableEq
 
+structure SymbolSite where
+  id : String
+  span : String
+  printed : String
+  expected : Ty
+  deriving DecidableEq
+
+structure SymbolBinding where
+  id : String
+  actual : String
+  deriving DecidableEq
+
 structure Package where
   binders : List Binder
   signatures : List Signature
@@ -187,6 +199,8 @@ structure Package where
   derivations : List Derivation
   definitions : List DefinitionNode
   callees : List DemandCallee
+  symbols : List SymbolSite
+  symbolBindings : List SymbolBinding
 
 def unique (xs : List String) : Bool :=
   xs.eraseDups.length == xs.length
@@ -274,8 +288,17 @@ def validCalleeTable (p : Package) : Bool :=
     p.signatures.all (fun s => p.callees.any (fun c => c.key == s.key)) &&
     p.callees.all (validCallee p)
 
+def validSymbolTable (p : Package) : Bool :=
+  unique (p.symbols.map (·.id)) &&
+    unique (p.symbolBindings.map (·.id)) &&
+    (p.symbols.map (·.id) == p.symbolBindings.map (·.id)) &&
+    p.symbols.all (fun s =>
+      match p.symbolBindings.find? (fun b => b.id == s.id) with
+      | none => false
+      | some b => binderType p b.actual == some s.expected)
+
 def validPackage (p : Package) : Bool :=
-  validDerivationGraph p && validCalleeTable p &&
+  validDerivationGraph p && validCalleeTable p && validSymbolTable p &&
   unique (p.binders.map (·.key)) && unique (p.signatures.map (·.key)) &&
   unique (p.calls.map (·.key)) && unique (p.atoms.map (·.id)) &&
   unique (p.prose.map (·.origin)) &&
@@ -429,7 +452,11 @@ def wandererBinders : List Binder := [
   ⟨"criticalValuesZ", (.pointSet .y), "D.1 Galois reuse", "critical-value locus of gz"⟩,
   ⟨"Zc", (.surface .zc), "D.1 Galois reuse", "Z minus union Az"⟩,
   ⟨"gz0", (.map .zc .yc), "D.1 Galois reuse", "gz restricted to complementary surfaces"⟩,
-  ⟨"kLemma", .nat, "D.3 universal route index", "index k in D.3, separate from the Galois proof's rectangle index"⟩
+  ⟨"kLemma", .nat, "D.3 universal route index", "index k in D.3, separate from the Galois proof's rectangle index"⟩,
+  ⟨"errorFunction", .errorFunction, "D.2", "nonnegative additive constant function of absolute Euler characteristic, target compact-family cardinality and degree bound"⟩,
+  ⟨"absChiY", .nat, "D.2", "absolute Euler characteristic of Y"⟩,
+  ⟨"minVisits", .nat, "D.1", "n−1 intermediate visits required by D.1"⟩,
+  ⟨"twoD", .nat, "D.1 Galois proof", "2*d sheet multiplicity bound"⟩
 ]
 
 def wandererSignatures : List Signature := [
@@ -460,11 +487,11 @@ def wandererSignatures : List Signature := [
   ⟨"galois_refinement", "cite:DED9A6F81117B70548D2AF87", [⟨"U", (.surface .x)⟩, ⟨"V", (.surface .y)⟩, ⟨"f", (.map .x .y)⟩, ⟨"N", .nat⟩, ⟨"S", (.surface .z)⟩, ⟨"h", (.map .z .x)⟩, ⟨"g", (.map .z .y)⟩, ⟨"degree(g)", .nat⟩],
     [⟨"f branched cover of degree N", [0, 1, 2, 3], "source hypothesis"⟩, ⟨"refinement ramifies only over critical values of f", [2, 6], "demand"⟩],
     "KL09 Proposition 3.1 p.584: factorization g=f∘h, Galois degree ≤N!"⟩,
-  ⟨"galois_case_reuse", "def:B92BADD6C886D983E289A5DC", [⟨"X", (.surface .z)⟩, ⟨"Y", (.surface .y)⟩, ⟨"g", (.map .z .y)⟩, ⟨"D", .nat⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .z)⟩, ⟨"Ahat", (.compactFamily .z)⟩, ⟨"d", .nat⟩, ⟨"n", .nat⟩, ⟨"F", (.foliation .z)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩, ⟨"C", .scalar⟩, ⟨"width", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"unionB", (.pointSet .y)⟩, ⟨"criticalValues", (.pointSet .y)⟩, ⟨"preB", (.pointSet .z)⟩, ⟨"unionA", (.pointSet .z)⟩, ⟨"unionAhat", (.pointSet .z)⟩, ⟨"gSelected", (.restrictedMap .z .y)⟩, ⟨"leaf", (.path .z)⟩, ⟨"start", (.compact .z)⟩, ⟨"end", (.compact .z)⟩, ⟨"visits", .nat⟩, ⟨"Xc", (.surface .zc)⟩, ⟨"Yc", (.surface .yc)⟩, ⟨"g0", (.map .zc .yc)⟩, ⟨"wadNorm", .scalar⟩],
-    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩],
+  ⟨"galois_case_reuse", "def:B92BADD6C886D983E289A5DC", [⟨"X", (.surface .z)⟩, ⟨"Y", (.surface .y)⟩, ⟨"g", (.map .z .y)⟩, ⟨"D", .nat⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .z)⟩, ⟨"Ahat", (.compactFamily .z)⟩, ⟨"d", .nat⟩, ⟨"n", .nat⟩, ⟨"F", (.foliation .z)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩, ⟨"C", .scalar⟩, ⟨"width", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"unionB", (.pointSet .y)⟩, ⟨"criticalValues", (.pointSet .y)⟩, ⟨"preB", (.pointSet .z)⟩, ⟨"unionA", (.pointSet .z)⟩, ⟨"unionAhat", (.pointSet .z)⟩, ⟨"gSelected", (.restrictedMap .z .y)⟩, ⟨"leaf", (.path .z)⟩, ⟨"start", (.compact .z)⟩, ⟨"end", (.compact .z)⟩, ⟨"visits", .nat⟩, ⟨"Xc", (.surface .zc)⟩, ⟨"Yc", (.surface .yc)⟩, ⟨"g0", (.map .zc .yc)⟩, ⟨"wadNorm", .scalar⟩, ⟨"errorFunction", .errorFunction⟩, ⟨"absChi", .nat⟩, ⟨"minVisits", .nat⟩],
+    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩, ⟨"absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1", [31, 11, 13, 30, 12, 3, 32, 8], "demand"⟩],
     "D.2 exactly with the D.1 signature instantiated at Z, gz, Dz, Az, Ahz, dz, Fz; adjust the topology/degree budget in divide"⟩,
-  ⟨"theorem_statement", "", [⟨"X", (.surface .x)⟩, ⟨"Y", (.surface .y)⟩, ⟨"g", (.map .x .y)⟩, ⟨"D", .nat⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"Ahat", (.compactFamily .x)⟩, ⟨"d", .nat⟩, ⟨"n", .nat⟩, ⟨"F", (.foliation .x)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩, ⟨"C", .scalar⟩, ⟨"width", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"unionB", (.pointSet .y)⟩, ⟨"criticalValues", (.pointSet .y)⟩, ⟨"preB", (.pointSet .x)⟩, ⟨"unionA", (.pointSet .x)⟩, ⟨"unionAhat", (.pointSet .x)⟩, ⟨"gSelected", (.restrictedMap .x .y)⟩, ⟨"leaf", (.path .x)⟩, ⟨"start", (.compact .x)⟩, ⟨"end", (.compact .x)⟩, ⟨"visits", .nat⟩, ⟨"Xc", (.surface .xc)⟩, ⟨"Yc", (.surface .yc)⟩, ⟨"g0", (.map .xc .yc)⟩, ⟨"wadNorm", .scalar⟩],
-    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩],
+  ⟨"theorem_statement", "", [⟨"X", (.surface .x)⟩, ⟨"Y", (.surface .y)⟩, ⟨"g", (.map .x .y)⟩, ⟨"D", .nat⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"Ahat", (.compactFamily .x)⟩, ⟨"d", .nat⟩, ⟨"n", .nat⟩, ⟨"F", (.foliation .x)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩, ⟨"C", .scalar⟩, ⟨"width", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"unionB", (.pointSet .y)⟩, ⟨"criticalValues", (.pointSet .y)⟩, ⟨"preB", (.pointSet .x)⟩, ⟨"unionA", (.pointSet .x)⟩, ⟨"unionAhat", (.pointSet .x)⟩, ⟨"gSelected", (.restrictedMap .x .y)⟩, ⟨"leaf", (.path .x)⟩, ⟨"start", (.compact .x)⟩, ⟨"end", (.compact .x)⟩, ⟨"visits", .nat⟩, ⟨"Xc", (.surface .xc)⟩, ⟨"Yc", (.surface .yc)⟩, ⟨"g0", (.map .xc .yc)⟩, ⟨"wadNorm", .scalar⟩, ⟨"errorFunction", .errorFunction⟩, ⟨"absChi", .nat⟩, ⟨"minVisits", .nat⟩],
+    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩, ⟨"absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1", [31, 11, 13, 30, 12, 3, 32, 8], "demand"⟩],
     "width(F) ≤ boundD; statement, not established analytic truth"⟩,
   ⟨"leaf_binders", "", [⟨"F", (.foliation .x)⟩, ⟨"γ", (.path .x)⟩, ⟨"Ahat", (.compactFamily .x)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"start", (.compact .x)⟩, ⟨"end", (.compact .x)⟩, ⟨"n", .nat⟩, ⟨"visits", .nat⟩],
     [⟨"for every γ in F, start∈Ahat and end∈A; ≥n−1 intermediate components; γ does not cross start", [0, 1, 2, 3, 4, 5, 6], "source hypothesis"⟩, ⟨"the number visits counts distinct intermediate components of A", [1, 3, 7], "demand"⟩],
@@ -532,8 +559,8 @@ def wandererCalls : List Call := [
   ⟨"four_buffers", "occ:81A05C29BFB24C0E0D9FD994", "four_buffers", ["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4", "bufferWidth", "deck", "sigma"], [["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ"], ["sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4"], ["bufferWidth", "deck", "sigma"]]⟩,
   ⟨"work_backwards", "occ:3B8BF01C5ABC756D943CD048", "work_backwards", ["X", "A", "callC", "callC1", "callC2", "callRt", "callRt1", "callRt2", "k", "callDelta", "callRect"], [["X", "A", "callC", "callC1", "callC2"], ["callRt1", "callRt2"], ["callRt", "callRt1"], ["k", "callDelta", "callRect"], ["A", "callC1", "callC2", "callRt1", "k", "callRect"]]⟩,
   ⟨"galois_refinement", "occ:6C5E85B8826816D94488D11D", "galois_refinement", ["X", "Y", "g", "D", "Z", "h", "gz", "Dz"], [["X", "Y", "g", "D"], ["g", "gz"]]⟩,
-  ⟨"galois_case_reuse", "occ:3041C913B2545087741E7814", "galois_case_reuse", ["Z", "Y", "gz", "Dz", "B", "Az", "Ahz", "dz", "n", "Fz", "Wcan", "chiY", "numB", "constZ", "widthFz", "boundZ", "unionB", "criticalValuesZ", "preBz", "unionAz", "unionAhz", "selectedMapZ", "leafZ", "startZ", "finishZ", "visitsZ", "Zc", "Yc", "gz0", "wadNorm"], [["Z", "Y", "gz", "Dz", "B"], ["gz", "B", "Az", "Ahz", "dz"], ["Az", "Ahz", "n", "Fz"], ["n", "chiY", "numB"], ["gz", "B", "unionB", "criticalValuesZ", "preBz", "Az", "unionAz"], ["gz", "Ahz", "Az", "unionAhz", "unionB", "selectedMapZ", "dz"], ["Fz", "leafZ", "startZ", "Ahz"], ["Fz", "leafZ", "finishZ", "Az"], ["Fz", "leafZ", "Az", "visitsZ", "n"], ["Fz", "leafZ", "startZ"], ["Z", "Y", "Zc", "Yc", "unionAz", "unionB", "gz", "gz0"], ["Yc", "Wcan", "wadNorm", "dz", "n", "constZ", "boundZ"]]⟩,
-  ⟨"theorem_statement", "prose:theorem_statement", "theorem_statement", ["X", "Y", "g", "D", "B", "A", "Ah", "d", "n", "F", "Wcan", "chiY", "numB", "constD", "widthF", "boundD", "unionB", "criticalValues", "preB", "unionA", "unionAh", "selectedMap", "leaf", "start", "finish", "visits", "Xc", "Yc", "g0", "wadNorm"], [["X", "Y", "g", "D", "B"], ["g", "B", "A", "Ah", "d"], ["A", "Ah", "n", "F"], ["n", "chiY", "numB"], ["g", "B", "unionB", "criticalValues", "preB", "A", "unionA"], ["g", "Ah", "A", "unionAh", "unionB", "selectedMap", "d"], ["F", "leaf", "start", "Ah"], ["F", "leaf", "finish", "A"], ["F", "leaf", "A", "visits", "n"], ["F", "leaf", "start"], ["X", "Y", "Xc", "Yc", "unionA", "unionB", "g", "g0"], ["Yc", "Wcan", "wadNorm", "d", "n", "constD", "boundD"]]⟩,
+  ⟨"galois_case_reuse", "occ:3041C913B2545087741E7814", "galois_case_reuse", ["Z", "Y", "gz", "Dz", "B", "Az", "Ahz", "dz", "n", "Fz", "Wcan", "chiY", "numB", "constZ", "widthFz", "boundZ", "unionB", "criticalValuesZ", "preBz", "unionAz", "unionAhz", "selectedMapZ", "leafZ", "startZ", "finishZ", "visitsZ", "Zc", "Yc", "gz0", "wadNorm", "errorFunction", "absChiY", "minVisits"], [["Z", "Y", "gz", "Dz", "B"], ["gz", "B", "Az", "Ahz", "dz"], ["Az", "Ahz", "n", "Fz"], ["n", "chiY", "numB"], ["gz", "B", "unionB", "criticalValuesZ", "preBz", "Az", "unionAz"], ["gz", "Ahz", "Az", "unionAhz", "unionB", "selectedMapZ", "dz"], ["Fz", "leafZ", "startZ", "Ahz"], ["Fz", "leafZ", "finishZ", "Az"], ["Fz", "leafZ", "Az", "visitsZ", "n"], ["Fz", "leafZ", "startZ"], ["Z", "Y", "Zc", "Yc", "unionAz", "unionB", "gz", "gz0"], ["Yc", "Wcan", "wadNorm", "dz", "n", "constZ", "boundZ"], ["absChiY", "chiY", "constZ", "errorFunction", "numB", "Dz", "minVisits", "n"]]⟩,
+  ⟨"theorem_statement", "prose:theorem_statement", "theorem_statement", ["X", "Y", "g", "D", "B", "A", "Ah", "d", "n", "F", "Wcan", "chiY", "numB", "constD", "widthF", "boundD", "unionB", "criticalValues", "preB", "unionA", "unionAh", "selectedMap", "leaf", "start", "finish", "visits", "Xc", "Yc", "g0", "wadNorm", "errorFunction", "absChiY", "minVisits"], [["X", "Y", "g", "D", "B"], ["g", "B", "A", "Ah", "d"], ["A", "Ah", "n", "F"], ["n", "chiY", "numB"], ["g", "B", "unionB", "criticalValues", "preB", "A", "unionA"], ["g", "Ah", "A", "unionAh", "unionB", "selectedMap", "d"], ["F", "leaf", "start", "Ah"], ["F", "leaf", "finish", "A"], ["F", "leaf", "A", "visits", "n"], ["F", "leaf", "start"], ["X", "Y", "Xc", "Yc", "unionA", "unionB", "g", "g0"], ["Yc", "Wcan", "wadNorm", "d", "n", "constD", "boundD"], ["absChiY", "chiY", "constD", "errorFunction", "numB", "D", "minVisits", "n"]]⟩,
   ⟨"leaf_binders", "prose:leaf_binders", "leaf_binders", ["F", "leaf", "Ah", "A", "start", "finish", "n", "visits"], [["F", "leaf", "Ah", "A", "start", "finish", "n"], ["leaf", "A", "visits"]]⟩,
   ⟨"route_prefix", "prose:route_prefix", "route_prefix", ["S", "R", "Ccut", "kLemma", "prefix", "later", "earlier", "parallelClass", "delta", "rtC"], [["S", "R", "Ccut", "kLemma", "prefix", "later", "earlier"], ["prefix", "later", "earlier", "parallelClass", "delta"]]⟩,
   ⟨"work_backwards_statement", "prose:work_backwards_statement", "work_backwards_statement", ["X", "A", "C", "C1", "C2", "rtC", "rtC1", "rtC2", "kLemma", "delta", "Q12"], [["X", "A", "C", "C1", "C2"], ["rtC1", "rtC2"], ["rtC", "rtC1"], ["kLemma", "delta", "Q12"], ["A", "C1", "C2", "rtC1", "kLemma", "Q12"]]⟩,
@@ -615,7 +642,7 @@ def wandererConstructors : List ConstructorSig := [
   ⟨"wad_norm_yc", [(.wad .yc)], .scalar⟩,
   ⟨"euler_y", [(.surface .y)], .integer⟩,
   ⟨"card_compact_family_y", [(.compactFamily .y)], .nat⟩,
-  ⟨"topology_error", [.integer, .nat, .nat], .scalar⟩,
+  ⟨"topology_error", [.errorFunction, .nat, .nat, .nat], .scalar⟩,
   ⟨"foliation_width_x", [(.foliation .x)], .scalar⟩,
   ⟨"wanderers_bound", [.nat, .nat, .scalar, .scalar], .scalar⟩,
   ⟨"good_path_x", [(.surface .x), (.compactFamily .x)], (.path .x)⟩,
@@ -701,7 +728,11 @@ def wandererConstructors : List ConstructorSig := [
   ⟨"leaf_z", [(.foliation .z)], (.path .z)⟩,
   ⟨"initial_component_z", [(.path .z), (.compactFamily .z)], (.compact .z)⟩,
   ⟨"terminal_component_z", [(.path .z), (.compactFamily .z)], (.compact .z)⟩,
-  ⟨"distinct_intermediate_visits_z", [(.path .z), (.compactFamily .z), (.compact .z), (.compact .z)], .nat⟩
+  ⟨"distinct_intermediate_visits_z", [(.path .z), (.compactFamily .z), (.compact .z), (.compact .z)], .nat⟩,
+  ⟨"topology_budget_function", [], .errorFunction⟩,
+  ⟨"absolute_euler", [.integer], .nat⟩,
+  ⟨"predecessor_nat", [.nat], .nat⟩,
+  ⟨"twice_degree", [.nat], .nat⟩
 ]
 
 def wandererDerivations : List Derivation := [
@@ -734,9 +765,7 @@ def wandererDerivations : List Derivation := [
   ⟨"wadAllNorm", "wad_norm_yc", "definition", ["WcanAll"]⟩,
   ⟨"chiY", "euler_y", "definition", ["Y"]⟩,
   ⟨"numB", "card_compact_family_y", "definition", ["B"]⟩,
-  ⟨"constD", "topology_error", "definition", ["chiY", "numB", "D"]⟩,
   ⟨"widthF", "foliation_width_x", "definition", ["F"]⟩,
-  ⟨"boundD", "wanderers_bound", "definition", ["d", "n", "wadNorm", "constD"]⟩,
   ⟨"C", "good_path_x", "universal", ["X", "A"]⟩,
   ⟨"C1", "good_path_x", "universal", ["X", "A"]⟩,
   ⟨"C2", "good_path_x", "universal", ["X", "A"]⟩,
@@ -841,12 +870,18 @@ def wandererDerivations : List Derivation := [
   ⟨"Fz", "foliation_from_parameterized_lifts_z", "definition", ["h", "FhatPrinted", "lift"]⟩,
   ⟨"dz", "multiply_degrees", "definition", ["d", "m"]⟩,
   ⟨"widthFz", "foliation_width_z", "definition", ["Fz"]⟩,
-  ⟨"constZ", "topology_error", "definition", ["chiY", "numB", "factD"]⟩,
-  ⟨"boundZ", "wanderers_bound", "definition", ["dz", "n", "wadNorm", "constZ"]⟩,
   ⟨"leafZ", "leaf_z", "universal", ["Fz"]⟩,
   ⟨"startZ", "initial_component_z", "definition", ["leafZ", "Ahz"]⟩,
   ⟨"finishZ", "terminal_component_z", "definition", ["leafZ", "Az"]⟩,
-  ⟨"visitsZ", "distinct_intermediate_visits_z", "definition", ["leafZ", "Az", "startZ", "finishZ"]⟩
+  ⟨"visitsZ", "distinct_intermediate_visits_z", "definition", ["leafZ", "Az", "startZ", "finishZ"]⟩,
+  ⟨"errorFunction", "topology_budget_function", "choice", []⟩,
+  ⟨"absChiY", "absolute_euler", "definition", ["chiY"]⟩,
+  ⟨"minVisits", "predecessor_nat", "definition", ["n"]⟩,
+  ⟨"twoD", "twice_degree", "definition", ["d"]⟩,
+  ⟨"constD", "topology_error", "definition", ["errorFunction", "absChiY", "numB", "D"]⟩,
+  ⟨"boundD", "wanderers_bound", "definition", ["d", "n", "wadNorm", "constD"]⟩,
+  ⟨"constZ", "topology_error", "definition", ["errorFunction", "absChiY", "numB", "factD"]⟩,
+  ⟨"boundZ", "wanderers_bound", "definition", ["dz", "n", "wadNorm", "constZ"]⟩
 ]
 
 def wandererDefinitionNodes : List DefinitionNode := [
@@ -889,11 +924,568 @@ def wandererCallees : List DemandCallee := [
   ⟨"lift_degree_width", .analyticDemand, [⟨"", "waves-with-Misha.tex:2406-2410: degree and lifted-width scaling"⟩]⟩,
   ⟨"divide", .analyticDemand, [⟨"", "waves-with-Misha.tex:2406-2410: degree division and topology-budget adjustment"⟩, ⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩]⟩
 ]
+
+def wandererSymbolSites : List SymbolSite := [
+  ⟨"D1.map:01", "2347–2350", "X", (.surface .x)⟩,
+  ⟨"D1.map:02", "2347–2350", "Y", (.surface .y)⟩,
+  ⟨"D1.map:03", "2347–2350", "g:X→Y", (.map .x .y)⟩,
+  ⟨"D1.map:04", "2347–2350", "X (domain)", (.surface .x)⟩,
+  ⟨"D1.map:05", "2347–2350", "Y (codomain)", (.surface .y)⟩,
+  ⟨"D1.map:06", "2347–2350", "D", .nat⟩,
+  ⟨"D1.compacts:01", "2347–2350", "B", (.compactFamily .y)⟩,
+  ⟨"D1.compacts:02", "2347–2350", "Y", (.surface .y)⟩,
+  ⟨"D1.compacts:03", "2347–2350", "union B", (.pointSet .y)⟩,
+  ⟨"D1.compacts:04", "2347–2350", "critical values of g", (.pointSet .y)⟩,
+  ⟨"D1.compacts:05", "2347–2350", "g", (.map .x .y)⟩,
+  ⟨"D1.compacts:06", "2347–2350", "A", (.compactFamily .x)⟩,
+  ⟨"D1.compacts:07", "2347–2350", "g⁻¹(union B)", (.pointSet .x)⟩,
+  ⟨"D1.compacts:08", "2347–2350", "g", (.map .x .y)⟩,
+  ⟨"D1.compacts:09", "2347–2350", "B", (.compactFamily .y)⟩,
+  ⟨"D1.compacts:10", "2347–2350", "A-hat", (.compactFamily .x)⟩,
+  ⟨"D1.compacts:11", "2347–2350", "A", (.compactFamily .x)⟩,
+  ⟨"D1.compacts:12", "2347–2350", "g restricted", (.restrictedMap .x .y)⟩,
+  ⟨"D1.compacts:13", "2347–2350", "union A-hat", (.pointSet .x)⟩,
+  ⟨"D1.compacts:14", "2347–2350", "A-hat", (.compactFamily .x)⟩,
+  ⟨"D1.compacts:15", "2347–2350", "union B", (.pointSet .y)⟩,
+  ⟨"D1.compacts:16", "2347–2350", "B", (.compactFamily .y)⟩,
+  ⟨"D1.compacts:17", "2347–2350", "d", .nat⟩,
+  ⟨"D1.foliation:01", "2350–2364", "F", (.foliation .x)⟩,
+  ⟨"D1.foliation:02", "2350–2364", "X", (.surface .x)⟩,
+  ⟨"D1.foliation:03", "2350–2364", "every leaf", (.path .x)⟩,
+  ⟨"D1.foliation:04", "2350–2364", "initial component", (.compact .x)⟩,
+  ⟨"D1.foliation:05", "2350–2364", "A-hat", (.compactFamily .x)⟩,
+  ⟨"D1.foliation:06", "2350–2364", "terminal component", (.compact .x)⟩,
+  ⟨"D1.foliation:07", "2350–2364", "A", (.compactFamily .x)⟩,
+  ⟨"D1.foliation:08", "2350–2364", "n−1", .nat⟩,
+  ⟨"D1.foliation:09", "2350–2364", "n", .nat⟩,
+  ⟨"D1.foliation:10", "2350–2364", "A", (.compactFamily .x)⟩,
+  ⟨"D1.foliation:11", "2350–2364", "number of intermediate visits", .nat⟩,
+  ⟨"D1.foliation:12", "2350–2364", "A-hat", (.compactFamily .x)⟩,
+  ⟨"D1.foliation:13", "2350–2364", "initial component not crossed", (.compact .x)⟩,
+  ⟨"D2.inequality:01", "2365–2368", "norm W(F)", .scalar⟩,
+  ⟨"D2.inequality:02", "2365–2368", "F", (.foliation .x)⟩,
+  ⟨"D2.inequality:03", "2365–2368", "2d", .nat⟩,
+  ⟨"D2.inequality:04", "2365–2368", "d", .nat⟩,
+  ⟨"D2.inequality:05", "2365–2368", "n", .nat⟩,
+  ⟨"D2.inequality:06", "2365–2368", "norm W_can^(h+v)", .scalar⟩,
+  ⟨"D2.inequality:07", "2365–2368", "W_can^(h+v)", (.wad .yc)⟩,
+  ⟨"D2.inequality:08", "2365–2368", "Y minus union B", (.surface .yc)⟩,
+  ⟨"D2.inequality:09", "2365–2368", "Y", (.surface .y)⟩,
+  ⟨"D2.inequality:10", "2365–2368", "union B", (.pointSet .y)⟩,
+  ⟨"D2.inequality:11", "2365–2368", "B", (.compactFamily .y)⟩,
+  ⟨"D2.inequality:12", "2365–2368", "C", .errorFunction⟩,
+  ⟨"D2.inequality:13", "2365–2368", "C(|chi(Y)|,|B|,D)", .scalar⟩,
+  ⟨"D2.inequality:14", "2365–2368", "|chi(Y)|", .nat⟩,
+  ⟨"D2.inequality:15", "2365–2368", "chi(Y)", .integer⟩,
+  ⟨"D2.inequality:16", "2365–2368", "Y", (.surface .y)⟩,
+  ⟨"D2.inequality:17", "2365–2368", "|B|", .nat⟩,
+  ⟨"D2.inequality:18", "2365–2368", "B", (.compactFamily .y)⟩,
+  ⟨"D2.inequality:19", "2365–2368", "D", .nat⟩,
+  ⟨"D2.inequality:20", "2365–2368", "right-hand side", .scalar⟩,
+  ⟨"D3.paths:01", "2370–2378", "C", (.path .x)⟩,
+  ⟨"D3.paths:02", "2370–2378", "C1", (.path .x)⟩,
+  ⟨"D3.paths:03", "2370–2378", "C2", (.path .x)⟩,
+  ⟨"D3.paths:04", "2370–2378", "X", (.surface .x)⟩,
+  ⟨"D3.paths:05", "2370–2378", "A", (.compactFamily .x)⟩,
+  ⟨"D3.paths:06", "2370–2378", "base-cut for C", (.surface .cut)⟩,
+  ⟨"D3.paths:07", "2370–2378", "remaining archipelago for C", (.compactFamily .cut)⟩,
+  ⟨"D3.paths:08", "2370–2378", "C in base-cut", (.path .cut)⟩,
+  ⟨"D3.paths:09", "2370–2378", "base-cut for C1", (.surface .cut1)⟩,
+  ⟨"D3.paths:10", "2370–2378", "remaining archipelago for C1", (.compactFamily .cut1)⟩,
+  ⟨"D3.paths:11", "2370–2378", "C1 in base-cut", (.path .cut1)⟩,
+  ⟨"D3.paths:12", "2370–2378", "base-cut for C2", (.surface .cut2)⟩,
+  ⟨"D3.paths:13", "2370–2378", "remaining archipelago for C2", (.compactFamily .cut2)⟩,
+  ⟨"D3.paths:14", "2370–2378", "C2 in base-cut", (.path .cut2)⟩,
+  ⟨"D3.routes:01", "2372–2388", "rt(C1)", (.route .x)⟩,
+  ⟨"D3.routes:02", "2372–2388", "C1", (.path .x)⟩,
+  ⟨"D3.routes:03", "2372–2388", "rt(C2)", (.route .x)⟩,
+  ⟨"D3.routes:04", "2372–2388", "C2", (.path .x)⟩,
+  ⟨"D3.routes:05", "2372–2388", "rt(C) in height equality", (.route .x)⟩,
+  ⟨"D3.routes:06", "2372–2388", "C", (.path .x)⟩,
+  ⟨"D3.routes:07", "2372–2388", "rt(C1) in height equality", (.route .x)⟩,
+  ⟨"D3.routes:08", "2372–2388", "C1", (.path .x)⟩,
+  ⟨"D3.routes:09", "2372–2388", "delta_k(C)", (.path .xc)⟩,
+  ⟨"D3.routes:10", "2372–2388", "k", .nat⟩,
+  ⟨"D3.routes:11", "2372–2388", "C", (.path .x)⟩,
+  ⟨"D3.routes:12", "2372–2388", "Q_k(C1,C2)", (.rectangle .xc)⟩,
+  ⟨"D3.routes:13", "2372–2388", "k", .nat⟩,
+  ⟨"D3.routes:14", "2372–2388", "C1", (.path .x)⟩,
+  ⟨"D3.routes:15", "2372–2388", "C2", (.path .x)⟩,
+  ⟨"D3.routes:16", "2372–2388", "rt(C) in conclusion", (.route .x)⟩,
+  ⟨"D3.routes:17", "2372–2388", "C", (.path .x)⟩,
+  ⟨"D3.routes:18", "2372–2388", "rt(C1) in conclusion", (.route .x)⟩,
+  ⟨"D3.routes:19", "2372–2388", "C1", (.path .x)⟩,
+  ⟨"D3.route_definition:01", "2370–2388", "kth first-hit prefix", (.path .cut)⟩,
+  ⟨"D3.route_definition:02", "2370–2388", "Lambda_k", (.compactFamily .cut)⟩,
+  ⟨"D3.route_definition:03", "2370–2388", "Omega_k", (.compactFamily .cut)⟩,
+  ⟨"D3.route_definition:04", "2370–2388", "relative parallel class", (.pathClass .cut)⟩,
+  ⟨"D3.route_definition:05", "2370–2388", "k", .nat⟩,
+  ⟨"Galois.trim:01", "2390", "g", (.map .x .y)⟩,
+  ⟨"Galois.trim:02", "2390", "F before trimming", (.foliation .x)⟩,
+  ⟨"Galois.trim:03", "2390", "leaf before trimming", (.path .x)⟩,
+  ⟨"Galois.trim:04", "2390", "trimmed leaf", (.path .x)⟩,
+  ⟨"Galois.trim:05", "2390", "n", .nat⟩,
+  ⟨"Galois.trim:06", "2390", "F after trimming (same printed glyph)", (.foliation .x)⟩,
+  ⟨"Galois.trim:07", "2390", "trimmed width", .scalar⟩,
+  ⟨"Galois.trim:08", "2390", "original F", (.foliation .x)⟩,
+  ⟨"Galois.trim:09", "2390", "trimmed leaf base-cut", (.surface .cutTrim)⟩,
+  ⟨"Galois.trim:10", "2390", "trimmed leaf remaining compacts", (.compactFamily .cutTrim)⟩,
+  ⟨"Galois.trim:11", "2390", "trimmed leaf in base-cut", (.path .cutTrim)⟩,
+  ⟨"Galois.trim:12", "2390", "F in partition", (.foliation .x)⟩,
+  ⟨"Galois.fibers:01", "2390–2391", "p", (.route .x)⟩,
+  ⟨"Galois.fibers:02", "2390–2391", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.fibers:03", "2390–2391", "F", (.foliation .x)⟩,
+  ⟨"Galois.fibers:04", "2390–2391", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.fibers:05", "2390–2391", "F", (.foliation .x)⟩,
+  ⟨"Galois.fibers:06", "2390–2391", "extremal-width measure on F_p", (.measure .x)⟩,
+  ⟨"Galois.fibers:07", "2390–2391", "4", .scalar⟩,
+  ⟨"Galois.fibers:08", "2390–2391", "left buffer p", (.foliation .x)⟩,
+  ⟨"Galois.fibers:09", "2390–2391", "right buffer p", (.foliation .x)⟩,
+  ⟨"Galois.fibers:10", "2390–2391", "F-tilde_p", (.foliation .x)⟩,
+  ⟨"Galois.fibers:11", "2390–2391", "Q-tilde_k(F_p)", (.rectangle .xc)⟩,
+  ⟨"Galois.fibers:12", "2390–2391", "k", .nat⟩,
+  ⟨"Galois.fibers:13", "2390–2391", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.fibers:14", "2390–2391", "retained union of fibers", (.foliation .x)⟩,
+  ⟨"Galois.fibers:15", "2390–2391", "route count", .nat⟩,
+  ⟨"Galois.fibers:16", "2390–2391", "discarded width", .scalar⟩,
+  ⟨"Galois.overlap:01", "2392–2393", "p", (.route .x)⟩,
+  ⟨"Galois.overlap:02", "2392–2393", "q", (.route .x)⟩,
+  ⟨"Galois.overlap:03", "2392–2393", "sigma", (.map .x .x)⟩,
+  ⟨"Galois.overlap:04", "2392–2393", "Deck(X/Y)", (.deckGroup .x .y)⟩,
+  ⟨"Galois.overlap:05", "2392–2393", "X", (.surface .x)⟩,
+  ⟨"Galois.overlap:06", "2392–2393", "Y", (.surface .y)⟩,
+  ⟨"Galois.overlap:07", "2392–2393", "sigma Q_k(F_p)", (.rectangle .xc)⟩,
+  ⟨"Galois.overlap:08", "2392–2393", "sigma on complement", (.map .xc .xc)⟩,
+  ⟨"Galois.overlap:09", "2392–2393", "Q_k(F_p)", (.rectangle .xc)⟩,
+  ⟨"Galois.overlap:10", "2392–2393", "k", .nat⟩,
+  ⟨"Galois.overlap:11", "2392–2393", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.overlap:12", "2392–2393", "Q_k(F_q)", (.rectangle .xc)⟩,
+  ⟨"Galois.overlap:13", "2392–2393", "k", .nat⟩,
+  ⟨"Galois.overlap:14", "2392–2393", "F_q", (.foliation .x)⟩,
+  ⟨"Galois.overlap:15", "2392–2393", "oriented homotopy class of sigma Q_k", (.pathClass .xc)⟩,
+  ⟨"Galois.overlap:16", "2392–2393", "oriented homotopy class of Q_k", (.pathClass .xc)⟩,
+  ⟨"Galois.overlap:17", "2392–2393", "X minus union A", (.surface .xc)⟩,
+  ⟨"Galois.overlap:18", "2392–2393", "X", (.surface .x)⟩,
+  ⟨"Galois.overlap:19", "2392–2393", "union A", (.pointSet .x)⟩,
+  ⟨"Galois.overlap:20", "2392–2393", "A", (.compactFamily .x)⟩,
+  ⟨"Galois.buffers_and_call:01", "2393", "sigma F_p", (.foliation .x)⟩,
+  ⟨"Galois.buffers_and_call:02", "2393", "sigma", (.map .x .x)⟩,
+  ⟨"Galois.buffers_and_call:03", "2393", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.buffers_and_call:04", "2393", "F_q", (.foliation .x)⟩,
+  ⟨"Galois.buffers_and_call:05", "2393", "sigma left buffer", (.foliation .x)⟩,
+  ⟨"Galois.buffers_and_call:06", "2393", "sigma right buffer", (.foliation .x)⟩,
+  ⟨"Galois.buffers_and_call:07", "2393", "q left buffer", (.foliation .x)⟩,
+  ⟨"Galois.buffers_and_call:08", "2393", "q right buffer", (.foliation .x)⟩,
+  ⟨"Galois.buffers_and_call:09", "2393", "first chosen leaf", (.path .x)⟩,
+  ⟨"Galois.buffers_and_call:10", "2393", "second chosen leaf", (.path .x)⟩,
+  ⟨"Galois.buffers_and_call:11", "2393", "third chosen leaf", (.path .x)⟩,
+  ⟨"Galois.buffers_and_call:12", "2393", "fourth chosen leaf", (.path .x)⟩,
+  ⟨"Galois.buffers_and_call:13", "2393", "C at D.3 invocation", (.path .x)⟩,
+  ⟨"Galois.buffers_and_call:14", "2393", "C1 at D.3 invocation", (.path .x)⟩,
+  ⟨"Galois.buffers_and_call:15", "2393", "C2 at D.3 invocation", (.path .x)⟩,
+  ⟨"Galois.buffers_and_call:16", "2393", "rt(C) at call", (.route .x)⟩,
+  ⟨"Galois.buffers_and_call:17", "2393", "rt(C1) at call", (.route .x)⟩,
+  ⟨"Galois.buffers_and_call:18", "2393", "rt(C2) at call", (.route .x)⟩,
+  ⟨"Galois.buffers_and_call:19", "2393", "delta at call", (.path .xc)⟩,
+  ⟨"Galois.buffers_and_call:20", "2393", "little rectangle at call", (.rectangle .xc)⟩,
+  ⟨"Galois.buffers_and_call:21", "2393", "sigma p", (.route .x)⟩,
+  ⟨"Galois.buffers_and_call:22", "2393", "sigma", (.map .x .x)⟩,
+  ⟨"Galois.buffers_and_call:23", "2393", "p", (.route .x)⟩,
+  ⟨"Galois.buffers_and_call:24", "2393", "q", (.route .x)⟩,
+  ⟨"Galois.inject_length:01", "2394–2395", "Q-tilde_k(F_p)", (.rectangle .xc)⟩,
+  ⟨"Galois.inject_length:02", "2394–2395", "k", .nat⟩,
+  ⟨"Galois.inject_length:03", "2394–2395", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.inject_length:04", "2394–2395", "g on complementary surfaces", (.map .xc .yc)⟩,
+  ⟨"Galois.inject_length:05", "2394–2395", "corresponding canonical rectangle", (.rectangle .yc)⟩,
+  ⟨"Galois.inject_length:06", "2394–2395", "Y minus union B", (.surface .yc)⟩,
+  ⟨"Galois.inject_length:07", "2394–2395", "Y", (.surface .y)⟩,
+  ⟨"Galois.inject_length:08", "2394–2395", "B", (.compactFamily .y)⟩,
+  ⟨"Galois.inject_length:09", "2394–2395", "canonical metric", (.metric .yc)⟩,
+  ⟨"Galois.inject_length:10", "2394–2395", "Q_k(F_p), untruncated", (.rectangle .xc)⟩,
+  ⟨"Galois.inject_length:11", "2394–2395", "k", .nat⟩,
+  ⟨"Galois.inject_length:12", "2394–2395", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.inject_length:13", "2394–2395", "metric on original little rectangles", (.metric .xc)⟩,
+  ⟨"Galois.inject_length:14", "2394–2395", "metric on retained support", (.metric .xc)⟩,
+  ⟨"Galois.inject_length:15", "2394–2395", "F-tilde_p", (.foliation .x)⟩,
+  ⟨"Galois.inject_length:16", "2394–2395", "length of retained leaf", .scalar⟩,
+  ⟨"Galois.inject_length:17", "2394–2395", "n", .nat⟩,
+  ⟨"Galois.inject_length:18", "2394–2395", "first Q-tilde_k", (.rectangle .xc)⟩,
+  ⟨"Galois.inject_length:19", "2394–2395", "second Q-tilde_k", (.rectangle .xc)⟩,
+  ⟨"Galois.inject_length:20", "2394–2395", "second retained fiber", (.foliation .x)⟩,
+  ⟨"Galois.inject_length:21", "2394–2395", "g", (.map .xc .yc)⟩,
+  ⟨"Galois.inject_length:22", "2394–2395", "sigma", (.map .x .x)⟩,
+  ⟨"Galois.inject_length:23", "2394–2395", "deck group", (.deckGroup .x .y)⟩,
+  ⟨"Galois.count_area:01", "2396–2404", "equivalence relation on routes", (.routeRelation .x)⟩,
+  ⟨"Galois.count_area:02", "2396–2404", "d", .nat⟩,
+  ⟨"Galois.count_area:03", "2396–2404", "F", (.foliation .x)⟩,
+  ⟨"Galois.count_area:04", "2396–2404", "A-hat", (.compactFamily .x)⟩,
+  ⟨"Galois.count_area:05", "2396–2404", "g on complementary surfaces", (.map .xc .yc)⟩,
+  ⟨"Galois.count_area:06", "2396–2404", "2d", .nat⟩,
+  ⟨"Galois.count_area:07", "2396–2404", "d", .nat⟩,
+  ⟨"Galois.count_area:08", "2396–2404", "union of Q-tilde_k(F_p)", (.pointSet .xc)⟩,
+  ⟨"Galois.count_area:09", "2396–2404", "rectangle family before union", (.rectangleFamily .xc)⟩,
+  ⟨"Galois.count_area:10", "2396–2404", "p", (.route .x)⟩,
+  ⟨"Galois.count_area:11", "2396–2404", "Q-tilde_k(F_p)", (.rectangle .xc)⟩,
+  ⟨"Galois.count_area:12", "2396–2404", "k", .nat⟩,
+  ⟨"Galois.count_area:13", "2396–2404", "F_p", (.foliation .x)⟩,
+  ⟨"Galois.count_area:14", "2396–2404", "target point", (.point .yc)⟩,
+  ⟨"Galois.count_area:15", "2396–2404", "fiber multiplicity", .nat⟩,
+  ⟨"Galois.count_area:16", "2396–2404", "area of pullback metric", .scalar⟩,
+  ⟨"Galois.count_area:17", "2396–2404", "2d", .nat⟩,
+  ⟨"Galois.count_area:18", "2396–2404", "norm W_can", .scalar⟩,
+  ⟨"Galois.count_area:19", "2396–2404", "W_can without h+v qualifier", (.wad .yc)⟩,
+  ⟨"Galois.count_area:20", "2396–2404", "Y minus union B", (.surface .yc)⟩,
+  ⟨"Galois.count_area:21", "2396–2404", "Y", (.surface .y)⟩,
+  ⟨"Galois.count_area:22", "2396–2404", "B", (.compactFamily .y)⟩,
+  ⟨"Galois.count_area:23", "2396–2404", "retained width", .scalar⟩,
+  ⟨"Galois.count_area:24", "2396–2404", "buffer loss", .scalar⟩,
+  ⟨"Galois.count_area:25", "2396–2404", "D.2 right-hand side", .scalar⟩,
+  ⟨"NonGalois.refinement:01", "2406", "g", (.map .x .y)⟩,
+  ⟨"NonGalois.refinement:02", "2406", "h:breve X→X", (.map .z .x)⟩,
+  ⟨"NonGalois.refinement:03", "2406", "breve X", (.surface .z)⟩,
+  ⟨"NonGalois.refinement:04", "2406", "X", (.surface .x)⟩,
+  ⟨"NonGalois.refinement:05", "2406", "breve g", (.map .z .y)⟩,
+  ⟨"NonGalois.refinement:06", "2406", "g", (.map .x .y)⟩,
+  ⟨"NonGalois.refinement:07", "2406", "h", (.map .z .x)⟩,
+  ⟨"NonGalois.refinement:08", "2406", "degree of breve g", .nat⟩,
+  ⟨"NonGalois.refinement:09", "2406", "D!", .nat⟩,
+  ⟨"NonGalois.refinement:10", "2406", "D", .nat⟩,
+  ⟨"NonGalois.inverse_families:01", "2406–2410", "breve A", (.compactFamily .z)⟩,
+  ⟨"NonGalois.inverse_families:02", "2406–2410", "h", (.map .z .x)⟩,
+  ⟨"NonGalois.inverse_families:03", "2406–2410", "A", (.compactFamily .x)⟩,
+  ⟨"NonGalois.inverse_families:04", "2406–2410", "breve A-hat", (.compactFamily .z)⟩,
+  ⟨"NonGalois.inverse_families:05", "2406–2410", "h", (.map .z .x)⟩,
+  ⟨"NonGalois.inverse_families:06", "2406–2410", "A-hat", (.compactFamily .x)⟩,
+  ⟨"NonGalois.inverse_families:07", "2406–2410", "breve F", (.foliation .z)⟩,
+  ⟨"NonGalois.inverse_families:08", "2406–2410", "h", (.map .z .x)⟩,
+  ⟨"NonGalois.inverse_families:09", "2406–2410", "printed F-hat", (.foliation .x)⟩,
+  ⟨"NonGalois.inverse_families:10", "2406–2410", "candidate F", (.foliation .x)⟩,
+  ⟨"NonGalois.inverse_families:11", "2406–2410", "arbitrary leaf of printed F-hat", (.path .x)⟩,
+  ⟨"NonGalois.inverse_families:12", "2406–2410", "parameterized inverse-image fiber product", (.parameterizedLift .z .x)⟩,
+  ⟨"NonGalois.inverse_families:13", "2406–2410", "entire geometric trace restriction", (.geometricRestriction .z .x)⟩,
+  ⟨"NonGalois.scale:01", "2406–2410", "W(breve F)", .scalar⟩,
+  ⟨"NonGalois.scale:02", "2406–2410", "breve F", (.foliation .z)⟩,
+  ⟨"NonGalois.scale:03", "2406–2410", "deg h", .nat⟩,
+  ⟨"NonGalois.scale:04", "2406–2410", "h", (.map .z .x)⟩,
+  ⟨"NonGalois.scale:05", "2406–2410", "W(F)", .scalar⟩,
+  ⟨"NonGalois.scale:06", "2406–2410", "F", (.foliation .x)⟩,
+  ⟨"NonGalois.scale:07", "2406–2410", "breve g restricted", (.restrictedMap .z .y)⟩,
+  ⟨"NonGalois.scale:08", "2406–2410", "breve A-hat", (.compactFamily .z)⟩,
+  ⟨"NonGalois.scale:09", "2406–2410", "selected union", (.pointSet .z)⟩,
+  ⟨"NonGalois.scale:10", "2406–2410", "B", (.compactFamily .y)⟩,
+  ⟨"NonGalois.scale:11", "2406–2410", "target union", (.pointSet .y)⟩,
+  ⟨"NonGalois.scale:12", "2406–2410", "d(deg h)", .nat⟩,
+  ⟨"NonGalois.scale:13", "2406–2410", "d", .nat⟩,
+  ⟨"NonGalois.scale:14", "2406–2410", "deg h", .nat⟩,
+  ⟨"NonGalois.scale:15", "2406–2410", "h", (.map .z .x)⟩,
+  ⟨"NonGalois.scale:16", "2406–2410", "breve g for D.2 reuse", (.map .z .y)⟩,
+  ⟨"NonGalois.inequality:01", "2406–2410", "norm W(breve F)", .scalar⟩,
+  ⟨"NonGalois.inequality:02", "2406–2410", "breve F", (.foliation .z)⟩,
+  ⟨"NonGalois.inequality:03", "2406–2410", "d", .nat⟩,
+  ⟨"NonGalois.inequality:04", "2406–2410", "deg h", .nat⟩,
+  ⟨"NonGalois.inequality:05", "2406–2410", "h", (.map .z .x)⟩,
+  ⟨"NonGalois.inequality:06", "2406–2410", "n", .nat⟩,
+  ⟨"NonGalois.inequality:07", "2406–2410", "norm W_can^(h+v)", .scalar⟩,
+  ⟨"NonGalois.inequality:08", "2406–2410", "W_can^(h+v)", (.wad .yc)⟩,
+  ⟨"NonGalois.inequality:09", "2406–2410", "Y minus union B", (.surface .yc)⟩,
+  ⟨"NonGalois.inequality:10", "2406–2410", "Y", (.surface .y)⟩,
+  ⟨"NonGalois.inequality:11", "2406–2410", "union B", (.pointSet .y)⟩,
+  ⟨"NonGalois.inequality:12", "2406–2410", "B", (.compactFamily .y)⟩,
+  ⟨"NonGalois.inequality:13", "2406–2410", "C", .errorFunction⟩,
+  ⟨"NonGalois.inequality:14", "2406–2410", "C(|chi(Y)|,|B|,D!)", .scalar⟩,
+  ⟨"NonGalois.inequality:15", "2406–2410", "|chi(Y)|", .nat⟩,
+  ⟨"NonGalois.inequality:16", "2406–2410", "chi(Y)", .integer⟩,
+  ⟨"NonGalois.inequality:17", "2406–2410", "Y", (.surface .y)⟩,
+  ⟨"NonGalois.inequality:18", "2406–2410", "|B|", .nat⟩,
+  ⟨"NonGalois.inequality:19", "2406–2410", "B", (.compactFamily .y)⟩,
+  ⟨"NonGalois.inequality:20", "2406–2410", "D!", .nat⟩,
+  ⟨"NonGalois.inequality:21", "2406–2410", "D", .nat⟩,
+  ⟨"NonGalois.inequality:22", "2406–2410", "right-hand side", .scalar⟩
+]
+
+def wandererSymbolBindings : List SymbolBinding := [
+  ⟨"D1.map:01", "X"⟩,
+  ⟨"D1.map:02", "Y"⟩,
+  ⟨"D1.map:03", "g"⟩,
+  ⟨"D1.map:04", "X"⟩,
+  ⟨"D1.map:05", "Y"⟩,
+  ⟨"D1.map:06", "D"⟩,
+  ⟨"D1.compacts:01", "B"⟩,
+  ⟨"D1.compacts:02", "Y"⟩,
+  ⟨"D1.compacts:03", "unionB"⟩,
+  ⟨"D1.compacts:04", "criticalValues"⟩,
+  ⟨"D1.compacts:05", "g"⟩,
+  ⟨"D1.compacts:06", "A"⟩,
+  ⟨"D1.compacts:07", "preB"⟩,
+  ⟨"D1.compacts:08", "g"⟩,
+  ⟨"D1.compacts:09", "B"⟩,
+  ⟨"D1.compacts:10", "Ah"⟩,
+  ⟨"D1.compacts:11", "A"⟩,
+  ⟨"D1.compacts:12", "selectedMap"⟩,
+  ⟨"D1.compacts:13", "unionAh"⟩,
+  ⟨"D1.compacts:14", "Ah"⟩,
+  ⟨"D1.compacts:15", "unionB"⟩,
+  ⟨"D1.compacts:16", "B"⟩,
+  ⟨"D1.compacts:17", "d"⟩,
+  ⟨"D1.foliation:01", "F"⟩,
+  ⟨"D1.foliation:02", "X"⟩,
+  ⟨"D1.foliation:03", "leaf"⟩,
+  ⟨"D1.foliation:04", "start"⟩,
+  ⟨"D1.foliation:05", "Ah"⟩,
+  ⟨"D1.foliation:06", "finish"⟩,
+  ⟨"D1.foliation:07", "A"⟩,
+  ⟨"D1.foliation:08", "minVisits"⟩,
+  ⟨"D1.foliation:09", "n"⟩,
+  ⟨"D1.foliation:10", "A"⟩,
+  ⟨"D1.foliation:11", "visits"⟩,
+  ⟨"D1.foliation:12", "Ah"⟩,
+  ⟨"D1.foliation:13", "start"⟩,
+  ⟨"D2.inequality:01", "widthF"⟩,
+  ⟨"D2.inequality:02", "F"⟩,
+  ⟨"D2.inequality:03", "twoD"⟩,
+  ⟨"D2.inequality:04", "d"⟩,
+  ⟨"D2.inequality:05", "n"⟩,
+  ⟨"D2.inequality:06", "wadNorm"⟩,
+  ⟨"D2.inequality:07", "Wcan"⟩,
+  ⟨"D2.inequality:08", "Yc"⟩,
+  ⟨"D2.inequality:09", "Y"⟩,
+  ⟨"D2.inequality:10", "unionB"⟩,
+  ⟨"D2.inequality:11", "B"⟩,
+  ⟨"D2.inequality:12", "errorFunction"⟩,
+  ⟨"D2.inequality:13", "constD"⟩,
+  ⟨"D2.inequality:14", "absChiY"⟩,
+  ⟨"D2.inequality:15", "chiY"⟩,
+  ⟨"D2.inequality:16", "Y"⟩,
+  ⟨"D2.inequality:17", "numB"⟩,
+  ⟨"D2.inequality:18", "B"⟩,
+  ⟨"D2.inequality:19", "D"⟩,
+  ⟨"D2.inequality:20", "boundD"⟩,
+  ⟨"D3.paths:01", "C"⟩,
+  ⟨"D3.paths:02", "C1"⟩,
+  ⟨"D3.paths:03", "C2"⟩,
+  ⟨"D3.paths:04", "X"⟩,
+  ⟨"D3.paths:05", "A"⟩,
+  ⟨"D3.paths:06", "S"⟩,
+  ⟨"D3.paths:07", "R"⟩,
+  ⟨"D3.paths:08", "Ccut"⟩,
+  ⟨"D3.paths:09", "S1"⟩,
+  ⟨"D3.paths:10", "R1"⟩,
+  ⟨"D3.paths:11", "C1cut"⟩,
+  ⟨"D3.paths:12", "S2"⟩,
+  ⟨"D3.paths:13", "R2"⟩,
+  ⟨"D3.paths:14", "C2cut"⟩,
+  ⟨"D3.routes:01", "rtC1"⟩,
+  ⟨"D3.routes:02", "C1"⟩,
+  ⟨"D3.routes:03", "rtC2"⟩,
+  ⟨"D3.routes:04", "C2"⟩,
+  ⟨"D3.routes:05", "rtC"⟩,
+  ⟨"D3.routes:06", "C"⟩,
+  ⟨"D3.routes:07", "rtC1"⟩,
+  ⟨"D3.routes:08", "C1"⟩,
+  ⟨"D3.routes:09", "delta"⟩,
+  ⟨"D3.routes:10", "kLemma"⟩,
+  ⟨"D3.routes:11", "C"⟩,
+  ⟨"D3.routes:12", "Q12"⟩,
+  ⟨"D3.routes:13", "kLemma"⟩,
+  ⟨"D3.routes:14", "C1"⟩,
+  ⟨"D3.routes:15", "C2"⟩,
+  ⟨"D3.routes:16", "rtC"⟩,
+  ⟨"D3.routes:17", "C"⟩,
+  ⟨"D3.routes:18", "rtC1"⟩,
+  ⟨"D3.routes:19", "C1"⟩,
+  ⟨"D3.route_definition:01", "prefix"⟩,
+  ⟨"D3.route_definition:02", "later"⟩,
+  ⟨"D3.route_definition:03", "earlier"⟩,
+  ⟨"D3.route_definition:04", "parallelClass"⟩,
+  ⟨"D3.route_definition:05", "kLemma"⟩,
+  ⟨"Galois.trim:01", "g"⟩,
+  ⟨"Galois.trim:02", "F"⟩,
+  ⟨"Galois.trim:03", "leaf"⟩,
+  ⟨"Galois.trim:04", "trimLeaf"⟩,
+  ⟨"Galois.trim:05", "n"⟩,
+  ⟨"Galois.trim:06", "Ft"⟩,
+  ⟨"Galois.trim:07", "trimWidth"⟩,
+  ⟨"Galois.trim:08", "F"⟩,
+  ⟨"Galois.trim:09", "trimS"⟩,
+  ⟨"Galois.trim:10", "trimR"⟩,
+  ⟨"Galois.trim:11", "trimCut"⟩,
+  ⟨"Galois.trim:12", "Ft"⟩,
+  ⟨"Galois.fibers:01", "p"⟩,
+  ⟨"Galois.fibers:02", "Fp"⟩,
+  ⟨"Galois.fibers:03", "Ft"⟩,
+  ⟨"Galois.fibers:04", "Fp"⟩,
+  ⟨"Galois.fibers:05", "Ft"⟩,
+  ⟨"Galois.fibers:06", "muP"⟩,
+  ⟨"Galois.fibers:07", "bufferWidth"⟩,
+  ⟨"Galois.fibers:08", "leftP"⟩,
+  ⟨"Galois.fibers:09", "rightP"⟩,
+  ⟨"Galois.fibers:10", "FtP"⟩,
+  ⟨"Galois.fibers:11", "QtP"⟩,
+  ⟨"Galois.fibers:12", "k"⟩,
+  ⟨"Galois.fibers:13", "Fp"⟩,
+  ⟨"Galois.fibers:14", "Fret"⟩,
+  ⟨"Galois.fibers:15", "numRoutes"⟩,
+  ⟨"Galois.fibers:16", "loss"⟩,
+  ⟨"Galois.overlap:01", "p"⟩,
+  ⟨"Galois.overlap:02", "q"⟩,
+  ⟨"Galois.overlap:03", "sigma"⟩,
+  ⟨"Galois.overlap:04", "deck"⟩,
+  ⟨"Galois.overlap:05", "X"⟩,
+  ⟨"Galois.overlap:06", "Y"⟩,
+  ⟨"Galois.overlap:07", "sigmaQp"⟩,
+  ⟨"Galois.overlap:08", "sigma0"⟩,
+  ⟨"Galois.overlap:09", "Qp"⟩,
+  ⟨"Galois.overlap:10", "k"⟩,
+  ⟨"Galois.overlap:11", "Fp"⟩,
+  ⟨"Galois.overlap:12", "Qq"⟩,
+  ⟨"Galois.overlap:13", "k"⟩,
+  ⟨"Galois.overlap:14", "Fq"⟩,
+  ⟨"Galois.overlap:15", "classSigma"⟩,
+  ⟨"Galois.overlap:16", "classQ"⟩,
+  ⟨"Galois.overlap:17", "Xc"⟩,
+  ⟨"Galois.overlap:18", "X"⟩,
+  ⟨"Galois.overlap:19", "unionA"⟩,
+  ⟨"Galois.overlap:20", "A"⟩,
+  ⟨"Galois.buffers_and_call:01", "sigmaFp"⟩,
+  ⟨"Galois.buffers_and_call:02", "sigma"⟩,
+  ⟨"Galois.buffers_and_call:03", "Fp"⟩,
+  ⟨"Galois.buffers_and_call:04", "Fq"⟩,
+  ⟨"Galois.buffers_and_call:05", "sigmaLeft"⟩,
+  ⟨"Galois.buffers_and_call:06", "sigmaRight"⟩,
+  ⟨"Galois.buffers_and_call:07", "leftQ"⟩,
+  ⟨"Galois.buffers_and_call:08", "rightQ"⟩,
+  ⟨"Galois.buffers_and_call:09", "l1"⟩,
+  ⟨"Galois.buffers_and_call:10", "l2"⟩,
+  ⟨"Galois.buffers_and_call:11", "l3"⟩,
+  ⟨"Galois.buffers_and_call:12", "l4"⟩,
+  ⟨"Galois.buffers_and_call:13", "callC"⟩,
+  ⟨"Galois.buffers_and_call:14", "callC1"⟩,
+  ⟨"Galois.buffers_and_call:15", "callC2"⟩,
+  ⟨"Galois.buffers_and_call:16", "callRt"⟩,
+  ⟨"Galois.buffers_and_call:17", "callRt1"⟩,
+  ⟨"Galois.buffers_and_call:18", "callRt2"⟩,
+  ⟨"Galois.buffers_and_call:19", "callDelta"⟩,
+  ⟨"Galois.buffers_and_call:20", "callRect"⟩,
+  ⟨"Galois.buffers_and_call:21", "sigmaP"⟩,
+  ⟨"Galois.buffers_and_call:22", "sigma"⟩,
+  ⟨"Galois.buffers_and_call:23", "p"⟩,
+  ⟨"Galois.buffers_and_call:24", "q"⟩,
+  ⟨"Galois.inject_length:01", "QtP"⟩,
+  ⟨"Galois.inject_length:02", "k"⟩,
+  ⟨"Galois.inject_length:03", "Fp"⟩,
+  ⟨"Galois.inject_length:04", "g0"⟩,
+  ⟨"Galois.inject_length:05", "canonicalRect"⟩,
+  ⟨"Galois.inject_length:06", "Yc"⟩,
+  ⟨"Galois.inject_length:07", "Y"⟩,
+  ⟨"Galois.inject_length:08", "B"⟩,
+  ⟨"Galois.inject_length:09", "rhoY"⟩,
+  ⟨"Galois.inject_length:10", "Qp"⟩,
+  ⟨"Galois.inject_length:11", "k"⟩,
+  ⟨"Galois.inject_length:12", "Fp"⟩,
+  ⟨"Galois.inject_length:13", "rhoAll"⟩,
+  ⟨"Galois.inject_length:14", "rhoX"⟩,
+  ⟨"Galois.inject_length:15", "FtP"⟩,
+  ⟨"Galois.inject_length:16", "rhoLength"⟩,
+  ⟨"Galois.inject_length:17", "n"⟩,
+  ⟨"Galois.inject_length:18", "QtP"⟩,
+  ⟨"Galois.inject_length:19", "QtQ"⟩,
+  ⟨"Galois.inject_length:20", "FtQ"⟩,
+  ⟨"Galois.inject_length:21", "g0"⟩,
+  ⟨"Galois.inject_length:22", "sigma"⟩,
+  ⟨"Galois.inject_length:23", "deck"⟩,
+  ⟨"Galois.count_area:01", "relation"⟩,
+  ⟨"Galois.count_area:02", "d"⟩,
+  ⟨"Galois.count_area:03", "Ft"⟩,
+  ⟨"Galois.count_area:04", "Ah"⟩,
+  ⟨"Galois.count_area:05", "g0"⟩,
+  ⟨"Galois.count_area:06", "twoD"⟩,
+  ⟨"Galois.count_area:07", "d"⟩,
+  ⟨"Galois.count_area:08", "rectSupport"⟩,
+  ⟨"Galois.count_area:09", "rectUnion"⟩,
+  ⟨"Galois.count_area:10", "p"⟩,
+  ⟨"Galois.count_area:11", "QtP"⟩,
+  ⟨"Galois.count_area:12", "k"⟩,
+  ⟨"Galois.count_area:13", "Fp"⟩,
+  ⟨"Galois.count_area:14", "targetPoint"⟩,
+  ⟨"Galois.count_area:15", "mult"⟩,
+  ⟨"Galois.count_area:16", "areaX"⟩,
+  ⟨"Galois.count_area:17", "twoD"⟩,
+  ⟨"Galois.count_area:18", "wadAllNorm"⟩,
+  ⟨"Galois.count_area:19", "WcanAll"⟩,
+  ⟨"Galois.count_area:20", "Yc"⟩,
+  ⟨"Galois.count_area:21", "Y"⟩,
+  ⟨"Galois.count_area:22", "B"⟩,
+  ⟨"Galois.count_area:23", "widthRet"⟩,
+  ⟨"Galois.count_area:24", "loss"⟩,
+  ⟨"Galois.count_area:25", "boundD"⟩,
+  ⟨"NonGalois.refinement:01", "g"⟩,
+  ⟨"NonGalois.refinement:02", "h"⟩,
+  ⟨"NonGalois.refinement:03", "Z"⟩,
+  ⟨"NonGalois.refinement:04", "X"⟩,
+  ⟨"NonGalois.refinement:05", "gz"⟩,
+  ⟨"NonGalois.refinement:06", "g"⟩,
+  ⟨"NonGalois.refinement:07", "h"⟩,
+  ⟨"NonGalois.refinement:08", "Dz"⟩,
+  ⟨"NonGalois.refinement:09", "factD"⟩,
+  ⟨"NonGalois.refinement:10", "D"⟩,
+  ⟨"NonGalois.inverse_families:01", "Az"⟩,
+  ⟨"NonGalois.inverse_families:02", "h"⟩,
+  ⟨"NonGalois.inverse_families:03", "A"⟩,
+  ⟨"NonGalois.inverse_families:04", "Ahz"⟩,
+  ⟨"NonGalois.inverse_families:05", "h"⟩,
+  ⟨"NonGalois.inverse_families:06", "Ah"⟩,
+  ⟨"NonGalois.inverse_families:07", "Fz"⟩,
+  ⟨"NonGalois.inverse_families:08", "h"⟩,
+  ⟨"NonGalois.inverse_families:09", "FhatPrinted"⟩,
+  ⟨"NonGalois.inverse_families:10", "F"⟩,
+  ⟨"NonGalois.inverse_families:11", "liftLeaf"⟩,
+  ⟨"NonGalois.inverse_families:12", "lift"⟩,
+  ⟨"NonGalois.inverse_families:13", "restriction"⟩,
+  ⟨"NonGalois.scale:01", "widthFz"⟩,
+  ⟨"NonGalois.scale:02", "Fz"⟩,
+  ⟨"NonGalois.scale:03", "m"⟩,
+  ⟨"NonGalois.scale:04", "h"⟩,
+  ⟨"NonGalois.scale:05", "widthF"⟩,
+  ⟨"NonGalois.scale:06", "F"⟩,
+  ⟨"NonGalois.scale:07", "selectedMapZ"⟩,
+  ⟨"NonGalois.scale:08", "Ahz"⟩,
+  ⟨"NonGalois.scale:09", "unionAhz"⟩,
+  ⟨"NonGalois.scale:10", "B"⟩,
+  ⟨"NonGalois.scale:11", "unionB"⟩,
+  ⟨"NonGalois.scale:12", "dz"⟩,
+  ⟨"NonGalois.scale:13", "d"⟩,
+  ⟨"NonGalois.scale:14", "m"⟩,
+  ⟨"NonGalois.scale:15", "h"⟩,
+  ⟨"NonGalois.scale:16", "gz"⟩,
+  ⟨"NonGalois.inequality:01", "widthFz"⟩,
+  ⟨"NonGalois.inequality:02", "Fz"⟩,
+  ⟨"NonGalois.inequality:03", "d"⟩,
+  ⟨"NonGalois.inequality:04", "m"⟩,
+  ⟨"NonGalois.inequality:05", "h"⟩,
+  ⟨"NonGalois.inequality:06", "n"⟩,
+  ⟨"NonGalois.inequality:07", "wadNorm"⟩,
+  ⟨"NonGalois.inequality:08", "Wcan"⟩,
+  ⟨"NonGalois.inequality:09", "Yc"⟩,
+  ⟨"NonGalois.inequality:10", "Y"⟩,
+  ⟨"NonGalois.inequality:11", "unionB"⟩,
+  ⟨"NonGalois.inequality:12", "B"⟩,
+  ⟨"NonGalois.inequality:13", "errorFunction"⟩,
+  ⟨"NonGalois.inequality:14", "constZ"⟩,
+  ⟨"NonGalois.inequality:15", "absChiY"⟩,
+  ⟨"NonGalois.inequality:16", "chiY"⟩,
+  ⟨"NonGalois.inequality:17", "Y"⟩,
+  ⟨"NonGalois.inequality:18", "numB"⟩,
+  ⟨"NonGalois.inequality:19", "B"⟩,
+  ⟨"NonGalois.inequality:20", "factD"⟩,
+  ⟨"NonGalois.inequality:21", "D"⟩,
+  ⟨"NonGalois.inequality:22", "boundZ"⟩
+]
 -- END WANDERERS SOURCE TABLE
 
 def wandererPackage : Package :=
   ⟨wandererBinders, wandererSignatures, wandererCalls, wandererAtoms, wandererProse,
-    wandererConstructors, wandererDerivations, wandererDefinitionNodes, wandererCallees⟩
+    wandererConstructors, wandererDerivations, wandererDefinitionNodes, wandererCallees,
+    wandererSymbolSites, wandererSymbolBindings⟩
 
 theorem wanderer_atomic_total :
     (sectionOccurrences .wanderers).all (validAtomic wandererPackage) = true ∧
@@ -930,8 +1522,13 @@ theorem wanderer_prose_total :
 
 theorem wanderer_table_typed :
     validPackage wandererPackage = true ∧
-    wandererBinders.length = 142 ∧ wandererCalls.length = 29 ∧
+    wandererBinders.length = 146 ∧ wandererCalls.length = 29 ∧
     wandererProse.length = 19 := by
+  decide +kernel
+
+theorem wanderer_symbols_total :
+    validSymbolTable wandererPackage = true ∧
+    wandererSymbolSites.length = 275 := by
   decide +kernel
 
 theorem wanderer_callees_total :
@@ -941,7 +1538,7 @@ theorem wanderer_callees_total :
 
 theorem wanderer_binder_graph_typed :
     validDerivationGraph wandererPackage = true ∧
-    wandererDerivations.length = 142 := by
+    wandererDerivations.length = 146 := by
   decide +kernel
 
 theorem distinct_lift_and_restriction :
@@ -1084,50 +1681,58 @@ sections must supply their own complete inventories, not infer them from
 their proposed calls. -/
 abbrev ProseInventory := List (String × String)
 
-def CompleteSourceSection (s : Section) (audit : ProseInventory)
-    (p : Package) : Prop :=
-  CheckedSection s p ∧ p.prose.map (fun a => (a.origin, a.span)) = audit
+structure SourceInventory where
+  prose : ProseInventory
+  symbols : List SymbolSite
 
-def ValueSectionMap (audit : ProseInventory) : Prop :=
+def wanderersInventory : SourceInventory :=
+  ⟨wanderersProseInventory, wandererSymbolSites⟩
+
+def CompleteSourceSection (s : Section) (audit : SourceInventory)
+    (p : Package) : Prop :=
+  CheckedSection s p ∧ p.prose.map (fun a => (a.origin, a.span)) = audit.prose ∧
+    p.symbols = audit.symbols
+
+def ValueSectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .value audit p
 
-def OptimismSectionMap (audit : ProseInventory) : Prop :=
+def OptimismSectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .optimism audit p
 
-def DichotomySectionMap (audit : ProseInventory) : Prop :=
+def DichotomySectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .dichotomy audit p
 
-def TameSectionMap (audit : ProseInventory) : Prop :=
+def TameSectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .tame audit p
 
-def WaveSectionMap (audit : ProseInventory) : Prop :=
+def WaveSectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .wave audit p
 
-def MarkingsSectionMap (audit : ProseInventory) : Prop :=
+def MarkingsSectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .markings audit p
 
-def TranslationSectionMap (audit : ProseInventory) : Prop :=
+def TranslationSectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .translation audit p
 
-def CloningSectionMap (audit : ProseInventory) : Prop :=
+def CloningSectionMap (audit : SourceInventory) : Prop :=
   ∃ p, CompleteSourceSection .cloning audit p
 
 def WanderersSectionMap : Prop :=
-  ∃ p, CompleteSourceSection .wanderers wanderersProseInventory p
+  ∃ p, CompleteSourceSection .wanderers wanderersInventory p
 
 theorem wanderers_source_section : WanderersSectionMap := by
-  exact ⟨wandererPackage, wanderers_checked_section, wanderer_prose_total.1⟩
+  exact ⟨wandererPackage, wanderers_checked_section, wanderer_prose_total.1, rfl⟩
 
-def auditedProse (audit : Section → ProseInventory) (s : Section) : ProseInventory :=
-  if s = .wanderers then wanderersProseInventory else audit s
+def auditedInventory (audit : Section → SourceInventory) (s : Section) : SourceInventory :=
+  if s = .wanderers then wanderersInventory else audit s
 
 /-- The finite source-boundary map over the actual locked atomic manifest
 and independently supplied prose inventories. The section-indexed
 packages retain local binders, typed operands, exact call-site substitutions,
 and definition anchors; there is no display-row factorization. -/
-def NativeSourceBoundaryMap (audit : Section → ProseInventory) : Prop :=
+def NativeSourceBoundaryMap (audit : Section → SourceInventory) : Prop :=
   ∃ p : Section → Package, FullAtomicMap p ∧
-    ∀ s, CompleteSourceSection s (auditedProse audit s) (p s)
+    ∀ s, CompleteSourceSection s (auditedInventory audit s) (p s)
 
 /-- Each of the nine numbered-section classes is nonempty and strictly
 smaller than the archived whole. -/
@@ -1140,7 +1745,7 @@ theorem every_section_strict :
 /-- Eight named residual source-section cases suffice for the finite
 native boundary map; the ninth case is a concrete checked package.
 This theorem does not assert the truth of the analytic demands. -/
-theorem assemble_native_source_boundary_map (audit : Section → ProseInventory)
+theorem assemble_native_source_boundary_map (audit : Section → SourceInventory)
     (hv : ValueSectionMap (audit .value))
     (ho : OptimismSectionMap (audit .optimism))
     (hd : DichotomySectionMap (audit .dichotomy))

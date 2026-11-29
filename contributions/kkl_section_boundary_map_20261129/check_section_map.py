@@ -100,7 +100,7 @@ sigs = index(T["sigs"], "key")
 calls = index(T["calls"], "key")
 atoms = index(T["atomicRows"], "id")
 prose = index(T["proseRows"], "origin")
-assert len(terms) == 142 and len(calls) == 29 and len(prose) == 19
+assert len(terms) == 146 and len(calls) == 29 and len(prose) == 19
 assert list(atoms) == [o["id"] for o, _ in wanderers]
 expected_keys = {
     (2344,84): ["qa_context"],
@@ -169,6 +169,17 @@ for c in callees.values():
     assert c["kind"] in ["bibliographic","definition","construction","theoremCall","statement","analyticDemand"]
     assert c["anchors"] and all(a["locator"] and (a["node"] == "" or a["node"] in known) for a in c["anchors"])
     assert not sigs[c["key"]]["node"] or sigs[c["key"]]["node"] in [a["node"] for a in c["anchors"]]
+symbols = index(T["symbolSites"], "id")
+bindings = index(T["symbolBindings"], "id")
+assert list(symbols) == list(bindings)
+assert len(symbols) == 275
+for key, site in symbols.items():
+    assert terms[bindings[key]["actual"]]["ty"] == site["expected"]
+assert sum(c["count"] for c in T["symbolClauses"]) == len(symbols)
+for clause in T["symbolClauses"]:
+    actual = [s for s in T["symbolSites"] if s["id"].startswith(clause["key"] + ":")]
+    assert len(actual) == clause["count"]
+    assert all(s["span"] == clause["span"] for s in actual)
 generated = [
     block("wandererBinders","Binder",[rec(q(t["id"]),t["ty"],q(t["loc"]),q(t["expr"])) for t in T["terms"]]),
     block("wandererSignatures","Signature",[
@@ -182,6 +193,8 @@ generated = [
     block("wandererDerivations","Derivation",[rec(q(t["key"]),q(t["constructor"]),q(t["role"]),a(t["inputs"])) for t in T["derivations"]]),
     block("wandererDefinitionNodes","DefinitionNode",[rec(q(t["id"]),q(t["kind"]),q(t["label"]),t["file"],t["line"]) for t in T["knownDefinitions"]]),
     block("wandererCallees","DemandCallee",[rec(q(t["key"]),"."+t["kind"],a(t["anchors"],lambda x: rec(q(x["node"]),q(x["locator"])))) for t in T["callees"]]),
+    block("wandererSymbolSites","SymbolSite",[rec(q(t["id"]),q(t["span"]),q(t["printed"]),t["expected"]) for t in T["symbolSites"]]),
+    block("wandererSymbolBindings","SymbolBinding",[rec(q(t["id"]),q(t["actual"])) for t in T["symbolBindings"]]),
 ]
 assert L.split("-- BEGIN WANDERERS SOURCE TABLE\n",1)[1].split("\n-- END WANDERERS SOURCE TABLE",1)[0] == "\n\n".join(generated)
 assert all(f"({q(t['origin'])}, {q(t['range'])})" in L.split("def wanderersProseInventory",1)[1].split("\n]",1)[0] for t in T["proseRows"])

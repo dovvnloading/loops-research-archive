@@ -851,6 +851,30 @@
       "ty": ".nat",
       "loc": "D.3 universal route index",
       "expr": "index k in D.3, separate from the Galois proof's rectangle index"
+    },
+    {
+      "id": "errorFunction",
+      "ty": ".errorFunction",
+      "loc": "D.2",
+      "expr": "nonnegative additive constant function of absolute Euler characteristic, target compact-family cardinality and degree bound"
+    },
+    {
+      "id": "absChiY",
+      "ty": ".nat",
+      "loc": "D.2",
+      "expr": "absolute Euler characteristic of Y"
+    },
+    {
+      "id": "minVisits",
+      "ty": ".nat",
+      "loc": "D.1",
+      "expr": "n−1 intermediate visits required by D.1"
+    },
+    {
+      "id": "twoD",
+      "ty": ".nat",
+      "loc": "D.1 Galois proof",
+      "expr": "2*d sheet multiplicity bound"
     }
   ],
   "sigs": [
@@ -1449,6 +1473,18 @@
         {
           "name": "wadNorm",
           "ty": ".scalar"
+        },
+        {
+          "name": "errorFunction",
+          "ty": ".errorFunction"
+        },
+        {
+          "name": "absChi",
+          "ty": ".nat"
+        },
+        {
+          "name": "minVisits",
+          "ty": ".nat"
         }
       ],
       "hyps": [
@@ -1583,6 +1619,20 @@
             8,
             13,
             15
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1",
+          "inds": [
+            31,
+            11,
+            13,
+            30,
+            12,
+            3,
+            32,
+            8
           ],
           "status": "demand"
         }
@@ -1712,6 +1762,18 @@
         {
           "name": "wadNorm",
           "ty": ".scalar"
+        },
+        {
+          "name": "errorFunction",
+          "ty": ".errorFunction"
+        },
+        {
+          "name": "absChi",
+          "ty": ".nat"
+        },
+        {
+          "name": "minVisits",
+          "ty": ".nat"
         }
       ],
       "hyps": [
@@ -1846,6 +1908,20 @@
             8,
             13,
             15
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1",
+          "inds": [
+            31,
+            11,
+            13,
+            30,
+            12,
+            3,
+            32,
+            8
           ],
           "status": "demand"
         }
@@ -3609,7 +3685,10 @@
         "Zc",
         "Yc",
         "gz0",
-        "wadNorm"
+        "wadNorm",
+        "errorFunction",
+        "absChiY",
+        "minVisits"
       ],
       "hypActual": [
         [
@@ -3697,6 +3776,16 @@
           "n",
           "constZ",
           "boundZ"
+        ],
+        [
+          "absChiY",
+          "chiY",
+          "constZ",
+          "errorFunction",
+          "numB",
+          "Dz",
+          "minVisits",
+          "n"
         ]
       ]
     },
@@ -3734,7 +3823,10 @@
         "Xc",
         "Yc",
         "g0",
-        "wadNorm"
+        "wadNorm",
+        "errorFunction",
+        "absChiY",
+        "minVisits"
       ],
       "hypActual": [
         [
@@ -3822,6 +3914,16 @@
           "n",
           "constD",
           "boundD"
+        ],
+        [
+          "absChiY",
+          "chiY",
+          "constD",
+          "errorFunction",
+          "numB",
+          "D",
+          "minVisits",
+          "n"
         ]
       ]
     },
@@ -4993,7 +5095,8 @@
     {
       "key": "topology_error",
       "args": [
-        ".integer",
+        ".errorFunction",
+        ".nat",
         ".nat",
         ".nat"
       ],
@@ -5725,6 +5828,32 @@
         "(.compact .z)"
       ],
       "result": ".nat"
+    },
+    {
+      "key": "topology_budget_function",
+      "args": [],
+      "result": ".errorFunction"
+    },
+    {
+      "key": "absolute_euler",
+      "args": [
+        ".integer"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "predecessor_nat",
+      "args": [
+        ".nat"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "twice_degree",
+      "args": [
+        ".nat"
+      ],
+      "result": ".nat"
     }
   ],
   "derivations": [
@@ -5968,32 +6097,11 @@
       ]
     },
     {
-      "key": "constD",
-      "constructor": "topology_error",
-      "role": "definition",
-      "inputs": [
-        "chiY",
-        "numB",
-        "D"
-      ]
-    },
-    {
       "key": "widthF",
       "constructor": "foliation_width_x",
       "role": "definition",
       "inputs": [
         "F"
-      ]
-    },
-    {
-      "key": "boundD",
-      "constructor": "wanderers_bound",
-      "role": "definition",
-      "inputs": [
-        "d",
-        "n",
-        "wadNorm",
-        "constD"
       ]
     },
     {
@@ -6977,27 +7085,6 @@
       ]
     },
     {
-      "key": "constZ",
-      "constructor": "topology_error",
-      "role": "definition",
-      "inputs": [
-        "chiY",
-        "numB",
-        "factD"
-      ]
-    },
-    {
-      "key": "boundZ",
-      "constructor": "wanderers_bound",
-      "role": "definition",
-      "inputs": [
-        "dz",
-        "n",
-        "wadNorm",
-        "constZ"
-      ]
-    },
-    {
       "key": "leafZ",
       "constructor": "leaf_z",
       "role": "universal",
@@ -7032,6 +7119,80 @@
         "Az",
         "startZ",
         "finishZ"
+      ]
+    },
+    {
+      "key": "errorFunction",
+      "constructor": "topology_budget_function",
+      "role": "choice",
+      "inputs": []
+    },
+    {
+      "key": "absChiY",
+      "constructor": "absolute_euler",
+      "role": "definition",
+      "inputs": [
+        "chiY"
+      ]
+    },
+    {
+      "key": "minVisits",
+      "constructor": "predecessor_nat",
+      "role": "definition",
+      "inputs": [
+        "n"
+      ]
+    },
+    {
+      "key": "twoD",
+      "constructor": "twice_degree",
+      "role": "definition",
+      "inputs": [
+        "d"
+      ]
+    },
+    {
+      "key": "constD",
+      "constructor": "topology_error",
+      "role": "definition",
+      "inputs": [
+        "errorFunction",
+        "absChiY",
+        "numB",
+        "D"
+      ]
+    },
+    {
+      "key": "boundD",
+      "constructor": "wanderers_bound",
+      "role": "definition",
+      "inputs": [
+        "d",
+        "n",
+        "wadNorm",
+        "constD"
+      ]
+    },
+    {
+      "key": "constZ",
+      "constructor": "topology_error",
+      "role": "definition",
+      "inputs": [
+        "errorFunction",
+        "absChiY",
+        "numB",
+        "factD"
+      ]
+    },
+    {
+      "key": "boundZ",
+      "constructor": "wanderers_bound",
+      "role": "definition",
+      "inputs": [
+        "dz",
+        "n",
+        "wadNorm",
+        "constZ"
       ]
     }
   ],
@@ -7433,6 +7594,2847 @@
           "locator": "KKL inequality D.2"
         }
       ]
+    }
+  ],
+  "symbolSites": [
+    {
+      "id": "D1.map:01",
+      "span": "2347–2350",
+      "printed": "X",
+      "expected": "(.surface .x)"
+    },
+    {
+      "id": "D1.map:02",
+      "span": "2347–2350",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "D1.map:03",
+      "span": "2347–2350",
+      "printed": "g:X→Y",
+      "expected": "(.map .x .y)"
+    },
+    {
+      "id": "D1.map:04",
+      "span": "2347–2350",
+      "printed": "X (domain)",
+      "expected": "(.surface .x)"
+    },
+    {
+      "id": "D1.map:05",
+      "span": "2347–2350",
+      "printed": "Y (codomain)",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "D1.map:06",
+      "span": "2347–2350",
+      "printed": "D",
+      "expected": ".nat"
+    },
+    {
+      "id": "D1.compacts:01",
+      "span": "2347–2350",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "D1.compacts:02",
+      "span": "2347–2350",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "D1.compacts:03",
+      "span": "2347–2350",
+      "printed": "union B",
+      "expected": "(.pointSet .y)"
+    },
+    {
+      "id": "D1.compacts:04",
+      "span": "2347–2350",
+      "printed": "critical values of g",
+      "expected": "(.pointSet .y)"
+    },
+    {
+      "id": "D1.compacts:05",
+      "span": "2347–2350",
+      "printed": "g",
+      "expected": "(.map .x .y)"
+    },
+    {
+      "id": "D1.compacts:06",
+      "span": "2347–2350",
+      "printed": "A",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.compacts:07",
+      "span": "2347–2350",
+      "printed": "g⁻¹(union B)",
+      "expected": "(.pointSet .x)"
+    },
+    {
+      "id": "D1.compacts:08",
+      "span": "2347–2350",
+      "printed": "g",
+      "expected": "(.map .x .y)"
+    },
+    {
+      "id": "D1.compacts:09",
+      "span": "2347–2350",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "D1.compacts:10",
+      "span": "2347–2350",
+      "printed": "A-hat",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.compacts:11",
+      "span": "2347–2350",
+      "printed": "A",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.compacts:12",
+      "span": "2347–2350",
+      "printed": "g restricted",
+      "expected": "(.restrictedMap .x .y)"
+    },
+    {
+      "id": "D1.compacts:13",
+      "span": "2347–2350",
+      "printed": "union A-hat",
+      "expected": "(.pointSet .x)"
+    },
+    {
+      "id": "D1.compacts:14",
+      "span": "2347–2350",
+      "printed": "A-hat",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.compacts:15",
+      "span": "2347–2350",
+      "printed": "union B",
+      "expected": "(.pointSet .y)"
+    },
+    {
+      "id": "D1.compacts:16",
+      "span": "2347–2350",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "D1.compacts:17",
+      "span": "2347–2350",
+      "printed": "d",
+      "expected": ".nat"
+    },
+    {
+      "id": "D1.foliation:01",
+      "span": "2350–2364",
+      "printed": "F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "D1.foliation:02",
+      "span": "2350–2364",
+      "printed": "X",
+      "expected": "(.surface .x)"
+    },
+    {
+      "id": "D1.foliation:03",
+      "span": "2350–2364",
+      "printed": "every leaf",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D1.foliation:04",
+      "span": "2350–2364",
+      "printed": "initial component",
+      "expected": "(.compact .x)"
+    },
+    {
+      "id": "D1.foliation:05",
+      "span": "2350–2364",
+      "printed": "A-hat",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.foliation:06",
+      "span": "2350–2364",
+      "printed": "terminal component",
+      "expected": "(.compact .x)"
+    },
+    {
+      "id": "D1.foliation:07",
+      "span": "2350–2364",
+      "printed": "A",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.foliation:08",
+      "span": "2350–2364",
+      "printed": "n−1",
+      "expected": ".nat"
+    },
+    {
+      "id": "D1.foliation:09",
+      "span": "2350–2364",
+      "printed": "n",
+      "expected": ".nat"
+    },
+    {
+      "id": "D1.foliation:10",
+      "span": "2350–2364",
+      "printed": "A",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.foliation:11",
+      "span": "2350–2364",
+      "printed": "number of intermediate visits",
+      "expected": ".nat"
+    },
+    {
+      "id": "D1.foliation:12",
+      "span": "2350–2364",
+      "printed": "A-hat",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D1.foliation:13",
+      "span": "2350–2364",
+      "printed": "initial component not crossed",
+      "expected": "(.compact .x)"
+    },
+    {
+      "id": "D2.inequality:01",
+      "span": "2365–2368",
+      "printed": "norm W(F)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "D2.inequality:02",
+      "span": "2365–2368",
+      "printed": "F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "D2.inequality:03",
+      "span": "2365–2368",
+      "printed": "2d",
+      "expected": ".nat"
+    },
+    {
+      "id": "D2.inequality:04",
+      "span": "2365–2368",
+      "printed": "d",
+      "expected": ".nat"
+    },
+    {
+      "id": "D2.inequality:05",
+      "span": "2365–2368",
+      "printed": "n",
+      "expected": ".nat"
+    },
+    {
+      "id": "D2.inequality:06",
+      "span": "2365–2368",
+      "printed": "norm W_can^(h+v)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "D2.inequality:07",
+      "span": "2365–2368",
+      "printed": "W_can^(h+v)",
+      "expected": "(.wad .yc)"
+    },
+    {
+      "id": "D2.inequality:08",
+      "span": "2365–2368",
+      "printed": "Y minus union B",
+      "expected": "(.surface .yc)"
+    },
+    {
+      "id": "D2.inequality:09",
+      "span": "2365–2368",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "D2.inequality:10",
+      "span": "2365–2368",
+      "printed": "union B",
+      "expected": "(.pointSet .y)"
+    },
+    {
+      "id": "D2.inequality:11",
+      "span": "2365–2368",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "D2.inequality:12",
+      "span": "2365–2368",
+      "printed": "C",
+      "expected": ".errorFunction"
+    },
+    {
+      "id": "D2.inequality:13",
+      "span": "2365–2368",
+      "printed": "C(|chi(Y)|,|B|,D)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "D2.inequality:14",
+      "span": "2365–2368",
+      "printed": "|chi(Y)|",
+      "expected": ".nat"
+    },
+    {
+      "id": "D2.inequality:15",
+      "span": "2365–2368",
+      "printed": "chi(Y)",
+      "expected": ".integer"
+    },
+    {
+      "id": "D2.inequality:16",
+      "span": "2365–2368",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "D2.inequality:17",
+      "span": "2365–2368",
+      "printed": "|B|",
+      "expected": ".nat"
+    },
+    {
+      "id": "D2.inequality:18",
+      "span": "2365–2368",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "D2.inequality:19",
+      "span": "2365–2368",
+      "printed": "D",
+      "expected": ".nat"
+    },
+    {
+      "id": "D2.inequality:20",
+      "span": "2365–2368",
+      "printed": "right-hand side",
+      "expected": ".scalar"
+    },
+    {
+      "id": "D3.paths:01",
+      "span": "2370–2378",
+      "printed": "C",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.paths:02",
+      "span": "2370–2378",
+      "printed": "C1",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.paths:03",
+      "span": "2370–2378",
+      "printed": "C2",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.paths:04",
+      "span": "2370–2378",
+      "printed": "X",
+      "expected": "(.surface .x)"
+    },
+    {
+      "id": "D3.paths:05",
+      "span": "2370–2378",
+      "printed": "A",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "D3.paths:06",
+      "span": "2370–2378",
+      "printed": "base-cut for C",
+      "expected": "(.surface .cut)"
+    },
+    {
+      "id": "D3.paths:07",
+      "span": "2370–2378",
+      "printed": "remaining archipelago for C",
+      "expected": "(.compactFamily .cut)"
+    },
+    {
+      "id": "D3.paths:08",
+      "span": "2370–2378",
+      "printed": "C in base-cut",
+      "expected": "(.path .cut)"
+    },
+    {
+      "id": "D3.paths:09",
+      "span": "2370–2378",
+      "printed": "base-cut for C1",
+      "expected": "(.surface .cut1)"
+    },
+    {
+      "id": "D3.paths:10",
+      "span": "2370–2378",
+      "printed": "remaining archipelago for C1",
+      "expected": "(.compactFamily .cut1)"
+    },
+    {
+      "id": "D3.paths:11",
+      "span": "2370–2378",
+      "printed": "C1 in base-cut",
+      "expected": "(.path .cut1)"
+    },
+    {
+      "id": "D3.paths:12",
+      "span": "2370–2378",
+      "printed": "base-cut for C2",
+      "expected": "(.surface .cut2)"
+    },
+    {
+      "id": "D3.paths:13",
+      "span": "2370–2378",
+      "printed": "remaining archipelago for C2",
+      "expected": "(.compactFamily .cut2)"
+    },
+    {
+      "id": "D3.paths:14",
+      "span": "2370–2378",
+      "printed": "C2 in base-cut",
+      "expected": "(.path .cut2)"
+    },
+    {
+      "id": "D3.routes:01",
+      "span": "2372–2388",
+      "printed": "rt(C1)",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "D3.routes:02",
+      "span": "2372–2388",
+      "printed": "C1",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:03",
+      "span": "2372–2388",
+      "printed": "rt(C2)",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "D3.routes:04",
+      "span": "2372–2388",
+      "printed": "C2",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:05",
+      "span": "2372–2388",
+      "printed": "rt(C) in height equality",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "D3.routes:06",
+      "span": "2372–2388",
+      "printed": "C",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:07",
+      "span": "2372–2388",
+      "printed": "rt(C1) in height equality",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "D3.routes:08",
+      "span": "2372–2388",
+      "printed": "C1",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:09",
+      "span": "2372–2388",
+      "printed": "delta_k(C)",
+      "expected": "(.path .xc)"
+    },
+    {
+      "id": "D3.routes:10",
+      "span": "2372–2388",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "D3.routes:11",
+      "span": "2372–2388",
+      "printed": "C",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:12",
+      "span": "2372–2388",
+      "printed": "Q_k(C1,C2)",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "D3.routes:13",
+      "span": "2372–2388",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "D3.routes:14",
+      "span": "2372–2388",
+      "printed": "C1",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:15",
+      "span": "2372–2388",
+      "printed": "C2",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:16",
+      "span": "2372–2388",
+      "printed": "rt(C) in conclusion",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "D3.routes:17",
+      "span": "2372–2388",
+      "printed": "C",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.routes:18",
+      "span": "2372–2388",
+      "printed": "rt(C1) in conclusion",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "D3.routes:19",
+      "span": "2372–2388",
+      "printed": "C1",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "D3.route_definition:01",
+      "span": "2370–2388",
+      "printed": "kth first-hit prefix",
+      "expected": "(.path .cut)"
+    },
+    {
+      "id": "D3.route_definition:02",
+      "span": "2370–2388",
+      "printed": "Lambda_k",
+      "expected": "(.compactFamily .cut)"
+    },
+    {
+      "id": "D3.route_definition:03",
+      "span": "2370–2388",
+      "printed": "Omega_k",
+      "expected": "(.compactFamily .cut)"
+    },
+    {
+      "id": "D3.route_definition:04",
+      "span": "2370–2388",
+      "printed": "relative parallel class",
+      "expected": "(.pathClass .cut)"
+    },
+    {
+      "id": "D3.route_definition:05",
+      "span": "2370–2388",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.trim:01",
+      "span": "2390",
+      "printed": "g",
+      "expected": "(.map .x .y)"
+    },
+    {
+      "id": "Galois.trim:02",
+      "span": "2390",
+      "printed": "F before trimming",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.trim:03",
+      "span": "2390",
+      "printed": "leaf before trimming",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.trim:04",
+      "span": "2390",
+      "printed": "trimmed leaf",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.trim:05",
+      "span": "2390",
+      "printed": "n",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.trim:06",
+      "span": "2390",
+      "printed": "F after trimming (same printed glyph)",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.trim:07",
+      "span": "2390",
+      "printed": "trimmed width",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.trim:08",
+      "span": "2390",
+      "printed": "original F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.trim:09",
+      "span": "2390",
+      "printed": "trimmed leaf base-cut",
+      "expected": "(.surface .cutTrim)"
+    },
+    {
+      "id": "Galois.trim:10",
+      "span": "2390",
+      "printed": "trimmed leaf remaining compacts",
+      "expected": "(.compactFamily .cutTrim)"
+    },
+    {
+      "id": "Galois.trim:11",
+      "span": "2390",
+      "printed": "trimmed leaf in base-cut",
+      "expected": "(.path .cutTrim)"
+    },
+    {
+      "id": "Galois.trim:12",
+      "span": "2390",
+      "printed": "F in partition",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:01",
+      "span": "2390–2391",
+      "printed": "p",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.fibers:02",
+      "span": "2390–2391",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:03",
+      "span": "2390–2391",
+      "printed": "F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:04",
+      "span": "2390–2391",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:05",
+      "span": "2390–2391",
+      "printed": "F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:06",
+      "span": "2390–2391",
+      "printed": "extremal-width measure on F_p",
+      "expected": "(.measure .x)"
+    },
+    {
+      "id": "Galois.fibers:07",
+      "span": "2390–2391",
+      "printed": "4",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.fibers:08",
+      "span": "2390–2391",
+      "printed": "left buffer p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:09",
+      "span": "2390–2391",
+      "printed": "right buffer p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:10",
+      "span": "2390–2391",
+      "printed": "F-tilde_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:11",
+      "span": "2390–2391",
+      "printed": "Q-tilde_k(F_p)",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.fibers:12",
+      "span": "2390–2391",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.fibers:13",
+      "span": "2390–2391",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:14",
+      "span": "2390–2391",
+      "printed": "retained union of fibers",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.fibers:15",
+      "span": "2390–2391",
+      "printed": "route count",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.fibers:16",
+      "span": "2390–2391",
+      "printed": "discarded width",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.overlap:01",
+      "span": "2392–2393",
+      "printed": "p",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.overlap:02",
+      "span": "2392–2393",
+      "printed": "q",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.overlap:03",
+      "span": "2392–2393",
+      "printed": "sigma",
+      "expected": "(.map .x .x)"
+    },
+    {
+      "id": "Galois.overlap:04",
+      "span": "2392–2393",
+      "printed": "Deck(X/Y)",
+      "expected": "(.deckGroup .x .y)"
+    },
+    {
+      "id": "Galois.overlap:05",
+      "span": "2392–2393",
+      "printed": "X",
+      "expected": "(.surface .x)"
+    },
+    {
+      "id": "Galois.overlap:06",
+      "span": "2392–2393",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "Galois.overlap:07",
+      "span": "2392–2393",
+      "printed": "sigma Q_k(F_p)",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.overlap:08",
+      "span": "2392–2393",
+      "printed": "sigma on complement",
+      "expected": "(.map .xc .xc)"
+    },
+    {
+      "id": "Galois.overlap:09",
+      "span": "2392–2393",
+      "printed": "Q_k(F_p)",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.overlap:10",
+      "span": "2392–2393",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.overlap:11",
+      "span": "2392–2393",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.overlap:12",
+      "span": "2392–2393",
+      "printed": "Q_k(F_q)",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.overlap:13",
+      "span": "2392–2393",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.overlap:14",
+      "span": "2392–2393",
+      "printed": "F_q",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.overlap:15",
+      "span": "2392–2393",
+      "printed": "oriented homotopy class of sigma Q_k",
+      "expected": "(.pathClass .xc)"
+    },
+    {
+      "id": "Galois.overlap:16",
+      "span": "2392–2393",
+      "printed": "oriented homotopy class of Q_k",
+      "expected": "(.pathClass .xc)"
+    },
+    {
+      "id": "Galois.overlap:17",
+      "span": "2392–2393",
+      "printed": "X minus union A",
+      "expected": "(.surface .xc)"
+    },
+    {
+      "id": "Galois.overlap:18",
+      "span": "2392–2393",
+      "printed": "X",
+      "expected": "(.surface .x)"
+    },
+    {
+      "id": "Galois.overlap:19",
+      "span": "2392–2393",
+      "printed": "union A",
+      "expected": "(.pointSet .x)"
+    },
+    {
+      "id": "Galois.overlap:20",
+      "span": "2392–2393",
+      "printed": "A",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:01",
+      "span": "2393",
+      "printed": "sigma F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:02",
+      "span": "2393",
+      "printed": "sigma",
+      "expected": "(.map .x .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:03",
+      "span": "2393",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:04",
+      "span": "2393",
+      "printed": "F_q",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:05",
+      "span": "2393",
+      "printed": "sigma left buffer",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:06",
+      "span": "2393",
+      "printed": "sigma right buffer",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:07",
+      "span": "2393",
+      "printed": "q left buffer",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:08",
+      "span": "2393",
+      "printed": "q right buffer",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:09",
+      "span": "2393",
+      "printed": "first chosen leaf",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:10",
+      "span": "2393",
+      "printed": "second chosen leaf",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:11",
+      "span": "2393",
+      "printed": "third chosen leaf",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:12",
+      "span": "2393",
+      "printed": "fourth chosen leaf",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:13",
+      "span": "2393",
+      "printed": "C at D.3 invocation",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:14",
+      "span": "2393",
+      "printed": "C1 at D.3 invocation",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:15",
+      "span": "2393",
+      "printed": "C2 at D.3 invocation",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:16",
+      "span": "2393",
+      "printed": "rt(C) at call",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:17",
+      "span": "2393",
+      "printed": "rt(C1) at call",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:18",
+      "span": "2393",
+      "printed": "rt(C2) at call",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:19",
+      "span": "2393",
+      "printed": "delta at call",
+      "expected": "(.path .xc)"
+    },
+    {
+      "id": "Galois.buffers_and_call:20",
+      "span": "2393",
+      "printed": "little rectangle at call",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.buffers_and_call:21",
+      "span": "2393",
+      "printed": "sigma p",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:22",
+      "span": "2393",
+      "printed": "sigma",
+      "expected": "(.map .x .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:23",
+      "span": "2393",
+      "printed": "p",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.buffers_and_call:24",
+      "span": "2393",
+      "printed": "q",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.inject_length:01",
+      "span": "2394–2395",
+      "printed": "Q-tilde_k(F_p)",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.inject_length:02",
+      "span": "2394–2395",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.inject_length:03",
+      "span": "2394–2395",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.inject_length:04",
+      "span": "2394–2395",
+      "printed": "g on complementary surfaces",
+      "expected": "(.map .xc .yc)"
+    },
+    {
+      "id": "Galois.inject_length:05",
+      "span": "2394–2395",
+      "printed": "corresponding canonical rectangle",
+      "expected": "(.rectangle .yc)"
+    },
+    {
+      "id": "Galois.inject_length:06",
+      "span": "2394–2395",
+      "printed": "Y minus union B",
+      "expected": "(.surface .yc)"
+    },
+    {
+      "id": "Galois.inject_length:07",
+      "span": "2394–2395",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "Galois.inject_length:08",
+      "span": "2394–2395",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "Galois.inject_length:09",
+      "span": "2394–2395",
+      "printed": "canonical metric",
+      "expected": "(.metric .yc)"
+    },
+    {
+      "id": "Galois.inject_length:10",
+      "span": "2394–2395",
+      "printed": "Q_k(F_p), untruncated",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.inject_length:11",
+      "span": "2394–2395",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.inject_length:12",
+      "span": "2394–2395",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.inject_length:13",
+      "span": "2394–2395",
+      "printed": "metric on original little rectangles",
+      "expected": "(.metric .xc)"
+    },
+    {
+      "id": "Galois.inject_length:14",
+      "span": "2394–2395",
+      "printed": "metric on retained support",
+      "expected": "(.metric .xc)"
+    },
+    {
+      "id": "Galois.inject_length:15",
+      "span": "2394–2395",
+      "printed": "F-tilde_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.inject_length:16",
+      "span": "2394–2395",
+      "printed": "length of retained leaf",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.inject_length:17",
+      "span": "2394–2395",
+      "printed": "n",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.inject_length:18",
+      "span": "2394–2395",
+      "printed": "first Q-tilde_k",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.inject_length:19",
+      "span": "2394–2395",
+      "printed": "second Q-tilde_k",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.inject_length:20",
+      "span": "2394–2395",
+      "printed": "second retained fiber",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.inject_length:21",
+      "span": "2394–2395",
+      "printed": "g",
+      "expected": "(.map .xc .yc)"
+    },
+    {
+      "id": "Galois.inject_length:22",
+      "span": "2394–2395",
+      "printed": "sigma",
+      "expected": "(.map .x .x)"
+    },
+    {
+      "id": "Galois.inject_length:23",
+      "span": "2394–2395",
+      "printed": "deck group",
+      "expected": "(.deckGroup .x .y)"
+    },
+    {
+      "id": "Galois.count_area:01",
+      "span": "2396–2404",
+      "printed": "equivalence relation on routes",
+      "expected": "(.routeRelation .x)"
+    },
+    {
+      "id": "Galois.count_area:02",
+      "span": "2396–2404",
+      "printed": "d",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.count_area:03",
+      "span": "2396–2404",
+      "printed": "F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.count_area:04",
+      "span": "2396–2404",
+      "printed": "A-hat",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "Galois.count_area:05",
+      "span": "2396–2404",
+      "printed": "g on complementary surfaces",
+      "expected": "(.map .xc .yc)"
+    },
+    {
+      "id": "Galois.count_area:06",
+      "span": "2396–2404",
+      "printed": "2d",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.count_area:07",
+      "span": "2396–2404",
+      "printed": "d",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.count_area:08",
+      "span": "2396–2404",
+      "printed": "union of Q-tilde_k(F_p)",
+      "expected": "(.pointSet .xc)"
+    },
+    {
+      "id": "Galois.count_area:09",
+      "span": "2396–2404",
+      "printed": "rectangle family before union",
+      "expected": "(.rectangleFamily .xc)"
+    },
+    {
+      "id": "Galois.count_area:10",
+      "span": "2396–2404",
+      "printed": "p",
+      "expected": "(.route .x)"
+    },
+    {
+      "id": "Galois.count_area:11",
+      "span": "2396–2404",
+      "printed": "Q-tilde_k(F_p)",
+      "expected": "(.rectangle .xc)"
+    },
+    {
+      "id": "Galois.count_area:12",
+      "span": "2396–2404",
+      "printed": "k",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.count_area:13",
+      "span": "2396–2404",
+      "printed": "F_p",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "Galois.count_area:14",
+      "span": "2396–2404",
+      "printed": "target point",
+      "expected": "(.point .yc)"
+    },
+    {
+      "id": "Galois.count_area:15",
+      "span": "2396–2404",
+      "printed": "fiber multiplicity",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.count_area:16",
+      "span": "2396–2404",
+      "printed": "area of pullback metric",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.count_area:17",
+      "span": "2396–2404",
+      "printed": "2d",
+      "expected": ".nat"
+    },
+    {
+      "id": "Galois.count_area:18",
+      "span": "2396–2404",
+      "printed": "norm W_can",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.count_area:19",
+      "span": "2396–2404",
+      "printed": "W_can without h+v qualifier",
+      "expected": "(.wad .yc)"
+    },
+    {
+      "id": "Galois.count_area:20",
+      "span": "2396–2404",
+      "printed": "Y minus union B",
+      "expected": "(.surface .yc)"
+    },
+    {
+      "id": "Galois.count_area:21",
+      "span": "2396–2404",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "Galois.count_area:22",
+      "span": "2396–2404",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "Galois.count_area:23",
+      "span": "2396–2404",
+      "printed": "retained width",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.count_area:24",
+      "span": "2396–2404",
+      "printed": "buffer loss",
+      "expected": ".scalar"
+    },
+    {
+      "id": "Galois.count_area:25",
+      "span": "2396–2404",
+      "printed": "D.2 right-hand side",
+      "expected": ".scalar"
+    },
+    {
+      "id": "NonGalois.refinement:01",
+      "span": "2406",
+      "printed": "g",
+      "expected": "(.map .x .y)"
+    },
+    {
+      "id": "NonGalois.refinement:02",
+      "span": "2406",
+      "printed": "h:breve X→X",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.refinement:03",
+      "span": "2406",
+      "printed": "breve X",
+      "expected": "(.surface .z)"
+    },
+    {
+      "id": "NonGalois.refinement:04",
+      "span": "2406",
+      "printed": "X",
+      "expected": "(.surface .x)"
+    },
+    {
+      "id": "NonGalois.refinement:05",
+      "span": "2406",
+      "printed": "breve g",
+      "expected": "(.map .z .y)"
+    },
+    {
+      "id": "NonGalois.refinement:06",
+      "span": "2406",
+      "printed": "g",
+      "expected": "(.map .x .y)"
+    },
+    {
+      "id": "NonGalois.refinement:07",
+      "span": "2406",
+      "printed": "h",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.refinement:08",
+      "span": "2406",
+      "printed": "degree of breve g",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.refinement:09",
+      "span": "2406",
+      "printed": "D!",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.refinement:10",
+      "span": "2406",
+      "printed": "D",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inverse_families:01",
+      "span": "2406–2410",
+      "printed": "breve A",
+      "expected": "(.compactFamily .z)"
+    },
+    {
+      "id": "NonGalois.inverse_families:02",
+      "span": "2406–2410",
+      "printed": "h",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:03",
+      "span": "2406–2410",
+      "printed": "A",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:04",
+      "span": "2406–2410",
+      "printed": "breve A-hat",
+      "expected": "(.compactFamily .z)"
+    },
+    {
+      "id": "NonGalois.inverse_families:05",
+      "span": "2406–2410",
+      "printed": "h",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:06",
+      "span": "2406–2410",
+      "printed": "A-hat",
+      "expected": "(.compactFamily .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:07",
+      "span": "2406–2410",
+      "printed": "breve F",
+      "expected": "(.foliation .z)"
+    },
+    {
+      "id": "NonGalois.inverse_families:08",
+      "span": "2406–2410",
+      "printed": "h",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:09",
+      "span": "2406–2410",
+      "printed": "printed F-hat",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:10",
+      "span": "2406–2410",
+      "printed": "candidate F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:11",
+      "span": "2406–2410",
+      "printed": "arbitrary leaf of printed F-hat",
+      "expected": "(.path .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:12",
+      "span": "2406–2410",
+      "printed": "parameterized inverse-image fiber product",
+      "expected": "(.parameterizedLift .z .x)"
+    },
+    {
+      "id": "NonGalois.inverse_families:13",
+      "span": "2406–2410",
+      "printed": "entire geometric trace restriction",
+      "expected": "(.geometricRestriction .z .x)"
+    },
+    {
+      "id": "NonGalois.scale:01",
+      "span": "2406–2410",
+      "printed": "W(breve F)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "NonGalois.scale:02",
+      "span": "2406–2410",
+      "printed": "breve F",
+      "expected": "(.foliation .z)"
+    },
+    {
+      "id": "NonGalois.scale:03",
+      "span": "2406–2410",
+      "printed": "deg h",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.scale:04",
+      "span": "2406–2410",
+      "printed": "h",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.scale:05",
+      "span": "2406–2410",
+      "printed": "W(F)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "NonGalois.scale:06",
+      "span": "2406–2410",
+      "printed": "F",
+      "expected": "(.foliation .x)"
+    },
+    {
+      "id": "NonGalois.scale:07",
+      "span": "2406–2410",
+      "printed": "breve g restricted",
+      "expected": "(.restrictedMap .z .y)"
+    },
+    {
+      "id": "NonGalois.scale:08",
+      "span": "2406–2410",
+      "printed": "breve A-hat",
+      "expected": "(.compactFamily .z)"
+    },
+    {
+      "id": "NonGalois.scale:09",
+      "span": "2406–2410",
+      "printed": "selected union",
+      "expected": "(.pointSet .z)"
+    },
+    {
+      "id": "NonGalois.scale:10",
+      "span": "2406–2410",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "NonGalois.scale:11",
+      "span": "2406–2410",
+      "printed": "target union",
+      "expected": "(.pointSet .y)"
+    },
+    {
+      "id": "NonGalois.scale:12",
+      "span": "2406–2410",
+      "printed": "d(deg h)",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.scale:13",
+      "span": "2406–2410",
+      "printed": "d",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.scale:14",
+      "span": "2406–2410",
+      "printed": "deg h",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.scale:15",
+      "span": "2406–2410",
+      "printed": "h",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.scale:16",
+      "span": "2406–2410",
+      "printed": "breve g for D.2 reuse",
+      "expected": "(.map .z .y)"
+    },
+    {
+      "id": "NonGalois.inequality:01",
+      "span": "2406–2410",
+      "printed": "norm W(breve F)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "NonGalois.inequality:02",
+      "span": "2406–2410",
+      "printed": "breve F",
+      "expected": "(.foliation .z)"
+    },
+    {
+      "id": "NonGalois.inequality:03",
+      "span": "2406–2410",
+      "printed": "d",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inequality:04",
+      "span": "2406–2410",
+      "printed": "deg h",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inequality:05",
+      "span": "2406–2410",
+      "printed": "h",
+      "expected": "(.map .z .x)"
+    },
+    {
+      "id": "NonGalois.inequality:06",
+      "span": "2406–2410",
+      "printed": "n",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inequality:07",
+      "span": "2406–2410",
+      "printed": "norm W_can^(h+v)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "NonGalois.inequality:08",
+      "span": "2406–2410",
+      "printed": "W_can^(h+v)",
+      "expected": "(.wad .yc)"
+    },
+    {
+      "id": "NonGalois.inequality:09",
+      "span": "2406–2410",
+      "printed": "Y minus union B",
+      "expected": "(.surface .yc)"
+    },
+    {
+      "id": "NonGalois.inequality:10",
+      "span": "2406–2410",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "NonGalois.inequality:11",
+      "span": "2406–2410",
+      "printed": "union B",
+      "expected": "(.pointSet .y)"
+    },
+    {
+      "id": "NonGalois.inequality:12",
+      "span": "2406–2410",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "NonGalois.inequality:13",
+      "span": "2406–2410",
+      "printed": "C",
+      "expected": ".errorFunction"
+    },
+    {
+      "id": "NonGalois.inequality:14",
+      "span": "2406–2410",
+      "printed": "C(|chi(Y)|,|B|,D!)",
+      "expected": ".scalar"
+    },
+    {
+      "id": "NonGalois.inequality:15",
+      "span": "2406–2410",
+      "printed": "|chi(Y)|",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inequality:16",
+      "span": "2406–2410",
+      "printed": "chi(Y)",
+      "expected": ".integer"
+    },
+    {
+      "id": "NonGalois.inequality:17",
+      "span": "2406–2410",
+      "printed": "Y",
+      "expected": "(.surface .y)"
+    },
+    {
+      "id": "NonGalois.inequality:18",
+      "span": "2406–2410",
+      "printed": "|B|",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inequality:19",
+      "span": "2406–2410",
+      "printed": "B",
+      "expected": "(.compactFamily .y)"
+    },
+    {
+      "id": "NonGalois.inequality:20",
+      "span": "2406–2410",
+      "printed": "D!",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inequality:21",
+      "span": "2406–2410",
+      "printed": "D",
+      "expected": ".nat"
+    },
+    {
+      "id": "NonGalois.inequality:22",
+      "span": "2406–2410",
+      "printed": "right-hand side",
+      "expected": ".scalar"
+    }
+  ],
+  "symbolBindings": [
+    {
+      "id": "D1.map:01",
+      "actual": "X"
+    },
+    {
+      "id": "D1.map:02",
+      "actual": "Y"
+    },
+    {
+      "id": "D1.map:03",
+      "actual": "g"
+    },
+    {
+      "id": "D1.map:04",
+      "actual": "X"
+    },
+    {
+      "id": "D1.map:05",
+      "actual": "Y"
+    },
+    {
+      "id": "D1.map:06",
+      "actual": "D"
+    },
+    {
+      "id": "D1.compacts:01",
+      "actual": "B"
+    },
+    {
+      "id": "D1.compacts:02",
+      "actual": "Y"
+    },
+    {
+      "id": "D1.compacts:03",
+      "actual": "unionB"
+    },
+    {
+      "id": "D1.compacts:04",
+      "actual": "criticalValues"
+    },
+    {
+      "id": "D1.compacts:05",
+      "actual": "g"
+    },
+    {
+      "id": "D1.compacts:06",
+      "actual": "A"
+    },
+    {
+      "id": "D1.compacts:07",
+      "actual": "preB"
+    },
+    {
+      "id": "D1.compacts:08",
+      "actual": "g"
+    },
+    {
+      "id": "D1.compacts:09",
+      "actual": "B"
+    },
+    {
+      "id": "D1.compacts:10",
+      "actual": "Ah"
+    },
+    {
+      "id": "D1.compacts:11",
+      "actual": "A"
+    },
+    {
+      "id": "D1.compacts:12",
+      "actual": "selectedMap"
+    },
+    {
+      "id": "D1.compacts:13",
+      "actual": "unionAh"
+    },
+    {
+      "id": "D1.compacts:14",
+      "actual": "Ah"
+    },
+    {
+      "id": "D1.compacts:15",
+      "actual": "unionB"
+    },
+    {
+      "id": "D1.compacts:16",
+      "actual": "B"
+    },
+    {
+      "id": "D1.compacts:17",
+      "actual": "d"
+    },
+    {
+      "id": "D1.foliation:01",
+      "actual": "F"
+    },
+    {
+      "id": "D1.foliation:02",
+      "actual": "X"
+    },
+    {
+      "id": "D1.foliation:03",
+      "actual": "leaf"
+    },
+    {
+      "id": "D1.foliation:04",
+      "actual": "start"
+    },
+    {
+      "id": "D1.foliation:05",
+      "actual": "Ah"
+    },
+    {
+      "id": "D1.foliation:06",
+      "actual": "finish"
+    },
+    {
+      "id": "D1.foliation:07",
+      "actual": "A"
+    },
+    {
+      "id": "D1.foliation:08",
+      "actual": "minVisits"
+    },
+    {
+      "id": "D1.foliation:09",
+      "actual": "n"
+    },
+    {
+      "id": "D1.foliation:10",
+      "actual": "A"
+    },
+    {
+      "id": "D1.foliation:11",
+      "actual": "visits"
+    },
+    {
+      "id": "D1.foliation:12",
+      "actual": "Ah"
+    },
+    {
+      "id": "D1.foliation:13",
+      "actual": "start"
+    },
+    {
+      "id": "D2.inequality:01",
+      "actual": "widthF"
+    },
+    {
+      "id": "D2.inequality:02",
+      "actual": "F"
+    },
+    {
+      "id": "D2.inequality:03",
+      "actual": "twoD"
+    },
+    {
+      "id": "D2.inequality:04",
+      "actual": "d"
+    },
+    {
+      "id": "D2.inequality:05",
+      "actual": "n"
+    },
+    {
+      "id": "D2.inequality:06",
+      "actual": "wadNorm"
+    },
+    {
+      "id": "D2.inequality:07",
+      "actual": "Wcan"
+    },
+    {
+      "id": "D2.inequality:08",
+      "actual": "Yc"
+    },
+    {
+      "id": "D2.inequality:09",
+      "actual": "Y"
+    },
+    {
+      "id": "D2.inequality:10",
+      "actual": "unionB"
+    },
+    {
+      "id": "D2.inequality:11",
+      "actual": "B"
+    },
+    {
+      "id": "D2.inequality:12",
+      "actual": "errorFunction"
+    },
+    {
+      "id": "D2.inequality:13",
+      "actual": "constD"
+    },
+    {
+      "id": "D2.inequality:14",
+      "actual": "absChiY"
+    },
+    {
+      "id": "D2.inequality:15",
+      "actual": "chiY"
+    },
+    {
+      "id": "D2.inequality:16",
+      "actual": "Y"
+    },
+    {
+      "id": "D2.inequality:17",
+      "actual": "numB"
+    },
+    {
+      "id": "D2.inequality:18",
+      "actual": "B"
+    },
+    {
+      "id": "D2.inequality:19",
+      "actual": "D"
+    },
+    {
+      "id": "D2.inequality:20",
+      "actual": "boundD"
+    },
+    {
+      "id": "D3.paths:01",
+      "actual": "C"
+    },
+    {
+      "id": "D3.paths:02",
+      "actual": "C1"
+    },
+    {
+      "id": "D3.paths:03",
+      "actual": "C2"
+    },
+    {
+      "id": "D3.paths:04",
+      "actual": "X"
+    },
+    {
+      "id": "D3.paths:05",
+      "actual": "A"
+    },
+    {
+      "id": "D3.paths:06",
+      "actual": "S"
+    },
+    {
+      "id": "D3.paths:07",
+      "actual": "R"
+    },
+    {
+      "id": "D3.paths:08",
+      "actual": "Ccut"
+    },
+    {
+      "id": "D3.paths:09",
+      "actual": "S1"
+    },
+    {
+      "id": "D3.paths:10",
+      "actual": "R1"
+    },
+    {
+      "id": "D3.paths:11",
+      "actual": "C1cut"
+    },
+    {
+      "id": "D3.paths:12",
+      "actual": "S2"
+    },
+    {
+      "id": "D3.paths:13",
+      "actual": "R2"
+    },
+    {
+      "id": "D3.paths:14",
+      "actual": "C2cut"
+    },
+    {
+      "id": "D3.routes:01",
+      "actual": "rtC1"
+    },
+    {
+      "id": "D3.routes:02",
+      "actual": "C1"
+    },
+    {
+      "id": "D3.routes:03",
+      "actual": "rtC2"
+    },
+    {
+      "id": "D3.routes:04",
+      "actual": "C2"
+    },
+    {
+      "id": "D3.routes:05",
+      "actual": "rtC"
+    },
+    {
+      "id": "D3.routes:06",
+      "actual": "C"
+    },
+    {
+      "id": "D3.routes:07",
+      "actual": "rtC1"
+    },
+    {
+      "id": "D3.routes:08",
+      "actual": "C1"
+    },
+    {
+      "id": "D3.routes:09",
+      "actual": "delta"
+    },
+    {
+      "id": "D3.routes:10",
+      "actual": "kLemma"
+    },
+    {
+      "id": "D3.routes:11",
+      "actual": "C"
+    },
+    {
+      "id": "D3.routes:12",
+      "actual": "Q12"
+    },
+    {
+      "id": "D3.routes:13",
+      "actual": "kLemma"
+    },
+    {
+      "id": "D3.routes:14",
+      "actual": "C1"
+    },
+    {
+      "id": "D3.routes:15",
+      "actual": "C2"
+    },
+    {
+      "id": "D3.routes:16",
+      "actual": "rtC"
+    },
+    {
+      "id": "D3.routes:17",
+      "actual": "C"
+    },
+    {
+      "id": "D3.routes:18",
+      "actual": "rtC1"
+    },
+    {
+      "id": "D3.routes:19",
+      "actual": "C1"
+    },
+    {
+      "id": "D3.route_definition:01",
+      "actual": "prefix"
+    },
+    {
+      "id": "D3.route_definition:02",
+      "actual": "later"
+    },
+    {
+      "id": "D3.route_definition:03",
+      "actual": "earlier"
+    },
+    {
+      "id": "D3.route_definition:04",
+      "actual": "parallelClass"
+    },
+    {
+      "id": "D3.route_definition:05",
+      "actual": "kLemma"
+    },
+    {
+      "id": "Galois.trim:01",
+      "actual": "g"
+    },
+    {
+      "id": "Galois.trim:02",
+      "actual": "F"
+    },
+    {
+      "id": "Galois.trim:03",
+      "actual": "leaf"
+    },
+    {
+      "id": "Galois.trim:04",
+      "actual": "trimLeaf"
+    },
+    {
+      "id": "Galois.trim:05",
+      "actual": "n"
+    },
+    {
+      "id": "Galois.trim:06",
+      "actual": "Ft"
+    },
+    {
+      "id": "Galois.trim:07",
+      "actual": "trimWidth"
+    },
+    {
+      "id": "Galois.trim:08",
+      "actual": "F"
+    },
+    {
+      "id": "Galois.trim:09",
+      "actual": "trimS"
+    },
+    {
+      "id": "Galois.trim:10",
+      "actual": "trimR"
+    },
+    {
+      "id": "Galois.trim:11",
+      "actual": "trimCut"
+    },
+    {
+      "id": "Galois.trim:12",
+      "actual": "Ft"
+    },
+    {
+      "id": "Galois.fibers:01",
+      "actual": "p"
+    },
+    {
+      "id": "Galois.fibers:02",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.fibers:03",
+      "actual": "Ft"
+    },
+    {
+      "id": "Galois.fibers:04",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.fibers:05",
+      "actual": "Ft"
+    },
+    {
+      "id": "Galois.fibers:06",
+      "actual": "muP"
+    },
+    {
+      "id": "Galois.fibers:07",
+      "actual": "bufferWidth"
+    },
+    {
+      "id": "Galois.fibers:08",
+      "actual": "leftP"
+    },
+    {
+      "id": "Galois.fibers:09",
+      "actual": "rightP"
+    },
+    {
+      "id": "Galois.fibers:10",
+      "actual": "FtP"
+    },
+    {
+      "id": "Galois.fibers:11",
+      "actual": "QtP"
+    },
+    {
+      "id": "Galois.fibers:12",
+      "actual": "k"
+    },
+    {
+      "id": "Galois.fibers:13",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.fibers:14",
+      "actual": "Fret"
+    },
+    {
+      "id": "Galois.fibers:15",
+      "actual": "numRoutes"
+    },
+    {
+      "id": "Galois.fibers:16",
+      "actual": "loss"
+    },
+    {
+      "id": "Galois.overlap:01",
+      "actual": "p"
+    },
+    {
+      "id": "Galois.overlap:02",
+      "actual": "q"
+    },
+    {
+      "id": "Galois.overlap:03",
+      "actual": "sigma"
+    },
+    {
+      "id": "Galois.overlap:04",
+      "actual": "deck"
+    },
+    {
+      "id": "Galois.overlap:05",
+      "actual": "X"
+    },
+    {
+      "id": "Galois.overlap:06",
+      "actual": "Y"
+    },
+    {
+      "id": "Galois.overlap:07",
+      "actual": "sigmaQp"
+    },
+    {
+      "id": "Galois.overlap:08",
+      "actual": "sigma0"
+    },
+    {
+      "id": "Galois.overlap:09",
+      "actual": "Qp"
+    },
+    {
+      "id": "Galois.overlap:10",
+      "actual": "k"
+    },
+    {
+      "id": "Galois.overlap:11",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.overlap:12",
+      "actual": "Qq"
+    },
+    {
+      "id": "Galois.overlap:13",
+      "actual": "k"
+    },
+    {
+      "id": "Galois.overlap:14",
+      "actual": "Fq"
+    },
+    {
+      "id": "Galois.overlap:15",
+      "actual": "classSigma"
+    },
+    {
+      "id": "Galois.overlap:16",
+      "actual": "classQ"
+    },
+    {
+      "id": "Galois.overlap:17",
+      "actual": "Xc"
+    },
+    {
+      "id": "Galois.overlap:18",
+      "actual": "X"
+    },
+    {
+      "id": "Galois.overlap:19",
+      "actual": "unionA"
+    },
+    {
+      "id": "Galois.overlap:20",
+      "actual": "A"
+    },
+    {
+      "id": "Galois.buffers_and_call:01",
+      "actual": "sigmaFp"
+    },
+    {
+      "id": "Galois.buffers_and_call:02",
+      "actual": "sigma"
+    },
+    {
+      "id": "Galois.buffers_and_call:03",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.buffers_and_call:04",
+      "actual": "Fq"
+    },
+    {
+      "id": "Galois.buffers_and_call:05",
+      "actual": "sigmaLeft"
+    },
+    {
+      "id": "Galois.buffers_and_call:06",
+      "actual": "sigmaRight"
+    },
+    {
+      "id": "Galois.buffers_and_call:07",
+      "actual": "leftQ"
+    },
+    {
+      "id": "Galois.buffers_and_call:08",
+      "actual": "rightQ"
+    },
+    {
+      "id": "Galois.buffers_and_call:09",
+      "actual": "l1"
+    },
+    {
+      "id": "Galois.buffers_and_call:10",
+      "actual": "l2"
+    },
+    {
+      "id": "Galois.buffers_and_call:11",
+      "actual": "l3"
+    },
+    {
+      "id": "Galois.buffers_and_call:12",
+      "actual": "l4"
+    },
+    {
+      "id": "Galois.buffers_and_call:13",
+      "actual": "callC"
+    },
+    {
+      "id": "Galois.buffers_and_call:14",
+      "actual": "callC1"
+    },
+    {
+      "id": "Galois.buffers_and_call:15",
+      "actual": "callC2"
+    },
+    {
+      "id": "Galois.buffers_and_call:16",
+      "actual": "callRt"
+    },
+    {
+      "id": "Galois.buffers_and_call:17",
+      "actual": "callRt1"
+    },
+    {
+      "id": "Galois.buffers_and_call:18",
+      "actual": "callRt2"
+    },
+    {
+      "id": "Galois.buffers_and_call:19",
+      "actual": "callDelta"
+    },
+    {
+      "id": "Galois.buffers_and_call:20",
+      "actual": "callRect"
+    },
+    {
+      "id": "Galois.buffers_and_call:21",
+      "actual": "sigmaP"
+    },
+    {
+      "id": "Galois.buffers_and_call:22",
+      "actual": "sigma"
+    },
+    {
+      "id": "Galois.buffers_and_call:23",
+      "actual": "p"
+    },
+    {
+      "id": "Galois.buffers_and_call:24",
+      "actual": "q"
+    },
+    {
+      "id": "Galois.inject_length:01",
+      "actual": "QtP"
+    },
+    {
+      "id": "Galois.inject_length:02",
+      "actual": "k"
+    },
+    {
+      "id": "Galois.inject_length:03",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.inject_length:04",
+      "actual": "g0"
+    },
+    {
+      "id": "Galois.inject_length:05",
+      "actual": "canonicalRect"
+    },
+    {
+      "id": "Galois.inject_length:06",
+      "actual": "Yc"
+    },
+    {
+      "id": "Galois.inject_length:07",
+      "actual": "Y"
+    },
+    {
+      "id": "Galois.inject_length:08",
+      "actual": "B"
+    },
+    {
+      "id": "Galois.inject_length:09",
+      "actual": "rhoY"
+    },
+    {
+      "id": "Galois.inject_length:10",
+      "actual": "Qp"
+    },
+    {
+      "id": "Galois.inject_length:11",
+      "actual": "k"
+    },
+    {
+      "id": "Galois.inject_length:12",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.inject_length:13",
+      "actual": "rhoAll"
+    },
+    {
+      "id": "Galois.inject_length:14",
+      "actual": "rhoX"
+    },
+    {
+      "id": "Galois.inject_length:15",
+      "actual": "FtP"
+    },
+    {
+      "id": "Galois.inject_length:16",
+      "actual": "rhoLength"
+    },
+    {
+      "id": "Galois.inject_length:17",
+      "actual": "n"
+    },
+    {
+      "id": "Galois.inject_length:18",
+      "actual": "QtP"
+    },
+    {
+      "id": "Galois.inject_length:19",
+      "actual": "QtQ"
+    },
+    {
+      "id": "Galois.inject_length:20",
+      "actual": "FtQ"
+    },
+    {
+      "id": "Galois.inject_length:21",
+      "actual": "g0"
+    },
+    {
+      "id": "Galois.inject_length:22",
+      "actual": "sigma"
+    },
+    {
+      "id": "Galois.inject_length:23",
+      "actual": "deck"
+    },
+    {
+      "id": "Galois.count_area:01",
+      "actual": "relation"
+    },
+    {
+      "id": "Galois.count_area:02",
+      "actual": "d"
+    },
+    {
+      "id": "Galois.count_area:03",
+      "actual": "Ft"
+    },
+    {
+      "id": "Galois.count_area:04",
+      "actual": "Ah"
+    },
+    {
+      "id": "Galois.count_area:05",
+      "actual": "g0"
+    },
+    {
+      "id": "Galois.count_area:06",
+      "actual": "twoD"
+    },
+    {
+      "id": "Galois.count_area:07",
+      "actual": "d"
+    },
+    {
+      "id": "Galois.count_area:08",
+      "actual": "rectSupport"
+    },
+    {
+      "id": "Galois.count_area:09",
+      "actual": "rectUnion"
+    },
+    {
+      "id": "Galois.count_area:10",
+      "actual": "p"
+    },
+    {
+      "id": "Galois.count_area:11",
+      "actual": "QtP"
+    },
+    {
+      "id": "Galois.count_area:12",
+      "actual": "k"
+    },
+    {
+      "id": "Galois.count_area:13",
+      "actual": "Fp"
+    },
+    {
+      "id": "Galois.count_area:14",
+      "actual": "targetPoint"
+    },
+    {
+      "id": "Galois.count_area:15",
+      "actual": "mult"
+    },
+    {
+      "id": "Galois.count_area:16",
+      "actual": "areaX"
+    },
+    {
+      "id": "Galois.count_area:17",
+      "actual": "twoD"
+    },
+    {
+      "id": "Galois.count_area:18",
+      "actual": "wadAllNorm"
+    },
+    {
+      "id": "Galois.count_area:19",
+      "actual": "WcanAll"
+    },
+    {
+      "id": "Galois.count_area:20",
+      "actual": "Yc"
+    },
+    {
+      "id": "Galois.count_area:21",
+      "actual": "Y"
+    },
+    {
+      "id": "Galois.count_area:22",
+      "actual": "B"
+    },
+    {
+      "id": "Galois.count_area:23",
+      "actual": "widthRet"
+    },
+    {
+      "id": "Galois.count_area:24",
+      "actual": "loss"
+    },
+    {
+      "id": "Galois.count_area:25",
+      "actual": "boundD"
+    },
+    {
+      "id": "NonGalois.refinement:01",
+      "actual": "g"
+    },
+    {
+      "id": "NonGalois.refinement:02",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.refinement:03",
+      "actual": "Z"
+    },
+    {
+      "id": "NonGalois.refinement:04",
+      "actual": "X"
+    },
+    {
+      "id": "NonGalois.refinement:05",
+      "actual": "gz"
+    },
+    {
+      "id": "NonGalois.refinement:06",
+      "actual": "g"
+    },
+    {
+      "id": "NonGalois.refinement:07",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.refinement:08",
+      "actual": "Dz"
+    },
+    {
+      "id": "NonGalois.refinement:09",
+      "actual": "factD"
+    },
+    {
+      "id": "NonGalois.refinement:10",
+      "actual": "D"
+    },
+    {
+      "id": "NonGalois.inverse_families:01",
+      "actual": "Az"
+    },
+    {
+      "id": "NonGalois.inverse_families:02",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.inverse_families:03",
+      "actual": "A"
+    },
+    {
+      "id": "NonGalois.inverse_families:04",
+      "actual": "Ahz"
+    },
+    {
+      "id": "NonGalois.inverse_families:05",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.inverse_families:06",
+      "actual": "Ah"
+    },
+    {
+      "id": "NonGalois.inverse_families:07",
+      "actual": "Fz"
+    },
+    {
+      "id": "NonGalois.inverse_families:08",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.inverse_families:09",
+      "actual": "FhatPrinted"
+    },
+    {
+      "id": "NonGalois.inverse_families:10",
+      "actual": "F"
+    },
+    {
+      "id": "NonGalois.inverse_families:11",
+      "actual": "liftLeaf"
+    },
+    {
+      "id": "NonGalois.inverse_families:12",
+      "actual": "lift"
+    },
+    {
+      "id": "NonGalois.inverse_families:13",
+      "actual": "restriction"
+    },
+    {
+      "id": "NonGalois.scale:01",
+      "actual": "widthFz"
+    },
+    {
+      "id": "NonGalois.scale:02",
+      "actual": "Fz"
+    },
+    {
+      "id": "NonGalois.scale:03",
+      "actual": "m"
+    },
+    {
+      "id": "NonGalois.scale:04",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.scale:05",
+      "actual": "widthF"
+    },
+    {
+      "id": "NonGalois.scale:06",
+      "actual": "F"
+    },
+    {
+      "id": "NonGalois.scale:07",
+      "actual": "selectedMapZ"
+    },
+    {
+      "id": "NonGalois.scale:08",
+      "actual": "Ahz"
+    },
+    {
+      "id": "NonGalois.scale:09",
+      "actual": "unionAhz"
+    },
+    {
+      "id": "NonGalois.scale:10",
+      "actual": "B"
+    },
+    {
+      "id": "NonGalois.scale:11",
+      "actual": "unionB"
+    },
+    {
+      "id": "NonGalois.scale:12",
+      "actual": "dz"
+    },
+    {
+      "id": "NonGalois.scale:13",
+      "actual": "d"
+    },
+    {
+      "id": "NonGalois.scale:14",
+      "actual": "m"
+    },
+    {
+      "id": "NonGalois.scale:15",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.scale:16",
+      "actual": "gz"
+    },
+    {
+      "id": "NonGalois.inequality:01",
+      "actual": "widthFz"
+    },
+    {
+      "id": "NonGalois.inequality:02",
+      "actual": "Fz"
+    },
+    {
+      "id": "NonGalois.inequality:03",
+      "actual": "d"
+    },
+    {
+      "id": "NonGalois.inequality:04",
+      "actual": "m"
+    },
+    {
+      "id": "NonGalois.inequality:05",
+      "actual": "h"
+    },
+    {
+      "id": "NonGalois.inequality:06",
+      "actual": "n"
+    },
+    {
+      "id": "NonGalois.inequality:07",
+      "actual": "wadNorm"
+    },
+    {
+      "id": "NonGalois.inequality:08",
+      "actual": "Wcan"
+    },
+    {
+      "id": "NonGalois.inequality:09",
+      "actual": "Yc"
+    },
+    {
+      "id": "NonGalois.inequality:10",
+      "actual": "Y"
+    },
+    {
+      "id": "NonGalois.inequality:11",
+      "actual": "unionB"
+    },
+    {
+      "id": "NonGalois.inequality:12",
+      "actual": "B"
+    },
+    {
+      "id": "NonGalois.inequality:13",
+      "actual": "errorFunction"
+    },
+    {
+      "id": "NonGalois.inequality:14",
+      "actual": "constZ"
+    },
+    {
+      "id": "NonGalois.inequality:15",
+      "actual": "absChiY"
+    },
+    {
+      "id": "NonGalois.inequality:16",
+      "actual": "chiY"
+    },
+    {
+      "id": "NonGalois.inequality:17",
+      "actual": "Y"
+    },
+    {
+      "id": "NonGalois.inequality:18",
+      "actual": "numB"
+    },
+    {
+      "id": "NonGalois.inequality:19",
+      "actual": "B"
+    },
+    {
+      "id": "NonGalois.inequality:20",
+      "actual": "factD"
+    },
+    {
+      "id": "NonGalois.inequality:21",
+      "actual": "D"
+    },
+    {
+      "id": "NonGalois.inequality:22",
+      "actual": "boundZ"
+    }
+  ],
+  "symbolClauses": [
+    {
+      "key": "D1.map",
+      "span": "2347–2350",
+      "count": 6
+    },
+    {
+      "key": "D1.compacts",
+      "span": "2347–2350",
+      "count": 17
+    },
+    {
+      "key": "D1.foliation",
+      "span": "2350–2364",
+      "count": 13
+    },
+    {
+      "key": "D2.inequality",
+      "span": "2365–2368",
+      "count": 20
+    },
+    {
+      "key": "D3.paths",
+      "span": "2370–2378",
+      "count": 14
+    },
+    {
+      "key": "D3.routes",
+      "span": "2372–2388",
+      "count": 19
+    },
+    {
+      "key": "D3.route_definition",
+      "span": "2370–2388",
+      "count": 5
+    },
+    {
+      "key": "Galois.trim",
+      "span": "2390",
+      "count": 12
+    },
+    {
+      "key": "Galois.fibers",
+      "span": "2390–2391",
+      "count": 16
+    },
+    {
+      "key": "Galois.overlap",
+      "span": "2392–2393",
+      "count": 20
+    },
+    {
+      "key": "Galois.buffers_and_call",
+      "span": "2393",
+      "count": 24
+    },
+    {
+      "key": "Galois.inject_length",
+      "span": "2394–2395",
+      "count": 23
+    },
+    {
+      "key": "Galois.count_area",
+      "span": "2396–2404",
+      "count": 25
+    },
+    {
+      "key": "NonGalois.refinement",
+      "span": "2406",
+      "count": 10
+    },
+    {
+      "key": "NonGalois.inverse_families",
+      "span": "2406–2410",
+      "count": 13
+    },
+    {
+      "key": "NonGalois.scale",
+      "span": "2406–2410",
+      "count": 16
+    },
+    {
+      "key": "NonGalois.inequality",
+      "span": "2406–2410",
+      "count": 22
     }
   ]
 }

@@ -15,8 +15,8 @@ On the actual archived 396 source occurrences, the numbered-section partition
 has a unique owner for every occurrence. Appendix D (Wanderers) has eight
 occurrences, fewer than the 18 Value occurrences. This packet constructs
 a direct finite typed demand table for those eight occurrences, and a
-source-audited inventory of 19 additional prose invocation anchors. It
-provides 142 binder records, 29 formal-to-actual call records, hypothesis
+source-audited inventory of 19 additional prose invocation anchors. It also has 275 separately indexed symbol/expression-use sites, including implicit quantified operands, with a typed binding at each site. It
+provides 146 binder records, 29 formal-to-actual call records, hypothesis
 operand substitutions, an acyclic typed constructor-operand graph for every binder, and separate types for parameterized lifts and
 all-trace geometric restrictions. The Lean certificate checks exact occurrence
 identity, resolved node, per-call origin, total substitution and type matching and topologically ordered constructor dependencies.
@@ -119,12 +119,12 @@ No open analytic ledger obligation is used as a proved premise.
 
 ## Boundary
 
-Do not promote the parent to proved. The proposed finite-map decomposition has exactly eight named open parts: `ValueSectionMap`, `OptimismSectionMap`, `DichotomySectionMap`, `TameSectionMap`, `WaveSectionMap`, `MarkingsSectionMap`, `TranslationSectionMap`, and `CloningSectionMap`. `wanderers_source_section` proves the ninth case outright, and `assemble_native_source_boundary_map` supplies the finite global source-boundary map from those eight parts. `every_section_strict` checks that each named section has fewer actual archived occurrences than the whole. Each remaining section must provide an independently source-audited prose inventory and a checked package over its exact occurrences; an empty or self-generated inventory is not a semantic source audit. The checked finite table is a
+Do not promote the parent to proved. The proposed finite-map decomposition has exactly eight named open parts: `ValueSectionMap`, `OptimismSectionMap`, `DichotomySectionMap`, `TameSectionMap`, `WaveSectionMap`, `MarkingsSectionMap`, `TranslationSectionMap`, and `CloningSectionMap`. `wanderers_source_section` proves the ninth case outright, and `assemble_native_source_boundary_map` supplies the finite global source-boundary map from those eight parts. `every_section_strict` checks that each named section has fewer actual archived occurrences than the whole. Each remaining section must provide independently source-audited prose and symbol-use inventories and a checked package over its exact occurrences; an empty or self-generated inventory is not a semantic source audit. The checked finite table is a
 strict nonempty subset of the actual source occurrences and is reusable
 in the full source-map construction. A stronger semantic completeness
 theorem still needs independently certified prose and symbol inventories,
 elaboration of the geometric formula strings into actual propositions,
-and cross-section binding compatibility. The source-audit input is
+and cross-section binding compatibility. The finite section theorem does include totality and type checking of the explicit symbol-use binding table; it does not establish that the raw TeX has no further omitted symbol uses. The source-audit input (including the reading-order symbol/expression inventory and TeX line-range anchors) is
 manual; the kernel does not prove that the author's prose inventory
 exhausts every possible implicit invocation. In particular US-05 is
 the separate localized Wanderers call in §5 at not-all-good2.tex:498,
