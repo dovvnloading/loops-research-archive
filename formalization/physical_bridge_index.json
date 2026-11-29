@@ -6171,6 +6171,10 @@
         "selected_source_eq_power",
         "selected_map_eq_power",
         "normalized_graph_limits_are_proper"
+      ],
+      "formalization/weighted/H3SourceMarkedDecomposition.lean": [
+        "compatible_closed",
+        "H3_COERCIVITY_of_uniform_and_realization"
       ]
     },
     "obligations": [
