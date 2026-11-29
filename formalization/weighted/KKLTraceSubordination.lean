@@ -108,17 +108,28 @@ def goodAngle (a b : ℝ) (t : I) : ℝ :=
 def badAngle (a b : ℝ) (t : I) : ℝ :=
   a + period*rise t + (b-a)*slide t
 
+private theorem rise_continuous : Continuous rise := by
+  unfold rise
+  exact clamp_continuous.comp (by fun_prop)
+
+private theorem fall_continuous : Continuous fall := by
+  unfold fall
+  exact clamp_continuous.comp (by fun_prop)
+
+private theorem slide_continuous : Continuous slide := by
+  unfold slide
+  exact clamp_continuous.comp (by fun_prop)
+
 private theorem goodAngle_continuous (a b : ℝ) : Continuous (goodAngle a b) := by
-  unfold goodAngle rise fall slide
+  unfold goodAngle
   exact (continuous_const.add (continuous_const.mul
-    ((clamp_continuous.comp (by fun_prop : Continuous (fun t : I => 5*(t:ℝ)-1))).sub
-     (clamp_continuous.comp (by fun_prop : Continuous (fun t : I => 5*(t:ℝ)-2))))).add
-    (continuous_const.mul (clamp_continuous.comp (by fun_prop : Continuous (fun t : I => 5*(t:ℝ)-3))))
+    (rise_continuous.sub fall_continuous))).add
+    (continuous_const.mul slide_continuous)
+
 private theorem badAngle_continuous (a b : ℝ) : Continuous (badAngle a b) := by
-  unfold badAngle rise slide
-  exact (continuous_const.add (continuous_const.mul
-    (clamp_continuous.comp (by fun_prop : Continuous (fun t : I => 5*(t:ℝ)-1))))).add
-    (continuous_const.mul (clamp_continuous.comp (by fun_prop : Continuous (fun t : I => 5*(t:ℝ)-3))))
+  unfold badAngle
+  exact (continuous_const.add (continuous_const.mul rise_continuous)).add
+    (continuous_const.mul slide_continuous)
 
 private theorem goodAngle_zero (a b : ℝ) : goodAngle a b 0 = a := by
   norm_num [goodAngle, rise, fall, slide, clamp]
@@ -153,23 +164,27 @@ theorem witnesses_proper (a b : ℝ) : Proper annInterior (good a b) ∧ Proper 
 theorem witnesses_endpoints (a b : ℝ) :
     good a b 0 = bad a b 0 ∧ good a b 1 = bad a b 1 := by
   constructor
-  · apply Prod.ext rfl
+  · apply Prod.ext
+    · rfl
     change Circle.exp (goodAngle a b 0) = Circle.exp (badAngle a b 0)
     rw [goodAngle_zero,badAngle_zero]
-  · apply Prod.ext rfl
+  · apply Prod.ext
+    · rfl
     change Circle.exp (goodAngle a b 1) = Circle.exp (badAngle a b 1)
     rw [goodAngle_one,badAngle_one,circle_add_period]
 
 private theorem witnesses_same_early (a b : ℝ) (t : I) (ht : (t:ℝ) ≤ 2/5) :
     good a b t = bad a b t := by
-  apply Prod.ext rfl
+  apply Prod.ext
+  · rfl
   change Circle.exp (goodAngle a b t) = Circle.exp (badAngle a b t)
   have hf : fall t = 0 := clamp_of_nonpos (by linarith)
   simp [goodAngle,badAngle,hf]
 
 private theorem witnesses_same_late (a b : ℝ) (t : I) (ht : 3/5 ≤ (t:ℝ)) :
     good a b t = bad a b t := by
-  apply Prod.ext rfl
+  apply Prod.ext
+  · rfl
   change Circle.exp (goodAngle a b t) = Circle.exp (badAngle a b t)
   have hf : fall t = 1 := clamp_of_one_le (by linarith)
   have he : badAngle a b t = goodAngle a b t + period := by
@@ -245,7 +260,7 @@ theorem witnesses_trace_eq (a b : ℝ) : trace (good a b) = trace (bad a b) := b
     · exact ⟨t,ht,witnesses_same_early a b t he⟩
     by_cases hl : 3/5 ≤ (t:ℝ)
     · exact ⟨t,ht,witnesses_same_late a b t hl⟩
-    exact ⟨loopEnd,by norm_num [parameterInterior,loopEnd],
+    exact ⟨loopEnd,by change (0:ℝ) < 2/5 ∧ (2/5:ℝ) < 1; norm_num,
       (middle_bad_matches_loop_end a b t (le_of_not_ge he) (le_of_not_ge hl)).symm⟩
 
 def angleLine (a b : ℝ) (t : I) : ℝ := a+(b-a)*(t:ℝ)
@@ -383,7 +398,8 @@ theorem good_subordinate (a b : ℝ) (B : Set Ann)
   obtain ⟨d,hdN,hd⟩ := hpos
   refine ⟨collarCurve a b d,collar_proper a b d hd,?_,shrink_rel a b d hd⟩
   rintro _ ⟨t,rfl⟩
-  exact hNM ⟨hdN,hM (mem_univ t)⟩
+  have hpair : (d,t) ∈ N ×ˢ M := ⟨hdN,hM (mem_univ t)⟩
+  exact hNM hpair
 
 private def angularMap : C(Ann,{z : ℂ // z ≠ 0}) :=
   ⟨fun z => ⟨(z.2 : ℂ),Circle.coe_ne_zero z.2⟩,
