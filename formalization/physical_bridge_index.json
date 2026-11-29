@@ -6241,6 +6241,14 @@
         "actual_positive_regular_budget",
         "budget_scale",
         "perturb_scale"
+      ],
+      "formalization/weighted/H3PositiveReturnRadii.lean": [
+        "smaller_positive_root",
+        "safe_history_below",
+        "selected_safe_history",
+        "safe_ratio_step",
+        "safe_ratio_budget",
+        "selected_relative_budget"
       ]
     },
     "obligations": [
