@@ -6140,7 +6140,9 @@
         "boundedHistories_compact",
         "extendHistory_mem",
         "joint_history_limit",
-        "eventually_actual_prefix"
+        "eventually_actual_prefix",
+        "pairedLeaves_eventually_close",
+        "joint_branch_graph_assembly"
       ],
       "formalization/weighted/QuadraticUniformInverseDisks.lean": [
         "nearRoot_mem_ball",

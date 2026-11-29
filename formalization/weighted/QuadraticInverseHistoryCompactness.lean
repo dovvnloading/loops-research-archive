@@ -172,5 +172,72 @@ theorem eventually_actual_prefix (c x : ℕ → ℂ) (n φ : ℕ → ℕ)
   filter_upwards [h] with j hj
   exact extendHistory_prefix _ _ _ k hj
 
+/-- The particular recursively constructed pairs converge at each fixed
+depth, not merely some choice of an approximate matching. -/
+theorem pairedLeaves_eventually_close
+    (c w : ℕ → ℂ) (d v : ℂ) (hc : Tendsto c atTop (𝓝 d))
+    (hw : Tendsto w atTop (𝓝 v)) (n : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ j in atTop, ∀ p ∈ pairedLeaves (c j) d n (w j) v, ‖p.1-p.2‖ < ε := by
+  have hcont : Continuous (fun t : ℝ => errorRadius t n t) :=
+    (errorRadius_continuous n).comp (continuous_id.prodMk continuous_id)
+  obtain ⟨r,hr,h⟩ := Metric.continuousAt_iff.mp hcont.continuousAt ε hε
+  let δ := r/2
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  have hhalf : dist δ (0:ℝ) < r := by
+    rw [Real.dist_eq,sub_zero,abs_of_nonneg hδ.le]
+    dsimp [δ]
+    linarith
+  have hclose := h hhalf
+  change dist (errorRadius δ n δ) (errorRadius 0 n 0) < ε at hclose
+  rw [errorRadius_zero, Real.dist_eq, sub_zero] at hclose
+  have hbound := (abs_lt.mp hclose).2
+  have hce : ∀ᶠ j in atTop, c j ∈ Metric.ball d δ :=
+    hc.eventually (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hδ))
+  have hwe : ∀ᶠ j in atTop, w j ∈ Metric.ball v δ :=
+    hw.eventually (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hδ))
+  filter_upwards [hce,hwe] with j hj hjw
+  have h1 : ‖c j-d‖ ≤ δ :=
+    (show ‖c j-d‖ < δ by simpa only [Metric.mem_ball,dist_eq_norm] using hj).le
+  have h2 : ‖w j-v‖ ≤ δ :=
+    (show ‖w j-v‖ < δ by simpa only [Metric.mem_ball,dist_eq_norm] using hjw).le
+  intro p hp
+  exact (pairedLeaves_close (c j) d δ h1 n (w j) v δ h2 p hp).trans_lt hbound
+
+/-- Assemble the actual inverse histories, side-state subsequence, and
+multiplicity-preserving fixed-level inverse-graph convergence on ONE
+subsequence. This is the ambient branch-graph part, not a statement of
+compactness for the normalized analytic carriers of H3. -/
+theorem joint_branch_graph_assembly {S : Type*} [TopologicalSpace S]
+    [FirstCountableTopology S] (K : Set S) (hK : IsCompact K)
+    (s : ℕ → S) (hs : ∀ j, s j ∈ K) (c x : ℕ → ℂ) (n : ℕ → ℕ)
+    (hn : Tendsto n atTop atTop) (C R : ℝ) (hR : 0 ≤ R)
+    (hRC : R+C ≤ R^2) (hc : ∀ j, ‖c j‖ ≤ C)
+    (hx : ∀ j, ‖returnOrbit (c j) (x j) (n j)‖ ≤ R) :
+    ∃ p ∈ boundedHistories C R ×ˢ K, ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Tendsto (fun j => ((c (φ j),extendHistory (c (φ j)) (x (φ j)) (n (φ j))),
+        s (φ j))) atTop (𝓝 p) ∧
+      (∀ k : ℕ, ∀ᶠ j in atTop,
+        extendHistory (c (φ j)) (x (φ j)) (n (φ j)) k =
+          returnOrbit (c (φ j)) (x (φ j)) (n (φ j)-k)) ∧
+      (∀ (k : ℕ) (ε : ℝ), 0 < ε → ∀ᶠ j in atTop,
+        ∀ q ∈ pairedLeaves (c (φ j)) p.1.1 k
+          (returnOrbit (c (φ j)) (x (φ j)) (n (φ j))) (p.1.2 0),
+          ‖q.1-q.2‖ < ε) := by
+  obtain ⟨p,hp,φ,hmono,hlim⟩ :=
+    joint_history_limit K hK s hs c x n C R hR hRC hc hx
+  have hc_lim : Tendsto (fun j => c (φ j)) atTop (𝓝 p.1.1) :=
+    (continuous_fst.comp continuous_fst).continuousAt.tendsto.comp hlim
+  have ht_lim : Tendsto (fun j => extendHistory (c (φ j)) (x (φ j)) (n (φ j)) 0)
+      atTop (𝓝 (p.1.2 0)) :=
+    ((continuous_apply 0).comp (continuous_snd.comp continuous_fst)).continuousAt.tendsto.comp hlim
+  have hz (j : ℕ) : extendHistory (c (φ j)) (x (φ j)) (n (φ j)) 0 =
+      returnOrbit (c (φ j)) (x (φ j)) (n (φ j)) := by
+    rw [extendHistory_prefix _ _ _ _ (Nat.zero_le _),Nat.sub_zero]
+  have ht_lim' : Tendsto (fun j => returnOrbit (c (φ j)) (x (φ j)) (n (φ j)))
+      atTop (𝓝 (p.1.2 0)) := by simpa only [hz] using ht_lim
+  refine ⟨p,hp,φ,hmono,hlim,fun k => eventually_actual_prefix c x n φ hn hmono k,?_⟩
+  intro k ε hε
+  exact pairedLeaves_eventually_close _ _ _ _ hc_lim ht_lim' k ε hε
+
 end
 end LoopsQuadraticInverseHistoryCompactness
