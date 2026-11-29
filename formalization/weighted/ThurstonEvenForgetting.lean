@@ -238,6 +238,147 @@ theorem no_local_even_descent {m : ℕ} (hm : 3 ≤ m)
   exact rescaling_obstructs_descent hm x y z X Y Z (s : ℂ) ht
     hxy hyz hXY hYZ hsc ho
 
+
+open Filter Topology
+
+noncomputable section
+
+/-- The retained coordinates of the smaller marking, with 0, mark 2 and
+    infinity as its three anchors. -/
+def retained {m : ℕ} (x : Config m) (j : Fin m) : ℂ :=
+  x.mark (2*j.val) / x.mark 2
+
+/-- Equality of the retained chart is exactly the cross-multiplied
+    predicate, not an additional assumption about the marking. -/
+theorem sameEven_iff_retained_eq {m : ℕ} (hm : 3 ≤ m) (x X : Config m) :
+    SameEven x X ↔ retained x = retained X := by
+  have hn (w : Config m) : w.mark 2 ≠ 0 := by
+    have h := w.distinct (i := 2) (j := 0) (by omega) (by omega) (by omega)
+    simpa only [w.zero_mark] using h
+  constructor
+  · intro h
+    funext j
+    exact (div_eq_div_iff (hn x) (hn X)).mpr (h j.val j.isLt).symm
+  · intro h j hj
+    have hh := congrFun h (⟨j,hj⟩ : Fin m)
+    exact ((div_eq_div_iff (hn x) (hn X)).mp hh).symm
+
+/-- Ordinary rescaling of the even labels, with the odd marks fixed. -/
+def rescaledMarks {m : ℕ} (x : Config m) (t : ℝ) (i : ℕ) : ℂ :=
+  if i % 2 = 0 then (t : ℂ)*x.mark i else x.mark i
+
+theorem rescaledMarks_continuous {m : ℕ} (x : Config m) :
+    Continuous (rescaledMarks x) := by
+  apply continuous_pi
+  intro i
+  by_cases h : i % 2 = 0
+  · simpa only [rescaledMarks, if_pos h] using
+      (Complex.continuous_ofReal.mul (continuous_const : Continuous (fun _ : ℝ => x.mark i)))
+  · simpa only [rescaledMarks, if_neg h] using
+      (continuous_const : Continuous (fun _ : ℝ => x.mark i))
+
+theorem rescaledMarks_one {m : ℕ} (x : Config m) :
+    rescaledMarks x 1 = x.mark := by
+  funext i
+  by_cases h : i % 2 = 0 <;> simp [rescaledMarks, h]
+
+/-- The finite conjunction of eventual properties, proved by induction. -/
+theorem eventually_all_lt {α : Type*} {l : Filter α} (P : ℕ → α → Prop) (n : ℕ)
+    (h : ∀ i < n, ∀ᶠ t in l, P i t) :
+    ∀ᶠ t in l, ∀ i < n, P i t := by
+  induction n with
+  | zero =>
+      exact Filter.Eventually.of_forall (by intro t i hi; omega)
+  | succ n ih =>
+      have h₁ := ih (fun i hi => h i (by omega))
+      have h₂ := h n (by omega)
+      filter_upwards [h₁, h₂] with t ht hn i hi
+      by_cases he : i = n
+      · simpa only [he] using hn
+      · exact ht i (by omega)
+
+/-- All marked inequalities persist near the original configuration.
+    This verifies that the rescaling path is in the actual marked chart. -/
+theorem rescaled_valid_eventually {m : ℕ} (x : Config m) :
+    ∀ᶠ t in 𝓝 (1 : ℝ), ∃ X : Config m, X.mark = rescaledMarks x t := by
+  have hp (i j : ℕ) (hi : i < 2*m) (hj : j < 2*m) :
+      ∀ᶠ t in 𝓝 (1 : ℝ), i ≠ j →
+        rescaledMarks x t i ≠ rescaledMarks x t j := by
+    by_cases he : i = j
+    · exact Filter.Eventually.of_forall (fun _ hne => (hne he).elim)
+    · have hcont : Continuous (fun t : ℝ => rescaledMarks x t i - rescaledMarks x t j) :=
+        ((continuous_apply i).comp (rescaledMarks_continuous x)).sub
+          ((continuous_apply j).comp (rescaledMarks_continuous x))
+      have hopen : IsOpen {t : ℝ | rescaledMarks x t i - rescaledMarks x t j ≠ 0} :=
+        (isOpen_ne (x := (0 : ℂ))).preimage hcont
+      have hn : rescaledMarks x 1 i - rescaledMarks x 1 j ≠ 0 := by
+        rw [rescaledMarks_one]
+        exact sub_ne_zero.mpr (x.distinct hi hj he)
+      filter_upwards [hopen.mem_nhds hn] with t ht
+      exact fun _ => sub_ne_zero.mp ht
+  have hrow (i : ℕ) (hi : i < 2*m) :
+      ∀ᶠ t in 𝓝 (1 : ℝ), ∀ j < 2*m, i ≠ j →
+        rescaledMarks x t i ≠ rescaledMarks x t j :=
+    eventually_all_lt (fun j t => i ≠ j → rescaledMarks x t i ≠ rescaledMarks x t j)
+      (2*m) (fun j hj => hp i j hi hj)
+  have hall := eventually_all_lt
+    (fun i t => ∀ j < 2*m, i ≠ j → rescaledMarks x t i ≠ rescaledMarks x t j)
+    (2*m) hrow
+  filter_upwards [hall] with t ht
+  refine ⟨{ mark := rescaledMarks x t
+            zero_mark := by simp [rescaledMarks, x.zero_mark]
+            one_mark := by simp [rescaledMarks, x.one_mark]
+            closing_mark := by simp [rescaledMarks, x.closing_mark]
+            distinct := by
+              intro i j hi hj hij
+              exact ht i hi j hj hij }, rfl⟩
+
+/-- The fully local marked-chart endpoint. No function on the retained
+    moduli coordinates can give the retained twice-pulled-back coordinates
+    on an open neighborhood of a full marked configuration, even if the
+    lift choices are allowed to vary arbitrarily with the input.
+    The ambient product topology permits the finite chart as a cylinder
+    neighborhood (only the first 2*m marks matter). -/
+theorem no_factor_on_open_marked_chart {m : ℕ} (hm : 3 ≤ m)
+    (x : Config m) (U : Set (ℕ → ℂ)) (hU : IsOpen U) (hx : x.mark ∈ U)
+    (H : (Fin m → ℂ) → (Fin m → ℂ))
+    (hfactor : ∀ X : Config m, X.mark ∈ U →
+      ∃ Y Z : Config m, Pullback X Y ∧ Pullback Y Z ∧ retained Z = H (retained X)) :
+    False := by
+  obtain ⟨y,z,hxy,hyz,hz⟩ := hfactor x hx
+  have hpath : ∀ᶠ t in 𝓝 (1 : ℝ), rescaledMarks x t ∈ U :=
+    (hU.preimage (rescaledMarks_continuous x)).mem_nhds
+      (by simpa only [Set.mem_preimage, rescaledMarks_one] using hx)
+  have hev : ∀ᶠ t in 𝓝 (1 : ℝ),
+      ∃ X : Config m, X.mark = rescaledMarks x t ∧ X.mark ∈ U := by
+    filter_upwards [rescaled_valid_eventually x, hpath] with t ht hmem
+    obtain ⟨X,hX⟩ := ht
+    exact ⟨X,hX, by rw [hX]; exact hmem⟩
+  obtain ⟨ε,hε,hnear⟩ := Metric.eventually_nhds_iff.mp hev
+  apply no_local_even_descent hm x y z hxy hyz ε hε
+  intro t ht
+  have hdist : dist t (1 : ℝ) < ε := by simpa only [Real.dist_eq] using ht
+  obtain ⟨X,hmark,hXU⟩ := hnear hdist
+  obtain ⟨Y,Z,hXY,hYZ,hF⟩ := hfactor X hXU
+  have hscale : ∀ j : ℕ, j < m → X.mark (2*j) = (t : ℂ)*x.mark (2*j) := by
+    intro j hj
+    rw [hmark]
+    unfold rescaledMarks
+    rw [if_pos (by omega : (2*j)%2 = 0)]
+  have hs : X.mark 2 = (t : ℂ)*x.mark 2 := hscale 1 (by omega)
+  have hi : SameEven x X := by
+    intro j hj
+    rw [hscale j hj, hs]
+    ring
+  have hFi := (sameEven_iff_retained_eq hm x X).mp hi
+  have hFo : retained z = retained Z := by rw [hz, hF, hFi]
+  exact ⟨X,Y,Z,hscale,hXY,hYZ,(sameEven_iff_retained_eq hm z Z).mpr hFo⟩
+
+end
+
+#print axioms no_factor_on_open_marked_chart
+#print axioms rescaled_valid_eventually
+#print axioms sameEven_iff_retained_eq
 #print axioms actual_center_fixed
 #print axioms no_local_even_descent
 #print axioms two_ratios_recover_marks

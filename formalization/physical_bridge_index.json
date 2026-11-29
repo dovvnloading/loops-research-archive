@@ -6003,7 +6003,13 @@
         "no_two_step_even_factor",
         "rescaling_obstructs_descent",
         "actual_center_fixed",
-        "no_local_even_descent"
+        "no_local_even_descent",
+        "sameEven_iff_retained_eq",
+        "rescaledMarks_continuous",
+        "rescaledMarks_one",
+        "eventually_all_lt",
+        "rescaled_valid_eventually",
+        "no_factor_on_open_marked_chart"
       ]
     },
     "obligations": [
