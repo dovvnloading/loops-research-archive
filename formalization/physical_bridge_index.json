@@ -5993,6 +5993,24 @@
       "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
     ]
   },
+  "kkl-occurrence-cover-obstruction-20261128": {
+    "guide": "contributions/kkl_occurrence_cover_obstruction_20261128/NOTE.md#kkl-occurrence-cover-obstruction-20261128",
+    "theorems": {
+      "KKLSourceOccurrenceCover.lean": [
+        "occurrence_census",
+        "source_cover_census",
+        "endpoint_boundary_census",
+        "label_group_census",
+        "uncovered_witness",
+        "no_total_endpoint_boundary_selector",
+        "hammer_uses",
+        "no_label_factored_source_selector"
+      ]
+    },
+    "obligations": [
+      "KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP"
+    ]
+  },
   "h4-thurston-even-forgetting-20261128": {
     "guide": "contributions/h4_thurston_even_forgetting_20261128/NOTE.md#h4-thurston-even-forgetting-20261128",
     "theorems": {
