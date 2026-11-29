@@ -515,6 +515,25 @@ def claims : Array Claim := #[
   -- ThurstonLosslessFactor.equal_factor_states_force_same_marking;
   -- contributions/h4_thurston_lossless_factor_20261128/NOTE.md.
   -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/292#issuecomment-7248550509
+  -- PR #296 referee: route dead; obligation remains open. For every integer stride r ≥ 3 and
+  -- integer m > 2^(r-1), at every quadratic center of f_c(z)=z^2+c of exact critical period
+  -- rm, let sigma be the ordinary local Thurston pullback on the full marked moduli chart
+  -- normalized at the critical point, critical value and infinity, and let
+  -- F_r(x)=(x_{rj}/x_r)_{0 ≤ j < m}. For any open neighborhood U of the center marking on
+  -- which sigma^r is defined, any set S, and any functions E:U→S, D:S→C^m, H:S→S satisfying
+  -- D(E(x))=F_r(x) on U and E(sigma^r x)=H(E(x)) whenever x,sigma^r x are in U, there exists
+  -- an open neighborhood V contained in U of the center marking on which E is injective on the
+  -- full finite marking. The higher-stride rigidity route via a genuinely locally lossy
+  -- deterministic factor of ordinary r-fold pullback preserving this normalized cyclic stride
+  -- readout is dead in that range. The stride-two case was already recorded in #292; no other
+  -- route or ledger status is changed.
+  -- Evidence: ThurstonStride.blockPoly_scaled_rigidity; ThurstonStride.stride_polynomial_identity;
+  -- ThurstonStride.stride_recovers_coefficients; ThurstonStride.stride_word_recovers_marking;
+  -- ThurstonStride.stride_factor_lossless; ThurstonStride.actual_center_cycle;
+  -- contributions/h4_thurston_stride_rigidity_20261128/NOTE.md.
+  -- The finite cover results and center normalization are Lean-checked; the local ordinary
+  -- Thurston chart identification and neighborhood shrinking are written mathematics.
+  -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/296#issuecomment-7249439868
   ⟨"H4_RIGIDITY", .openGoal, [444], []⟩,
   ⟨"CONDITIONAL_REDUCTION", .ledgerProved, [0, 39], [376, 443, 444, 445]⟩,
   ⟨"UNIVERSAL_PROTECTED_TOWER_CLOSURE", .openGoal, [376, 443, 444, 445], []⟩,
