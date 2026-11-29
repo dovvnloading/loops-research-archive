@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="kkl-section-boundary-map-20261129"></a>
+
 # Draft: direct section-indexed source boundary map
 
 ## Claim

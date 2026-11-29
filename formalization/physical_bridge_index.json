@@ -6120,5 +6120,17 @@
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
     ]
+  },
+  "kkl-section-boundary-map-20261129": {
+    "guide": "contributions/kkl_section_boundary_map_20261129/NOTE.md#kkl-section-boundary-map-20261129",
+    "theorems": {
+      "KKLSectionBoundaryMap.lean": [
+        "partition_exact",
+        "wanderers_strict_subcase"
+      ]
+    },
+    "obligations": [
+      "KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP"
+    ]
   }
 }

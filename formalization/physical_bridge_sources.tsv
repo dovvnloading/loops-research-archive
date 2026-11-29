@@ -9,6 +9,7 @@ FiniteFirstReturnCertificates.lean	METADATA
 FiniteThreeReturnCertificates.lean	METADATA
 FirstReturn.lean	CLONE EDGE
 ImmersionMarkFinite.lean	CONTOUR-ESCAPE MARK SELECTED-ESCAPE
+KKLSectionBoundaryMap.lean	METADATA
 KKLSourceOccurrenceCover.lean	METADATA
 LoopsFormal.lean	CLONE EDGE
 MandelbrotSpectrum.lean	FOURIER UNIFORM-TAIL
