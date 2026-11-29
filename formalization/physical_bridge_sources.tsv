@@ -319,6 +319,7 @@ formalization/weighted/SlitWaveScaling.lean	ALL-PATHS
 formalization/weighted/SpectralDominance.lean	CLONE EDGE
 formalization/weighted/StationaryCanonicalLift.lean	VARIABLE-EXIT
 formalization/weighted/StationaryCompactContact.lean	METADATA
+formalization/weighted/StationaryCriticalRayPair.lean	METADATA
 formalization/weighted/StationaryDeckSeparator.lean	VARIABLE-EXIT
 formalization/weighted/StationaryDepthHSelection.lean	METADATA
 formalization/weighted/StationaryDisconnectedRootOnly.lean	METADATA
