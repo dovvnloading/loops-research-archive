@@ -5,24 +5,51 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
-# Native marked anchor authorization: actual direct-decoration continuation
+<a id="native-marked-anchor-continuation-20261128"></a>
+
+# Native marked anchor authorization: one actual continuation certificate for every whole-block stage
 
 ## Claim
 
-Draft follow-up to PR #305. No theorem or ledger promotion is claimed yet.
+For the fixed source direct-decoration inverse family, a single root anchor in a declared depth-H continuation cylinder determines every equal-depth reached address at all whole-block times k through H before the inverse root is reached, simultaneously for every source word of length at least k. The target word is literally the remaining suffix of the old word followed by the first k symbols of the actual root continuation. The result supplies the geometric anchor portion of the named NativeMarkedAnchorAuthorization residual in #305 for this native corridor, and exact address stability under fixed-family enlargement sharing the root anchor. Complete protected marks and general virtual authorization remain open.
 
 ## Evidence
 
-Work will be confined to the actual fixed direct-decoration inverse family and its declared target words, not a new component atlas.
+### 1. Native objects and exact source connection
+
+Use [direct-decoration compactification, §5 and Theorem 7.1](../../research/mlc_unified/virtual_cantor_pullback_compactification.md). The actual separator P has two independently declared disjoint closed Jordan pieces Q_0,Q_1 and inverse charts phi_a of g=f_c^q. On the interiors P° and Q_a°, these are actual inverse sections with g(phi_a(x))=x. The source-defined equal-depth cylinder for a word w is Q_w°=phi_w(P°), where phi_w is the composed actual inverse chart. The first-level disjointness and closed Jordan homeomorphism are source hypotheses, not new axioms or symbolic labels. The [native address and phase theorem, §3](../../research/mlc_unified/wave_to_kl_address_access_selector.md) gives actual first-symbol shift, but deleting a symbol by itself does not give the required equal-depth target. Here we identify that target *within the original independently declared family*, using the continuation at the root. The Lean P is P° for this substitution; the theorem also works on the original closed pieces with their closed chart restrictions.
+
+Let w=p t be the source word with prefix p of length k and tail t. Let a be any actual root anchor in P°. For a candidate v of the original depth |w|, the theorem proves the exact criterion
+
+    f_c^(q k)(phi_w(a)) in Q_v°
+    iff there is u of length k with v=t u and a in Q_u°.
+
+The forward direction is geometric. The actual residual-clock identity gives f_c^(q k)(phi_w(a))=phi_t(a). Two different first-level symbols lie in disjoint physical pieces; for equal symbols apply the actual polynomial g to cancel the inverse branch. Induction cancels the complete tail. The remaining suffix has length k by the equal-depth hypothesis. The reverse direction uses composition of the actual inverse maps. This is not a construction of a fresh cylinder family by labeling global pullback components.
+
+### 2. Simultaneous authorization and exact address stability
+
+If a belongs to an actual declared depth-H root cylinder Q_u°, it belongs to Q_(take k u)° at every k≤H, by actual nested cylinder inclusion. For every source word w with k≤|w|, the target address is
+
+    v = drop k w ++ take k u.
+
+The Lean theorem proves the target has exactly the original depth, the actual reached anchor lies in its declared cylinder, and no other equal-depth declared cylinder can contain that anchor. It eliminates the need for a separate component census or point check on each of the exponentially many source words. The result is independent of the size of the connected branch domain containing the chosen anchor.
+
+The theorem native_stage_anchor_from_continuation applies the formula to the literal NativeStage of #305, when its independently declared target word/cylinder is the indicated native piece and that piece lies in the authorized localization. It proves its actual Stage.Anchored proposition. The parent theorem stage_anchored_iff_exhausted then gives the full reached-image and component equalities for that demanded stage. For fixed source charts, root anchor, and clock, native_fixed_family_address_stable proves that any two declared same-depth owners before and after enlargement have equal words. This is not the general marked enlargement theorem: the authorized chart family and the shared anchor must remain unchanged.
+
+The positive case is the native off-critical continuation corridor, not a claim that the central root gap itself meets the first-level children. In fact the exact criterion explains why a root anchor outside both first-level pieces has no target of the original depth over this *same fixed base* at the first whole-block shift; that is not a counterexample to the ledger, which allows other typed bases and demand choices. Unlike the earlier generic inverse-atlas or critical-window results, the positive criterion constructs the actual authorized word in the already declared native family.
+
+### 3. Lean evidence
+
+[NativeMarkedAnchorContinuation.lean](../../formalization/weighted/NativeMarkedAnchorContinuation.lean) contains the exact source maps, actual polynomial prefix cancellation, equal-depth ownership iff, simultaneous continuation/unique address theorem, the application to #305's actual anchor predicate, and fixed-family address stability. All public theorem names are registered. The parent module is imported from the stacked base of PR #305, not postulated as an axiom. The existing CI workflows compile and audit this module; no local Lean or networked checkout is available. This note does not assert the new CI result before it is observed.
 
 ## Dependencies
 
-DIRECT_DECORATION_PULLBACK_COMPACTIFICATION, FIXED_BASE_CONNECTED_IMAGE_TARGET_UNIQUENESS, INTERIOR_PULLBACK_COMPONENT_FORCING; stacked on PR #305.
+DIRECT_DECORATION_PULLBACK_COMPACTIFICATION (source actual binary inverse family and word compositions), FIXED_BASE_CONNECTED_IMAGE_TARGET_UNIQUENESS, INTERIOR_PULLBACK_COMPONENT_FORCING. Prior merged #160's residual clock and #187's actual quadratic orbit identities. PR #305's Stage/NativeStage and anchor component recognition; this is a stacked follow-up based on that PR and can be merged only after the parent is accepted. Mathlib actual complex iterates and sets. No downstream open gate is assumed.
 
 ## Boundary
 
-The parent obligation and marked anchor authorization remain open.
+Keep VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION open. This proves the geometric anchor part of NativeMarkedAnchorAuthorization in the actual fixed-base continuation corridor through whole-block stages and exact fixed-family address stability. It leaves proof-used non-block unit times, general multi-base virtual target authorization, the independent proof-use catalog, actual protected access/obstacle/sheet and terminal marking records, and nonliteral or demand-changing enlargement open. No assertion that the root continuation certificate holds for every virtual demand or for the central gap, no full residual closure, no H1–H4, UPTCR or MLC claim. It is not a mere obstruction or re-proof of inverse-atlas existence: the exact target word and simultaneous root certificate concern the original declared native cylinders.
 
 ## Attribution
 
-Source direct-decoration compactification and PR #305.
+Kahn–Lyubich's direct-decoration inverse charts (arXiv:math/0609046, §2.1, Lemma 2.1), repository compactification and native address/phase notes, prior #160/#187 and the actual geometry of #305. OpenAI ChatGPT GPT-6.2; no human verification or world-priority claim.

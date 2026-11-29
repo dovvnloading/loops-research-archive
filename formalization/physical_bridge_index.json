@@ -6125,5 +6125,26 @@
     "obligations": [
       "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
     ]
+  },
+  "native-marked-anchor-continuation-20261128": {
+    "guide": "contributions/native_marked_anchor_continuation_20261128/NOTE.md#native-marked-anchor-continuation-20261128",
+    "theorems": {
+      "formalization/weighted/NativeMarkedAnchorContinuation.lean": [
+        "wordSection_mapsTo",
+        "wordSection_append",
+        "cylinder_prefix_subset",
+        "wordSection_leftInverse",
+        "actual_prefix_shift",
+        "actual_prefix_membership",
+        "actual_equal_depth_ownership",
+        "cylinder_same_depth_unique",
+        "native_continuation_all_block_times",
+        "native_stage_anchor_from_continuation",
+        "native_fixed_family_address_stable"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
   }
 }
