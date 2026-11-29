@@ -31,10 +31,10 @@ theorem double_halfTurn : (2 : ℕ) • halfTurn = 0 := by
 not assumed as a symmetry of a sector model. -/
 theorem chart_halfTurn (c : ℂ) (ψ : UnitAddCircle × ℝ → ℂ)
     (hψ : InjOn ψ {p | 0 < p.2})
-    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ (2 • θ, 2*h))
+    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ ((2:ℕ) • θ, 2*h))
     (θ : UnitAddCircle) (h : ℝ) (hh : 0 < h) :
     ψ (θ + halfTurn,h) = -ψ (θ,h) := by
-  have ha : (2 : ℕ) • (θ + halfTurn) = 2 • θ := by
+  have ha : (2 : ℕ) • (θ + halfTurn) = (2:ℕ) • θ := by
     rw [nsmul_add, double_halfTurn, add_zero]
   have he : orbit c 1 (ψ (θ + halfTurn,h)) = orbit c 1 (ψ (θ,h)) := by
     rw [hconj _ _ hh, hconj _ _ hh, ha]
@@ -94,7 +94,7 @@ theorem opposite_pullback_closures (c : ℂ) (k : ℕ) (U : Set ℂ)
   exact ⟨-z,hn,neg_neg z⟩
 
 theorem chart_iterate (c : ℂ) (ψ : UnitAddCircle × ℝ → ℂ)
-    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ (2 • θ, 2*h))
+    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ ((2:ℕ) • θ, 2*h))
     (n : ℕ) (θ : UnitAddCircle) (h : ℝ) (hh : 0 < h) :
     orbit c n (ψ (θ,h)) = ψ ((2:ℕ)^n • θ,(2:ℝ)^n*h) := by
   induction n with
@@ -102,16 +102,19 @@ theorem chart_iterate (c : ℂ) (ψ : UnitAddCircle × ℝ → ℂ)
   | succ n ih =>
     change orbit c 1 (orbit c n (ψ (θ,h))) = _
     rw [ih, hconj _ _ (by positivity)]
-    congr 1
-    · rw [pow_succ', mul_smul]
-    · rw [pow_succ']; ring
+    have ha : (2:ℕ) • ((2:ℕ)^n • θ) = (2:ℕ)^(n+1) • θ := by
+      rw [pow_succ', mul_smul]
+    have hh' : 2*((2:ℝ)^n*h) = (2:ℝ)^(n+1)*h := by
+      rw [pow_succ']
+      ring
+    rw [ha,hh']
 
 /-- Surjectivity of the physical cylinder arrow transports every actual
 exterior angle, without assuming a rectangle or sector trace formula. -/
 theorem physical_footprint_image (c : ℂ) (ψ : UnitAddCircle × ℝ → ℂ)
     (hψ : InjOn ψ {p | 0 < p.2})
     (hcover : ψ '' {p | 0 < p.2} = (filledLocus c)ᶜ)
-    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ (2 • θ, 2*h))
+    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ ((2:ℕ) • θ, 2*h))
     (n : ℕ) (Q P : Set ℂ) (honto : orbit c n '' Q = P) :
     (fun θ : UnitAddCircle => (2:ℕ)^n • θ) '' footprint ψ Q = footprint ψ P := by
   apply Subset.antisymm
@@ -155,6 +158,9 @@ theorem fixed_ray_gap (d : ℕ) (hd : 1 < d) (x y : UnitAddCircle)
   have hf : IsOfFinAddOrder u := isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨d-1,by omega,hz⟩
   have ho : addOrderOf u ≤ d-1 := addOrderOf_le_of_nsmul_eq_zero (by omega) hz
   have ho' : (addOrderOf u : ℝ) ≤ (d:ℝ)-1 := by
+    have he' : ((d-1:ℕ):ℝ) = (d:ℝ)-1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ d), Nat.cast_one]
+    rw [← he']
     exact_mod_cast ho
   have hg : (1:ℝ) ≤ addOrderOf u • ‖u‖ :=
     AddCircle.le_add_order_smul_norm_of_isOfFinAddOrder hf hu
@@ -165,7 +171,7 @@ theorem fixed_ray_gap (d : ℕ) (hd : 1 < d) (x y : UnitAddCircle)
 theorem circle_nsmul_dist_le (d : ℕ) (x y : UnitAddCircle) :
     dist (d • x) (d • y) ≤ (d:ℝ) * dist x y := by
   simp only [dist_eq_norm, ← nsmul_sub]
-  exact norm_nsmul_le
+  first | exact norm_nsmul_le | exact norm_nsmul_le (x-y)
 
 theorem circle_real_interval_dist (l r x y : ℝ)
     (hx : x ∈ Icc l r) (hy : y ∈ Icc l r) :
@@ -185,7 +191,7 @@ theorem native_word_phase_dispersion (c : ℂ) (q : ℕ) (hq : 0 < q)
     (ψ : UnitAddCircle × ℝ → ℂ)
     (hψ : InjOn ψ {p | 0 < p.2})
     (hcover : ψ '' {p | 0 < p.2} = (filledLocus c)ᶜ)
-    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ (2 • θ, 2*h))
+    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ ((2:ℕ) • θ, 2*h))
     (Q : List Bool → Set ℂ)
     (hshift : ∀ b w, orbit c q '' Q (b::w) = Q w)
     (U : Set ℂ) (a : ℂ) (ha : a ∈ orbit c q ⁻¹' U)
@@ -213,8 +219,8 @@ theorem native_word_phase_dispersion (c : ℂ) (q : ℕ) (hq : 0 < q)
   have href : Q [true] = (fun z : ℂ => -z) '' Q [false] := by
     rw [hR,hL]
     obtain ⟨k,hk⟩ := Nat.exists_eq_succ_of_ne_zero hq.ne'
-    rw [hk]
-    exact opposite_pullback_closures c k U a (hk ▸ ha)
+    subst q
+    exact opposite_pullback_closures c k U a ha
   have hright (θ : UnitAddCircle) (ht : θ ∈ footprint ψ (Q [false])) :
       θ + halfTurn ∈ footprint ψ (Q [true]) := by
     obtain ⟨h,hh,hz⟩ := ht
@@ -251,7 +257,7 @@ theorem native_word_no_single_affine_lift (c : ℂ) (q : ℕ) (hq : 0 < q)
     (ψ : UnitAddCircle × ℝ → ℂ)
     (hψ : InjOn ψ {p | 0 < p.2})
     (hcover : ψ '' {p | 0 < p.2} = (filledLocus c)ᶜ)
-    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ (2 • θ, 2*h))
+    (hconj : ∀ θ h, 0 < h → orbit c 1 (ψ (θ,h)) = ψ ((2:ℕ) • θ, 2*h))
     (Q : List Bool → Set ℂ)
     (hshift : ∀ b w, orbit c q '' Q (b::w) = Q w)
     (U : Set ℂ) (a : ℂ) (ha : a ∈ orbit c q ⁻¹' U)
