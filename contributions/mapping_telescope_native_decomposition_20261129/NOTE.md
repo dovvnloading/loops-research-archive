@@ -325,7 +325,7 @@ three sufficient remaining input properties after review,
 not to promote MAPPING_TELESCOPE to proved. The ledger and
 workflows are unchanged.
 
-## Verification and attribution
+## Verification
 
 The local environment does not have Lean/Lake or usable
 repository cloning; source registration was made with the
@@ -341,7 +341,9 @@ the same workflows on this PR, not claimed as locally run.
 The exact-head final CI results are recorded in the PR
 handover comment.
 
-Attribution: Dudko's source category; the imported Fatou
+## Attribution
+
+Dudko's source category; the imported Fatou
 basin theorem; the physical telescope #154, actual saturated
 component/degree results #186 and #208, earlier collar and
 conformal inverse results #215/#219/#223/#226, and #320's
