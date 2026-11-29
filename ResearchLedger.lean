@@ -7,7 +7,7 @@ Generated from the canonical `ledger.json` source lock.
 Run `python code/verify_lean_frontier_sync.py` after any ledger edit.
 
 This encodes the status *reported by the research ledger*, NOT a proof of
-the 482 mathematical statements. In particular, `.ledgerProved` is a
+the 484 mathematical statements. In particular, `.ledgerProved` is a
 documentary status and may carry open hypothesis references. Hypotheses
 are kept distinct from ordinary dependencies to prevent promotion of a
 conditional theorem to an unconditional one.
@@ -137,7 +137,7 @@ def claims : Array Claim := #[
   ⟨"KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN", .ledgerProved, [21, 97, 98], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT", .openGoal, [99, 98], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY", .openGoal, [99, 98], []⟩,
-  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H", .openGoal, [99, 98], []⟩,
+  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT", .openGoal, [99, 98], []⟩,
   ⟨"FINITE_MARKED_TREE_TERMINAL_PRUNING", .ledgerProved, [], []⟩,
   ⟨"KKL_STATIONARY_SELECTED_ALPHA_PREDECESSOR_CHAIN", .ledgerProved, [97], []⟩,
   ⟨"KKL_STATIONARY_SELECTED_ENDPOINT_CYCLE_AVOIDANCE", .ledgerProved, [33, 104], []⟩,
@@ -557,13 +557,15 @@ def claims : Array Claim := #[
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION", .ledgerProved, [458], [100, 101, 102]⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_CUTPOINT_ONLY", .ledgerProved, [99, 98], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT", .ledgerProved, [460], [100, 101]⟩,
+  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT", .ledgerProved, [99, 98], []⟩,
+  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H", .ledgerProved, [462], [102]⟩,
   ⟨"KKL_STATIONARY_SELECTED_PREDECESSOR_TERMINAL_VERTEX_SATURATION", .openGoal, [103, 21, 99, 108, 110], []⟩,
   ⟨"KKL_STATIONARY_PREDECESSOR_ENDPOINT_GATE_COHERENCE", .openGoal, [99, 104, 105, 100, 101, 102], []⟩,
   ⟨"DIRECT_DECORATION_TILE_CENTRAL_OVERLAP_REFLECTION", .openGoal, [20], []⟩,
   ⟨"DIRECT_DECORATION_DEGREE_ONE_PSEUDO_EMBEDDING", .openGoal, [20, 274, 280, 275], []⟩,
   ⟨"ESCAPE_RETURN_KL_PSEUDOPIECE_CONFORMAL_IDEAL_BOUNDARY", .openGoal, [178, 160], []⟩,
   ⟨"VIRTUAL_VERTEX_PACKAGE_SELECTOR", .openGoal, [163, 164, 162, 427, 434, 310], []⟩,
-  ⟨"VIRTUAL_SCALE_TO_PUZZLE_SELECTOR", .openGoal, [428, 434, 310, 467], []⟩,
+  ⟨"VIRTUAL_SCALE_TO_PUZZLE_SELECTOR", .openGoal, [428, 434, 310, 469], []⟩,
   ⟨"VIRTUAL_ATTACHMENT_FREE_ANCHOR", .openGoal, [439, 376, 377, 419, 147, 148], []⟩,
   ⟨"MLC", .openGoal, [0, 378, 445, 446, 447, 448], []⟩,
   ⟨"SCHLEICHER_RATIONAL_PARAMETER_RAY_LANDING", .sourceImported, [], []⟩,
@@ -595,7 +597,7 @@ def edgesPointBackward : Bool :=
     (claims[i]!).deps.all (fun d => d < i) &&
     (claims[i]!).assumptions.all (fun d => d < i))
 
-/-- The 320 documentary proved nodes have no direct *ordinary*
+/-- The 322 documentary proved nodes have no direct *ordinary*
     dependency on a node labeled open. Conditional hypotheses are
     separate, and need NOT be discharged. -/
 def ordinaryProofDependenciesClosed : Bool :=
@@ -615,12 +617,12 @@ def unblockedOpenCount : Nat :=
     c.status == .openGoal &&
       c.deps.all (fun d => (claims[d]!).status != .openGoal))).length
 
-theorem exact_ledger_size : claims.size = 482 := by decide +kernel
+theorem exact_ledger_size : claims.size = 484 := by decide +kernel
 theorem imported_count : countWith .sourceImported = 45 := by decide +kernel
-theorem documentary_proved_count : countWith .ledgerProved = 320 := by decide +kernel
+theorem documentary_proved_count : countWith .ledgerProved = 322 := by decide +kernel
 theorem open_count : countWith .openGoal = 117 := by decide +kernel
-theorem recorded_dependency_count : dependencyCount = 1049 := by decide +kernel
-theorem recorded_conditional_count : conditionalPaperProofCount = 16 := by decide +kernel
+theorem recorded_dependency_count : dependencyCount = 1052 := by decide +kernel
+theorem recorded_conditional_count : conditionalPaperProofCount = 17 := by decide +kernel
 theorem open_frontier_count : unblockedOpenCount = 22 := by decide +kernel
 theorem acyclic_including_hypotheses : edgesPointBackward = true := by decide +kernel
 theorem documentary_proved_deps_not_open :
@@ -638,8 +640,8 @@ theorem terminal_research_gates_remain_open :
      (claims[447]!).status = .openGoal) ∧
     ((claims[449]!).id = "UNIVERSAL_PROTECTED_TOWER_CLOSURE" ∧
      (claims[449]!).status = .openGoal) ∧
-    ((claims[470]!).id = "MLC" ∧
-     (claims[470]!).status = .openGoal) := by
+    ((claims[472]!).id = "MLC" ∧
+     (claims[472]!).status = .openGoal) := by
   decide +kernel
 
 /-- The conditional implication is recorded as documentary proved,
