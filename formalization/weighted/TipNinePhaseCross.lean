@@ -71,43 +71,43 @@ private theorem near_enclosed (c u : ℝ) (hc : TipParameter c)
 def nearImageBox (n : ℕ) : Bounds := pointAfterAt grid n chart nearBox
 
 theorem near_sign_integer :
-    (nearImageBox 0).hi<0 ∧ 0<(nearImageBox 1).lo ∧
-    0<(nearImageBox 2).lo ∧ (nearImageBox 3).hi<0 ∧
-    0<(nearImageBox 4).lo ∧ (nearImageBox 5).hi<0 ∧
-    (nearImageBox 6).hi<0 ∧ 0<(nearImageBox 7).lo := by
+    (nearImageBox 0).hi < 0 ∧ 0 < (nearImageBox 1).lo ∧
+    0 < (nearImageBox 2).lo ∧ (nearImageBox 3).hi < 0 ∧
+    0 < (nearImageBox 4).lo ∧ (nearImageBox 5).hi < 0 ∧
+    (nearImageBox 6).hi < 0 ∧ 0 < (nearImageBox 7).lo := by
   decide +kernel
 
 private theorem real_pos {B : Bounds} {x : ℝ} (hx : RealEnclosed grid B x)
-    (h : 0<B.lo) : 0<x := by
-  have hh : (0:ℝ)<(B.lo:ℝ) := by exact_mod_cast h
+    (h : 0 < B.lo) : 0 < x := by
+  have hh : (0:ℝ) < (B.lo:ℝ) := by exact_mod_cast h
   exact pos_of_mul_pos_left (hh.trans_le hx.1) chart_scale_real_pos.le
 
 private theorem real_neg {B : Bounds} {x : ℝ} (hx : RealEnclosed grid B x)
-    (h : B.hi<0) : x<0 := by
-  have hh : (B.hi:ℝ)<(0:ℝ) := by exact_mod_cast h
+    (h : B.hi < 0) : x < 0 := by
+  have hh : (B.hi:ℝ) < (0:ℝ) := by exact_mod_cast h
   exact neg_of_mul_neg_left (hx.2.trans_lt hh) chart_scale_real_pos.le
 
-private theorem lower_bound {B : Bounds} {x : ℝ} (m k : Int) (hk : 0<k)
-    (hx : RealEnclosed grid B x) (h : m*grid<k*B.lo) : (m:ℝ)/(k:ℝ)<x := by
-  have h' : (m:ℝ)*(grid:ℝ)<(k:ℝ)*(B.lo:ℝ) := by exact_mod_cast h
-  have hk' : (0:ℝ)<(k:ℝ) := by exact_mod_cast hk
+private theorem lower_bound {B : Bounds} {x : ℝ} (m k : Int) (hk : 0 < k)
+    (hx : RealEnclosed grid B x) (h : m*grid < k*B.lo) : (m:ℝ)/(k:ℝ) < x := by
+  have h' : (m:ℝ)*(grid:ℝ) < (k:ℝ)*(B.lo:ℝ) := by exact_mod_cast h
+  have hk' : (0:ℝ) < (k:ℝ) := by exact_mod_cast hk
   apply (div_lt_iff₀ hk').2
   apply (mul_lt_mul_iff_right₀ chart_scale_real_pos).1
   have hh := mul_le_mul_of_nonneg_left hx.1 hk'.le
   nlinarith only [h',hh]
 
-private theorem upper_bound {B : Bounds} {x : ℝ} (m k : Int) (hk : 0<k)
-    (hx : RealEnclosed grid B x) (h : k*B.hi<m*grid) : x<(m:ℝ)/(k:ℝ) := by
-  have h' : (k:ℝ)*(B.hi:ℝ)<(m:ℝ)*(grid:ℝ) := by exact_mod_cast h
-  have hk' : (0:ℝ)<(k:ℝ) := by exact_mod_cast hk
+private theorem upper_bound {B : Bounds} {x : ℝ} (m k : Int) (hk : 0 < k)
+    (hx : RealEnclosed grid B x) (h : k*B.hi < m*grid) : x < (m:ℝ)/(k:ℝ) := by
+  have h' : (k:ℝ)*(B.hi:ℝ) < (m:ℝ)*(grid:ℝ) := by exact_mod_cast h
+  have hk' : (0:ℝ) < (k:ℝ) := by exact_mod_cast hk
   apply (lt_div_iff₀ hk').2
   apply (mul_lt_mul_iff_right₀ chart_scale_real_pos).1
   have hh := mul_le_mul_of_nonneg_left hx.2 hk'.le
   nlinarith only [h',hh]
 
 theorem near_iterate_signs (c u : ℝ) (hc : TipParameter c) (hu : u∈near c) :
-    u<0 ∧ 0<R c 1 u ∧ 0<R c 2 u ∧ R c 3 u<0 ∧
-    0<R c 4 u ∧ R c 5 u<0 ∧ R c 6 u<0 ∧ 0<R c 7 u := by
+    u < 0 ∧ 0 < R c 1 u ∧ 0 < R c 2 u ∧ R c 3 u < 0 ∧
+    0 < R c 4 u ∧ R c 5 u < 0 ∧ R c 6 u < 0 ∧ 0 < R c 7 u := by
   have H (n : ℕ) : RealEnclosed grid (nearImageBox n) (R c n u) :=
     R_enclosed grid chart_scale_pos chart nearBox c u (parameter_enclosed c hc)
       (near_enclosed c u hc hu) n
@@ -116,13 +116,13 @@ theorem near_iterate_signs (c u : ℝ) (hc : TipParameter c) (hu : u∈near c) :
     real_neg (H 3) h3,real_pos (H 4) h4,real_neg (H 5) h5,
     real_neg (H 6) h6,real_pos (H 7) h7⟩
 
-private theorem quad_pos (c x y : ℝ) (hx : 0≤x) (h : x<y) : f c x<f c y := by
+private theorem quad_pos (c x y : ℝ) (hx : 0≤x) (h : x < y) : f c x < f c y := by
   unfold f
-  nlinarith [mul_pos (sub_pos.mpr h) (show 0<y+x by linarith)]
+  nlinarith [mul_pos (sub_pos.mpr h) (show 0 < y+x by linarith)]
 
-private theorem quad_neg (c x y : ℝ) (hy : y≤0) (h : x<y) : f c y<f c x := by
+private theorem quad_neg (c x y : ℝ) (hy : y≤0) (h : x < y) : f c y < f c x := by
   unfold f
-  nlinarith [mul_pos (sub_pos.mpr h) (show 0< -x-y by linarith)]
+  nlinarith [mul_pos (sub_pos.mpr h) (show 0 <  -x-y by linarith)]
 
 /-- Eight regular stages following the critical step are strictly
 increasing on the entire relevant real target interval. -/
@@ -149,8 +149,8 @@ theorem imagReturn_even (c t : ℝ) : imagReturn c (-t)=imagReturn c t := by
   simp [imagReturn]
 
 theorem imagReturn_zero (c : ℝ) : imagReturn c 0=P c 9 := by
-  unfold imagReturn P
-  rw [R_shift]
+  change R c 8 (c-0^2)=R c 9 0
+  rw [R_shift c 8 0]
   simp [f]
 
 theorem real_first_near (c x : ℝ) (hx : x∈Icc (0:ℝ) (1/20)) :
@@ -176,7 +176,7 @@ theorem imag_nine_strictAnti (c : ℝ) (hc : TipParameter c) :
     StrictAntiOn (imagReturn c) (Icc (0:ℝ) (1/32)) := by
   intro x hx y hy hxy
   apply eight_strictMono c hc (imag_first_near c y hy) (imag_first_near c x hx)
-  have h := mul_pos (sub_pos.mpr hxy) (show 0<y+x by linarith [hx.1])
+  have h := mul_pos (sub_pos.mpr hxy) (show 0 < y+x by linarith [hx.1])
   nlinarith
 
 /-- The exact same dyadic engine encloses the imaginary branch after
@@ -187,14 +187,16 @@ def imagStartBox (k : Int) : Bounds :=
 def imagEndpointBox (k : Int) : Bounds := pointAfterAt grid 8 chart (imagStartBox k)
 
 private theorem imag_endpoint_enclosed (c : ℝ) (hc : TipParameter c)
-    (k : Int) (hk : 0<k) :
+    (k : Int) (hk : 0 < k) :
     RealEnclosed grid (imagEndpointBox k) (imagReturn c (1/(k:ℝ))) := by
   have hs := parameter_enclosed c hc
-  have ht := pointBox_enclosed 1 (k*k) (Int.mul_pos hk hk)
+  have ht : RealEnclosed grid (pointBox 1 (k*k)) ((1:ℝ)/((k*k:Int):ℝ)) := by
+    simpa only [Int.cast_one] using pointBox_enclosed 1 (k*k) (Int.mul_pos hk hk)
   have he : (1:ℝ)/((k*k:Int):ℝ) = (1/(k:ℝ))^2 := by
     push_cast
     ring
   rw [he] at ht
+  unfold imagEndpointBox imagReturn
   apply R_enclosed grid chart_scale_pos chart (imagStartBox k) c _
     hs
   change ((chart.lo-(pointBox 1 (k*k)).hi:Int):ℝ) ≤
@@ -206,19 +208,21 @@ private theorem imag_endpoint_enclosed (c : ℝ) (hc : TipParameter c)
 def realEndpointBox (k : Int) := pointAfterAt grid 9 chart (pointBox 1 k)
 
 private theorem real_endpoint_enclosed (c : ℝ) (hc : TipParameter c)
-    (k : Int) (hk : 0<k) :
-    RealEnclosed grid (realEndpointBox k) (R c 9 (1/(k:ℝ))) :=
-  R_enclosed grid chart_scale_pos chart (pointBox 1 k) c _
-    (parameter_enclosed c hc) (pointBox_enclosed 1 k hk) 9
+    (k : Int) (hk : 0 < k) :
+    RealEnclosed grid (realEndpointBox k) (R c 9 (1/(k:ℝ))) := by
+  have h : RealEnclosed grid (pointBox 1 k) (1/(k:ℝ)) := by
+    simpa only [Int.cast_one] using pointBox_enclosed 1 k hk
+  exact R_enclosed grid chart_scale_pos chart (pointBox 1 k) c _
+    (parameter_enclosed c hc) h 9
 
 theorem endpoint_cross_integer :
-    32*(realEndpointBox 32).hi<3*grid ∧ grid<10*(realEndpointBox 20).lo ∧
-    -3*grid<32*(imagEndpointBox 40).lo ∧ 10*(imagEndpointBox 32).hi< -grid := by
+    32*(realEndpointBox 32).hi < 3*grid ∧ grid < 10*(realEndpointBox 20).lo ∧
+    -3*grid < 32*(imagEndpointBox 40).lo ∧ 10*(imagEndpointBox 32).hi <  -grid := by
   decide +kernel
 
 theorem endpoint_cross_bounds (c : ℝ) (hc : TipParameter c) :
-    R c 9 (1/32)<(3:ℝ)/32 ∧ (1:ℝ)/10<R c 9 (1/20) ∧
-    -(3:ℝ)/32<imagReturn c (1/40) ∧ imagReturn c (1/32)< -(1:ℝ)/10 := by
+    R c 9 (1/32) < (3:ℝ)/32 ∧ (1:ℝ)/10 < R c 9 (1/20) ∧
+    -(3:ℝ)/32 < imagReturn c (1/40) ∧ imagReturn c (1/32) <  -(1:ℝ)/10 := by
   obtain ⟨h1,h2,h3,h4⟩ := endpoint_cross_integer
   refine ⟨?_,?_,?_,?_⟩
   · simpa using upper_bound 3 32 (by decide) (real_endpoint_enclosed c hc 32 (by decide)) h1
@@ -228,8 +232,8 @@ theorem endpoint_cross_bounds (c : ℝ) (hc : TipParameter c) :
       (by simpa using h4)
 
 private theorem root_between (F : ℝ→ℝ) (hF : Continuous F) (l r v : ℝ)
-    (hlr : l<r) (hl : F l<v) (hr : v<F r) :
-    ∃ x, l<x ∧ x<r ∧ F x=v := by
+    (hlr : l < r) (hl : F l < v) (hr : v < F r) :
+    ∃ x, l < x ∧ x < r ∧ F x=v := by
   obtain ⟨x,hx,he⟩ := (intermediate_value_Icc hlr.le hF.continuousOn)
     (show v∈Icc (F l) (F r) from ⟨hl.le,hr.le⟩)
   refine ⟨x,?_,?_,he⟩
@@ -239,8 +243,8 @@ private theorem root_between (F : ℝ→ℝ) (hF : Continuous F) (l r v : ℝ)
 /-- These are actual endpoint equations at the original dividing
 target, not endpoints prescribed on a candidate tree. -/
 theorem cross_lengths_exist (c a : ℝ) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
-    ∃ r s : ℝ, 1/32<r ∧ r<1/20 ∧ 1/40<s ∧ s<1/32 ∧
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    ∃ r s : ℝ, 1/32 < r ∧ r < 1/20 ∧ 1/40 < s ∧ s < 1/32 ∧
       R c 9 r=a ∧ imagReturn c s= -a := by
   obtain ⟨h1,h2,h3,h4⟩ := endpoint_cross_bounds c hc
   obtain ⟨r,hr1,hr2,hr⟩ := root_between (R c 9) (R_continuous c 9)
@@ -253,10 +257,10 @@ theorem cross_lengths_exist (c a : ℝ) (hc : TipParameter c)
 structure CrossLengths (c a : ℝ) where
   r : ℝ
   s : ℝ
-  r_lo : 1/32<r
-  r_hi : r<1/20
-  s_lo : 1/40<s
-  s_hi : s<1/32
+  r_lo : 1/32 < r
+  r_hi : r < 1/20
+  s_lo : 1/40 < s
+  s_hi : s < 1/32
   real_end : R c 9 r=a
   imag_end : imagReturn c s= -a
 
@@ -301,20 +305,22 @@ theorem cross_connected (L : CrossLengths c a) : IsConnected (cross L) := by
   have hI : IsConnected (imagArm L) :=
     (isConnected_Icc (by linarith [L.s_lo] : -L.s≤L.s)).image _
       axis_continuous.continuousOn
-  exact hR.union hI ⟨0,⟨⟨0,⟨by linarith [L.r_lo],by linarith [L.r_lo]⟩,by simp⟩,
-    ⟨0,⟨by linarith [L.s_lo],by linarith [L.s_lo]⟩,by simp [axis]⟩⟩⟩
+  have hi : (realArm L ∩ imagArm L).Nonempty :=
+    ⟨0,⟨⟨0,⟨by linarith [L.r_lo],by linarith [L.r_lo]⟩,by simp⟩,
+      ⟨0,⟨by linarith [L.s_lo],by linarith [L.s_lo]⟩,by simp [axis]⟩⟩⟩
+  exact IsConnected.union hi hR hI
 
 private theorem square_bound (x r : ℝ) (hx : x∈Icc (-r) r) : x^2≤r^2 := by
   nlinarith [mul_nonneg (sub_nonneg.mpr hx.2) (show 0≤r+x by linarith [hx.1])]
 
-private theorem bound_of_square (x r : ℝ) (hr : 0<r) (h : x^2≤r^2) :
+private theorem bound_of_square (x r : ℝ) (hr : 0 < r) (h : x^2≤r^2) :
     x∈Icc (-r) r := by
   constructor
   · by_contra hn
-    have hh := mul_pos (show 0< -r-x by linarith) (show 0<r-x by linarith)
+    have hh := mul_pos (show 0 <  -r-x by linarith) (show 0 < r-x by linarith)
     nlinarith
   · by_contra hn
-    have hh := mul_pos (show 0<x-r by linarith) (show 0<x+r by linarith)
+    have hh := mul_pos (show 0 < x-r by linarith) (show 0 < x+r by linarith)
     nlinarith
 
 /-- Exact full inverse of the interval crossing the critical value.
@@ -346,13 +352,14 @@ theorem step_preimage_cross (L : CrossLengths c a) :
       constructor <;> nlinarith [sq_nonneg x,sq_nonneg L.r,square_bound x L.s hx]
 
 theorem firstTarget_image_nine (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
     R c 8 '' firstTarget L=I a := by
   have hlow : R c 8 (c-L.s^2)= -a := L.imag_end
   have hhigh : R c 8 (c+L.r^2)=a := by
-    rw [← L.real_end,R_shift]
-    congr 1
-    simp [f,add_comm]
+    calc
+      R c 8 (c+L.r^2) = R c 8 (f c L.r) := by rw [f,add_comm c]
+      _ = R c 9 L.r := (R_shift c 8 L.r).symm
+      _ = a := L.real_end
   have hl : c-L.s^2≤c+L.r^2 := by linarith [sq_nonneg L.s,sq_nonneg L.r]
   have hleft : c-L.s^2∈firstTarget L := ⟨le_rfl,hl⟩
   have hright : c+L.r^2∈firstTarget L := ⟨hl,le_rfl⟩
@@ -372,7 +379,7 @@ theorem orbit_axis (c t : ℝ) (n : ℕ) :
   rw [step_axis,complex_R]
 
 theorem cross_maps_to_spine (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
     MapsTo (orbit (c:ℂ) 9) (cross L) (planar (I a)) := by
   intro z hz
   rw [← step_preimage_cross L] at hz
@@ -467,13 +474,16 @@ private theorem regularPhase_anchor (L : CrossLengths c a) (n : ℕ) :
   simp [f]
 
 private theorem regularPhase_no_zero (L : CrossLengths c a) (hc : TipParameter c)
-    (n : ℕ) (hn : n<8) : (0:ℝ)∉regularPhase L n := by
+    (n : ℕ) (hn : n < 8) : (0:ℝ)∉regularPhase L n := by
   rintro ⟨x,hx,he⟩
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7⟩ := near_iterate_signs c x hc (firstTarget_near L hx)
-  interval_cases n <;> linarith
+  interval_cases n
+  · change x=0 at he
+    linarith
+  all_goals linarith
 
 private theorem regularPhase_in_preimage (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) (n : ℕ) (hn : n≤8) :
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) (n : ℕ) (hn : n≤8) :
     planar (regularPhase L n) ⊆ preimage c a (8-n) := by
   rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩
   change orbit (c:ℂ) (8-n) ((R c n x:ℝ):ℂ)∈planar (I a)
@@ -486,7 +496,7 @@ private theorem regularPhase_in_preimage (L : CrossLengths c a) (hc : TipParamet
 actual complex plane. The terminal induction starts at the actual
 target spine, not at a hypothetical component census. -/
 theorem regular_phase_component (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) (n : ℕ) (hn : n≤8) :
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) (n : ℕ) (hn : n≤8) :
     connectedComponentIn (preimage c a (8-n)) (P c (n+1):ℂ) =
       planar (regularPhase L n) := by
   have H (k : ℕ) (hk : k≤8) :
@@ -502,10 +512,11 @@ theorem regular_phase_component (L : CrossLengths c a) (hc : TipParameter c)
         ⟨P c 9,K_in_spine c a hc ha.1
           ⟨le_rfl,(le_of_lt (by
             have h := source_critical_bounds c hc
-            linarith [h.2.2.2.2.1,h.2.2.2.2.2.1] : P c 9<P c 18))⟩,rfl⟩
+            linarith [h.2.2.2.2.1,h.2.2.2.2.2.1] : P c 9 < P c 18))⟩,rfl⟩
       apply Subset.antisymm (connectedComponentIn_subset _ _)
-      exact (isPreconnected_Icc.image _ Complex.continuous_ofReal.continuousOn)
-        .subset_connectedComponentIn hp (fun _ h => h)
+      have hconn : IsPreconnected (planar (I a)) :=
+        isPreconnected_Icc.image _ Complex.continuous_ofReal.continuousOn
+      exact hconn.subset_connectedComponentIn hp (fun _ h => h)
     | succ k ih =>
       let j := 8-(k+1)
       have hj : j+1=8-k := by dsimp [j]; omega
@@ -541,7 +552,7 @@ theorem regular_phase_component (L : CrossLengths c a) (hc : TipParameter c)
 /-- The central connected component at physical depth nine is
 precisely the four-arm cross, including both nonreal arms. -/
 theorem central_ninth_component (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
     connectedComponentIn (preimage c a 9) (0:ℂ)=cross L := by
   have hsub : cross L⊆preimage c a 9 := cross_maps_to_spine L hc ha
   have h0 := zero_in_cross L
@@ -580,7 +591,7 @@ theorem cross_contains_nonreal (L : CrossLengths c a) :
   linarith [L.s_lo]
 
 theorem cross_in_filled (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
     cross L⊆quadraticFilled (c:ℂ) := by
   have hback (n : ℕ) (z : ℂ) :
       orbit (c:ℂ) n z ∈ quadraticFilled (c:ℂ) → z∈quadraticFilled (c:ℂ) := by
@@ -599,7 +610,7 @@ theorem cross_in_filled (L : CrossLengths c a) (hc : TipParameter c)
     ⟨x,spine_in_core c a hc ha.2.1 hx,rfl⟩
 
 theorem cross_full_Julia (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a)
     (he : interior (quadraticFilled (c:ℂ))=∅) :
     IsConnected (cross L) ∧ IsCompact (cross L) ∧
       IsConnected (cross L)ᶜ ∧ cross L⊆frontier (quadraticFilled (c:ℂ)) := by
