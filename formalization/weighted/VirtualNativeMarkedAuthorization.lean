@@ -42,6 +42,9 @@ structure PrimeEndCircle (X : Type*) [TopologicalSpace X] where
   chart_eq : ∀ z : outerAnnulus radius, (coordinate z : X) = chart z
   physical : X → ℂ
   physical_continuous : ContinuousOn physical surface
+  physical_local_chart : ∀ x ∈ surface, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ surface ∧
+    ∃ V : Set ℂ, IsOpen V ∧ ∃ h : U ≃ₜ V,
+      ∀ z : U, (h z : ℂ) = physical z
   chart_holomorphic : DifferentiableOn ℂ (physical ∘ chart) (outerAnnulus radius)
   escapes_compacts : ∀ (K : Set X), IsCompact K → K ⊆ surface →
     ∀ θ : Circle, ∃ ε > 0, ∀ z ∈ outerAnnulus radius,
@@ -173,6 +176,10 @@ structure NativeStage (c : ℂ) (W : Type*) (X : Type*) [TopologicalSpace X] whe
   geom : Stage c W
   sourceBase : Set ℂ
   sourceCylinder : Set ℂ
+  sourceBase_compact : IsCompact sourceBase
+  sourceCylinder_compact : IsCompact sourceCylinder
+  sourceBase_regular : closure (interior sourceBase) = sourceBase
+  sourceCylinder_regular : closure (interior sourceCylinder) = sourceCylinder
   sourceProjection : sourceCylinder ≃ₜ sourceBase
   sourceProjection_eq : ∀ z : sourceCylinder,
     (sourceProjection z : ℂ) = (quad c)^[geom.clock] z
@@ -180,6 +187,10 @@ structure NativeStage (c : ℂ) (W : Type*) (X : Type*) [TopologicalSpace X] whe
   section_inside : geom.sectionMap '' geom.root ⊆ interior sourceCylinder
   targetBase : Set ℂ
   targetInterior_eq : geom.target = interior targetBase
+  targetBase_compact : IsCompact targetBase
+  targetBase_regular : closure (interior targetBase) = targetBase
+  declared_compact : ∀ w, IsCompact (geom.declared w)
+  declared_regular : ∀ w, closure (interior (geom.declared w)) = geom.declared w
   closedProjection : (w : W) → geom.declared w ≃ₜ targetBase
   closedProjection_eq : ∀ (w : W) (z : geom.declared w),
     (closedProjection w z : ℂ) = (quad c)^[geom.clock] z
@@ -259,6 +270,8 @@ def BoundaryEmbedding.Valid {X : Type*} [TopologicalSpace X]
   MapsTo e.map new.boundary.surface old.boundary.surface ∧
   ContinuousOn e.map new.boundary.surface ∧
   InjOn e.map new.boundary.surface ∧
+  (∃ hm : MapsTo e.map new.boundary.surface old.boundary.surface,
+    IsEmbedding (MapsTo.restrict e.map new.boundary.surface old.boundary.surface hm)) ∧
   (∀ x ∈ new.boundary.surface, old.boundary.physical (e.map x) = new.boundary.physical x) ∧
   new.endpoints ⊆ e.definedEnds ∧
   InjOn e.endMap e.definedEnds ∧
@@ -266,7 +279,8 @@ def BoundaryEmbedding.Valid {X : Type*} [TopologicalSpace X]
     (approach old.boundary (e.endMap θ))) ∧
   (∀ a ∈ e.definedEnds, ∀ b ∈ e.definedEnds, ∀ d ∈ e.definedEnds,
     cyclic new.boundary a b d ↔ cyclic old.boundary (e.endMap a) (e.endMap b) (e.endMap d)) ∧
-  new.endpoints = e.definedEnds ∩ e.endMap ⁻¹' old.endpoints
+  new.endpoints = e.definedEnds ∩ e.endMap ⁻¹' old.endpoints ∧
+  (∀ θ, new.baseAccess = some θ → old.baseAccess = some (e.endMap θ))
 
 /-- The two analytic squares and exact endpoint and based-loop
 compatibility of the source enlargement criterion. -/
@@ -336,7 +350,10 @@ def StageEnlargement {c : ℂ} {W V X : Type*} [TopologicalSpace X]
         ∀ z ∈ s.phaseDomain p.1, z ∈ p.2 ↔ e.phaseMap p.1 z ∈ (matchObstacle p).2) ∧
     (∃ matchAccess : AccessRecord X → AccessRecord X,
       BijOn matchAccess (s.marks w).accesses (t.marks v).accesses ∧
-      ∀ a ∈ (s.marks w).accesses, AccessEnlargement a (matchAccess a))
+      (∀ a ∈ (s.marks w).accesses, AccessEnlargement a (matchAccess a)) ∧
+      (∀ g ∈ (s.marks w).accesses, ∀ i ∈ (s.marks w).accesses,
+        (g.request, i.request) ∈ s.demand.markedActions ↔
+          ((matchAccess g).request, (matchAccess i).request) ∈ t.demand.markedActions))
 
 /-- Source-authorized enlargement of a whole demanded-stage catalog.
 The supplied ranking is the source's first-collision order. -/
@@ -350,23 +367,32 @@ structure NativeBlock (c : ℂ) (I : Type*) (Words : I → Type*)
     (X : Type*) [TopologicalSpace X] where
   stage : (i : I) → NativeStage c (Words i) X
   enlargements : Set (EnlargementRequest I)
+  collisionOrder : (i : I) → Words i → Words i → ℕ
 
 variable {c : ℂ} {I : Type*} {Words : I → Type*} {X : Type*} [TopologicalSpace X]
 
-/-- An actual collision of independently declared closed cylinders, with
-one selected word at the affected demanded stage. Not a label collision. -/
-def PhysicalCollision (B : NativeBlock c I Words X) (word : (i : I) → Words i)
-    (i : I) : Prop :=
-  ∃ v : Words i, v ≠ word i ∧
-    ((B.stage i).geom.declared (word i) ∩ (B.stage i).geom.declared v).Nonempty
+/-- An actual collision of two independently declared closed cylinders.
+No equality of labels or finite quotient can witness this relation. -/
+def PhysicalCollision (B : NativeBlock c I Words X)
+    (i : I) (u v : Words i) : Prop :=
+  u ≠ v ∧ ((B.stage i).geom.declared u ∩ (B.stage i).geom.declared v).Nonempty
+
+/-- The collision certificate is explicit, affects the selected word,
+and is first in the supplied stage/word order among all actual
+collisions in the authorized enlarged catalog. -/
+def FirstCollision (B : NativeBlock c I Words X)
+    (word : (i : I) → Words i) (E : EnlargementRequest I) (j : I) : Prop :=
+  ∃ u v : Words j, (u = word j ∨ v = word j) ∧ PhysicalCollision B j u v ∧
+    ∀ k ∈ E.newStages, ∀ a b : Words k, PhysicalCollision B k a b →
+      E.rank j < E.rank k ∨
+        (E.rank j = E.rank k ∧ B.collisionOrder j u v ≤ B.collisionOrder k a b)
 
 def EnlargementStable (B : NativeBlock c I Words X) (word : (i : I) → Words i)
     (E : EnlargementRequest I) : Prop :=
   (BijOn E.stageMap E.oldStages E.newStages ∧
     ∀ i ∈ E.oldStages, StageEnlargement (B.stage i) (B.stage (E.stageMap i))
       (word i) (word (E.stageMap i))) ∨
-  (∃ j ∈ E.newStages, PhysicalCollision B word j ∧
-    (∀ k ∈ E.newStages, E.rank k < E.rank j → ¬ PhysicalCollision B word k) ∧
+  (∃ j ∈ E.newStages, FirstCollision B word E j ∧
     BijOn E.stageMap {i ∈ E.oldStages | E.rank (E.stageMap i) < E.rank j}
       {k ∈ E.newStages | E.rank k < E.rank j} ∧
     ∀ i ∈ E.oldStages, E.rank (E.stageMap i) < E.rank j →
@@ -383,22 +409,33 @@ equality among the assumptions. -/
 def NativeMarkedAnchorAuthorization (B : NativeBlock c I Words X) : Prop :=
   ∃ word, (∀ i, (B.stage i).geom.Anchored (word i)) ∧ NativeMetadata B word
 
+/-- Literal component clause: the localized formulation, or the
+globally identical component justified by Jordan-piece recognition.
+For the global-only convention the localization is the whole plane. -/
+def ReachedClause {W : Type*} (s : Stage c W) (w : W) : Prop :=
+  (s.reached ⊆ s.forcedLocal ∧ s.forcedLocal = s.openCylinder w) ∨
+  (s.reached ⊆ s.forcedGlobal ∧ s.forcedGlobal = s.openCylinder w ∧
+    s.forcedLocal = s.forcedGlobal)
+
+theorem stage_exhausted_iff_reached_clause {W : Type*} (s : Stage c W) (w : W) :
+    s.Exhausted w ↔ ReachedClause s w := by
+  constructor
+  · rintro ⟨hr, hl, _⟩
+    exact Or.inl ⟨by simpa only [hl] using hr, hl⟩
+  · rintro (⟨hr, hl⟩ | ⟨hr, hg, hlg⟩)
+    · have hsub : s.reached ⊆ s.openCylinder w := by simpa only [hl] using hr
+      have ha : s.anchor ∈ s.openCylinder w := hsub (stage_anchor_mem s)
+      exact ⟨hsub, hl, stage_declared_global s w s.anchor ha⟩
+    · exact ⟨by simpa only [hg] using hr, hlg.trans hg, hg⟩
+
 /-- The ledger clause at the typed source interface: every demanded
-intermediate image, actual local/global component identity with a
-declared equal-depth cylinder, complete marks and authorized enlargement.
-The order and nested restriction conclusions from the geometric assembly
-are retained explicitly. -/
+intermediate image, actual localized (or identical global) component
+membership in the declared equal-depth family, complete source marks
+and authorized enlargement. The extra local-order and exact nested
+restriction consequences are proved separately below. -/
 def VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION
     (B : NativeBlock c I Words X) : Prop :=
-  ∃ word, (∀ i, (B.stage i).geom.Exhausted (word i)) ∧ NativeMetadata B word ∧
-    (∀ i z, z ∈ (B.stage i).geom.reached →
-      localMultiplicity c z (B.stage i).geom.clock = 1) ∧
-    (∀ i j, (B.stage i).geom.clock = (B.stage j).geom.clock →
-      (B.stage i).geom.target ⊆ (B.stage j).geom.target →
-      (B.stage i).geom.reached ⊆ (B.stage j).geom.reached →
-      (B.stage j).geom.openCylinder (word j) ∩
-        ((quad c)^[(B.stage i).geom.clock] ⁻¹' (B.stage i).geom.target) =
-        (B.stage i).geom.openCylinder (word i))
+  ∃ word, (∀ i, ReachedClause (B.stage i).geom (word i)) ∧ NativeMetadata B word
 
 /-- The concrete marked residual suffices at every demanded stage.
 All the reached-component conclusions are supplied by the earlier
@@ -406,13 +443,28 @@ kernel-checked geometric theorems, not by a field of the mark record. -/
 theorem native_marked_anchor_implies_ledger (B : NativeBlock c I Words X)
     (h : NativeMarkedAnchorAuthorization B) :
     VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION B := by
-  exact (LoopsVirtualReachedCylinderAssembly.native_reached_decomposition
-    (fun i => (B.stage i).geom) (NativeMetadata B)).mp h
+  obtain ⟨word, ha, hm⟩ := h
+  exact ⟨word, fun i =>
+    (stage_exhausted_iff_reached_clause (B.stage i).geom (word i)).mp
+      ((stage_anchored_iff_exhausted (B.stage i).geom (word i)).mp (ha i)), hm⟩
 
 theorem ledger_iff_native_marked_anchor (B : NativeBlock c I Words X) :
     VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION B ↔
       NativeMarkedAnchorAuthorization B := by
-  exact (LoopsVirtualReachedCylinderAssembly.native_reached_decomposition
-    (fun i => (B.stage i).geom) (NativeMetadata B)).symm
+  constructor
+  · rintro ⟨word, hr, hm⟩
+    exact ⟨word, fun i =>
+      (stage_anchored_iff_exhausted (B.stage i).geom (word i)).mpr
+        ((stage_exhausted_iff_reached_clause (B.stage i).geom (word i)).mpr (hr i)), hm⟩
+  · exact native_marked_anchor_implies_ledger B
+
+/-- The strengthened geometric conclusion, including certified local
+order and exact nested same-clock restriction, also holds for the
+same concrete native records. -/
+theorem native_marked_anchor_full_assembly (B : NativeBlock c I Words X)
+    (h : NativeMarkedAnchorAuthorization B) :
+    NativeReachedExhaustion (fun i => (B.stage i).geom) (NativeMetadata B) :=
+  (LoopsVirtualReachedCylinderAssembly.native_reached_decomposition
+    (fun i => (B.stage i).geom) (NativeMetadata B)).mp h
 
 end LoopsNativeVirtualAuthorization
