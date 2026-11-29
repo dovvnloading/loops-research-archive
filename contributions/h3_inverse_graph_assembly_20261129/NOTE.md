@@ -62,6 +62,64 @@ with a target radius independent of n.
 No lower bound on the unrescaled source radius or on the normalized
 marking geometry is asserted.
 
+
+
+### Candidate for the normalized marked-return decomposition (recorded before new Lean code)
+
+The source of H3 is Definition 4.1 of regime_and_hulls.md and UPTCR-5 of
+mlc_closure_proposition.md. In particular the checkpoint surfaces may be
+ql, psi-ql, sectorial, or puzzle-marked; the topology is required to be
+specified but is not a defined common Lean topology. ResearchGates.H3
+deliberately leaves the analytic compactness predicate uninstantiated.
+
+For a *declared* affine normalized disk restriction of an actual selected
+quadratic return, keep the physical parameter c, positive return depth n,
+source origin x, nonzero source scale a and target scale b, actual source
+domain U, and local degree d in {1,2}. Its return is the actual polynomial
+P(z)=(F_c^n(x+a z)-F_c^n(x))/b. Its power-coordinate inverse h on the
+closed unit disk must satisfy h(0)=0 and, for w in the open unit disk,
+(z in U and P(z)=w) iff z^d=h(w), and P(U) is contained in the disk.
+This is a restriction identity on the prescribed U, not a newly chosen
+germ or substitution of an arbitrary branch graph. Chart coordinates
+are supplied by the source, not optimized after seeing a sequence.
+
+Proposed H3_UNIFORM_MARKED_ANALYTIC_ADMISSIBILITY (disk-chart portion):
+for each fixed bound on the actual potential and normalized side
+constraints, every declared chart label k has constants 0<m_k<=M_k,
+independent of the checkpoint and return depth, and admits such an h
+analytic on the disk, with
+  m_k |u-v| <= |h(u)-h(v)| <= M_k |u-v|
+for u,v in the closed normalized disk. The local degree is fixed by the
+label, and proof-used interior graph marks are carried by the actual
+restriction, not selected again in the limit. This is a quantitative
+sufficient hypothesis, not a claim that H3 necessarily gives this
+particular strong disk certificate.
+
+Proposed theorem: from these explicit estimates and the existing
+actual ambient-history/side-state compactness, extract a *single*
+subsequence on which every countably labeled chart converges uniformly
+on its closed normalized disk to an analytic injective power-coordinate
+inverse, with the lower bound retained. The limiting map is obtained
+by inverting h on its open image and composing with z^d. Construct
+its open source and prove exact fibers and compact preimages of
+compact target sets; retained interior graph marks satisfy the limiting
+equation. This is an actual nondegenerate limit of the selected
+normalized graphs, even when n tends to infinity. Classical ingredients:
+Arzela-Ascoli, the Weierstrass theorem on holomorphic limits, and the
+open mapping theorem (not a priority claim on these theorems).
+
+A separate part is named H3_MARKED_ATLAS_AND_OBSERVABLE_REALIZATION:
+the source has to supply the countable chart atlas of *all* proof-used
+actual marked domains in its prescribed normalization (including
+nonplanar/virtual charts), with compatibility on overlaps and on the
+relative-cover and ideal-end relations; it must identify the response
+forms and Value features of the realized limiting charts with the
+limits of the declared normalized observables. This includes a
+source-faithful reconstruction of the full carrier, not just its
+local polynomial graph. It is not included in the disk estimate,
+and it is not proved by the symbolic compactification. No arbitrary
+admissibility predicate will be set equal to the H3 conclusion.
+
 ## Evidence
 
 ### Lean construction and assembly
