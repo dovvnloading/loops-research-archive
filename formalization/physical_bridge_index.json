@@ -6175,5 +6175,24 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "kkl-trace-subordination-boundary-20261128": {
+    "guide": "contributions/kkl_trace_subordination_boundary_20261128/NOTE.md#kkl-trace-subordination-boundary-20261128",
+    "theorems": {
+      "formalization/weighted/KKLTraceSubordination.lean": [
+        "witnesses_proper",
+        "witnesses_endpoints",
+        "witnesses_trace_eq",
+        "good_subordinate",
+        "bad_not_subordinate",
+        "no_trace_endpoint_classifier",
+        "restriction_eq_of_trace_eq",
+        "chart_subordinate_iff",
+        "no_chart_classifier_with_restriction"
+      ]
+    },
+    "obligations": [
+      "KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP"
+    ]
   }
 }
