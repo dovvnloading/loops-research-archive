@@ -409,6 +409,19 @@ def claims : Array Claim := #[
   ⟨"PURE_CORRIDOR_MACRO", .ledgerProved, [], []⟩,
   ⟨"COUNTER_STACK_SAFE_LOOP", .ledgerProved, [358], []⟩,
   ⟨"H3_SYMBOLIC_SIDE_COMPACTNESS", .ledgerProved, [306], []⟩,
+  -- PR #293 referee: route dead; obligation remains open. For any quadratic polynomial f_c
+  -- with filled Julia set K_c of empty interior, any finite sequence of compact packets
+  -- P_0,...,P_N contained in K_c with finitely many connected components, N>0, P_N=P_0 and
+  -- P_0 having at least two connected components, and any positive integer clocks m_j, if
+  -- f_c^{m_j}(P_j) is contained in P_{j+1} for every 0 ≤ j < N, then for some j an entire
+  -- connected component of (f_c^{m_j})^{-1}(P_{j+1}) is disjoint from P_j. Neither
+  -- stationary nor cyclic finite full-physical obstacle synchronization (KL canonical
+  -- localization, §9(2)) can retain the separated primitive marks and cover every pulled
+  -- obstacle component. Only that route is excluded; the selected-relative-cover obligation
+  -- remains open.
+  -- Evidence: TelescopeObstacleSynchronization.cyclic_packet_has_excess;
+  -- contributions/telescope_obstacle_synchronization_20261128/NOTE.md.
+  -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/293#issuecomment-7248820633
   ⟨"MAPPING_TELESCOPE", .openGoal, [231, 58, 57], []⟩,
   ⟨"FINITE_HORIZON_ASSEMBLY", .openGoal, [371, 232, 153, 154], []⟩,
   ⟨"H1_FINITE_HORIZON_INFLATION", .openGoal, [48, 49, 50, 51, 52, 54, 371, 55, 56, 57, 58, 372, 59, 60, 61], []⟩,
@@ -483,6 +496,25 @@ def claims : Array Claim := #[
   ⟨"H2_ENTROPY_DICHOTOMY", .openGoal, [376, 414, 415, 416, 441, 77, 403, 407, 68], []⟩,
   ⟨"MBTT", .openGoal, [376, 409, 411, 412, 414, 442], []⟩,
   ⟨"H3_COERCIVITY", .openGoal, [376, 443, 39, 370], []⟩,
+  -- PR #288 referee: route dead, obligation remains open. Ordinary two-step
+  -- Thurston pullback cannot descend through literal even-mark forgetting and
+  -- renormalization without extra marking data at quadratic centers of period 2m ≥ 6.
+  -- See ThurstonEvenForgetting.no_factor_on_open_marked_chart and the merged note.
+  -- PR #292 referee: route dead; obligation remains open. For every quadratic center of
+  -- exact critical period 2m ≥ 6, let sigma be ordinary local Thurston pullback in the full
+  -- marked moduli chart normalized at the critical point, critical value and infinity, and
+  -- let F(x)=(x_{2j}/x_2)_{0 ≤ j < m}. For any open neighborhood U of the center marking on
+  -- which the local branch is defined, any set S and any functions E:U→S, D:S→C^m, H:S→S
+  -- satisfying D(E(x))=F(x) on U and E(sigma^2 x)=H(E(x)) whenever x,sigma^2 x are in U,
+  -- there is an open neighborhood V contained in U of the center marking on which E is
+  -- injective on the full finite marking. The period-halving rigidity route via a genuinely
+  -- lossy deterministic augmentation preserving this normalized even-mark readout is dead,
+  -- including retention of the normalization scale alone; no other route or ledger status
+  -- is changed.
+  -- Evidence: ThurstonLosslessFactor.retained_word_recovers_full_marking;
+  -- ThurstonLosslessFactor.equal_factor_states_force_same_marking;
+  -- contributions/h4_thurston_lossless_factor_20261128/NOTE.md.
+  -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/292#issuecomment-7248550509
   ⟨"H4_RIGIDITY", .openGoal, [444], []⟩,
   ⟨"CONDITIONAL_REDUCTION", .ledgerProved, [0, 39], [376, 443, 444, 445]⟩,
   ⟨"UNIVERSAL_PROTECTED_TOWER_CLOSURE", .openGoal, [376, 443, 444, 445], []⟩,
