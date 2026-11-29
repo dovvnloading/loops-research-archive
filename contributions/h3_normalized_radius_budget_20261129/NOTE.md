@@ -75,6 +75,52 @@ physical chart radius relative to the marked scales. Thus this
 subcase must not be counted as discharge of the entire H3 quantitative
 part without proving that further source link.
 
+### Arbitrary-depth positive-coefficient subcase (candidate before formalization)
+
+The preceding elementary class is not the only possible source-level
+subcase. Consider an actual regular selected return with the already
+prescribed derivative-normalization A_n, connected preimage component
+through zero, and univalent restriction onto the full normalized unit
+target disk. Suppose the actual derivative-scaled coefficients
+b_i=A_i/(2*x_i) are nonnegative real (the explicit class under study).
+There is no lower bound on any |x_i|. In the normalized coordinates
+p_n is a real polynomial, the component through zero is invariant
+under complex conjugation, and its selected inverse at -r (0<r<1)
+is real. Every intermediate p_i(z) is strictly negative: a nonnegative
+intermediate value would remain nonnegative under all the subsequent
+maps z -> z+b_i*z^2. Thus, writing t_i=-p_i(z)>0,
+t_(i+1)=t_i-b_i*t_i^2>0, t_n=r. The exact inequality
+1/t_(i+1)>=1/t_i+b_i gives sum_{i<n}|b_i|<=1/r.
+In particular r=1/2 gives the depth-independent budget <=2 from the
+actual selected univalence, rather than an extra orbital-distance
+bound. This proves the small budget for the explicitly retained
+subdisk with radius 1/200, in the original prescribed coordinates:
+the rescaled polynomial has coefficients b_i/200, and its inverse
+on that target subdisk is obtained by rescaling the constructed
+budget inverse. Actual component membership must be verified.
+
+For a stronger interior estimate, compare the real inverse histories
+of -r and -r' where 0<r<r'<1. On the selected real branch,
+0<=b_i*t_i(r')<1/2, because the derivative of every intermediate
+step is nonzero along the connected inverse interval from zero.
+The ratios u_i=t_i(r)/t_i(r') are in (0,1), increase with i, and
+satisfy u_(i+1)-u_i >= (1-r/r')*b_i*t_i(r). Consequently
+sum b_i*t_i(r) <= (r/r')/(1-r/r'). The boundary estimate for
+z -> z+b_i*z^2 at |z|=t_i(r) keeps the complex inverse histories
+inside those actual disks over compact target subdisks. The
+factorization of two-point differences then gives depth-independent
+two-sided distance estimates, using 1+y<=exp(y) and
+1/(1-y)<=exp(y/(1-r/r')) for y<=r/r'. This is a constructive
+positive-coefficient distortion argument, rather than a
+claim about arbitrary H3 orbit phases. Closest classical result:
+Koebe distortion for the already univalent normalized inverse.
+The absolute sum bound uses the additional real positivity and
+is not a consequence of Koebe alone.
+
+The phase/sign restriction defines a genuine explicit class of
+actual normalized polynomial returns; the source H3 bounds do not
+currently imply that all checkpoints belong to this class.
+
 ## Evidence
 
 Candidate before formalization. Closest classical results are the
