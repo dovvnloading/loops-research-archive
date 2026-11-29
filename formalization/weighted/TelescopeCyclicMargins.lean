@@ -243,11 +243,11 @@ theorem cyclic_planar_margins (c : ℂ) {n : ℕ} {r R δ : ℝ}
 /-- An actual root class, witnessed by the merged quantitative
 three-return family. The result is about the physical polynomial,
 not a choice of abstract carrier or an arbitrary cycle record. -/
-theorem actual_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
-    ∃ c : ℝ, ClosingReturn (c : ℂ) (3*p)
+theorem closing_return_of_uniform (p : ℕ) (hp : 3 ≤ p) (c : ℝ)
+    (hc : PhysicalRenormalization c p) :
+    ClosingReturn (c : ℂ) (3*p)
       (3 * LimitingCrestQuadraticReturn.criticalValue c p / 20)
       (LimitingCrestQuadraticReturn.criticalValue c p / 6) := by
-  obtain ⟨c,hc⟩ := exists_uniform_three_return p hp
   let d := criticalValue c p
   have hcanon := hc.collar.toCanonicalCollar
   have hd : 0 < d := hcanon.scale_pos
@@ -260,7 +260,7 @@ theorem actual_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
   have hcrit : orbit (c : ℂ) (3*p) 0 ∈ physicalSource c p := by
     rw [he]
     simpa only [Nat.mul_one] using hc.critical_orbit_in_source 1
-  refine ⟨c, by omega, by positivity, by linarith, ?_, ?_, ?_⟩
+  refine ⟨by omega, by positivity, by linarith, ?_, ?_, ?_⟩
   · exact hcanon.physical_closure_inside (subset_closure hcrit)
   · rw [hroot]
     exact hcanon.physical_closure_inside
@@ -278,6 +278,13 @@ theorem actual_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
       · have h := mem_ball_zero_iff.mp (hcanon.closure_inside (subset_closure hv))
         linarith
     exact (physical_collision_iff c p hd hcollision hz hw).mp hzw
+
+theorem actual_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
+    ∃ c : ℝ, ClosingReturn (c : ℂ) (3*p)
+      (3 * LimitingCrestQuadraticReturn.criticalValue c p / 20)
+      (LimitingCrestQuadraticReturn.criticalValue c p / 6) := by
+  obtain ⟨c,hc⟩ := exists_uniform_three_return p hp
+  exact ⟨c, closing_return_of_uniform p hp c hc⟩
 
 end
 end LoopsCyclicMargins

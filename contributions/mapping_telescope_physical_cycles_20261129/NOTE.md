@@ -23,6 +23,23 @@ The next module uses only the literal one-step consequence `QuadraticJordanBaseC
 
 For the actual connected complement component and the chosen connected preimage component, forward closure supplies a global inclusion (not an equality of obstacle preimages, which #293 excludes). The new module constructs a collar section from the peripheral subgroup equality using Mathlib's proved lifting criterion. The induced fundamental-group map of that section is surjective, by covering-map injectivity on fundamental groups. Thus if the physical inclusion or return carries the source collar into the target collar, the based lift over the entire source cover exists and agrees on the whole collar with the target section, without any path-pair phase test. This proves the global lifting mechanism for peripheral covers; the actual native marking/cover family, all prescribed external phase paths, and nonempty source-authorized virtual subclass still have to be linked to this construction.
 
+## Actual compact root and shrinking lemma
+
+The actual trapped return has a canonical decreasing sequence of open pullback
+components, defined from the quadratic itself. Their closures interlace at the
+inner and outer radii. The critical orbit stays in every pullback by surjectivity,
+evenness and the signed collision law. Compactness and preconnectedness of the
+intersection follow from the merged directed compact-carrier results; the selected
+return is onto the intersection and the intersection is its own selected inverse
+component. The intersection contains both zero and its nonzero returned critical
+value. The compact root and its suffix-component neighborhoods are therefore
+constructed without an interior condition. The uniform three-return family supplies
+the trapped root witnesses. The eventual-margin lemma shrinks each suffix
+neighborhood inside any given open neighborhood of the corresponding compact
+component, allowing avoidance of separated closed obstacles. This is an actual
+root construction, not yet a proof that a complete source-authorized marked
+virtual cycle is realized by these roots.
+
 ## Boundary
 
 No ledger change is claimed pending a source-linked proof and verification.

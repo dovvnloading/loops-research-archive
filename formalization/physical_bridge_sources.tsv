@@ -706,3 +706,4 @@ formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
 formalization/weighted/TelescopeCyclicMargins.lean	METADATA
 formalization/weighted/TelescopeCyclicJordan.lean	METADATA
 formalization/weighted/TelescopePeripheralConstruction.lean	METADATA
+formalization/weighted/TelescopeCyclicExhaustion.lean	METADATA

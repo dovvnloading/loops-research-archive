@@ -6181,6 +6181,7 @@
         "cyclic_radius_strict",
         "cyclicB_terminal",
         "cyclic_planar_margins",
+        "closing_return_of_uniform",
         "actual_closing_return_exists"
       ],
       "formalization/weighted/TelescopeCyclicJordan.lean": [
@@ -6196,6 +6197,22 @@
         "global_lift_extends_peripheral_section",
         "peripheral_path_transport",
         "actual_peripheral_bases"
+      ],
+      "formalization/weighted/TelescopeCyclicExhaustion.lean": [
+        "return_even",
+        "return_component_neg",
+        "returnDisk_mono_radius",
+        "returnDisk_data",
+        "returnDisk_closure_compact",
+        "returnDisk_interlace",
+        "returnDisk_nest",
+        "returnCarrier_independent_radius",
+        "returnCarrier_inside",
+        "returnCarrier_compact_preconnected",
+        "returnDisk_image_closure",
+        "returnCarrier_saturated",
+        "suffix_eventual_margin",
+        "trapped_closing_return_exists"
       ]
     },
     "obligations": [
