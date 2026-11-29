@@ -272,8 +272,11 @@ theorem rescaledMarks_continuous {m : ℕ} (x : Config m) :
   apply continuous_pi
   intro i
   by_cases h : i % 2 = 0
-  · simpa only [rescaledMarks, if_pos h] using
-      (Complex.continuous_ofReal.mul (continuous_const : Continuous (fun _ : ℝ => x.mark i)))
+  · simp only [rescaledMarks, if_pos h]
+    first
+    | fun_prop
+    | simpa only [Pi.mul_apply] using
+        (Complex.continuous_ofReal.mul (continuous_const : Continuous (fun _ : ℝ => x.mark i)))
   · simpa only [rescaledMarks, if_neg h] using
       (continuous_const : Continuous (fun _ : ℝ => x.mark i))
 
