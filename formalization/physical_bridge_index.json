@@ -6213,6 +6213,15 @@
         "returnCarrier_saturated",
         "suffix_eventual_margin",
         "trapped_closing_return_exists"
+      ],
+      "formalization/weighted/TelescopeCyclicCarrierGeometry.lean": [
+        "phaseCarrier_eq_image",
+        "phaseCarrier_cycle",
+        "returnDisk_radial_closure",
+        "suffix_jordan_of_target",
+        "returnDisk_jordan",
+        "deep_cyclic_geometry",
+        "deep_cyclic_eventually_inside"
       ]
     },
     "obligations": [

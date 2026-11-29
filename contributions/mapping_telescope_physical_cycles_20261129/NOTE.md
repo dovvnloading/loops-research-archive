@@ -40,6 +40,21 @@ component, allowing avoidance of separated closed obstacles. This is an actual
 root construction, not yet a proof that a complete source-authorized marked
 virtual cycle is realized by these roots.
 
+## Cyclic core geometry at arbitrary physical depth
+
+The compact stage carriers are literal suffix pullbacks of the constructed root.
+Each is proved to equal the entire physical prefix image of the compact root;
+they close cyclically and are mapped onto the next carrier, with exact component
+saturation. Strict radial margins persist under any number of actual return
+pullbacks. Combining that with interlacing at the closing junction constructs
+all stage Jordan disks, exact pullback identities and whole-target surjectivity,
+with each compact stage carrier inside its source disk. The finite common-depth
+localization theorem places all their closures simultaneously inside prescribed
+open neighborhoods of the actual carriers. In particular this addresses
+separated closed obstacles without assuming synchronized global preimages.
+The sole Jordan input is the explicit single-step consequence of
+QUADRATIC_JORDAN_BASE_CHANGE_DICHOTOMY, not WrittenPhysicalConstruction.
+
 ## Boundary
 
 No ledger change is claimed pending a source-linked proof and verification.
