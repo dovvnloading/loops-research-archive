@@ -493,8 +493,16 @@ def gapWeight (S : Set ℝ) (x : ℝ) : ℝ := by
 theorem gapWeight_continuous (S : Set ℝ) : Continuous (gapWeight S) := by
   classical
   by_cases h : S.Nonempty
-  · simpa [gapWeight,h] using (Metric.continuous_infDist_pt S)
-  · simpa [gapWeight,h] using (continuous_const : Continuous (fun _ : ℝ => (1 : ℝ)))
+  · have he : gapWeight S = (fun x : ℝ => Metric.infDist x S) := by
+      funext x
+      simp [gapWeight,h]
+    rw [he]
+    exact Metric.continuous_infDist_pt S
+  · have he : gapWeight S = (fun _ : ℝ => (1 : ℝ)) := by
+      funext x
+      simp [gapWeight,h]
+    rw [he]
+    exact continuous_const
 
 theorem gapWeight_nonneg (S : Set ℝ) (x : ℝ) : 0 ≤ gapWeight S x := by
   classical
