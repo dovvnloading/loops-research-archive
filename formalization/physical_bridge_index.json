@@ -6099,5 +6099,40 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "h3-inverse-graph-assembly-20261129": {
+    "guide": "contributions/h3_inverse_graph_assembly_20261129/NOTE.md#h3-inverse-graph-assembly-20261129",
+    "theorems": {
+      "formalization/weighted/QuadraticInverseGraphMatching.lean": [
+        "graphParam_range",
+        "graphParam_contDiff",
+        "inverseGraph_closed",
+        "return_shift",
+        "graphParent_contDiff",
+        "graphParent_image",
+        "nearRoot_spec",
+        "nearRoot_nearest",
+        "nearRoot_square_bound",
+        "nearRoot_linear_bound",
+        "pairedLeaves_card",
+        "pairedLeaves_factor_left",
+        "pairedLeaves_factor_right",
+        "pairedLeaves_roots_left",
+        "pairedLeaves_roots_right",
+        "errorRadius_continuous",
+        "errorRadius_zero",
+        "pairedLeaves_close",
+        "fixed_depth_multiset_matching",
+        "exceptionBudget_monotone",
+        "exceptionBudget_stable",
+        "exceptionBudget_continuous",
+        "exceptionBudget_zero",
+        "shadow_by_exception_budget",
+        "bounded_exception_shadowing"
+      ]
+    },
+    "obligations": [
+      "H3_COERCIVITY"
+    ]
   }
 }
