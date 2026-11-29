@@ -151,6 +151,7 @@ theorem meets_iff_start (c : NativeMarking X M) (hM : 0 < M)
 theorem run_start_injective (c : NativeMarking X M) {k : ℕ} (hk : 0 < k) :
     Function.Injective (fun s : Fin M => c.run s k) := by
   intro s t h
+  change c.run s k = c.run t k at h
   by_contra hne
   obtain ⟨x, hx, ha⟩ := c.atom_exists s
   obtain ⟨p, hp, he⟩ := c.endpoint_exists s
@@ -227,7 +228,18 @@ theorem goodStarts_exact (M r k : ℕ) (hM : 0 < M) (hr : 0 < r)
       apply Finset.mem_filter.mpr
       refine ⟨Finset.mem_univ _, ?_⟩
       rw [hg j hj']
-      by_cases hjr : j < r <;> simp only [hjr, if_true, if_false] <;> omega
+      by_cases hjr : j < r
+      · rw [if_pos hjr]
+        exact Or.inl hjr
+      · rw [if_neg hjr]
+        right
+        have hjr' : r ≤ j := Nat.le_of_not_gt hjr
+        have hBr' : B < r+k := lt_of_le_of_lt hBr (by omega)
+        have hBj : B < j+k := lt_of_lt_of_le hBr' (Nat.add_le_add_right hjr' k)
+        calc
+          M = M-B+B := (Nat.sub_add_cancel hBM).symm
+          _ < M-B+(j+k) := Nat.add_lt_add_left hBj _
+          _ = M-B+j+k := (Nat.add_assoc _ _ _).symm
     · intro j hj l hl h
       change j ∈ Finset.range B at hj
       change l ∈ Finset.range B at hl
