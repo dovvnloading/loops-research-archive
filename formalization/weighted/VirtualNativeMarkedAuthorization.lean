@@ -271,7 +271,7 @@ def BoundaryEmbedding.Valid {X : Type*} [TopologicalSpace X]
   ContinuousOn e.map new.boundary.surface ∧
   InjOn e.map new.boundary.surface ∧
   (∃ hm : MapsTo e.map new.boundary.surface old.boundary.surface,
-    IsEmbedding (MapsTo.restrict e.map new.boundary.surface old.boundary.surface hm)) ∧
+    Topology.IsEmbedding (MapsTo.restrict e.map new.boundary.surface old.boundary.surface hm)) ∧
   (∀ x ∈ new.boundary.surface, old.boundary.physical (e.map x) = new.boundary.physical x) ∧
   new.endpoints ⊆ e.definedEnds ∧
   InjOn e.endMap e.definedEnds ∧
