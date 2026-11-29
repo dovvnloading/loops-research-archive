@@ -6099,5 +6099,23 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "stationary-proof-used-parent-induction-20261129": {
+    "guide": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#stationary-proof-used-parent-induction-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryProperParentSelection.lean": [
+        "proper_tail_covariance",
+        "proper_path_tail_data",
+        "central_parent_induction",
+        "physical_root_case_selection",
+        "direct_Q_parent_case",
+        "actual_parent_word",
+        "parent_selection_partition",
+        "native_selection_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
+    ]
   }
 }
