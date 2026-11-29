@@ -6041,7 +6041,9 @@
         "return_even",
         "opposite_components_distinct",
         "finite_packet_has_excess",
-        "no_finite_synchronized_packet"
+        "no_finite_synchronized_packet",
+        "covered_packet_card_drop",
+        "cyclic_packet_has_excess"
       ]
     },
     "obligations": [
