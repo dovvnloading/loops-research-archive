@@ -30,7 +30,7 @@ def check(root: Path) -> None:
     source_nodes = canonical["obligations"]
     public_nodes = public["obligations"]
     site_nodes = site["obligations"]
-    if not len(source_nodes) == len(public_nodes) == len(site_nodes) == 476:
+    if not len(source_nodes) == len(public_nodes) == len(site_nodes) == 479:
         raise AssertionError("Ledger entry count changed")
 
     def by_id(entries: list[dict], name: str, key: str) -> dict[str, dict]:
