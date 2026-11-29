@@ -6380,7 +6380,11 @@
         "enlargedCarrier_forward",
         "enlargedCarrier_in_filled",
         "enlargedCarrier_full_Julia",
-        "actual_enlarged_axis_lift"
+        "actual_enlarged_axis_lift",
+        "enlargedInventory_compact",
+        "enlargedInventory_forward",
+        "actual_enlarged_terminal_atom",
+        "actual_eighteen_critical_on_terminal"
       ]
     }
   }

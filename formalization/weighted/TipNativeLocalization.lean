@@ -152,7 +152,7 @@ theorem regular_real_axis_lift (c u : ℝ) (n : ℕ) (hz : R c n u=0)
       intro t
       exact (Complex.continuousAt_sqrt (Or.inr (hslit t))).comp
         (hδ.sub continuous_const).continuousAt
-    have hg0 : g 0=(↑|u|:ℂ) := by
+    have hg0 : g 0=((|u|:ℝ):ℂ) := by
       dsimp [g]
       rw [harg0]
       have he : Complex.sqrt ((u^2:ℝ):ℂ)=(Real.sqrt (u^2):ℂ) := by
@@ -208,8 +208,8 @@ theorem actual_axis_lift :
   refine ⟨u,γ,hu,hb,hγ,?_,hγ0,hiter,?_⟩
   · intro t v he
     have h := congrArg (orbit (tip:ℂ) 9) he
-    rw [hiter,hiter] at h
-    exact congrArg Complex.im h
+    rw [hiter t,hiter v] at h
+    simpa only [axis_im] using congrArg Complex.im h
   · intro t ht
     refine ⟨him t ht,?_⟩
     intro hp
@@ -327,8 +327,8 @@ def enlargedCarrier : Set ℂ :=
   connectedComponentIn (orbit (tip:ℂ) 18 ⁻¹' planar (core tip)) 0
 
 theorem enlargedCarrier_contains_core : planar (core tip)⊆enlargedCarrier :=
-  (isPreconnected_Icc.image _ Complex.continuous_ofReal.continuousOn)
-    .subset_connectedComponentIn core_zero (real_core_all_iterates 18)
+  (isPreconnected_Icc.image _ Complex.continuous_ofReal.continuousOn).subset_connectedComponentIn
+    core_zero (real_core_all_iterates 18)
 
 theorem enlargedCarrier_contains_cross : cross actualLengths⊆enlargedCarrier := by
   apply (cross_connected actualLengths).isPreconnected.subset_connectedComponentIn
@@ -424,6 +424,137 @@ theorem actual_enlarged_axis_lift :
   change (u:ℂ)∈connectedComponentIn (orbit (tip:ℂ) 18 ⁻¹' planar (core tip)) 0 at huc
   rw [connectedComponentIn_eq huc] at h
   exact h
+
+
+/-- Pull back the entire compact forward-closed physical inventory. -/
+def enlargedInventory : Set ℂ :=
+  enlargedCarrier ∩ orbit (tip:ℂ) 18 ⁻¹' packet
+
+theorem enlargedInventory_compact : IsCompact enlargedInventory := by
+  have hclosed : IsClosed packet :=
+    ((S_compact tip aTip).image Complex.continuous_ofReal).isClosed
+  exact enlargedCarrier_compact_connected.1.inter_right
+    (hclosed.preimage (quadratic_orbit_continuous _ _))
+
+theorem enlargedInventory_forward : MapsTo (step tip) enlargedInventory enlargedInventory := by
+  intro z hz
+  refine ⟨enlargedCarrier_forward hz.1,?_⟩
+  change orbit (tip:ℂ) 18 (step tip z)∈packet
+  rw [step_commutes_orbit]
+  obtain ⟨x,hx,he⟩ := hz.2
+  rw [← he,step_real,planar_real_mem]
+  exact S_forward tip aTip tip_parameter aTip_spec hx
+
+theorem actual_enlarged_terminal_atom :
+    connectedComponentIn enlargedInventory (0:ℂ)=terminal := by
+  have hglob := actual_terminal_pullback_isolation 2 0 terminal_zero
+  have he : (ninth^[2])=orbit (tip:ℂ) 18 := by
+    funext z
+    change ninth (ninth z)=orbit (tip:ℂ) 18 z
+    exact (quadratic_orbit_add (tip:ℂ) 9 9 z).symm
+  rw [he] at hglob
+  have hT : terminal⊆enlargedInventory := by
+    intro z hz
+    refine ⟨enlargedCarrier_contains_cross
+      (cross_contains_terminal actualLengths tip_parameter hz),?_⟩
+    rw [mem_preimage,← he]
+    change ninth (ninth z)∈packet
+    exact terminal_in_packet (terminal_maps_ninth (terminal_maps_ninth hz))
+  apply Subset.antisymm _ (terminal_connected.subset_connectedComponentIn terminal_zero hT)
+  have hh := connectedComponentIn_mono (0:ℂ)
+    (inter_subset_right : enlargedInventory⊆orbit (tip:ℂ) 18 ⁻¹' packet)
+  rw [hglob] at hh
+  exact hh
+
+private theorem real_terminal_regular_steps (x : ℝ) (hx : x∈K tip)
+    (j : ℕ) (hj : 0<j) (hj9 : j<9) : R tip j x≠0 := by
+  obtain ⟨_,_,_,hlo,_,_,hhi⟩ := source_critical_bounds tip tip_parameter
+  have hp : x∈Icc (-(1:ℝ)/32) (1/32) :=
+    ⟨hlo.le.trans hx.1,hx.2.trans hhi.le⟩
+  obtain ⟨h1,h2,h3,h4,h5,h6,h7,h8⟩ := packet_signs tip tip_parameter x hp
+  interval_cases j
+  · exact ne_of_lt h1
+  · exact ne_of_gt h2
+  · exact ne_of_gt h3
+  · exact ne_of_lt h4
+  · exact ne_of_gt h5
+  · exact ne_of_lt h6
+  · exact ne_of_lt h7
+  · exact ne_of_gt h8
+
+/-- Exactly three real critical points of the eighteenth iterate occur
+on the actual terminal atom. No counting model is used. -/
+theorem actual_eighteen_critical_on_terminal :
+    ∃ u : ℝ, 0<u ∧ u<P tip 18 ∧
+      ∀ x∈K tip, deriv (orbit (tip:ℂ) 18) (x:ℂ)=0 ↔
+        x=0 ∨ x=u ∨ x= -u := by
+  obtain ⟨u,hu,hbu,hu0,_⟩ := actual_regular_precritical_anchor
+  have hur : R tip 9 u=0 := by
+    rw [complex_R] at hu0
+    exact_mod_cast hu0
+  have hcap := (source_critical_bounds tip tip_parameter).2.2.2.2.2.2
+  have hzero (x : ℝ) (hx : x∈K tip) : R tip 9 x=0 ↔ x=u ∨ x= -u := by
+    constructor
+    · intro h
+      have hxabs : |x|≤P tip 18 := by
+        rw [K_symmetric tip_parameter] at hx
+        exact abs_le.mpr hx
+      have he : R tip 9 |x|=R tip 9 x := by
+        rcases le_total 0 x with hp | hn
+        · rw [abs_of_nonneg hp]
+        · rw [abs_of_nonpos hn,R_even]
+      have habs : |x|=u :=
+        (real_nine_strictMono tip tip_parameter).injOn
+          ⟨abs_nonneg _,by linarith⟩ ⟨hu.le,by linarith⟩ (he.trans (h.trans hur.symm))
+      rcases le_total 0 x with hp | hn
+      · left
+        rwa [abs_of_nonneg hp] at habs
+      · right
+        rw [abs_of_nonpos hn] at habs
+        linarith
+    · rintro (rfl | rfl)
+      · exact hur
+      · rw [R_even]; exact hur
+  refine ⟨u,hu,hbu,?_⟩
+  intro x hx
+  constructor
+  · intro hder
+    by_contra hn
+    have hx0 : x≠0 := fun he => hn (Or.inl he)
+    have hx9 : R tip 9 x≠0 := fun he => hn (Or.inr ((hzero x hx).mp he))
+    have hK9 : R tip 9 x∈K tip := by
+      rw [← terminal_return tip tip_parameter]
+      exact ⟨x,hx,rfl⟩
+    have hregular : ∀ j < 18, orbit (tip:ℂ) j (x:ℂ)≠0 := by
+      intro j hj
+      rw [complex_R]
+      have hr : R tip j x≠0 := by
+        by_cases h0 : j=0
+        · subst j; exact hx0
+        by_cases h9 : j=9
+        · subst j; exact hx9
+        by_cases hj9 : j<9
+        · exact real_terminal_regular_steps x hx j (by omega) hj9
+        · have he : j=9+(j-9) := by omega
+          have hEq : R tip j x = R tip (j-9) (R tip 9 x) := by
+            calc
+              _ = R tip (9+(j-9)) x := congrArg (fun k => R tip k x) he
+              _ = _ := R_add tip 9 (j-9) x
+          rw [hEq]
+          exact real_terminal_regular_steps _ hK9 _ (by omega) (by omega)
+      exact_mod_cast hr
+    exact ((orbit_deriv_ne_zero_iff (tip:ℂ) (x:ℂ) 18).mpr hregular) hder
+  · intro hxcase
+    by_contra hder
+    have hregular := (orbit_deriv_ne_zero_iff (tip:ℂ) (x:ℂ) 18).mp hder
+    rcases hxcase with he | he | he
+    · subst x
+      exact hregular 0 (by decide) rfl
+    · subst x
+      exact hregular 9 (by decide) hu0
+    · subst x
+      apply hregular 9 (by decide)
+      rw [complex_R,R_even,hur,Complex.ofReal_zero]
 
 end
 end LoopsTipNativeLocalization
