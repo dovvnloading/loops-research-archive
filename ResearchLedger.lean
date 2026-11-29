@@ -7,7 +7,7 @@ Generated from the canonical `ledger.json` source lock.
 Run `python code/verify_lean_frontier_sync.py` after any ledger edit.
 
 This encodes the status *reported by the research ledger*, NOT a proof of
-the 465 mathematical statements. In particular, `.ledgerProved` is a
+the 476 mathematical statements. In particular, `.ledgerProved` is a
 documentary status and may carry open hypothesis references. Hypotheses
 are kept distinct from ordinary dependencies to prevent promotion of a
 conditional theorem to an unconditional one.
@@ -559,7 +559,18 @@ def claims : Array Claim := #[
   ⟨"VIRTUAL_VERTEX_PACKAGE_SELECTOR", .openGoal, [161, 162, 160, 425, 432, 308], []⟩,
   ⟨"VIRTUAL_SCALE_TO_PUZZLE_SELECTOR", .openGoal, [426, 432, 308, 461], []⟩,
   ⟨"VIRTUAL_ATTACHMENT_FREE_ANCHOR", .openGoal, [437, 374, 375, 417, 145, 146], []⟩,
-  ⟨"MLC", .openGoal, [0, 376, 443, 444, 445, 446], []⟩
+  ⟨"MLC", .openGoal, [0, 376, 443, 444, 445, 446], []⟩,
+  ⟨"SCHLEICHER_RATIONAL_PARAMETER_RAY_LANDING", .sourceImported, [], []⟩,
+  ⟨"MILNOR_RATIONAL_DYNAMICAL_RAY_LANDING", .sourceImported, [], []⟩,
+  ⟨"MILNOR_BOTTCHER_CONNECTED_POLYNOMIAL", .sourceImported, [], []⟩,
+  ⟨"DOUADY_HUBBARD_TUNING_EMBEDDING", .sourceImported, [], []⟩,
+  ⟨"DOUADY_TUNING_BINARY_ANGLE_SUBSTITUTION", .sourceImported, [], []⟩,
+  ⟨"MILNOR_ORBIT_PORTRAIT_WAKE", .sourceImported, [], []⟩,
+  ⟨"CURGUS_MASCIONI_ROOT_MULTISET_CONTINUITY", .sourceImported, [], []⟩,
+  ⟨"MUNKRES_TYCHONOFF_PRODUCT_COMPACTNESS", .sourceImported, [], []⟩,
+  ⟨"RUDIN_ARZELA_ASCOLI", .sourceImported, [], []⟩,
+  ⟨"RUDIN_HOLOMORPHIC_LOCALLY_UNIFORM_LIMIT", .sourceImported, [], []⟩,
+  ⟨"RUDIN_HOLOMORPHIC_OPEN_MAPPING", .sourceImported, [], []⟩
 ]
 
 def countWith (s : Status) : Nat :=
@@ -598,8 +609,8 @@ def unblockedOpenCount : Nat :=
     c.status == .openGoal &&
       c.deps.all (fun d => (claims[d]!).status != .openGoal))).length
 
-theorem exact_ledger_size : claims.size = 465 := by decide +kernel
-theorem imported_count : countWith .sourceImported = 34 := by decide +kernel
+theorem exact_ledger_size : claims.size = 476 := by decide +kernel
+theorem imported_count : countWith .sourceImported = 45 := by decide +kernel
 theorem documentary_proved_count : countWith .ledgerProved = 316 := by decide +kernel
 theorem open_count : countWith .openGoal = 115 := by decide +kernel
 theorem recorded_dependency_count : dependencyCount = 1035 := by decide +kernel

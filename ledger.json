@@ -1,6 +1,6 @@
 {
  "counts": {
-  "imported": 34,
+  "imported": 45,
   "proved": 316,
   "open": 115
  },
@@ -5541,6 +5541,105 @@
     "CONDITIONAL_REDUCTION"
    ],
    "evidence": "dependency_audit.md#1-final-statement",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "SCHLEICHER_RATIONAL_PARAMETER_RAY_LANDING",
+   "status": "imported",
+   "statement": "For f_c(z)=z^2+c, every parameter ray at an angle periodic under doubling lands at a parabolic parameter, where the dynamical ray of that angle is characteristic. Each parabolic parameter other than 1/4 has exactly two periodic parameter rays landing there, at the characteristic angles; at 1/4 the angles 0 and 1 denote the same ray. Every parameter ray at a strictly preperiodic angle lands at a Misiurewicz parameter (0 is strictly preperiodic), and the corresponding dynamical ray lands at the critical value. At each Misiurewicz parameter, finitely many (at least one) parameter rays land, with precisely the angles of the dynamical rays landing at the critical value.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#schleicher-rational-parameter-ray-landing",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "MILNOR_RATIONAL_DYNAMICAL_RAY_LANDING",
+   "status": "imported",
+   "statement": "For a complex polynomial of degree d >= 2 with connected filled Julia set, a dynamical external ray at an angle periodic under multiplication by d lands at a repelling or parabolic periodic point. A dynamical ray at a strictly preperiodic angle lands at a preperiodic point whose eventual periodic orbit is repelling or parabolic.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#milnor-rational-dynamical-ray-landing",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "MILNOR_BOTTCHER_CONNECTED_POLYNOMIAL",
+   "status": "imported",
+   "statement": "Let f be a polynomial of degree d >= 2 and K its filled Julia set. If every finite critical point lies in K, then K and J=boundary(K) are connected, and C minus K admits a conformal isomorphism to the exterior of the closed unit disk conjugating f to w -> w^d. For monic f the Böttcher isomorphism can be normalized by phi(z)/z -> 1 at infinity. If a finite critical point lies outside K, K and J both have uncountably many components.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#milnor-bottcher-connected-polynomial",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "DOUADY_HUBBARD_TUNING_EMBEDDING",
+   "status": "imported",
+   "statement": "For each nontrivial quadratic orbit portrait P (a realized portrait of valence at least two, or the zero portrait), the Douady–Hubbard tuning map c' -> P*c' is a continuous embedding of M into M with image the small Mandelbrot copy P*M. The zero portrait acts as identity; the input 1/4 is sent to the root of the P-wake. There is a unique composition of nontrivial portraits satisfying (P*Q)*c' = P*(Q*c') for all P,Q,c' in their respective domains, making the portraits a free monoid with zero portrait as identity.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#douady-hubbard-tuning-embedding",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "DOUADY_TUNING_BINARY_ANGLE_SUBSTITUTION",
+   "status": "imported",
+   "statement": "Let W be a hyperbolic component of the Mandelbrot set of period k whose root has two distinct external arguments theta_minus < theta_plus. Write their periodic binary expansions using k-bit blocks A and B, respectively. If a parameter ray at angle t lands at x in M, replace each binary digit of an expansion of t by A for 0 and B for 1; the resulting binary angle is an external argument of the parameter obtained by tuning x by W. At dyadic inputs either binary expansion can be used.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#douady-tuning-binary-angle-substitution",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "MILNOR_ORBIT_PORTRAIT_WAKE",
+   "status": "imported",
+   "statement": "Suppose some quadratic polynomial f_c0 has a periodic orbit with realized orbit portrait P of valence at least two. Let theta_minus and theta_plus be the angles bounding its characteristic critical-value sector, ordered in (0,1). The corresponding parameter rays land at one parameter r_P and together with r_P separate the plane into two open components; there is a wake W_P among these such that f_c has a repelling orbit of portrait P exactly for c in W_P, and a parabolic orbit of portrait P exactly for c=r_P.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#milnor-orbit-portrait-wake",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "CURGUS_MASCIONI_ROOT_MULTISET_CONTINUITY",
+   "status": "imported",
+   "statement": "Fix an integer n >= 1. On monic complex polynomials of degree n use the maximum of the absolute differences of corresponding coefficients as distance. On multisets of n complex numbers use the minimum, over permutations of enumerations with multiplicities, of the maximum paired absolute distance. The map assigning to each polynomial its root multiset, counting multiplicity, is a homeomorphism between these metric spaces.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#curgus-mascioni-root-multiset-continuity",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "MUNKRES_TYCHONOFF_PRODUCT_COMPACTNESS",
+   "status": "imported",
+   "statement": "For any family of compact topological spaces, their Cartesian product equipped with the product topology is compact.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#munkres-tychonoff-product-compactness",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "RUDIN_ARZELA_ASCOLI",
+   "status": "imported",
+   "statement": "Let K be a compact metric space and (f_n) a pointwise bounded, equicontinuous sequence of complex-valued continuous functions on K. Then the sequence is uniformly bounded and has a subsequence converging uniformly on K.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#rudin-arzela-ascoli",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "RUDIN_HOLOMORPHIC_LOCALLY_UNIFORM_LIMIT",
+   "status": "imported",
+   "statement": "Let Omega be open in C and let f_n be holomorphic on Omega. If f_n converges to f uniformly on each compact subset of Omega, then f is holomorphic on Omega and f_n' converges to f' uniformly on each compact subset of Omega.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#rudin-holomorphic-locally-uniform-limit",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "RUDIN_HOLOMORPHIC_OPEN_MAPPING",
+   "status": "imported",
+   "statement": "Let Omega be a region in C and f a nonconstant holomorphic function on Omega. At z0 in Omega, write w0=f(z0) and let m be the order of the zero of f-w0 at z0. There is a neighborhood V of z0 and a conformal coordinate phi mapping V onto a disk centered at 0, with phi(z0)=0 and f(z)=w0+phi(z)^m on V. Consequently f is an open map.",
+   "deps": [],
+   "evidence": "classical_frontier_imports_20261129.md#rudin-holomorphic-open-mapping",
    "clauses": "",
    "hyp": "none"
   }

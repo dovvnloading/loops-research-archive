@@ -99,8 +99,8 @@ def main() -> None:
         for name in STATUS
     }
     assert ledger["counts"] == status_counts, (ledger["counts"], status_counts)
-    assert len(records) == 465
-    assert status_counts == {"imported": 34, "proved": 316, "open": 115}
+    assert len(records) == 476
+    assert status_counts == {"imported": 45, "proved": 316, "open": 115}
 
     edge_count = sum(len(x["deps"]) for x in ordered)
     hyp_edge_count = sum(len(assumptions(x)) for x in ordered)
