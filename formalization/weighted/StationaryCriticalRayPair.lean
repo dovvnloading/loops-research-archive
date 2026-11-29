@@ -390,7 +390,7 @@ theorem critical_ray_closed_successor
     · have he : (⟨0,h0⟩ : quadraticFilled c) = b := hz
       have hc : (0 : ℂ) = (b : ℂ) := congrArg Subtype.val he
       rw [hb] at hc
-      exact ha (by linear_combination -hc)
+      exact ha (neg_eq_zero.mp hc.symm)
   have hba : -(a : ℂ) ∈ A := by
     refine ⟨b,?_,hb⟩
     rw [hcl]
