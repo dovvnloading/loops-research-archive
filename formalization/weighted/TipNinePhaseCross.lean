@@ -620,5 +620,476 @@ theorem cross_full_Julia (L : CrossLengths c a) (hc : TipParameter c)
   rw [frontier,(quadratic_filled_compact (c:ℂ)).isClosed.closure_eq,he,Set.sdiff_empty]
   exact cross_in_filled L hc ha
 
+
+/-! ## The exact pulled-back terminal atom -/
+
+theorem planar_real_mem (A : Set ℝ) (x : ℝ) :
+    (x:ℂ)∈planar A ↔ x∈A := by
+  constructor
+  · rintro ⟨y,hy,he⟩
+    rw [Complex.ofReal_injective he] at hy
+    exact hy
+  · intro hx
+    exact ⟨x,hx,rfl⟩
+
+def pulledInventory (L : CrossLengths c a) : Set ℂ :=
+  cross L ∩ orbit (c:ℂ) 9 ⁻¹' planar (U c a)
+
+theorem pulledInventory_compact (L : CrossLengths c a) :
+    IsCompact (pulledInventory L) :=
+  (cross_compact L).inter_right
+    (((U_compact c a).image Complex.continuous_ofReal).isClosed.preimage
+      ((orbit_continuous 9).comp (continuous_const.prodMk continuous_id)))
+
+private theorem k_pos (hc : TipParameter c) : 0 < P c 18 :=
+  (source_critical_bounds c hc).2.2.2.2.2.1
+
+private theorem k_cap (hc : TipParameter c) : P c 18 < 1/32 :=
+  (source_critical_bounds c hc).2.2.2.2.2.2
+
+theorem K_symmetric (hc : TipParameter c) : K c = Icc (-P c 18) (P c 18) := by
+  have h : P c 9= -P c 18 := by linarith [tip_equation c hc]
+  exact congrArg (fun x : ℝ => Icc x (P c 18)) h
+
+theorem endpoint_terminal_return (hc : TipParameter c) :
+    R c 9 (P c 18)=P c 18 := by
+  have h := P_periodic_tail c hc 8
+  exact (R_add c 18 9 0).symm.trans h
+
+private theorem real_nine_abs (c x : ℝ) : R c 9 x=R c 9 |x| := by
+  rcases le_total 0 x with hp | hn
+  · rw [abs_of_nonneg hp]
+  · rw [abs_of_nonpos hn,R_even c 8]
+
+private theorem imag_nine_abs (c x : ℝ) : imagReturn c x=imagReturn c |x| := by
+  rcases le_total 0 x with hp | hn
+  · rw [abs_of_nonneg hp]
+  · rw [abs_of_nonpos hn,imagReturn_even]
+
+/-- The exact preimage of the terminal interval inside the central
+complex component is the same terminal interval. The imaginary
+arms, except the critical point itself, are outside this atom. -/
+theorem cross_preimage_terminal (L : CrossLengths c a) (hc : TipParameter c) :
+    cross L ∩ orbit (c:ℂ) 9 ⁻¹' planar (K c) = planar (K c) := by
+  apply Subset.antisymm
+  · rintro z ⟨hz,hm⟩
+    rcases hz with ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩
+    · rw [mem_preimage,complex_R,planar_real_mem] at hm
+      have hle : |x|≤P c 18 := by
+        by_contra hn
+        have h1 : P c 18∈Icc (0:ℝ) (1/20) :=
+          ⟨(k_pos hc).le,by linarith [k_cap hc]⟩
+        have h2 : |x|∈Icc (0:ℝ) (1/20) :=
+          ⟨abs_nonneg _,(abs_le.mpr hx).trans L.r_hi.le⟩
+        have hlt := real_nine_strictMono c hc h1 h2 (lt_of_not_ge hn)
+        rw [endpoint_terminal_return hc,←real_nine_abs] at hlt
+        exact (not_lt_of_ge hm.2) hlt
+      rw [K_symmetric hc]
+      exact ⟨x,abs_le.mp hle,rfl⟩
+    · rw [mem_preimage,show (9:ℕ)=8+1 by decide,orbit_axis,planar_real_mem] at hm
+      change imagReturn c x∈K c at hm
+      have hx0 : x=0 := by
+        by_contra hn
+        have h1 : (0:ℝ)∈Icc 0 (1/32) := by constructor <;> norm_num
+        have h2 : |x|∈Icc (0:ℝ) (1/32) :=
+          ⟨abs_nonneg _,(abs_le.mpr hx).trans L.s_hi.le⟩
+        have hlt := imag_nine_strictAnti c hc h1 h2 (abs_pos.mpr hn)
+        rw [imagReturn_zero,←imag_nine_abs] at hlt
+        exact (not_lt_of_ge hm.1) hlt
+      subst x
+      exact ⟨0,K_contains_zero c hc,by simp [axis]⟩
+  · rintro _ ⟨x,hx,rfl⟩
+    refine ⟨cross_contains_terminal L hc ⟨x,hx,rfl⟩,?_⟩
+    rw [mem_preimage,complex_R,planar_real_mem]
+    have hh : R c 9 x∈R c 9 '' K c := ⟨x,hx,rfl⟩
+    rwa [terminal_return c hc] at hh
+
+theorem terminal_in_pulledInventory (L : CrossLengths c a) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    planar (K c) ⊆ pulledInventory L := by
+  intro z hz
+  have hm : z∈cross L ∩ orbit (c:ℂ) 9 ⁻¹' planar (K c) := by
+    rwa [cross_preimage_terminal L hc]
+  refine ⟨hm.1,?_⟩
+  obtain ⟨x,hx,he⟩ := hm.2
+  exact ⟨x,K_subset_U c a (K_in_spine c a hc ha.1) hx,he⟩
+
+theorem central_pulled_atom (L : CrossLengths c a) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    connectedComponentIn (pulledInventory L) (0:ℂ)=planar (K c) := by
+  have hK := terminal_in_pulledInventory L hc ha
+  have h0 : (0:ℂ)∈planar (K c) := ⟨0,K_contains_zero c hc,by simp⟩
+  have hconn : IsPreconnected (planar (K c)) :=
+    isPreconnected_Icc.image _ Complex.continuous_ofReal.continuousOn
+  apply Subset.antisymm _ (hconn.subset_connectedComponentIn h0 hK)
+  let B := connectedComponentIn (pulledInventory L) (0:ℂ)
+  let F : ℂ→ℝ := fun z => (orbit (c:ℂ) 9 z).re
+  have hF : Continuous F :=
+    Complex.continuous_re.comp ((orbit_continuous 9).comp
+      (continuous_const.prodMk continuous_id))
+  have him : F '' B⊆S c a := by
+    rintro _ ⟨z,hz,rfl⟩
+    have h := connectedComponentIn_subset (pulledInventory L) 0 hz
+    obtain ⟨x,hx,he⟩ := h.2
+    change (orbit (c:ℂ) 9 z).re∈S c a
+    rw [←he,Complex.ofReal_re]
+    exact U_subset_S c a hx
+  have hP : P c 9∈F '' B := by
+    refine ⟨0,mem_connectedComponentIn (hK h0),?_⟩
+    change (orbit (c:ℂ) 9 0).re=P c 9
+    rw [←Complex.ofReal_zero,complex_R,Complex.ofReal_re]
+    rfl
+  have hC : IsPreconnected (F '' B) :=
+    isPreconnected_connectedComponentIn.image _ hF.continuousOn
+  have hsub := hC.subset_connectedComponentIn hP him
+  have hleft : P c 9∈K c :=
+    ⟨le_rfl,by linarith [(source_critical_bounds c hc).2.2.2.2.1,k_pos hc]⟩
+  rw [terminal_exact_component c a hc ha _ hleft] at hsub
+  intro z hz
+  have h := connectedComponentIn_subset (pulledInventory L) 0 hz
+  have hreal : orbit (c:ℂ) 9 z∈planar (K c) := by
+    obtain ⟨x,hx,he⟩ := h.2
+    have hmem : F z∈K c := hsub ⟨z,hz,rfl⟩
+    change (orbit (c:ℂ) 9 z).re∈K c at hmem
+    rw [←he,Complex.ofReal_re] at hmem
+    exact ⟨x,hmem,he⟩
+  rw [←cross_preimage_terminal L hc]
+  exact ⟨h.1,hreal⟩
+
+theorem actual_central_pulled_atom :
+    connectedComponentIn (pulledInventory actualLengths) (0:ℂ)=planar (K tip) :=
+  central_pulled_atom actualLengths tip_parameter aTip_spec
+
+/-! ## Four physical sectors and the two types of original lifts -/
+
+def cart (x y : ℝ) : ℂ := (x:ℂ)+axis y
+
+@[simp] theorem cart_re (x y : ℝ) : (cart x y).re=x := by simp [cart]
+@[simp] theorem cart_im (x y : ℝ) : (cart x y).im=y := by simp [cart]
+
+theorem cart_coordinates (z : ℂ) : cart z.re z.im=z := by
+  apply Complex.ext <;> simp
+
+def signed (b : Bool) (x : ℝ) : ℝ := if b then x else -x
+
+def sideInterval (b : Bool) (r : ℝ) : Set ℝ :=
+  if b then Ioo 0 r else Ioo (-r) 0
+
+def quadrant (L : CrossLengths c a) (g : Bool×Bool) : Set ℂ :=
+  {z | z.re∈sideInterval g.1 L.r ∧ z.im∈sideInterval g.2 L.s}
+
+def box (L : CrossLengths c a) : Set ℂ :=
+  {z | z.re∈Ioo (-L.r) L.r ∧ z.im∈Ioo (-L.s) L.s}
+
+private theorem sideInterval_preconnected (b : Bool) (r : ℝ) :
+    IsPreconnected (sideInterval b r) := by cases b <;> simp [sideInterval,isPreconnected_Ioo]
+
+private theorem sideInterval_nonzero (b : Bool) (r x : ℝ)
+    (hx : x∈sideInterval b r) : x≠0 := by
+  cases b <;> simp [sideInterval] at hx <;> linarith
+
+private theorem signed_in_side (b : Bool) (r t : ℝ) (ht : 0 < t) (htr : t < r) :
+    signed b t∈sideInterval b r := by
+  cases b <;> simp [signed,sideInterval,ht,htr]
+
+private theorem sideInterval_in_box (b : Bool) (r x : ℝ)
+    (hx : x∈sideInterval b r) : x∈Ioo (-r) r := by
+  cases b <;> simp [sideInterval] at hx
+  · exact ⟨hx.1,by linarith [hx.1,hx.2]⟩
+  · exact ⟨by linarith [hx.1,hx.2],hx.2⟩
+
+theorem quadrant_preconnected (L : CrossLengths c a) (g : Bool×Bool) :
+    IsPreconnected (quadrant L g) := by
+  let F : ℝ×ℝ→ℂ := fun z => cart z.1 z.2
+  have hF : Continuous F :=
+    (Complex.continuous_ofReal.comp continuous_fst).add
+      (axis_continuous.comp continuous_snd)
+  have he : quadrant L g=F '' (sideInterval g.1 L.r ×ˢ sideInterval g.2 L.s) := by
+    ext z
+    constructor
+    · intro h
+      exact ⟨(z.re,z.im),h,cart_coordinates z⟩
+    · rintro ⟨⟨x,y⟩,h,rfl⟩
+      change (cart x y).re∈sideInterval g.1 L.r ∧
+        (cart x y).im∈sideInterval g.2 L.s
+      simpa only [cart_re,cart_im] using h
+  rw [he]
+  exact ((sideInterval_preconnected g.1 L.r).prod
+    (sideInterval_preconnected g.2 L.s)).image _ hF.continuousOn
+
+theorem quadrant_off_cross (L : CrossLengths c a) (g : Bool×Bool) :
+    quadrant L g⊆box L \ cross L := by
+  intro z hz
+  refine ⟨⟨sideInterval_in_box _ _ _ hz.1,sideInterval_in_box _ _ _ hz.2⟩,?_⟩
+  rintro (⟨x,_,rfl⟩ | ⟨x,_,rfl⟩)
+  · exact sideInterval_nonzero _ _ _ hz.2 (by simp)
+  · exact sideInterval_nonzero _ _ _ hz.1 (by simp)
+
+private theorem box_off_axes (L : CrossLengths c a) (z : ℂ)
+    (hz : z∈box L \ cross L) : z.re≠0 ∧ z.im≠0 := by
+  constructor
+  · intro h
+    have he : axis z.im=z := by apply Complex.ext <;> simp [h]
+    exact hz.2 (Or.inr ⟨z.im,⟨hz.1.2.1.le,hz.1.2.2.le⟩,he⟩)
+  · intro h
+    have he : (z.re:ℂ)=z := by apply Complex.ext <;> simp [h]
+    exact hz.2 (Or.inl ⟨z.re,⟨hz.1.1.1.le,hz.1.1.2.le⟩,he⟩)
+
+private theorem side_sign_eq (b d : Bool) (r x : ℝ)
+    (hb : x∈sideInterval b r) (hd : x∈sideInterval d r) : b=d := by
+  cases b <;> cases d <;> simp_all [sideInterval] <;> linarith
+
+/-- A connected subset of the physical rectangular complement cannot
+cross either actual axis arm. Thus the four quadrants are the exact
+local complementary components, not four assigned names. -/
+theorem quadrant_exact_component (L : CrossLengths c a) (g : Bool×Bool)
+    (x : ℂ) (hx : x∈quadrant L g) :
+    connectedComponentIn (box L \ cross L) x = quadrant L g := by
+  have hsub := quadrant_off_cross L g
+  have hC : IsPreconnected (connectedComponentIn (box L \ cross L) x) :=
+    isPreconnected_connectedComponentIn
+  have hxC : x∈connectedComponentIn (box L \ cross L) x :=
+    mem_connectedComponentIn (hsub hx)
+  apply Subset.antisymm _ ((quadrant_preconnected L g).subset_connectedComponentIn hx hsub)
+  intro z hz
+  have hzB := connectedComponentIn_subset (box L \ cross L) x hz
+  have hno := box_off_axes L z hzB
+  have H (f : ℂ→ℝ) (hf : Continuous f) (hn : ∀ w∈box L \ cross L, f w≠0)
+      (b : Bool) (r : ℝ) (hx' : f x∈sideInterval b r)
+      (hz' : f z∈Ioo (-r) r) : f z∈sideInterval b r := by
+    have hC' : IsPreconnected (f '' connectedComponentIn (box L \ cross L) x) :=
+      hC.image _ hf.continuousOn
+    have hx'': f x∈f '' connectedComponentIn (box L \ cross L) x := ⟨x,hxC,rfl⟩
+    have hz'': f z∈f '' connectedComponentIn (box L \ cross L) x := ⟨z,hz,rfl⟩
+    have hz0 := hn z hzB
+    cases b
+    · change f x∈Ioo (-r) 0 at hx'
+      change f z∈Ioo (-r) 0
+      refine ⟨hz'.1,?_⟩
+      by_contra hh
+      obtain ⟨w,hw,he⟩ := hC'.Icc_subset hx'' hz'' ⟨hx'.2.le,le_of_not_gt hh⟩
+      exact hn w (connectedComponentIn_subset _ _ hw) he
+    · change f x∈Ioo 0 r at hx'
+      change f z∈Ioo 0 r
+      refine ⟨?_,hz'.2⟩
+      by_contra hh
+      obtain ⟨w,hw,he⟩ := hC'.Icc_subset hz'' hx'' ⟨le_of_not_gt hh,hx'.1.le⟩
+      exact hn w (connectedComponentIn_subset _ _ hw) he
+  exact ⟨H Complex.re Complex.continuous_re
+    (fun w hw => (box_off_axes L w hw).1) g.1 L.r hx.1 hzB.1.1,
+    H Complex.im Complex.continuous_im
+    (fun w hw => (box_off_axes L w hw).2) g.2 L.s hx.2 hzB.1.2⟩
+
+theorem distinct_quadrants (L : CrossLengths c a) (g h : Bool×Bool)
+    (hg : g≠h) : Disjoint (quadrant L g) (quadrant L h) := by
+  apply Set.disjoint_left.mpr
+  intro z hz hw
+  exact hg (Prod.ext (side_sign_eq _ _ _ _ hz.1 hw.1)
+    (side_sign_eq _ _ _ _ hz.2 hw.2))
+
+/-- Four endpoint crosscut germs at the endpoints of the physical
+terminal interval, with their actual upper/lower sides. -/
+def endpointGerm (c : ℝ) (g : Bool×Bool) (t : ℝ) : ℂ :=
+  cart (signed g.1 (P c 18)) (signed g.2 t)
+
+/-- Four critical crosscut germs at zero, in the four sectors of the
+actual critical cross. -/
+def criticalGerm (g : Bool×Bool) (t : ℝ) : ℂ :=
+  cart (signed g.1 t) (signed g.2 t)
+
+theorem endpoint_germ_sector (L : CrossLengths c a) (hc : TipParameter c)
+    (g : Bool×Bool) (t : ℝ) (ht : 0 < t) (hs : t < L.s) :
+    endpointGerm c g t∈quadrant L g := by
+  change (cart (signed g.1 (P c 18)) (signed g.2 t)).re∈sideInterval g.1 L.r ∧
+    (cart (signed g.1 (P c 18)) (signed g.2 t)).im∈sideInterval g.2 L.s
+  simp only [cart_re,cart_im]
+  exact ⟨signed_in_side _ _ _ (k_pos hc) ((k_cap hc).trans L.r_lo),
+    signed_in_side _ _ _ ht hs⟩
+
+theorem critical_germ_sector (L : CrossLengths c a) (g : Bool×Bool)
+    (t : ℝ) (ht : 0 < t) (hr : t < L.r) (hs : t < L.s) :
+    criticalGerm g t∈quadrant L g := by
+  change (cart (signed g.1 t) (signed g.2 t)).re∈sideInterval g.1 L.r ∧
+    (cart (signed g.1 t) (signed g.2 t)).im∈sideInterval g.2 L.s
+  simp only [cart_re,cart_im]
+  exact ⟨signed_in_side _ _ _ ht hr,signed_in_side _ _ _ ht hs⟩
+
+/-- The two previous same-side endpoint collisions are genuinely
+separated in the complex carrier's four local sectors. -/
+theorem endpoint_sectors_injective (L : CrossLengths c a) (hc : TipParameter c)
+    (t : ℝ) (ht : 0 < t) (hs : t < L.s) :
+    Injective (fun g : Bool×Bool =>
+      connectedComponentIn (box L \ cross L) (endpointGerm c g t)) := by
+  intro g h he
+  rw [quadrant_exact_component L g _ (endpoint_germ_sector L hc g t ht hs),
+    quadrant_exact_component L h _ (endpoint_germ_sector L hc h t ht hs)] at he
+  by_contra hn
+  have hm := endpoint_germ_sector L hc g t ht hs
+  exact Set.disjoint_left.mp (distinct_quadrants L g h hn) hm (he ▸ hm)
+
+theorem two_lift_types_same_sector (L : CrossLengths c a) (hc : TipParameter c)
+    (g : Bool×Bool) (t : ℝ) (ht : 0 < t) (hr : t < L.r) (hs : t < L.s) :
+    connectedComponentIn (box L \ cross L) (endpointGerm c g t) =
+      connectedComponentIn (box L \ cross L) (criticalGerm g t) := by
+  rw [quadrant_exact_component L g _ (endpoint_germ_sector L hc g t ht hs),
+    quadrant_exact_component L g _ (critical_germ_sector L g t ht hr hs)]
+
+/-- Both kinds of gate land on the same exact terminal atom, but
+their original physical germs are different. -/
+theorem endpoint_landing (hc : TipParameter c) (g : Bool×Bool) :
+    endpointGerm c g 0∈planar (K c) := by
+  rw [K_symmetric hc]
+  refine ⟨signed g.1 (P c 18),?_,?_⟩
+  · cases g.1 <;> simp [signed] <;> linarith [k_pos hc]
+  · simp [endpointGerm,cart,signed,axis]
+
+theorem critical_landing (g : Bool×Bool) : criticalGerm g 0=0 := by
+  simp [criticalGerm,cart,signed,axis]
+
+theorem lifted_germs_different (hc : TipParameter c) (g : Bool×Bool) :
+    endpointGerm c g≠criticalGerm g := by
+  intro he
+  have h := congrArg (fun F : ℝ→ℂ => (F 0).re) he
+  rw [critical_landing] at h
+  change (cart (signed g.1 (P c 18)) (signed g.2 0)).re=0 at h
+  rw [cart_re] at h
+  cases g.1 <;> simp [signed] at h <;> linarith [k_pos hc]
+
+theorem endpoint_landing_image (hc : TipParameter c) (g : Bool×Bool) :
+    orbit (c:ℂ) 9 (endpointGerm c g 0)=(P c 18:ℂ) := by
+  have he : endpointGerm c g 0=(signed g.1 (P c 18):ℂ) := by
+    simp [endpointGerm,cart,signed,axis]
+  rw [he,complex_R]
+  apply congrArg Complex.ofReal
+  cases g.1 <;> simp [signed,R_even c 8,endpoint_terminal_return hc]
+
+theorem critical_landing_image (g : Bool×Bool) :
+    orbit (c:ℂ) 9 (criticalGerm g 0)=(P c 9:ℂ) := by
+  rw [critical_landing,←Complex.ofReal_zero,complex_R]
+  rfl
+
+/-! ## A quotient-independent four-branch capacity bound -/
+
+def tailArm (L : CrossLengths c a) (k : ℝ) (i : Fin 4) : Set ℂ :=
+  ![planar (Ico (-L.r) (-k)),axis '' Ioc 0 L.s,
+    planar (Ioc k L.r),axis '' Ico (-L.s) 0] i
+
+theorem tailArm_preconnected (L : CrossLengths c a) (k : ℝ) (i : Fin 4) :
+    IsPreconnected (tailArm L k i) := by
+  fin_cases i
+  · exact isPreconnected_Ico.image _ Complex.continuous_ofReal.continuousOn
+  · exact isPreconnected_Ioc.image _ axis_continuous.continuousOn
+  · exact isPreconnected_Ioc.image _ Complex.continuous_ofReal.continuousOn
+  · exact isPreconnected_Ico.image _ axis_continuous.continuousOn
+
+theorem tailArm_subset (L : CrossLengths c a) (hc : TipParameter c) (i : Fin 4) :
+    tailArm L (P c 18) i ⊆ cross L \ planar (K c) := by
+  have hk := k_pos hc
+  have hkr := (k_cap hc).trans L.r_lo
+  fin_cases i
+  · rintro _ ⟨x,hx,rfl⟩
+    refine ⟨Or.inl ⟨x,⟨hx.1,by linarith [hx.2]⟩,rfl⟩,?_⟩
+    rw [planar_real_mem,K_symmetric hc]
+    intro h
+    linarith [h.1,hx.2]
+  · rintro _ ⟨x,hx,rfl⟩
+    refine ⟨Or.inr ⟨x,⟨by linarith [L.s_lo,hx.1],hx.2⟩,rfl⟩,?_⟩
+    rintro ⟨u,hu,he⟩
+    have him := congrArg Complex.im he
+    simp at him
+    linarith [hx.1]
+  · rintro _ ⟨x,hx,rfl⟩
+    refine ⟨Or.inl ⟨x,⟨by linarith [hx.1],hx.2⟩,rfl⟩,?_⟩
+    rw [planar_real_mem,K_symmetric hc]
+    intro h
+    linarith [h.2,hx.1]
+  · rintro _ ⟨x,hx,rfl⟩
+    refine ⟨Or.inr ⟨x,⟨hx.1,by linarith [L.s_lo,hx.2]⟩,rfl⟩,?_⟩
+    rintro ⟨u,hu,he⟩
+    have him := congrArg Complex.im he
+    simp at him
+    linarith [hx.2]
+
+theorem cut_cross_cover (L : CrossLengths c a) (hc : TipParameter c) :
+    cross L \ planar (K c) = ⋃ i : Fin 4, tailArm L (P c 18) i := by
+  apply Subset.antisymm _ (iUnion_subset (tailArm_subset L hc))
+  rintro z ⟨hz,hnot⟩
+  rcases hz with ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩
+  · rw [planar_real_mem,K_symmetric hc] at hnot
+    by_cases h : x <  -P c 18
+    · exact mem_iUnion.mpr ⟨0,x,⟨hx.1,h⟩,rfl⟩
+    · have h' : P c 18 < x := by
+        by_contra hn
+        exact hnot ⟨le_of_not_gt h,le_of_not_gt hn⟩
+      exact mem_iUnion.mpr ⟨2,x,⟨h',hx.2⟩,rfl⟩
+  · have hx0 : x≠0 := by
+      intro he
+      subst x
+      exact hnot ⟨0,K_contains_zero c hc,by simp [axis]⟩
+    rcases lt_or_gt_of_ne hx0 with h | h
+    · exact mem_iUnion.mpr ⟨3,x,⟨hx.1,h⟩,rfl⟩
+    · exact mem_iUnion.mpr ⟨1,x,⟨h,hx.2⟩,rfl⟩
+
+/-- No continuous surjection with the actual terminal interval as
+an exact fiber can produce five distinct branches at that fiber.
+The proof uses the physical four-arm cut, not any chosen quotient. -/
+theorem arbitrary_quotient_four_branch_bound
+    {Y : Type*} [TopologicalSpace Y] (L : CrossLengths c a) (hc : TipParameter c)
+    (p : cross L→Y) (v : Y) (hp : Continuous p) (hs : Surjective p)
+    (hf : ∀ z : cross L, p z=v ↔ z.val∈planar (K c))
+    (g : Fin 5→Y) (hg : ∀ i, g i≠v) :
+    ∃ i j : Fin 5, i≠j ∧ g j∈connectedComponentIn ({v}ᶜ : Set Y) (g i) := by
+  classical
+  let x : Fin 5→cross L := fun i => Classical.choose (hs (g i))
+  have hx (i : Fin 5) : p (x i)=g i := Classical.choose_spec (hs (g i))
+  have hcover (i : Fin 5) : ∃ k : Fin 4, (x i).val∈tailArm L (P c 18) k := by
+    apply mem_iUnion.mp
+    rw [←cut_cross_cover L hc]
+    exact ⟨(x i).property,fun h => hg i ((hx i).symm.trans ((hf (x i)).2 h))⟩
+  let k : Fin 5→Fin 4 := fun i => Classical.choose (hcover i)
+  have hk (i : Fin 5) : (x i).val∈tailArm L (P c 18) (k i) :=
+    Classical.choose_spec (hcover i)
+  have hn : ¬ Injective k := by
+    intro hi
+    have hcard := Fintype.card_le_of_injective k hi
+    simpa using hcard
+  push_neg at hn
+  obtain ⟨i,j,he,hne⟩ := hn
+  let A : Set (cross L) := (Subtype.val : cross L→ℂ) ⁻¹' tailArm L (P c 18) (k i)
+  have hA : IsPreconnected A := by
+    apply IsInducing.subtypeVal.isPreconnected_image.mp
+    have heA : (Subtype.val : cross L→ℂ) '' A=tailArm L (P c 18) (k i) := by
+      apply Subset.antisymm (image_preimage_subset _ _)
+      intro z hz
+      exact ⟨⟨z,(tailArm_subset L hc (k i) hz).1⟩,hz,rfl⟩
+    rw [heA]
+    exact tailArm_preconnected L _ _
+  have hY : p '' A⊆({v}ᶜ : Set Y) := by
+    rintro _ ⟨z,hz,rfl⟩ heq
+    exact (tailArm_subset L hc (k i) hz).2 ((hf z).1 heq)
+  have hi : g i∈p '' A := ⟨x i,hk i,hx i⟩
+  have hj : g j∈p '' A := ⟨x j,by change (x j).val∈tailArm L (P c 18) (k i)
+                                  rw [he]; exact hk j,hx j⟩
+  exact ⟨i,j,hne,(hA.image _ hp.continuousOn).subset_connectedComponentIn hi hY hj⟩
+
+/-- In particular eight independently retained sector flags at one
+terminal vertex cannot be assigned eight distinct branch components
+in any such quotient. A finite ribbon tree has exactly one sector
+flag for each incident branch. -/
+theorem complete_eight_flag_no_go
+    {Y : Type*} [TopologicalSpace Y] (L : CrossLengths c a) (hc : TipParameter c)
+    (p : cross L→Y) (v : Y) (hp : Continuous p) (hs : Surjective p)
+    (hf : ∀ z : cross L, p z=v ↔ z.val∈planar (K c))
+    (g : Fin 8→Y) (hg : ∀ i, g i≠v) :
+    ¬ ∀ i j : Fin 8, i≠j →
+      g j∉connectedComponentIn ({v}ᶜ : Set Y) (g i) := by
+  intro h
+  let e : Fin 5→Fin 8 := fun i => ⟨i.val,by omega⟩
+  obtain ⟨i,j,hne,hm⟩ := arbitrary_quotient_four_branch_bound L hc p v hp hs hf
+    (g∘e) (fun i => hg (e i))
+  have hne' : e i≠e j := fun he => hne (Fin.ext (congrArg Fin.val he))
+  exact h (e i) (e j) hne' hm
+
+
 end
 end LoopsTipNinePhaseCross
