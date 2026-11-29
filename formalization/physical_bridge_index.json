@@ -6149,6 +6149,7 @@
         "quadratic_two_cut_selected_lift",
         "selectedSeed_full_preimage",
         "return4_maps_cycle",
+        "cycle4_central_of_return_degree",
         "cycle4_backward_cross",
         "cycle4_contains_backward_dense",
         "arcStar_preconnected",

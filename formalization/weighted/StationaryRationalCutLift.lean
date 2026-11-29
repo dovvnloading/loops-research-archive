@@ -358,6 +358,54 @@ theorem return4_maps_cycle (G : Y → Y) (crit : Y) (A : PrimitiveCycle4 G crit)
     (phase_image_mem G A.map23 (phase_image_mem G A.map12
       (phase_image_mem G A.map01 hx)))
 
+
+
+/-- The complete central inverse is forced by the return degree,
+rather than by how the little Julia continuum was constructed.
+The three noncentral maps are injective; over a noncritical return
+target the degree-two filled return supplies both distinct roots.
+The unique ambient critical fiber handles the exceptional target. -/
+theorem cycle4_central_of_return_degree (G : Y → Y) (crit : Y)
+    (Z O T H : Set Y) (hc : crit ∈ Z)
+    (h01 : G '' Z = O) (h12 : G '' O = T)
+    (h23 : G '' T = H) (h30 : G '' H = Z)
+    (hi1 : InjOn G O) (hi2 : InjOn G T) (hi3 : InjOn G H)
+    (hcrit : G ⁻¹' {G crit} = {crit})
+    (hdegree : ∀ x u v : Y, G x = G u → G x = G v →
+      x = u ∨ x = v ∨ u = v)
+    (htwo : ∀ y ∈ Z, y ≠ return4 G crit →
+      ∃ x ∈ Z, ∃ z ∈ Z, x ≠ z ∧ return4 G x = y ∧ return4 G z = y) :
+    G ⁻¹' O = Z := by
+  have hi : InjOn (fun y => G (G (G y))) O := by
+    intro x hx y hy he
+    exact hi1 hx hy (hi2 (phase_image_mem G h12 hx)
+      (phase_image_mem G h12 hy)
+      (hi3 (phase_image_mem G h23 (phase_image_mem G h12 hx))
+        (phase_image_mem G h23 (phase_image_mem G h12 hy)) he))
+  apply Subset.antisymm
+  · intro x hx
+    have hy : G x ∈ O := hx
+    by_cases he : G x = G crit
+    · have hm : x ∈ G ⁻¹' {G crit} := he
+      rw [hcrit] at hm
+      have hxcrit : x = crit := mem_singleton_iff.mp hm
+      rwa [hxcrit]
+    · have hnc : G (G (G (G x))) ≠ return4 G crit := by
+        intro h
+        exact he (hi hy (phase_image_mem G h01 hc) h)
+      have ht := phase_image_mem G h30
+        (phase_image_mem G h23 (phase_image_mem G h12 hy))
+      obtain ⟨u,hu,v,hv,huv,huR,hvR⟩ := htwo _ ht hnc
+      have huG : G u = G x := hi (phase_image_mem G h01 hu) hy huR
+      have hvG : G v = G x := hi (phase_image_mem G h01 hv) hy hvR
+      rcases hdegree x u v huG.symm hvG.symm with h | h | h
+      · exact h.symm ▸ hu
+      · exact h.symm ▸ hv
+      · exact False.elim (huv h)
+  · intro x hx
+    exact phase_image_mem G h01 hx
+
+
 private theorem common_phase_injective (G : Y → Y) (crit : Y)
     (hlocal : ∀ S : Set Y, IsConnected S → crit ∉ S → InjOn G S)
     {S T : Set Y} (hS : IsConnected S) (hT : IsConnected T)
@@ -427,7 +475,7 @@ theorem cycle4_contains_backward_dense (G : Y → Y) (crit : Y)
     exact B.critical
   | succ n ih =>
     apply cycle4_backward_cross G crit A B hlocal hx
-    apply ih (return4 G x) (return4_maps_cycle G crit A hx)
+    apply ih (return4_maps_cycle G crit A hx)
     simpa only [Function.iterate_succ_apply] using hn
 
 /-- Data of the unique arcs of a dendrite. The separation theorem
