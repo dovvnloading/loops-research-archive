@@ -30,29 +30,31 @@ collar is conformally charted and approaches the ideal end, not a point
 in the interior of the surface. -/
 structure PrimeEndCircle (X : Type*) [TopologicalSpace X] where
   surface : Set X
-  surface_open : IsOpen surface
   collar : Set X
-  collar_open : IsOpen collar
-  collar_inside : collar ⊆ surface
   radius : ℝ
-  radius_nonneg : 0 ≤ radius
-  radius_lt_one : radius < 1
   chart : ℂ → X
-  coordinate : outerAnnulus radius ≃ₜ collar
-  chart_eq : ∀ z : outerAnnulus radius, (coordinate z : X) = chart z
   physical : X → ℂ
-  physical_continuous : ContinuousOn physical surface
-  physical_local_chart : ∀ x ∈ surface, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ surface ∧
-    ∃ V : Set ℂ, IsOpen V ∧ ∃ h : U ≃ₜ V,
-      ∀ z : U, (h z : ℂ) = physical z
-  chart_holomorphic : DifferentiableOn ℂ (physical ∘ chart) (outerAnnulus radius)
-  escapes_compacts : ∀ (K : Set X), IsCompact K → K ⊆ surface →
-    ∀ θ : Circle, ∃ ε > 0, ∀ z ∈ outerAnnulus radius,
-      dist z (θ : ℂ) < ε → chart z ∉ K
   phase : Circle → ℝ
-  phase_range : ∀ θ, phase θ ∈ Ico (0 : ℝ) 1
-  phase_eq : ∀ θ, Complex.exp (2 * (Real.pi : ℂ) *
-    (phase θ : ℂ) * Complex.I) = (θ : ℂ)
+
+/-- The analytic collar certificate is an obligation on the supplied
+record, not a proof field assumed of the source demand. -/
+def PrimeEndCircle.Valid {X : Type*} [TopologicalSpace X]
+    (B : PrimeEndCircle X) : Prop :=
+  IsOpen B.surface ∧ IsOpen B.collar ∧ B.collar ⊆ B.surface ∧
+  0 ≤ B.radius ∧ B.radius < 1 ∧
+  (∃ h : outerAnnulus B.radius ≃ₜ B.collar,
+    ∀ z : outerAnnulus B.radius, (h z : X) = B.chart z) ∧
+  ContinuousOn B.physical B.surface ∧
+  (∀ x ∈ B.surface, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ B.surface ∧
+    ∃ V : Set ℂ, IsOpen V ∧ ∃ h : U ≃ₜ V,
+      ∀ z : U, (h z : ℂ) = B.physical z) ∧
+  DifferentiableOn ℂ (B.physical ∘ B.chart) (outerAnnulus B.radius) ∧
+  (∀ (K : Set X), IsCompact K → K ⊆ B.surface →
+    ∀ θ : Circle, ∃ ε > 0, ∀ z ∈ outerAnnulus B.radius,
+      dist z (θ : ℂ) < ε → B.chart z ∉ K) ∧
+  (∀ θ, B.phase θ ∈ Ico (0 : ℝ) 1) ∧
+  (∀ θ, Complex.exp (2 * (Real.pi : ℂ) *
+    (B.phase θ : ℂ) * Complex.I) = (θ : ℂ))
 
 def approach {X : Type*} [TopologicalSpace X]
     (B : PrimeEndCircle X) (θ : Circle) : Filter X :=
@@ -67,10 +69,11 @@ def cyclic {X : Type*} [TopologicalSpace X] (B : PrimeEndCircle X)
 structure CircleMark (X : Type*) [TopologicalSpace X] where
   boundary : PrimeEndCircle X
   endpoints : Set Circle
-  endpoints_closed : IsClosed endpoints
-  endpoints_nowhere_dense : interior endpoints = ∅
   baseAccess : Option Circle
-  baseAccess_mem : ∀ θ, baseAccess = some θ → θ ∈ endpoints
+
+def CircleMark.Valid {X : Type*} [TopologicalSpace X] (M : CircleMark X) : Prop :=
+  M.boundary.Valid ∧ IsClosed M.endpoints ∧ interior M.endpoints = ∅ ∧
+  (∀ θ, M.baseAccess = some θ → θ ∈ M.endpoints)
 
 inductive AccessKind where
   | iterate
@@ -81,8 +84,14 @@ inductive AccessKind where
 defined protected boundary domain, physical core incidences, and the
 based lift are part of the request, not invented after word selection. -/
 structure AccessRequest (X : Type*) [TopologicalSpace X] where
-  source : CircleMark X
-  target : CircleMark X
+  sourceSurface : Set X
+  targetSurface : Set X
+  sourcePhysical : X → ℂ
+  targetPhysical : X → ℂ
+  sourceEndpoints : Set Circle
+  targetEndpoints : Set Circle
+  sourceBaseAccess : Option Circle
+  targetBaseAccess : Option Circle
   kind : AccessKind
   clock : ℕ
   definedEnds : Set Circle
@@ -91,8 +100,13 @@ structure AccessRequest (X : Type*) [TopologicalSpace X] where
   liftBasepoint : X
   basepoint : X
 
+/-- The selected arrow constructs the actual source and target charted
+markings, rather than requiring their analytic certificates in the
+demand catalog. -/
 structure AccessRecord (X : Type*) [TopologicalSpace X] where
   request : AccessRequest X
+  source : CircleMark X
+  target : CircleMark X
   map : X → X
   endMap : Circle → Circle
   pulledEndpoints : Set Circle
@@ -100,8 +114,13 @@ structure AccessRecord (X : Type*) [TopologicalSpace X] where
 def AccessRecord.Valid {X : Type*} [TopologicalSpace X]
     (c : ℂ) (a : AccessRecord X) : Prop :=
   let R := a.request
-  let S := R.source.boundary
-  let T := R.target.boundary
+  let S := a.source.boundary
+  let T := a.target.boundary
+  a.source.Valid ∧ a.target.Valid ∧
+  S.surface = R.sourceSurface ∧ T.surface = R.targetSurface ∧
+  S.physical = R.sourcePhysical ∧ T.physical = R.targetPhysical ∧
+  a.source.endpoints = R.sourceEndpoints ∧ a.target.endpoints = R.targetEndpoints ∧
+  a.source.baseAccess = R.sourceBaseAccess ∧ a.target.baseAccess = R.targetBaseAccess ∧
   MapsTo a.map S.surface T.surface ∧
   ContinuousOn a.map S.surface ∧
   (∀ x ∈ S.surface, T.physical (a.map x) = (quad c)^[R.clock] (S.physical x)) ∧
@@ -109,9 +128,9 @@ def AccessRecord.Valid {X : Type*} [TopologicalSpace X]
   MapsTo a.map R.sourceCore R.targetCore ∧
   R.liftBasepoint ∈ S.surface ∧ R.basepoint ∈ T.surface ∧
   a.map R.liftBasepoint = R.basepoint ∧
-  R.source.endpoints ⊆ R.definedEnds ∧
+  a.source.endpoints ⊆ R.definedEnds ∧
   (∀ θ ∈ R.definedEnds, Tendsto a.map (approach S θ) (approach T (a.endMap θ))) ∧
-  a.pulledEndpoints = R.definedEnds ∩ a.endMap ⁻¹' R.target.endpoints ∧
+  a.pulledEndpoints = R.definedEnds ∩ a.endMap ⁻¹' a.target.endpoints ∧
   IsClosed a.pulledEndpoints ∧ interior a.pulledEndpoints = ∅ ∧
   (R.kind = .immersion → R.clock = 0) ∧
   (R.kind = .covering → R.definedEnds = univ ∧
@@ -128,7 +147,7 @@ def BasedLoop {X : Type*} [TopologicalSpace X] (S : Set X) (x : X)
 
 def ClosedLift {X : Type*} [TopologicalSpace X] (a : AccessRecord X)
     (γ : ℝ → X) : Prop :=
-  ∃ δ : ℝ → X, BasedLoop a.request.source.boundary.surface a.request.liftBasepoint δ ∧
+  ∃ δ : ℝ → X, BasedLoop a.source.boundary.surface a.request.liftBasepoint δ ∧
     ∀ t ∈ Icc (0 : ℝ) 1, a.map (δ t) = γ t
 
 /-- Actual terminal-cycle metadata, separately typed from the pre-root shift. -/
@@ -158,7 +177,7 @@ structure NativeDemand (X : Type*) [TopologicalSpace X] where
   accesses : Set (AccessRequest X)
   markedActions : Set (AccessRequest X × AccessRequest X)
 
-/-- Source-declared metadata for a particular candidate arrow. -/
+/-- Actual metadata witness for a particular candidate arrow. -/
 structure NativeMarkPacket (X : Type*) [TopologicalSpace X] where
   itinerary : ℕ → Set ℂ
   critical : ℕ → Set ℂ
@@ -201,7 +220,6 @@ structure NativeStage (c : ℂ) (W : Type*) (X : Type*) [TopologicalSpace X] whe
   clock_eq : geom.clock = stepClock * sourceWord.length
   equal_depth : ∀ w, (targetWord w).length = sourceWord.length
   demand : NativeDemand X
-  marks : W → NativeMarkPacket X
 
 namespace NativeStage
 variable {c : ℂ} {W X : Type*} [TopologicalSpace X]
@@ -226,8 +244,7 @@ def StepDegree (s : NativeStage c W X) (k d : ℕ) : Prop :=
 /-- Exact source metadata, attached to the very same independently
 declared word. Neither forced-component equality nor containment of
 the whole reached image is a condition here. -/
-def CompleteMarks (s : NativeStage c W X) (w : W) : Prop :=
-  let M := s.marks w
+def CompleteMarks (s : NativeStage c W X) (w : W) (M : NativeMarkPacket X) : Prop :=
   let D := s.demand
   (∀ k ≤ s.geom.time, M.itinerary k = (quad c)^[k] '' closure s.sourceImage) ∧
   (∀ k < s.geom.time, M.critical k =
@@ -247,12 +264,12 @@ def CompleteMarks (s : NativeStage c W X) (w : W) : Prop :=
   (∀ T ∈ M.terminalReturns, T.Valid c) ∧
   AccessRecord.request '' M.accesses = D.accesses ∧
   (∀ a ∈ M.accesses, a.Valid c ∧
-    a.request.source.boundary.physical '' a.request.sourceCore ⊆ s.sourceCylinder ∧
-    a.request.target.boundary.physical '' a.request.targetCore ⊆ s.geom.declared w) ∧
+    a.source.boundary.physical '' a.request.sourceCore ⊆ s.sourceCylinder ∧
+    a.target.boundary.physical '' a.request.targetCore ⊆ s.geom.declared w) ∧
   (∀ p ∈ D.markedActions, ∃ g ∈ M.accesses, ∃ i ∈ M.accesses,
     g.request = p.1 ∧ i.request = p.2 ∧
     g.request.kind = .covering ∧ i.request.kind = .immersion ∧
-    g.request.source = i.request.source ∧ g.request.target = i.request.target ∧
+    g.source = i.source ∧ g.target = i.target ∧
     i.pulledEndpoints ⊆ g.pulledEndpoints)
 
 end NativeStage
@@ -287,10 +304,10 @@ compatibility of the source enlargement criterion. -/
 def AccessEnlargement {X : Type*} [TopologicalSpace X]
     (old new : AccessRecord X) : Prop :=
   ∃ a a' : BoundaryEmbedding X,
-    a.Valid new.request.target old.request.target ∧
-    a'.Valid new.request.source old.request.source ∧
+    a.Valid new.target old.target ∧
+    a'.Valid new.source old.source ∧
     old.request.kind = new.request.kind ∧ old.request.clock = new.request.clock ∧
-    (∀ x ∈ new.request.source.boundary.surface, a.map (new.map x) = old.map (a'.map x)) ∧
+    (∀ x ∈ new.source.boundary.surface, a.map (new.map x) = old.map (a'.map x)) ∧
     (∀ θ ∈ new.request.definedEnds,
       θ ∈ a'.definedEnds ∧ new.endMap θ ∈ a.definedEnds ∧
       a'.endMap θ ∈ old.request.definedEnds ∧
@@ -299,7 +316,7 @@ def AccessEnlargement {X : Type*} [TopologicalSpace X]
     a.map new.request.basepoint = old.request.basepoint ∧
     a'.map new.request.liftBasepoint = old.request.liftBasepoint ∧
     (new.request.kind = .covering → ∀ γ,
-      BasedLoop new.request.target.boundary.surface new.request.basepoint γ →
+      BasedLoop new.target.boundary.surface new.request.basepoint γ →
       (ClosedLift new γ ↔ ClosedLift old (a.map ∘ γ)))
 
 /-- Geometric comparison charts between the actual old and new
@@ -315,7 +332,8 @@ def AnalyticEmbeddingOn (e : ℂ → ℂ) (A B : Set ℂ) : Prop :=
   MapsTo e A B ∧ ContinuousOn e A ∧ InjOn e A ∧ DifferentiableOn ℂ e (interior A)
 
 def StageEnlargement {c : ℂ} {W V X : Type*} [TopologicalSpace X]
-    (s : NativeStage c W X) (t : NativeStage c V X) (w : W) (v : V) : Prop :=
+    (s : NativeStage c W X) (t : NativeStage c V X) (w : W) (v : V)
+    (M N : NativeMarkPacket X) : Prop :=
   s.targetBaseName = t.targetBaseName ∧ s.targetWord w = t.targetWord v ∧
   s.geom.clock = t.geom.clock ∧ s.geom.time = t.geom.time ∧
   ∃ e : EnlargementCharts,
@@ -334,24 +352,24 @@ def StageEnlargement {c : ℂ} {W V X : Type*} [TopologicalSpace X]
     MapsTo e.cylinderMap s.geom.localization t.geom.localization ∧
     s.demand.degreeSteps = t.demand.degreeSteps ∧
     s.demand.sheetSteps = t.demand.sheetSteps ∧
-    (∀ k ∈ s.demand.degreeSteps, (s.marks w).degreeWord k = (t.marks v).degreeWord k) ∧
-    (∀ k < s.geom.time, (s.marks w).critical k =
-      s.sourceImage ∩ e.phaseMap 0 ⁻¹' (t.marks v).critical k) ∧
-    (∀ k ∈ s.demand.sheetSteps, MapsTo (e.phaseMap k) ((s.marks w).sheet k) ((t.marks v).sheet k) ∧
-      ∀ z ∈ s.phaseDomain k, z ∈ (s.marks w).sheet k ↔
-        e.phaseMap k z ∈ (t.marks v).sheet k) ∧
-    (∀ P, (s.marks w).parent = some P → ∃ P',
-      (t.marks v).parent = some P' ∧ MapsTo (e.phaseMap 0) P P') ∧
-    ((s.marks w).parent = none ↔ (t.marks v).parent = none) ∧
-    (s.marks w).terminalReturns = (t.marks v).terminalReturns ∧
+    (∀ k ∈ s.demand.degreeSteps, M.degreeWord k = N.degreeWord k) ∧
+    (∀ k < s.geom.time, M.critical k =
+      s.sourceImage ∩ e.phaseMap 0 ⁻¹' N.critical k) ∧
+    (∀ k ∈ s.demand.sheetSteps, MapsTo (e.phaseMap k) (M.sheet k) (N.sheet k) ∧
+      ∀ z ∈ s.phaseDomain k, z ∈ M.sheet k ↔
+        e.phaseMap k z ∈ N.sheet k) ∧
+    (∀ P, M.parent = some P → ∃ P',
+      N.parent = some P' ∧ MapsTo (e.phaseMap 0) P P') ∧
+    (M.parent = none ↔ N.parent = none) ∧
+    M.terminalReturns = N.terminalReturns ∧
     (∃ matchObstacle : (ℕ × Set ℂ) → (ℕ × Set ℂ),
       BijOn matchObstacle s.demand.obstacles t.demand.obstacles ∧
       ∀ p ∈ s.demand.obstacles, (matchObstacle p).1 = p.1 ∧
         ∀ z ∈ s.phaseDomain p.1, z ∈ p.2 ↔ e.phaseMap p.1 z ∈ (matchObstacle p).2) ∧
     (∃ matchAccess : AccessRecord X → AccessRecord X,
-      BijOn matchAccess (s.marks w).accesses (t.marks v).accesses ∧
-      (∀ a ∈ (s.marks w).accesses, AccessEnlargement a (matchAccess a)) ∧
-      (∀ g ∈ (s.marks w).accesses, ∀ i ∈ (s.marks w).accesses,
+      BijOn matchAccess M.accesses N.accesses ∧
+      (∀ a ∈ M.accesses, AccessEnlargement a (matchAccess a)) ∧
+      (∀ g ∈ M.accesses, ∀ i ∈ M.accesses,
         (g.request, i.request) ∈ s.demand.markedActions ↔
           ((matchAccess g).request, (matchAccess i).request) ∈ t.demand.markedActions))
 
@@ -388,19 +406,20 @@ def FirstCollision (B : NativeBlock c I Words X)
         (E.rank j = E.rank k ∧ B.collisionOrder j u v ≤ B.collisionOrder k a b)
 
 def EnlargementStable (B : NativeBlock c I Words X) (word : (i : I) → Words i)
-    (E : EnlargementRequest I) : Prop :=
+    (packets : I → NativeMarkPacket X) (E : EnlargementRequest I) : Prop :=
   (BijOn E.stageMap E.oldStages E.newStages ∧
     ∀ i ∈ E.oldStages, StageEnlargement (B.stage i) (B.stage (E.stageMap i))
-      (word i) (word (E.stageMap i))) ∨
+      (word i) (word (E.stageMap i)) (packets i) (packets (E.stageMap i))) ∨
   (∃ j ∈ E.newStages, FirstCollision B word E j ∧
     BijOn E.stageMap {i ∈ E.oldStages | E.rank (E.stageMap i) < E.rank j}
       {k ∈ E.newStages | E.rank k < E.rank j} ∧
     ∀ i ∈ E.oldStages, E.rank (E.stageMap i) < E.rank j →
-      StageEnlargement (B.stage i) (B.stage (E.stageMap i)) (word i) (word (E.stageMap i)))
+      StageEnlargement (B.stage i) (B.stage (E.stageMap i)) (word i) (word (E.stageMap i)) (packets i) (packets (E.stageMap i)))
 
 def NativeMetadata (B : NativeBlock c I Words X) (word : (i : I) → Words i) : Prop :=
-  (∀ i, (B.stage i).CompleteMarks (word i)) ∧
-  (∀ E ∈ B.enlargements, EnlargementStable B word E)
+  ∃ packets : I → NativeMarkPacket X,
+    (∀ i, (B.stage i).CompleteMarks (word i) (packets i)) ∧
+    (∀ E ∈ B.enlargements, EnlargementStable B word packets E)
 
 /-- The one residual: actual point membership and localization of the
 independently declared word, and the concrete source metadata for that
