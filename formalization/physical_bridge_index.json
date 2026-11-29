@@ -6099,5 +6099,25 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "virtual-reached-cylinder-assembly-20261128": {
+    "guide": "contributions/virtual_reached_cylinder_assembly_20261128/NOTE.md#virtual-reached-cylinder-assembly-20261128",
+    "theorems": {
+      "formalization/weighted/VirtualReachedCylinderAssembly.lean": [
+        "stage_anchor_mem",
+        "stage_forced_component",
+        "stage_projection_maps",
+        "stage_projection_injective",
+        "stage_declared_global",
+        "stage_anchored_iff_exhausted",
+        "stage_selected_projection_order_one",
+        "univalent_enlargement_restriction",
+        "stage_nested_enlargement",
+        "native_reached_decomposition"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
   }
 }
