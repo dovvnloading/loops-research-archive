@@ -7,7 +7,7 @@ Generated from the canonical `ledger.json` source lock.
 Run `python code/verify_lean_frontier_sync.py` after any ledger edit.
 
 This encodes the status *reported by the research ledger*, NOT a proof of
-the 479 mathematical statements. In particular, `.ledgerProved` is a
+the 481 mathematical statements. In particular, `.ledgerProved` is a
 documentary status and may carry open hypothesis references. Hypotheses
 are kept distinct from ordinary dependencies to prevent promotion of a
 conditional theorem to an unconditional one.
@@ -136,7 +136,7 @@ def claims : Array Claim := #[
   ⟨"KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN", .ledgerProved, [21, 33, 97], []⟩,
   ⟨"KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN", .ledgerProved, [21, 97, 98], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT", .openGoal, [99, 98], []⟩,
-  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H", .openGoal, [99, 98], []⟩,
+  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT", .openGoal, [99, 98], []⟩,
   ⟨"FINITE_MARKED_TREE_TERMINAL_PRUNING", .ledgerProved, [], []⟩,
   ⟨"KKL_STATIONARY_SELECTED_ALPHA_PREDECESSOR_CHAIN", .ledgerProved, [97], []⟩,
   ⟨"KKL_STATIONARY_SELECTED_ENDPOINT_CYCLE_AVOIDANCE", .ledgerProved, [33, 103], []⟩,
@@ -322,9 +322,6 @@ def claims : Array Claim := #[
   ⟨"PARAMETRIZED_PULLBACK_KKL_EXHAUSTION_NO_GO", .ledgerProved, [282, 283, 15], []⟩,
   ⟨"FINITE_BINDER_PROOF_USE_LEDGER_COMPILER", .ledgerProved, [148, 284], []⟩,
   ⟨"KKL_BOUNDED_VISITS_ARITHMETIC_AFTER_GROWTH", .ledgerProved, [], [85]⟩,
-  -- PR #287 referee: route dead, obligation remains open. The two exact archived
-  -- occurrence ownership obstructions are no_total_endpoint_boundary_selector and
-  -- no_label_factored_source_selector in KKLSourceOccurrenceCover.lean.
   ⟨"KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP", .openGoal, [285, 84, 15, 284], []⟩,
   ⟨"KKL_WANDERERS_THEOREM_COMPLETE_REPAIR", .openGoal, [287], []⟩,
   ⟨"KKL_LOCALIZED_WANDERERS_ROUTE_REALIZATION_CERTIFICATE", .openGoal, [287], []⟩,
@@ -410,19 +407,6 @@ def claims : Array Claim := #[
   ⟨"PURE_CORRIDOR_MACRO", .ledgerProved, [], []⟩,
   ⟨"COUNTER_STACK_SAFE_LOOP", .ledgerProved, [359], []⟩,
   ⟨"H3_SYMBOLIC_SIDE_COMPACTNESS", .ledgerProved, [307], []⟩,
-  -- PR #293 referee: route dead; obligation remains open. For any quadratic polynomial f_c
-  -- with filled Julia set K_c of empty interior, any finite sequence of compact packets
-  -- P_0,...,P_N contained in K_c with finitely many connected components, N>0, P_N=P_0 and
-  -- P_0 having at least two connected components, and any positive integer clocks m_j, if
-  -- f_c^{m_j}(P_j) is contained in P_{j+1} for every 0 ≤ j < N, then for some j an entire
-  -- connected component of (f_c^{m_j})^{-1}(P_{j+1}) is disjoint from P_j. Neither
-  -- stationary nor cyclic finite full-physical obstacle synchronization (KL canonical
-  -- localization, §9(2)) can retain the separated primitive marks and cover every pulled
-  -- obstacle component. Only that route is excluded; the selected-relative-cover obligation
-  -- remains open.
-  -- Evidence: TelescopeObstacleSynchronization.cyclic_packet_has_excess;
-  -- contributions/telescope_obstacle_synchronization_20261128/NOTE.md.
-  -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/293#issuecomment-7248820633
   ⟨"MAPPING_TELESCOPE", .openGoal, [232, 58, 57], []⟩,
   ⟨"FINITE_HORIZON_ASSEMBLY", .openGoal, [372, 233, 154, 155], []⟩,
   ⟨"H1_FINITE_HORIZON_INFLATION", .openGoal, [48, 49, 50, 51, 52, 54, 372, 55, 56, 57, 58, 373, 59, 60, 61], []⟩,
@@ -474,12 +458,6 @@ def claims : Array Claim := #[
   ⟨"VIRTUAL_CYLINDER_TARGET_ADDRESS_SELECTOR", .openGoal, [175, 223, 305, 419], []⟩,
   ⟨"VIRTUAL_WAVE_DEMAND_SCHEMA", .openGoal, [149, 150], []⟩,
   ⟨"VIRTUAL_FINITE_WORD_ROOT_PORTRAIT_AUTHORIZATION", .openGoal, [227, 222, 154, 223, 420, 421], []⟩,
-  -- Open: whole-trace cofinality exactly on singleton, finite-stage-interior footprints.
-  -- Retain ordinary/one-sided sector tracks, full impression equality and separate protection.
-  -- Merged PR #156, NOTE.md Section 5 (referee comment 7192034131): actual ambient
-  -- q=2,n=1 real 3/9 Misiurewicz all-left address has two distinct prime ends 1/3 and 2/3
-  -- with the same impression {alpha}; the universal whole-trace clause is false.
-  -- See research/independent_audits/decoration_end_cofinality_20261126/NOTE.md.
   ⟨"DIRECT_DECORATION_END_PRIME_END_COFINALITY", .openGoal, [175], []⟩,
   ⟨"VIRTUAL_END_BLOWUP_REALIZATION", .openGoal, [422, 423, 302, 235, 303], []⟩,
   ⟨"VIRTUAL_DISCONNECTED_MARKING_TRANSFER", .openGoal, [175, 223, 304, 420, 422, 423, 424], []⟩,
@@ -503,44 +481,6 @@ def claims : Array Claim := #[
   ⟨"H2_ENTROPY_DICHOTOMY", .openGoal, [377, 415, 416, 417, 442, 77, 404, 408, 68], []⟩,
   ⟨"MBTT", .openGoal, [377, 410, 412, 413, 415, 443], []⟩,
   ⟨"H3_COERCIVITY", .openGoal, [377, 444, 39, 371], []⟩,
-  -- PR #288 referee: route dead, obligation remains open. Ordinary two-step
-  -- Thurston pullback cannot descend through literal even-mark forgetting and
-  -- renormalization without extra marking data at quadratic centers of period 2m ≥ 6.
-  -- See ThurstonEvenForgetting.no_factor_on_open_marked_chart and the merged note.
-  -- PR #292 referee: route dead; obligation remains open. For every quadratic center of
-  -- exact critical period 2m ≥ 6, let sigma be ordinary local Thurston pullback in the full
-  -- marked moduli chart normalized at the critical point, critical value and infinity, and
-  -- let F(x)=(x_{2j}/x_2)_{0 ≤ j < m}. For any open neighborhood U of the center marking on
-  -- which the local branch is defined, any set S and any functions E:U→S, D:S→C^m, H:S→S
-  -- satisfying D(E(x))=F(x) on U and E(sigma^2 x)=H(E(x)) whenever x,sigma^2 x are in U,
-  -- there is an open neighborhood V contained in U of the center marking on which E is
-  -- injective on the full finite marking. The period-halving rigidity route via a genuinely
-  -- lossy deterministic augmentation preserving this normalized even-mark readout is dead,
-  -- including retention of the normalization scale alone; no other route or ledger status
-  -- is changed.
-  -- Evidence: ThurstonLosslessFactor.retained_word_recovers_full_marking;
-  -- ThurstonLosslessFactor.equal_factor_states_force_same_marking;
-  -- contributions/h4_thurston_lossless_factor_20261128/NOTE.md.
-  -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/292#issuecomment-7248550509
-  -- PR #296 referee: route dead; obligation remains open. For every integer stride r ≥ 3 and
-  -- integer m > 2^(r-1), at every quadratic center of f_c(z)=z^2+c of exact critical period
-  -- rm, let sigma be the ordinary local Thurston pullback on the full marked moduli chart
-  -- normalized at the critical point, critical value and infinity, and let
-  -- F_r(x)=(x_{rj}/x_r)_{0 ≤ j < m}. For any open neighborhood U of the center marking on
-  -- which sigma^r is defined, any set S, and any functions E:U→S, D:S→C^m, H:S→S satisfying
-  -- D(E(x))=F_r(x) on U and E(sigma^r x)=H(E(x)) whenever x,sigma^r x are in U, there exists
-  -- an open neighborhood V contained in U of the center marking on which E is injective on the
-  -- full finite marking. The higher-stride rigidity route via a genuinely locally lossy
-  -- deterministic factor of ordinary r-fold pullback preserving this normalized cyclic stride
-  -- readout is dead in that range. The stride-two case was already recorded in #292; no other
-  -- route or ledger status is changed.
-  -- Evidence: ThurstonStride.blockPoly_scaled_rigidity; ThurstonStride.stride_polynomial_identity;
-  -- ThurstonStride.stride_recovers_coefficients; ThurstonStride.stride_word_recovers_marking;
-  -- ThurstonStride.stride_factor_lossless; ThurstonStride.actual_center_cycle;
-  -- contributions/h4_thurston_stride_rigidity_20261128/NOTE.md.
-  -- The finite cover results and center normalization are Lean-checked; the local ordinary
-  -- Thurston chart identification and neighborhood shrinking are written mathematics.
-  -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/296#issuecomment-7249439868
   ⟨"H4_RIGIDITY", .openGoal, [445], []⟩,
   ⟨"CONDITIONAL_REDUCTION", .ledgerProved, [0, 39], [377, 444, 445, 446]⟩,
   ⟨"UNIVERSAL_PROTECTED_TOWER_CLOSURE", .openGoal, [377, 444, 445, 446], []⟩,
@@ -554,13 +494,15 @@ def claims : Array Claim := #[
   ⟨"KKL_STATIONARY_UNIFORM_COLLAR_EXIT_CHARGE", .openGoal, [200, 201], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT", .ledgerProved, [99, 98], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION", .ledgerProved, [457], [100, 101]⟩,
+  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT", .ledgerProved, [99, 98], []⟩,
+  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H", .ledgerProved, [459], [101]⟩,
   ⟨"KKL_STATIONARY_SELECTED_PREDECESSOR_TERMINAL_VERTEX_SATURATION", .openGoal, [102, 21, 99, 107, 109], []⟩,
   ⟨"KKL_STATIONARY_PREDECESSOR_ENDPOINT_GATE_COHERENCE", .openGoal, [99, 103, 104, 100, 101], []⟩,
   ⟨"DIRECT_DECORATION_TILE_CENTRAL_OVERLAP_REFLECTION", .openGoal, [20], []⟩,
   ⟨"DIRECT_DECORATION_DEGREE_ONE_PSEUDO_EMBEDDING", .openGoal, [20, 273, 279, 274], []⟩,
   ⟨"ESCAPE_RETURN_KL_PSEUDOPIECE_CONFORMAL_IDEAL_BOUNDARY", .openGoal, [177, 159], []⟩,
   ⟨"VIRTUAL_VERTEX_PACKAGE_SELECTOR", .openGoal, [162, 163, 161, 426, 433, 309], []⟩,
-  ⟨"VIRTUAL_SCALE_TO_PUZZLE_SELECTOR", .openGoal, [427, 433, 309, 464], []⟩,
+  ⟨"VIRTUAL_SCALE_TO_PUZZLE_SELECTOR", .openGoal, [427, 433, 309, 466], []⟩,
   ⟨"VIRTUAL_ATTACHMENT_FREE_ANCHOR", .openGoal, [438, 375, 376, 418, 146, 147], []⟩,
   ⟨"MLC", .openGoal, [0, 377, 444, 445, 446, 447], []⟩,
   ⟨"SCHLEICHER_RATIONAL_PARAMETER_RAY_LANDING", .sourceImported, [], []⟩,
@@ -592,7 +534,7 @@ def edgesPointBackward : Bool :=
     (claims[i]!).deps.all (fun d => d < i) &&
     (claims[i]!).assumptions.all (fun d => d < i))
 
-/-- The 318 documentary proved nodes have no direct *ordinary*
+/-- The 320 documentary proved nodes have no direct *ordinary*
     dependency on a node labeled open. Conditional hypotheses are
     separate, and need NOT be discharged. -/
 def ordinaryProofDependenciesClosed : Bool :=
@@ -612,12 +554,12 @@ def unblockedOpenCount : Nat :=
     c.status == .openGoal &&
       c.deps.all (fun d => (claims[d]!).status != .openGoal))).length
 
-theorem exact_ledger_size : claims.size = 479 := by decide +kernel
+theorem exact_ledger_size : claims.size = 481 := by decide +kernel
 theorem imported_count : countWith .sourceImported = 45 := by decide +kernel
-theorem documentary_proved_count : countWith .ledgerProved = 318 := by decide +kernel
+theorem documentary_proved_count : countWith .ledgerProved = 320 := by decide +kernel
 theorem open_count : countWith .openGoal = 116 := by decide +kernel
-theorem recorded_dependency_count : dependencyCount = 1042 := by decide +kernel
-theorem recorded_conditional_count : conditionalPaperProofCount = 15 := by decide +kernel
+theorem recorded_dependency_count : dependencyCount = 1045 := by decide +kernel
+theorem recorded_conditional_count : conditionalPaperProofCount = 16 := by decide +kernel
 theorem open_frontier_count : unblockedOpenCount = 21 := by decide +kernel
 theorem acyclic_including_hypotheses : edgesPointBackward = true := by decide +kernel
 theorem documentary_proved_deps_not_open :
@@ -635,8 +577,8 @@ theorem terminal_research_gates_remain_open :
      (claims[446]!).status = .openGoal) ∧
     ((claims[448]!).id = "UNIVERSAL_PROTECTED_TOWER_CLOSURE" ∧
      (claims[448]!).status = .openGoal) ∧
-    ((claims[467]!).id = "MLC" ∧
-     (claims[467]!).status = .openGoal) := by
+    ((claims[469]!).id = "MLC" ∧
+     (claims[469]!).status = .openGoal) := by
   decide +kernel
 
 /-- The conditional implication is recorded as documentary proved,

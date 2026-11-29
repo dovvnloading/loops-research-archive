@@ -1,7 +1,7 @@
 {
  "counts": {
   "imported": 45,
-  "proved": 318,
+  "proved": 320,
   "open": 116
  },
  "obligations": [
@@ -3974,13 +3974,13 @@
   {
    "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
    "status": "proved",
-   "statement": "Conditional reduction in the original native stationary Kahn/KKL setting: for H=b+2, assume the complementary class at 1<=n<H and the depth-H compatibility assertion. Together with the proved physical-root class at 1<=n<H, the disjoint-case partition (native_selection_from_complement) and depth split imply that every independently supplied depth-n proper restriction for 1<=n<=H whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^n and carries its actual-component address w_n=(L_0^1,...,L_0^n), with equality of the ordered actual connected subsets. The reduction alone is proved; the complementary class and n=H remain open. This is universal compatibility only; it does not construct the restriction, its endpoint occurrence, or its host. Those existential clauses remain in the incoming-window anchor, so no occurrence is assumed circularly.",
+   "statement": "Conditional reduction in the original native stationary Kahn/KKL setting: for H=b+2, assume the complementary classes at 1<=n<H and n=H. Together with the proved physical-root classes at those depths, the disjoint-case partitions (native_selection_from_complement and depth_H_from_complement) and depth split imply that every independently supplied depth-n proper restriction for 1<=n<=H whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^n and carries its actual-component address w_n=(L_0^1,...,L_0^n), with equality of the ordered actual connected subsets. The reduction alone is proved; the strict-prefix and terminal-depth complementary classes remain open. This is universal compatibility only; it does not construct the restriction, its endpoint occurrence, or its host. Those existential clauses remain in the incoming-window anchor, so no occurrence is assumed circularly.",
    "deps": [
     "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT"
    ],
    "evidence": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#exact-case-decomposition",
    "clauses": "",
-   "hyp": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT,KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
+   "hyp": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT,KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
   },
   {
    "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT",
@@ -4008,13 +4008,36 @@
   },
   {
    "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
-   "status": "open",
-   "statement": "In the original native stationary Kahn/KKL setting, let H=b+2 and L_0^0,...,L_0^H be the canonical Q_0-selected chain. At n=H, prove that every independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^H and carries its actual-component address w_H=(L_0^1,...,L_0^H), with equality of the ordered actual connected subsets.",
+   "status": "proved",
+   "statement": "Conditional reduction in the original native stationary Kahn/KKL setting at H=b+2: assume compatibility on the terminal-depth complementary class. Together with the proved terminal-depth physical-root class, the disjoint exhaustive partition (depth_H_from_complement) implies that for every independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary, the entire deep footprint J_0 is contained in the canonical Q_0-selected component L_0^H and the restriction carries the actual-component address w_H=(L_0^1,...,L_0^H), with each entry equal to the whole canonical connected component at the corresponding positive depth. The reduction alone is proved; the terminal-depth complementary class remains open. No restriction, endpoint occurrence, or Wave execution is constructed.",
+   "deps": [
+    "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT"
+   ],
+   "evidence": "contributions/stationary_depth_h_20261129/NOTE.md#genuine-partition-at-the-terminal-clock",
+   "clauses": "",
+   "hyp": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
+  },
+  {
+   "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT",
+   "status": "proved",
+   "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected predecessor chain and w_H=(L_0^1,...,L_0^H) its ordered actual-component address. For an independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint of that endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=H, M_0=I_H and M_H=P_H. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every such restriction at n=H with a not in J_H, J_k intersect D nonempty for every 0<=k<=H, and either T intersect D connected or J_H intersect Q_0 nonempty, the entire deep footprint J_0 is contained in the canonical Q_0-selected component L_0^H and the restriction carries the actual-component address w_H=(L_0^1,...,L_0^H), with each entry equal to the whole canonical connected component at the corresponding positive depth.",
    "deps": [
     "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
     "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
    ],
-   "evidence": "kkl_stationary_n2_selected_predecessor_endpoint.md#7-minimal-gate-sufficient-certificate-and-endpoint-coherence",
+   "evidence": "contributions/stationary_depth_h_20261129/NOTE.md#inclusive-specialization-not-a-new-general-induction",
+   "clauses": "",
+   "hyp": "none"
+  },
+  {
+   "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT",
+   "status": "open",
+   "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected predecessor chain and w_H=(L_0^1,...,L_0^H) its ordered actual-component address. For an independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint of that endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=H, M_0=I_H and M_H=P_H. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every such restriction at n=H with a in J_H, or J_k intersect D empty for some 0<=k<=H, or (T intersect D disconnected and J_H intersect Q_0 empty), prove that the entire deep footprint J_0 is contained in the canonical Q_0-selected component L_0^H and the restriction carries the actual-component address w_H=(L_0^1,...,L_0^H), with each entry equal to the whole canonical connected component at the corresponding positive depth.",
+   "deps": [
+    "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
+    "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
+   ],
+   "evidence": "contributions/stationary_depth_h_20261129/NOTE.md#genuine-partition-at-the-terminal-clock",
    "clauses": "",
    "hyp": "none"
   },
@@ -4083,7 +4106,7 @@
     "KKL_STATIONARY_SELECTED_ALPHA_PREDECESSOR_CHAIN",
     "KKL_STATIONARY_SELECTED_ENDPOINT_CYCLE_AVOIDANCE",
     "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
-    "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
+    "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
    ],
    "evidence": "kkl_stationary_n2_selected_predecessor_endpoint.md#7-minimal-gate-sufficient-certificate-and-endpoint-coherence",
    "clauses": "",
@@ -4097,7 +4120,7 @@
     "KKL_STATIONARY_MAXIMAL_ONE_SIDED_WINDOW_REDUCTION",
     "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
     "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
-    "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
+    "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT",
     "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE",
     "KKL_STATIONARY_LINE1598_TREE_DISJOINTNESS_REDUCTION"
    ],
