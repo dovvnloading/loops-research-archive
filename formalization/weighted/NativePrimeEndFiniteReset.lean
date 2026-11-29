@@ -529,5 +529,262 @@ theorem native_restricted_cofinality_and_impression (T : SectorTable N) (E : Bou
     intro x hx y hy
     exact (mem_singleton_iff.mp (hs hx)).trans (mem_singleton_iff.mp (hs hy)).symm
 
+/-! ## Explicit four-sector decoration (ambient q = 2, escape n = 2)
+
+The contribution note derives these three exact angular traces from the
+period-five tuned Chebyshev parameter, using its critical-value ray
+383/992 and the marked KL ray cuts at depths 3 and 5. No reset table
+or endpoint avoidance is an input to the explicit witness below.
+The three native trace equalities are the analytic source interface,
+not an assertion of existence of a Böttcher chart inside Lean.
+-/
+namespace FourSector
+
+def lo (j : Fin 4) : ℝ :=
+  if j.val = 0 then 1/6 else if j.val = 1 then 7/24
+  else if j.val = 2 then 2/3 else 19/24
+
+def hi (j : Fin 4) : ℝ :=
+  if j.val = 0 then 5/24 else if j.val = 1 then 1/3
+  else if j.val = 2 then 17/24 else 5/6
+
+def off (b : Bool) (j : Fin 4) : ℤ :=
+  if b then (if j.val = 0 then 3 else if j.val = 1 then 3
+    else if j.val = 2 then 0 else 2)
+  else (if j.val = 0 then 1 else if j.val = 1 then 1
+    else if j.val = 2 then 2 else 0)
+
+def par (b : Bool) (j : Fin 4) : Fin 4 :=
+  if b then (if j.val = 0 then 3 else if j.val = 1 then 3
+    else if j.val = 2 then 0 else 2)
+  else (if j.val = 0 then 1 else if j.val = 1 then 1
+    else if j.val = 2 then 2 else 0)
+
+def S (j : Fin 4) : Set NativeAngle :=
+  (fun t : ℝ => (t : NativeAngle)) '' Icc (lo j) (hi j)
+
+def root : Set NativeAngle := ⋃ j, S j
+
+def branch (b : Bool) : Set NativeAngle :=
+  ⋃ j : Fin 4, (fun t : ℝ => (t : NativeAngle)) ''
+    Icc ((lo j + (off b j : ℝ))/4) ((hi j + (off b j : ℝ))/4)
+
+private theorem lo_le_hi (j : Fin 4) : lo j ≤ hi j := by
+  fin_cases j <;> norm_num [lo,hi]
+
+private theorem arc_in_unit (j : Fin 4) {x : ℝ} (hx : x ∈ Icc (lo j) (hi j)) :
+    x ∈ Ico (0 : ℝ) (0+1) := by
+  have h1 := hx.1
+  have h2 := hx.2
+  fin_cases j <;> norm_num [lo,hi] at h1 h2 ⊢ <;>
+    exact ⟨by linarith,by linarith⟩
+
+private theorem sector_disjoint (i j : Fin 4) (hne : i ≠ j) :
+    Disjoint (S i) (S j) := by
+  apply Set.disjoint_left.mpr
+  rintro x ⟨u,hu,rfl⟩ ⟨v,hv,he⟩
+  have huv : v = u :=
+    (AddCircle.coe_eq_coe_iff_of_mem_Ico (arc_in_unit j hv) (arc_in_unit i hu)).mp he
+  subst v
+  have h1 := hu.1
+  have h2 := hu.2
+  have h3 := hv.1
+  have h4 := hv.2
+  fin_cases i <;> fin_cases j <;> norm_num [lo,hi] at h1 h2 h3 h4 hne <;> linarith
+
+/-- The two finite source footprints determine the whole finite sector
+certificate. Width, disjointness, parent labels and offsets are proved,
+rather than quantified as additional hypotheses. -/
+def table (N : NativeData) (hq : N.q = 2) (hr : N.root = root)
+    (hb : ∀ b, N.B b = branch b) : SectorTable N where
+  s := 4
+  S := S
+  l := lo
+  r := hi
+  arc := fun _ => rfl
+  width := by intro j; fin_cases j <;> norm_num [lo,hi]
+  cover := hr
+  compact := by
+    intro j
+    exact isCompact_Icc.image (AddCircle.continuous_mk' (1:ℝ))
+  nonempty := by
+    intro j
+    exact ⟨(lo j : NativeAngle),lo j,⟨le_rfl,lo_le_hi j⟩,rfl⟩
+  disjoint := sector_disjoint
+  parent := par
+  offset := off
+  liftInBranch := by
+    intro b j t ht
+    rw [hb b]
+    apply mem_iUnion.mpr
+    refine ⟨j,(t+(off b j : ℝ))/4,⟨?_,?_⟩,?_⟩
+    · linarith [ht.1]
+    · linarith [ht.2]
+    · simp [affineLift,hq,degree]
+  liftInParent := by
+    intro b j t ht
+    refine ⟨(t+(off b j : ℝ))/4,⟨?_,?_⟩,?_⟩
+    · have h := ht.1
+      cases b <;> fin_cases j <;> norm_num [lo,hi,off,par] at h ⊢ <;> linarith
+    · have h := ht.2
+      cases b <;> fin_cases j <;> norm_num [lo,hi,off,par] at h ⊢ <;> linarith
+    · simp [affineLift,hq,degree]
+
+/-- The four-letter word RLRL is a genuine synchronization, including
+the two initially distinct middle sectors. The check uses reduction of
+the finite parent maps, not the limiting footprint. -/
+theorem four_letter_reset (j : Fin 4) :
+    par true (par false (par true (par false j))) = 3 := by
+  fin_cases j <;> decide
+
+def alternating (a : ℕ) : Bool := decide (a % 2 = 0)
+
+def angle (a : ℕ) : NativeAngle :=
+  if a % 2 = 0 then ((4/5:ℝ) : NativeAngle) else ((1/5:ℝ) : NativeAngle)
+
+private theorem angle_shift (a : ℕ) : returnAngle 2 (angle a) = angle (a+1) := by
+  by_cases h : a % 2 = 0
+  · have h' : ¬ (a+1)%2 = 0 := by omega
+    simp only [angle,if_pos h,if_neg h']
+    have he : affineLift 2 3 (1/5) = ((4/5:ℝ) : NativeAngle) := by
+      norm_num [affineLift,degree]
+    rw [← he]
+    exact return_affineLift 2 3 (1/5)
+  · have h' : (a+1)%2 = 0 := by omega
+    simp only [angle,if_neg h,if_pos h']
+    have he : affineLift 2 0 (4/5) = ((1/5:ℝ) : NativeAngle) := by
+      norm_num [affineLift,degree]
+    rw [← he]
+    exact return_affineLift 2 0 (4/5)
+
+private theorem interior_arc {l r t : ℝ} (hl : l < t) (hr : t < r) :
+    (t : NativeAngle) ∈ interior ((fun x : ℝ => (x : NativeAngle)) '' Icc l r) := by
+  apply interior_maximal
+    (image_mono (show Ioo l r ⊆ Icc l r from Ioo_subset_Icc_self))
+  · exact QuotientAddGroup.isOpenMap_coe _ isOpen_Ioo
+  · exact ⟨t,⟨hl,hr⟩,rfl⟩
+
+private theorem root_angle_interior (a : ℕ) : angle a ∈ interior root := by
+  by_cases h : a % 2 = 0
+  · simp only [angle,if_pos h]
+    apply interior_mono (subset_iUnion S (3:Fin 4))
+    exact interior_arc (by norm_num [lo]) (by norm_num [hi])
+  · simp only [angle,if_neg h]
+    apply interior_mono (subset_iUnion S (0:Fin 4))
+    exact interior_arc (by norm_num [lo]) (by norm_num [hi])
+
+private theorem branch_angle_interior (a : ℕ) :
+    angle a ∈ interior (branch (alternating a)) := by
+  by_cases h : a % 2 = 0
+  · simp only [angle,alternating,if_pos h,decide_true]
+    apply interior_mono (subset_iUnion _ (0:Fin 4))
+    exact interior_arc (by norm_num [lo,off]) (by norm_num [hi,off])
+  · simp only [angle,alternating,if_neg h,decide_false]
+    apply interior_mono (subset_iUnion _ (3:Fin 4))
+    exact interior_arc (by norm_num [lo,off]) (by norm_num [hi,off])
+
+/-- Every finite stage of the explicit alternating address has the
+declared angle in its ordinary interior, independently of the
+endpoint-table criterion. -/
+theorem alternating_interior (N : NativeData) (hq : N.q = 2) (hr : N.root = root)
+    (hb : ∀ b, N.B b = branch b) (hw : ∀ a, N.ω a = alternating a) :
+    ∀ n a, angle a ∈ interior (N.A n a) := by
+  intro n
+  induction n with
+  | zero =>
+    intro a
+    change angle a ∈ interior N.root
+    rw [hr]
+    exact root_angle_interior a
+  | succ n ih =>
+    intro a
+    let U := interior (N.B (N.ω a)) ∩ returnAngle N.q ⁻¹' interior (N.A n (a+1))
+    have hU : IsOpen U := isOpen_interior.inter
+      (isOpen_interior.preimage (returnAngle_continuous N.q))
+    have hs : U ⊆ N.A (n+1) a := by
+      intro x hx
+      exact ⟨interior_subset hx.1,interior_subset hx.2⟩
+    apply interior_maximal hs hU
+    refine ⟨?_,?_⟩
+    · rw [hb,hw]
+      exact branch_angle_interior a
+    · change returnAngle N.q (angle a) ∈ interior (N.A n (a+1))
+      rw [hq,angle_shift]
+      exact ih (a+1)
+
+/-- An arbitrarily late reset is exhibited at each even address
+position. This is the nonvacuity witness at the four-sector table. -/
+theorem alternating_lateReset (N : NativeData) (hq : N.q = 2) (hr : N.root = root)
+    (hb : ∀ b, N.B b = branch b) (hw : ∀ a, N.ω a = alternating a) :
+    (table N hq hr hb).LateReset := by
+  intro M
+  refine ⟨2*M,by omega,4,3,?_⟩
+  intro j
+  have h0 : N.ω (2*M) = true := by rw [hw]; simp [alternating,Nat.mul_mod]
+  have h1 : N.ω (2*M+1) = false := by
+    rw [hw]; unfold alternating
+    exact decide_eq_false (by omega)
+  have h2 : N.ω (2*M+1+1) = true := by
+    rw [hw]; unfold alternating
+    exact decide_eq_true (by omega)
+  have h3 : N.ω (2*M+1+1+1) = false := by
+    rw [hw]; unfold alternating
+    exact decide_eq_false (by omega)
+  change par (N.ω (2*M)) (par (N.ω (2*M+1))
+    (par (N.ω (2*M+1+1)) (par (N.ω (2*M+1+1+1)) j))) = 3
+  rw [h0,h1,h2,h3]
+  exact four_letter_reset j
+
+/-- For the source-realized four-sector package, the explicit
+RLRL... address has limiting angle 4/5, ordinary whole-trace
+cofinality, and equality of full external impression and physical
+nested end. The finite certificates are constructed in this module. -/
+theorem alternating_actual_cofinality (N : NativeData) (hq : N.q = 2)
+    (hr : N.root = root) (hb : ∀ b, N.B b = branch b)
+    (hw : ∀ a, N.ω a = alternating a) :
+    let θ : NativeAngle := ((4/5:ℝ) : NativeAngle)
+    N.limit 0 = {θ} ∧
+    PrimeEndSectorFilters.Cofinal (fun n => N.A n 0) (height N.H N.q) θ ∧
+    (∀ ε > 0, ∃ n, N.Q n 0 \ filledLocus N.c ⊆
+      N.ψ '' PrimeEndSectorFilters.wedge θ ε) ∧
+    (∀ n, ∃ ε > 0, N.ψ '' PrimeEndSectorFilters.wedge θ ε ⊆
+      N.Q n 0 \ filledLocus N.c) ∧
+    PrimeEndImpressionDecomposition.fullImpression N.ψ θ = ⋂ n, N.Q n 0 := by
+  dsimp only
+  let θ := ((4/5:ℝ) : NativeAngle)
+  have hθ : angle 0 = θ := by norm_num [angle,θ]
+  have hi (n : ℕ) : θ ∈ interior (N.A n 0) := by
+    rw [← hθ]
+    exact alternating_interior N hq hr hb hw n 0
+  have hm : θ ∈ N.limit 0 := mem_iInter.mpr (fun n => interior_subset (hi n))
+  have hs := (table N hq hr hb).singleton_of_lateReset
+    (alternating_lateReset N hq hr hb hw)
+  have he : N.limit 0 = {θ} := by
+    apply Subset.antisymm
+    · intro x hx
+      exact mem_singleton_iff.mpr (hs hx hm)
+    · intro x hx
+      rw [mem_singleton_iff.mp hx]
+      exact hm
+  have hc : PrimeEndSectorFilters.Cofinal (fun n => N.A n 0) (height N.H N.q) θ := by
+    apply (PrimeEndSectorFilters.whole_trace_cofinal_iff
+      (fun n => N.A n 0) (height N.H N.q) θ
+      (fun n => N.angles_compact n 0) (N.angles_antitone 0)
+      (fun n => height_pos N.H N.q n N.hH)
+      (height_antitone N.H N.q N.hH N.qPos)
+      (height_small N.H N.q N.hH N.qPos) hm).2
+    refine ⟨he,?_⟩
+    intro n
+    exact Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp (hi n))
+  refine ⟨he,hc,?_,?_,N.cofinal_impression 0 θ hc⟩
+  · intro ε hε
+    obtain ⟨n,hn⟩ := hc.1 ε hε
+    exact ⟨n,by rw [N.physical_trace]; exact image_mono hn⟩
+  · intro n
+    obtain ⟨ε,hε,hn⟩ := hc.2 n
+    exact ⟨ε,hε,by rw [N.physical_trace]; exact image_mono hn⟩
+
+end FourSector
+
 end
 end NativePrimeEndFiniteReset
