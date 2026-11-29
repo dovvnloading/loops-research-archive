@@ -49,10 +49,9 @@ theorem proper_tail_covariance (P : Y → Z) (S : ℕ → Set Y)
     exact ⟨max a b, closure_mono (hnest (le_max_left a b)),
       closure_mono (hnest (le_max_right a b))⟩
   rw [LoopsLeastCarrier.directed_image_intersection M hM _ hc hd]
-  unfold endpointFootprint
-  congr 1
-  funext m
-  exact PrimeEndSectorFilters.image_closure_eq_compact M hM (S m) (hc m)
+  have hcl (m : ℕ) : M '' closure (S m) = closure (M '' S m) :=
+    PrimeEndSectorFilters.image_closure_eq_compact M hM (S m) (hc m)
+  simp only [endpointFootprint, hcl]
 
 /-- Genuine path tails meet the three set hypotheses. The parameter
 radii decrease to zero in the application to a supplied proper path. -/
@@ -310,10 +309,12 @@ theorem physical_root_case_selection
     · rintro _ ⟨z, hz, rfl⟩
       exact ⟨(F^[n-j]) (p ⟨z, hz⟩), ⟨⟨z, hz⟩, rfl⟩,
         (hgraph ⟨z, hEK hz⟩ _ (by omega)).symm⟩
+  have hAphysical0 : i '' A 0 = endpointFootprint (M n) S := by
+    simpa only [Nat.sub_zero] using hAphysical 0 (Nat.zero_le n)
   have hAt : A 0 ⊆ T := by
     intro x hx
     have hh : i x ∈ endpointFootprint (M n) S := by
-      rw [← Nat.sub_zero n, ← hAphysical 0 (Nat.zero_le n)]
+      rw [← hAphysical0]
       exact ⟨x, hx, rfl⟩
     obtain ⟨y, hy, he⟩ := hinner hh
     exact (hi he) ▸ hy
@@ -321,7 +322,7 @@ theorem physical_root_case_selection
   have hAavoid : a ∉ A 0 := by
     intro hx
     apply ha
-    rw [← Nat.sub_zero n, ← hAphysical 0 (Nat.zero_le n)]
+    rw [← hAphysical0]
     exact ⟨a, hx, rfl⟩
   have hAcontact (j : ℕ) (hj : j ≤ n) : (A j ∩ D).Nonempty := by
     obtain ⟨y, hy, hyD⟩ := hc (n-j) (by omega)
@@ -334,7 +335,7 @@ theorem physical_root_case_selection
     · exact Or.inl hr
     · right
       obtain ⟨y, hy, hyQ⟩ := hr
-      rw [← Nat.sub_zero n, ← hAphysical 0 (Nat.zero_le n)] at hy
+      rw [← hAphysical0] at hy
       obtain ⟨x, hx, he⟩ := hy
       obtain ⟨w, hw, he'⟩ := hyQ
       exact ⟨x, hx, (hi (he.trans he'.symm)).symm ▸ hw⟩
