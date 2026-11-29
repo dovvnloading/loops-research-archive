@@ -698,7 +698,8 @@ theorem plane_gate_injection :
       (planePi D (planeSpine D (gateLanding D g.val)),gateSide g.val)) := by
   intro g h he
   apply window_gate_signature_injective D
-  have hfst := congrArg Prod.fst he
+  have hfst : planePi D (planeSpine D (gateLanding D g.val)) =
+      planePi D (planeSpine D (gateLanding D h.val)) := congrArg Prod.fst he
   rw [planePi_commutes,planePi_commutes] at hfst
   have hq := (pi_eq_iff D _ _).1 hfst
   have hs := congrArg Prod.snd he
@@ -819,7 +820,7 @@ structure WindowExtraction (B : RootBlockInput) : Prop where
     pi D ⁻¹' {pi D x} = connectedComponentIn (inventory D) x
   inactive_no_merger : ∀ x i, x ∉ markCluster D i → pi D x ≠ pi D (markPoint D i)
   no_new_branch : ∀ t : Target D,
-    (Target D : Set ℝ) \\ {t.val} =
+    (Target D : Set ℝ) \ {t.val} =
       Ico (vertex D 0) t.val ∪ Ioc t.val (vertex D 4) ∧
     IsPreconnected (Ico (vertex D 0) t.val) ∧
     IsPreconnected (Ioc t.val (vertex D 4))
