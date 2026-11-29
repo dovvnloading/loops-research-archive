@@ -1854,6 +1854,6 @@ theorem assemble_native_source_boundary_map (audit : Section → SourceInventory
     | markings => exact hm
     | translation => exact htr
     | cloning => exact hc
-    | wanderers => exact ⟨wanderers_checked_section, wanderer_prose_total.1⟩
+    | wanderers => exact ⟨wanderers_checked_section, wanderer_prose_total.1, rfl⟩
 
 end KKLSectionBoundaryMap
