@@ -6130,7 +6130,10 @@
         "critical_ray_pair_plane_separator",
         "landed_critical_ray_singleton_separator",
         "critical_ray_successor_singleton",
-        "canonical_critical_predecessor_singleton"
+        "canonical_critical_predecessor_singleton",
+        "critical_inverse_ray_lands",
+        "critical_inverse_ray_construct",
+        "critical_ray_closed_successor"
       ]
     },
     "obligations": [
