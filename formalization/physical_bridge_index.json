@@ -6224,6 +6224,23 @@
         "elementary_inverse_parameter_bound",
         "elementary_actual_return_chart",
         "elementary_graph_sequence_limit"
+      ],
+      "formalization/weighted/H3PositiveReturnBudget.lean": [
+        "step_open_proper",
+        "perturb_open_proper",
+        "selectedComponent_onto",
+        "perturb_conj",
+        "real_inverse_exists",
+        "perturb_ofReal",
+        "realPerturb_nonneg_forward",
+        "budget_of_negative_endpoint",
+        "positive_selected_budget_for_radius",
+        "positive_selected_budget",
+        "perturb_prefix_congr",
+        "budget_prefix_congr",
+        "actual_positive_regular_budget",
+        "budget_scale",
+        "perturb_scale"
       ]
     },
     "obligations": [

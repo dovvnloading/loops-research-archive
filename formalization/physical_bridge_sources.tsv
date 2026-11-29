@@ -187,6 +187,7 @@ formalization/weighted/H3ElementaryReturnAdmissibility.lean	METADATA
 formalization/weighted/H3NormalizedOrbitBudget.lean	METADATA
 formalization/weighted/H3NormalizedReturnAtlas.lean	METADATA
 formalization/weighted/H3NormalizedReturnReconstruction.lean	METADATA
+formalization/weighted/H3PositiveReturnBudget.lean	METADATA
 formalization/weighted/H3SourceMarkedDecomposition.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
