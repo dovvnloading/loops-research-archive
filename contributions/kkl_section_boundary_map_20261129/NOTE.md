@@ -16,7 +16,7 @@ has a unique owner for every occurrence. Appendix D (Wanderers) has eight
 occurrences, fewer than the 18 Value occurrences. This packet constructs
 a direct finite typed demand table for those eight occurrences, and a
 source-audited inventory of 19 additional prose invocation anchors. It
-provides 111 binder records, 29 formal-to-actual call records, hypothesis
+provides 141 binder records, 29 formal-to-actual call records, hypothesis
 operand substitutions, and separate types for parameterized lifts and
 all-trace geometric restrictions. The Lean certificate checks exact occurrence
 identity, resolved node, per-call origin, total substitution and type matching.
@@ -74,7 +74,7 @@ are in `wanderers_source_table.json`. The same finite table is embedded in
 the same external definition can occur at distinct sites with different
 actual substitutions. No D/W/T display row is assigned or used.
 
-The critical distinctions in the table are: original source and target,
+The internal D.3 use is checked against the declared D.3 signature, and the D.2 reuse is checked against the full D.1 signature after the carrier substitution X→Z and X-complement→Z-complement, not against a hand-picked shorter list of hypotheses. The critical distinctions in the table are: original source and target,
 their compact-family complements, per-path base-cut surfaces and the
 Galois refinement; original/trimmed/retained foliations; route classes
 versus terminal segments and little rectangles; selected compact
@@ -88,7 +88,7 @@ archipelago boundary regularity, not merely arbitrary compact
 connected sets. The four-buffer argument uses KL09's separation
 hypotheses, and the printed D.3 proof is omitted. These are demands,
 not assumptions of this finite theorem. The Galois step records
-the printed undefined F-hat as a repair reading (candidate F),
+the printed undefined F-hat as its own typed notation-repair binder (candidate F),
 not an established identification. The additive error constant and
 width scaling/degree division are explicit required steps. These
 analytic repairs remain separate from checking a finite signature

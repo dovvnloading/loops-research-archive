@@ -100,7 +100,7 @@ sigs = index(T["sigs"], "key")
 calls = index(T["calls"], "key")
 atoms = index(T["atomicRows"], "id")
 prose = index(T["proseRows"], "origin")
-assert len(terms) == 111 and len(calls) == 29 and len(prose) == 19
+assert len(terms) == 141 and len(calls) == 29 and len(prose) == 19
 assert list(atoms) == [o["id"] for o, _ in wanderers]
 expected_keys = {
     (2344,84): ["qa_context"],
@@ -135,6 +135,10 @@ for c in calls.values():
     assert [terms[k]["ty"] for k in c["actual"]] == [f["ty"] for f in s["formal"]]
     assert all(0 <= i < len(s["formal"]) for h in s["hyps"] for i in h["inds"])
     assert c["hypActual"] == [[c["actual"][i] for i in h["inds"]] for h in s["hyps"]]
+for key, reference in [("work_backwards","work_backwards_statement"),("galois_case_reuse","theorem_statement")]:
+    ss, tt = sigs[key], sigs[reference]
+    assert ss["hyps"] == tt["hyps"]
+    assert [f["name"] for f in ss["formal"]] == [f["name"] for f in tt["formal"]]
 assert terms["lift"]["ty"] == "(.parameterizedLift .z .x)"
 assert terms["restriction"]["ty"] == "(.geometricRestriction .z .x)"
 

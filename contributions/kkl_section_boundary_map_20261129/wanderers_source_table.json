@@ -238,7 +238,7 @@
       "id": "Q12",
       "ty": "(.rectangle .xc)",
       "loc": "D.3",
-      "expr": "little rectangle Q_k(C1,C2) between the corresponding terminal segments with their common roof"
+      "expr": "little rectangle Q_k(C1,C2) with common compatible base and roof"
     },
     {
       "id": "Ft",
@@ -484,7 +484,7 @@
       "id": "rhoX",
       "ty": "(.metric .xc)",
       "loc": "D.1 Galois proof",
-      "expr": "g0-pullback metric restricted to relevant little rectangles"
+      "expr": "restriction of rhoAll to the retained rectangle support"
     },
     {
       "id": "rhoLength",
@@ -502,7 +502,7 @@
       "id": "mult",
       "ty": ".nat",
       "loc": "D.1 Galois proof",
-      "expr": "pointwise sheet multiplicity on rectUnion"
+      "expr": "pointwise selected-sheet multiplicity of g0 over targetPoint on rectSupport"
     },
     {
       "id": "areaX",
@@ -574,19 +574,19 @@
       "id": "Fz",
       "ty": "(.foliation .z)",
       "loc": "D.1 non-Galois proof",
-      "expr": "candidate lift of F; printed h⁻¹ F-hat uses undeclared F-hat"
+      "expr": "candidate parameterized leaf lift of FhatPrinted; its identification with lift of F requires notation repair"
     },
     {
       "id": "lift",
       "ty": "(.parameterizedLift .z .x)",
       "loc": "D.1 non-Galois proof ∀ γ in F",
-      "expr": "parameterized fiber product {(t,z):h(z)=γ(t)} with its leaf lifts"
+      "expr": "for every liftLeaf, fiber product {(t,z):h(z)=liftLeaf(t)}; parameterized leaf lifts"
     },
     {
       "id": "restriction",
       "ty": "(.geometricRestriction .z .x)",
       "loc": "D.1 non-Galois proof ∀ γ in F",
-      "expr": "all proper oriented paths on Z whose traces lie in h⁻¹(trace γ), not identified with parameterized fiber product"
+      "expr": "for every liftLeaf, all proper oriented paths in Z with traces contained in h⁻¹(trace liftLeaf), not identified with parameterized fiber product"
     },
     {
       "id": "dz",
@@ -604,7 +604,7 @@
       "id": "constZ",
       "ty": ".scalar",
       "loc": "D.1 non-Galois proof",
-      "expr": "C(|χ(Y)|,|B|,D!)"
+      "expr": "C(|χ(Y)|,|B|,D!) with adjusted degree budget for Galois estimate"
     },
     {
       "id": "boundZ",
@@ -665,6 +665,186 @@
       "ty": ".scalar",
       "loc": "D.1 Galois proof",
       "expr": "width norm of Fret"
+    },
+    {
+      "id": "unionB",
+      "ty": "(.pointSet .y)",
+      "loc": "D.1",
+      "expr": "union of the target compact family B"
+    },
+    {
+      "id": "criticalValues",
+      "ty": "(.pointSet .y)",
+      "loc": "D.1",
+      "expr": "critical-value locus of g"
+    },
+    {
+      "id": "preB",
+      "ty": "(.pointSet .x)",
+      "loc": "D.1",
+      "expr": "g⁻¹(union B)"
+    },
+    {
+      "id": "unionA",
+      "ty": "(.pointSet .x)",
+      "loc": "D.1",
+      "expr": "union of components A, equal to preB"
+    },
+    {
+      "id": "unionAh",
+      "ty": "(.pointSet .x)",
+      "loc": "D.1",
+      "expr": "selected source compact union"
+    },
+    {
+      "id": "selectedMap",
+      "ty": "(.restrictedMap .x .y)",
+      "loc": "D.1",
+      "expr": "g restricted from unionAh to unionB"
+    },
+    {
+      "id": "visits",
+      "ty": ".nat",
+      "loc": "D.1 ∀ leaf",
+      "expr": "number of distinct intermediate components of A visited by leaf"
+    },
+    {
+      "id": "wadNorm",
+      "ty": ".scalar",
+      "loc": "D.2",
+      "expr": "norm of horizontal plus vertical canonical WAD"
+    },
+    {
+      "id": "WcanAll",
+      "ty": "(.wad .yc)",
+      "loc": "D.1 Galois proof",
+      "expr": "canonical WAD without h+v qualifier in area estimate"
+    },
+    {
+      "id": "wadAllNorm",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "norm of WcanAll"
+    },
+    {
+      "id": "deck",
+      "ty": "(.deckGroup .x .y)",
+      "loc": "D.1 Galois proof",
+      "expr": "Deck(X/Y) for g"
+    },
+    {
+      "id": "bufferWidth",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "prescribed side-buffer width 4"
+    },
+    {
+      "id": "FtQ",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof ∀ q",
+      "expr": "retained route fiber q"
+    },
+    {
+      "id": "rhoAll",
+      "ty": "(.metric .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "pullback of target canonical metric to untruncated little rectangles"
+    },
+    {
+      "id": "rectSupport",
+      "ty": "(.pointSet .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "union of retained little rectangles as point set"
+    },
+    {
+      "id": "targetPoint",
+      "ty": "(.point .yc)",
+      "loc": "D.1 Galois proof ∀ target point",
+      "expr": "point at which selected-sheet multiplicity is counted"
+    },
+    {
+      "id": "relation",
+      "ty": "(.routeRelation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "deck-related route equivalence on attained routes"
+    },
+    {
+      "id": "FhatPrinted",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 non-Galois proof repair reading",
+      "expr": "undefined printed F-hat; candidate substitution F, equality is an explicit notation-repair demand"
+    },
+    {
+      "id": "liftLeaf",
+      "ty": "(.path .x)",
+      "loc": "D.1 non-Galois proof ∀ leaf",
+      "expr": "arbitrary leaf of printed F-hat, subject to notation repair"
+    },
+    {
+      "id": "unionAz",
+      "ty": "(.pointSet .z)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "union of refined compact component family Az"
+    },
+    {
+      "id": "unionAhz",
+      "ty": "(.pointSet .z)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "union of selected refined compact family"
+    },
+    {
+      "id": "selectedMapZ",
+      "ty": "(.restrictedMap .z .y)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "gz restricted from unionAhz to unionB"
+    },
+    {
+      "id": "leafZ",
+      "ty": "(.path .z)",
+      "loc": "D.1 Galois reuse ∀ leaf",
+      "expr": "arbitrary oriented leaf of lifted foliation Fz"
+    },
+    {
+      "id": "startZ",
+      "ty": "(.compact .z)",
+      "loc": "D.1 Galois reuse ∀ leaf",
+      "expr": "initial selected component of leafZ"
+    },
+    {
+      "id": "finishZ",
+      "ty": "(.compact .z)",
+      "loc": "D.1 Galois reuse ∀ leaf",
+      "expr": "terminal component of leafZ"
+    },
+    {
+      "id": "visitsZ",
+      "ty": ".nat",
+      "loc": "D.1 Galois reuse ∀ leaf",
+      "expr": "number of distinct intermediate refined compacts visited by leafZ"
+    },
+    {
+      "id": "preBz",
+      "ty": "(.pointSet .z)",
+      "loc": "D.1 Galois reuse",
+      "expr": "gz⁻¹(union B)"
+    },
+    {
+      "id": "criticalValuesZ",
+      "ty": "(.pointSet .y)",
+      "loc": "D.1 Galois reuse",
+      "expr": "critical-value locus of gz"
+    },
+    {
+      "id": "Zc",
+      "ty": "(.surface .zc)",
+      "loc": "D.1 Galois reuse",
+      "expr": "Z minus union Az"
+    },
+    {
+      "id": "gz0",
+      "ty": "(.map .zc .yc)",
+      "loc": "D.1 Galois reuse",
+      "expr": "gz restricted to complementary surfaces"
     }
   ],
   "sigs": [
@@ -927,6 +1107,18 @@
         {
           "name": "leaf4",
           "ty": "(.path .x)"
+        },
+        {
+          "name": "bufferWidth",
+          "ty": ".scalar"
+        },
+        {
+          "name": "deck",
+          "ty": "(.deckGroup .x .y)"
+        },
+        {
+          "name": "sigma",
+          "ty": "(.map .x .x)"
         }
       ],
       "hyps": [
@@ -953,6 +1145,15 @@
             7,
             8,
             9
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "bufferWidth=4; sigma∈Deck(X/Y); KL09 harmonic rectangle threshold and exact four-width choice are separate",
+          "inds": [
+            10,
+            11,
+            12
           ],
           "status": "demand"
         }
@@ -1168,13 +1369,85 @@
           "ty": "(.wad .yc)"
         },
         {
-          "name": "error",
+          "name": "chi",
+          "ty": ".integer"
+        },
+        {
+          "name": "card",
+          "ty": ".nat"
+        },
+        {
+          "name": "C",
+          "ty": ".scalar"
+        },
+        {
+          "name": "width",
+          "ty": ".scalar"
+        },
+        {
+          "name": "bound",
+          "ty": ".scalar"
+        },
+        {
+          "name": "unionB",
+          "ty": "(.pointSet .y)"
+        },
+        {
+          "name": "criticalValues",
+          "ty": "(.pointSet .y)"
+        },
+        {
+          "name": "preB",
+          "ty": "(.pointSet .z)"
+        },
+        {
+          "name": "unionA",
+          "ty": "(.pointSet .z)"
+        },
+        {
+          "name": "unionAhat",
+          "ty": "(.pointSet .z)"
+        },
+        {
+          "name": "gSelected",
+          "ty": "(.restrictedMap .z .y)"
+        },
+        {
+          "name": "leaf",
+          "ty": "(.path .z)"
+        },
+        {
+          "name": "start",
+          "ty": "(.compact .z)"
+        },
+        {
+          "name": "end",
+          "ty": "(.compact .z)"
+        },
+        {
+          "name": "visits",
+          "ty": ".nat"
+        },
+        {
+          "name": "Xc",
+          "ty": "(.surface .zc)"
+        },
+        {
+          "name": "Yc",
+          "ty": "(.surface .yc)"
+        },
+        {
+          "name": "g0",
+          "ty": "(.map .zc .yc)"
+        },
+        {
+          "name": "wadNorm",
           "ty": ".scalar"
         }
       ],
       "hyps": [
         {
-          "formula": "proper holomorphic degree-D map; finite disjoint connected compact B contains critical values",
+          "formula": "g proper holomorphic degree D, B finite disjoint compact connected contains all critical values",
           "inds": [
             0,
             1,
@@ -1182,10 +1455,10 @@
             3,
             4
           ],
-          "status": "demand"
+          "status": "source hypothesis"
         },
         {
-          "formula": "A=components(g⁻¹(union B)); Ahat⊂A; g at most d-to-1 on union Ahat",
+          "formula": "A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d",
           "inds": [
             2,
             4,
@@ -1193,31 +1466,122 @@
             6,
             7
           ],
-          "status": "demand"
+          "status": "source hypothesis"
         },
         {
-          "formula": "n positive; oriented partial foliation; every leaf starts on Ahat, ends on A, visits ≥n−1 intermediate A components, does not cross its start",
+          "formula": "F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)",
           "inds": [
             5,
             6,
             8,
             9
           ],
+          "status": "source hypothesis"
+        },
+        {
+          "formula": "n>0; finite topology for finite error",
+          "inds": [
+            8,
+            11,
+            12
+          ],
+          "status": "implicit domain requirement"
+        },
+        {
+          "formula": "criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB",
+          "inds": [
+            2,
+            4,
+            16,
+            17,
+            18,
+            5,
+            19
+          ],
           "status": "demand"
         },
         {
-          "formula": "target canonical WAD and finite topology error with indicated degree bound",
+          "formula": "Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point",
           "inds": [
+            2,
+            6,
+            5,
+            20,
+            16,
+            21,
+            7
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, its initial end is in start∈Ahat",
+          "inds": [
+            9,
+            22,
+            23,
+            6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, its terminal end is in end∈A",
+          "inds": [
+            9,
+            22,
+            24,
+            5
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A",
+          "inds": [
+            9,
+            22,
+            5,
+            25,
+            8
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, it does not cross through start",
+          "inds": [
+            9,
+            22,
+            23
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering",
+          "inds": [
+            0,
             1,
-            3,
-            4,
+            26,
+            27,
+            19,
+            16,
+            2,
+            28
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C",
+          "inds": [
+            27,
             10,
-            11
+            29,
+            7,
+            8,
+            13,
+            15
           ],
           "status": "demand"
         }
       ],
-      "conclusion": "D.2 for Galois case with d'=d·degree(h); replace error degree Dz by D! with uniform/monotone choice"
+      "conclusion": "D.2 exactly with the D.1 signature instantiated at Z, gz, Dz, Az, Ahz, dz, Fz; adjust the topology/degree budget in divide"
     },
     {
       "key": "theorem_statement",
@@ -1286,6 +1650,62 @@
         {
           "name": "bound",
           "ty": ".scalar"
+        },
+        {
+          "name": "unionB",
+          "ty": "(.pointSet .y)"
+        },
+        {
+          "name": "criticalValues",
+          "ty": "(.pointSet .y)"
+        },
+        {
+          "name": "preB",
+          "ty": "(.pointSet .x)"
+        },
+        {
+          "name": "unionA",
+          "ty": "(.pointSet .x)"
+        },
+        {
+          "name": "unionAhat",
+          "ty": "(.pointSet .x)"
+        },
+        {
+          "name": "gSelected",
+          "ty": "(.restrictedMap .x .y)"
+        },
+        {
+          "name": "leaf",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "start",
+          "ty": "(.compact .x)"
+        },
+        {
+          "name": "end",
+          "ty": "(.compact .x)"
+        },
+        {
+          "name": "visits",
+          "ty": ".nat"
+        },
+        {
+          "name": "Xc",
+          "ty": "(.surface .xc)"
+        },
+        {
+          "name": "Yc",
+          "ty": "(.surface .yc)"
+        },
+        {
+          "name": "g0",
+          "ty": "(.map .xc .yc)"
+        },
+        {
+          "name": "wadNorm",
+          "ty": ".scalar"
         }
       ],
       "hyps": [
@@ -1329,6 +1749,99 @@
             12
           ],
           "status": "implicit domain requirement"
+        },
+        {
+          "formula": "criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB",
+          "inds": [
+            2,
+            4,
+            16,
+            17,
+            18,
+            5,
+            19
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point",
+          "inds": [
+            2,
+            6,
+            5,
+            20,
+            16,
+            21,
+            7
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, its initial end is in start∈Ahat",
+          "inds": [
+            9,
+            22,
+            23,
+            6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, its terminal end is in end∈A",
+          "inds": [
+            9,
+            22,
+            24,
+            5
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A",
+          "inds": [
+            9,
+            22,
+            5,
+            25,
+            8
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "for every oriented leaf of F, it does not cross through start",
+          "inds": [
+            9,
+            22,
+            23
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering",
+          "inds": [
+            0,
+            1,
+            26,
+            27,
+            19,
+            16,
+            2,
+            28
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C",
+          "inds": [
+            27,
+            10,
+            29,
+            7,
+            8,
+            13,
+            15
+          ],
+          "status": "demand"
         }
       ],
       "conclusion": "width(F) ≤ boundD; statement, not established analytic truth"
@@ -1364,6 +1877,10 @@
         {
           "name": "n",
           "ty": ".nat"
+        },
+        {
+          "name": "visits",
+          "ty": ".nat"
         }
       ],
       "hyps": [
@@ -1379,6 +1896,15 @@
             6
           ],
           "status": "source hypothesis"
+        },
+        {
+          "formula": "the number visits counts distinct intermediate components of A",
+          "inds": [
+            1,
+            3,
+            7
+          ],
+          "status": "demand"
         }
       ],
       "conclusion": "oriented leaf/endpoint/visit binders; distinction between visits and distinct first entries is retained"
@@ -1724,6 +2250,14 @@
         {
           "name": "C",
           "ty": ".scalar"
+        },
+        {
+          "name": "bufferWidth",
+          "ty": ".scalar"
+        },
+        {
+          "name": "Fret",
+          "ty": "(.foliation .x)"
         }
       ],
       "hyps": [
@@ -1743,6 +2277,15 @@
             4,
             5,
             6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "bufferWidth=4; Fret is the union of all surviving route fibers",
+          "inds": [
+            7,
+            8,
+            3
           ],
           "status": "demand"
         }
@@ -1796,6 +2339,14 @@
         {
           "name": "class2",
           "ty": "(.pathClass .xc)"
+        },
+        {
+          "name": "deck",
+          "ty": "(.deckGroup .x .y)"
+        },
+        {
+          "name": "Xc",
+          "ty": "(.surface .xc)"
         }
       ],
       "hyps": [
@@ -1825,6 +2376,17 @@
             1,
             3,
             5
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "sigma is in Deck(X/Y); the oriented homotopy classes are in Xc",
+          "inds": [
+            11,
+            1,
+            12,
+            9,
+            10
           ],
           "status": "demand"
         }
@@ -1979,6 +2541,22 @@
         {
           "name": "length",
           "ty": ".scalar"
+        },
+        {
+          "name": "rhoAll",
+          "ty": "(.metric .xc)"
+        },
+        {
+          "name": "support",
+          "ty": "(.pointSet .xc)"
+        },
+        {
+          "name": "Fret",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "Qoriginal",
+          "ty": "(.rectangle .xc)"
         }
       ],
       "hyps": [
@@ -2000,6 +2578,19 @@
             3,
             4,
             5
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "rhoAll is the canonical metric pulled back to the printed untruncated Q; rhoX is its restriction to retained support, and lengths are taken on Fret",
+          "inds": [
+            0,
+            1,
+            6,
+            9,
+            2,
+            7,
+            8
           ],
           "status": "demand"
         }
@@ -2087,6 +2678,26 @@
         {
           "name": "m",
           "ty": ".nat"
+        },
+        {
+          "name": "relation",
+          "ty": "(.routeRelation .x)"
+        },
+        {
+          "name": "deck",
+          "ty": "(.deckGroup .x .y)"
+        },
+        {
+          "name": "point",
+          "ty": "(.point .yc)"
+        },
+        {
+          "name": "support",
+          "ty": "(.pointSet .xc)"
+        },
+        {
+          "name": "selectedMap",
+          "ty": "(.restrictedMap .x .y)"
         }
       ],
       "hyps": [
@@ -2108,6 +2719,20 @@
             2,
             5,
             6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "relation is deck-related equivalence of attained oriented routes; the sheet count at point uses support and the bound on selectedMap",
+          "inds": [
+            7,
+            8,
+            3,
+            4,
+            9,
+            10,
+            11,
+            2
           ],
           "status": "demand"
         }
@@ -2145,6 +2770,22 @@
         {
           "name": "d",
           "ty": ".nat"
+        },
+        {
+          "name": "WcanAll",
+          "ty": "(.wad .yc)"
+        },
+        {
+          "name": "wadAllNorm",
+          "ty": ".scalar"
+        },
+        {
+          "name": "wadNorm",
+          "ty": ".scalar"
+        },
+        {
+          "name": "support",
+          "ty": "(.pointSet .xc)"
         }
       ],
       "hyps": [
@@ -2157,6 +2798,24 @@
             3,
             4,
             6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "printed area estimate uses norm WcanAll; comparison with norm Wcan^{h+v} is a demand, not an implicit identification",
+          "inds": [
+            7,
+            8,
+            3,
+            9
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "rhoX is restricted to support",
+          "inds": [
+            2,
+            10
           ],
           "status": "demand"
         }
@@ -2297,6 +2956,26 @@
         {
           "name": "Ahz",
           "ty": "(.compactFamily .z)"
+        },
+        {
+          "name": "unionB",
+          "ty": "(.pointSet .y)"
+        },
+        {
+          "name": "unionAz",
+          "ty": "(.pointSet .z)"
+        },
+        {
+          "name": "unionAhz",
+          "ty": "(.pointSet .z)"
+        },
+        {
+          "name": "preBz",
+          "ty": "(.pointSet .z)"
+        },
+        {
+          "name": "criticalValuesZ",
+          "ty": "(.pointSet .y)"
         }
       ],
       "hyps": [
@@ -2311,6 +2990,20 @@
             5,
             6,
             7
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "criticalValuesZ⊂unionB; preBz=gz⁻¹(unionB); Az are its components; unionAz and unionAhz are the actual source unions",
+          "inds": [
+            12,
+            8,
+            2,
+            11,
+            6,
+            7,
+            9,
+            10
           ],
           "status": "demand"
         }
@@ -2352,6 +3045,14 @@
         {
           "name": "n",
           "ty": ".nat"
+        },
+        {
+          "name": "FhatPrinted",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "leaf",
+          "ty": "(.path .x)"
         }
       ],
       "hyps": [
@@ -2383,6 +3084,15 @@
             7
           ],
           "status": "demand"
+        },
+        {
+          "formula": "FhatPrinted is undefined in the source; candidate FhatPrinted=F, and the universal leaf is in FhatPrinted",
+          "inds": [
+            8,
+            1,
+            9
+          ],
+          "status": "repair reading"
         }
       ],
       "conclusion": "candidate lifted Fz; all-trace restriction is separate intensional binder"
@@ -2438,6 +3148,26 @@
         {
           "name": "wz",
           "ty": ".scalar"
+        },
+        {
+          "name": "selectedMap",
+          "ty": "(.restrictedMap .x .y)"
+        },
+        {
+          "name": "selectedMapZ",
+          "ty": "(.restrictedMap .z .y)"
+        },
+        {
+          "name": "unionAh",
+          "ty": "(.pointSet .x)"
+        },
+        {
+          "name": "unionAhz",
+          "ty": "(.pointSet .z)"
+        },
+        {
+          "name": "unionB",
+          "ty": "(.pointSet .y)"
         }
       ],
       "hyps": [
@@ -2464,6 +3194,19 @@
             9,
             10,
             11
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "source and refined restricted maps are on the compact unions (not maps between families), with common target unionB",
+          "inds": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            4,
+            5
           ],
           "status": "demand"
         }
@@ -2525,6 +3268,18 @@
         {
           "name": "bound",
           "ty": ".scalar"
+        },
+        {
+          "name": "wadNorm",
+          "ty": ".scalar"
+        },
+        {
+          "name": "chi",
+          "ty": ".integer"
+        },
+        {
+          "name": "card",
+          "ty": ".nat"
         }
       ],
       "hyps": [
@@ -2550,6 +3305,23 @@
             8,
             9,
             10
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "boundZ=2*dz/n*wadNorm+errorZ; bound=2*d/n*wadNorm+error; error depends only on |chi|, card, D",
+          "inds": [
+            11,
+            12,
+            5,
+            4,
+            3,
+            13,
+            9,
+            10,
+            14,
+            15,
+            6
           ],
           "status": "demand"
         }
@@ -2691,7 +3463,10 @@
         "l1",
         "l2",
         "l3",
-        "l4"
+        "l4",
+        "bufferWidth",
+        "deck",
+        "sigma"
       ],
       "hypActual": [
         [
@@ -2711,6 +3486,11 @@
           "l2",
           "l3",
           "l4"
+        ],
+        [
+          "bufferWidth",
+          "deck",
+          "sigma"
         ]
       ]
     },
@@ -2805,7 +3585,25 @@
         "n",
         "Fz",
         "Wcan",
-        "constZ"
+        "chiY",
+        "numB",
+        "constZ",
+        "widthFz",
+        "boundZ",
+        "unionB",
+        "criticalValuesZ",
+        "preBz",
+        "unionAz",
+        "unionAhz",
+        "selectedMapZ",
+        "leafZ",
+        "startZ",
+        "finishZ",
+        "visitsZ",
+        "Zc",
+        "Yc",
+        "gz0",
+        "wadNorm"
       ],
       "hypActual": [
         [
@@ -2829,11 +3627,70 @@
           "Fz"
         ],
         [
-          "Y",
-          "Dz",
+          "n",
+          "chiY",
+          "numB"
+        ],
+        [
+          "gz",
           "B",
+          "unionB",
+          "criticalValuesZ",
+          "preBz",
+          "Az",
+          "unionAz"
+        ],
+        [
+          "gz",
+          "Ahz",
+          "Az",
+          "unionAhz",
+          "unionB",
+          "selectedMapZ",
+          "dz"
+        ],
+        [
+          "Fz",
+          "leafZ",
+          "startZ",
+          "Ahz"
+        ],
+        [
+          "Fz",
+          "leafZ",
+          "finishZ",
+          "Az"
+        ],
+        [
+          "Fz",
+          "leafZ",
+          "Az",
+          "visitsZ",
+          "n"
+        ],
+        [
+          "Fz",
+          "leafZ",
+          "startZ"
+        ],
+        [
+          "Z",
+          "Y",
+          "Zc",
+          "Yc",
+          "unionAz",
+          "unionB",
+          "gz",
+          "gz0"
+        ],
+        [
+          "Yc",
           "Wcan",
-          "constZ"
+          "wadNorm",
+          "dz",
+          "n",
+          "constZ",
+          "boundZ"
         ]
       ]
     },
@@ -2857,7 +3714,21 @@
         "numB",
         "constD",
         "widthF",
-        "boundD"
+        "boundD",
+        "unionB",
+        "criticalValues",
+        "preB",
+        "unionA",
+        "unionAh",
+        "selectedMap",
+        "leaf",
+        "start",
+        "finish",
+        "visits",
+        "Xc",
+        "Yc",
+        "g0",
+        "wadNorm"
       ],
       "hypActual": [
         [
@@ -2884,6 +3755,67 @@
           "n",
           "chiY",
           "numB"
+        ],
+        [
+          "g",
+          "B",
+          "unionB",
+          "criticalValues",
+          "preB",
+          "A",
+          "unionA"
+        ],
+        [
+          "g",
+          "Ah",
+          "A",
+          "unionAh",
+          "unionB",
+          "selectedMap",
+          "d"
+        ],
+        [
+          "F",
+          "leaf",
+          "start",
+          "Ah"
+        ],
+        [
+          "F",
+          "leaf",
+          "finish",
+          "A"
+        ],
+        [
+          "F",
+          "leaf",
+          "A",
+          "visits",
+          "n"
+        ],
+        [
+          "F",
+          "leaf",
+          "start"
+        ],
+        [
+          "X",
+          "Y",
+          "Xc",
+          "Yc",
+          "unionA",
+          "unionB",
+          "g",
+          "g0"
+        ],
+        [
+          "Yc",
+          "Wcan",
+          "wadNorm",
+          "d",
+          "n",
+          "constD",
+          "boundD"
         ]
       ]
     },
@@ -2898,7 +3830,8 @@
         "A",
         "start",
         "finish",
-        "n"
+        "n",
+        "visits"
       ],
       "hypActual": [
         [
@@ -2909,6 +3842,11 @@
           "start",
           "finish",
           "n"
+        ],
+        [
+          "leaf",
+          "A",
+          "visits"
         ]
       ]
     },
@@ -3073,7 +4011,9 @@
         "FtP",
         "numRoutes",
         "loss",
-        "constD"
+        "constD",
+        "bufferWidth",
+        "Fret"
       ],
       "hypActual": [
         [
@@ -3086,6 +4026,11 @@
           "numRoutes",
           "loss",
           "constD"
+        ],
+        [
+          "bufferWidth",
+          "Fret",
+          "FtP"
         ]
       ]
     },
@@ -3104,7 +4049,9 @@
         "Qq",
         "sigmaQp",
         "classSigma",
-        "classQ"
+        "classQ",
+        "deck",
+        "Xc"
       ],
       "hypActual": [
         [
@@ -3123,6 +4070,13 @@
           "sigma",
           "p",
           "sigmaP"
+        ],
+        [
+          "deck",
+          "sigma",
+          "Xc",
+          "classSigma",
+          "classQ"
         ]
       ]
     },
@@ -3196,7 +4150,11 @@
         "rhoX",
         "QtP",
         "n",
-        "rhoLength"
+        "rhoLength",
+        "rhoAll",
+        "rectSupport",
+        "Fret",
+        "Qp"
       ],
       "hypActual": [
         [
@@ -3211,6 +4169,15 @@
           "QtP",
           "n",
           "rhoLength"
+        ],
+        [
+          "g0",
+          "rhoY",
+          "rhoAll",
+          "Qp",
+          "rhoX",
+          "rectSupport",
+          "Fret"
         ]
       ]
     },
@@ -3250,7 +4217,12 @@
         "p",
         "q",
         "rectUnion",
-        "mult"
+        "mult",
+        "relation",
+        "deck",
+        "targetPoint",
+        "rectSupport",
+        "selectedMap"
       ],
       "hypActual": [
         [
@@ -3265,6 +4237,16 @@
           "d",
           "rectUnion",
           "mult"
+        ],
+        [
+          "relation",
+          "deck",
+          "p",
+          "q",
+          "targetPoint",
+          "rectSupport",
+          "selectedMap",
+          "d"
         ]
       ]
     },
@@ -3279,7 +4261,11 @@
         "Wcan",
         "mult",
         "areaX",
-        "d"
+        "d",
+        "WcanAll",
+        "wadAllNorm",
+        "wadNorm",
+        "rectSupport"
       ],
       "hypActual": [
         [
@@ -3289,6 +4275,16 @@
           "Wcan",
           "mult",
           "d"
+        ],
+        [
+          "WcanAll",
+          "wadAllNorm",
+          "Wcan",
+          "wadNorm"
+        ],
+        [
+          "rhoX",
+          "rectSupport"
         ]
       ]
     },
@@ -3349,7 +4345,12 @@
         "A",
         "Ah",
         "Az",
-        "Ahz"
+        "Ahz",
+        "unionB",
+        "unionAz",
+        "unionAhz",
+        "preBz",
+        "criticalValuesZ"
       ],
       "hypActual": [
         [
@@ -3361,6 +4362,16 @@
           "Ah",
           "Az",
           "Ahz"
+        ],
+        [
+          "criticalValuesZ",
+          "unionB",
+          "gz",
+          "preBz",
+          "Az",
+          "Ahz",
+          "unionAz",
+          "unionAhz"
         ]
       ]
     },
@@ -3376,7 +4387,9 @@
         "restriction",
         "Az",
         "Ahz",
-        "n"
+        "n",
+        "FhatPrinted",
+        "liftLeaf"
       ],
       "hypActual": [
         [
@@ -3395,6 +4408,11 @@
           "Az",
           "Ahz",
           "n"
+        ],
+        [
+          "FhatPrinted",
+          "F",
+          "liftLeaf"
         ]
       ]
     },
@@ -3414,7 +4432,12 @@
         "F",
         "Fz",
         "widthF",
-        "widthFz"
+        "widthFz",
+        "selectedMap",
+        "selectedMapZ",
+        "unionAh",
+        "unionAhz",
+        "unionB"
       ],
       "hypActual": [
         [
@@ -3434,6 +4457,15 @@
           "Fz",
           "widthF",
           "widthFz"
+        ],
+        [
+          "selectedMap",
+          "selectedMapZ",
+          "unionAh",
+          "unionAhz",
+          "unionB",
+          "d",
+          "dz"
         ]
       ]
     },
@@ -3454,7 +4486,10 @@
         "constZ",
         "constD",
         "boundZ",
-        "boundD"
+        "boundD",
+        "wadNorm",
+        "chiY",
+        "numB"
       ],
       "hypActual": [
         [
@@ -3473,6 +4508,19 @@
           "factD",
           "constZ",
           "constD"
+        ],
+        [
+          "boundZ",
+          "boundD",
+          "dz",
+          "d",
+          "n",
+          "wadNorm",
+          "constZ",
+          "constD",
+          "chiY",
+          "numB",
+          "D"
         ]
       ]
     }
