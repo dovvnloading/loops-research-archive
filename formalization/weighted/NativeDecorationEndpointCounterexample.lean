@@ -2,7 +2,45 @@ import DecorationCriticalCycle
 import Mathlib.Analysis.Normed.Group.AddCircle
 
 /-! The closed selected pullbacks of the physical quadratic puzzle, and
-failure of whole-trace cofinality on the constant left address. -/
+failure of whole-trace cofinality on the constant left address.
+
+## Ledger provenance of the analytic inputs
+
+* `DOUADY_HUBBARD_QL_EXTERNAL_PRIME_END_EXACTNESS` (imported):
+  terminal_dense_obstacle_and_submulticurve_replacement.md, Lemmas 3.1--3.2,
+  explicitly uses the global Bottcher coordinate of the connected polynomial
+  and its power identity (3.5). `PRIME_END_RETURN` (proved), virtual_block_quotient.md,
+  Lemma 7.4, supplies the exterior prime-end circle in the Riemann chart.
+  Thus hψ, hcover and hconj express those chart properties in angle/log-height
+  coordinates (for the second quadratic iterate). No landing or local
+  connectivity premise is implicit in them.
+* `KL_DECORATION_ESCAPE_PUZZLE` (imported), source-lock KL08 kingdom.tex
+  lines 21--54, 90--118, 133--155, and
+  `FIRST_DECORATION_SCALE_ESCAPE_ATLAS` (proved), Theorem 4.1(1,4,5):
+  the marked ray/equipotential pieces and native incidence, with positive
+  height H. In hfirst the specific finite specialization q=2,n=1 is the
+  source-realized 3/9 real Misiurewicz tip, as calculated in the merged
+  research/independent_audits/decoration_end_cofinality_20261126/NOTE.md
+  section 5 using the earlier November 6 ray-tree and terminal-child audits.
+  The exact numerical specialization is not a separately named ledger row
+  and its analytic realization is not a Lean existential theorem here.
+  It is a finite instance of the imported puzzle, not an invocation of an
+  open all-depth sector theorem.
+* `DIRECT_DECORATION_PULLBACK_COMPACTIFICATION` (proved),
+  virtual_cantor_pullback_compactification.md sections 3,5, Theorem 7.1:
+  hroot, hsub, himage, hinj and hLP are the closed selected branch and
+  word-image identities. The proof derives the actual selected-preimage
+  recursion from them. `CRITICAL_BASE_CYCLE_EXCLUSION` (proved) supplies
+  the source terminal-cycle datum through the compactification's dependency.
+
+The auxiliary physical_cofinal_iff has an extra conditional all-depth htrace:
+its native construction belongs to the still-open
+`DIRECT_DECORATION_END_PRIME_END_COFINALITY`. Neither endpoint theorem
+uses it. The remaining purely formal source-instantiation gap (the exact
+parameter/marked puzzle/chart existence as Lean data rather than imported
+analytic geometry) has no separate ledger row; it belongs to the source
+realization part of this same open target if required in the kernel.
+-/
 
 namespace NativeDecorationEndpointCounterexample
 
@@ -185,7 +223,9 @@ theorem all_left_ray (c : ℂ) (P L R : Set ℂ)
 
 /-- The two exact physical rays from the first KL left piece are
 simultaneously in every actual native cylinder on the all-left address.
-Only first-level source data and the closed-pullback theorem are inputs. -/
+Only first-level source data (KL_DECORATION_ESCAPE_PUZZLE and
+FIRST_DECORATION_SCALE_ESCAPE_ATLAS) and the closed-pullback theorem
+(DIRECT_DECORATION_PULLBACK_COMPACTIFICATION) are inputs. -/
 theorem actual_tip_all_left_rays (c : ℂ) (P L R : Set ℂ)
     (Q : List Bool → Set ℂ) (hroot : Q [] = P)
     (hsub : ∀ b w, Q (b::w) ⊆ selected L R b)
@@ -214,7 +254,10 @@ theorem actual_tip_all_left_rays (c : ℂ) (P L R : Set ℂ)
 /-- Counterexample to even the forward half of the literal ledger claim.
 The separation is between two different external prime ends, not between
 their planar landing points. No angular sector chain at any depth is a
-hypothesis, and the physical traces are those of the given native Q. -/
+hypothesis, and the physical traces are those of the given native Q.
+Ledger input provenance: DOUADY_HUBBARD_QL_EXTERNAL_PRIME_END_EXACTNESS,
+PRIME_END_RETURN, KL_DECORATION_ESCAPE_PUZZLE, FIRST_DECORATION_SCALE_ESCAPE_ATLAS,
+and DIRECT_DECORATION_PULLBACK_COMPACTIFICATION, as detailed above. -/
 theorem actual_tip_all_left_not_cofinal (c : ℂ) (P L R : Set ℂ)
     (Q : List Bool → Set ℂ) (hroot : Q [] = P)
     (hsub : ∀ b w, Q (b::w) ⊆ selected L R b)
