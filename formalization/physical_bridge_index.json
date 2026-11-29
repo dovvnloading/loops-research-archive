@@ -6053,5 +6053,35 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "h4-thurston-stride-rigidity-20261128": {
+    "guide": "contributions/h4_thurston_stride_rigidity_20261128/NOTE.md#h4-thurston-stride-rigidity-20261128",
+    "theorems": {
+      "formalization/weighted/ThurstonStrideAlgebra.lean": [
+        "blockPoly_degree",
+        "blockPoly_eval_scale",
+        "scaled_shell",
+        "blockPoly_scaled_rigidity",
+        "blockPoly_congr"
+      ],
+      "formalization/weighted/ThurstonStrideFactor.lean": [
+        "mark_ne_zero",
+        "coeff_ne_zero",
+        "closing_distinct",
+        "block_eval",
+        "stride_squares_injective",
+        "scale_nonzero",
+        "readout_scale",
+        "stride_polynomial_identity",
+        "stride_recovers_coefficients",
+        "first_block_eq",
+        "stride_word_recovers_marking",
+        "stride_factor_lossless",
+        "actual_center_cycle"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }

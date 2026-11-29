@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="h4-thurston-stride-rigidity-20261128"></a>
+
 # Candidate: arbitrary-stride descent cannot discard marking information
 
 ## Claim
