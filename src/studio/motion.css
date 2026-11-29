@@ -1,0 +1,441 @@
+/* Motion studio: a preview, a transport, a strip of keyframes, and the settings
+   for the selected one. Tokens: ../design/tokens.css */
+.ob-motion {
+  width: min(1180px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+}
+.ob-motion-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  color: var(--paper-2);
+}
+.ob-motion-intro > span {
+  flex: none;
+  color: var(--paper-3);
+  font-size: var(--t-2);
+}
+.ob-dialog > .ob-motion-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  margin: 12px 0 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.ob-motion-main {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: var(--gutter);
+}
+.ob-motion-sidebar {
+  min-width: 0;
+  border-left: 1px solid var(--rule);
+}
+
+/* Preview. */
+.ob-motion-view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink-0);
+  touch-action: none;
+}
+.ob-motion-view > canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.ob-motion-view > canvas:active {
+  cursor: grabbing;
+}
+.ob-motion-view.is-playing > canvas {
+  cursor: default;
+}
+.ob-motion-view-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 26px;
+  padding: 0 10px;
+  background: #0a0a09cc;
+  color: var(--paper-2);
+  font-size: var(--t-1);
+  pointer-events: none;
+}
+.ob-motion-view-top > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ob-motion-view-top i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--paper-3);
+  border-radius: 50%;
+}
+.ob-motion-view-top i.is-recording {
+  border-color: var(--red);
+  background: var(--red);
+}
+.ob-motion-view-top code {
+  color: var(--paper);
+  font-size: var(--t-3);
+}
+.ob-motion-view-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  color: var(--paper-3);
+  font-size: var(--t-1);
+  pointer-events: none;
+}
+
+/* Transport. */
+.ob-motion-transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ob-motion-transport > button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r);
+  background: none;
+  color: var(--paper-2);
+}
+.ob-motion-transport > button:hover:not(:disabled) {
+  border-color: var(--paper-3);
+  background: var(--ink-3);
+  color: var(--paper);
+}
+.ob-motion-transport > button.ob-motion-play,
+.ob-motion-transport > button.is-active {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink-0);
+}
+.ob-motion-transport > input[type='range'] {
+  flex: 1;
+  margin: 0 6px;
+}
+.ob-motion-transport > code {
+  flex: none;
+  min-width: 46px;
+  color: var(--paper);
+  font-size: 14px;
+  text-align: right;
+}
+
+/* Keyframes. */
+.ob-motion-frames-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.ob-motion-frames-heading > span {
+  font-size: var(--t-2);
+  font-weight: 600;
+}
+.ob-motion-frames-heading > button,
+.ob-motion-update,
+.ob-motion-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r);
+  background: none;
+  color: var(--paper);
+  font-size: var(--t-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ob-motion-frames-heading > button:hover:not(:disabled),
+.ob-motion-update:hover:not(:disabled),
+.ob-motion-footer button:hover:not(:disabled) {
+  border-color: var(--paper-2);
+  background: var(--ink-2);
+}
+.ob-motion-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px;
+  max-height: 232px;
+  overflow: auto;
+}
+.ob-motion-frames > article {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border: 1px solid var(--rule);
+}
+.ob-motion-frames > article.is-selected {
+  border-color: var(--paper);
+}
+.ob-motion-frame-preview {
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 56px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--ink-0);
+}
+.ob-motion-frame-preview > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ob-motion-frame-preview > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 4px;
+  background: #0a0a09d9;
+  color: var(--paper);
+  font: var(--t-2) / 1.4 var(--f-num);
+}
+.ob-motion-frame-text {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 0 8px;
+}
+.ob-motion-frame-text > input {
+  min-height: 0;
+  padding: 1px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  font: 500 var(--t-3) / 1.4 var(--f-ui);
+}
+.ob-motion-frame-text > input:hover,
+.ob-motion-frame-text > input:focus-visible {
+  border-bottom-color: var(--paper-3);
+  outline: none;
+}
+.ob-motion-frame-text > code {
+  color: var(--paper-3);
+  font-size: var(--t-2);
+}
+.ob-motion-frame-actions {
+  display: grid;
+  flex: none;
+  border-left: 1px solid var(--rule);
+}
+.ob-motion-frame-actions > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper-3);
+}
+.ob-motion-frame-actions > button:hover:not(:disabled) {
+  background: var(--ink-3);
+  color: var(--paper);
+}
+.ob-motion-compose-tip,
+.ob-motion-timing > p,
+.ob-motion-footnote,
+.ob-motion-record-help {
+  color: var(--paper-3);
+  font-size: var(--t-1);
+  line-height: 1.5;
+}
+.ob-motion-compose-tip strong {
+  color: var(--paper-2);
+  font-weight: 600;
+}
+
+/* Settings for the selected keyframe, then for the whole path. */
+.ob-motion-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  height: 36px;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+.ob-motion-tabs > button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper-3);
+  font-size: var(--t-3);
+  font-weight: 500;
+}
+.ob-motion-tabs > button:hover,
+.ob-motion-tabs > button[aria-selected='true'] {
+  color: var(--paper);
+}
+.ob-motion-tabs > button[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--paper);
+}
+.ob-motion-sidebar > fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px var(--gutter) var(--gutter);
+  border: 0;
+}
+.ob-motion-sidebar > fieldset:disabled {
+  opacity: 0.5;
+}
+.ob-motion-flight,
+.ob-motion-quaternion {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ob-motion-quaternion {
+  grid-template-columns: 1fr 1fr;
+}
+.ob-motion-flight > span {
+  grid-column: 1 / -1;
+  color: var(--paper-2);
+  font-size: var(--t-2);
+}
+.ob-motion-text-button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font-size: var(--t-2);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--paper-3);
+  text-underline-offset: 0.2em;
+}
+.ob-motion-update {
+  width: 100%;
+}
+.ob-motion-timing {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.ob-motion-timing > h3 {
+  font-size: var(--t-2);
+  font-weight: 600;
+}
+.ob-motion-select {
+  display: grid;
+  gap: 5px;
+  color: var(--paper-2);
+  font-size: var(--t-2);
+}
+
+/* Messages and the bottom row. */
+.ob-motion-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 4px 9px;
+  border-left: 2px solid var(--paper);
+  background: var(--ink-2);
+  font-size: var(--t-2);
+}
+.ob-motion-notice > button {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--paper-3);
+}
+.ob-motion-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.ob-motion-error {
+  color: var(--paper);
+}
+.ob-motion-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.ob-motion-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ob-motion-footer button.ob-motion-record {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--on-red);
+  font-weight: 600;
+}
+.ob-motion-footer button.ob-motion-record:hover:not(:disabled) {
+  border-color: var(--red-down);
+  background: var(--red-down);
+}
+.ob-motion-spin {
+  animation: ob-motion-spin 1s linear infinite;
+}
+@keyframes ob-motion-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .ob-dialog > .ob-motion-body {
+    grid-template-columns: 1fr;
+  }
+  .ob-motion-sidebar {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+  .ob-motion-intro {
+    flex-direction: column;
+  }
+  .ob-motion-record-help {
+    display: none;
+  }
+}

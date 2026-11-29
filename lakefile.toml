@@ -1,0 +1,138 @@
+name = "loops_formal"
+version = "0.1.0"
+defaultTargets = ["LoopsFormal", "CloneGraph", "FirstReturn", "ReturnBlocks", "ReturnPaths", "Paper2Phase", "RealTwoScalePhase", "Period27Kneading", "AirplaneDiffraction", "MandelbrotSpectrum", "Period27Dyadic", "Period27IntervalSound", "Period27RationalTrace", "Period27RationalDerivative", "PhaseTower", "PhaseTower27", "PhaseFuture", "PhaseFuture27", "PhaseMemoryGeneral", "TipRayPortrait", "TipComplexMargins", "TipKLPuzzle", "TipActualCoarseRays", "TipLevinComposition", "TipSheetGrid", "TipRootedNativeKL", "TipNativeRootDeck", "TipNativeC4Wake", "TipNativeSideExclusion", "TipNativeFiniteJTrichotomy", "TipNativeFullBoundaryTypes", "TipKKLTreeMarking", "TipNativeProperRestriction", "ResearchLedger", "ResearchGates", "TipNativeDeckWords", "ImmersionMarkFinite", "NativeMarkSaturation", "DepthThreeCert", "DepthThreeWidth", "DepthThreeWidthGrid", "DepthThreeGrid", "FiniteThreeReturnCertificates", "FiniteFirstReturnCertificates", "KKLSourceOccurrenceCover"]
+
+[[lean_lib]]
+name = "LoopsFormal"
+
+[[lean_lib]]
+name = "CloneGraph"
+
+[[lean_lib]]
+name = "FirstReturn"
+
+[[lean_lib]]
+name = "ReturnBlocks"
+
+[[lean_lib]]
+name = "ReturnPaths"
+
+[[lean_lib]]
+name = "Paper2Phase"
+
+[[lean_lib]]
+name = "RealTwoScalePhase"
+
+[[lean_lib]]
+name = "Period27Kneading"
+
+[[lean_lib]]
+name = "AirplaneDiffraction"
+
+[[lean_lib]]
+name = "MandelbrotSpectrum"
+
+[[lean_lib]]
+name = "Period27Dyadic"
+
+[[lean_lib]]
+name = "Period27IntervalSound"
+
+[[lean_lib]]
+name = "Period27RationalTrace"
+
+[[lean_lib]]
+name = "Period27RationalDerivative"
+
+[[lean_lib]]
+name = "PhaseTower"
+
+[[lean_lib]]
+name = "PhaseTower27"
+
+[[lean_lib]]
+name = "PhaseFuture"
+
+[[lean_lib]]
+name = "PhaseFuture27"
+
+[[lean_lib]]
+name = "PhaseMemoryGeneral"
+
+[[lean_lib]]
+name = "TipRayPortrait"
+
+[[lean_lib]]
+name = "TipComplexMargins"
+
+[[lean_lib]]
+name = "TipKLPuzzle"
+
+[[lean_lib]]
+name = "TipActualCoarseRays"
+
+[[lean_lib]]
+name = "TipLevinComposition"
+
+[[lean_lib]]
+name = "TipSheetGrid"
+
+[[lean_lib]]
+name = "TipRootedNativeKL"
+
+[[lean_lib]]
+name = "TipNativeRootDeck"
+
+[[lean_lib]]
+name = "TipNativeC4Wake"
+
+[[lean_lib]]
+name = "TipNativeSideExclusion"
+
+[[lean_lib]]
+name = "TipNativeFiniteJTrichotomy"
+
+[[lean_lib]]
+name = "TipNativeFullBoundaryTypes"
+
+[[lean_lib]]
+name = "TipKKLTreeMarking"
+
+[[lean_lib]]
+name = "TipNativeProperRestriction"
+
+[[lean_lib]]
+name = "ResearchLedger"
+
+[[lean_lib]]
+name = "ResearchGates"
+
+[[lean_lib]]
+name = "TipNativeDeckWords"
+
+[[lean_lib]]
+name = "ImmersionMarkFinite"
+
+[[lean_lib]]
+name = "NativeMarkSaturation"
+
+[[lean_lib]]
+name = "DepthThreeCert"
+
+[[lean_lib]]
+name = "DepthThreeWidth"
+
+[[lean_lib]]
+name = "DepthThreeWidthGrid"
+
+[[lean_lib]]
+name = "DepthThreeGrid"
+
+[[lean_lib]]
+name = "FiniteThreeReturnCertificates"
+
+[[lean_lib]]
+name = "FiniteFirstReturnCertificates"
+
+[[lean_lib]]
+name = "KKLSourceOccurrenceCover"
