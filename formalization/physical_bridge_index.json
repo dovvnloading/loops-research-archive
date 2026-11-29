@@ -6133,7 +6133,9 @@
         "canonical_critical_predecessor_singleton",
         "critical_inverse_ray_lands",
         "critical_inverse_ray_construct",
-        "critical_ray_closed_successor"
+        "critical_ray_closed_successor",
+        "misiurewicz_selected_separator_all_indices",
+        "critical_pair_germs_in_neighborhood"
       ]
     },
     "obligations": [
