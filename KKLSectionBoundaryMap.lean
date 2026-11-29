@@ -483,6 +483,34 @@ theorem wanderer_atomic_total :
     wandererAtoms.map (·.id) = (sectionOccurrences .wanderers).map (·.id) := by
   decide +kernel
 
+-- Source-audited list of invocation anchors, independent of the call lookup.
+def wanderersProseInventory : List (String × String) := [
+  ("prose:theorem_statement", "2347–2368"),
+  ("prose:leaf_binders", "2350–2364"),
+  ("prose:route_prefix", "2370–2388"),
+  ("prose:work_backwards_statement", "2372–2388"),
+  ("prose:trim", "2390"),
+  ("prose:route_partition", "2390–2391"),
+  ("prose:buffer_loss", "2391"),
+  ("prose:deck_overlap", "2392–2393"),
+  ("prose:choose_triple", "2393"),
+  ("prose:inject_canonical", "2394–2395"),
+  ("prose:metric_length", "2394–2395"),
+  ("prose:same_orientation", "2395"),
+  ("prose:deck_count", "2396–2404"),
+  ("prose:area", "2396–2404"),
+  ("prose:length_area", "2396–2404"),
+  ("prose:lift_compacts", "2406–2410"),
+  ("prose:lift_foliation", "2406–2410"),
+  ("prose:lift_degree_width", "2406–2410"),
+  ("prose:divide", "2406–2410")
+]
+
+theorem wanderer_prose_total :
+    wandererProse.map (fun a => (a.origin, a.span)) = wanderersProseInventory ∧
+    wandererProse.all (validProse wandererPackage) = true := by
+  decide +kernel
+
 theorem wanderer_table_typed :
     validPackage wandererPackage = true ∧
     wandererBinders.length = 111 ∧ wandererCalls.length = 29 ∧

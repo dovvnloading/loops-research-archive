@@ -7,24 +7,138 @@ human_review: none
 
 <a id="kkl-section-boundary-map-20261129"></a>
 
-# Draft: direct section-indexed source boundary map
+# Direct Appendix D source-demand certificate and section decomposition
 
 ## Claim
 
-Work in progress; no theorem or ledger disposition claimed yet. This draft supersedes the abandoned #297 investigation at the request of the repository user, without modifying that pull request.
+On the actual archived 396 source occurrences, the numbered-section partition
+has a unique owner for every occurrence. Appendix D (Wanderers) has eight
+occurrences, fewer than the 18 Value occurrences. This packet constructs
+a direct finite typed demand table for those eight occurrences, and a
+source-audited inventory of 19 additional prose invocation anchors. It
+provides 111 binder records, 29 formal-to-actual call records, hypothesis
+operand substitutions, and separate types for parameterized lifts and
+all-trace geometric restrictions. The Lean certificate checks exact occurrence
+identity, resolved node, per-call origin, total substitution and type matching.
+The section assembly theorem supplies the Appendix D finite-table case without
+assuming it, leaving eight strictly smaller section cases.
+
+This is a finite source-demand certificate, not a proof of the Wanderers
+analytic estimate or of the full semantic source-map obligation. In particular,
+the formulas and binder descriptions are source-audited strings with typed
+operand slots, not fully elaborated geometric propositions in Lean.
 
 ## Evidence
 
-Build on #287 and the reviewed #291 integration. Work directly with atomic occurrence identities and resolved definitions, not D/W/T display rows.
+Source: KKL, [arXiv:2606.27272v1, Appendix D](https://arxiv.org/html/2606.27272v1#A4),
+and Kahn–Lyubich, [The quasi-additivity law in conformal geometry](https://annals.math.princeton.edu/wp-content/uploads/annals-v169-n2-p05.pdf)
+(KL09), §§2.2–2.6 and Proposition 3.1. Coordinates and resolved nodes are
+from the repository's locked `research/mlc_unified/kkl_wave_atomic_source_occurrence_manifest.json`.
+Raw locked TeX is not checked into this repository; the prose audit used
+the published v1 rendering, not an independent reconstruction of its TeX
+byte hashes.
+
+The partition follows numbered headings, including recursive inputs:
+
+| Section | Locked source span(s), inclusive | Occurrences | Disposition |
+|---|---|---:|---|
+| §2.7 Value | value1.tex 1–125 | 18 | open |
+| §3 Parabolic optimism | main 688–749 | 24 | open |
+| §4 Trichotomy | main 750–912 | 28 | open |
+| §5 Aligned/tame | main 913–1141; not-all-good2.tex 1–606 | 131 | open |
+| §6 Waves | main 1142–1797 | 152 | open |
+| Appendix A Markings/WAD | main 1839–2181 | 23 | open |
+| Appendix B Translation markings | main 2182–2235 | 6 | open |
+| Appendix C Clones | main 2236–2341 | 6 | open |
+| Appendix D Wanderers | main 2342–2410 | 8 | finite certificate |
+
+The term "main" denotes waves-with-Misha.tex. Section ownership is used
+only to split the domain, never as a demand selector. In particular six
+citations to the same KL:QA boundary node receive distinct call records.
+
+| D source line:column | Resolved use | Exact demand key(s) |
+|---|---|---|
+| 2344:84 | KL:QA comparison | qa_context |
+| 2370:80 | KL:QA route definition | route_def_C, route_def_C1, route_def_C2 |
+| 2390:110 | KL:QA good paths | good_trim |
+| 2391:471 | KL:QA little rectangles | little_rectangles |
+| 2393:196 | KL:QA buffers | four_buffers |
+| 2393:465 | D.3 work backwards | work_backwards |
+| 2406:43 | KL:QA Galois refinement | galois_refinement |
+| 2406:396 | D.2 inequality | galois_case_reuse |
+
+All eight identities, full source spans and resolved nodes, the 19 prose
+anchors and their individual demand keys, and all actual/formal pairs
+are in `wanderers_source_table.json`. The same finite table is embedded in
+`KKLSectionBoundaryMap.lean`. Each call is checked against its own signature;
+the same external definition can occur at distinct sites with different
+actual substitutions. No D/W/T display row is assigned or used.
+
+The critical distinctions in the table are: original source and target,
+their compact-family complements, per-path base-cut surfaces and the
+Galois refinement; original/trimmed/retained foliations; route classes
+versus terminal segments and little rectangles; selected compact
+families versus their preimages; and lift fiber products versus all
+proper paths contained in the geometric trace. Every displayed
+hypothesis has explicit formal operand indices and the corresponding
+actual binder keys, checked in Lean.
+
+The KL09 route imports require bordered surfaces with suitable
+archipelago boundary regularity, not merely arbitrary compact
+connected sets. The four-buffer argument uses KL09's separation
+hypotheses, and the printed D.3 proof is omitted. These are demands,
+not assumptions of this finite theorem. The Galois step records
+the printed undefined F-hat as a repair reading (candidate F),
+not an established identification. The additive error constant and
+width scaling/degree division are explicit required steps. These
+analytic repairs remain separate from checking a finite signature
+substitution.
+
+`partition_exact`, `wanderers_strict_subcase`, `wanderer_atomic_total`,
+`wanderer_prose_total`, `wanderer_table_typed`,
+`distinct_lift_and_restriction`, and `wanderers_checked_section` are the
+finite certificates. `assemble_atomic_map` and `assemble_checked_sections`
+give the actual-manifest case split. The packet checker
+`check_section_map.py` compares the archive with the existing Lean
+manifest projection, checks the eight direct assignments, reconstructs
+the generated Lean tables from JSON, and runs the obligation show command.
+The Lean proof uses kernel reduction and elementary list reasoning.
+Compilation and contribution checks are run in repository CI because no
+working local checkout or Lean executable is available in this environment.
 
 ## Dependencies
 
-To be checked against the ledger and source archive.
+The target's four closed prerequisites are
+`FINITE_BINDER_PROOF_USE_LEDGER_COMPILER`,
+`KKL_WAVE_ATOMIC_SOURCE_OCCURRENCE_MANIFEST`,
+`KKL_IDEAL_PULLBACK_NATIVE`, and
+`PARAMETRIZED_PULLBACK_KKL_EXHAUSTION_NO_GO`.
+The finite proof uses the archived manifest projection from
+`KKLSourceOccurrenceCover.lean` (reviewed #287/#291).
+No open analytic ledger obligation is used as a proved premise.
 
 ## Boundary
 
-The entire obligation remains open pending a checked section certificate and decomposition.
+Do not promote the parent to proved. The other eight section maps remain
+open individually as indicated above. The checked finite table is a
+strict nonempty subset of the actual source occurrences and is reusable
+in the full source-map construction. A stronger semantic completeness
+theorem still needs independently certified prose and symbol inventories,
+elaboration of the geometric formula strings into actual propositions,
+and cross-section binding compatibility. The source-audit input is
+manual; the kernel does not prove that the author's prose inventory
+exhausts every possible implicit invocation. In particular US-05 is
+the separate localized Wanderers call in §5 at not-all-good2.tex:498,
+not this Appendix D theorem or its internal Galois call, and remains
+open. No proof of MLC or of the Wanderers estimate is claimed. No
+ledger status or dependency edges are changed.
 
 ## Attribution
 
-The locked source manifest and prior obstruction results are inputs.
+Builds on the locked source manifest, the earlier direct-decoration
+source audit, [#287](https://github.com/dovvnloading/loops-research-archive/pull/287)
+and its referee's two finite obstructions, and [#291](https://github.com/dovvnloading/loops-research-archive/pull/291)
+which integrated those obstructions without closing the parent.
+[#297](https://github.com/dovvnloading/loops-research-archive/pull/297)
+was reported abandoned by the user; its draft was inspected but left
+untouched. No obstruction is being presented again as a solution.
