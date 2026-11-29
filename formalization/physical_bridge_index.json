@@ -6099,5 +6099,27 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "direct-decoration-explicit-endpoint-20261128": {
+    "guide": "contributions/direct_decoration_explicit_endpoint_20261128/NOTE.md#direct-decoration-explicit-endpoint-20261128",
+    "theorems": {
+      "formalization/weighted/NativeDecorationEndpointCounterexample.lean": [
+        "cylinder_eq_native",
+        "physical_cofinal_iff",
+        "lowerRay_fixed",
+        "upperRay_fixed",
+        "endpoint_distance",
+        "lowerRay_firstLeft",
+        "upperRay_firstLeft",
+        "cap_pos",
+        "cap_le",
+        "all_left_ray",
+        "actual_tip_all_left_rays",
+        "actual_tip_all_left_not_cofinal"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }
