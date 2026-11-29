@@ -3291,12 +3291,12 @@
     },
     {
       "id": "DIRECT_DECORATION_END_PRIME_END_COFINALITY",
-      "statement": "For every direct-decoration infinite address, construct the actual multisector Bottcher angular footprint with compatible inverse lifts and prove that the exterior traces of the nested puzzle cylinders form a fundamental chain cofinal at one external prime end, including endpoint addresses, so that its impression is exactly the nested end fiber. Protection against collars, obstacles, and enlargement is separate.",
+      "statement": "For every direct-decoration infinite address, construct the actual nested compact multisector Bottcher angular footprints with compatible inverse lifts, retaining all surviving sector tracks. Prove that the whole exterior traces of the nested puzzle cylinders form a fundamental chain cofinal at one external prime end exactly when the limiting footprint is a singleton and its angle is interior at every finite stage (the criterion in merged PRs #193 and #285). Outside that class, retain the separate surviving prime-end tracks and prove their ordinary or corresponding one-sided angular-height filter cofinality, without identifying distinct ideal points. Prove full impression equality with the nested end fiber for each surviving prime end, including endpoint addresses. Protection against collars, obstacles, and enlargement is separate. Counterexample to the former universal whole-trace clause: merged PR #156, NOTE.md Section 5, accepted by its independent referee (comment 7192034131), gives the actual first ambient q=2,n=1 real 3/9 Misiurewicz tip at the all-left address. Its depth-m footprint is [1/3-1/(6*4^m),1/3] union [2/3,2/3+1/(6*4^m)], with distinct limiting prime ends 1/3 and 2/3, both having impression {alpha}; both tracks are one-sided and the whole trace is not cofinal at any single prime end. The written repair in #156 is restricted to its source-realized native primitive-cycle class with K=J; the general realization and impression-identification obligation remains open.",
       "status": "open",
       "dependencies": [
         "DIRECT_DECORATION_PULLBACK_COMPACTIFICATION"
       ],
-      "evidence": "critical_chronology_and_retimed_telescope.md#152-prime-end-impression-equality"
+      "evidence": "research/independent_audits/decoration_end_cofinality_20261126/NOTE.md#5-exact-actual-quadratic-counterexample-and-complete-two-sector-formula"
     },
     {
       "id": "VIRTUAL_END_BLOWUP_REALIZATION",
@@ -4775,6 +4775,83 @@
         "CONDITIONAL_REDUCTION"
       ],
       "evidence": "dependency_audit.md#1-final-statement"
+    },
+    {
+      "id": "SCHLEICHER_RATIONAL_PARAMETER_RAY_LANDING",
+      "statement": "For f_c(z)=z^2+c and the angle map D(t)=2t mod 1 on R/Z, a parameter ray with periodic angle t lands at a parabolic parameter; the dynamical ray of angle t lands on its parabolic orbit and is a characteristic ray of that orbit. Conversely each parabolic parameter has two landing parameter rays with periodic angles, namely the characteristic angles of the parabolic orbit, counting the single ray at c=1/4 twice as angles 0 and 1. This angle class is fixed by D and belongs to the periodic case. A parameter ray with strictly preperiodic angle t (eventually periodic but not periodic under D) lands at a Misiurewicz parameter, and the dynamical ray of angle t lands at its critical value. Conversely each Misiurewicz parameter has a positive finite number of landing parameter rays with strictly preperiodic angles, exactly the angles of dynamical rays landing at its critical value.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#schleicher-rational-parameter-ray-landing"
+    },
+    {
+      "id": "MILNOR_RATIONAL_DYNAMICAL_RAY_LANDING",
+      "statement": "For a complex polynomial of degree d >= 2 with connected filled Julia set, a dynamical external ray at an angle periodic under multiplication by d lands at a repelling or parabolic periodic point. If its angle is rational but not periodic under multiplication by d, the ray lands at an eventually periodic point which is not periodic.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#milnor-rational-dynamical-ray-landing"
+    },
+    {
+      "id": "MILNOR_BOTTCHER_CONNECTED_POLYNOMIAL",
+      "statement": "Let f be a polynomial of degree d >= 2 and K its filled Julia set. If every finite critical point lies in K, then K and J=boundary(K) are connected, and C minus K admits a conformal isomorphism to the exterior of the closed unit disk conjugating f to w -> w^d. For monic f the Böttcher isomorphism can be normalized by phi(z)/z -> 1 at infinity. If a finite critical point lies outside K, K and J both have uncountably many components.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#milnor-bottcher-connected-polynomial"
+    },
+    {
+      "id": "DOUADY_HUBBARD_TUNING_EMBEDDING",
+      "statement": "For every nontrivial quadratic orbit portrait P (a realized portrait of valence at least two, or the zero portrait {{0}}), the Douady–Hubbard tuning correspondence c' -> P*c' embeds M continuously into M with image the small copy P*M. For P other than the zero portrait, P*(1/4) is the root of the P-wake; the zero portrait acts as identity on M. There is a unique composition operation on nontrivial orbit portraits with (P*Q)*c' = P*(Q*c') for every such P,Q and c' in M. The nontrivial portraits with this composition form a free monoid, with the zero portrait as its identity.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#douady-hubbard-tuning-embedding"
+    },
+    {
+      "id": "DOUADY_TUNING_BINARY_ANGLE_SUBSTITUTION",
+      "statement": "Let W be a hyperbolic component of the Mandelbrot set of period k whose root has two distinct external arguments theta_minus < theta_plus. Write their periodic binary expansions using k-bit blocks A and B, respectively. If a parameter ray at angle t lands at x in M, replace each binary digit of an expansion of t by A for 0 and B for 1; the resulting binary angle is an external argument of the parameter obtained by tuning x by W. At dyadic inputs either binary expansion can be used.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#douady-tuning-binary-angle-substitution"
+    },
+    {
+      "id": "MILNOR_ORBIT_PORTRAIT_WAKE",
+      "statement": "Suppose some quadratic polynomial f_c0 has a periodic orbit with realized orbit portrait P of valence at least two. Let theta_minus and theta_plus be the angles bounding its characteristic critical-value sector, ordered in (0,1). The corresponding parameter rays land at one parameter r_P and together with r_P separate the plane into two open components; there is a wake W_P among these such that f_c has a repelling orbit of portrait P exactly for c in W_P, and a parabolic orbit of portrait P exactly for c=r_P.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#milnor-orbit-portrait-wake"
+    },
+    {
+      "id": "CURGUS_MASCIONI_ROOT_MULTISET_CONTINUITY",
+      "statement": "Fix an integer n >= 1. On monic complex polynomials of degree n use the maximum of the absolute differences of corresponding coefficients as distance. On multisets of n complex numbers use the minimum, over permutations of enumerations with multiplicities, of the maximum paired absolute distance. The map assigning to each polynomial its root multiset, counting multiplicity, is a homeomorphism between these metric spaces.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#curgus-mascioni-root-multiset-continuity"
+    },
+    {
+      "id": "MUNKRES_TYCHONOFF_PRODUCT_COMPACTNESS",
+      "statement": "For any family of compact topological spaces, their Cartesian product equipped with the product topology is compact.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#munkres-tychonoff-product-compactness"
+    },
+    {
+      "id": "RUDIN_ARZELA_ASCOLI",
+      "statement": "Let K be a compact metric space and (f_n) a pointwise bounded, equicontinuous sequence of complex-valued continuous functions on K. Then the sequence is uniformly bounded and has a subsequence converging uniformly on K.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#rudin-arzela-ascoli"
+    },
+    {
+      "id": "RUDIN_HOLOMORPHIC_LOCALLY_UNIFORM_LIMIT",
+      "statement": "Let Omega be open in C and let f_n be holomorphic on Omega. If f_n converges to f uniformly on each compact subset of Omega, then f is holomorphic on Omega and f_n' converges to f' uniformly on each compact subset of Omega.",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#rudin-holomorphic-locally-uniform-limit"
+    },
+    {
+      "id": "RUDIN_HOLOMORPHIC_OPEN_MAPPING",
+      "statement": "Let Omega be an open connected subset of C, f holomorphic and nonconstant there, z0 in Omega, w0=f(z0), and m the order of vanishing of f-w0 at z0. There exist an open neighborhood V of z0 contained in Omega, a radius r>0 and a holomorphic bijection phi from V onto the disk of radius r centered at 0, with derivative nowhere zero on V, such that f(z)=w0+phi(z)^m throughout V. In particular phi(z0)=0; f maps V minus {z0} exactly m-to-one onto the punctured disk of radius r^m centered at w0. The image f(Omega) is open (and f is an open map).",
+      "status": "imported",
+      "dependencies": [],
+      "evidence": "classical_frontier_imports_20261129.md#rudin-holomorphic-open-mapping"
     }
   ]
 }
