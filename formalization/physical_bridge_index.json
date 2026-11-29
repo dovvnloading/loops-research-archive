@@ -6134,9 +6134,7 @@
         "parentMap_inventory",
         "quotientParent_continuous",
         "quotientParent_physical",
-        "native_parent_history_stable"
-      ],
-      "formalization/weighted/NativeIntervalAtomQuotient.lean": [
+        "native_parent_history_stable",
         "gapWeight_continuous",
         "gapWeight_nonneg",
         "gapWeight_zero_iff",
@@ -6150,9 +6148,7 @@
         "intervalCoordinate_surjective",
         "fixed_interval_quotient",
         "fixed_interval_nontrivial",
-        "fixed_gate_signature_iff"
-      ],
-      "formalization/weighted/NativeTipHistory.lean": [
+        "fixed_gate_signature_iff",
         "loPoint_mem",
         "hiPoint_mem",
         "approximant_word_formula",
