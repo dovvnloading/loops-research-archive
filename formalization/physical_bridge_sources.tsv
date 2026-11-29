@@ -328,7 +328,7 @@ formalization/weighted/StationaryMonotoneGeometry.lean	METADATA
 formalization/weighted/StationaryMultiInterface.lean	METADATA
 formalization/weighted/StationaryPacketGain.lean	VARIABLE-EXIT
 formalization/weighted/StationaryPrefixCharge.lean	VARIABLE-EXIT
-formalization/weighted/StationaryRationalCutLift.lean	METADATA
+formalization/weighted/StationaryProperParentSelection.lean	METADATA
 formalization/weighted/TelescopeCollarRecognition.lean	METADATA
 formalization/weighted/TelescopeCompactReturn.lean	CONSTRUCT
 formalization/weighted/TelescopeConformalInverse.lean	CONSTRUCT
@@ -701,3 +701,4 @@ formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
+formalization/weighted/StationaryRationalCutLift.lean	METADATA
