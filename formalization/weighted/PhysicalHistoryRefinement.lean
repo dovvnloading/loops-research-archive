@@ -56,11 +56,11 @@ theorem step_continuousOn (a : A) : ContinuousOn (step P a) (P.domain a) := by
 
 /-- Words use only the supplied partial arrows. An illegal word has no
 observation; even the empty word retains the original observation. -/
-def observeWord {Y : Type*} (p : P.carrier → Y) : List A → P.carrier → Option Y
+def observeWord {Y : Type*} (P : PhysicalReturns A) (p : P.carrier → Y) : List A → P.carrier → Option Y
   | [], x => some (p x)
   | a :: w, x => by
     classical
-    exact if x ∈ P.domain a then observeWord p w (step P a x) else none
+    exact if x ∈ P.domain a then observeWord P p w (step P a x) else none
 
 def history {Y : Type*} (p : P.carrier → Y) (x : P.carrier) : Set P.carrier :=
   {y | ∀ w, observeWord P p w y = observeWord P p w x}
@@ -238,13 +238,13 @@ theorem projection_fixed_point {Y : Type*} (p : P.carrier → Y)
   ⟨projection_refines P p x y,
     projection_coarsest P p p hcompat (fun _ _ h => h) hconn x y⟩
 
-/-- A closed physical domain in a compact carrier gives a continuous
-partial factor into a Hausdorff target. The factor is constructed from
-representatives of the image; its continuity follows from compactness,
-not from a postulated cellular map. -/
+/-- A saturated physical domain in a compact carrier gives a continuous
+partial factor into a Hausdorff target, even when that domain is not
+closed. A closed carrier projection restricts to a closed map on the
+preimage of any target subspace. No cellular map is postulated. -/
 theorem continuous_partial_factor {T : Type*} [TopologicalSpace T] [T2Space T]
     (π : P.carrier → T) (hp : Continuous π) (hcompat : Compatible P π)
-    (a : A) (hD : IsCompact (P.domain a)) :
+    (a : A) (hC : IsCompact P.carrier) :
     ∃ τ : (π '' P.domain a) → T, Continuous τ ∧
       ∀ x : P.domain a, τ ⟨π x.val, x.val, x.property, rfl⟩ = π (step P a x.val) := by
   classical
@@ -255,7 +255,6 @@ theorem continuous_partial_factor {T : Type*} [TopologicalSpace T] [T2Space T]
   have hsem (x : P.domain a) : τ (ρ x) = π (step P a x.val) := by
     have h := Classical.choose_spec (ρ x).property
     exact hcompat.2 a _ _ h.1 x.property h.2
-  have hρ : Continuous ρ := (hp.comp continuous_subtype_val).subtype_mk _
   have hs : Surjective ρ := by
     intro t
     obtain ⟨x,hx,hxt⟩ := t.property
@@ -264,7 +263,22 @@ theorem continuous_partial_factor {T : Type*} [TopologicalSpace T] [T2Space T]
     have he : τ ∘ ρ = fun x : P.domain a => π (step P a x.val) := funext hsem
     rw [he]
     exact hp.comp (continuousOn_iff_continuous_restrict.mp (step_continuousOn P a))
-  letI : CompactSpace (P.domain a) := isCompact_iff_compactSpace.mp hD
+  letI : CompactSpace P.carrier := isCompact_iff_compactSpace.mp hC
+  have hclosed : IsClosedMap ρ := by
+    intro F hF
+    obtain ⟨S,hS,rfl⟩ := isClosed_induced_iff.mp hF
+    have he : ρ '' ((Subtype.val : P.domain a → P.carrier) ⁻¹' S) =
+        (Subtype.val : (π '' P.domain a) → T) ⁻¹' (π '' S) := by
+      ext t
+      constructor
+      · rintro ⟨x,hx,hxt⟩
+        exact ⟨x.val,hx,congrArg Subtype.val hxt⟩
+      · rintro ⟨x,hx,hxt⟩
+        obtain ⟨y,hy,hyt⟩ := t.property
+        have hxD := (hcompat.1 a x y (hxt.trans hyt.symm)).2 hy
+        exact ⟨⟨x,hxD⟩,hx,Subtype.ext hxt⟩
+    rw [he]
+    exact (hp.isClosedMap S hS).preimage continuous_subtype_val
   refine ⟨τ,?_,hsem⟩
   apply continuous_iff_isClosed.mpr
   intro S hS
@@ -280,7 +294,7 @@ theorem continuous_partial_factor {T : Type*} [TopologicalSpace T] [T2Space T]
     · rintro ⟨x,hx,rfl⟩
       exact hx
   rw [he]
-  exact hρ.isClosedMap _ (hS.preimage hc)
+  exact hclosed _ (hS.preimage hc)
 
 /-- Any compatible monotone compact Hausdorff realization is unchanged
 by the canonical connected history refinement, up to a homeomorphism. -/
@@ -328,7 +342,7 @@ physical pointwise tests. The entire continuous partial-arrow system
 then follows. Conversely an extracted quotient is a fixed point of the
 construction, so this decomposition loses no extracted quotient. -/
 theorem extraction_iff_history_realization {T : Type*} [TopologicalSpace T] [T2Space T]
-    (hC : IsCompact P.carrier) (hD : ∀ a, IsCompact (P.domain a))
+    (hC : IsCompact P.carrier)
     (Good : (P.carrier → T) → Prop) (Test : A → T → T → Prop) :
     (∃ π : P.carrier → T, Extracted P Good Test π) ↔
     ∃ (p : P.carrier → T) (e : HistoryQuotient P p ≃ₜ T),
@@ -372,7 +386,7 @@ theorem extraction_iff_history_realization {T : Type*} [TopologicalSpace T] [T2S
     have hp : Continuous π := e.continuous.comp (projection_continuous P p)
     refine ⟨π,hp,e.surjective.comp (projection_surjective P p),hm,hgood,hc.1,?_⟩
     intro a
-    obtain ⟨τ,hτ,hs⟩ := continuous_partial_factor P π hp hc a (hD a)
+    obtain ⟨τ,hτ,hs⟩ := continuous_partial_factor P π hp hc a hC
     refine ⟨τ,hτ,hs,?_⟩
     intro t
     obtain ⟨x,hx,hxt⟩ := t.property
