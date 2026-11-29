@@ -784,6 +784,168 @@ theorem alternating_actual_cofinality (N : NativeData) (hq : N.q = 2)
     obtain ⟨ε,hε,hn⟩ := hc.2 n
     exact ⟨ε,hε,by rw [N.physical_trace]; exact image_mono hn⟩
 
+
+/-! The actual finite ray-cut computation in integer arithmetic.
+
+All depth <= 5 alpha-preimage rays lie on the 1/96 grid. The
+two sheets of the square-root inverse are separated by the two
+critical-point rays 383/1984 and 1375/1984. Test these strict
+inequalities by cross-multiplying, without any rounding. The
+closed angular traces of the graph faces are determined by their
+crosscut side signatures, as justified from the actual KL cuts
+in the contribution note.
+-/
+def sheetZero (x : ℕ) : ℕ :=
+  let y := x/2
+  if 383*96 < 1984*y ∧ 1984*y < 1375*96 then y else y+48
+
+def ordered (a b : ℕ) : ℕ × ℕ := (min a b,max a b)
+
+def pullPair (p : ℕ × ℕ) : List (ℕ × ℕ) :=
+  [ordered (sheetZero p.1) (sheetZero p.2),
+   ordered ((sheetZero p.1+48)%96) ((sheetZero p.2+48)%96)]
+
+def rayGraph : ℕ → List (ℕ × ℕ)
+  | 0 => [(32,64)]
+  | n+1 => (rayGraph n).flatMap pullPair
+
+def gridIndex (d k : ℕ) : ℕ :=
+  2^(5-d) * (3*(k/2)+k%2+1)
+
+def gaps (d : ℕ) : List (ℕ × ℕ) :=
+  (List.range (2^(d+1))).map (fun k => (gridIndex d k,gridIndex d (k+1)))
+
+def signature (d mid : ℕ) : List Bool :=
+  (rayGraph d).map (fun p => decide (2*p.1 < mid%192 ∧ mid%192 < 2*p.2))
+
+def face (d seed : ℕ) : List (ℕ × ℕ) :=
+  (gaps d).filter (fun p => signature d (p.1+p.2) == signature d seed)
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 1000000 in
+theorem root_face_exact :
+    face 3 36 = [(16,20),(28,32),(64,68),(76,80)] := by decide
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 1000000 in
+theorem left_face_exact :
+    face 5 63 = [(19,20),(28,29),(31,32),(64,65)] := by decide
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 1000000 in
+theorem right_face_exact :
+    face 5 33 = [(16,17),(67,68),(76,77),(79,80)] := by decide
+
+def gridArc (p : ℕ × ℕ) : Set NativeAngle :=
+  (fun t : ℝ => (t : NativeAngle)) '' Icc ((p.1:ℝ)/96) ((p.2:ℝ)/96)
+
+def graphFootprint (ps : List (ℕ × ℕ)) : Set NativeAngle :=
+  {θ | ∃ p ∈ ps, θ ∈ gridArc p}
+
+def rootPair (j : Fin 4) : ℕ × ℕ :=
+  if j.val = 0 then (16,20) else if j.val = 1 then (28,32)
+  else if j.val = 2 then (64,68) else (76,80)
+
+def branchPair (b : Bool) (j : Fin 4) : ℕ × ℕ :=
+  if b then (if j.val = 0 then (76,77) else if j.val = 1 then (79,80)
+    else if j.val = 2 then (16,17) else (67,68))
+  else (if j.val = 0 then (28,29) else if j.val = 1 then (31,32)
+    else if j.val = 2 then (64,65) else (19,20))
+
+private theorem root_arc_eq (j : Fin 4) : S j = gridArc (rootPair j) := by
+  have hl : lo j = ((rootPair j).1:ℝ)/96 := by
+    fin_cases j <;> norm_num [lo,rootPair]
+  have hh : hi j = ((rootPair j).2:ℝ)/96 := by
+    fin_cases j <;> norm_num [hi,rootPair]
+  unfold S gridArc
+  rw [hl,hh]
+
+private theorem branch_arc_eq (b : Bool) (j : Fin 4) :
+    (fun t : ℝ => (t : NativeAngle)) ''
+      Icc ((lo j + (off b j : ℝ))/4) ((hi j + (off b j : ℝ))/4) =
+    gridArc (branchPair b j) := by
+  have hl : (lo j + (off b j : ℝ))/4 = ((branchPair b j).1:ℝ)/96 := by
+    cases b <;> fin_cases j <;> norm_num [lo,off,branchPair]
+  have hh : (hi j + (off b j : ℝ))/4 = ((branchPair b j).2:ℝ)/96 := by
+    cases b <;> fin_cases j <;> norm_num [hi,off,branchPair]
+  unfold gridArc
+  rw [hl,hh]
+
+/-- The explicit numerical root table is a consequence of the finite
+source ray-graph calculation. -/
+theorem root_graph_footprint : graphFootprint (face 3 36) = root := by
+  rw [root_face_exact]
+  ext θ
+  constructor
+  · rintro ⟨p,hp,ht⟩
+    simp only [List.mem_cons,List.mem_singleton] at hp
+    rcases hp with h|h|h|h
+    · subst p; exact mem_iUnion.mpr ⟨0,by rw [root_arc_eq]; exact ht⟩
+    · subst p; exact mem_iUnion.mpr ⟨1,by rw [root_arc_eq]; exact ht⟩
+    · subst p; exact mem_iUnion.mpr ⟨2,by rw [root_arc_eq]; exact ht⟩
+    · subst p; exact mem_iUnion.mpr ⟨3,by rw [root_arc_eq]; exact ht⟩
+  · intro h
+    obtain ⟨j,hj⟩ := mem_iUnion.mp h
+    rw [root_arc_eq] at hj
+    refine ⟨rootPair j,?_,hj⟩
+    fin_cases j <;> decide
+
+/-- Exact numerical selected branch traces from their computed
+crosscut side signatures. -/
+theorem branch_graph_footprint (b : Bool) :
+    graphFootprint (face 5 (if b then 33 else 63)) = branch b := by
+  cases b
+  · change graphFootprint (face 5 63) = branch false
+    rw [left_face_exact]
+    ext θ
+    constructor
+    · rintro ⟨p,hp,ht⟩
+      simp only [List.mem_cons,List.mem_singleton] at hp
+      rcases hp with h|h|h|h
+      · subst p; exact mem_iUnion.mpr ⟨3,by rw [branch_arc_eq]; exact ht⟩
+      · subst p; exact mem_iUnion.mpr ⟨0,by rw [branch_arc_eq]; exact ht⟩
+      · subst p; exact mem_iUnion.mpr ⟨1,by rw [branch_arc_eq]; exact ht⟩
+      · subst p; exact mem_iUnion.mpr ⟨2,by rw [branch_arc_eq]; exact ht⟩
+    · intro h
+      obtain ⟨j,hj⟩ := mem_iUnion.mp h
+      rw [branch_arc_eq] at hj
+      refine ⟨branchPair false j,?_,hj⟩
+      fin_cases j <;> decide
+  · change graphFootprint (face 5 33) = branch true
+    rw [right_face_exact]
+    ext θ
+    constructor
+    · rintro ⟨p,hp,ht⟩
+      simp only [List.mem_cons,List.mem_singleton] at hp
+      rcases hp with h|h|h|h
+      · subst p; exact mem_iUnion.mpr ⟨2,by rw [branch_arc_eq]; exact ht⟩
+      · subst p; exact mem_iUnion.mpr ⟨3,by rw [branch_arc_eq]; exact ht⟩
+      · subst p; exact mem_iUnion.mpr ⟨0,by rw [branch_arc_eq]; exact ht⟩
+      · subst p; exact mem_iUnion.mpr ⟨1,by rw [branch_arc_eq]; exact ht⟩
+    · intro h
+      obtain ⟨j,hj⟩ := mem_iUnion.mp h
+      rw [branch_arc_eq] at hj
+      refine ⟨branchPair true j,?_,hj⟩
+      fin_cases j <;> decide
+
+/-- The actual source cut rule, rather than an assumed numerical sector
+table, suffices for the positive witness. For the specified tuned tip
+the three cut-rule identifications are proved in the analytic note. -/
+theorem alternating_actual_from_ray_graph (N : NativeData) (hq : N.q = 2)
+    (hr : N.root = graphFootprint (face 3 36))
+    (hb : ∀ b, N.B b = graphFootprint (face 5 (if b then 33 else 63)))
+    (hw : ∀ a, N.ω a = alternating a) :
+    let θ : NativeAngle := ((4/5:ℝ) : NativeAngle)
+    N.limit 0 = {θ} ∧
+    PrimeEndSectorFilters.Cofinal (fun n => N.A n 0) (height N.H N.q) θ ∧
+    (∀ ε > 0, ∃ n, N.Q n 0 \ filledLocus N.c ⊆
+      N.ψ '' PrimeEndSectorFilters.wedge θ ε) ∧
+    (∀ n, ∃ ε > 0, N.ψ '' PrimeEndSectorFilters.wedge θ ε ⊆
+      N.Q n 0 \ filledLocus N.c) ∧
+    PrimeEndImpressionDecomposition.fullImpression N.ψ θ = ⋂ n, N.Q n 0 :=
+  alternating_actual_cofinality N hq (hr.trans root_graph_footprint)
+    (fun b => (hb b).trans (branch_graph_footprint b)) hw
+
 end FourSector
 
 end

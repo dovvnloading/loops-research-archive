@@ -6156,7 +6156,13 @@
         "four_letter_reset",
         "alternating_interior",
         "alternating_lateReset",
-        "alternating_actual_cofinality"
+        "alternating_actual_cofinality",
+        "root_face_exact",
+        "left_face_exact",
+        "right_face_exact",
+        "root_graph_footprint",
+        "branch_graph_footprint",
+        "alternating_actual_from_ray_graph"
       ]
     },
     "obligations": [
