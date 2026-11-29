@@ -6126,7 +6126,6 @@
         "orbit_interior_mem_iff",
         "orbit_julia_mem_iff",
         "marked_julia_no_interior_return_critical",
-        "holds",
         "marked_julia_no_attracting_or_parabolic",
         "native_s2"
       ]
