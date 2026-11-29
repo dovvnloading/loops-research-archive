@@ -136,7 +136,7 @@ def claims : Array Claim := #[
   ⟨"KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN", .ledgerProved, [21, 33, 97], []⟩,
   ⟨"KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN", .ledgerProved, [21, 97, 98], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT", .openGoal, [99, 98], []⟩,
-  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY", .openGoal, [99, 98], []⟩,
+  ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY", .ledgerProved, [99, 98], []⟩,
   ⟨"KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT", .openGoal, [99, 98], []⟩,
   ⟨"FINITE_MARKED_TREE_TERMINAL_PRUNING", .ledgerProved, [], []⟩,
   ⟨"KKL_STATIONARY_SELECTED_ALPHA_PREDECESSOR_CHAIN", .ledgerProved, [97], []⟩,
@@ -597,7 +597,7 @@ def edgesPointBackward : Bool :=
     (claims[i]!).deps.all (fun d => d < i) &&
     (claims[i]!).assumptions.all (fun d => d < i))
 
-/-- The 322 documentary proved nodes have no direct *ordinary*
+/-- The 323 documentary proved nodes have no direct *ordinary*
     dependency on a node labeled open. Conditional hypotheses are
     separate, and need NOT be discharged. -/
 def ordinaryProofDependenciesClosed : Bool :=
@@ -619,11 +619,11 @@ def unblockedOpenCount : Nat :=
 
 theorem exact_ledger_size : claims.size = 484 := by decide +kernel
 theorem imported_count : countWith .sourceImported = 45 := by decide +kernel
-theorem documentary_proved_count : countWith .ledgerProved = 322 := by decide +kernel
-theorem open_count : countWith .openGoal = 117 := by decide +kernel
+theorem documentary_proved_count : countWith .ledgerProved = 323 := by decide +kernel
+theorem open_count : countWith .openGoal = 116 := by decide +kernel
 theorem recorded_dependency_count : dependencyCount = 1052 := by decide +kernel
 theorem recorded_conditional_count : conditionalPaperProofCount = 17 := by decide +kernel
-theorem open_frontier_count : unblockedOpenCount = 22 := by decide +kernel
+theorem open_frontier_count : unblockedOpenCount = 21 := by decide +kernel
 theorem acyclic_including_hypotheses : edgesPointBackward = true := by decide +kernel
 theorem documentary_proved_deps_not_open :
     ordinaryProofDependenciesClosed = true := by decide +kernel

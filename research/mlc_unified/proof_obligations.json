@@ -1686,12 +1686,12 @@
     {
       "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY",
       "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected chain and w_n=(L_0^1,...,L_0^n) its actual-component addresses. For an independently supplied depth-n proper restriction with the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint at its specified deep inner ideal endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=n, M_0=I_n and M_n=P_n. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every 1<=n<H, prove that for every such restriction with J_k intersect D nonempty for every 0<=k<=n, a not in J_n, T intersect D disconnected, and J_n intersect Q_0 empty, the entire deep footprint is contained in the canonical Q_0-selected component L_0^n and the restriction carries the actual-component address w_n, with each entry equal to the whole canonical connected component at the corresponding positive depth.",
-      "status": "open",
+      "status": "proved",
       "dependencies": [
         "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
         "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
       ],
-      "evidence": "contributions/stationary_complement_singleton_20261129/NOTE.md#exact-disjoint-decomposition"
+      "evidence": "contributions/stationary_disconnected_root_only_20261129/NOTE.md#stationary-disconnected-root-only-20261129"
     },
     {
       "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
