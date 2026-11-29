@@ -6357,5 +6357,20 @@
     "obligations": [
       "H1_CELL_TREE_EXTRACTION"
     ]
+  },
+  "h1-native-tip-localization-20261129": {
+    "guide": "contributions/h1_native_tip_localization_20261129/NOTE.md#h1-native-tip-localization-20261129",
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ],
+    "theorems": {
+      "formalization/weighted/TipNativeLocalization.lean": [
+        "phase_return_nine",
+        "phase_disjoint_ninth_preimage",
+        "actual_retained_phase_forces_escape",
+        "actual_positive_orbit_horizon_escapes",
+        "actual_regular_precritical_anchor"
+      ]
+    }
   }
 }
