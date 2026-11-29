@@ -380,6 +380,7 @@ formalization/weighted/UniformCrestSupport.lean	CREST
 formalization/weighted/UniformCrestTransport.lean	CREST
 formalization/weighted/UniformThreeReturn.lean	METADATA
 formalization/weighted/UniformThreeReturnRenormalization.lean	METADATA
+formalization/weighted/VirtualNativeMarkedAuthorization.lean	METADATA
 formalization/weighted/VirtualReachedCylinderAssembly.lean	METADATA
 formalization/weighted/WeightedReturn.lean	CLONE EDGE
 research/frontier/dudko_p44_molecule_20261125/source_lock.py	METADATA

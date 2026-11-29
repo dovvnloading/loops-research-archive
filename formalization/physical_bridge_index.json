@@ -6114,6 +6114,10 @@
         "univalent_enlargement_restriction",
         "stage_nested_enlargement",
         "native_reached_decomposition"
+      ],
+      "formalization/weighted/VirtualNativeMarkedAuthorization.lean": [
+        "native_marked_anchor_implies_ledger",
+        "ledger_iff_native_marked_anchor"
       ]
     },
     "obligations": [
