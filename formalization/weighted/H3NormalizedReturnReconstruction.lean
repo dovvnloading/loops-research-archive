@@ -129,7 +129,7 @@ theorem power_return_reconstruction (d : ℕ) (hd : d = 1 ∨ d = 2)
     have h_id : AnalyticAt ℂ (fun w : ℂ => w) z := analyticAt_id
     have hpow : AnalyticAt ℂ (fun w : ℂ => w^d) z := h_id.pow d
     have hc : AnalyticAt ℂ g ((fun w : ℂ => w^d) z) := hga (z^d) hz
-    exact hc.comp hpow
+    exact AnalyticAt.comp (g := g) (f := fun w : ℂ => w^d) (x := z) hc hpow
   · intro B hB hBV
     have hC : IsCompact (h '' B) := hB.image_of_continuousOn
       (fun w hw => (ha w (hBV hw)).continuousAt.continuousWithinAt)
