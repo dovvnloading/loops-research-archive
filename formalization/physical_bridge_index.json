@@ -6121,6 +6121,19 @@
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
     ]
   },
+  "stationary-depth-h-20261129": {
+    "guide": "contributions/stationary_depth_h_20261129/NOTE.md#stationary-depth-h-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDepthHSelection.lean": [
+        "depth_H_physical_root_selection",
+        "depth_H_actual_word",
+        "depth_H_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
+    ]
+  },
   "kkl-section-boundary-map-20261129": {
     "guide": "contributions/kkl_section_boundary_map_20261129/NOTE.md#kkl-section-boundary-map-20261129",
     "theorems": {
