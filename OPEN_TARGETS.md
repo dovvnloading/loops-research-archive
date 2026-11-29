@@ -31,12 +31,12 @@ In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be
 - Prerequisites (all closed): `KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN`, `KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN`
 - Stated in: [contributions/stationary_complement_singleton_20261129/NOTE.md](./contributions/stationary_complement_singleton_20261129/NOTE.md#exact-disjoint-decomposition)
 
-### `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H` · 54 depend on it
+### `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT` · 55 depend on it
 
-In the original native stationary Kahn/KKL setting, let H=b+2 and L_0^0,...,L_0^H be the canonical Q_0-selected chain. At n=H, prove that every independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^H and carries its actual-component address w_H=(L_0^1,...,L_0^H), with equality of the ordered actual connected subsets.
+In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected predecessor chain and w_H=(L_0^1,...,L_0^H) its ordered actual-component address. For an independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint of that endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=H, M_0=I_H and M_H=P_H. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every such restriction at n=H with a in J_H, or J_k intersect D empty for some 0<=k<=H, or (T intersect D disconnected and J_H intersect Q_0 empty), prove that the entire deep footprint J_0 is contained in the canonical Q_0-selected component L_0^H and the restriction carries the actual-component address w_H=(L_0^1,...,L_0^H), with each entry equal to the whole canonical connected component at the corresponding positive depth.
 
 - Prerequisites (all closed): `KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN`, `KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN`
-- Stated in: [research/mlc_unified/kkl_stationary_n2_selected_predecessor_endpoint.md](./research/mlc_unified/kkl_stationary_n2_selected_predecessor_endpoint.md#7-minimal-gate-sufficient-certificate-and-endpoint-coherence)
+- Stated in: [contributions/stationary_depth_h_20261129/NOTE.md](./contributions/stationary_depth_h_20261129/NOTE.md#genuine-partition-at-the-terminal-clock)
 
 ### `KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION` · 50 depend on it
 
@@ -171,7 +171,7 @@ Partial results on these are welcome; a complete proof needs the listed rows fir
 | Obligation | Depend on it | Open prerequisites |
 |---|---:|---|
 | `KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE` | 54 | `KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT` |
-| `KKL_STATIONARY_INCOMING_WINDOW_ANCHOR` | 51 | `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H`, `KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE` |
+| `KKL_STATIONARY_INCOMING_WINDOW_ANCHOR` | 51 | `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT`, `KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE` |
 | `KKL_STATIONARY_TWO_OCCURRENCE_BINDER` | 50 | `KKL_STATIONARY_INCOMING_WINDOW_ANCHOR` |
 | `KKL_STATIONARY_MARKED_ACCESS_ITINERARY` | 49 | `KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION` |
 | `KKL_STATIONARY_RETAINED_PORTION_REALIZATION` | 49 | `KKL_STATIONARY_TWO_OCCURRENCE_BINDER` |
@@ -259,7 +259,7 @@ Partial results on these are welcome; a complete proof needs the listed rows fir
 | `KKL_STATIONARY_BL0_UNIFORM_SURVIVOR_RESPONSE` | 1 | `KKL_STATIONARY_TYPED_PAIRED_WAVE_REALIZATION`, `KKL_WAVE_PUSHFORWARD_UNIFORM_PACKET_CONSTANT` |
 | `KKL_WANDERERS_THEOREM_COMPLETE_REPAIR` | 1 | `KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP` |
 | `VIRTUAL_VERTEX_PACKAGE_SELECTOR` | 1 | `VIRTUAL_CANTOR_PACKAGE_REALIZATION`, `VIRTUAL_WAVE_HORIZON_CERTIFICATE` |
-| `KKL_STATIONARY_PREDECESSOR_ENDPOINT_GATE_COHERENCE` | 0 | `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H` |
+| `KKL_STATIONARY_PREDECESSOR_ENDPOINT_GATE_COHERENCE` | 0 | `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY`, `KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT` |
 | `KKL_STATIONARY_SELECTED_PREDECESSOR_TERMINAL_VERTEX_SATURATION` | 0 | `KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT` |
 | `KKL_STATIONARY_SURVIVOR_EXCLUSION_OR_CHARGE` | 0 | `KKL_STATIONARY_BL0_UNIFORM_SURVIVOR_RESPONSE` |
 | `MLC` | 0 | `H1_MARKED_CONSTRUCTION`, `MBTT`, `H3_COERCIVITY`, `H4_RIGIDITY` |
