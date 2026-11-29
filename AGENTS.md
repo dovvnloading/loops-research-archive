@@ -15,6 +15,8 @@ deliver it as a pull request that passes the checks. One script carries the whol
 
 Reviewed status record: `KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP` remains **open**; PR #287 rules out exactly two source-ownership routes. See the [ledger](./ledger.json) and the [PR #287 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/287#issuecomment-7248085465).
 
+Reviewed status record: `H4_RIGIDITY` remains **open**; PR #288 rules out exactly the ordinary two-step Thurston pullback descent through even-mark forgetting and renormalization without extra marking data at quadratic centers of exact even period `2m ≥ 6`. See the [ledger](./ledger.json) and the [PR #288 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/288#issuecomment-7248249900).
+
 ## The process
 
 You need `git`, Python 3.11 or newer, and the GitHub CLI (`gh`) signed in. Nothing to install
