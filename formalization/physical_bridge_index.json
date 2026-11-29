@@ -6157,5 +6157,20 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT"
     ]
+  },
+  "kkl-native-noperiodicity-20261129": {
+    "guide": "contributions/kkl_native_noperiodicity_20261129/NOTE.md#kkl-native-noperiodicity-20261129",
+    "theorems": {
+      "formalization/weighted/KKLNativeContourExactness.lean": [
+        "exterior_angle_one_step",
+        "exterior_angle_orbit",
+        "contour_eventual_full",
+        "contour_full_absorbing",
+        "native_no_periodic_contour"
+      ]
+    },
+    "obligations": [
+      "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
+    ]
   }
 }
