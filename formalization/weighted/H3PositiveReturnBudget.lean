@@ -73,8 +73,10 @@ theorem perturb_conj (b : ℕ → ℝ) (n : ℕ) (z : ℂ) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [perturbIter,ih,star_add,star_mul,star_pow,Complex.star_def,
-      map_ofReal]
+    rw [perturbIter,perturbIter,ih,star_add,star_mul,star_pow]
+    have he : star ((b n:ℝ):ℂ) = (b n:ℂ) := by
+      apply Complex.ext <;> simp [Complex.star_def]
+    rw [he]
     ring
 
 /-- The actual selected inverse of a real target is real, as its
@@ -289,6 +291,96 @@ theorem perturb_scale (b : ℕ → ℂ) (q z : ℂ) (n : ℕ) :
   | succ n ih =>
     simp only [perturbIter,ih]
     ring
+
+/-- The small budget on a fixed subdisk is a conclusion. The inverse
+is in the original prescribed coordinates and lands in the original
+connected preimage component. -/
+theorem bounded_budget_actual_subdisk (b : ℕ → ℂ) (n : ℕ)
+    (hb : budget b n ≤ 1) :
+    ∃ g : ℂ → ℂ,
+      AnalyticOnNhd ℂ g (Metric.ball (0:ℂ) (3/200)) ∧ g 0=0 ∧
+      MapsTo g (Metric.ball (0:ℂ) (3/200)) (selectedComponent b n) ∧
+      RightInvOn g (perturbIter b n) (Metric.ball (0:ℂ) (3/200)) ∧
+      ∀ u v : ℂ, ‖u‖ ≤ 1/100 → ‖v‖ ≤ 1/100 →
+        (1/2)*‖u-v‖ ≤ ‖g u-g v‖ ∧ ‖g u-g v‖ ≤ 2*‖u-v‖ := by
+  let q : ℂ := (1/100:ℝ)
+  have hqn : ‖q‖=1/100 := by norm_num [q,Complex.norm_real]
+  have hq : q≠0 := by norm_num [q]
+  let d : ℕ → ℂ := fun i => q*b i
+  have hd : budget d n≤1/100 := by
+    change budget (fun i => q*b i) n≤1/100
+    rw [budget_scale,hqn]
+    linarith
+  obtain ⟨h,hha,hh0,_,hhr,_,hhl⟩ := budget_inverse_disk d n hd
+  let G : ℂ → ℂ := fun w => q*h (w/q)
+  let D := Metric.ball (0:ℂ) (3/200)
+  have hdiv (w : ℂ) (hw : w∈D) : w/q∈targetDisk := by
+    have hw' : ‖w‖<3/200 := by simpa [D,Metric.mem_ball,dist_zero_right] using hw
+    rw [targetDisk,Metric.mem_ball,dist_zero_right,norm_div,hqn]
+    apply (div_lt_iff₀ (by norm_num : (0:ℝ)<1/100)).mpr
+    linarith
+  have hGa : AnalyticOnNhd ℂ G D := by
+    intro w hw
+    have ha : AnalyticAt ℂ (fun z : ℂ => z/q) w := analyticAt_id.div_const q
+    have hc := AnalyticAt.comp (g := h) (f := fun z : ℂ => z/q) (hha _ (hdiv w hw)) ha
+    exact analyticAt_const.mul hc
+  have hG0 : G 0=0 := by simp [G,hh0]
+  have hret : RightInvOn G (perturbIter b n) D := by
+    intro w hw
+    change perturbIter b n (q*h (w/q))=w
+    rw [perturb_scale]
+    change q*perturbIter d n (h (w/q))=w
+    rw [hhr (hdiv w hw)]
+    field_simp [hq]
+  have hGc : IsPreconnected (G '' D) :=
+    (convex_ball (0:ℂ) (3/200)).isPreconnected.image _
+      (fun w hw => (hGa w hw).continuousAt.continuousWithinAt)
+  have h0 : (0:ℂ)∈G '' D := ⟨0,by simp [D],hG0⟩
+  have hsub : G '' D ⊆ perturbIter b n ⁻¹' openDisk := by
+    rintro _ ⟨w,hw,rfl⟩
+    change perturbIter b n (G w)∈openDisk
+    rw [hret hw]
+    exact Metric.ball_subset_ball (by norm_num : (3/200:ℝ)≤1) hw
+  have hGm : MapsTo G D (selectedComponent b n) := by
+    intro w hw
+    exact hGc.subset_connectedComponentIn h0 hsub ⟨w,hw,rfl⟩
+  refine ⟨G,hGa,hG0,hGm,hret,?_⟩
+  intro u v hu hv
+  have hunit (w : ℂ) (hw : ‖w‖≤1/100) : w/q∈unitClosed := by
+    rw [unitClosed,Metric.mem_closedBall,dist_zero_right,norm_div,hqn]
+    apply (div_le_iff₀ (by norm_num : (0:ℝ)<1/100)).mpr
+    simpa using hw
+  have hh := hhl (u/q) (hunit u hu) (v/q) (hunit v hv)
+  have hdist : ‖u/q-v/q‖=‖u-v‖/(1/100) := by
+    rw [← sub_div,norm_div,hqn]
+  have hGdist : ‖G u-G v‖=(1/100)*‖h (u/q)-h (v/q)‖ := by
+    dsimp [G]
+    rw [← mul_sub,norm_mul,hqn]
+  rw [hdist] at hh
+  rw [hGdist]
+  constructor <;> linarith [hh.1,hh.2]
+
+/-- Uniform nondegenerate local inverse for the actual selected
+regular return on a fixed subdisk in its given normalization. -/
+theorem actual_positive_regular_subdisk (R : SelectedReturn)
+    (h : PositiveRegularReturn R) :
+    ∃ g : ℂ → ℂ,
+      AnalyticOnNhd ℂ g (Metric.ball (0:ℂ) (3/200)) ∧ g 0=0 ∧
+      MapsTo g (Metric.ball (0:ℂ) (3/200)) R.source ∧
+      RightInvOn g R.map (Metric.ball (0:ℂ) (3/200)) ∧
+      ∀ u v : ℂ, ‖u‖ ≤ 1/100 → ‖v‖ ≤ 1/100 →
+        (1/2)*‖u-v‖ ≤ ‖g u-g v‖ ∧ ‖g u-g v‖ ≤ 2*‖u-v‖ := by
+  have hb := actual_positive_regular_budget R h
+  rcases h with ⟨ha,hx,hscale,hsource,_,_⟩
+  let b := orbitCoefficient R.c R.origin R.sourceScale
+  have he : R.map=perturbIter b R.depth := by
+    funext z
+    unfold SelectedReturn.map
+    rw [orbit_normalization_exact _ _ _ _ _ hx,hscale]
+    field_simp [orbitScale_ne_zero _ _ _ ha _ hx] <;> ring
+  rw [he] at hsource
+  rw [he,hsource]
+  exact bounded_budget_actual_subdisk b R.depth hb
 
 end
 end H3PositiveReturnBudget

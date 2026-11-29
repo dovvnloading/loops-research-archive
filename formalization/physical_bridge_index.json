@@ -6240,7 +6240,9 @@
         "budget_prefix_congr",
         "actual_positive_regular_budget",
         "budget_scale",
-        "perturb_scale"
+        "perturb_scale",
+        "bounded_budget_actual_subdisk",
+        "actual_positive_regular_subdisk"
       ],
       "formalization/weighted/H3PositiveReturnRadii.lean": [
         "smaller_positive_root",
