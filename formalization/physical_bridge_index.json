@@ -6133,5 +6133,32 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
     ]
+  },
+  "mapping-telescope-physical-cycles-20261129": {
+    "guide": "contributions/mapping_telescope_physical_cycles_20261129/NOTE.md#mapping-telescope-physical-cycles-20261129",
+    "theorems": {
+      "formalization/weighted/TelescopeCyclicMargins.lean": [
+        "suffix_anchor_image",
+        "suffix_anchor_mem",
+        "suffix_zero",
+        "suffix_terminal",
+        "suffix_mono",
+        "suffix_open",
+        "suffix_compact",
+        "suffix_closure_subset",
+        "suffix_prefix_image",
+        "suffix_step",
+        "suffix_injective_of_signed",
+        "cyclic_radius_lower",
+        "cyclic_radius_upper",
+        "cyclic_radius_strict",
+        "cyclicB_terminal",
+        "cyclic_planar_margins",
+        "actual_closing_return_exists"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
   }
 }
