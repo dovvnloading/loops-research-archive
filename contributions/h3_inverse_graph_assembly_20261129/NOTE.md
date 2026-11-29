@@ -46,6 +46,22 @@ but its source map, extension and finite-prefix identities are explicit.
 It concerns the ambient unrescaled branch relation, not the marked
 renormalization topology.
 
+A further uniform analytic candidate: if each nonterminal source point
+of an actual length-n orbit has modulus at least 1, then for every
+0<r≤1 the return has a holomorphic right inverse on the entire target
+disk B(F_c^n(x),r), taking that disk into B(x,r), with its center sent
+to x. Construct it by composing the nearer signed quadratic inverse
+at each point, using uniqueness inside B(a,r) and a local logarithm
+to prove analyticity. If the orbit starts at zero and the remaining
+nonterminal points satisfy the same condition, take the actual source
+U={z : z²+c∈g(B(F_c^{n+1}(0),r))}, where g is the tail inverse.
+Prove U open, containing zero, and the exact fiber relation
+F_c^{n+1}(z)=w in U iff z²+c=g(w), with compact preimages of
+compact target subsets. This has exactly the one quadratic branch at
+the initial critical point, with a target radius independent of n.
+No lower bound on the unrescaled source radius or on the normalized
+marking geometry is asserted.
+
 ## Evidence
 
 Classical screen: continuity of polynomial root multisets is classical,
