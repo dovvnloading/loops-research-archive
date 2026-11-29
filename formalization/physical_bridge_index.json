@@ -6034,6 +6034,26 @@
       "H4_RIGIDITY"
     ]
   },
+  "h4-thurston-lossless-factor-20261128": {
+    "guide": "contributions/h4_thurston_lossless_factor_20261128/NOTE.md#h4-thurston-lossless-factor-20261128",
+    "theorems": {
+      "formalization/weighted/ThurstonLosslessFactor.lean": [
+        "mark_nonzero",
+        "coefficient_nonzero",
+        "absolute_even_of_scale",
+        "coefficient_from_two_squares",
+        "lifted_square_eq",
+        "intermediate_scale_eq",
+        "recover_two_labels_later",
+        "even_word_recovers_full_marking",
+        "retained_word_recovers_full_marking",
+        "equal_factor_states_force_same_marking"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
   "real-decoration-reflection-20261128": {
     "guide": "contributions/real_decoration_reflection_20261128/NOTE.md#real-decoration-reflection-20261128",
     "theorems": {

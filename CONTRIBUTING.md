@@ -16,6 +16,8 @@ Read https://raw.githubusercontent.com/dovvnloading/loops-research-archive/main/
 
 Begin with the [research map](./RESEARCH_MAP.md), then locate the relevant statement in the manuscript or companion paper and its identifier in [`ledger.json`](./ledger.json). A useful contribution names the exact interface it changes.
 
+Reviewed status record: `KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP` remains **open**; PR #287 rules out exactly two source-ownership routes. See the [ledger](./ledger.json) and the [PR #287 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/287#issuecomment-7248085465).
+
 ## Contribution tracks
 
 ### Proof or proof repair
