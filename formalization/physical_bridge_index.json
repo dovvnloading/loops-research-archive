@@ -6144,7 +6144,23 @@
         "target_depth",
         "anchor_membership_iff",
         "marked_anchor_iff_root_continuation",
-        "root_continuation_implies_ledger"
+        "root_continuation_implies_ledger",
+        "native_continuation_unit_phase",
+        "native_unit_stage_anchor",
+        "native_source_image_open",
+        "native_source_iterate_injective",
+        "native_source_prefix_injective",
+        "native_phase_open",
+        "native_phase_preconnected",
+        "native_phase_anchor_mem",
+        "native_phase_image",
+        "native_phase_injective",
+        "native_phase_homeomorph",
+        "native_pre_root_sheet",
+        "native_pre_root_critical_empty",
+        "native_pre_root_step_degree",
+        "native_pre_root_complete_marks",
+        "continuation_with_access_implies_ledger"
       ]
     },
     "obligations": [
