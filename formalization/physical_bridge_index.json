@@ -6131,7 +6131,9 @@
       ]
     },
     "obligations": [
-      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
     ]
   },
   "stationary-complement-singleton-20261129": {
@@ -6155,7 +6157,23 @@
       ]
     },
     "obligations": [
-      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT"
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_CUTPOINT_ONLY",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+    ]
+  },
+  "stationary-disconnected-root-only-20261129": {
+    "guide": "contributions/stationary_disconnected_root_only_20261129/NOTE.md#stationary-disconnected-root-only-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDisconnectedRootOnly.lean": [
+        "native_root_connected",
+        "native_disconnected_root_only_empty",
+        "native_disconnected_root_only_selection"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
   },
   "kkl-native-noperiodicity-20261129": {
