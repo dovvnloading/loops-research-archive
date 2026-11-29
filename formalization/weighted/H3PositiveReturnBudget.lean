@@ -432,8 +432,10 @@ theorem selected_component_scale (b : ℕ → ℂ) (n : ℕ) (q : ℂ) (hq : q �
       rw [he,norm_mul] at hz'
       change perturbIter d n (z/q) ∈ openDisk
       rw [openDisk,Metric.mem_ball,dist_zero_right]
-      apply (mul_lt_mul_left₀ hqn).mp
-      simpa only [mul_one] using hz'
+      by_contra! h
+      have hle := mul_le_mul_of_nonneg_left h hqn.le
+      rw [mul_one] at hle
+      exact (not_lt_of_ge hle) hz'
   apply Subset.antisymm hmul
   intro z hz
   exact ⟨z/q,hdiv ⟨z,hz,rfl⟩,by field_simp [hq] <;> ring⟩
@@ -539,7 +541,8 @@ theorem selected_inj_of_budget (b : ℕ → ℂ) (n : ℕ) (h : budget b n ≤ 1
         simpa only [openDisk,Metric.mem_ball,dist_zero_right] using hmem
       have hl := (perturb_two_sided b n h z 0 hn (by simp)).1
       rw [perturb_zero,sub_zero,sub_zero] at hl
-      rw [sourceDisk,Metric.mem_ball,dist_zero_right]
+      change z ∈ Metric.ball (0:ℂ) 2
+      rw [Metric.mem_ball,dist_zero_right]
       linarith
   exact (perturb_injOn b n h).mono (hsub.trans Metric.ball_subset_closedBall)
 
@@ -569,8 +572,12 @@ theorem collared_ray_return_exists (c x : ℂ) (hx : x ≠ 0) :
   have hm : R.map = perturbIter b 1 := by
     funext z
     unfold SelectedReturn.map
-    rw [orbit_normalization_exact _ _ _ _ _ hregular,hscale]
-    field_simp [orbitScale_ne_zero _ _ _ ha _ hregular] <;> ring
+    have hA : orbitScale R.c R.origin R.sourceScale R.depth ≠ 0 :=
+      orbitScale_ne_zero _ _ _ ha _ hregular
+    rw [orbit_normalization_exact _ _ _ _ _ hregular,hscale,add_sub_cancel_left]
+    change orbitScale R.c R.origin R.sourceScale R.depth * perturbIter b R.depth z /
+      orbitScale R.c R.origin R.sourceScale R.depth = perturbIter b R.depth z
+    rw [mul_comm (orbitScale R.c R.origin R.sourceScale R.depth),mul_div_cancel_right₀ _ hA]
   let q : ℂ := 100
   have hq : q ≠ 0 := by norm_num [q]
   have hqn : ‖q‖ = 100 := by norm_num [q]
@@ -594,7 +601,7 @@ theorem collared_ray_return_exists (c x : ℂ) (hx : x ≠ 0) :
     rw [perturb_scale,perturb_scale] at he
     have hst : s=t := hi hs ht (mul_left_cancel₀ hq he)
     rw [hst]
-  refine ⟨R,rfl,rfl,rfl,by decide,rfl,ha,hregular,hscale,rfl,q,hqn,?_,?_⟩
+  refine ⟨R,rfl,rfl,rfl,by change 0 < (1:ℕ); omega,rfl,ha,hregular,hscale,rfl,q,hqn,?_,?_⟩
   · intro i hi
     change i < 1 at hi
     have hi0 : i=0 := by omega
