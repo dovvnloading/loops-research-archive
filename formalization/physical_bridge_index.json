@@ -6212,6 +6212,7 @@
         "returnDisk_image_closure",
         "returnCarrier_saturated",
         "suffix_eventual_margin",
+        "trapped_closing_return_of_uniform",
         "trapped_closing_return_exists"
       ],
       "formalization/weighted/TelescopeCyclicCarrierGeometry.lean": [
@@ -6222,6 +6223,14 @@
         "returnDisk_jordan",
         "deep_cyclic_geometry",
         "deep_cyclic_eventually_inside"
+      ],
+      "formalization/weighted/TelescopeCyclicMarkedReturn.lean": [
+        "physicalRoute_eq_endpoint",
+        "deep_endpoint_full_degree",
+        "deep_critical_route",
+        "finiteOrbitPacket_forward",
+        "actual_finite_marking",
+        "uniform_finite_marked_cycle_exists"
       ]
     },
     "obligations": [

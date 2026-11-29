@@ -270,10 +270,10 @@ theorem suffix_eventual_margin (c : ℂ) {n : ℕ} {r R : ℝ}
 
 /-- A witness comes from the already-merged physical uniform return
 family, with its actual critical orbit, not an assumed carrier record. -/
-theorem trapped_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
-    ∃ c : ℝ, TrappedClosingReturn (c:ℂ) (3*p)
+theorem trapped_closing_return_of_uniform (p : ℕ) (hp : 3 ≤ p) (c : ℝ)
+    (hc : PhysicalRenormalization c p) :
+    TrappedClosingReturn (c:ℂ) (3*p)
       (3 * criticalValue c p / 20) (criticalValue c p / 6) := by
-  obtain ⟨c,hc⟩ := exists_uniform_three_return p hp
   have hcanon := hc.collar.toCanonicalCollar
   have hd := hcanon.scale_pos
   have he : suffixCore (c:ℂ) (3*p) (ball 0 (criticalValue c p/6)) 0 =
@@ -282,7 +282,7 @@ theorem trapped_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
     change connectedComponentIn ((quadraticMap c)^[3*p] ⁻¹'
       ball 0 (criticalValue c p/6)) 0 = physicalSource c p
     exact (physicalSource_eq_component c p hd (collar_critical_value hcanon)).symm
-  refine ⟨c,closing_return_of_uniform p hp c hc,?_,?_⟩
+  refine ⟨closing_return_of_uniform p hp c hc,?_,?_⟩
   · intro k
     rw [he,orbit_map_eq_iterate]
     exact hc.critical_orbit_in_source k
@@ -290,6 +290,12 @@ theorem trapped_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
     change ((quadraticMap c)^[3*p]) 0 ≠ 0
     rw [ThreeReturnParent.quadratic_iterate_zero]
     exact_mod_cast hc.collar.third_return_negative.ne
+
+theorem trapped_closing_return_exists (p : ℕ) (hp : 3 ≤ p) :
+    ∃ c : ℝ, TrappedClosingReturn (c:ℂ) (3*p)
+      (3 * criticalValue c p / 20) (criticalValue c p / 6) := by
+  obtain ⟨c,hc⟩ := exists_uniform_three_return p hp
+  exact ⟨c,trapped_closing_return_of_uniform p hp c hc⟩
 
 end
 end LoopsCyclicExhaustion

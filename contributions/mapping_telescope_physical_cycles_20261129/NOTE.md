@@ -55,6 +55,19 @@ separated closed obstacles without assuming synchronized global preimages.
 The sole Jordan input is the explicit single-step consequence of
 QUADRATIC_JORDAN_BASE_CHANGE_DICHOTOMY, not WrittenPhysicalConstruction.
 
+## Exact chronological return and finite markings
+
+The full physical composition domain is identified with the selected inverse
+component of the deep root target. One inclusion uses every actual suffix
+component identity; the other uses the signed collision law to exclude an extra
+inverse component. The selected return has total analytic degree two over every
+point of its target, and every propagated critical label lies in the corresponding
+source core. For the uniform real three-return family the finite orbit packet is
+forward closed, by the actual relation f^(6p)(0)=-f^(3p)(0) and the evenness of
+f^(3p). The separated outside mark set is that packet minus the compact selected
+carrier, not a supplied record. The actual marked complements therefore obey
+forward closure and include the physical critical value at every stage.
+
 ## Boundary
 
 No ledger change is claimed pending a source-linked proof and verification.
