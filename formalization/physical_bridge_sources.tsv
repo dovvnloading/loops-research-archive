@@ -334,7 +334,6 @@ formalization/weighted/TelescopeConformalInverse.lean	CONSTRUCT
 formalization/weighted/TelescopeDeckInvolution.lean	CONSTRUCT
 formalization/weighted/TelescopeDeckRigidity.lean	CONSTRUCT
 formalization/weighted/TelescopeMovingDeck.lean	CONSTRUCT
-formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
 formalization/weighted/TelescopeParameterReturn.lean	CONSTRUCT
 formalization/weighted/TelescopePathPairing.lean	CONSTRUCT
 formalization/weighted/TelescopeRamification.lean	METADATA
@@ -364,6 +363,7 @@ formalization/weighted/ThreeReturnParentTopology.lean	METADATA
 formalization/weighted/ThreeReturnPhysical.lean	METADATA
 formalization/weighted/ThreeReturnRealization.lean	METADATA
 formalization/weighted/ThurstonEvenForgetting.lean	METADATA
+formalization/weighted/ThurstonLosslessFactor.lean	METADATA
 formalization/weighted/TwoLevelCollisions.lean	METADATA
 formalization/weighted/TwoLevelConjugacy.lean	METADATA
 formalization/weighted/TwoLevelGateDomain.lean	METADATA
@@ -697,3 +697,4 @@ formalization/weighted/QuadraticTwinMLC.lean	METADATA
 formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
+formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
