@@ -414,7 +414,7 @@ theorem native_long_left_suffix_phase_growth (c : ℂ) (q : ℕ) (hq : 0 < q)
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hscaled
         (show 0 ≤ (d:ℝ)^(k+1) by positivity)
     _ = _ := by
-      rw [List.length_append,List.length_replicate,pow_add]
+      simp only [List.length_append,List.length_replicate,pow_add]
       ring
 
 private theorem linear_le_pow (d : ℝ) (hd : 2 ≤ d) (k : ℕ) :
@@ -423,7 +423,7 @@ private theorem linear_le_pow (d : ℝ) (hd : 2 ≤ d) (k : ℕ) :
   | zero => norm_num
   | succ k ih =>
     rw [Nat.cast_succ,pow_succ]
-    have hm := mul_le_mul_of_nonneg_left hd (show 0 ≤ d^k by positivity)
+    have hm := mul_le_mul_of_nonneg_left hd (pow_nonneg (show 0 ≤ d by linarith) k)
     nlinarith only [hm,ih,show (0:ℝ) ≤ (k:ℝ) by positivity]
 
 /-- Even a constant-factor degree-rate estimate fails along any
@@ -461,7 +461,7 @@ theorem native_unbounded_left_runs_no_uniform_rate (c : ℂ) (q : ℕ) (hq : 0 <
   have hupper : d^(k j+1) ≤ (d-1)*C := hgap.trans hm
   have hlower := linear_le_pow d hd (k j+1)
   have hjR : (N:ℝ) ≤ (k j:ℝ) := by exact_mod_cast hj
-  rw [Nat.cast_add,Nat.cast_one] at hlower
+  simp only [Nat.cast_add,Nat.cast_one] at hlower
   linarith only [hupper,hlower,hN,hjR]
 
 
