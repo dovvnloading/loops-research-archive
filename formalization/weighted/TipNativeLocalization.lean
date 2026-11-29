@@ -150,7 +150,7 @@ theorem regular_real_axis_lift (c u : ℝ) (n : ℕ) (hz : R c n u=0)
     have hg : Continuous g := by
       apply continuous_iff_continuousAt.mpr
       intro t
-      exact (Complex.continuousAt_sqrt (Or.inr (hslit t))).comp
+      exact (Complex.continuousAt_sqrt (Complex.mem_slitPlane_iff.mp (hslit t))).comp
         (hδ.sub continuous_const).continuousAt
     have hg0 : g 0=((|u|:ℝ):ℂ) := by
       dsimp [g]
@@ -169,7 +169,8 @@ theorem regular_real_axis_lift (c u : ℝ) (n : ℕ) (hz : R c n u=0)
       unfold γ
       split_ifs with hs
       · rw [hg0,abs_of_nonneg hs]
-      · rw [hg0,abs_of_neg (lt_of_not_ge hs),Complex.ofReal_neg,neg_neg]
+      · change -g 0=(u:ℂ)
+        rw [hg0,abs_of_neg (lt_of_not_ge hs),Complex.ofReal_neg,neg_neg]
     have hsq (t : ℝ) : (g t)^2=δ t-(c:ℂ) :=
       Complex.cpow_nat_inv_pow _ (by decide : (2:ℕ)≠0)
     have hstep (t : ℝ) : step c (γ t)=δ t := by
@@ -239,6 +240,7 @@ private theorem terminal_in_packet : terminal⊆packet := by
 
 private theorem terminal_maps_ninth : MapsTo ninth terminal terminal := by
   rintro _ ⟨x,hx,rfl⟩
+  change orbit (tip:ℂ) 9 (x:ℂ)∈planar (K tip)
   rw [complex_R,planar_real_mem]
   have h : R tip 9 x∈R tip 9 '' K tip := ⟨x,hx,rfl⟩
   rwa [terminal_return tip tip_parameter] at h
@@ -264,7 +266,7 @@ private theorem terminal_component_ninth_at (x : ℂ) (hx : x∈terminal) :
     connectedComponentIn (ninth ⁻¹' terminal) x=terminal := by
   have hm : x∈connectedComponentIn (ninth ⁻¹' terminal) 0 := by
     rwa [actual_global_ninth_atom]
-  rw [connectedComponentIn_eq hm,actual_global_ninth_atom]
+  rw [← connectedComponentIn_eq hm,actual_global_ninth_atom]
 
 private theorem packet_terminal_component (x : ℂ) (hx : x∈terminal) :
     connectedComponentIn packet x=terminal := by
@@ -276,7 +278,7 @@ private theorem packet_terminal_component (x : ℂ) (hx : x∈terminal) :
     rwa [← he,Complex.ofReal_re]
   have hmem : (y:ℂ)∈C :=
     mem_connectedComponentIn (terminal_in_packet ⟨y,hy,rfl⟩)
-  have hY : y∈Complex.re '' C := ⟨(y:ℂ),hmem,Complex.ofReal_re⟩
+  have hY : y∈Complex.re '' C := ⟨(y:ℂ),hmem,Complex.ofReal_re y⟩
   have hp : IsPreconnected (Complex.re '' C) :=
     isPreconnected_connectedComponentIn.image _ Complex.continuous_re.continuousOn
   have hK := hp.subset_connectedComponentIn hY hsub
@@ -370,7 +372,7 @@ theorem enlargedCarrier_forward : MapsTo (step tip) enlargedCarrier enlargedCarr
   have hh := hp.subset_connectedComponentIn
     (show step tip 0∈step tip '' enlargedCarrier from ⟨0,hzero,rfl⟩) hsub
   change step tip 0∈connectedComponentIn B 0 at hanchor
-  rw [connectedComponentIn_eq hanchor] at hh
+  rw [← connectedComponentIn_eq hanchor] at hh
   exact fun z hz => hh ⟨z,hz,rfl⟩
 
 theorem enlargedCarrier_in_filled : enlargedCarrier⊆quadraticFilled (tip:ℂ) := by
@@ -383,7 +385,7 @@ theorem enlargedCarrier_in_filled : enlargedCarrier⊆quadraticFilled (tip:ℂ) 
       exact ih ((quadratic_filled_complete_invariant _ _).1 h)
   intro z hz
   exact hb 18 z (core_in_actual_filled tip tip_parameter
-    (connectedComponentIn_subset _ _ hz))
+    (connectedComponentIn_subset (orbit (tip:ℂ) 18 ⁻¹' planar (core tip)) 0 hz))
 
 theorem enlargedCarrier_full_Julia
     (he : interior (quadraticFilled (tip:ℂ))=∅) :
@@ -422,7 +424,7 @@ theorem actual_enlarged_axis_lift :
   have h := hconn.subset_connectedComponentIn (show (u:ℂ)∈
     γ '' Icc (-actualLengths.s) actualLengths.s from ⟨0,h0,hγ0⟩) hsub
   change (u:ℂ)∈connectedComponentIn (orbit (tip:ℂ) 18 ⁻¹' planar (core tip)) 0 at huc
-  rw [connectedComponentIn_eq huc] at h
+  rw [← connectedComponentIn_eq huc] at h
   exact h
 
 
