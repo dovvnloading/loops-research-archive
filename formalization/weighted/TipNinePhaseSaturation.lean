@@ -199,8 +199,8 @@ theorem source_critical_bounds (c : ℝ) (hc : TipParameter c) :
     scaled_neg (critical_enclosed c hc 9) h5,
     scaled_pos (critical_enclosed c hc 18) h6,?_⟩
   · simpa using scaled_upper 1 5 (by decide) (critical_enclosed c hc 3) h2
-  · simpa using scaled_upper (-1) 10 (by decide) (critical_enclosed c hc 6) h3
-  · simpa using scaled_lower (-1) 32 (by decide) (critical_enclosed c hc 9) h4
+  · simpa using scaled_upper (-1) 10 (by decide) (critical_enclosed c hc 6) (by simpa using h3)
+  · simpa using scaled_lower (-1) 32 (by decide) (critical_enclosed c hc 9) (by simpa using h4)
   · simpa using scaled_upper 1 32 (by decide) (critical_enclosed c hc 18) h7
 
 -- A dividing point is constructed from the exact real orbit, not
@@ -428,7 +428,7 @@ theorem U_unfold (c a : ℝ) (hK : K c ⊆ I a) :
     apply mem_iInter.mpr
     intro n
     cases n with
-    | zero => exact h.elim hK Prod.fst
+    | zero => exact h.elim (fun hx => hK hx) (fun hx => hx.1)
     | succ n =>
       rcases h with hx | ⟨hx,hy⟩
       · exact Or.inl hx
@@ -546,7 +546,7 @@ theorem terminal_return (c : ℝ) (hc : TipParameter c) :
   · rintro z ⟨x,hx,rfl⟩
     have hx0 : |x| ∈ Icc (0:ℝ) (P c 18) := by
       refine ⟨abs_nonneg _,abs_le.mpr ⟨?_,hx.2⟩⟩
-      rw [← hsym]; exact hx.1
+      linarith [hx.1,hsym]
     have he : R c 9 x = R c 9 |x| := by
       rcases le_total 0 x with hp | hn
       · rw [abs_of_nonneg hp]
@@ -607,13 +607,15 @@ theorem S_forward (c a : ℝ) (hc : TipParameter c)
     rw [hn9]
     have hm : R c 9 y ∈ R c 9 '' U c a := ⟨y,hy,rfl⟩
     rw [nine_image_U c a hc ha] at hm
-    exact hm.elim (S_phase c a 3 (by decide))
+    exact hm.elim (fun h => S_phase c a 3 (by decide) h)
       (fun h => U_subset_S c a (K_subset_U c a (K_in_spine c a hc ha.1) h))
 
 theorem S_image_exact (c a : ℝ) (hc : TipParameter c)
     (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a) :
     f c '' S c a = S c a := by
-  apply Subset.antisymm (image_subset_iff.mpr (S_forward c a hc ha))
+  apply Subset.antisymm
+  · rintro _ ⟨x,hx,rfl⟩
+    exact S_forward c a hc ha hx
   intro x hx
   obtain ⟨n,y,hy,rfl⟩ := mem_iUnion.mp hx
   by_cases hn : n.val = 0
@@ -657,8 +659,8 @@ theorem core_invariant (c : ℝ) (hc : TipParameter c) : MapsTo (f c) (core c) (
   intro x hx
   change c ≤ x^2+c ∧ x^2+c ≤ c^2+c
   have hx' : x ≤ -c := hx.2.trans hb
-  exact ⟨by positivity,by nlinarith [mul_nonneg (show 0 ≤ x-c by linarith [hx.1])
-    (show 0 ≤ -c-x by linarith [hx'])]⟩
+  refine ⟨by linarith [sq_nonneg x],?_⟩
+  nlinarith [mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hx')]
 
 theorem spine_in_core (c a : ℝ) (hc : TipParameter c) (ha : a < 1/10) :
     I a ⊆ core c := by
@@ -715,8 +717,8 @@ theorem core_full_Julia (c : ℝ) (hc : TipParameter c)
     IsConnected (Complex.ofReal '' core c) ∧
     IsConnected (Complex.ofReal '' core c)ᶜ ∧
     Complex.ofReal '' core c ⊆ frontier (quadraticFilled (c : ℂ)) := by
-  have hcomp := isCompact_Icc.image Complex.continuous_ofReal
-    (s := core c)
+  have hcomp : IsCompact (Complex.ofReal '' core c) :=
+    isCompact_Icc.image Complex.continuous_ofReal
   have hconn : IsConnected (Complex.ofReal '' core c) :=
     (isConnected_Icc (show c ≤ f c c by unfold f; linarith [sq_nonneg c])).image _
       Complex.continuous_ofReal.continuousOn
@@ -725,6 +727,717 @@ theorem core_full_Julia (c : ℝ) (hc : TipParameter c)
   refine ⟨hcomp,hconn,hf.2,?_⟩
   rw [frontier,(quadratic_filled_compact (c : ℂ)).isClosed.closure_eq,he,Set.sdiff_empty]
   exact core_in_actual_filled c hc
+
+/-! ## The exact original inventory survives in its original spine -/
+
+def OutsideSpineBox (B : Bounds) : Prop :=
+  10*B.hi < -grid ∨ grid < 10*B.lo
+
+private theorem outside_box_real {B : Bounds} {x : ℝ}
+    (h : RealEnclosed grid B x) (hb : OutsideSpineBox B) :
+    x < -(1:ℝ)/10 ∨ (1:ℝ)/10 < x := by
+  rcases hb with hb | hb
+  · exact Or.inl (by simpa using scaled_upper (-1) 10 (by decide) h (by simpa using hb))
+  · exact Or.inr (by simpa using scaled_lower 1 10 (by decide) h hb)
+
+def spineBox : Bounds := ⟨(-grid)/10,-((-grid)/10)⟩
+def spineImageBox (n : ℕ) := pointAfterAt grid n chart spineBox
+
+private theorem spine_box_enclosed (x : ℝ) (hx : x ∈ Icc (-(1:ℝ)/10) (1/10)) :
+    RealEnclosed grid spineBox x := by
+  have hl := (pointBox_enclosed (-1) 10 (by decide)).1
+  have hr := (pointBox_enclosed 1 10 (by decide)).2
+  change (spineBox.lo:ℝ) ≤ x*(grid:ℝ) ∧ x*(grid:ℝ) ≤ (spineBox.hi:ℝ)
+  refine ⟨?_,?_⟩
+  · exact hl.trans (mul_le_mul_of_nonneg_right (by simpa using hx.1) chart_scale_real_pos.le)
+  · exact (mul_le_mul_of_nonneg_right (by simpa using hx.2) chart_scale_real_pos.le).trans hr
+
+theorem spine_regular_boxes :
+    OutsideSpineBox (spineImageBox 1) ∧ OutsideSpineBox (spineImageBox 2) ∧
+    OutsideSpineBox (spineImageBox 4) ∧ OutsideSpineBox (spineImageBox 5) := by
+  unfold OutsideSpineBox
+  decide +kernel
+
+theorem packet_outside_boxes (n : Fin 8) :
+    OutsideSpineBox (packetImageBox (n.val+1)) := by
+  unfold OutsideSpineBox
+  revert n
+  decide +kernel
+
+theorem phase_outside_spine (c a : ℝ) (hc : TipParameter c) (ha : a < 1/10)
+    (n : ℕ) (hn : 0 < n) (hn9 : n < 9) :
+    Disjoint (R c n '' K c) (I a) := by
+  apply Set.disjoint_left.mpr
+  rintro _ ⟨x,hx,rfl⟩ hmem
+  have h := source_critical_bounds c hc
+  have hx' : x ∈ Icc (-(1:ℝ)/32) (1/32) :=
+    ⟨h.2.2.2.1.le.trans hx.1,hx.2.trans h.2.2.2.2.2.2.le⟩
+  let j : Fin 8 := ⟨n-1,by omega⟩
+  have hj : j.val+1=n := by dsimp [j]; omega
+  have hb := packet_outside_boxes j
+  rw [hj] at hb
+  rcases outside_box_real (packet_image_enclosed c hc x hx' n) hb with h1 | h2
+  · linarith [hmem.1]
+  · linarith [hmem.2]
+
+theorem regular_image_outside_spine (c a : ℝ) (hc : TipParameter c) (ha : a < 1/10)
+    (n : ℕ) (hn : n=1 ∨ n=2 ∨ n=4 ∨ n=5) :
+    Disjoint (R c n '' I a) (I a) := by
+  apply Set.disjoint_left.mpr
+  rintro _ ⟨x,hx,rfl⟩ hy
+  have hx' : x ∈ Icc (-(1:ℝ)/10) (1/10) :=
+    ⟨by linarith [hx.1],by linarith [hx.2]⟩
+  have hsc := R_enclosed grid chart_scale_pos chart spineBox c x
+    (parameter_enclosed c hc) (spine_box_enclosed x hx') n
+  have hb : OutsideSpineBox (spineImageBox n) := by
+    rcases hn with rfl | rfl | rfl | rfl
+    · exact spine_regular_boxes.1
+    · exact spine_regular_boxes.2.1
+    · exact spine_regular_boxes.2.2.1
+    · exact spine_regular_boxes.2.2.2
+  rcases outside_box_real hsc hb with h1 | h2
+  · linarith [hy.1]
+  · linarith [hy.2]
+
+theorem G_spine_image_lower (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a)
+    (x : ℝ) (hx : x ∈ I a) : a ≤ R c 3 x := by
+  have h : |x| ∈ Icc (0:ℝ) a := ⟨abs_nonneg _,abs_le.mpr hx⟩
+  have he : R c 3 x = R c 3 |x| := by
+    rcases le_total 0 x with hp | hn
+    · rw [abs_of_nonneg hp]
+    · rw [abs_of_nonpos hn,R_even c 2]
+  rw [he]
+  exact (G_positive_range c a hc ha _ h).1
+
+theorem six_plus_phase (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a) (n : ℕ) :
+    R c (6+n) '' U c a = R c n '' U c a ∪ R c (6+n) '' K c := by
+  calc
+    R c (6+n) '' U c a = R c n '' (R c 6 '' U c a) := iterate_image_comp c 6 n _
+    _ = R c n '' U c a ∪ R c n '' (R c 6 '' K c) := by rw [six_image_U c a hc ha,image_union]
+    _ = R c n '' U c a ∪ R c (6+n) '' K c := by rw [← iterate_image_comp c 6 n]
+
+/-- No forward-phase addition changes the original real-spine
+inventory. The one shared G-phase endpoint is already an atom. -/
+theorem S_trace_spine (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a) :
+    S c a ∩ I a = U c a := by
+  have H (n : ℕ) (hn : n < 6) (z : ℝ)
+      (hz : z ∈ R c n '' U c a) (hi : z ∈ I a) : z ∈ U c a := by
+    by_cases h0 : n=0
+    · subst n
+      obtain ⟨y,hy,he⟩ := hz
+      exact he ▸ hy
+    by_cases h3 : n=3
+    · subst n
+      obtain ⟨y,hy,rfl⟩ := hz
+      have hl := G_spine_image_lower c a hc ha y (U_subset_spine c a hy)
+      have he : R c 3 y = a := le_antisymm hi.2 hl
+      rw [he]
+      exact (endpoints_in_U c a ha).2
+    have hn' : n=1 ∨ n=2 ∨ n=4 ∨ n=5 := by omega
+    obtain ⟨y,hy,rfl⟩ := hz
+    exact (Set.disjoint_left.mp (regular_image_outside_spine c a hc ha.2.1 n hn')
+      ⟨y,U_subset_spine c a hy,rfl⟩ hi).elim
+  apply Subset.antisymm
+  · rintro z ⟨hz,hi⟩
+    obtain ⟨n,hn⟩ := mem_iUnion.mp hz
+    by_cases hn6 : n.val < 6
+    · exact H n.val hn6 z hn hi
+    have he : n.val = 6+(n.val-6) := by omega
+    have hm : z ∈ R c (6+(n.val-6)) '' U c a := he ▸ hn
+    rw [six_plus_phase c a hc ha] at hm
+    rcases hm with hm | hm
+    · exact H (n.val-6) (by omega) z hm hi
+    · exact (Set.disjoint_left.mp
+        (phase_outside_spine c a hc ha.2.1 _ (by omega) (by omega)) hm hi).elim
+  · intro z hz
+    exact ⟨U_subset_S c a hz,U_subset_spine c a hz⟩
+
+def innerGapBox := pointAfterAt grid 6 chart (pointBox 1 32)
+
+theorem inner_gap_integer : 10*innerGapBox.hi < -grid := by decide +kernel
+
+theorem inner_gap_return (c : ℝ) (hc : TipParameter c) :
+    R c 6 (1/32) < -(1:ℝ)/10 := by
+  have h := scaled_upper (-1) 10 (by decide)
+    (eval_point_enclosed c hc 1 32 (by decide) 6) (by simpa using inner_gap_integer)
+  simpa using h
+
+theorem no_new_central_atoms (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a) :
+    S c a ∩ Icc (-(1:ℝ)/32) (1/32) = K c := by
+  have hK := K_in_spine c a hc ha.1
+  have hends := source_critical_bounds c hc
+  have hsp : Icc (-(1:ℝ)/32) (1/32) ⊆ I a := by
+    intro x hx
+    exact ⟨by linarith [ha.1,hx.1],by linarith [ha.1,hx.2]⟩
+  apply Subset.antisymm
+  · rintro x ⟨hx,hsmall⟩
+    have hxU : x ∈ U c a := by
+      rw [← S_trace_spine c a hc ha]
+      exact ⟨hx,hsp hsmall⟩
+    rw [U_unfold c a hK] at hxU
+    rcases hxU with h | h
+    · exact h
+    · have hr : R c 6 x ∈ I a := U_subset_spine c a h.2
+      have hxabs : |x| ∈ Icc (0:ℝ) a :=
+        ⟨abs_nonneg _,by have ht := abs_le.mpr hsmall; linarith [ha.1]⟩
+      have ht : (1/32:ℝ) ∈ Icc 0 a := ⟨by norm_num,by linarith [ha.1]⟩
+      have hle : |x| ≤ (1:ℝ)/32 := abs_le.mpr hsmall
+      have hm := (G2_positive_strictMono c a hc ha).monotoneOn hxabs ht hle
+      have he : R c 6 x = R c 6 |x| := by
+        rcases le_total 0 x with hp | hn
+        · rw [abs_of_nonneg hp]
+        · rw [abs_of_nonpos hn,R_even c 5]
+      rw [← he] at hm
+      exfalso
+      linarith [hr.1,inner_gap_return c hc,ha.2.1]
+  · intro x hx
+    exact ⟨U_subset_S c a (K_subset_U c a hK hx),
+      ⟨hends.2.2.2.1.le.trans hx.1,hx.2.trans hends.2.2.2.2.2.2.le⟩⟩
+
+theorem central_gaps (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a) :
+    -(1:ℝ)/32 ∉ S c a ∧ (1:ℝ)/32 ∉ S c a := by
+  have h := source_critical_bounds c hc
+  constructor
+  · intro hmem
+    have hK : -(1:ℝ)/32 ∈ K c := by
+      rw [← no_new_central_atoms c a hc ha]
+      exact ⟨hmem,by constructor <;> norm_num⟩
+    linarith [hK.1,h.2.2.2.1]
+  · intro hmem
+    have hK : (1:ℝ)/32 ∈ K c := by
+      rw [← no_new_central_atoms c a hc ha]
+      exact ⟨hmem,by constructor <;> norm_num⟩
+    linarith [hK.2,h.2.2.2.2.2.2]
+
+theorem terminal_exact_component (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a)
+    (x : ℝ) (hx : x ∈ K c) :
+    connectedComponentIn (S c a) x = K c := by
+  have hKS : K c ⊆ S c a :=
+    (K_subset_U c a (K_in_spine c a hc ha.1)).trans (U_subset_S c a)
+  have hs := source_critical_bounds c hc
+  have hx' : -(1:ℝ)/32 < x ∧ x < 1/32 :=
+    ⟨hs.2.2.2.1.trans_le hx.1,hx.2.trans_lt hs.2.2.2.2.2.2⟩
+  have hcx : x ∈ connectedComponentIn (S c a) x := mem_connectedComponentIn (hKS hx)
+  apply Subset.antisymm
+  · intro y hy
+    have hyS := connectedComponentIn_subset (S c a) x hy
+    have hsmall : y ∈ Icc (-(1:ℝ)/32) (1/32) := by
+      constructor
+      · by_contra hn
+        have hm := isPreconnected_connectedComponentIn.Icc_subset hy hcx
+          (show -(1:ℝ)/32 ∈ Icc y x from ⟨(lt_of_not_ge hn).le,hx'.1.le⟩)
+        exact (central_gaps c a hc ha).1 (connectedComponentIn_subset _ _ hm)
+      · by_contra hn
+        have hm := isPreconnected_connectedComponentIn.Icc_subset hcx hy
+          (show (1:ℝ)/32 ∈ Icc x y from ⟨hx'.2.le,(lt_of_not_ge hn).le⟩)
+        exact (central_gaps c a hc ha).2 (connectedComponentIn_subset _ _ hm)
+    rw [← no_new_central_atoms c a hc ha]
+    exact ⟨hyS,hsmall⟩
+  · exact isPreconnected_Icc.subset_connectedComponentIn hx hKS
+
+/-! ## Exact physical phase components, including the noncentral ones -/
+
+def D (c : ℝ) (n : ℕ) : Set ℝ := R c n '' K c
+
+theorem D_compact (c : ℝ) (n : ℕ) : IsCompact (D c n) :=
+  isCompact_Icc.image (R_continuous c n)
+
+theorem D_connected (c : ℝ) (n : ℕ) : IsPreconnected (D c n) :=
+  isPreconnected_Icc.image _ (R_continuous c n).continuousOn
+
+theorem D_step (c : ℝ) (n : ℕ) : f c '' D c n = D c (n+1) := by
+  rw [D,D,iterate_image_comp c n 1]
+  rfl
+
+theorem D_return (c : ℝ) (hc : TipParameter c) : D c 9 = K c :=
+  terminal_return c hc
+
+theorem D_in_S (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a) (n : ℕ) (hn : n ≤ 9) :
+    D c n ⊆ S c a := by
+  by_cases h : n=9
+  · rw [h,D_return c hc]
+    exact (K_subset_U c a (K_in_spine c a hc ha.1)).trans (U_subset_S c a)
+  · intro z hz
+    obtain ⟨x,hx,rfl⟩ := hz
+    exact S_phase c a n (by omega) ⟨x,K_subset_U c a (K_in_spine c a hc ha.1) hx,rfl⟩
+
+theorem phase_anchor (c : ℝ) (hc : TipParameter c) (n : ℕ) : P c n ∈ D c n :=
+  ⟨0,K_contains_zero c hc,rfl⟩
+
+theorem D_avoids_zero (c : ℝ) (hc : TipParameter c) (n : ℕ)
+    (hn : 0<n) (hn9 : n<9) : (0:ℝ) ∉ D c n := by
+  intro h
+  exact Set.disjoint_left.mp (phase_outside_spine c (1/16) hc (by norm_num) n hn hn9)
+    h (show (0:ℝ) ∈ I (1/16) by constructor <;> norm_num)
+
+/-- An actual noncritical real phase cannot acquire an extra atom
+in its connected predecessor. Connectedness prevents changing
+sign, and the quadratic is injective on either half-line. -/
+private theorem no_extra_predecessor (c : ℝ) (B A : Set ℝ)
+    (hB : IsPreconnected B) (hA : A ⊆ B) (h0 : (0:ℝ) ∉ A)
+    (hm : MapsTo (f c) B (f c '' A)) : B ⊆ A := by
+  have h0B : (0:ℝ) ∉ B := by
+    intro h
+    obtain ⟨z,hz,he⟩ := hm h
+    have hz0 : z = 0 := by
+      change z^2+c = 0^2+c at he
+      nlinarith [sq_nonneg z]
+    exact h0 (hz0 ▸ hz)
+  intro y hy
+  obtain ⟨z,hz,he⟩ := hm hy
+  have hmul : (y-z)*(y+z)=0 := by
+    change z^2+c = y^2+c at he
+    nlinarith only [he]
+  rcases mul_eq_zero.mp hmul with h | h
+  · have he' : y=z := sub_eq_zero.mp h
+    rwa [he']
+  · have he' : y = -z := by linarith
+    have hzB := hA hz
+    exfalso
+    apply h0B
+    rcases le_total 0 z with hp | hn
+    · exact hB.Icc_subset hy hzB ⟨by linarith, hp⟩
+    · exact hB.Icc_subset hzB hy ⟨hn,by linarith⟩
+
+theorem physical_phase_exact_components (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a = a) (n : ℕ) (hn : n ≤ 9) :
+    connectedComponentIn (S c a) (P c n) = D c n := by
+  have H (k : ℕ) (hk : k ≤ 8) :
+      connectedComponentIn (S c a) (P c (9-k)) = D c (9-k) := by
+    induction k with
+    | zero =>
+      simp only [Nat.sub_zero]
+      rw [D_return c hc]
+      apply terminal_exact_component c a hc ha
+      rw [← D_return c hc]
+      exact phase_anchor c hc 9
+    | succ k ih =>
+      have hj : 0 < 9-(k+1) := by omega
+      have hj9 : 9-(k+1) < 9 := by omega
+      let n := 9-(k+1)
+      have he : n+1 = 9-k := by dsimp [n]; omega
+      let B := connectedComponentIn (S c a) (P c n)
+      have hD : D c n ⊆ B := (D_connected c n).subset_connectedComponentIn
+        (phase_anchor c hc n) (D_in_S c a hc ha n (by dsimp [n]; omega))
+      have hmaps : MapsTo (f c) B (D c (n+1)) := by
+        have hC : IsPreconnected (f c '' B) :=
+          isPreconnected_connectedComponentIn.image _ ((continuous_id.pow 2).add continuous_const).continuousOn
+        have hsub : f c '' B ⊆ S c a := by
+          rintro _ ⟨x,hx,rfl⟩
+          exact S_forward c a hc ha (connectedComponentIn_subset _ _ hx)
+        have hanchor : P c (n+1) ∈ f c '' B := ⟨P c n,hD (phase_anchor c hc n),rfl⟩
+        have him := hC.subset_connectedComponentIn hanchor hsub
+        have heq : connectedComponentIn (S c a) (P c (n+1)) = D c (n+1) := by
+          rw [he]; exact ih (by omega)
+        rw [heq] at him
+        exact fun x hx => him ⟨x,hx,rfl⟩
+      have hm' : MapsTo (f c) B (f c '' D c n) := by rw [D_step]; exact hmaps
+      exact Subset.antisymm
+        (no_extra_predecessor c B (D c n) isPreconnected_connectedComponentIn hD
+          (D_avoids_zero c hc n hj hj9) hm') hD
+  by_cases hn0 : n=0
+  · subst n
+    change connectedComponentIn (S c a) 0 = R c 0 '' K c
+    have he : R c 0 '' K c = K c := by change id '' K c = K c; rw [image_id]
+    rw [he]
+    exact terminal_exact_component c a hc ha 0 (K_contains_zero c hc)
+  · have hk : 9-n ≤ 8 := by omega
+    have he : 9-(9-n)=n := by omega
+    have hh := H (9-n) hk
+    rw [he] at hh
+    exact hh
+
+theorem phase_iterate_cycle (c : ℝ) (hc : TipParameter c) (n : ℕ) :
+    D c (9+n) = D c n := by
+  rw [D,iterate_image_comp c 9 n,terminal_return c hc]
+  rfl
+
+/-! ## The canonical interval quotient of the forward saturation -/
+
+def gapWeight (A : Set ℝ) (x : ℝ) : ℝ := by
+  classical
+  exact if A.Nonempty then Metric.infDist x A else 1
+
+theorem gapWeight_continuous (A : Set ℝ) : Continuous (gapWeight A) := by
+  classical
+  by_cases h : A.Nonempty
+  · have he : gapWeight A = (fun x : ℝ => Metric.infDist x A) := by
+      funext x
+      simp [gapWeight,h]
+    rw [he]
+    exact Metric.continuous_infDist_pt A
+  · have he : gapWeight A = (fun _ : ℝ => (1 : ℝ)) := by
+      funext x
+      simp [gapWeight,h]
+    rw [he]
+    exact continuous_const
+
+theorem gapWeight_nonneg (A : Set ℝ) (x : ℝ) : 0 ≤ gapWeight A x := by
+  classical
+  by_cases h : A.Nonempty <;> simp [gapWeight,h,Metric.infDist_nonneg]
+
+theorem gapWeight_zero_iff (A : Set ℝ) (hA : IsClosed A) (x : ℝ) :
+    gapWeight A x = 0 ↔ x ∈ A := by
+  classical
+  by_cases h : A.Nonempty
+  · simpa [gapWeight,h] using (hA.mem_iff_infDist_zero h (x := x)).symm
+  · have hn : x ∉ A := fun hx => h ⟨x,hx⟩
+    simp [gapWeight,h,hn]
+
+def gapCoord (A : Set ℝ) (l x : ℝ) : ℝ := ∫ t in l..x, gapWeight A t
+
+theorem gapCoord_continuous (A : Set ℝ) (l : ℝ) : Continuous (gapCoord A l) :=
+  intervalIntegral.continuous_primitive
+    (fun a b => (gapWeight_continuous A).intervalIntegrable a b) l
+
+theorem gapCoord_mono (A : Set ℝ) (l : ℝ) : Monotone (gapCoord A l) := by
+  intro x y hxy
+  have he := intervalIntegral.integral_add_adjacent_intervals
+    ((gapWeight_continuous A).intervalIntegrable (μ := volume) l x)
+    ((gapWeight_continuous A).intervalIntegrable (μ := volume) x y)
+  have hn := intervalIntegral.integral_nonneg_of_forall (μ := volume) hxy
+    (gapWeight_nonneg A)
+  change gapCoord A l x ≤ gapCoord A l y
+  unfold gapCoord
+  linarith
+
+theorem gapCoord_eq_iff (A : Set ℝ) (hA : IsClosed A) (l x y : ℝ)
+    (hxy : x ≤ y) :
+    gapCoord A l x = gapCoord A l y ↔ x=y ∨ Icc x y ⊆ A := by
+  have he : gapCoord A l x + (∫ t in x..y, gapWeight A t) = gapCoord A l y :=
+    intervalIntegral.integral_add_adjacent_intervals
+      ((gapWeight_continuous A).intervalIntegrable l x)
+      ((gapWeight_continuous A).intervalIntegrable x y)
+  constructor
+  · intro h
+    by_cases h' : x=y
+    · exact Or.inl h'
+    · right
+      intro t ht
+      by_contra hn
+      have hp : 0 < gapWeight A t :=
+        lt_of_le_of_ne (gapWeight_nonneg A t)
+          (Ne.symm (fun hz => hn ((gapWeight_zero_iff A hA t).1 hz)))
+      have hi : 0 < ∫ s in x..y, gapWeight A s :=
+        intervalIntegral.integral_pos (lt_of_le_of_ne hxy h')
+          (gapWeight_continuous A).continuousOn
+          (fun u _ => gapWeight_nonneg A u) ⟨t,ht,hp⟩
+      linarith
+  · rintro (rfl | hsub)
+    · rfl
+    · have hz : (∫ t in x..y, gapWeight A t) = 0 := by
+        calc
+          (∫ t in x..y, gapWeight A t) = ∫ _ in x..y, (0 : ℝ) := by
+            apply intervalIntegral.integral_congr
+            intro t ht
+            rw [uIcc_of_le hxy] at ht
+            exact (gapWeight_zero_iff A hA t).2 (hsub ht)
+          _ = 0 := intervalIntegral.integral_zero
+      linarith
+
+def q (c a x : ℝ) : ℝ := gapCoord (S c a) c x
+
+theorem q_continuous (c a : ℝ) : Continuous (q c a) :=
+  gapCoord_continuous _ _
+
+theorem q_mono (c a : ℝ) : Monotone (q c a) :=
+  gapCoord_mono _ _
+
+theorem q_equal_iff (c a x y : ℝ) :
+    q c a x = q c a y ↔ x=y ∨ uIcc x y ⊆ S c a := by
+  rcases le_total x y with h | h
+  · rw [uIcc_of_le h]
+    exact gapCoord_eq_iff _ (S_compact c a).isClosed _ _ _ h
+  · rw [uIcc_of_ge h]
+    constructor
+    · intro he
+      rcases (gapCoord_eq_iff _ (S_compact c a).isClosed _ _ _ h).1 he.symm with rfl | hsub
+      · exact Or.inl rfl
+      · exact Or.inr hsub
+    · intro he
+      exact ((gapCoord_eq_iff _ (S_compact c a).isClosed _ _ _ h).2
+        (he.elim (fun hh => Or.inl hh.symm) Or.inr)).symm
+
+theorem q_component_fiber (c a : ℝ) (hc : TipParameter c) (ha : a < 1/10)
+    (x : ℝ) (hx : x ∈ S c a) :
+    core c ∩ q c a ⁻¹' {q c a x} = connectedComponentIn (S c a) x := by
+  apply Subset.antisymm
+  · rintro y ⟨hy,he⟩
+    have he' : q c a x = q c a y := (show q c a y = q c a x from he).symm
+    rcases (q_equal_iff c a x y).1 he' with rfl | hsub
+    · exact mem_connectedComponentIn hx
+    · exact isPreconnected_uIcc.subset_connectedComponentIn
+        (left_mem_uIcc) hsub (right_mem_uIcc)
+  · intro y hy
+    have hyS := connectedComponentIn_subset (S c a) x hy
+    refine ⟨S_in_core c a hc ha hyS,?_⟩
+    have he : uIcc x y ⊆ connectedComponentIn (S c a) x := by
+      rcases le_total x y with h | h
+      · rw [uIcc_of_le h]
+        exact isPreconnected_connectedComponentIn.Icc_subset (mem_connectedComponentIn hx) hy
+      · rw [uIcc_of_ge h]
+        exact isPreconnected_connectedComponentIn.Icc_subset hy (mem_connectedComponentIn hx)
+    exact ((q_equal_iff c a x y).2
+      (Or.inr (he.trans (connectedComponentIn_subset _ _)))).symm
+
+theorem q_nonatom_fiber (c a x : ℝ) (hx : x ∈ core c) (hnot : x ∉ S c a) :
+    core c ∩ q c a ⁻¹' {q c a x} = {x} := by
+  ext y
+  constructor
+  · rintro ⟨hy,he⟩
+    have he' : q c a x = q c a y := (show q c a y=q c a x from he).symm
+    rcases (q_equal_iff c a x y).1 he' with heq | hsub
+    · exact heq.symm
+    · exact (hnot (hsub left_mem_uIcc)).elim
+  · intro h
+    have he : y=x := h
+    subst y
+    exact ⟨hx,rfl⟩
+
+theorem q_respects_dynamics (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) (x y : ℝ)
+    (he : q c a x=q c a y) :
+    q c a (f c x)=q c a (f c y) := by
+  rcases (q_equal_iff c a x y).1 he with rfl | hsub
+  · rfl
+  · apply (q_equal_iff c a _ _).2
+    right
+    have hconn : IsPreconnected (f c '' uIcc x y) :=
+      isPreconnected_uIcc.image _ ((continuous_id.pow 2).add continuous_const).continuousOn
+    have hI : uIcc (f c x) (f c y) ⊆ f c '' uIcc x y := by
+      rcases le_total (f c x) (f c y) with h | h
+      · rw [uIcc_of_le h]
+        exact hconn.Icc_subset ⟨x,left_mem_uIcc,rfl⟩ ⟨y,right_mem_uIcc,rfl⟩
+      · rw [uIcc_of_ge h]
+        exact hconn.Icc_subset ⟨y,right_mem_uIcc,rfl⟩ ⟨x,left_mem_uIcc,rfl⟩
+    intro z hz
+    obtain ⟨w,hw,rfl⟩ := hI hz
+    exact S_forward c a hc ha (hsub hw)
+
+theorem q_respects_iterates (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a)
+    (x y : ℝ) (he : q c a x=q c a y) (n : ℕ) :
+    q c a (R c n x)=q c a (R c n y) := by
+  induction n with
+  | zero => exact he
+  | succ n ih => exact q_respects_dynamics c a hc ha _ _ ih
+
+theorem q_terminal_phase_fiber (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) (n : ℕ) (hn : n≤9) :
+    core c ∩ q c a ⁻¹' {q c a (P c n)} = D c n := by
+  have hmem := D_in_S c a hc ha n hn (phase_anchor c hc n)
+  rw [q_component_fiber c a hc ha.2.1 _ hmem]
+  exact physical_phase_exact_components c a hc ha n hn
+
+theorem q_phase_distinct (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    Injective (fun n : Fin 9 => q c a (P c n.val)) := by
+  intro i j he
+  by_contra hn
+  have H (m n : ℕ) (hmn : m<n) (hn9 : n<9)
+      (he : q c a (P c m)=q c a (P c n)) : False := by
+    have h := q_respects_iterates c a hc ha _ _ he (9-m)
+    have hm : m+(9-m)=9 := by omega
+    have hn' : n+(9-m)=9+(n-m) := by omega
+    have h1 : R c (9-m) (P c m)=P c 9 := (R_add c m (9-m) 0).symm.trans (by rw [hm]; rfl)
+    have h2 : R c (9-m) (P c n)=P c (9+(n-m)) :=
+      (R_add c n (9-m) 0).symm.trans (by rw [hn']; rfl)
+    rw [h1,h2] at h
+    have hp := phase_anchor c hc (9+(n-m))
+    rw [phase_iterate_cycle c hc] at hp
+    have hpS := D_in_S c a hc ha _ (by omega) hp
+    have hmem : P c (9+(n-m)) ∈ core c ∩ q c a ⁻¹' {q c a (P c 9)} :=
+      ⟨S_in_core c a hc ha.2.1 hpS,h.symm⟩
+    rw [q_terminal_phase_fiber c a hc ha 9 (by decide),D_return c hc] at hmem
+    exact Set.disjoint_left.mp (phase_outside_spine c a hc ha.2.1 (n-m) (by omega) (by omega))
+      hp (K_in_spine c a hc ha.1 hmem)
+  have hne : i.val ≠ j.val := fun h => hn (Fin.ext h)
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact H i.val j.val h j.isLt he
+  · exact H j.val i.val h i.isLt he.symm
+
+def T (c a : ℝ) : Set ℝ := Icc (q c a c) (q c a (f c c))
+
+def pi (c a : ℝ) (x : core c) : T c a :=
+  ⟨q c a x.val,⟨q_mono c a x.property.1,q_mono c a x.property.2⟩⟩
+
+theorem pi_continuous (c a : ℝ) : Continuous (pi c a) :=
+  ((q_continuous c a).comp continuous_subtype_val).subtype_mk _
+
+theorem pi_surjective (c a : ℝ) : Surjective (pi c a) := by
+  have hle : c ≤ f c c := by unfold f; linarith [sq_nonneg c]
+  have hc : IsPreconnected (q c a '' core c) :=
+    isPreconnected_Icc.image _ (q_continuous c a).continuousOn
+  have hcov : T c a ⊆ q c a '' core c :=
+    hc.Icc_subset ⟨c,⟨le_rfl,hle⟩,rfl⟩ ⟨f c c,⟨hle,le_rfl⟩,rfl⟩
+  intro t
+  obtain ⟨x,hx,he⟩ := hcov t.property
+  exact ⟨⟨x,hx⟩,Subtype.ext he⟩
+
+theorem T_nondegenerate (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    q c a c < q c a (f c c) := by
+  have hle : c < f c c := by
+    have h := parameter_coarse c hc
+    unfold f
+    nlinarith [sq_pos_of_ne_zero (show c ≠ 0 by linarith [h.2])]
+  refine lt_of_le_of_ne (q_mono c a hle.le) ?_
+  intro he
+  rcases (q_equal_iff c a c (f c c)).1 he with hh | hh
+  · exact hle.ne hh
+  · have hmem : (1/32:ℝ) ∈ core c :=
+      spine_in_core c a hc ha.2.1 ⟨by linarith [ha.1],by linarith [ha.1]⟩
+    rw [uIcc_of_le hle.le] at hh
+    exact (central_gaps c a hc ha).2 (hh hmem)
+
+theorem pi_connected_fibers (c a : ℝ) (hc : TipParameter c) (ha : a < 1/10)
+    (t : T c a) : IsPreconnected (pi c a ⁻¹' {t}) := by
+  obtain ⟨x,rfl⟩ := pi_surjective c a t
+  let C := core c ∩ q c a ⁻¹' {q c a x.val}
+  have hC : IsPreconnected C := by
+    by_cases hx : x.val ∈ S c a
+    · change IsPreconnected (core c ∩ q c a ⁻¹' {q c a x.val})
+      rw [q_component_fiber c a hc ha _ hx]
+      exact isPreconnected_connectedComponentIn
+    · change IsPreconnected (core c ∩ q c a ⁻¹' {q c a x.val})
+      rw [q_nonatom_fiber c a _ x.property hx]
+      exact isPreconnected_singleton
+  have he : pi c a ⁻¹' {pi c a x} = (Subtype.val : core c → ℝ) ⁻¹' C := by
+    ext y
+    constructor
+    · intro hy
+      exact ⟨y.property,congrArg Subtype.val (show pi c a y=pi c a x from hy)⟩
+    · intro hy
+      exact Subtype.ext (show q c a y.val=q c a x.val from hy.2)
+  rw [he]
+  exact isEmbedding_subtype_val.isPreconnected_preimage.mpr
+    (by
+      have him : (Subtype.val : core c → ℝ) '' ((Subtype.val : core c → ℝ) ⁻¹' C) = C := by
+        apply Subset.antisymm (image_preimage_subset _ _)
+        intro z hz
+        exact ⟨⟨z,hz.1⟩,hz,rfl⟩
+      rwa [him])
+
+theorem pi_usc (c a : ℝ) (t : T c a) (O : Set (core c))
+    (hO : IsOpen O) (hsub : pi c a ⁻¹' {t} ⊆ O) :
+    ∃ V : Set (T c a), IsOpen V ∧ t ∈ V ∧ pi c a ⁻¹' V ⊆ O := by
+  letI : CompactSpace (core c) := isCompact_iff_compactSpace.mp isCompact_Icc
+  refine ⟨(pi c a '' Oᶜ)ᶜ,
+    ((pi_continuous c a).isClosedMap _ hO.isClosed_compl).isOpen_compl,?_,?_⟩
+  · rintro ⟨x,hx,hxt⟩
+    exact hx (hsub hxt)
+  · intro x hx
+    by_contra hn
+    exact hx ⟨x,hn,rfl⟩
+
+def F (c : ℝ) (hc : TipParameter c) (x : core c) : core c :=
+  ⟨f c x.val,core_invariant c hc x.property⟩
+
+theorem F_continuous (c : ℝ) (hc : TipParameter c) : Continuous (F c hc) :=
+  (((continuous_subtype_val : Continuous (Subtype.val : core c → ℝ)).pow 2).add
+    continuous_const).subtype_mk _
+
+/-- A fixed continuous quotient map on the actual enlarged carrier,
+with a unique continuous factor of the actual polynomial. The
+factor for nine physical steps is its ninth iterate. -/
+def tau (c a : ℝ) (hc : TipParameter c) (t : T c a) : T c a :=
+  pi c a (F c hc (Classical.choose (pi_surjective c a t)))
+
+theorem tau_commutes (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) (x : core c) :
+    tau c a hc (pi c a x) = pi c a (F c hc x) := by
+  unfold tau
+  apply Subtype.ext
+  apply q_respects_dynamics c a hc ha
+  exact congrArg Subtype.val (Classical.choose_spec (pi_surjective c a (pi c a x)))
+
+theorem tau_continuous (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) : Continuous (tau c a hc) := by
+  letI : CompactSpace (core c) := isCompact_iff_compactSpace.mp isCompact_Icc
+  have he : tau c a hc ∘ pi c a = pi c a ∘ F c hc :=
+    funext (tau_commutes c a hc ha)
+  have hcomp : Continuous (tau c a hc ∘ pi c a) := by
+    rw [he]
+    exact (pi_continuous c a).comp (F_continuous c hc)
+  apply continuous_iff_isClosed.mpr
+  intro A hA
+  have he' : tau c a hc ⁻¹' A = pi c a '' ((tau c a hc ∘ pi c a) ⁻¹' A) := by
+    ext y
+    constructor
+    · intro hy
+      obtain ⟨x,hx⟩ := pi_surjective c a y
+      refine ⟨x,?_,hx⟩
+      change tau c a hc (pi c a x) ∈ A
+      rwa [hx]
+    · rintro ⟨x,hx,rfl⟩
+      exact hx
+  rw [he']
+  exact (pi_continuous c a).isClosedMap _ (hA.preimage hcomp)
+
+theorem physical_iterate_semiconjugacy (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) (x : core c) (n : ℕ) :
+    ((tau c a hc)^[n] (pi c a x)).val = q c a (R c n x.val) := by
+  have hiter (n : ℕ) : R c n x.val ∈ core c := by
+    induction n with
+    | zero => exact x.property
+    | succ n ih => exact core_invariant c hc ih
+  have H (n : ℕ) : (tau c a hc)^[n] (pi c a x) = pi c a ⟨R c n x.val,hiter n⟩ := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [Function.iterate_succ_apply',ih,tau_commutes c a hc ha]
+      rfl
+  exact congrArg Subtype.val (H n)
+
+/-- Gate landings in the *original six intrinsic source records*.
+The two terminal upper-side and two terminal lower-side records
+are kept rather than selecting a collision-free sublist. -/
+inductive Gate
+  | left | loUpper | hiUpper | right | hiLower | loLower
+  deriving DecidableEq, Fintype
+
+def landing (c a : ℝ) : Gate → ℝ
+  | .left => -a
+  | .right => a
+  | .loUpper | .loLower => P c 9
+  | .hiUpper | .hiLower => P c 18
+
+def side : Gate → Bool
+  | .loUpper | .hiUpper | .left => true
+  | _ => false
+
+def gateSignature (c a : ℝ) (g : Gate) : ℝ × Bool :=
+  (q c a (landing c a g),side g)
+
+/-- Enlarging the real hull and changing the return time does not
+separate the two original upper-side flags of one collapsed atom.
+The exact same issue holds on the lower side. No conclusion about
+an enlarged complex carrier is asserted. -/
+theorem original_gate_collision (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    gateSignature c a .loUpper = gateSignature c a .hiUpper ∧
+      gateSignature c a .loLower = gateSignature c a .hiLower := by
+  have h := source_critical_bounds c hc
+  have hle : P c 9 ≤ P c 18 := by linarith [h.2.2.2.2.1,h.2.2.2.2.2.1]
+  have he : q c a (P c 9)=q c a (P c 18) :=
+    (gapCoord_eq_iff _ (S_compact c a).isClosed _ _ _ hle).2
+      (Or.inr ((K_subset_U c a (K_in_spine c a hc ha.1)).trans (U_subset_S c a)))
+  exact ⟨Prod.ext he rfl,Prod.ext he rfl⟩
+
+theorem original_gate_list_not_injective (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    ¬ Injective (gateSignature c a) := by
+  intro hi
+  have he := hi (original_gate_collision c a hc ha).1
+  cases he
+
 
 end
 end LoopsTipNinePhaseSaturation
