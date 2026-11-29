@@ -32,7 +32,9 @@ theorem returnAngle_continuous (q : ℕ) : Continuous (returnAngle q) := by
       simpa only [zero_nsmul] using
         (continuous_const : Continuous (fun _ : NativeAngle => (0 : NativeAngle)))
     | succ n ih =>
-      simpa only [succ_nsmul] using ih.add (continuous_id : Continuous (fun θ : NativeAngle => θ))
+      have h : Continuous (fun θ : NativeAngle => n • θ + θ) :=
+        ih.add (continuous_id : Continuous (fun θ : NativeAngle => θ))
+      simpa only [succ_nsmul] using h
   exact hn (2^q)
 
 theorem degree_pos (q : ℕ) : 0 < degree q := by
@@ -41,7 +43,8 @@ theorem degree_pos (q : ℕ) : 0 < degree q := by
 
 theorem degree_ge_two (q : ℕ) (hq : 0 < q) : 2 ≤ degree q := by
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hq.ne'
-  have hp : (1:ℝ) ≤ (2:ℝ)^k := by
+  have hp : ∀ k : ℕ, (1:ℝ) ≤ (2:ℝ)^k := by
+    intro k
     induction k with
     | zero => norm_num
     | succ k ih =>
@@ -49,7 +52,7 @@ theorem degree_ge_two (q : ℕ) (hq : 0 < q) : 2 ≤ degree q := by
       linarith
   unfold degree
   rw [pow_succ]
-  linarith
+  linarith [hp k]
 
 def height (H : ℝ) (q n : ℕ) : ℝ := H * (1 / degree q)^n
 
@@ -87,7 +90,8 @@ theorem height_small (H : ℝ) (q : ℕ) (hH : 0 < H) (hq : 0 < q) :
   have ht : Tendsto (fun n : ℕ => (1 / degree q)^n) atTop (𝓝 0) :=
     tendsto_pow_atTop_nhds_zero_of_lt_one hnon hlt
   have ht' : Tendsto (height H q) atTop (𝓝 0) := by
-    simpa only [height, mul_zero] using (tendsto_const_nhds (x := H)).mul ht
+    change Tendsto (fun n : ℕ => H * (1 / degree q)^n) atTop (𝓝 0)
+    simpa only [mul_zero] using (tendsto_const_nhds (x := H)).mul ht
   intro ε he
   obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp ht' ε he
   have hn := hN N le_rfl
@@ -200,7 +204,13 @@ theorem physical_trace (N : NativeData) :
     rw [N.chart_mem_iff _ _ _ (N.branchTrace a) θ h hh, N.conj θ h hh,
       N.chart_mem_iff _ _ _ (ih (a+1)) _ _ (mul_pos (degree_pos N.q) hh)]
     have hscale : degree N.q * h ≤ height N.H N.q n ↔ h ≤ height N.H N.q (n+1) := by
-      rw [← height_scale N.H N.q n, mul_le_mul_left₀ (degree_pos N.q)]
+      rw [← height_scale N.H N.q n]
+      constructor
+      · intro hm
+        by_contra hn
+        exact (not_lt_of_ge hm) (mul_lt_mul_of_pos_left (lt_of_not_ge hn) (degree_pos N.q))
+      · intro hm
+        exact mul_le_mul_of_nonneg_left hm (degree_pos N.q).le
     rw [hscale]
     change ((θ ∈ N.B (N.ω a) ∧ h ≤ height N.H N.q 1) ∧
       (returnAngle N.q θ ∈ N.A n (a+1) ∧ h ≤ height N.H N.q (n+1))) ↔
