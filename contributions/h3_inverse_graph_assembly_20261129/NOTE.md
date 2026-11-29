@@ -5,24 +5,63 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
-# Finite-depth inverse graphs and the analytic admissibility interface
+<a id="h3-inverse-graph-assembly-20261129"></a>
+
+# Finite-depth inverse graphs and uniform inverse-branch estimates
 
 ## Claim
 
-Candidate (not yet proved): construct the finite inverse-history spaces of the actual family f_c(z) = z^2+c, with continuous coherent parent maps and fixed-depth analytic graph convergence. Determine whether these facts plus a strictly smaller uniform local admissibility input for unbounded selected returns assemble the entire H3 conclusion, including all marked objects.
+Candidate recorded before formalization. Put F_c(z)=z²+c, P_{c,n}=F_c^n, and
+G_n={(c,z,w): P_{c,n}(z)=w}. Construct the actual analytic graphs via
+(c,z) ↦ (c,z,P_{c,n}(z)); the parent map is (c,z,w) ↦ (c,F_c(z),w).
+For every n, c,d,u,v construct a multiset of paired inverse leaves M_n such
+that its two projections are precisely the polynomial root multisets of
+P_{c,n}-u and P_{d,n}-v, including collisions. At each vertex choose the
+nearer sign of the second quadratic root and pair the opposite signs.
+If both parameter and terminal-target differences are at most δ, every
+paired leaf has difference at most E_n, where E_0=δ and
+E_{k+1}=sqrt(E_k+δ). This proves fixed-depth convergence with multiplicities
+and gives the actual maps between levels; no continuous square-root choice
+is assumed.
+
+Uniform attack: at a matched edge a²+c=u, b²+d=v with b the nearer sign,
+|a-b| |a| ≤ |u-v|+|c-d|. Thus if all source inverse vertices in a chosen
+history satisfy |a|≥R>1, inverse errors admit a bound independent of depth.
+One exceptional edge can instead use the square-root bound. Prove a
+uniform version by an explicit recursive invariant. This is an estimate
+in the original, unrescaled polynomial coordinates; it cannot be silently
+transferred to normalized renormalization coordinates.
 
 ## Evidence
 
-To be developed. Finite-depth polynomial-root continuity is classical; no priority claim for it. The assembly must be checked against the actual ledger wording, not a newly defined surrogate compactness predicate.
+Classical screen: continuity of polynomial root multisets is classical,
+e.g. Alexanderian, On continuous dependence of roots of polynomials on
+coefficients, Theorems 2.2 and 3.1 (https://aalexan3.math.ncsu.edu/articles/polyroots.pdf).
+The construction here is a concrete coherent pairing, not a priority claim
+on root continuity. Ordinary complex bounds and Carathéodory compactness
+are classical in the setting where their modulus hypotheses hold: Lyubich,
+Dynamics of quadratic polynomials I-II (Acta Math. 178 (1997)), §§5, 9 and
+Lyubich–Yampolsky, Complex bounds for real maps, Theorem 1.1.
+Neither gives the unqualified marked admissibility of H3.
 
 ## Dependencies
 
-H3_COERCIVITY; BACKWARD_RECORD; H3_SYMBOLIC_SIDE_COMPACTNESS. Open gates are not assumed as proved.
+H3_COERCIVITY; existing actual quadratic polynomial, inverse fiber and
+analytic iterate lemmas in the weighted Lean project. No open obligation
+is assumed as proved.
 
 ## Boundary
 
-No ledger change is yet proposed. In particular an inverse-history limit in an ambient product does not automatically give nondegenerate marked renormalizations.
+A source-faithful decomposition has to additionally establish that the
+selected normalized analytic domains and all marked objects (including
+relative covers, prime ends, response and Value) are represented in the
+same topology and satisfy local extension and nondegeneracy estimates.
+ResearchGates.H3 has an uninstantiated compactness predicate; replacing
+it by compactness of G_n would not prove the ledger H3. The intended
+assembly cannot be claimed solely from the graph theorem. No ledger
+change is yet proposed.
 
 ## Attribution
 
-Rouché's theorem, polynomial root continuity, and the archive's source specification in master_transition.md M6.
+The classical results above and the archive's master_transition.md M6,
+mlc_closure_proposition.md UPTCR-5, and proved finite-fiber tools.
