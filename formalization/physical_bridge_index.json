@@ -6135,6 +6135,22 @@
         "quotientParent_continuous",
         "quotientParent_physical",
         "native_parent_history_stable"
+      ],
+      "formalization/weighted/NativeIntervalAtomQuotient.lean": [
+        "gapWeight_continuous",
+        "gapWeight_nonneg",
+        "gapWeight_zero_iff",
+        "gapCoordinate_continuous",
+        "gapCoordinate_mono",
+        "gapCoordinate_eq_iff",
+        "realInventory_closed",
+        "interval_atomRel_iff",
+        "interval_coordinate_exact",
+        "intervalCoordinate_continuous",
+        "intervalCoordinate_surjective",
+        "fixed_interval_quotient",
+        "fixed_interval_nontrivial",
+        "fixed_gate_signature_iff"
       ]
     },
     "obligations": [
