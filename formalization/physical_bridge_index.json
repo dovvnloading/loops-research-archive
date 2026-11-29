@@ -6175,5 +6175,20 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "stationary-missed-contact-20261129": {
+    "guide": "contributions/stationary_missed_contact_20261129/NOTE.md#stationary-missed-contact-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryMissedContact.lean": [
+        "open_limb_sector_support",
+        "marked_interval_support_preconnected",
+        "marked_interval_all_parent_support",
+        "marked_lift_no_missed_contact",
+        "selection_excludes_missed_contact"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT"
+    ]
   }
 }
