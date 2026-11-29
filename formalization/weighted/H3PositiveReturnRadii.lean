@@ -79,9 +79,9 @@ theorem safe_history_below (b T : ℕ → ℝ) (n : ℕ) (r : ℝ)
     have hlast := hrec n (by omega)
     obtain ⟨s,hs,hsT,hsb,hseq⟩ := smaller_positive_root (b n) (T n) r
       (hb n (by omega)) (hT n (by omega)) hr (by rw [← hlast]; exact hrT)
-    obtain ⟨t,ht,htpos,htrec⟩ := ih
+    obtain ⟨t,ht,htpos,htrec⟩ := ih s
       (fun i hi => hb i (by omega)) (fun i hi => hT i (by omega))
-      (fun i hi => hrec i (by omega)) s hs hsT
+      (fun i hi => hrec i (by omega)) hs hsT
     let u := Function.update t (n+1) r
     have hu (i : ℕ) (hi : i ≤ n) : u i=t i := by
       simp [u,show i ≠ n+1 by omega]
@@ -150,7 +150,7 @@ theorem safe_ratio_step (b t s : ℕ → ℝ) (i : ℕ)
 depth, with a strict gap from criticality at the smaller target radius. -/
 theorem safe_ratio_budget (b t s : ℕ → ℝ) (n : ℕ)
     (hb : ∀ i<n, 0≤b i)
-    (ht : ∀ i≤n, 0<t i ∧ t i≤s i)
+    (ht : ∀ i≤n, 0 < t i ∧ t i ≤ s i)
     (hs : ∀ i≤n, 0<s i)
     (htrec : ∀ i<n, t (i+1)=t i-b i*(t i)^2)
     (hsrec : ∀ i<n, s (i+1)=s i-b i*(s i)^2 ∧ b i*s i≤1/2)
