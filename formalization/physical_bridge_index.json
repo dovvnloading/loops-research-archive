@@ -6163,6 +6163,12 @@
         "suffix_small_jordan",
         "cyclic_jordan_geometry",
         "cyclic_endpoint_degree"
+      ],
+      "formalization/weighted/TelescopePeripheralConstruction.lean": [
+        "peripheral_section_generates",
+        "global_lift_extends_peripheral_section",
+        "peripheral_path_transport",
+        "actual_peripheral_bases"
       ]
     },
     "obligations": [

@@ -19,6 +19,10 @@ The first module constructs the physical cyclic compact containments, exact pull
 
 The next module uses only the literal one-step consequence `QuadraticJordanBaseChange` of the ledger's proved `QUADRATIC_JORDAN_BASE_CHANGE_DICHOTOMY`, Theorem 9.1 (apply to a large round disk under the actual quadratic, with the smaller Jordan target inside its image). This written theorem is exposed as a premise, not introduced as a trust assumption and not replaced by the whole physical cyclic construction. All intermediate domains are actual suffix components. The signed collision theorem on the larger return implies that each later suffix is univalent. Hence the critical value is absent from every later target, even from the closure of each smaller target. The one-step Jordan pullback result applies recursively, including to the first critical stage. The selected endpoint has full analytic fiber multiplicity two by the merged saturated return theorem. No phase test is introduced.
 
+## Global peripheral lift mechanism
+
+For the actual connected complement component and the chosen connected preimage component, forward closure supplies a global inclusion (not an equality of obstacle preimages, which #293 excludes). The new module constructs a collar section from the peripheral subgroup equality using Mathlib's proved lifting criterion. The induced fundamental-group map of that section is surjective, by covering-map injectivity on fundamental groups. Thus if the physical inclusion or return carries the source collar into the target collar, the based lift over the entire source cover exists and agrees on the whole collar with the target section, without any path-pair phase test. This proves the global lifting mechanism for peripheral covers; the actual native marking/cover family, all prescribed external phase paths, and nonempty source-authorized virtual subclass still have to be linked to this construction.
+
 ## Boundary
 
 No ledger change is claimed pending a source-linked proof and verification.
