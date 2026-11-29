@@ -9,7 +9,7 @@ human_review: none
 
 # Two exact obstructions to coordinate- and label-indexed source ownership
 
-## Claim and scope
+## Claim
 
 For the **actual archived** 396 atomic occurrences of the locked KKL Wave/Value/WAD/translation-marking/Wanderers source manifest, no total display-row assignment exists if an occurrence may choose a row by overlap with either its own source coordinates or its resolved definition coordinates, with a further fallback for genuine external-boundary occurrences. Even on the covered source occurrences, a row assignment factoring through resolved reference identity is impossible. These are no-go theorems for two specific finite compilation routes to the selected obligation, not a claim that a source-faithful semantic map cannot exist.
 
@@ -23,7 +23,7 @@ The exact obligation is: Complete the target-first source boundary map for the a
 
 The proof data are the repository's `research/mlc_unified/kkl_wave_atomic_source_occurrence_manifest.json` and the D/W/T table in `research/mlc_unified/direct_decoration_wave_proof_use_ledger.md`, at main 27715625159b143ad0c2d01f256199f14824d59b. The earlier note already warns that display buckets overlap and are not a completed binder table. The additional result here is an exact obstruction, including after a generous definition-coordinate fallback and on covered occurrences alone. No earlier closed or merged PR title naming this obligation was found in the 276 closed PRs examined, nor was it claimed in the open PRs when this draft was opened.
 
-## Lean certificate
+## Evidence
 
 `KKLSourceOccurrenceCover.lean` contains the complete finite data, not a replacement model. The file index is 0 for waves-with-Misha.tex, 1 for not-all-good2.tex, 2 for value1.tex. A display row is a candidate if even one source line overlaps a listed interval in the same file. This is weaker than full containment. For endpoint-boundary choices, we also allow any row overlapping a resolved definition and a special boundary choice exactly for the manifest's genuine boundary statuses.
 
@@ -41,6 +41,10 @@ Run `python contributions/kkl_occurrence_cover_obstruction_20261128/check_source
 
 The local chat environment had no GitHub clone access and no Lean executable. The obligation was therefore read directly from the pinned ledger and evidence via GitHub; the literal local `show` command and local intake check could not be executed before claiming. The checker will run `show` in repository CI. Build and intake status must be determined from CI, not from this note. Source/manifest correspondence is to the archived data; this contribution does not independently reconstruct the external locked TeX corpus.
 
-## Remaining open
+## Boundary
 
 The selected obligation remains open. No full typed binder map, prose invocation assignment, theorem-hypothesis substitutions, analytic realization, or comparison of geometric restrictions with parameterized lifts is proved. This packet only excludes the two stated routes and gives exact obstructions on the obligation's own source objects. No change to the ledger, no closure of any downstream obligation, and no claim of MLC.
+
+## Attribution
+
+This certificate uses the archive's previously proved atomic source manifest and its D/W/T catalogue as inputs; it does not claim authorship of those inputs or of KKL's mathematical results. The new finite obstruction and Lean proof attempt were produced by ChatGPT (GPT-6.2). No human review has been performed.
