@@ -107,6 +107,52 @@ theorem disconnected_root_case_empty (p : X → V)
   intro h
   exact h.1 (native_root_preconnected p hp hsurj hf a d hd ha D T hD hTc hT hu)
 
+/-- A singleton quotient fiber gives arbitrarily small compact connected
+neighborhoods in the actual carrier. No local connectivity of the
+whole physical filled set is needed for the cutpoint argument. -/
+theorem singleton_fiber_small_carrier_neighborhood (p : X → V)
+    (hp : Continuous p) (hsurj : Surjective p)
+    (hf : ∀ y : V, IsPreconnected (p ⁻¹' {y}))
+    (a : X) (ha : p ⁻¹' ({p a} : Set V) = {a})
+    (T O : Set X) (hTc : IsClosed T) (hT : IsConnected T)
+    (haT : a ∈ T) (hOo : IsOpen O) (haO : a ∈ O)
+    (hu : ∀ U V : Set X, IsClosed U → IsClosed V →
+      IsConnected U → IsConnected V → IsPreconnected (U ∩ V)) :
+    ∃ C : Set X, IsCompact C ∧ IsConnected C ∧ C ⊆ T ∩ O ∧
+      ∃ N : Set X, IsOpen N ∧ a ∈ N ∧ T ∩ N ⊆ C := by
+  let W : Set V := (p '' Oᶜ)ᶜ
+  have hWo : IsOpen W := (hp.isClosedMap _ hOo.isClosed_compl).isOpen_compl
+  have haW : p a ∈ W := by
+    rintro ⟨z, hz, he⟩
+    have hmem : z ∈ p ⁻¹' ({p a} : Set V) := he
+    rw [ha] at hmem
+    have hza : z = a := hmem
+    exact hz (hza.symm ▸ haO)
+  let W' := connectedComponentIn W (p a)
+  have hW'o : IsOpen W' := hWo.connectedComponentIn
+  have hW'c : IsConnected W' := isConnected_connectedComponentIn_iff.mpr haW
+  have hpW' : p a ∈ W' := mem_connectedComponentIn haW
+  have hW's : W' ⊆ W := connectedComponentIn_subset _ _
+  obtain ⟨B, hBc, hBk, hBW, haB⟩ :=
+    LoopsTerminalFiberExclusion.compact_connected_envelope W' {p a}
+      hW'o hW'c isCompact_singleton (singleton_subset_iff.mpr hpW')
+  have haBi : p a ∈ interior B := haB (mem_singleton _)
+  have haB' : a ∈ p ⁻¹' B := interior_subset haBi
+  have hBk' : IsConnected (p ⁻¹' B) :=
+    ⟨⟨a, haB'⟩, preconnected_preimage_closed_fibers p hp.isClosedMap hsurj
+      hf hBk.isPreconnected⟩
+  have hBclosed := hBc.isClosed.preimage hp
+  refine ⟨T ∩ p ⁻¹' B, (hTc.inter hBclosed).isCompact,
+    ⟨⟨a, haT, haB'⟩, hu T (p ⁻¹' B) hTc hBclosed hT hBk'⟩,
+    ?_, p ⁻¹' interior B, isOpen_interior.preimage hp, haBi, ?_⟩
+  · intro z hz
+    refine ⟨hz.1, ?_⟩
+    by_contra hzO
+    have hzW : p z ∈ W := hW's (hBW hz.2)
+    exact hzW ⟨z, hzO, rfl⟩
+  · intro z hz
+    exact ⟨hz.1, interior_subset hz.2⟩
+
 end Root
 
 variable {Y Z : Type*} [MetricSpace Y] [MetricSpace Z]
@@ -283,5 +329,91 @@ theorem inclusive_horizon_physical_case
     hQparent hLparent i hi K e M hM hproper hK hgraph S hcompact
     hnest hne hconn hinner
   exact ⟨havoid, hcontact, Or.inl hroot⟩
+
+
+/-- Missing contact is tested first, without excluding a cutpoint. -/
+def AnyMissedLimbCase {X : Type*}
+    (i : X → Z) (M : ℕ → Y → Z) (S : ℕ → Set Y)
+    (D : Set X) (n : ℕ) : Prop :=
+  ∃ k ≤ n, ¬ (endpointFootprint (M k) S ∩ i '' D).Nonempty
+
+/-- For the singleton cutpoint impression (verified by the native
+prime-end argument in NOTE.md), cutpoint contact forces a root miss. -/
+theorem terminal_cutpoint_forces_root_miss {X : Type*}
+    (i : X → Z) (hi : Injective i)
+    (M : ℕ → Y → Z) (S : ℕ → Set Y)
+    (D : Set X) (a : X) (n : ℕ) (ha : a ∉ D)
+    (hsingle : CutpointCase i M S a n →
+      endpointFootprint (M n) S = {i a})
+    (hcut : CutpointCase i M S a n) :
+    ¬ (endpointFootprint (M n) S ∩ i '' D).Nonempty := by
+  rw [hsingle hcut]
+  rintro ⟨z, hz, hzD⟩
+  obtain ⟨v, hv, he⟩ := hzD
+  have hza : z = i a := hz
+  exact ha ((hi (he.trans hza)) ▸ hv)
+
+theorem cutpoint_without_miss_empty {X : Type*}
+    (i : X → Z) (hi : Injective i)
+    (M : ℕ → Y → Z) (S : ℕ → Set Y)
+    (D : Set X) (a : X) (n : ℕ) (ha : a ∉ D)
+    (hsingle : CutpointCase i M S a n →
+      endpointFootprint (M n) S = {i a}) :
+    ¬ (CutpointCase i M S a n ∧ ¬ AnyMissedLimbCase i M S D n) := by
+  rintro ⟨hcut, hno⟩
+  exact hno ⟨n, le_rfl,
+    terminal_cutpoint_forces_root_miss i hi M S D a n ha hsingle hcut⟩
+
+theorem native_selection_from_missed_limb
+    {X V : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    [TopologicalSpace V] [CompactSpace V] [T2Space V] [LocallyConnectedSpace V]
+    (F : X → X) (D T : Set X) (Q L : ℕ → Set X) (q : ℕ → X)
+    (a d : X) (n : ℕ)
+    (hF : Continuous F) (hfix : F a = a)
+    (hDcomp : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (hopen : IsOpenMap F) (hD : IsOpen D)
+    (hcover : D ⊆ F '' D) (hinj : InjOn F (D ∩ F ⁻¹' D))
+    (hL0 : L 0 = T ∩ D) (hLD : ∀ j ≤ n, L j ⊆ D)
+    (hQ0 : IsPreconnected (Q 0))
+    (hQsub : ∀ j ≤ n, Q j ⊆ L j)
+    (hq : ∀ j ≤ n, q j ∈ Q j)
+    (hQparent : ∀ j < n, F '' Q (j+1) = Q j)
+    (hLparent : ∀ j < n, L (j+1) =
+      connectedComponentIn (F ⁻¹' L j) (q (j+1)))
+    (i : X → Z) (hi : Injective i) (K : Set Y) (e : K ≃ₜ X)
+    (M : ℕ → Y → Z) (hM : ∀ k ≤ n, Continuous (M k))
+    (hproper : IsProperMap (M n))
+    (hK : (M n) ⁻¹' range i = K)
+    (hgraph : ∀ (z : K) k, k ≤ n → M k z = i ((F^[k]) (e z)))
+    (S : ℕ → Set Y) (hcompact : IsCompact (closure (M n '' S 0)))
+    (hnest : Antitone S) (hne : ∀ m, (S m).Nonempty)
+    (hconn : ∀ m, IsPreconnected (S m))
+    (hinner : endpointFootprint (M n) S ⊆ i '' T)
+    (p : X → V) (hp : Continuous p) (hsurj : Surjective p)
+    (hf : ∀ y : V, IsPreconnected (p ⁻¹' {y}))
+    (hd : d ≠ a) (ha : p ⁻¹' ({p a} : Set V) = {a})
+    (hTc : IsClosed T) (hT : IsConnected T)
+    (hu : ∀ U V : Set X, IsClosed U → IsClosed V →
+      IsConnected U → IsConnected V → IsPreconnected (U ∩ V))
+    (hsingle : CutpointCase i M S a n →
+      endpointFootprint (M n) S = {i a})
+    (hmiss : AnyMissedLimbCase i M S D n → ProperParentSelection F i M S L n) :
+    ProperParentSelection F i M S L n := by
+  have haD : a ∉ D := by
+    intro h
+    have h' : a ∈ connectedComponentIn ({a} : Set X)ᶜ d := hDcomp ▸ h
+    exact (connectedComponentIn_subset _ _ h') (mem_singleton _)
+  have hroot : IsPreconnected (L 0) := by
+    rw [hL0]
+    exact native_root_preconnected p hp hsurj hf a d hd ha D T hDcomp hTc hT hu
+  apply native_selection_from_two_remaining_cases F D T Q L q a d n
+    hF hfix hDcomp hopen hD hcover hinj hL0 hLD hQ0 hQsub hq
+    hQparent hLparent i hi K e M hM hproper hK hgraph S hcompact
+    hnest hne hconn hinner hroot
+  · intro hc
+    exact hmiss ⟨n, le_rfl, terminal_cutpoint_forces_root_miss i hi M S D a n
+      haD hsingle hc⟩
+  · intro hm
+    exact hmiss hm.2
 
 end LoopsStationaryParentResidual

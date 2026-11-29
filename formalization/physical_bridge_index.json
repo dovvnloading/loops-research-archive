@@ -6125,10 +6125,14 @@
         "punctured_limb_compact_bridge",
         "native_root_preconnected",
         "disconnected_root_case_empty",
+        "singleton_fiber_small_carrier_neighborhood",
         "deepest_mark_forces_all_contacts",
         "selection_excludes_cutpoint",
         "native_selection_from_two_remaining_cases",
-        "inclusive_horizon_physical_case"
+        "inclusive_horizon_physical_case",
+        "terminal_cutpoint_forces_root_miss",
+        "cutpoint_without_miss_empty",
+        "native_selection_from_missed_limb"
       ]
     },
     "obligations": [
