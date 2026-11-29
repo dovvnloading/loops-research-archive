@@ -165,7 +165,8 @@ def NormalizedGraphCompactness (R : ℕ → ℕ → SelectedReturn) : Prop :=
     StrictMono φ ∧ (∀ j k, (R j k).realizes (f j k)) ∧
     Tendsto (fun j => f (φ j)) atTop (𝓝 g) ∧
     ∀ k, AnalyticOnNhd ℂ (diskExtend (g k)) (Metric.ball (0:ℂ) 1) ∧
-      InjOn (diskExtend (g k)) (Metric.ball (0:ℂ) 1) ∧ g k diskZero = 0
+      InjOn (diskExtend (g k)) (Metric.ball (0:ℂ) 1) ∧ g k diskZero = 0 ∧
+      ∃ M m : ℝ, 0 < m ∧ 0 ≤ M ∧ g k ∈ diskBounds M m
 
 theorem normalized_graph_compactness_of_uniform
     (R : ℕ → ℕ → SelectedReturn)
@@ -184,7 +185,7 @@ theorem normalized_graph_compactness_of_uniform
     (continuous_apply k).continuousAt.tendsto.comp hlim
   have hb := Set.mem_univ_pi.mp hg k
   exact ⟨disk_uniform_analytic_limit _ _ hl (fun j => (hf (φ j) k).1.2.2.2.2.2.2.2.1),
-    diskBounds_injOn _ _ (hpos k).1 _ hb,hb.1⟩
+    diskBounds_injOn _ _ (hpos k).1 _ hb,hb.1,M k,m k,(hpos k).1,(hpos k).2,hb⟩
 
 /-- Use the previous actual quadratic-history extraction, on a product
 with the compact chart family and the already compact exact side-state.
@@ -205,7 +206,8 @@ theorem joint_normalized_atlas_limit {S : Type*} [TopologicalSpace S]
       Tendsto (fun j => ((c (φ j),extendHistory (c (φ j)) (x (φ j)) (n (φ j))),
         (f (φ j),s (φ j)))) atTop (𝓝 (p,(g,t))) ∧
       (∀ k, AnalyticOnNhd ℂ (diskExtend (g k)) (Metric.ball (0:ℂ) 1) ∧
-        InjOn (diskExtend (g k)) (Metric.ball (0:ℂ) 1) ∧ g k diskZero = 0) ∧
+        InjOn (diskExtend (g k)) (Metric.ball (0:ℂ) 1) ∧ g k diskZero = 0 ∧
+        ∃ M m : ℝ, 0 < m ∧ 0 ≤ M ∧ g k ∈ diskBounds M m) ∧
       (∀ k ε, 0 < ε → ∀ᶠ j in atTop,
         ∀ q ∈ pairedLeaves (c (φ j)) p.1 k
           (returnOrbit (c (φ j)) (x (φ j)) (n (φ j))) (p.2 0), ‖q.1-q.2‖ < ε) := by
