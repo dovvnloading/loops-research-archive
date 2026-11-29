@@ -6175,5 +6175,170 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "h3-inverse-graph-assembly-20261129": {
+    "guide": "contributions/h3_inverse_graph_assembly_20261129/NOTE.md#h3-inverse-graph-assembly-20261129",
+    "theorems": {
+      "formalization/weighted/QuadraticInverseGraphMatching.lean": [
+        "graphParam_range",
+        "graphParam_contDiff",
+        "inverseGraph_closed",
+        "return_shift",
+        "graphParent_contDiff",
+        "graphParent_image",
+        "nearRoot_spec",
+        "nearRoot_nearest",
+        "nearRoot_square_bound",
+        "nearRoot_linear_bound",
+        "pairedLeaves_card",
+        "pairedLeaves_factor_left",
+        "pairedLeaves_factor_right",
+        "pairedLeaves_roots_left",
+        "pairedLeaves_roots_right",
+        "errorRadius_continuous",
+        "errorRadius_zero",
+        "pairedLeaves_close",
+        "fixed_depth_multiset_matching",
+        "exceptionBudget_monotone",
+        "exceptionBudget_stable",
+        "exceptionBudget_continuous",
+        "exceptionBudget_zero",
+        "shadow_by_exception_budget",
+        "bounded_exception_shadowing"
+      ],
+      "formalization/weighted/QuadraticInverseHistoryCompactness.lean": [
+        "pairedLeaves_parent",
+        "actual_return_proper",
+        "extendHistory_prefix",
+        "extendHistory_step",
+        "inverse_stays_bounded",
+        "boundedHistories_closed",
+        "boundedHistories_compact",
+        "extendHistory_mem",
+        "joint_history_limit",
+        "eventually_actual_prefix",
+        "pairedLeaves_eventually_close",
+        "joint_branch_graph_assembly"
+      ],
+      "formalization/weighted/QuadraticUniformInverseDisks.lean": [
+        "nearRoot_mem_ball",
+        "root_unique_in_ball",
+        "nearRoot_analyticOn",
+        "nearRoot_center",
+        "returnInverse_disk",
+        "uniform_critical_return_graph"
+      ],
+      "formalization/weighted/H3NormalizedReturnAtlas.lean": [
+        "diskExtend_coe",
+        "diskExtend_zero",
+        "diskBounds_closed",
+        "diskBounds_compact",
+        "diskBounds_injOn",
+        "disk_uniform_analytic_limit",
+        "normalized_graph_compactness_of_uniform",
+        "joint_normalized_atlas_limit",
+        "marked_graph_incidence_limit"
+      ],
+      "formalization/weighted/H3NormalizedReturnReconstruction.lean": [
+        "disk_deriv_lower",
+        "disk_analytic_inverse",
+        "power_proper",
+        "power_return_reconstruction",
+        "selected_source_eq_power",
+        "selected_map_eq_power",
+        "normalized_graph_limits_are_proper"
+      ],
+      "formalization/weighted/H3SourceMarkedDecomposition.lean": [
+        "compatible_closed",
+        "H3_COERCIVITY_of_uniform_and_realization"
+      ]
+    },
+    "obligations": [
+      "H3_COERCIVITY"
+    ]
+  },
+  "h3-normalized-radius-budget-20261129": {
+    "guide": "contributions/h3_normalized_radius_budget_20261129/NOTE.md#h3-normalized-radius-budget-20261129",
+    "theorems": {
+      "formalization/weighted/H3NormalizedOrbitBudget.lean": [
+        "budget_nonneg",
+        "perturb_zero",
+        "perturb_analytic",
+        "perturb_budget_control",
+        "perturb_deviation_lip",
+        "perturb_two_sided",
+        "orbitScale_ne_zero",
+        "orbit_normalization_exact",
+        "critical_normalization_exact"
+      ],
+      "formalization/weighted/H3BudgetInverseDisk.lean": [
+        "perturb_injOn",
+        "perturb_deriv_ne_zero",
+        "perturb_image_contains_disk",
+        "budget_inverse_disk"
+      ],
+      "formalization/weighted/H3BudgetActualSelectedReturn.lean": [
+        "power_preimage_preconnected",
+        "budget_realizes_selected_component",
+        "regular_selected_budget",
+        "critical_selected_budget"
+      ],
+      "formalization/weighted/H3ElementaryReturnAdmissibility.lean": [
+        "elementary_critical_value_excluded",
+        "elementary_coefficient_bound",
+        "rightRoot_square",
+        "rightRoot_close",
+        "rightRoot_sector",
+        "rightRoot_pair",
+        "discriminant_distance",
+        "elementaryInverse_zero",
+        "elementary_denominator",
+        "elementary_inverse_bound",
+        "elementary_inverse_equation",
+        "elementary_inverse_analytic",
+        "elementary_inverse_two_sided",
+        "elementary_inverse_parameter_bound",
+        "elementary_actual_return_chart",
+        "elementary_graph_sequence_limit"
+      ],
+      "formalization/weighted/H3PositiveReturnBudget.lean": [
+        "step_open_proper",
+        "perturb_open_proper",
+        "selectedComponent_onto",
+        "perturb_conj",
+        "real_inverse_exists",
+        "perturb_ofReal",
+        "realPerturb_nonneg_forward",
+        "budget_of_negative_endpoint",
+        "positive_selected_budget_for_radius",
+        "positive_selected_budget",
+        "perturb_prefix_congr",
+        "budget_prefix_congr",
+        "actual_positive_regular_budget",
+        "budget_scale",
+        "perturb_scale",
+        "bounded_budget_actual_subdisk",
+        "actual_positive_regular_subdisk",
+        "selected_component_scale",
+        "scaled_ray_selected_budget",
+        "actual_scaled_ray_budget",
+        "collared_ray_return_chart",
+        "selected_inj_of_budget",
+        "collared_ray_return_exists",
+        "collared_ray_atlas_uniform",
+        "collared_ray_atlas_limit"
+      ],
+      "formalization/weighted/H3PositiveReturnRadii.lean": [
+        "smaller_positive_root",
+        "safe_history_below",
+        "selected_safe_history",
+        "safe_ratio_step",
+        "safe_ratio_budget",
+        "selected_relative_budget"
+      ]
+    },
+    "obligations": [
+      "H3_COERCIVITY"
+    ]
   }
 }
