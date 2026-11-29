@@ -697,3 +697,4 @@ formalization/weighted/QuadraticTwinMLC.lean	METADATA
 formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
+formalization/weighted/KKLTraceSubordination.lean	METADATA
