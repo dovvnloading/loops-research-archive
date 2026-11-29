@@ -6155,6 +6155,14 @@
         "cyclicB_terminal",
         "cyclic_planar_margins",
         "actual_closing_return_exists"
+      ],
+      "formalization/weighted/TelescopeCyclicJordan.lean": [
+        "round_jordan_disk",
+        "suffix_step_image",
+        "suffix_later_target_avoids_critical",
+        "suffix_small_jordan",
+        "cyclic_jordan_geometry",
+        "cyclic_endpoint_degree"
       ]
     },
     "obligations": [

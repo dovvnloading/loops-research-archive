@@ -15,6 +15,10 @@ Draft construction on actual suffix components of a single closing quadratic ret
 
 The first module constructs the physical cyclic compact containments, exact pullback component equalities, and surjectivity of each one-step map. It also derives univalence of the off-critical suffix from the actual signed collision law. The subsequent work must prove Jordan boundary charts and based relative-cover realization, including the prescribed marked route. This is not a claim that the ordinary three-return root class has already been identified with the source's virtual blocks.
 
+## Jordan and endpoint geometry
+
+The next module uses only the literal one-step consequence `QuadraticJordanBaseChange` of the ledger's proved `QUADRATIC_JORDAN_BASE_CHANGE_DICHOTOMY`, Theorem 9.1 (apply to a large round disk under the actual quadratic, with the smaller Jordan target inside its image). This written theorem is exposed as a premise, not introduced as a trust assumption and not replaced by the whole physical cyclic construction. All intermediate domains are actual suffix components. The signed collision theorem on the larger return implies that each later suffix is univalent. Hence the critical value is absent from every later target, even from the closure of each smaller target. The one-step Jordan pullback result applies recursively, including to the first critical stage. The selected endpoint has full analytic fiber multiplicity two by the merged saturated return theorem. No phase test is introduced.
+
 ## Boundary
 
 No ledger change is claimed pending a source-linked proof and verification.

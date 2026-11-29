@@ -703,3 +703,4 @@ formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
 formalization/weighted/TelescopeCyclicMargins.lean	METADATA
+formalization/weighted/TelescopeCyclicJordan.lean	METADATA
