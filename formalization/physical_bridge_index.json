@@ -6152,7 +6152,11 @@
         "singleton_branch_interior",
         "singleton_all_interior",
         "angular_cofinality_iff_lateReset",
-        "native_restricted_cofinality_and_impression"
+        "native_restricted_cofinality_and_impression",
+        "four_letter_reset",
+        "alternating_interior",
+        "alternating_lateReset",
+        "alternating_actual_cofinality"
       ]
     },
     "obligations": [
