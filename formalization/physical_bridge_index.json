@@ -6099,5 +6099,46 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "h1-native-fixed-history-20261129": {
+    "guide": "contributions/h1_native_fixed_history_20261129/NOTE.md#h1-native-fixed-history-20261129",
+    "theorems": {
+      "formalization/weighted/NativeAtomQuotient.lean": [
+        "atomProjection_eq_iff",
+        "atomProjection_continuous",
+        "atomProjection_surjective",
+        "atomProjection_fiber_inside",
+        "atomProjection_fiber_outside",
+        "atomProjection_connected_fibers",
+        "atomRel_closed",
+        "atomProjection_closed",
+        "atomQuotient_t2",
+        "atomQuotient_compact",
+        "atomRel_map",
+        "atomMap_commutes",
+        "atomMap_continuous",
+        "atomProjection_preimage_preconnected",
+        "atomProjection_component_pullback",
+        "atom_cut_direction_iff",
+        "orbit_fixed_continuous",
+        "orbit_in_filled_iff",
+        "stageBase_compact",
+        "carrier_compact",
+        "carrier_connected",
+        "stageInventory_compact",
+        "stage_quotient_hausdorff",
+        "stage_quotient_compact",
+        "stage_quotient_fibers",
+        "parent_maps",
+        "parentMap_continuous",
+        "parentMap_inventory",
+        "quotientParent_continuous",
+        "quotientParent_physical",
+        "native_parent_history_stable"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
   }
 }
