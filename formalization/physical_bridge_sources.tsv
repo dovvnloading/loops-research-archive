@@ -182,6 +182,7 @@ formalization/weighted/GlobalWindowSignedChart.lean	METADATA
 formalization/weighted/GlobalWindowThickness.lean	METADATA
 formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
 formalization/weighted/H3NormalizedReturnAtlas.lean	METADATA
+formalization/weighted/H3NormalizedReturnReconstruction.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
 formalization/weighted/LimitingCrestArcGates.lean	METADATA

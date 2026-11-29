@@ -6162,6 +6162,15 @@
         "normalized_graph_compactness_of_uniform",
         "joint_normalized_atlas_limit",
         "marked_graph_incidence_limit"
+      ],
+      "formalization/weighted/H3NormalizedReturnReconstruction.lean": [
+        "disk_deriv_lower",
+        "disk_analytic_inverse",
+        "power_proper",
+        "power_return_reconstruction",
+        "selected_source_eq_power",
+        "selected_map_eq_power",
+        "normalized_graph_limits_are_proper"
       ]
     },
     "obligations": [
