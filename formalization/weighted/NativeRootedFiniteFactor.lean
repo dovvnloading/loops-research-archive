@@ -379,5 +379,76 @@ theorem native_finite_vertex_route_dead {Y : Type*} [TopologicalSpace Y] [T2Spac
     exact hn ⟨x,hx,y,hy,he,hbad⟩
   exact hne (native_finite_factor_constant D π C hC hUC hπ (hV.subset hmark) h)
 
+
+/-- A finite-depth lower bound, requiring neither continuity nor any
+infinite-address demand. Follow one physical branch from one root point.
+If its root label is protected against every positive-depth occurrence,
+then fewer than N+1 labels force a deterministic-return collision
+among occurrences of depth at most N. -/
+theorem native_root_guard_finite_depth_budget {Y : Type*}
+    (D : Native c q) (π : ℂ → Y) (b : Bool) (z : ℂ) (hz : z ∈ D.root)
+    (N : ℕ) (V : Set Y) (hV : V.Finite)
+    (hlabels : ∀ i : ℕ, i ≤ N → π (liftWord D (List.replicate i b) z) ∈ V)
+    (hguard : ∀ i : ℕ, 0 < i → i ≤ N →
+      π (liftWord D (List.replicate i b) z) ≠ π z)
+    (hbudget : V.ncard < N+1) :
+    ∃ i j : ℕ, 0 < i ∧ i ≤ N ∧ 0 < j ∧ j ≤ N ∧
+      π (liftWord D (List.replicate i b) z) =
+        π (liftWord D (List.replicate j b) z) ∧
+      π (orbit c q (liftWord D (List.replicate i b) z)) ≠
+        π (orbit c q (liftWord D (List.replicate j b) z)) := by
+  classical
+  let L : ℕ → ℂ := fun i => liftWord D (List.replicate i b) z
+  have hzero : L 0 = z := rfl
+  have hnext (i : ℕ) : orbit c q (L (i+1)) = L i := by
+    change orbit c q (liftWord D (List.replicate (i+1) b) z) =
+      liftWord D (List.replicate i b) z
+    rw [List.replicate_succ]
+    exact physical_shift D b _ (D.root_inside hz)
+  by_contra hn
+  have hdesc : ∀ i j : ℕ, 0 < i → i ≤ N → 0 < j → j ≤ N →
+      π (L i) = π (L j) → π (orbit c q (L i)) = π (orbit c q (L j)) := by
+    intro i j hi hiN hj hjN he
+    by_contra hbad
+    exact hn ⟨i,j,hi,hiN,hj,hjN,he,hbad⟩
+  have hdistinct : ∀ i j : ℕ, i ≤ N → j ≤ N → π (L i) = π (L j) → i = j := by
+    intro i
+    induction i with
+    | zero =>
+      intro j hi hj he
+      cases j with
+      | zero => rfl
+      | succ j =>
+        exfalso
+        rw [hzero] at he
+        exact (hguard (j+1) (Nat.zero_lt_succ j) hj) he.symm
+    | succ i ih =>
+      intro j hi hj he
+      cases j with
+      | zero =>
+        exfalso
+        rw [hzero] at he
+        exact (hguard (i+1) (Nat.zero_lt_succ i) hi) he
+      | succ j =>
+        have he' := hdesc (i+1) (j+1) (Nat.zero_lt_succ i) hi
+          (Nat.zero_lt_succ j) hj he
+        rw [hnext i,hnext j] at he'
+        exact congrArg Nat.succ (ih j (by omega) (by omega) he')
+  let S : Set ℕ := ↑(Finset.range (N+1))
+  have hmaps : ∀ i ∈ S, π (L i) ∈ V := by
+    intro i hi
+    have hlt : i < N+1 := Finset.mem_range.mp hi
+    exact hlabels i (by omega)
+  have hinj : InjOn (fun i => π (L i)) S := by
+    intro i hi j hj he
+    have hilt : i < N+1 := Finset.mem_range.mp hi
+    have hjlt : j < N+1 := Finset.mem_range.mp hj
+    exact hdistinct i j (by omega) (by omega) he
+  have hcard : S.ncard ≤ V.ncard :=
+    ncard_le_ncard_of_injOn (fun i => π (L i)) hmaps hinj hV
+  have hs : S.ncard = N+1 := by
+    simp [S]
+  omega
+
 end
 end NativeRootedFiniteFactor

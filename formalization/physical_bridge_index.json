@@ -6099,7 +6099,8 @@
         "native_single_end_clustering_forces_constant",
         "native_nonconstant_factor_splits_every_end",
         "native_finite_factor_constant",
-        "native_finite_vertex_route_dead"
+        "native_finite_vertex_route_dead",
+        "native_root_guard_finite_depth_budget"
       ]
     },
     "obligations": [

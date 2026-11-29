@@ -56,6 +56,20 @@ not used.
    g-image labels. This does not assume continuity or global compatibility;
    the first failure is within |w| shifts of the specified prefix.
 
+5. **Strictly finite depth budget.** Even without continuity or any
+   infinite-end demand, choose a root point z and one actual branch b.
+   At depths 0 through N follow its physical pullbacks phi_b^i(z).
+   If the root label is protected from all N positive-depth occurrences,
+   then fewer than N+1 distinct available labels forces a one-step
+   return collision between two positive-depth occurrences, each of
+   depth at most N. No separation of siblings or distinctness at other
+   depths is assumed. Indeed, equality at unequal depths and successive
+   exact returns would imply equality of the protected root label and
+   a positive-depth label, so absent a collision the N+1 labels are
+   distinct. This is a bounded-depth test on the actual branches:
+   even a root-protecting finite-horizon encoding of one branch must
+   allocate at least N+1 labels if all these returns are demanded.
+
 These are proposed obstruction results, subject to the existing Lean
 compiler and transitive dependency audit. H1 itself is not refuted.
 
@@ -122,7 +136,7 @@ distinction survives.
 The principal new theorems are native_prefix_label_saturation,
 missing_prefix_label_forces_conflict, native_every_end_contains_all_labels,
 native_nonconstant_factor_splits_every_end, native_finite_factor_constant,
-and native_finite_vertex_route_dead.
+native_finite_vertex_route_dead, and native_root_guard_finite_depth_budget.
 
 **Earlier work and novelty boundary.** Reviewed previous H1 PRs #155,
 #190, #200, #205, #217 and #220 and their independent referee comments.
@@ -168,7 +182,9 @@ the proof does not require or exclude that possibility. A finite
 horizon need not contain all finite-word returns; its restricted
 partial arrows can evade the global factor theorem, but the missing
 prefix-label theorem is a precise test for a proposed finite horizon
-that includes the indicated shifts. A successful extraction can keep
+that includes the indicated shifts. The root-guard budget theorem is
+strictly finite: both offending occurrences have depth at most N, if
+the N-step branch chain is demanded and its root label is protected. A successful extraction can keep
 a nonfinite coordinate or memory along edges, restrict to justified
 proof-used demands, or carry an actual relation rather than a
 deterministic finite vertex action. It must still construct universal
