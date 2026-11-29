@@ -23,7 +23,7 @@ def budget (b : ℕ → ℂ) : ℕ → ℝ
 
 theorem budget_nonneg (b : ℕ → ℂ) (n : ℕ) : 0 ≤ budget b n := by
   induction n with
-  | zero => rfl
+  | zero => simp [budget]
   | succ n ih => exact add_nonneg ih (norm_nonneg _)
 
 theorem perturb_zero (b : ℕ → ℂ) (n : ℕ) : perturbIter b n 0 = 0 := by
@@ -65,7 +65,9 @@ theorem perturb_budget_control (b : ℕ → ℂ) (n : ℕ)
       change ‖perturbIter b n z+b n*(perturbIter b n z)^2‖ ≤
         2+9*(budget b n+‖b n‖)
       have hs : ‖perturbIter b n z‖^2 ≤ 9 := by
-        nlinarith only [h3 z hz,norm_nonneg (perturbIter b n z)]
+        calc
+          ‖perturbIter b n z‖^2 ≤ (3:ℝ)^2 := pow_le_pow_left₀ (norm_nonneg _) (h3 z hz) 2
+          _ = 9 := by norm_num
       calc
         ‖perturbIter b n z+b n*(perturbIter b n z)^2‖ ≤
             ‖perturbIter b n z‖+‖b n‖*‖perturbIter b n z‖^2 := by
@@ -87,7 +89,9 @@ theorem perturb_budget_control (b : ℕ → ℂ) (n : ℕ)
           _ ≤ 2*‖z-w‖ := by
             have hh : 1+12*budget b n ≤ 2 := by linarith
             nlinarith only [mul_le_mul_of_nonneg_right hh (norm_nonneg (z-w))]
-      have hsum : ‖u+v‖ ≤ 6 := (norm_add_le u v).trans (by linarith [h3 z hz,h3 w hw])
+      have hu : ‖u‖ ≤ 3 := h3 z hz
+      have hv : ‖v‖ ≤ 3 := h3 w hw
+      have hsum : ‖u+v‖ ≤ 6 := (norm_add_le u v).trans (by linarith)
       have hsquares : ‖u^2-v^2‖ ≤ 12*‖z-w‖ := calc
         ‖u^2-v^2‖ = ‖u-v‖*‖u+v‖ := by rw [show u^2-v^2=(u-v)*(u+v) by ring,norm_mul]
         _ ≤ (2*‖z-w‖)*6 := mul_le_mul hUV hsum (norm_nonneg _) (by positivity)
@@ -172,7 +176,7 @@ theorem critical_normalization_exact (c a z : ℂ) (n : ℕ)
     returnOrbit c (a*z) (n+1) =
       returnOrbit c 0 (n+1)+orbitScale c c (a^2) n*
         perturbIter (orbitCoefficient c c (a^2)) n (z^2) := by
-  rw [return_shift,return_shift]
+  rw [return_shift c (a*z) n,return_shift c 0 n]
   have he : (a*z)^2+c = c+a^2*z^2 := by ring
   rw [he]
   simpa using orbit_normalization_exact c c (a^2) (z^2) n hx

@@ -24,7 +24,8 @@ theorem power_preimage_preconnected (d : ℕ) (hd : d = 1 ∨ d = 2)
     (W : Set ℂ) (ho : IsOpen W) (hc : IsPreconnected W) (h0 : (0:ℂ) ∈ W) :
     IsPreconnected ((fun z : ℂ => z^d) ⁻¹' W) := by
   rcases hd with rfl | rfl
-  · simpa only [pow_one,preimage_id'] using hc
+  · rw [show (fun z : ℂ => z^1) = id by funext z; simp]
+    simpa using hc
   · let F := fun z : ℂ => z^2
     let U := F ⁻¹' W
     have hFo : IsOpenMap F := by simpa only [add_zero] using quadratic_open (0:ℂ)
@@ -179,7 +180,9 @@ theorem regular_selected_budget (R : SelectedReturn) (hn : 0 < R.depth)
     (hbudget : budget (orbitCoefficient R.c R.origin R.sourceScale) R.depth ≤ 1/100)
     (hsource : R.source = connectedComponentIn (R.map ⁻¹' openDisk) 0) :
     ∃ f : DiskFunction, R.realizes f ∧ f ∈ diskBounds 2 (1/2) := by
-  have hb : R.targetScale ≠ 0 := hscale ▸ orbitScale_ne_zero _ _ _ ha _ hx
+  have hb : R.targetScale ≠ 0 := by
+    rw [hscale]
+    exact orbitScale_ne_zero _ _ _ ha _ hx
   apply budget_realizes_selected_component R _ _ hbudget hn ha hb (Or.inl hd) _ hsource
   intro z
   unfold SelectedReturn.map
@@ -196,8 +199,9 @@ theorem critical_selected_budget (R : SelectedReturn) (n : ℕ)
     (hbudget : budget (orbitCoefficient R.c R.c (R.sourceScale^2)) n ≤ 1/100)
     (hsource : R.source = connectedComponentIn (R.map ⁻¹' openDisk) 0) :
     ∃ f : DiskFunction, R.realizes f ∧ f ∈ diskBounds 2 (1/2) := by
-  have hb : R.targetScale ≠ 0 :=
-    hscale ▸ orbitScale_ne_zero _ _ _ (pow_ne_zero 2 ha) _ hx
+  have hb : R.targetScale ≠ 0 := by
+    rw [hscale]
+    exact orbitScale_ne_zero _ _ _ (pow_ne_zero 2 ha) _ hx
   apply budget_realizes_selected_component R _ _ hbudget (by omega) ha hb (Or.inr hd) _ hsource
   intro z
   unfold SelectedReturn.map

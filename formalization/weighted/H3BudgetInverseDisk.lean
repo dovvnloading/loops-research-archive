@@ -34,7 +34,8 @@ theorem perturb_deriv_ne_zero (b : ℕ → ℂ) (n : ℕ) (h : budget b n ≤ 1/
     (z : ℂ) (hz : z ∈ sourceDisk) : deriv (perturbIter b n) z ≠ 0 := by
   have he : ∀ᶠ w in 𝓝 z,
       ‖(perturbIter b n w-w)-(perturbIter b n z-z)‖ ≤ (1/4)*‖w-z‖ := by
-    filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
+    have hmem : ∀ᶠ w in 𝓝 z, w ∈ sourceDisk := Metric.isOpen_ball.mem_nhds hz
+    filter_upwards [hmem] with w hw
     have hw' : ‖w‖ ≤ 2 := (show ‖w‖ < 2 by
       simpa [sourceDisk,Metric.mem_ball,dist_zero_right] using hw).le
     have hz' : ‖z‖ ≤ 2 := (show ‖z‖ < 2 by
@@ -94,7 +95,7 @@ theorem budget_inverse_disk (b : ℕ → ℂ) (n : ℕ) (h : budget b n ≤ 1/10
       MapsTo g targetDisk sourceDisk ∧
       RightInvOn g (perturbIter b n) targetDisk ∧
       LeftInvOn g (perturbIter b n) sourceDisk ∧
-      (∀ w v ∈ unitClosed, ‖g w-g v‖ ≤ 2*‖w-v‖ ∧
+      (∀ w ∈ unitClosed, ∀ v ∈ unitClosed, ‖g w-g v‖ ≤ 2*‖w-v‖ ∧
         (1/2)*‖w-v‖ ≤ ‖g w-g v‖) := by
   let p := perturbIter b n
   let g := Function.invFunOn p sourceDisk
@@ -118,7 +119,9 @@ theorem budget_inverse_disk (b : ℕ → ℂ) (n : ℕ) (h : budget b n ≤ 1/10
       have hz : z ∈ sourceDisk := hm hw
       have hzw : p z = w := hr hw
       have hloc : ∀ᶠ y in 𝓝 z, g (p y) = y :=
-        (Metric.isOpen_ball.mem_nhds hz).mono fun _ hy => hleft hy
+        Filter.Eventually.mono
+          (show ∀ᶠ y in 𝓝 z, y ∈ sourceDisk from Metric.isOpen_ball.mem_nhds hz)
+          (fun _ hy => hleft hy)
       have hder := ((perturb_analytic b n z).hasStrictDerivAt.to_local_left_inverse
         (perturb_deriv_ne_zero b n h z hz) hloc).hasDerivAt
       rw [show perturbIter b n z = w from hzw] at hder
