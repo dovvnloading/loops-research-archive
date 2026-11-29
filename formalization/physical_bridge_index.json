@@ -6175,5 +6175,43 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "kkl-stationary-nonlc-geometric-lift-20261129": {
+    "guide": "contributions/kkl_stationary_nonlc_geometric_lift_20261129/NOTE.md#kkl-stationary-nonlc-geometric-lift-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryRationalCutLift.lean": [
+        "rayCut_frontier",
+        "rayCut_full_preimage",
+        "survivor_full_preimage",
+        "centralMark_full_preimage",
+        "phaseMark_full_preimage",
+        "assembledCarrier_full_preimage",
+        "selected_anchor",
+        "constructed_selected_all_depths",
+        "quadratic_two_cut_selected_lift",
+        "selectedSeed_full_preimage",
+        "return4_maps_cycle",
+        "cycle4_central_of_return_degree",
+        "cycle4_backward_cross",
+        "cycle4_contains_backward_dense",
+        "arcStar_preconnected",
+        "model_hull_eq_arcStar",
+        "regulated_hull_unique",
+        "regulated_hull_assembly",
+        "no_ordered_periodic_branch",
+        "trapping_branch_unique",
+        "cycle4_unique",
+        "named_carrier_from_geodesics",
+        "named_period4_geometric_lift",
+        "native_lift_incidence",
+        "native_period4_case",
+        "period4_portrait_case_proved",
+        "period4_portrait_decomposition",
+        "period4_portrait_remaining"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
   }
 }
