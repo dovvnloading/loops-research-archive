@@ -17,10 +17,10 @@ theorem blockPoly_degree (a : ℕ → ℂ) (k : ℕ) (q : ℂ)
     (blockPoly a k q).natDegree = 2^k := by
   induction k generalizing a with
   | zero =>
-      rw [blockPoly, natDegree_add_one, natDegree_C_mul (mul_ne_zero (ha 0 (by omega)) hq)]
-      simp
+      rw [blockPoly, ← C_1, natDegree_add_C,
+        natDegree_C_mul (mul_ne_zero (ha 0 (by omega)) hq), natDegree_X, pow_zero]
   | succ k ih =>
-      rw [blockPoly, natDegree_add_one, natDegree_C_mul (ha 0 (by omega)),
+      rw [blockPoly, ← C_1, natDegree_add_C, natDegree_C_mul (ha 0 (by omega)),
         natDegree_pow, ih (fun i => a (i+1)) (fun i hi => ha (i+1) (by omega)), pow_succ]
       omega
 
@@ -42,8 +42,8 @@ theorem scaled_shell (a b s : ℂ) (P Q : Polynomial ℂ)
   obtain ⟨v,hv⟩ := IsAlgClosed.exists_pow_nat_eq (s*b/a) (by norm_num : 0 < (2:ℕ))
   have hvn : v ≠ 0 := by
     intro hz
-    rw [hz] at hv
-    simp [ha,hb,hs] at hv
+    have h := div_ne_zero (mul_ne_zero hs hb) ha
+    exact h (by simpa [hz] using hv.symm)
   have hcoef : a*v^2=s*b := by rw [hv]; field_simp
   have hc : C a*(C v)^2 = C s*C b := by
     rw [← map_pow, ← map_mul, hcoef, map_mul]
@@ -56,7 +56,7 @@ theorem scaled_shell (a b s : ℂ) (P Q : Polynomial ℂ)
   have hs1 : s = 1 := by
     by_contra hn
     have hr : C (s-1) ≠ (0 : Polynomial ℂ) := by
-      simpa using sub_ne_zero.mpr hn
+      exact C_ne_zero.mpr (sub_ne_zero.mpr hn)
     have hprod : (P-C v*Q)*(P+C v*Q) ≠ 0 := by
       intro hz
       rw [hz,mul_zero] at hf
@@ -65,7 +65,9 @@ theorem scaled_shell (a b s : ℂ) (P Q : Polynomial ℂ)
     have hR : P+C v*Q ≠ 0 := by intro hz; simp [hz] at hprod
     have hd := congrArg natDegree hf
     rw [natDegree_C_mul ha,natDegree_mul hL hR,natDegree_C] at hd
-    have hadd : (P-C v*Q)+(P+C v*Q) = C 2*P := by norm_num; ring
+    have hadd : (P-C v*Q)+(P+C v*Q) = C 2*P := by
+      rw [C_ofNat]
+      ring
     have hle := natDegree_add_le (P-C v*Q) (P+C v*Q)
     rw [hadd,natDegree_C_mul (by norm_num : (2:ℂ) ≠ 0)] at hle
     omega
