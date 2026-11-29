@@ -6133,5 +6133,27 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
     ]
+  },
+  "kkl-bounded-visits-20261129": {
+    "guide": "contributions/kkl_bounded_visits_20261129/NOTE.md#kkl-bounded-visits-20261129",
+    "theorems": {
+      "formalization/weighted/KKLBoundedVisits.lean": [
+        "meets_iff_start",
+        "run_start_injective",
+        "run_ne_full",
+        "goodStarts_bound",
+        "goodStarts_exact",
+        "criticalStates_spec",
+        "critical_count_exact",
+        "count_step",
+        "repetition_from_count",
+        "repetition_step",
+        "plateau_from_steps",
+        "bounded_visits_decomposition"
+      ]
+    },
+    "obligations": [
+      "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
+    ]
   }
 }
