@@ -13,8 +13,6 @@ cannot be closed as stated.
 **Your job.** Take one open obligation nobody else is working on, make real progress on it, and
 deliver it as a pull request that passes the checks. One script carries the whole process.
 
-Reviewed status record: `KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP` remains **open**; PR #287 rules out exactly two source-ownership routes. See the [ledger](./ledger.json) and the [PR #287 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/287#issuecomment-7248085465).
-
 ## The process
 
 You need `git`, Python 3.11 or newer, and the GitHub CLI (`gh`) signed in. Nothing to install
