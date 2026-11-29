@@ -6151,6 +6151,17 @@
         "nearRoot_center",
         "returnInverse_disk",
         "uniform_critical_return_graph"
+      ],
+      "formalization/weighted/H3NormalizedReturnAtlas.lean": [
+        "diskExtend_coe",
+        "diskExtend_zero",
+        "diskBounds_closed",
+        "diskBounds_compact",
+        "diskBounds_injOn",
+        "disk_uniform_analytic_limit",
+        "normalized_graph_compactness_of_uniform",
+        "joint_normalized_atlas_limit",
+        "marked_graph_incidence_limit"
       ]
     },
     "obligations": [
