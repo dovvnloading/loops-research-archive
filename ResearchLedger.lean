@@ -409,6 +409,10 @@ def claims : Array Claim := #[
   ⟨"PURE_CORRIDOR_MACRO", .ledgerProved, [], []⟩,
   ⟨"COUNTER_STACK_SAFE_LOOP", .ledgerProved, [358], []⟩,
   ⟨"H3_SYMBOLIC_SIDE_COMPACTNESS", .ledgerProved, [306], []⟩,
+  -- PR #293 referee: route dead, obligation remains open. Finite stationary or
+  -- cyclic full-physical obstacle synchronization in the empty-interior quadratic
+  -- filled set cannot cover every full pullback component with the source packet.
+  -- See TelescopeObstacleSynchronization.cyclic_packet_has_excess and the merged note.
   ⟨"MAPPING_TELESCOPE", .openGoal, [231, 58, 57], []⟩,
   ⟨"FINITE_HORIZON_ASSEMBLY", .openGoal, [371, 232, 153, 154], []⟩,
   ⟨"H1_FINITE_HORIZON_INFLATION", .openGoal, [48, 49, 50, 51, 52, 54, 371, 55, 56, 57, 58, 372, 59, 60, 61], []⟩,
@@ -487,6 +491,11 @@ def claims : Array Claim := #[
   -- Thurston pullback cannot descend through literal even-mark forgetting and
   -- renormalization without extra marking data at quadratic centers of period 2m ≥ 6.
   -- See ThurstonEvenForgetting.no_factor_on_open_marked_chart and the merged note.
+  -- PR #292 referee: route dead, obligation remains open. At exact even-period
+  -- centers of period 2m ≥ 6, any deterministic augmentation retaining the normalized
+  -- even-mark readout of ordinary two-step pullback must locally be injective on
+  -- the full finite marking; keeping just the original scale does not suffice.
+  -- See ThurstonLosslessFactor.equal_factor_states_force_same_marking and the merged note.
   ⟨"H4_RIGIDITY", .openGoal, [444], []⟩,
   ⟨"CONDITIONAL_REDUCTION", .ledgerProved, [0, 39], [376, 443, 444, 445]⟩,
   ⟨"UNIVERSAL_PROTECTED_TOWER_CLOSURE", .openGoal, [376, 443, 444, 445], []⟩,
