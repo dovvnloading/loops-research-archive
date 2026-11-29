@@ -862,7 +862,7 @@ theorem inner_gap_integer : 10*innerGapBox.hi < -grid := by decide +kernel
 theorem inner_gap_return (c : ℝ) (hc : TipParameter c) :
     R c 6 (1/32) < -(1:ℝ)/10 := by
   have h := scaled_upper (-1) 10 (by decide)
-    (eval_point_enclosed c hc 1 32 (by decide) 6) (by simpa using inner_gap_integer)
+    (eval_point_enclosed c hc 1 32 (by decide) 6) (by simpa [innerGapBox] using inner_gap_integer)
   simpa using h
 
 theorem no_new_central_atoms (c a : ℝ) (hc : TipParameter c)
@@ -883,9 +883,9 @@ theorem no_new_central_atoms (c a : ℝ) (hc : TipParameter c)
     · exact h
     · have hr : R c 6 x ∈ I a := U_subset_spine c a h.2
       have hxabs : |x| ∈ Icc (0:ℝ) a :=
-        ⟨abs_nonneg _,by have ht := abs_le.mpr hsmall; linarith [ha.1]⟩
+        ⟨abs_nonneg _,by have ht : |x| ≤ (1:ℝ)/32 := abs_le.mpr ⟨by linarith [hsmall.1],hsmall.2⟩; linarith [ha.1]⟩
       have ht : (1/32:ℝ) ∈ Icc 0 a := ⟨by norm_num,by linarith [ha.1]⟩
-      have hle : |x| ≤ (1:ℝ)/32 := abs_le.mpr hsmall
+      have hle : |x| ≤ (1:ℝ)/32 := abs_le.mpr ⟨by linarith [hsmall.1],hsmall.2⟩
       have hm := (G2_positive_strictMono c a hc ha).monotoneOn hxabs ht hle
       have he : R c 6 x = R c 6 |x| := by
         rcases le_total 0 x with hp | hn
