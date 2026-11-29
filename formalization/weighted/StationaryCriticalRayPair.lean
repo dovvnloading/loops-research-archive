@@ -195,7 +195,8 @@ theorem landed_critical_ray_singleton_separator (c : ℂ) (γ : ℝ → ℂ) (a 
       have ht0 : t = 0 := by
         by_contra hn
         exact hext t (lt_of_le_of_ne ht (Ne.symm hn)) hK
-      simpa [ht0] using (mem_singleton c : c ∈ ({c} : Set ℂ))
+      rw [ht0,hland]
+      exact mem_singleton c
     · intro hz
       have he : z = c := hz
       subst z
@@ -275,5 +276,126 @@ theorem canonical_critical_predecessor_singleton
   change g y ∉ connectedComponentIn (quadraticFilled c \ {0}) (g b)
   rw [show g b = a from hb]
   exact fun h => Set.disjoint_left.mp hsep hy h
+
+
+/-- The two actual inverse radial curves land at the critical point:
+continuity at their endpoint follows from the quadratic identity,
+without assuming that the two inverse rays have landing records. -/
+theorem critical_inverse_ray_lands (c : ℂ) (γ δ : ℝ → ℂ)
+    (hγ : ContinuousWithinAt γ (Ici 0) 0) (hγ0 : γ 0 = c)
+    (hδ0 : δ 0 = 0)
+    (hδ : ∀ t > 0, (δ t)^2+c = γ t) :
+    ContinuousWithinAt δ (Ici 0) 0 := by
+  rw [Metric.continuousWithinAt_iff] at hγ ⊢
+  intro ε hε
+  obtain ⟨η,hη,hsmall⟩ := hγ (ε^2) (by positivity)
+  refine ⟨η,hη,?_⟩
+  intro t ht hdist
+  have ht' : 0 ≤ t := ht
+  by_cases hz : t = 0
+  · subst t
+    simpa using hε
+  have htpos : 0 < t := lt_of_le_of_ne ht' (Ne.symm hz)
+  have hh := hsmall ht hdist
+  rw [hγ0,dist_eq_norm] at hh
+  have he : (δ t)^2 = γ t-c := by linear_combination hδ t htpos
+  have hn : ‖δ t‖^2 = ‖γ t-c‖ := by rw [← norm_pow,he]
+  have hlt : ‖δ t‖ < ε := by
+    by_contra! h
+    nlinarith [norm_nonneg (δ t)]
+  simpa [hδ0,dist_eq_norm] using hlt
+
+/-- Build the actual lifted radial curve, parameterized by target
+radius 1+t. The positive square root gives the selected half-angle;
+using -u gives the other one. The endpoint at zero is constructed,
+not supplied. -/
+theorem critical_inverse_ray_construct (c : ℂ) (B ψ : ℂ → ℂ)
+    (u : ℂ) (γ : ℝ → ℂ)
+    (hu : ‖u‖ = 1)
+    (hB : ∀ z ∉ quadraticFilled c, B (z^2+c) = (B z)^2)
+    (hinj : InjOn B (quadraticFilled c)ᶜ)
+    (hψ : ∀ w : ℂ, 1 < ‖w‖ → ψ w ∉ quadraticFilled c ∧ B (ψ w) = w)
+    (hγ : ContinuousWithinAt γ (Ici 0) 0) (hγ0 : γ 0 = c)
+    (hext : ∀ t > 0, γ t ∉ quadraticFilled c)
+    (hγB : ∀ t > 0, B (γ t) = ((1+t : ℝ) : ℂ) * u^2) :
+    ∃ δ : ℝ → ℂ, δ 0 = 0 ∧ ContinuousWithinAt δ (Ici 0) 0 ∧
+      (∀ t > 0, δ t ∉ quadraticFilled c ∧
+        B (δ t) = (Real.sqrt (1+t) : ℂ) * u ∧ (δ t)^2+c = γ t) ∧
+      δ '' Ioi 0 = exteriorRay c B u := by
+  let δ : ℝ → ℂ := fun t => if 0 < t then ψ ((Real.sqrt (1+t) : ℂ)*u) else 0
+  have hδ0 : δ 0 = 0 := by simp [δ]
+  have hdata (t : ℝ) (ht : 0 < t) :
+      δ t ∉ quadraticFilled c ∧ B (δ t) = (Real.sqrt (1+t) : ℂ)*u ∧
+        (δ t)^2+c = γ t := by
+    have hsq : 1 < Real.sqrt (1+t) :=
+      (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 1)).2 (by linarith)
+    have hnorm : 1 < ‖(Real.sqrt (1+t) : ℂ)*u‖ := by
+      rw [norm_mul, hu, mul_one, Complex.norm_real, Real.norm_eq_abs,
+        abs_of_nonneg (Real.sqrt_nonneg _)]
+      exact hsq
+    obtain ⟨hd,hbd⟩ := hψ _ hnorm
+    have hδeq : δ t = ψ ((Real.sqrt (1+t) : ℂ)*u) := if_pos ht
+    rw [← hδeq] at hd hbd
+    have hfout : (δ t)^2+c ∉ quadraticFilled c :=
+      fun h => hd ((quadratic_filled_complete_invariant c (δ t)).1 h)
+    have hpow : (Real.sqrt (1+t) : ℂ)^2 = ((1+t : ℝ) : ℂ) := by
+      exact_mod_cast (Real.sq_sqrt (by linarith : 0 ≤ 1+t))
+    refine ⟨hd,hbd,hinj hfout (hext t ht) ?_⟩
+    rw [hB _ hd,hbd,mul_pow,hpow,hγB t ht]
+  refine ⟨δ,hδ0,critical_inverse_ray_lands c γ δ hγ hγ0 hδ0
+    (fun t ht => (hdata t ht).2.2),hdata,?_⟩
+  ext z
+  constructor
+  · rintro ⟨t,ht,rfl⟩
+    have ht' : 0 < t := ht
+    have h := hdata t ht'
+    exact ⟨h.1,Real.sqrt (1+t),
+      (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 1)).2 (by linarith),h.2.1⟩
+  · rintro ⟨hz,s,hs,hbs⟩
+    let t := s^2-1
+    have ht : 0 < t := by dsimp [t]; nlinarith
+    have hsq : Real.sqrt (1+t) = s := by
+      have he : 1+t = s^2 := by dsimp [t]; ring
+      rw [he,Real.sqrt_sq_eq_abs,abs_of_pos (by linarith : 0 < s)]
+    have h := hdata t ht
+    refine ⟨t,ht,hinj h.1 hz ?_⟩
+    rw [h.2.1,hsq,hbs]
+
+/-- The actual successor is a closed terminal sheet, not a supplied
+connected model component. Its singleton endpoint and its avoidance of
+the critical point give the required connected successor data. -/
+theorem critical_ray_closed_successor
+    (c : ℂ) (γ : ℝ → ℂ) (a b : quadraticFilled c)
+    (O : Set (quadraticFilled c))
+    (h0 : (0 : ℂ) ∈ quadraticFilled c)
+    (hγ : ContinuousOn γ (Ici 0)) (hland : γ 0 = c)
+    (hext : ∀ t > 0, γ t ∉ quadraticFilled c)
+    (hproper : ∀ M : ℝ, ∃ T : ℝ, ∀ t ≥ T, M < ‖γ t‖)
+    (ha : (a : ℂ) ≠ 0) (hb : (b : ℂ) = -(a : ℂ))
+    (hOc : IsPreconnected O) (hcl : closure O = O ∪ {b})
+    (havoid : (⟨0,h0⟩ : quadraticFilled c) ∉ O) :
+    Disjoint (((↑) : quadraticFilled c → ℂ) '' closure O)
+      (connectedComponentIn (quadraticFilled c \ {0}) (a : ℂ)) := by
+  let A := ((↑) : quadraticFilled c → ℂ) '' closure O
+  have hAc : IsPreconnected A :=
+    hOc.closure.image _ continuous_subtype_val.continuousOn
+  have hAs : A ⊆ quadraticFilled c \ {0} := by
+    rintro _ ⟨z,hz,rfl⟩
+    refine ⟨z.property,?_⟩
+    intro hzero
+    have hze : z = (⟨0,h0⟩ : quadraticFilled c) := Subtype.ext hzero
+    rw [hcl,hze] at hz
+    rcases hz with hz | hz
+    · exact havoid hz
+    · have he : (⟨0,h0⟩ : quadraticFilled c) = b := hz
+      have hc : (0 : ℂ) = (b : ℂ) := congrArg Subtype.val he
+      rw [hb] at hc
+      exact ha (by linear_combination -hc)
+  have hba : -(a : ℂ) ∈ A := by
+    refine ⟨b,?_,hb⟩
+    rw [hcl]
+    exact Or.inr (mem_singleton b)
+  exact critical_ray_successor_singleton c γ a A h0 hγ hland hext hproper
+    a.property ha hAc hAs hba
 
 end LoopsStationaryCriticalRayPair
