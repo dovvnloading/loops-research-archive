@@ -1,0 +1,3648 @@
+{
+  "terms": [
+    {
+      "id": "X",
+      "ty": "(.surface .x)",
+      "loc": "D.1",
+      "expr": "source Riemann surface"
+    },
+    {
+      "id": "Y",
+      "ty": "(.surface .y)",
+      "loc": "D.1",
+      "expr": "target Riemann surface"
+    },
+    {
+      "id": "g",
+      "ty": "(.map .x .y)",
+      "loc": "D.1",
+      "expr": "proper holomorphic g:X→Y"
+    },
+    {
+      "id": "D",
+      "ty": ".nat",
+      "loc": "D.1",
+      "expr": "degree(g)"
+    },
+    {
+      "id": "B",
+      "ty": "(.compactFamily .y)",
+      "loc": "D.1",
+      "expr": "finite disjoint connected compact subsets of Y"
+    },
+    {
+      "id": "A",
+      "ty": "(.compactFamily .x)",
+      "loc": "D.1",
+      "expr": "components(g⁻¹(union B))"
+    },
+    {
+      "id": "Ah",
+      "ty": "(.compactFamily .x)",
+      "loc": "D.1",
+      "expr": "selected subfamily of A"
+    },
+    {
+      "id": "d",
+      "ty": ".nat",
+      "loc": "D.1",
+      "expr": "fiber bound for g on union Ah"
+    },
+    {
+      "id": "n",
+      "ty": ".nat",
+      "loc": "D.1",
+      "expr": "positive route-height lower bound after removing initial component"
+    },
+    {
+      "id": "F",
+      "ty": "(.foliation .x)",
+      "loc": "D.1",
+      "expr": "original oriented partial foliation"
+    },
+    {
+      "id": "leaf",
+      "ty": "(.path .x)",
+      "loc": "D.1 ∀ leaf",
+      "expr": "arbitrary oriented leaf of F"
+    },
+    {
+      "id": "start",
+      "ty": "(.compact .x)",
+      "loc": "D.1 ∀ leaf",
+      "expr": "the selected initial component containing the initial end of leaf"
+    },
+    {
+      "id": "finish",
+      "ty": "(.compact .x)",
+      "loc": "D.1 ∀ leaf",
+      "expr": "terminal component containing the terminal end of leaf"
+    },
+    {
+      "id": "Xc",
+      "ty": "(.surface .xc)",
+      "loc": "D.1",
+      "expr": "X minus union A, with relevant ideal ends"
+    },
+    {
+      "id": "Yc",
+      "ty": "(.surface .yc)",
+      "loc": "D.1",
+      "expr": "Y minus union B, with relevant ideal ends"
+    },
+    {
+      "id": "g0",
+      "ty": "(.map .xc .yc)",
+      "loc": "D.1",
+      "expr": "restriction g|Xc:Xc→Yc"
+    },
+    {
+      "id": "Wcan",
+      "ty": "(.wad .yc)",
+      "loc": "D.1",
+      "expr": "canonical horizontal plus vertical WAD on Yc"
+    },
+    {
+      "id": "chiY",
+      "ty": ".integer",
+      "loc": "D.1",
+      "expr": "Euler characteristic of Y (finite topology needed for finite constant)"
+    },
+    {
+      "id": "numB",
+      "ty": ".nat",
+      "loc": "D.1",
+      "expr": "cardinality of B"
+    },
+    {
+      "id": "constD",
+      "ty": ".scalar",
+      "loc": "D.2",
+      "expr": "C(|χ(Y)|,|B|,D), nonnegative additive error"
+    },
+    {
+      "id": "widthF",
+      "ty": ".scalar",
+      "loc": "D.2",
+      "expr": "norm of width of F"
+    },
+    {
+      "id": "boundD",
+      "ty": ".scalar",
+      "loc": "D.2",
+      "expr": "2*d/n * norm(Wcan) + constD"
+    },
+    {
+      "id": "S",
+      "ty": "(.surface .cut)",
+      "loc": "D.3 relative to initial component",
+      "expr": "cut surface X with initial compact component removed and represented as base boundary/ideal boundary"
+    },
+    {
+      "id": "R",
+      "ty": "(.compactFamily .cut)",
+      "loc": "D.3 relative to initial component",
+      "expr": "remaining members of A in S; regular compactification or generalization of KL09 is a demand"
+    },
+    {
+      "id": "C",
+      "ty": "(.path .x)",
+      "loc": "D.3 universal triple",
+      "expr": "arbitrary good path C relative to A"
+    },
+    {
+      "id": "C1",
+      "ty": "(.path .x)",
+      "loc": "D.3 universal triple",
+      "expr": "first good path relative to A"
+    },
+    {
+      "id": "C2",
+      "ty": "(.path .x)",
+      "loc": "D.3 universal triple",
+      "expr": "second good path relative to A"
+    },
+    {
+      "id": "Ccut",
+      "ty": "(.path .cut)",
+      "loc": "D.3 universal triple",
+      "expr": "C in base-cut surface S"
+    },
+    {
+      "id": "C1cut",
+      "ty": "(.path .cut)",
+      "loc": "D.3 universal triple",
+      "expr": "C1 in S"
+    },
+    {
+      "id": "C2cut",
+      "ty": "(.path .cut)",
+      "loc": "D.3 universal triple",
+      "expr": "C2 in S"
+    },
+    {
+      "id": "rtC",
+      "ty": "(.route .x)",
+      "loc": "D.3",
+      "expr": "KL route of C with its initial boundary component retained"
+    },
+    {
+      "id": "rtC1",
+      "ty": "(.route .x)",
+      "loc": "D.3",
+      "expr": "KL route of C1 with its initial boundary component retained"
+    },
+    {
+      "id": "rtC2",
+      "ty": "(.route .x)",
+      "loc": "D.3",
+      "expr": "KL route of C2 with its initial boundary component retained"
+    },
+    {
+      "id": "k",
+      "ty": ".nat",
+      "loc": "D.3 and Galois proof",
+      "expr": "route index 1≤k≤height (the source leaves k implicit)"
+    },
+    {
+      "id": "prefix",
+      "ty": "(.path .cut)",
+      "loc": "KL09 §2.3 / D.3",
+      "expr": "initial segment of Ccut up to first entry into kth distinct visited compactum"
+    },
+    {
+      "id": "later",
+      "ty": "(.compactFamily .cut)",
+      "loc": "KL09 §2.3 / D.3",
+      "expr": "Λ_k: kth and still-unvisited compacts"
+    },
+    {
+      "id": "earlier",
+      "ty": "(.compactFamily .cut)",
+      "loc": "KL09 §2.3 / D.3",
+      "expr": "Ω_k: compacts visited before k"
+    },
+    {
+      "id": "parallelClass",
+      "ty": "(.pathClass .cut)",
+      "loc": "KL09 §2.2–2.3 / D.3",
+      "expr": "proper homotopy class of prefix in S minus Λ_k with initial/terminal segment classes and compatible endpoint motions relative to Ω_k"
+    },
+    {
+      "id": "delta",
+      "ty": "(.path .xc)",
+      "loc": "D.3",
+      "expr": "terminal segment δ_k(C) of the kth first-hit prefix, from last previous-compaction exit (or initial base) to first kth entry"
+    },
+    {
+      "id": "Q12",
+      "ty": "(.rectangle .xc)",
+      "loc": "D.3",
+      "expr": "little rectangle Q_k(C1,C2) between the corresponding terminal segments with their common roof"
+    },
+    {
+      "id": "Ft",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "F after cutting each terminal portion to first entry into nth distinct post-start component"
+    },
+    {
+      "id": "trimLeaf",
+      "ty": "(.path .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "trimmed arbitrary leaf of F"
+    },
+    {
+      "id": "trimWidth",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "width norm of Ft"
+    },
+    {
+      "id": "p",
+      "ty": "(.route .x)",
+      "loc": "D.1 Galois proof ∀ p",
+      "expr": "one attained oriented length-n route"
+    },
+    {
+      "id": "q",
+      "ty": "(.route .x)",
+      "loc": "D.1 Galois proof ∀ p,q",
+      "expr": "another attained oriented length-n route"
+    },
+    {
+      "id": "Fp",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof ∀ p",
+      "expr": "route fiber {γ in Ft: rt γ=p}"
+    },
+    {
+      "id": "Fq",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof ∀ q",
+      "expr": "route fiber {γ in Ft: rt γ=q}"
+    },
+    {
+      "id": "muP",
+      "ty": "(.measure .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "transverse measure given by extremal width on route fiber"
+    },
+    {
+      "id": "leftP",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "left width-4 side buffer of Fp"
+    },
+    {
+      "id": "rightP",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "right width-4 side buffer of Fp"
+    },
+    {
+      "id": "leftQ",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "left width-4 side buffer of Fq"
+    },
+    {
+      "id": "rightQ",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "right width-4 side buffer of Fq"
+    },
+    {
+      "id": "FtP",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "route fiber Fp with side buffers removed; empty if insufficient width"
+    },
+    {
+      "id": "Qp",
+      "ty": "(.rectangle .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "Q_k(Fp) before buffer removal"
+    },
+    {
+      "id": "Qq",
+      "ty": "(.rectangle .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "Q_k(Fq) before buffer removal"
+    },
+    {
+      "id": "QtP",
+      "ty": "(.rectangle .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "little rectangle of truncated fiber FtP, at index k"
+    },
+    {
+      "id": "QtQ",
+      "ty": "(.rectangle .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "corresponding truncated rectangle for q"
+    },
+    {
+      "id": "sigma",
+      "ty": "(.map .x .x)",
+      "loc": "D.1 Galois proof ∃ σ",
+      "expr": "deck transformation of g"
+    },
+    {
+      "id": "sigma0",
+      "ty": "(.map .xc .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "restriction of σ to Xc"
+    },
+    {
+      "id": "sigmaP",
+      "ty": "(.route .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "route obtained by deck action σ on p"
+    },
+    {
+      "id": "sigmaFp",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "image σ(Fp)"
+    },
+    {
+      "id": "sigmaLeft",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "image σ(leftP)"
+    },
+    {
+      "id": "sigmaRight",
+      "ty": "(.foliation .x)",
+      "loc": "D.1 Galois proof",
+      "expr": "image σ(rightP)"
+    },
+    {
+      "id": "sigmaQp",
+      "ty": "(.rectangle .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "image σ0(Qp)"
+    },
+    {
+      "id": "classSigma",
+      "ty": "(.pathClass .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "oriented proper homotopy class represented by σ0(Qp)"
+    },
+    {
+      "id": "classQ",
+      "ty": "(.pathClass .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "oriented proper homotopy class represented by Qq"
+    },
+    {
+      "id": "l1",
+      "ty": "(.path .x)",
+      "loc": "D.1 four-buffer choice",
+      "expr": "chosen leaf of σ(leftP)"
+    },
+    {
+      "id": "l2",
+      "ty": "(.path .x)",
+      "loc": "D.1 four-buffer choice",
+      "expr": "chosen leaf of σ(rightP)"
+    },
+    {
+      "id": "l3",
+      "ty": "(.path .x)",
+      "loc": "D.1 four-buffer choice",
+      "expr": "chosen leaf of leftQ"
+    },
+    {
+      "id": "l4",
+      "ty": "(.path .x)",
+      "loc": "D.1 four-buffer choice",
+      "expr": "chosen leaf of rightQ"
+    },
+    {
+      "id": "callC",
+      "ty": "(.path .x)",
+      "loc": "D.1 four-buffer choice",
+      "expr": "one selected leaf of one pair, with required terminal segment in the other pair's Q_k"
+    },
+    {
+      "id": "callC1",
+      "ty": "(.path .x)",
+      "loc": "D.1 four-buffer choice",
+      "expr": "first leaf of other pair"
+    },
+    {
+      "id": "callC2",
+      "ty": "(.path .x)",
+      "loc": "D.1 four-buffer choice",
+      "expr": "second leaf of other pair"
+    },
+    {
+      "id": "callRt",
+      "ty": "(.route .x)",
+      "loc": "D.1 work-backwards application",
+      "expr": "route(callC)"
+    },
+    {
+      "id": "callRt1",
+      "ty": "(.route .x)",
+      "loc": "D.1 work-backwards application",
+      "expr": "route(callC1)"
+    },
+    {
+      "id": "callRt2",
+      "ty": "(.route .x)",
+      "loc": "D.1 work-backwards application",
+      "expr": "route(callC2)"
+    },
+    {
+      "id": "callDelta",
+      "ty": "(.path .xc)",
+      "loc": "D.1 work-backwards application",
+      "expr": "δ_k(callC)"
+    },
+    {
+      "id": "callRect",
+      "ty": "(.rectangle .xc)",
+      "loc": "D.1 work-backwards application",
+      "expr": "Q_k(callC1,callC2)"
+    },
+    {
+      "id": "canonicalRect",
+      "ty": "(.rectangle .yc)",
+      "loc": "D.1 Galois proof",
+      "expr": "target canonical rectangle in Yc corresponding to QtP"
+    },
+    {
+      "id": "rhoY",
+      "ty": "(.metric .yc)",
+      "loc": "D.1 Galois proof",
+      "expr": "canonical metric on Yc"
+    },
+    {
+      "id": "rhoX",
+      "ty": "(.metric .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "g0-pullback metric restricted to relevant little rectangles"
+    },
+    {
+      "id": "rhoLength",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "sum of rhoX lengths of retained leaf's little-rectangle segments"
+    },
+    {
+      "id": "rectUnion",
+      "ty": "(.rectangleFamily .xc)",
+      "loc": "D.1 Galois proof",
+      "expr": "union family of all retained Q̃_k(Fp), over p and k"
+    },
+    {
+      "id": "mult",
+      "ty": ".nat",
+      "loc": "D.1 Galois proof",
+      "expr": "pointwise sheet multiplicity on rectUnion"
+    },
+    {
+      "id": "areaX",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "area of pullback metric on rectangle union"
+    },
+    {
+      "id": "numRoutes",
+      "ty": ".nat",
+      "loc": "D.1 Galois proof",
+      "expr": "number of nonempty original route fibers"
+    },
+    {
+      "id": "loss",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "total width discarded by two side buffers per route"
+    },
+    {
+      "id": "Z",
+      "ty": "(.surface .z)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "Galois refinement X-breve"
+    },
+    {
+      "id": "h",
+      "ty": "(.map .z .x)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "branched refinement cover h:Z→X"
+    },
+    {
+      "id": "gz",
+      "ty": "(.map .z .y)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "g∘h:Z→Y"
+    },
+    {
+      "id": "Dz",
+      "ty": ".nat",
+      "loc": "D.1 non-Galois proof",
+      "expr": "degree(gz), ≤D!"
+    },
+    {
+      "id": "m",
+      "ty": ".nat",
+      "loc": "D.1 non-Galois proof",
+      "expr": "degree(h)>0"
+    },
+    {
+      "id": "factD",
+      "ty": ".nat",
+      "loc": "D.1 non-Galois proof",
+      "expr": "D factorial"
+    },
+    {
+      "id": "Az",
+      "ty": "(.compactFamily .z)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "components of inverse image of union A under h"
+    },
+    {
+      "id": "Ahz",
+      "ty": "(.compactFamily .z)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "components of inverse image of union Ah under h"
+    },
+    {
+      "id": "Fz",
+      "ty": "(.foliation .z)",
+      "loc": "D.1 non-Galois proof",
+      "expr": "candidate lift of F; printed h⁻¹ F-hat uses undeclared F-hat"
+    },
+    {
+      "id": "lift",
+      "ty": "(.parameterizedLift .z .x)",
+      "loc": "D.1 non-Galois proof ∀ γ in F",
+      "expr": "parameterized fiber product {(t,z):h(z)=γ(t)} with its leaf lifts"
+    },
+    {
+      "id": "restriction",
+      "ty": "(.geometricRestriction .z .x)",
+      "loc": "D.1 non-Galois proof ∀ γ in F",
+      "expr": "all proper oriented paths on Z whose traces lie in h⁻¹(trace γ), not identified with parameterized fiber product"
+    },
+    {
+      "id": "dz",
+      "ty": ".nat",
+      "loc": "D.1 non-Galois proof",
+      "expr": "d*degree(h)"
+    },
+    {
+      "id": "widthFz",
+      "ty": ".scalar",
+      "loc": "D.1 non-Galois proof",
+      "expr": "norm of width of Fz"
+    },
+    {
+      "id": "constZ",
+      "ty": ".scalar",
+      "loc": "D.1 non-Galois proof",
+      "expr": "C(|χ(Y)|,|B|,D!)"
+    },
+    {
+      "id": "boundZ",
+      "ty": ".scalar",
+      "loc": "D.1 non-Galois proof",
+      "expr": "2*dz/n * norm(Wcan) + constZ"
+    }
+  ],
+  "sigs": [
+    {
+      "key": "qa_context",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [],
+      "hyps": [],
+      "conclusion": "bibliographic comparison only: KL09 QA law and Covering Lemma; no theorem is applied here"
+    },
+    {
+      "key": "route_def_C",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "S",
+          "ty": "(.surface .cut)"
+        },
+        {
+          "name": "A_j",
+          "ty": "(.compactFamily .cut)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .cut)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity",
+          "inds": [
+            0,
+            1
+          ],
+          "status": "adaptation required"
+        },
+        {
+          "formula": "C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago",
+          "inds": [
+            0,
+            1,
+            2
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "KL09 §2.2–2.3 pp.568–573: first-visit route with parallel classes, terminal segments and associated rectangles"
+    },
+    {
+      "key": "route_def_C1",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "S",
+          "ty": "(.surface .cut)"
+        },
+        {
+          "name": "A_j",
+          "ty": "(.compactFamily .cut)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .cut)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity",
+          "inds": [
+            0,
+            1
+          ],
+          "status": "adaptation required"
+        },
+        {
+          "formula": "C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago",
+          "inds": [
+            0,
+            1,
+            2
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "same formal route constructor at C1"
+    },
+    {
+      "key": "route_def_C2",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "S",
+          "ty": "(.surface .cut)"
+        },
+        {
+          "name": "A_j",
+          "ty": "(.compactFamily .cut)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .cut)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity",
+          "inds": [
+            0,
+            1
+          ],
+          "status": "adaptation required"
+        },
+        {
+          "formula": "C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago",
+          "inds": [
+            0,
+            1,
+            2
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "same formal route constructor at C2"
+    },
+    {
+      "key": "good_trim",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "S",
+          "ty": "(.surface .cut)"
+        },
+        {
+          "name": "A_j",
+          "ty": "(.compactFamily .cut)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .cut)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity",
+          "inds": [
+            0,
+            1
+          ],
+          "status": "adaptation required"
+        },
+        {
+          "formula": "C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago",
+          "inds": [
+            0,
+            1,
+            2
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "KL09 good-path definition for arbitrary retained leaf; source Ccut here ranges over trimmed leaf in its cut surface"
+    },
+    {
+      "key": "little_rectangles",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "route",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "family",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "truncated",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "k",
+          "ty": ".nat"
+        },
+        {
+          "name": "Q",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "Qtilde",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "same-route leaves parallel, disjoint, suitable rectangle and 1≤k≤route height",
+          "inds": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "two side buffers removed and surviving family determines nested little rectangle",
+          "inds": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "status": "adaptation required"
+        }
+      ],
+      "conclusion": "KL09 §2.3, §2.6 and Lemma 2.11: Q_k and truncated Q_k"
+    },
+    {
+      "key": "four_buffers",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "P",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "Q",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "B1L",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "B1R",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "B2L",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "B2R",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "leaf1",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "leaf2",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "leaf3",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "leaf4",
+          "ty": "(.path .x)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "KL09 Lemma 2.14 requires harmonic rectangles of width > M > 8; buffers width M/2",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "status": "adaptation required"
+        },
+        {
+          "formula": "one leaf from each indicated buffer, all four pairwise disjoint",
+          "inds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "KL09 Lemma 2.14 pp.579–580; exact-width-4/arbitrary-partial-foliation version is a separate required justification"
+    },
+    {
+      "key": "work_backwards",
+      "node": "def:280043528B9DE1A853DF62F8",
+      "formal": [
+        {
+          "name": "X",
+          "ty": "(.surface .x)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "C1",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "C2",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "rt(C)",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "rt(C1)",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "rt(C2)",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "k",
+          "ty": ".nat"
+        },
+        {
+          "name": "delta_k(C)",
+          "ty": "(.path .xc)"
+        },
+        {
+          "name": "Q_k(C1,C2)",
+          "ty": "(.rectangle .xc)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "three good paths relative to A",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "rt(C1)=rt(C2)",
+          "inds": [
+            6,
+            7
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "height(rt(C))=height(rt(C1))",
+          "inds": [
+            5,
+            6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "k in valid range and δ_k(C) contained in Q_k(C1,C2)",
+          "inds": [
+            8,
+            9,
+            10
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Q_k defined: disjoint parallel bounding paths with common compatible base and roof",
+          "inds": [
+            1,
+            3,
+            4,
+            6,
+            8,
+            10
+          ],
+          "status": "definition precondition"
+        }
+      ],
+      "conclusion": "D.3 conclusion rt(C)=rt(C1); proof of D.3 not supplied here"
+    },
+    {
+      "key": "galois_refinement",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "U",
+          "ty": "(.surface .x)"
+        },
+        {
+          "name": "V",
+          "ty": "(.surface .y)"
+        },
+        {
+          "name": "f",
+          "ty": "(.map .x .y)"
+        },
+        {
+          "name": "N",
+          "ty": ".nat"
+        },
+        {
+          "name": "S",
+          "ty": "(.surface .z)"
+        },
+        {
+          "name": "h",
+          "ty": "(.map .z .x)"
+        },
+        {
+          "name": "g",
+          "ty": "(.map .z .y)"
+        },
+        {
+          "name": "degree(g)",
+          "ty": ".nat"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "f branched cover of degree N",
+          "inds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "status": "source hypothesis"
+        },
+        {
+          "formula": "refinement ramifies only over critical values of f",
+          "inds": [
+            2,
+            6
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "KL09 Proposition 3.1 p.584: factorization g=f∘h, Galois degree ≤N!"
+    },
+    {
+      "key": "galois_case_reuse",
+      "node": "def:B92BADD6C886D983E289A5DC",
+      "formal": [
+        {
+          "name": "X",
+          "ty": "(.surface .z)"
+        },
+        {
+          "name": "Y",
+          "ty": "(.surface .y)"
+        },
+        {
+          "name": "g",
+          "ty": "(.map .z .y)"
+        },
+        {
+          "name": "D",
+          "ty": ".nat"
+        },
+        {
+          "name": "B",
+          "ty": "(.compactFamily .y)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .z)"
+        },
+        {
+          "name": "Ahat",
+          "ty": "(.compactFamily .z)"
+        },
+        {
+          "name": "d",
+          "ty": ".nat"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        },
+        {
+          "name": "F",
+          "ty": "(.foliation .z)"
+        },
+        {
+          "name": "Wcan",
+          "ty": "(.wad .yc)"
+        },
+        {
+          "name": "error",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "proper holomorphic degree-D map; finite disjoint connected compact B contains critical values",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "A=components(g⁻¹(union B)); Ahat⊂A; g at most d-to-1 on union Ahat",
+          "inds": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "n positive; oriented partial foliation; every leaf starts on Ahat, ends on A, visits ≥n−1 intermediate A components, does not cross its start",
+          "inds": [
+            5,
+            6,
+            8,
+            9
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "target canonical WAD and finite topology error with indicated degree bound",
+          "inds": [
+            1,
+            3,
+            4,
+            10,
+            11
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "D.2 for Galois case with d'=d·degree(h); replace error degree Dz by D! with uniform/monotone choice"
+    },
+    {
+      "key": "theorem_statement",
+      "node": "",
+      "formal": [
+        {
+          "name": "X",
+          "ty": "(.surface .x)"
+        },
+        {
+          "name": "Y",
+          "ty": "(.surface .y)"
+        },
+        {
+          "name": "g",
+          "ty": "(.map .x .y)"
+        },
+        {
+          "name": "D",
+          "ty": ".nat"
+        },
+        {
+          "name": "B",
+          "ty": "(.compactFamily .y)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "Ahat",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "d",
+          "ty": ".nat"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        },
+        {
+          "name": "F",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "Wcan",
+          "ty": "(.wad .yc)"
+        },
+        {
+          "name": "chi",
+          "ty": ".integer"
+        },
+        {
+          "name": "card",
+          "ty": ".nat"
+        },
+        {
+          "name": "C",
+          "ty": ".scalar"
+        },
+        {
+          "name": "width",
+          "ty": ".scalar"
+        },
+        {
+          "name": "bound",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "g proper holomorphic degree D, B finite disjoint compact connected contains all critical values",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "source hypothesis"
+        },
+        {
+          "formula": "A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d",
+          "inds": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "status": "source hypothesis"
+        },
+        {
+          "formula": "F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)",
+          "inds": [
+            5,
+            6,
+            8,
+            9
+          ],
+          "status": "source hypothesis"
+        },
+        {
+          "formula": "n>0; finite topology for finite error",
+          "inds": [
+            8,
+            11,
+            12
+          ],
+          "status": "implicit domain requirement"
+        }
+      ],
+      "conclusion": "width(F) ≤ boundD; statement, not established analytic truth"
+    },
+    {
+      "key": "leaf_binders",
+      "node": "",
+      "formal": [
+        {
+          "name": "F",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "γ",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "Ahat",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "start",
+          "ty": "(.compact .x)"
+        },
+        {
+          "name": "end",
+          "ty": "(.compact .x)"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "for every γ in F, start∈Ahat and end∈A; ≥n−1 intermediate components; γ does not cross start",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "status": "source hypothesis"
+        }
+      ],
+      "conclusion": "oriented leaf/endpoint/visit binders; distinction between visits and distinct first entries is retained"
+    },
+    {
+      "key": "route_prefix",
+      "node": "",
+      "formal": [
+        {
+          "name": "S",
+          "ty": "(.surface .cut)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .cut)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .cut)"
+        },
+        {
+          "name": "k",
+          "ty": ".nat"
+        },
+        {
+          "name": "C_k",
+          "ty": "(.path .cut)"
+        },
+        {
+          "name": "Λ_k",
+          "ty": "(.compactFamily .cut)"
+        },
+        {
+          "name": "Ω_k",
+          "ty": "(.compactFamily .cut)"
+        },
+        {
+          "name": "α_k",
+          "ty": "(.pathClass .cut)"
+        },
+        {
+          "name": "δ_k",
+          "ty": "(.path .xc)"
+        },
+        {
+          "name": "rt",
+          "ty": "(.route .x)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "cut base and compactification; k within first-visit list; prefix through kth first hit",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "relative proper homotopies of prefix and initial/terminal segments with compatible endpoint motions",
+          "inds": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "KL09 §2.2–2.3 route is ordered sequence of relative parallel classes, not just an unordered set or trace"
+    },
+    {
+      "key": "work_backwards_statement",
+      "node": "",
+      "formal": [
+        {
+          "name": "X",
+          "ty": "(.surface .x)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "C1",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "C2",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "rt(C)",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "rt(C1)",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "rt(C2)",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "k",
+          "ty": ".nat"
+        },
+        {
+          "name": "delta_k(C)",
+          "ty": "(.path .xc)"
+        },
+        {
+          "name": "Q_k(C1,C2)",
+          "ty": "(.rectangle .xc)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "three good paths relative to A",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "rt(C1)=rt(C2)",
+          "inds": [
+            6,
+            7
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "height(rt(C))=height(rt(C1))",
+          "inds": [
+            5,
+            6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "k in valid range and δ_k(C) contained in Q_k(C1,C2)",
+          "inds": [
+            8,
+            9,
+            10
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Q_k defined: disjoint parallel bounding paths with common compatible base and roof",
+          "inds": [
+            1,
+            3,
+            4,
+            6,
+            8,
+            10
+          ],
+          "status": "definition precondition"
+        }
+      ],
+      "conclusion": "rt(C)=rt(C1), asserted lemma; proof left to reader"
+    },
+    {
+      "key": "trim",
+      "node": "",
+      "formal": [
+        {
+          "name": "F",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "Ahat",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "γ",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "γ'",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        },
+        {
+          "name": "F'",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "oldWidth",
+          "ty": ".scalar"
+        },
+        {
+          "name": "newWidth",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "every leaf has at least n distinct post-start first visits; appropriate base boundary and no-return condition",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "status": "adaptation required"
+        },
+        {
+          "formula": "trimmed path is initial subpath of original; simultaneous measurable partial foliation",
+          "inds": [
+            0,
+            3,
+            4,
+            6
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "extremal width monotonicity under leaf shortening",
+          "inds": [
+            0,
+            6,
+            7,
+            8
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "height exactly n and width(Ft) ≥ width(F)"
+    },
+    {
+      "key": "route_partition",
+      "node": "",
+      "formal": [
+        {
+          "name": "F",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "p",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "F_p",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "μ_p",
+          "ty": "(.measure .x)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "N",
+          "ty": ".nat"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "all leaves good and of equal finite height; same-route leaves parallel, ordered up to reversal",
+          "inds": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "extremal width is additive transverse measure for this family",
+          "inds": [
+            2,
+            3
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "finite route count bounded by topology, compact-family count, degree; KL09 Lemma 2.8 is for its archipelago hypotheses",
+          "inds": [
+            0,
+            4,
+            5
+          ],
+          "status": "adaptation required"
+        }
+      ],
+      "conclusion": "F_p are route fibers with transverse measure and finite number of nonempty fibers"
+    },
+    {
+      "key": "buffer_loss",
+      "node": "",
+      "formal": [
+        {
+          "name": "F_p",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "B_L",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "B_R",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "Ftilde_p",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "N",
+          "ty": ".nat"
+        },
+        {
+          "name": "loss",
+          "ty": ".scalar"
+        },
+        {
+          "name": "C",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "buffers of width four at each side, or discard narrow fiber; width additive",
+          "inds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "route count controlled, loss ≤8N and absorbed by topology/degree error",
+          "inds": [
+            4,
+            5,
+            6
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "retained foliation and additive width-loss budget"
+    },
+    {
+      "key": "deck_overlap",
+      "node": "",
+      "formal": [
+        {
+          "name": "g",
+          "ty": "(.map .x .y)"
+        },
+        {
+          "name": "σ",
+          "ty": "(.map .x .x)"
+        },
+        {
+          "name": "σ0",
+          "ty": "(.map .xc .xc)"
+        },
+        {
+          "name": "p",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "q",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "σp",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "Qp",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "Qq",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "σQp",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "class1",
+          "ty": "(.pathClass .xc)"
+        },
+        {
+          "name": "class2",
+          "ty": "(.pathClass .xc)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "g Galois; σ deck automorphism preserving compact family and orientation",
+          "inds": [
+            0,
+            1,
+            2
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "oriented homotopy classes of σQp and Qq overlap/match in complement; literal phrase distinguished from point-set intersection",
+          "inds": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "route equivariant under deck action",
+          "inds": [
+            1,
+            3,
+            5
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "typed precondition for four-buffer choice"
+    },
+    {
+      "key": "choose_triple",
+      "node": "",
+      "formal": [
+        {
+          "name": "l1",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "l2",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "l3",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "l4",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "C",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "C1",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "C2",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "δ",
+          "ty": "(.path .xc)"
+        },
+        {
+          "name": "Q",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "σp",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "q",
+          "ty": "(.route .x)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "four leaves pairwise disjoint, C1/C2 from one route pair and C from the other",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9,
+            10
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "choose triple with δ_k(C)⊂Q_k(C1,C2); not implied by type or mere trace intersection",
+          "inds": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "explicit existential substitution for D.3 and hence σp=q, conditional on selection"
+    },
+    {
+      "key": "inject_canonical",
+      "node": "",
+      "formal": [
+        {
+          "name": "g0",
+          "ty": "(.map .xc .yc)"
+        },
+        {
+          "name": "Qtilde",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "Pcan",
+          "ty": "(.rectangle .yc)"
+        },
+        {
+          "name": "Wcan",
+          "ty": "(.wad .yc)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "g0 unbranched covering on complements",
+          "inds": [
+            0
+          ],
+          "status": "source hypothesis consequence"
+        },
+        {
+          "formula": "truncated rectangle maps injectively into corresponding canonical rectangle; canonical collar comparison after buffers",
+          "inds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "injective restricted covering of retained little rectangle"
+    },
+    {
+      "key": "metric_length",
+      "node": "",
+      "formal": [
+        {
+          "name": "g0",
+          "ty": "(.map .xc .yc)"
+        },
+        {
+          "name": "ρY",
+          "ty": "(.metric .yc)"
+        },
+        {
+          "name": "ρX",
+          "ty": "(.metric .xc)"
+        },
+        {
+          "name": "Q",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        },
+        {
+          "name": "length",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "ρX is g0*ρY restricted to little rectangles; every retained leaf vertically crosses its n ordered segments",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "each segment has length ≥1 and counted intervals have disjoint interiors",
+          "inds": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "length≥n on retained leaves; metric pullback is not an immersion inverse-path restriction"
+    },
+    {
+      "key": "same_orientation",
+      "node": "",
+      "formal": [
+        {
+          "name": "g0",
+          "ty": "(.map .xc .yc)"
+        },
+        {
+          "name": "QtP",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "QtQ",
+          "ty": "(.rectangle .xc)"
+        },
+        {
+          "name": "σ",
+          "ty": "(.map .x .x)"
+        },
+        {
+          "name": "p",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "q",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "σp",
+          "ty": "(.route .x)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "Galois deck correspondence lifts overlapping same-orientation images; route implication from four-buffer selection and D.3",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "σp=q"
+    },
+    {
+      "key": "deck_count",
+      "node": "",
+      "formal": [
+        {
+          "name": "g",
+          "ty": "(.map .x .y)"
+        },
+        {
+          "name": "Ahat",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "d",
+          "ty": ".nat"
+        },
+        {
+          "name": "p",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "q",
+          "ty": "(.route .x)"
+        },
+        {
+          "name": "rectangles",
+          "ty": "(.rectangleFamily .xc)"
+        },
+        {
+          "name": "m",
+          "ty": ".nat"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "deck-related route equality is equivalence; initial point in union Ahat; count stabilizers/sheets and at most one relevant rectangle per oriented lift",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "at most d same-orientation sheets and two orientations",
+          "inds": [
+            2,
+            5,
+            6
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "multiplicity ≤2d on retained rectangle union"
+    },
+    {
+      "key": "area",
+      "node": "",
+      "formal": [
+        {
+          "name": "g0",
+          "ty": "(.map .xc .yc)"
+        },
+        {
+          "name": "rectangles",
+          "ty": "(.rectangleFamily .xc)"
+        },
+        {
+          "name": "ρX",
+          "ty": "(.metric .xc)"
+        },
+        {
+          "name": "Wcan",
+          "ty": "(.wad .yc)"
+        },
+        {
+          "name": "m",
+          "ty": ".nat"
+        },
+        {
+          "name": "area",
+          "ty": ".scalar"
+        },
+        {
+          "name": "d",
+          "ty": ".nat"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "area formula on unbranched restriction; multiplicity bound ≤2d; canonical metric area equals norm of canonical WAD",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "areaX ≤2d·norm(Wcan)"
+    },
+    {
+      "key": "length_area",
+      "node": "",
+      "formal": [
+        {
+          "name": "F",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "ρ",
+          "ty": "(.metric .xc)"
+        },
+        {
+          "name": "length",
+          "ty": ".scalar"
+        },
+        {
+          "name": "area",
+          "ty": ".scalar"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        },
+        {
+          "name": "Wcan",
+          "ty": "(.wad .yc)"
+        },
+        {
+          "name": "d",
+          "ty": ".nat"
+        },
+        {
+          "name": "loss",
+          "ty": ".scalar"
+        },
+        {
+          "name": "C",
+          "ty": ".scalar"
+        },
+        {
+          "name": "bound",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "metric is admissible on retained family after normalization; length and area bounds apply to same leaf family",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "width discarded ≤C; if n≥1 a 1/n² bound implies 1/n bound",
+          "inds": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "width of original F ≤2d/n·norm(Wcan)+C; actual length-area derivation is a demand"
+    },
+    {
+      "key": "lift_compacts",
+      "node": "",
+      "formal": [
+        {
+          "name": "h",
+          "ty": "(.map .z .x)"
+        },
+        {
+          "name": "g",
+          "ty": "(.map .x .y)"
+        },
+        {
+          "name": "gz",
+          "ty": "(.map .z .y)"
+        },
+        {
+          "name": "B",
+          "ty": "(.compactFamily .y)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "Ahat",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "Az",
+          "ty": "(.compactFamily .z)"
+        },
+        {
+          "name": "Ahz",
+          "ty": "(.compactFamily .z)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "gz=g∘h, branch values of gz in union B; component refinement of inverse images, selection preserved",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "Az, Ahz are families of components, not raw inverse-image point sets"
+    },
+    {
+      "key": "lift_foliation",
+      "node": "",
+      "formal": [
+        {
+          "name": "h",
+          "ty": "(.map .z .x)"
+        },
+        {
+          "name": "F",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "Fz",
+          "ty": "(.foliation .z)"
+        },
+        {
+          "name": "fiberProduct",
+          "ty": "(.parameterizedLift .z .x)"
+        },
+        {
+          "name": "allTracePaths",
+          "ty": "(.geometricRestriction .z .x)"
+        },
+        {
+          "name": "A",
+          "ty": "(.compactFamily .z)"
+        },
+        {
+          "name": "Ahat",
+          "ty": "(.compactFamily .z)"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "printed F-hat is undefined; explicit candidate is F (original or appropriate trimmed representative)",
+          "inds": [
+            1,
+            2
+          ],
+          "status": "repair reading"
+        },
+        {
+          "formula": "parameterized leaf lifts under h preserve orientation and define simultaneous foliation; do not identify with all trace-contained paths",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "lifted start, end, number of intermediate distinct visits and no-crossing hypotheses",
+          "inds": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "candidate lifted Fz; all-trace restriction is separate intensional binder"
+    },
+    {
+      "key": "lift_degree_width",
+      "node": "",
+      "formal": [
+        {
+          "name": "h",
+          "ty": "(.map .z .x)"
+        },
+        {
+          "name": "g",
+          "ty": "(.map .x .y)"
+        },
+        {
+          "name": "gz",
+          "ty": "(.map .z .y)"
+        },
+        {
+          "name": "m",
+          "ty": ".nat"
+        },
+        {
+          "name": "d",
+          "ty": ".nat"
+        },
+        {
+          "name": "dz",
+          "ty": ".nat"
+        },
+        {
+          "name": "Ah",
+          "ty": "(.compactFamily .x)"
+        },
+        {
+          "name": "Ahz",
+          "ty": "(.compactFamily .z)"
+        },
+        {
+          "name": "F",
+          "ty": "(.foliation .x)"
+        },
+        {
+          "name": "Fz",
+          "ty": "(.foliation .z)"
+        },
+        {
+          "name": "w",
+          "ty": ".scalar"
+        },
+        {
+          "name": "wz",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "m=deg h positive; gz=g∘h; count fibers on selected inverse-image union",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "unbranched leaf-lift width multiplicativity, branch locus handled at compact components",
+          "inds": [
+            0,
+            3,
+            8,
+            9,
+            10,
+            11
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "width(Fz)=m·width(F); dz=d·m bounds selected multiplicity"
+    },
+    {
+      "key": "divide",
+      "node": "",
+      "formal": [
+        {
+          "name": "widthZ",
+          "ty": ".scalar"
+        },
+        {
+          "name": "width",
+          "ty": ".scalar"
+        },
+        {
+          "name": "m",
+          "ty": ".nat"
+        },
+        {
+          "name": "n",
+          "ty": ".nat"
+        },
+        {
+          "name": "d",
+          "ty": ".nat"
+        },
+        {
+          "name": "dz",
+          "ty": ".nat"
+        },
+        {
+          "name": "D",
+          "ty": ".nat"
+        },
+        {
+          "name": "Dz",
+          "ty": ".nat"
+        },
+        {
+          "name": "D!",
+          "ty": ".nat"
+        },
+        {
+          "name": "errorZ",
+          "ty": ".scalar"
+        },
+        {
+          "name": "error",
+          "ty": ".scalar"
+        },
+        {
+          "name": "boundZ",
+          "ty": ".scalar"
+        },
+        {
+          "name": "bound",
+          "ty": ".scalar"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "Galois case bound on widthZ; widthZ=m·width, dz=d·m, m≥1",
+          "inds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            11
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Dz≤D!, nonnegative error and redefine C depending on D to dominate C(D!)/m",
+          "inds": [
+            2,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "width≤bound; final division and additive topology/degree budget are separate required steps"
+    }
+  ],
+  "calls": [
+    {
+      "key": "qa_context",
+      "origin": "occ:BA9E5AF2C41990FE249A7FB7",
+      "signature": "qa_context",
+      "actual": [],
+      "hypActual": []
+    },
+    {
+      "key": "route_def_C",
+      "origin": "occ:537AA405009C55FE0B1B3DBE",
+      "signature": "route_def_C",
+      "actual": [
+        "S",
+        "R",
+        "Ccut"
+      ],
+      "hypActual": [
+        [
+          "S",
+          "R"
+        ],
+        [
+          "S",
+          "R",
+          "Ccut"
+        ]
+      ]
+    },
+    {
+      "key": "route_def_C1",
+      "origin": "occ:537AA405009C55FE0B1B3DBE",
+      "signature": "route_def_C1",
+      "actual": [
+        "S",
+        "R",
+        "C1cut"
+      ],
+      "hypActual": [
+        [
+          "S",
+          "R"
+        ],
+        [
+          "S",
+          "R",
+          "C1cut"
+        ]
+      ]
+    },
+    {
+      "key": "route_def_C2",
+      "origin": "occ:537AA405009C55FE0B1B3DBE",
+      "signature": "route_def_C2",
+      "actual": [
+        "S",
+        "R",
+        "C2cut"
+      ],
+      "hypActual": [
+        [
+          "S",
+          "R"
+        ],
+        [
+          "S",
+          "R",
+          "C2cut"
+        ]
+      ]
+    },
+    {
+      "key": "good_trim",
+      "origin": "occ:808461F2B90A43B35EAB1FE2",
+      "signature": "good_trim",
+      "actual": [
+        "S",
+        "R",
+        "Ccut"
+      ],
+      "hypActual": [
+        [
+          "S",
+          "R"
+        ],
+        [
+          "S",
+          "R",
+          "Ccut"
+        ]
+      ]
+    },
+    {
+      "key": "little_rectangles",
+      "origin": "occ:085B42F69F56264E37BDB8F1",
+      "signature": "little_rectangles",
+      "actual": [
+        "p",
+        "Fp",
+        "FtP",
+        "k",
+        "Qp",
+        "QtP",
+        "A"
+      ],
+      "hypActual": [
+        [
+          "p",
+          "Fp",
+          "k",
+          "A"
+        ],
+        [
+          "Fp",
+          "FtP",
+          "Qp",
+          "QtP"
+        ]
+      ]
+    },
+    {
+      "key": "four_buffers",
+      "origin": "occ:81A05C29BFB24C0E0D9FD994",
+      "signature": "four_buffers",
+      "actual": [
+        "sigmaFp",
+        "Fq",
+        "sigmaLeft",
+        "sigmaRight",
+        "leftQ",
+        "rightQ",
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "hypActual": [
+        [
+          "sigmaFp",
+          "Fq",
+          "sigmaLeft",
+          "sigmaRight",
+          "leftQ",
+          "rightQ"
+        ],
+        [
+          "sigmaLeft",
+          "sigmaRight",
+          "leftQ",
+          "rightQ",
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ]
+      ]
+    },
+    {
+      "key": "work_backwards",
+      "origin": "occ:3B8BF01C5ABC756D943CD048",
+      "signature": "work_backwards",
+      "actual": [
+        "X",
+        "A",
+        "callC",
+        "callC1",
+        "callC2",
+        "callRt",
+        "callRt1",
+        "callRt2",
+        "k",
+        "callDelta",
+        "callRect"
+      ],
+      "hypActual": [
+        [
+          "X",
+          "A",
+          "callC",
+          "callC1",
+          "callC2"
+        ],
+        [
+          "callRt1",
+          "callRt2"
+        ],
+        [
+          "callRt",
+          "callRt1"
+        ],
+        [
+          "k",
+          "callDelta",
+          "callRect"
+        ],
+        [
+          "A",
+          "callC1",
+          "callC2",
+          "callRt1",
+          "k",
+          "callRect"
+        ]
+      ]
+    },
+    {
+      "key": "galois_refinement",
+      "origin": "occ:6C5E85B8826816D94488D11D",
+      "signature": "galois_refinement",
+      "actual": [
+        "X",
+        "Y",
+        "g",
+        "D",
+        "Z",
+        "h",
+        "gz",
+        "Dz"
+      ],
+      "hypActual": [
+        [
+          "X",
+          "Y",
+          "g",
+          "D"
+        ],
+        [
+          "g",
+          "gz"
+        ]
+      ]
+    },
+    {
+      "key": "galois_case_reuse",
+      "origin": "occ:3041C913B2545087741E7814",
+      "signature": "galois_case_reuse",
+      "actual": [
+        "Z",
+        "Y",
+        "gz",
+        "Dz",
+        "B",
+        "Az",
+        "Ahz",
+        "dz",
+        "n",
+        "Fz",
+        "Wcan",
+        "constZ"
+      ],
+      "hypActual": [
+        [
+          "Z",
+          "Y",
+          "gz",
+          "Dz",
+          "B"
+        ],
+        [
+          "gz",
+          "B",
+          "Az",
+          "Ahz",
+          "dz"
+        ],
+        [
+          "Az",
+          "Ahz",
+          "n",
+          "Fz"
+        ],
+        [
+          "Y",
+          "Dz",
+          "B",
+          "Wcan",
+          "constZ"
+        ]
+      ]
+    },
+    {
+      "key": "theorem_statement",
+      "origin": "prose:theorem_statement",
+      "signature": "theorem_statement",
+      "actual": [
+        "X",
+        "Y",
+        "g",
+        "D",
+        "B",
+        "A",
+        "Ah",
+        "d",
+        "n",
+        "F",
+        "Wcan",
+        "chiY",
+        "numB",
+        "constD",
+        "widthF",
+        "boundD"
+      ],
+      "hypActual": [
+        [
+          "X",
+          "Y",
+          "g",
+          "D",
+          "B"
+        ],
+        [
+          "g",
+          "B",
+          "A",
+          "Ah",
+          "d"
+        ],
+        [
+          "A",
+          "Ah",
+          "n",
+          "F"
+        ],
+        [
+          "n",
+          "chiY",
+          "numB"
+        ]
+      ]
+    },
+    {
+      "key": "leaf_binders",
+      "origin": "prose:leaf_binders",
+      "signature": "leaf_binders",
+      "actual": [
+        "F",
+        "leaf",
+        "Ah",
+        "A",
+        "start",
+        "finish",
+        "n"
+      ],
+      "hypActual": [
+        [
+          "F",
+          "leaf",
+          "Ah",
+          "A",
+          "start",
+          "finish",
+          "n"
+        ]
+      ]
+    },
+    {
+      "key": "route_prefix",
+      "origin": "prose:route_prefix",
+      "signature": "route_prefix",
+      "actual": [
+        "S",
+        "R",
+        "Ccut",
+        "k",
+        "prefix",
+        "later",
+        "earlier",
+        "parallelClass",
+        "delta",
+        "rtC"
+      ],
+      "hypActual": [
+        [
+          "S",
+          "R",
+          "Ccut",
+          "k",
+          "prefix",
+          "later",
+          "earlier"
+        ],
+        [
+          "prefix",
+          "later",
+          "earlier",
+          "parallelClass",
+          "delta"
+        ]
+      ]
+    },
+    {
+      "key": "work_backwards_statement",
+      "origin": "prose:work_backwards_statement",
+      "signature": "work_backwards_statement",
+      "actual": [
+        "X",
+        "A",
+        "C",
+        "C1",
+        "C2",
+        "rtC",
+        "rtC1",
+        "rtC2",
+        "k",
+        "delta",
+        "Q12"
+      ],
+      "hypActual": [
+        [
+          "X",
+          "A",
+          "C",
+          "C1",
+          "C2"
+        ],
+        [
+          "rtC1",
+          "rtC2"
+        ],
+        [
+          "rtC",
+          "rtC1"
+        ],
+        [
+          "k",
+          "delta",
+          "Q12"
+        ],
+        [
+          "A",
+          "C1",
+          "C2",
+          "rtC1",
+          "k",
+          "Q12"
+        ]
+      ]
+    },
+    {
+      "key": "trim",
+      "origin": "prose:trim",
+      "signature": "trim",
+      "actual": [
+        "F",
+        "A",
+        "Ah",
+        "leaf",
+        "trimLeaf",
+        "n",
+        "Ft",
+        "widthF",
+        "trimWidth"
+      ],
+      "hypActual": [
+        [
+          "F",
+          "A",
+          "Ah",
+          "leaf",
+          "n"
+        ],
+        [
+          "F",
+          "leaf",
+          "trimLeaf",
+          "Ft"
+        ],
+        [
+          "F",
+          "Ft",
+          "widthF",
+          "trimWidth"
+        ]
+      ]
+    },
+    {
+      "key": "route_partition",
+      "origin": "prose:route_partition",
+      "signature": "route_partition",
+      "actual": [
+        "Ft",
+        "p",
+        "Fp",
+        "muP",
+        "A",
+        "numRoutes"
+      ],
+      "hypActual": [
+        [
+          "Ft",
+          "p",
+          "Fp",
+          "A"
+        ],
+        [
+          "Fp",
+          "muP"
+        ],
+        [
+          "Ft",
+          "A",
+          "numRoutes"
+        ]
+      ]
+    },
+    {
+      "key": "buffer_loss",
+      "origin": "prose:buffer_loss",
+      "signature": "buffer_loss",
+      "actual": [
+        "Fp",
+        "leftP",
+        "rightP",
+        "FtP",
+        "numRoutes",
+        "loss",
+        "constD"
+      ],
+      "hypActual": [
+        [
+          "Fp",
+          "leftP",
+          "rightP",
+          "FtP"
+        ],
+        [
+          "numRoutes",
+          "loss",
+          "constD"
+        ]
+      ]
+    },
+    {
+      "key": "deck_overlap",
+      "origin": "prose:deck_overlap",
+      "signature": "deck_overlap",
+      "actual": [
+        "g",
+        "sigma",
+        "sigma0",
+        "p",
+        "q",
+        "sigmaP",
+        "Qp",
+        "Qq",
+        "sigmaQp",
+        "classSigma",
+        "classQ"
+      ],
+      "hypActual": [
+        [
+          "g",
+          "sigma",
+          "sigma0"
+        ],
+        [
+          "Qp",
+          "Qq",
+          "sigmaQp",
+          "classSigma",
+          "classQ"
+        ],
+        [
+          "sigma",
+          "p",
+          "sigmaP"
+        ]
+      ]
+    },
+    {
+      "key": "choose_triple",
+      "origin": "prose:choose_triple",
+      "signature": "choose_triple",
+      "actual": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "callC",
+        "callC1",
+        "callC2",
+        "callDelta",
+        "callRect",
+        "sigmaP",
+        "q"
+      ],
+      "hypActual": [
+        [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "callC",
+          "callC1",
+          "callC2",
+          "sigmaP",
+          "q"
+        ],
+        [
+          "callC",
+          "callC1",
+          "callC2",
+          "callDelta",
+          "callRect"
+        ]
+      ]
+    },
+    {
+      "key": "inject_canonical",
+      "origin": "prose:inject_canonical",
+      "signature": "inject_canonical",
+      "actual": [
+        "g0",
+        "QtP",
+        "canonicalRect",
+        "Wcan"
+      ],
+      "hypActual": [
+        [
+          "g0"
+        ],
+        [
+          "g0",
+          "QtP",
+          "canonicalRect",
+          "Wcan"
+        ]
+      ]
+    },
+    {
+      "key": "metric_length",
+      "origin": "prose:metric_length",
+      "signature": "metric_length",
+      "actual": [
+        "g0",
+        "rhoY",
+        "rhoX",
+        "QtP",
+        "n",
+        "rhoLength"
+      ],
+      "hypActual": [
+        [
+          "g0",
+          "rhoY",
+          "rhoX",
+          "QtP",
+          "n"
+        ],
+        [
+          "rhoX",
+          "QtP",
+          "n",
+          "rhoLength"
+        ]
+      ]
+    },
+    {
+      "key": "same_orientation",
+      "origin": "prose:same_orientation",
+      "signature": "same_orientation",
+      "actual": [
+        "g0",
+        "QtP",
+        "QtQ",
+        "sigma",
+        "p",
+        "q",
+        "sigmaP"
+      ],
+      "hypActual": [
+        [
+          "g0",
+          "QtP",
+          "QtQ",
+          "sigma",
+          "p",
+          "q",
+          "sigmaP"
+        ]
+      ]
+    },
+    {
+      "key": "deck_count",
+      "origin": "prose:deck_count",
+      "signature": "deck_count",
+      "actual": [
+        "g",
+        "Ah",
+        "d",
+        "p",
+        "q",
+        "rectUnion",
+        "mult"
+      ],
+      "hypActual": [
+        [
+          "g",
+          "Ah",
+          "d",
+          "p",
+          "q",
+          "rectUnion"
+        ],
+        [
+          "d",
+          "rectUnion",
+          "mult"
+        ]
+      ]
+    },
+    {
+      "key": "area",
+      "origin": "prose:area",
+      "signature": "area",
+      "actual": [
+        "g0",
+        "rectUnion",
+        "rhoX",
+        "Wcan",
+        "mult",
+        "areaX",
+        "d"
+      ],
+      "hypActual": [
+        [
+          "g0",
+          "rectUnion",
+          "rhoX",
+          "Wcan",
+          "mult",
+          "d"
+        ]
+      ]
+    },
+    {
+      "key": "length_area",
+      "origin": "prose:length_area",
+      "signature": "length_area",
+      "actual": [
+        "Ft",
+        "rhoX",
+        "rhoLength",
+        "areaX",
+        "n",
+        "Wcan",
+        "d",
+        "loss",
+        "constD",
+        "boundD"
+      ],
+      "hypActual": [
+        [
+          "Ft",
+          "rhoX",
+          "rhoLength",
+          "areaX",
+          "n"
+        ],
+        [
+          "n",
+          "Wcan",
+          "d",
+          "loss",
+          "constD"
+        ]
+      ]
+    },
+    {
+      "key": "lift_compacts",
+      "origin": "prose:lift_compacts",
+      "signature": "lift_compacts",
+      "actual": [
+        "h",
+        "g",
+        "gz",
+        "B",
+        "A",
+        "Ah",
+        "Az",
+        "Ahz"
+      ],
+      "hypActual": [
+        [
+          "h",
+          "g",
+          "gz",
+          "B",
+          "A",
+          "Ah",
+          "Az",
+          "Ahz"
+        ]
+      ]
+    },
+    {
+      "key": "lift_foliation",
+      "origin": "prose:lift_foliation",
+      "signature": "lift_foliation",
+      "actual": [
+        "h",
+        "F",
+        "Fz",
+        "lift",
+        "restriction",
+        "Az",
+        "Ahz",
+        "n"
+      ],
+      "hypActual": [
+        [
+          "F",
+          "Fz"
+        ],
+        [
+          "h",
+          "F",
+          "Fz",
+          "lift",
+          "restriction"
+        ],
+        [
+          "Fz",
+          "Az",
+          "Ahz",
+          "n"
+        ]
+      ]
+    },
+    {
+      "key": "lift_degree_width",
+      "origin": "prose:lift_degree_width",
+      "signature": "lift_degree_width",
+      "actual": [
+        "h",
+        "g",
+        "gz",
+        "m",
+        "d",
+        "dz",
+        "Ah",
+        "Ahz",
+        "F",
+        "Fz",
+        "widthF",
+        "widthFz"
+      ],
+      "hypActual": [
+        [
+          "h",
+          "g",
+          "gz",
+          "m",
+          "d",
+          "dz",
+          "Ah",
+          "Ahz"
+        ],
+        [
+          "h",
+          "m",
+          "F",
+          "Fz",
+          "widthF",
+          "widthFz"
+        ]
+      ]
+    },
+    {
+      "key": "divide",
+      "origin": "prose:divide",
+      "signature": "divide",
+      "actual": [
+        "widthFz",
+        "widthF",
+        "m",
+        "n",
+        "d",
+        "dz",
+        "D",
+        "Dz",
+        "factD",
+        "constZ",
+        "constD",
+        "boundZ",
+        "boundD"
+      ],
+      "hypActual": [
+        [
+          "widthFz",
+          "widthF",
+          "m",
+          "n",
+          "d",
+          "dz",
+          "boundZ"
+        ],
+        [
+          "m",
+          "D",
+          "Dz",
+          "factD",
+          "constZ",
+          "constD"
+        ]
+      ]
+    }
+  ],
+  "atomicRows": [
+    {
+      "id": "occ:BA9E5AF2C41990FE249A7FB7",
+      "file": 0,
+      "line": 2344,
+      "endLine": 2344,
+      "column": 84,
+      "nodes": [
+        "cite:DED9A6F81117B70548D2AF87"
+      ],
+      "keys": [
+        "qa_context"
+      ]
+    },
+    {
+      "id": "occ:537AA405009C55FE0B1B3DBE",
+      "file": 0,
+      "line": 2370,
+      "endLine": 2370,
+      "column": 80,
+      "nodes": [
+        "cite:DED9A6F81117B70548D2AF87"
+      ],
+      "keys": [
+        "route_def_C",
+        "route_def_C1",
+        "route_def_C2"
+      ]
+    },
+    {
+      "id": "occ:808461F2B90A43B35EAB1FE2",
+      "file": 0,
+      "line": 2390,
+      "endLine": 2390,
+      "column": 110,
+      "nodes": [
+        "cite:DED9A6F81117B70548D2AF87"
+      ],
+      "keys": [
+        "good_trim"
+      ]
+    },
+    {
+      "id": "occ:085B42F69F56264E37BDB8F1",
+      "file": 0,
+      "line": 2391,
+      "endLine": 2391,
+      "column": 471,
+      "nodes": [
+        "cite:DED9A6F81117B70548D2AF87"
+      ],
+      "keys": [
+        "little_rectangles"
+      ]
+    },
+    {
+      "id": "occ:81A05C29BFB24C0E0D9FD994",
+      "file": 0,
+      "line": 2393,
+      "endLine": 2393,
+      "column": 196,
+      "nodes": [
+        "cite:DED9A6F81117B70548D2AF87"
+      ],
+      "keys": [
+        "four_buffers"
+      ]
+    },
+    {
+      "id": "occ:3B8BF01C5ABC756D943CD048",
+      "file": 0,
+      "line": 2393,
+      "endLine": 2393,
+      "column": 465,
+      "nodes": [
+        "def:280043528B9DE1A853DF62F8"
+      ],
+      "keys": [
+        "work_backwards"
+      ]
+    },
+    {
+      "id": "occ:6C5E85B8826816D94488D11D",
+      "file": 0,
+      "line": 2406,
+      "endLine": 2406,
+      "column": 43,
+      "nodes": [
+        "cite:DED9A6F81117B70548D2AF87"
+      ],
+      "keys": [
+        "galois_refinement"
+      ]
+    },
+    {
+      "id": "occ:3041C913B2545087741E7814",
+      "file": 0,
+      "line": 2406,
+      "endLine": 2406,
+      "column": 396,
+      "nodes": [
+        "def:B92BADD6C886D983E289A5DC"
+      ],
+      "keys": [
+        "galois_case_reuse"
+      ]
+    }
+  ],
+  "proseRows": [
+    {
+      "origin": "prose:theorem_statement",
+      "range": "2347–2368",
+      "anchor": "D.1 input and conclusion",
+      "keys": [
+        "theorem_statement"
+      ]
+    },
+    {
+      "origin": "prose:leaf_binders",
+      "range": "2350–2364",
+      "anchor": "universal leaf conditions",
+      "keys": [
+        "leaf_binders"
+      ]
+    },
+    {
+      "origin": "prose:route_prefix",
+      "range": "2370–2388",
+      "anchor": "KL route and δ construction with relative homotopy data",
+      "keys": [
+        "route_prefix"
+      ]
+    },
+    {
+      "origin": "prose:work_backwards_statement",
+      "range": "2372–2388",
+      "anchor": "D.3 universal statement and omitted proof",
+      "keys": [
+        "work_backwards_statement"
+      ]
+    },
+    {
+      "origin": "prose:trim",
+      "range": "2390",
+      "anchor": "trim to height n and width monotonicity",
+      "keys": [
+        "trim"
+      ]
+    },
+    {
+      "origin": "prose:route_partition",
+      "range": "2390–2391",
+      "anchor": "partition, order, transverse measure and finite route census",
+      "keys": [
+        "route_partition"
+      ]
+    },
+    {
+      "origin": "prose:buffer_loss",
+      "range": "2391",
+      "anchor": "two buffers and additive error",
+      "keys": [
+        "buffer_loss"
+      ]
+    },
+    {
+      "origin": "prose:deck_overlap",
+      "range": "2392–2393",
+      "anchor": "deck action and oriented-class comparison",
+      "keys": [
+        "deck_overlap"
+      ]
+    },
+    {
+      "origin": "prose:choose_triple",
+      "range": "2393",
+      "anchor": "select and label three of four leaves",
+      "keys": [
+        "choose_triple"
+      ]
+    },
+    {
+      "origin": "prose:inject_canonical",
+      "range": "2394–2395",
+      "anchor": "injective restriction to target canonical rectangle",
+      "keys": [
+        "inject_canonical"
+      ]
+    },
+    {
+      "origin": "prose:metric_length",
+      "range": "2394–2395",
+      "anchor": "canonical metric pullback, length lower bound",
+      "keys": [
+        "metric_length"
+      ]
+    },
+    {
+      "origin": "prose:same_orientation",
+      "range": "2395",
+      "anchor": "intersecting images with matched orientation",
+      "keys": [
+        "same_orientation"
+      ]
+    },
+    {
+      "origin": "prose:deck_count",
+      "range": "2396–2404",
+      "anchor": "equivalence and multiplicity bound",
+      "keys": [
+        "deck_count"
+      ]
+    },
+    {
+      "origin": "prose:area",
+      "range": "2396–2404",
+      "anchor": "area of pullback metric",
+      "keys": [
+        "area"
+      ]
+    },
+    {
+      "origin": "prose:length_area",
+      "range": "2396–2404",
+      "anchor": "extremal-length step and error addition",
+      "keys": [
+        "length_area"
+      ]
+    },
+    {
+      "origin": "prose:lift_compacts",
+      "range": "2406–2410",
+      "anchor": "non-Galois inverse compact families",
+      "keys": [
+        "lift_compacts"
+      ]
+    },
+    {
+      "origin": "prose:lift_foliation",
+      "range": "2406–2410",
+      "anchor": "non-Galois pullback foliation and separate restriction sorts",
+      "keys": [
+        "lift_foliation"
+      ]
+    },
+    {
+      "origin": "prose:lift_degree_width",
+      "range": "2406–2410",
+      "anchor": "width and selected-fiber scaling",
+      "keys": [
+        "lift_degree_width"
+      ]
+    },
+    {
+      "origin": "prose:divide",
+      "range": "2406–2410",
+      "anchor": "finish non-Galois reduction by degree division",
+      "keys": [
+        "divide"
+      ]
+    }
+  ]
+}

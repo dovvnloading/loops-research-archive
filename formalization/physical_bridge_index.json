@@ -6126,7 +6126,13 @@
     "theorems": {
       "KKLSectionBoundaryMap.lean": [
         "partition_exact",
-        "wanderers_strict_subcase"
+        "wanderers_strict_subcase",
+        "wanderer_atomic_total",
+        "wanderer_table_typed",
+        "distinct_lift_and_restriction",
+        "wanderer_section_map",
+        "section_owner",
+        "assemble_atomic_map"
       ]
     },
     "obligations": [
