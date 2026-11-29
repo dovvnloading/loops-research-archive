@@ -6181,8 +6181,12 @@
     "theorems": {
       "formalization/weighted/StationaryMissedContact.lean": [
         "open_limb_sector_support",
+        "relative_impression_limb_support",
         "marked_interval_support_preconnected",
         "marked_interval_all_parent_support",
+        "root_mark_covariance_support",
+        "critical_orbit_unique",
+        "two_anchored_lifts_not_disjoint",
         "marked_lift_no_missed_contact",
         "selection_excludes_missed_contact"
       ]

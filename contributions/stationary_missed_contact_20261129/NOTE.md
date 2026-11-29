@@ -123,6 +123,80 @@ Theorems `marked_interval_support_preconnected` and
 topological and dynamical statements without physical local
 connectivity or a chosen point in the supplied endpoint footprint.
 
+### Intrinsic root mark and uniqueness of the central lift
+
+The root sector need not be guessed from a chosen accessible ray.
+There is also an intrinsic characterization using the full relative
+impression graph. Let A_0 be the inner ideal circle and G_a the set
+of ideal points whose impression contains a. The graph is closed
+and every impression is a nonempty continuum. By #328, G_a consists
+of singleton-a impressions. It is closed, and has no nonempty open
+interval, by the analytic noncollapse argument above.
+
+Every remaining impression avoids a and hence lies in exactly one
+component of X minus {a}. The sets of ideal points labelled by those
+components are open, by upper semicontinuity of the impression
+correspondence and the finite, relatively open limb partition. Each
+limb of T has at least one such end: every point of T is approached
+from its dense complement and hence belongs to some impression.
+The source primitive cycle supplies a nonempty small Julia continuum
+in each limb (the first q cycle members are in the q cyclic limbs).
+Apply #337 with that mark and that limb to obtain connectedness
+of each actual punctured limb intersection, not only of the critical one.
+
+If two distinct components of A_0 minus G_a were labelled by the
+same limb, choose two points of G_a separating the two components
+in circular order. Their ideal radial access arcs in an annular
+chart land at a and are disjoint except at a. Cut at a common
+outer circle, which may be chosen inside a collar of the carrier.
+The two arcs and the outer boundary split the collar disk into two
+closed physical sectors intersecting T only at a along the cuts.
+Each selected interval has impression points of the same punctured
+limb on its side. This disconnects that limb intersection, a
+contradiction. The assertion that each side has points other than
+a uses the connected-impression label, not a prescribed principal
+point. Thus there is exactly one open ideal interval for each
+physical limb, and exactly q separating singleton-a gates. This
+identifies the root open interval intrinsically, with no LC or
+replacement of T by a model tree. The usual Caratheodory boundary
+of the punctured limb is this interval: for a point other than a,
+impression contact and whole impression support in that limb
+coincide. The first of the new kernel lemmas
+`relative_impression_limb_support` makes precisely this latter
+implication, and `root_mark_covariance_support` passes it through
+the actual covering to the full source impression graph.
+
+The central lift chosen in step 2 is unique even if an endpoint
+has more than one access. Let u be the regular periodic root point
+there and t its singleton relative ideal end. Each component of
+the covering preimage of the open root interval has exactly one
+ideal lift of t. As u is a regular value of the full P_n, its
+preimages have disjoint inverse neighborhoods. A sufficiently
+short access tail at t lies inside such a target neighborhood
+of u; its distinct covering lifts lie in the distinct inverse
+neighborhoods and land at distinct physical preimages of u.
+This uses the genuine covering extension, not an assignment of
+physical points to symbolic labels. If two lifted intervals each
+contained a Q_n anchor anywhere in their whole impression support,
+step 2 would give critical-limb itineraries for both of their
+lifts of t. One-step critical inverse uniqueness, iterated n
+times, would make their physical preimages equal, a contradiction.
+Thus the interval constructed by the independent anchor is the
+unique open covering lift with a Q_n support contact. The kernel
+lemmas `critical_orbit_unique` and
+`two_anchored_lifts_not_disjoint` prove the uniqueness argument;
+distinctness of physical landings at the regular root end is
+the explicit local-cover input.
+
+This is stronger than merely assuming all intermediate contacts:
+it proves them for an actual selected covering interval, for
+every end in that interval, and characterizes the interval
+uniquely by an independent mark anywhere in its support. It
+still does not identify a particular unresolved immersion or
+declaration record with membership of that interval. In
+particular the original source's proof-used endpoint assertion
+cannot be used to make that last identification.
+
 ### 3. The actual mixed projections
 
 When the declared endpoint is in that actual selected open lifted

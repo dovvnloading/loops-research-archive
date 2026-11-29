@@ -64,6 +64,30 @@ theorem open_limb_sector_support (T D : Set X) (a : X)
     exact ha (h ▸ hx)
   exact (hnonGate e he x hx hne).2
 
+/-- Once a relative impression meets an actual open limb, the
+singleton-gate theorem and connectedness put the whole impression in
+that limb. This is a test on the full prime-end impression, not on
+the supplied path's smaller footprint. -/
+theorem relative_impression_limb_support (C D : Set X) (a d : X)
+    (hD : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (hc : IsPreconnected C) (hs : a ∈ C → C = {a})
+    (hcontact : (C ∩ D).Nonempty) :
+    C ⊆ D := by
+  obtain ⟨x, hxC, hxD⟩ := hcontact
+  have hxa : x ≠ a := by
+    intro he
+    have hx := connectedComponentIn_subset ({a} : Set X)ᶜ d (hD ▸ hxD)
+    exact hx (mem_singleton_iff.mpr he)
+  have ha : a ∉ C := by
+    intro ha
+    exact hxa (mem_singleton_iff.mp ((hs ha) ▸ hxC))
+  have heq : connectedComponentIn ({a} : Set X)ᶜ x = D :=
+    (connectedComponentIn_eq (hD ▸ hxD)).symm.trans hD.symm
+  rw [← heq]
+  apply hc.subset_connectedComponentIn hxC
+  intro y hy
+  exact fun hya => ha ((mem_singleton_iff.mp hya) ▸ hy)
+
 end Sector
 
 section Lift
@@ -145,6 +169,83 @@ theorem marked_interval_all_parent_support
     rw [← heq]
     exact hR.subset_connectedComponentIn hbase hRavoid
   exact hRD ⟨z g, ⟨g, hg, rfl⟩, rfl⟩
+
+/-- Terminal support can be derived from covariance into the root
+prime-end graph and the root open-limb mark, rather than assumed for
+the source lift. In particular the smaller path impression need
+not itself contain a prescribed root anchor. -/
+theorem root_mark_covariance_support
+    {A0 : Type*} (p : G → A) (z : G → X) (B : Set A)
+    (c : A → A0) (Imp0 : A0 → Set X)
+    (F : X → X) (D : Set X) (a d : X) (n : ℕ)
+    (hD : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (hconn : ∀ t : A0, IsPreconnected (Imp0 t))
+    (hsingle : ∀ t : A0, a ∈ Imp0 t → Imp0 t = {a})
+    (hrootmark : ∀ t ∈ B, (Imp0 (c t) ∩ D).Nonempty)
+    (hcov : ∀ g : G, (F^[n]) (z g) ∈ Imp0 (c (p g))) :
+    ∀ g : G, p g ∈ B → (F^[n]) (z g) ∈ D := by
+  intro g hg
+  exact relative_impression_limb_support (Imp0 (c (p g))) D a d hD
+    (hconn _) (hsingle _) (hrootmark _ hg) (hcov g)
+
+/-- There is at most one point over a root value with its entire
+finite orbit in the critical limb. This uses the genuine one-step
+critical inverse uniqueness, not an inverse of a symbolic word. -/
+theorem critical_orbit_unique (F : X → X) (D : Set X)
+    (hinj : InjOn F (D ∩ F ⁻¹' D)) (n : ℕ) (x y : X)
+    (hx : ∀ k ≤ n, (F^[k]) x ∈ D)
+    (hy : ∀ k ≤ n, (F^[k]) y ∈ D)
+    (he : (F^[n]) x = (F^[n]) y) :
+    x = y := by
+  induction n with
+  | zero => simpa using he
+  | succ n ih =>
+    have hxD : (F^[n]) x ∈ D ∩ F ⁻¹' D := by
+      refine ⟨hx n (by omega), ?_⟩
+      change F ((F^[n]) x) ∈ D
+      rw [← Function.iterate_succ_apply']
+      exact hx (n+1) (by omega)
+    have hyD : (F^[n]) y ∈ D ∩ F ⁻¹' D := by
+      refine ⟨hy n (by omega), ?_⟩
+      change F ((F^[n]) y) ∈ D
+      rw [← Function.iterate_succ_apply']
+      exact hy (n+1) (by omega)
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply'] at he
+    exact ih (fun k hk => hx k (by omega))
+      (fun k hk => hy k (by omega)) (hinj hxD hyD he)
+
+/-- Two distinct lifted intervals cannot both carry a central
+predecessor anchor. Compare their ends over one regular singleton
+root end. Their physical landings must agree by critical inverse
+uniqueness, whereas local covering separation makes the two ends
+distinct. The regular-end data are from the actual covering. -/
+theorem two_anchored_lifts_not_disjoint
+    (p : G → A) (z : G → X) (B C : Set A)
+    (hp : IsClosedMap p) (hsurj : Surjective p)
+    (hf : ∀ t : A, IsPreconnected (p ⁻¹' {t}))
+    (hz : Continuous z) (hB : IsPreconnected B) (hC : IsPreconnected C)
+    (F : X → X) (D : Set X) (Q : ℕ → Set X) (a d : X) (n : ℕ)
+    (hF : Continuous F) (hfix : F a = a)
+    (hD : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (hinj : InjOn F (D ∩ F ⁻¹' D))
+    (hQ : ∀ j ≤ n, Q j ⊆ D)
+    (hQparent : ∀ j < n, F '' Q (j+1) = Q j)
+    (htB : ∀ g : G, p g ∈ B → (F^[n]) (z g) ∈ D)
+    (htC : ∀ g : G, p g ∈ C → (F^[n]) (z g) ∈ D)
+    (gB gC : G) (hgB : p gB ∈ B) (hgC : p gC ∈ C)
+    (hqB : z gB ∈ Q n) (hqC : z gC ∈ Q n)
+    (rB rC : G) (hrB : p rB ∈ B) (hrC : p rC ∈ C)
+    (hroot : (F^[n]) (z rB) = (F^[n]) (z rC))
+    (hregular : z rB = z rC → p rB = p rC) :
+    ¬ Disjoint B C := by
+  have hb := marked_interval_all_parent_support p z B hp hsurj hf hz hB
+    F D Q a d n hF hfix hD hQ hQparent htB gB hgB hqB
+  have hc := marked_interval_all_parent_support p z C hp hsurj hf hz hC
+    F D Q a d n hF hfix hD hQ hQparent htC gC hgC hqC
+  have he := critical_orbit_unique F D hinj n (z rB) (z rC)
+    (fun k hk => hb k hk rB hrB) (fun k hk => hc k hk rC hrC) hroot
+  intro hd
+  exact (Set.disjoint_left.mp hd) hrB ((hregular he).symm ▸ hrC)
 
 end Lift
 
