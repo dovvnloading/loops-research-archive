@@ -71,7 +71,7 @@ theorem perturb_budget_control (b : ℕ → ℂ) (n : ℕ)
       calc
         ‖perturbIter b n z+b n*(perturbIter b n z)^2‖ ≤
             ‖perturbIter b n z‖+‖b n‖*‖perturbIter b n z‖^2 := by
-          simpa only [norm_mul,norm_pow] using
+          simpa only [Complex.norm_mul,norm_pow] using
             norm_add_le (perturbIter b n z) (b n*(perturbIter b n z)^2)
         _ ≤ (2+9*budget b n)+‖b n‖*9 :=
           add_le_add (hsize z hz) (mul_le_mul_of_nonneg_left hs (norm_nonneg _))
@@ -85,7 +85,7 @@ theorem perturb_budget_control (b : ℕ → ℂ) (n : ℕ)
         calc
           ‖u-v‖ = ‖(z-w)+((u-v)-(z-w))‖ := congrArg norm he
           _ ≤ ‖z-w‖+‖(u-v)-(z-w)‖ := norm_add_le _ _
-          _ ≤ ‖z-w‖+12*budget b n*‖z-w‖ := add_le_add_left hD _
+          _ ≤ ‖z-w‖+12*budget b n*‖z-w‖ := add_le_add_right hD _
           _ ≤ 2*‖z-w‖ := by
             have hh : 1+12*budget b n ≤ 2 := by linarith
             nlinarith only [mul_le_mul_of_nonneg_right hh (norm_nonneg (z-w))]
@@ -103,7 +103,7 @@ theorem perturb_budget_control (b : ℕ → ℂ) (n : ℕ)
       calc
         ‖((u-v)-(z-w))+b n*(u^2-v^2)‖ ≤
           ‖(u-v)-(z-w)‖+‖b n‖*‖u^2-v^2‖ := by
-            simpa only [norm_mul] using norm_add_le ((u-v)-(z-w)) (b n*(u^2-v^2))
+            simpa only [Complex.norm_mul] using norm_add_le ((u-v)-(z-w)) (b n*(u^2-v^2))
         _ ≤ 12*budget b n*‖z-w‖+‖b n‖*(12*‖z-w‖) :=
           add_le_add hD (mul_le_mul_of_nonneg_left hsquares (norm_nonneg _))
         _ = 12*(budget b n+‖b n‖)*‖z-w‖ := by ring
