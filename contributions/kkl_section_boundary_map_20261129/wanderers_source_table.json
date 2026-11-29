@@ -7034,5 +7034,405 @@
         "finishZ"
       ]
     }
+  ],
+  "knownDefinitions": [
+    {
+      "id": "def:EEFD45304E204EA585A28D0F",
+      "kind": "native",
+      "label": "thm:wanderers",
+      "file": 0,
+      "line": 2347
+    },
+    {
+      "id": "def:B92BADD6C886D983E289A5DC",
+      "kind": "native",
+      "label": "eq:wanderers",
+      "file": 0,
+      "line": 2365
+    },
+    {
+      "id": "def:280043528B9DE1A853DF62F8",
+      "kind": "native",
+      "label": "lem:work-backwards",
+      "file": 0,
+      "line": 2372
+    },
+    {
+      "id": "cite:DED9A6F81117B70548D2AF87",
+      "kind": "external",
+      "label": "KL:QA",
+      "file": 0,
+      "line": 0
+    },
+    {
+      "id": "def:F57645773235C06807226877",
+      "kind": "native",
+      "label": "app:wcan",
+      "file": 0,
+      "line": 1916
+    },
+    {
+      "id": "def:BEEA1886E33DA8BDD829A026",
+      "kind": "native",
+      "label": "app:dynamics",
+      "file": 0,
+      "line": 2060
+    }
+  ],
+  "callees": [
+    {
+      "key": "qa_context",
+      "kind": "bibliographic",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 Quasi-Additivity Law and Covering Lemma"
+        }
+      ]
+    },
+    {
+      "key": "route_def_C",
+      "kind": "definition",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §§2.2–2.3, good paths and routes"
+        }
+      ]
+    },
+    {
+      "key": "route_def_C1",
+      "kind": "definition",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §§2.2–2.3, good paths and routes"
+        }
+      ]
+    },
+    {
+      "key": "route_def_C2",
+      "kind": "definition",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §§2.2–2.3, good paths and routes"
+        }
+      ]
+    },
+    {
+      "key": "good_trim",
+      "kind": "definition",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §2.2, good paths"
+        }
+      ]
+    },
+    {
+      "key": "little_rectangles",
+      "kind": "construction",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §2.3 and Lemma 2.11, little rectangles"
+        }
+      ]
+    },
+    {
+      "key": "four_buffers",
+      "kind": "theorem",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 Lemma 2.14, four disjoint leaves with buffer hypotheses"
+        }
+      ]
+    },
+    {
+      "key": "work_backwards",
+      "kind": "theorem",
+      "anchors": [
+        {
+          "node": "def:280043528B9DE1A853DF62F8",
+          "locator": "KKL Lemma D.3"
+        }
+      ]
+    },
+    {
+      "key": "galois_refinement",
+      "kind": "theorem",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 Proposition 3.1, Galois refinement"
+        }
+      ]
+    },
+    {
+      "key": "galois_case_reuse",
+      "kind": "theorem",
+      "anchors": [
+        {
+          "node": "def:B92BADD6C886D983E289A5DC",
+          "locator": "KKL inequality D.2"
+        },
+        {
+          "node": "def:EEFD45304E204EA585A28D0F",
+          "locator": "KKL Theorem D.1, Galois case"
+        }
+      ]
+    },
+    {
+      "key": "theorem_statement",
+      "kind": "statement",
+      "anchors": [
+        {
+          "node": "def:EEFD45304E204EA585A28D0F",
+          "locator": "KKL Theorem D.1"
+        },
+        {
+          "node": "def:B92BADD6C886D983E289A5DC",
+          "locator": "KKL inequality D.2"
+        },
+        {
+          "node": "def:F57645773235C06807226877",
+          "locator": "KKL A.2.3, canonical WAD"
+        }
+      ]
+    },
+    {
+      "key": "leaf_binders",
+      "kind": "definition",
+      "anchors": [
+        {
+          "node": "def:EEFD45304E204EA585A28D0F",
+          "locator": "KKL Theorem D.1, quantified leaf conditions"
+        }
+      ]
+    },
+    {
+      "key": "route_prefix",
+      "kind": "definition",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §§2.2–2.3, first-hit prefixes and relative parallelism"
+        }
+      ]
+    },
+    {
+      "key": "work_backwards_statement",
+      "kind": "statement",
+      "anchors": [
+        {
+          "node": "def:280043528B9DE1A853DF62F8",
+          "locator": "KKL Lemma D.3"
+        }
+      ]
+    },
+    {
+      "key": "trim",
+      "kind": "construction",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2390-2390: terminal trimming and extremal-width monotonicity"
+        },
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §2.2, good paths"
+        }
+      ]
+    },
+    {
+      "key": "route_partition",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2390-2391: route partition, order and measure"
+        },
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 §2.3 and Lemma 2.8, route definitions and count"
+        }
+      ]
+    },
+    {
+      "key": "buffer_loss",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2391-2391: two side buffers and additive budget"
+        }
+      ]
+    },
+    {
+      "key": "deck_overlap",
+      "kind": "construction",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2392-2393: deck action on oriented route classes"
+        }
+      ]
+    },
+    {
+      "key": "choose_triple",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2393-2393: selection and labeling of three leaves"
+        },
+        {
+          "node": "def:280043528B9DE1A853DF62F8",
+          "locator": "KKL Lemma D.3 hypotheses"
+        },
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 Lemma 2.14, disjoint buffer leaves"
+        }
+      ]
+    },
+    {
+      "key": "inject_canonical",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2394-2395: injectivity into corresponding canonical rectangle"
+        },
+        {
+          "node": "def:F57645773235C06807226877",
+          "locator": "KKL A.2.3, canonical lamination/WAD"
+        },
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 separation argument, Lemma 2.14"
+        }
+      ]
+    },
+    {
+      "key": "metric_length",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2394-2395: pullback canonical metric and length lower bound"
+        },
+        {
+          "node": "def:F57645773235C06807226877",
+          "locator": "KKL A.2.3 canonical WAD"
+        }
+      ]
+    },
+    {
+      "key": "same_orientation",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2395-2395: same-orientation intersection and deck relation"
+        },
+        {
+          "node": "def:280043528B9DE1A853DF62F8",
+          "locator": "KKL Lemma D.3 consequence used in proof"
+        }
+      ]
+    },
+    {
+      "key": "deck_count",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2396-2404: route equivalence and multiplicity on retained rectangle union"
+        }
+      ]
+    },
+    {
+      "key": "area",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2396-2404: area bound for pulled-back canonical metric"
+        },
+        {
+          "node": "def:F57645773235C06807226877",
+          "locator": "KKL A.2.3 canonical WAD"
+        }
+      ]
+    },
+    {
+      "key": "length_area",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2396-2404: unprinted extremal-length conclusion and additive buffer cost"
+        },
+        {
+          "node": "def:B92BADD6C886D983E289A5DC",
+          "locator": "KKL inequality D.2"
+        }
+      ]
+    },
+    {
+      "key": "lift_compacts",
+      "kind": "construction",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2406-2410: refined compact-component families"
+        },
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 Proposition 3.1"
+        }
+      ]
+    },
+    {
+      "key": "lift_foliation",
+      "kind": "construction",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2406-2410: lifted foliation and printed notation-repair demand"
+        },
+        {
+          "node": "def:BEEA1886E33DA8BDD829A026",
+          "locator": "KKL A.3 pullbacks; keep covering leaf lifts distinct from trace restrictions"
+        }
+      ]
+    },
+    {
+      "key": "lift_degree_width",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2406-2410: degree and lifted-width scaling"
+        }
+      ]
+    },
+    {
+      "key": "divide",
+      "kind": "analyticDemand",
+      "anchors": [
+        {
+          "node": "",
+          "locator": "waves-with-Misha.tex:2406-2410: degree division and topology-budget adjustment"
+        },
+        {
+          "node": "def:B92BADD6C886D983E289A5DC",
+          "locator": "KKL inequality D.2"
+        }
+      ]
+    }
   ]
 }

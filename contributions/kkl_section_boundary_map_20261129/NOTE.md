@@ -21,7 +21,7 @@ operand substitutions, an acyclic typed constructor-operand graph for every bind
 all-trace geometric restrictions. The Lean certificate checks exact occurrence
 identity, resolved node, per-call origin, total substitution and type matching and topologically ordered constructor dependencies.
 The section assembly theorem supplies the Appendix D finite-table case without
-assuming it, leaving eight strictly smaller section cases.
+assuming it, leaving eight strictly smaller section cases. The typed declaration/callee table identifies each call as a bibliographic, definition, construction, theorem, statement or analytic-demand use; references to native definitions are checked against the archived label identities.
 
 This is a finite source-demand certificate, not a proof of the Wanderers
 analytic estimate or of the full semantic source-map obligation. In particular,
@@ -98,7 +98,7 @@ substitution.
 `wanderer_prose_total`, `wanderer_table_typed`,
 `distinct_lift_and_restriction`, and `wanderers_checked_section` are the
 finite certificates. `assemble_atomic_map` and `assemble_checked_sections`
-give the actual-manifest case split. The packet checker
+give the actual-manifest case split. The stronger `assemble_native_source_boundary_map` also preserves the independent prose inventories, typed constructor graph and callee anchors. The packet checker
 `check_section_map.py` compares the archive with the existing Lean
 manifest projection, checks the eight direct assignments, reconstructs
 the generated Lean tables from JSON, and runs the obligation show command.
@@ -119,8 +119,7 @@ No open analytic ledger obligation is used as a proved premise.
 
 ## Boundary
 
-Do not promote the parent to proved. The other eight section maps remain
-open individually as indicated above. The checked finite table is a
+Do not promote the parent to proved. The proposed finite-map decomposition has exactly eight named open parts: `ValueSectionMap`, `OptimismSectionMap`, `DichotomySectionMap`, `TameSectionMap`, `WaveSectionMap`, `MarkingsSectionMap`, `TranslationSectionMap`, and `CloningSectionMap`. `wanderers_source_section` proves the ninth case outright, and `assemble_native_source_boundary_map` supplies the finite global source-boundary map from those eight parts. `every_section_strict` checks that each named section has fewer actual archived occurrences than the whole. Each remaining section must provide an independently source-audited prose inventory and a checked package over its exact occurrences; an empty or self-generated inventory is not a semantic source audit. The checked finite table is a
 strict nonempty subset of the actual source occurrences and is reusable
 in the full source-map construction. A stronger semantic completeness
 theorem still needs independently certified prose and symbol inventories,

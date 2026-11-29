@@ -156,6 +156,19 @@ for d in T["derivations"]:
 assert derivations["FhatPrinted"]["role"] == "repair"
 assert derivations["lift"]["constructor"] != derivations["restriction"]["constructor"]
 assert derivations["lift"]["inputs"] == derivations["restriction"]["inputs"] == ["h","liftLeaf"]
+known = index(T["knownDefinitions"], "id")
+for d in known.values():
+    if d["kind"] == "native":
+        x = defs[d["id"]]
+        assert (d["label"], d["file"], d["line"]) == (x["label"], names.index(x["source_file"]), x["line"])
+    else:
+        assert d["kind"] == "external" and d["label"] == cites[d["id"]]["key"]
+callees = index(T["callees"], "key")
+assert set(callees) == set(sigs)
+for c in callees.values():
+    assert c["kind"] in ["bibliographic","definition","construction","theorem","statement","analyticDemand"]
+    assert c["anchors"] and all(a["locator"] and (a["node"] == "" or a["node"] in known) for a in c["anchors"])
+    assert not sigs[c["key"]]["node"] or sigs[c["key"]]["node"] in [a["node"] for a in c["anchors"]]
 generated = [
     block("wandererBinders","Binder",[rec(q(t["id"]),t["ty"],q(t["loc"]),q(t["expr"])) for t in T["terms"]]),
     block("wandererSignatures","Signature",[
@@ -167,6 +180,8 @@ generated = [
     block("wandererProse","ProseRow",[rec(q(t["origin"]),q(t["range"]),q(t["anchor"]),a(t["keys"])) for t in T["proseRows"]]),
     block("wandererConstructors","ConstructorSig",[rec(q(t["key"]),a(t["args"],str),t["result"]) for t in T["constructors"]]),
     block("wandererDerivations","Derivation",[rec(q(t["key"]),q(t["constructor"]),q(t["role"]),a(t["inputs"])) for t in T["derivations"]]),
+    block("wandererDefinitionNodes","DefinitionNode",[rec(q(t["id"]),q(t["kind"]),q(t["label"]),t["file"],t["line"]) for t in T["knownDefinitions"]]),
+    block("wandererCallees","DemandCallee",[rec(q(t["key"]),"."+t["kind"],a(t["anchors"],lambda x: rec(q(x["node"]),q(x["locator"])))) for t in T["callees"]]),
 ]
 assert L.split("-- BEGIN WANDERERS SOURCE TABLE\n",1)[1].split("\n-- END WANDERERS SOURCE TABLE",1)[0] == "\n\n".join(generated)
 assert all(f"({q(t['origin'])}, {q(t['range'])})" in L.split("def wanderersProseInventory",1)[1].split("\n]",1)[0] for t in T["proseRows"])

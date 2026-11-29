@@ -154,6 +154,29 @@ structure Derivation where
   inputs : List String
   deriving DecidableEq
 
+inductive DemandKind where
+  | bibliographic | definition | construction | theorem | statement | analyticDemand
+  deriving DecidableEq
+
+structure DefinitionNode where
+  id : String
+  kind : String
+  label : String
+  file : Nat
+  line : Nat
+  deriving DecidableEq
+
+structure DefinitionAnchor where
+  node : String
+  locator : String
+  deriving DecidableEq
+
+structure DemandCallee where
+  key : String
+  kind : DemandKind
+  anchors : List DefinitionAnchor
+  deriving DecidableEq
+
 structure Package where
   binders : List Binder
   signatures : List Signature
@@ -162,6 +185,8 @@ structure Package where
   prose : List ProseRow
   constructors : List ConstructorSig
   derivations : List Derivation
+  definitions : List DefinitionNode
+  callees : List DemandCallee
 
 def unique (xs : List String) : Bool :=
   xs.eraseDups.length == xs.length
@@ -233,8 +258,24 @@ def validDerivationGraph (p : Package) : Bool :=
     p.binders.all (fun b => p.derivations.any (fun d => d.key == b.key)) &&
     p.derivations.all (validDerivation p) && orderedDeps p.derivations []
 
+def validCallee (p : Package) (c : DemandCallee) : Bool :=
+  match signatureFor p c.key with
+  | none => false
+  | some s =>
+    !c.anchors.isEmpty &&
+    c.anchors.all (fun a => !a.locator.isEmpty &&
+      (a.node == "" || p.definitions.any (fun d => d.id == a.node))) &&
+    (s.node == "" || c.anchors.any (fun a => a.node == s.node))
+
+def validCalleeTable (p : Package) : Bool :=
+  unique (p.definitions.map (·.id)) &&
+    unique (p.callees.map (·.key)) &&
+    p.signatures.length == p.callees.length &&
+    p.signatures.all (fun s => p.callees.any (fun c => c.key == s.key)) &&
+    p.callees.all (validCallee p)
+
 def validPackage (p : Package) : Bool :=
-  validDerivationGraph p &&
+  validDerivationGraph p && validCalleeTable p &&
   unique (p.binders.map (·.key)) && unique (p.signatures.map (·.key)) &&
   unique (p.calls.map (·.key)) && unique (p.atoms.map (·.id)) &&
   unique (p.prose.map (·.origin)) &&
@@ -807,11 +848,52 @@ def wandererDerivations : List Derivation := [
   ⟨"finishZ", "terminal_component_z", "definition", ["leafZ", "Az"]⟩,
   ⟨"visitsZ", "distinct_intermediate_visits_z", "definition", ["leafZ", "Az", "startZ", "finishZ"]⟩
 ]
+
+def wandererDefinitionNodes : List DefinitionNode := [
+  ⟨"def:EEFD45304E204EA585A28D0F", "native", "thm:wanderers", 0, 2347⟩,
+  ⟨"def:B92BADD6C886D983E289A5DC", "native", "eq:wanderers", 0, 2365⟩,
+  ⟨"def:280043528B9DE1A853DF62F8", "native", "lem:work-backwards", 0, 2372⟩,
+  ⟨"cite:DED9A6F81117B70548D2AF87", "external", "KL:QA", 0, 0⟩,
+  ⟨"def:F57645773235C06807226877", "native", "app:wcan", 0, 1916⟩,
+  ⟨"def:BEEA1886E33DA8BDD829A026", "native", "app:dynamics", 0, 2060⟩
+]
+
+def wandererCallees : List DemandCallee := [
+  ⟨"qa_context", .bibliographic, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Quasi-Additivity Law and Covering Lemma"⟩]⟩,
+  ⟨"route_def_C", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §§2.2–2.3, good paths and routes"⟩]⟩,
+  ⟨"route_def_C1", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §§2.2–2.3, good paths and routes"⟩]⟩,
+  ⟨"route_def_C2", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §§2.2–2.3, good paths and routes"⟩]⟩,
+  ⟨"good_trim", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.2, good paths"⟩]⟩,
+  ⟨"little_rectangles", .construction, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.3 and Lemma 2.11, little rectangles"⟩]⟩,
+  ⟨"four_buffers", .theorem, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Lemma 2.14, four disjoint leaves with buffer hypotheses"⟩]⟩,
+  ⟨"work_backwards", .theorem, [⟨"def:280043528B9DE1A853DF62F8", "KKL Lemma D.3"⟩]⟩,
+  ⟨"galois_refinement", .theorem, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Proposition 3.1, Galois refinement"⟩]⟩,
+  ⟨"galois_case_reuse", .theorem, [⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩, ⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1, Galois case"⟩]⟩,
+  ⟨"theorem_statement", .statement, [⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1"⟩, ⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩, ⟨"def:F57645773235C06807226877", "KKL A.2.3, canonical WAD"⟩]⟩,
+  ⟨"leaf_binders", .definition, [⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1, quantified leaf conditions"⟩]⟩,
+  ⟨"route_prefix", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §§2.2–2.3, first-hit prefixes and relative parallelism"⟩]⟩,
+  ⟨"work_backwards_statement", .statement, [⟨"def:280043528B9DE1A853DF62F8", "KKL Lemma D.3"⟩]⟩,
+  ⟨"trim", .construction, [⟨"", "waves-with-Misha.tex:2390-2390: terminal trimming and extremal-width monotonicity"⟩, ⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.2, good paths"⟩]⟩,
+  ⟨"route_partition", .analyticDemand, [⟨"", "waves-with-Misha.tex:2390-2391: route partition, order and measure"⟩, ⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.3 and Lemma 2.8, route definitions and count"⟩]⟩,
+  ⟨"buffer_loss", .analyticDemand, [⟨"", "waves-with-Misha.tex:2391-2391: two side buffers and additive budget"⟩]⟩,
+  ⟨"deck_overlap", .construction, [⟨"", "waves-with-Misha.tex:2392-2393: deck action on oriented route classes"⟩]⟩,
+  ⟨"choose_triple", .analyticDemand, [⟨"", "waves-with-Misha.tex:2393-2393: selection and labeling of three leaves"⟩, ⟨"def:280043528B9DE1A853DF62F8", "KKL Lemma D.3 hypotheses"⟩, ⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Lemma 2.14, disjoint buffer leaves"⟩]⟩,
+  ⟨"inject_canonical", .analyticDemand, [⟨"", "waves-with-Misha.tex:2394-2395: injectivity into corresponding canonical rectangle"⟩, ⟨"def:F57645773235C06807226877", "KKL A.2.3, canonical lamination/WAD"⟩, ⟨"cite:DED9A6F81117B70548D2AF87", "KL09 separation argument, Lemma 2.14"⟩]⟩,
+  ⟨"metric_length", .analyticDemand, [⟨"", "waves-with-Misha.tex:2394-2395: pullback canonical metric and length lower bound"⟩, ⟨"def:F57645773235C06807226877", "KKL A.2.3 canonical WAD"⟩]⟩,
+  ⟨"same_orientation", .analyticDemand, [⟨"", "waves-with-Misha.tex:2395-2395: same-orientation intersection and deck relation"⟩, ⟨"def:280043528B9DE1A853DF62F8", "KKL Lemma D.3 consequence used in proof"⟩]⟩,
+  ⟨"deck_count", .analyticDemand, [⟨"", "waves-with-Misha.tex:2396-2404: route equivalence and multiplicity on retained rectangle union"⟩]⟩,
+  ⟨"area", .analyticDemand, [⟨"", "waves-with-Misha.tex:2396-2404: area bound for pulled-back canonical metric"⟩, ⟨"def:F57645773235C06807226877", "KKL A.2.3 canonical WAD"⟩]⟩,
+  ⟨"length_area", .analyticDemand, [⟨"", "waves-with-Misha.tex:2396-2404: unprinted extremal-length conclusion and additive buffer cost"⟩, ⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩]⟩,
+  ⟨"lift_compacts", .construction, [⟨"", "waves-with-Misha.tex:2406-2410: refined compact-component families"⟩, ⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Proposition 3.1"⟩]⟩,
+  ⟨"lift_foliation", .construction, [⟨"", "waves-with-Misha.tex:2406-2410: lifted foliation and printed notation-repair demand"⟩, ⟨"def:BEEA1886E33DA8BDD829A026", "KKL A.3 pullbacks; keep covering leaf lifts distinct from trace restrictions"⟩]⟩,
+  ⟨"lift_degree_width", .analyticDemand, [⟨"", "waves-with-Misha.tex:2406-2410: degree and lifted-width scaling"⟩]⟩,
+  ⟨"divide", .analyticDemand, [⟨"", "waves-with-Misha.tex:2406-2410: degree division and topology-budget adjustment"⟩, ⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩]⟩
+]
 -- END WANDERERS SOURCE TABLE
 
 def wandererPackage : Package :=
   ⟨wandererBinders, wandererSignatures, wandererCalls, wandererAtoms, wandererProse,
-    wandererConstructors, wandererDerivations⟩
+    wandererConstructors, wandererDerivations, wandererDefinitionNodes, wandererCallees⟩
 
 theorem wanderer_atomic_total :
     (sectionOccurrences .wanderers).all (validAtomic wandererPackage) = true ∧
@@ -850,6 +932,11 @@ theorem wanderer_table_typed :
     validPackage wandererPackage = true ∧
     wandererBinders.length = 142 ∧ wandererCalls.length = 29 ∧
     wandererProse.length = 19 := by
+  decide +kernel
+
+theorem wanderer_callees_total :
+    validCalleeTable wandererPackage = true ∧
+    wandererCallees.length = 29 := by
   decide +kernel
 
 theorem wanderer_binder_graph_typed :
@@ -991,5 +1078,109 @@ theorem assemble_checked_sections (p : Section → Package)
   | translation => exact htr
   | cloning => exact hc
   | wanderers => exact wanderers_checked_section
+
+/-- The prose inventory is independently source-audited. The remaining
+sections must supply their own complete inventories, not infer them from
+their proposed calls. -/
+abbrev ProseInventory := List (String × String)
+
+def CompleteSourceSection (s : Section) (audit : ProseInventory)
+    (p : Package) : Prop :=
+  CheckedSection s p ∧ p.prose.map (fun a => (a.origin, a.span)) = audit
+
+def ValueSectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .value audit p
+
+def OptimismSectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .optimism audit p
+
+def DichotomySectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .dichotomy audit p
+
+def TameSectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .tame audit p
+
+def WaveSectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .wave audit p
+
+def MarkingsSectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .markings audit p
+
+def TranslationSectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .translation audit p
+
+def CloningSectionMap (audit : ProseInventory) : Prop :=
+  ∃ p, CompleteSourceSection .cloning audit p
+
+def WanderersSectionMap : Prop :=
+  ∃ p, CompleteSourceSection .wanderers wanderersProseInventory p
+
+theorem wanderers_source_section : WanderersSectionMap := by
+  exact ⟨wandererPackage, wanderers_checked_section, wanderer_prose_total.1⟩
+
+def auditedProse (audit : Section → ProseInventory) (s : Section) : ProseInventory :=
+  if s = .wanderers then wanderersProseInventory else audit s
+
+/-- The finite source-boundary map over the actual locked atomic manifest
+and independently supplied prose inventories. The section-indexed
+packages retain local binders, typed operands, exact call-site substitutions,
+and definition anchors; there is no display-row factorization. -/
+def NativeSourceBoundaryMap (audit : Section → ProseInventory) : Prop :=
+  ∃ p : Section → Package, FullAtomicMap p ∧
+    ∀ s, CompleteSourceSection s (auditedProse audit s) (p s)
+
+/-- Each of the nine numbered-section classes is nonempty and strictly
+smaller than the archived whole. -/
+theorem every_section_strict :
+    sourceSections.all (fun s =>
+      decide (0 < (sectionOccurrences s).length) &&
+      decide ((sectionOccurrences s).length < occurrences.length)) = true := by
+  decide +kernel
+
+/-- Eight named residual source-section cases suffice for the finite
+native boundary map; the ninth case is a concrete checked package.
+This theorem does not assert the truth of the analytic demands. -/
+theorem assemble_native_source_boundary_map (audit : Section → ProseInventory)
+    (hv : ValueSectionMap (audit .value))
+    (ho : OptimismSectionMap (audit .optimism))
+    (hd : DichotomySectionMap (audit .dichotomy))
+    (ht : TameSectionMap (audit .tame))
+    (hw : WaveSectionMap (audit .wave))
+    (hm : MarkingsSectionMap (audit .markings))
+    (htr : TranslationSectionMap (audit .translation))
+    (hc : CloningSectionMap (audit .cloning)) :
+    NativeSourceBoundaryMap audit := by
+  obtain ⟨pv, hv⟩ := hv
+  obtain ⟨po, ho⟩ := ho
+  obtain ⟨pd, hd⟩ := hd
+  obtain ⟨pt, ht⟩ := ht
+  obtain ⟨pw, hw⟩ := hw
+  obtain ⟨pm, hm⟩ := hm
+  obtain ⟨ptr, htr⟩ := htr
+  obtain ⟨pc, hc⟩ := hc
+  let p : Section → Package := fun s =>
+    match s with
+    | .value => pv
+    | .optimism => po
+    | .dichotomy => pd
+    | .tame => pt
+    | .wave => pw
+    | .markings => pm
+    | .translation => ptr
+    | .cloning => pc
+    | .wanderers => wandererPackage
+  refine ⟨withWanderers p, ?_, ?_⟩
+  · exact assemble_atomic_map p hv.1.1 ho.1.1 hd.1.1 ht.1.1 hw.1.1 hm.1.1 htr.1.1 hc.1.1
+  · intro s
+    cases s with
+    | value => exact hv
+    | optimism => exact ho
+    | dichotomy => exact hd
+    | tame => exact ht
+    | wave => exact hw
+    | markings => exact hm
+    | translation => exact htr
+    | cloning => exact hc
+    | wanderers => exact ⟨wanderers_checked_section, wanderer_prose_total.1⟩
 
 end KKLSectionBoundaryMap

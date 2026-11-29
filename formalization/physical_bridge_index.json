@@ -6143,6 +6143,7 @@
         "wanderer_atomic_total",
         "wanderer_prose_total",
         "wanderer_table_typed",
+        "wanderer_callees_total",
         "wanderer_binder_graph_typed",
         "distinct_lift_and_restriction",
         "internal_calls_use_declared_signatures",
@@ -6150,7 +6151,10 @@
         "wanderer_section_map",
         "section_owner",
         "assemble_atomic_map",
-        "assemble_checked_sections"
+        "assemble_checked_sections",
+        "wanderers_source_section",
+        "every_section_strict",
+        "assemble_native_source_boundary_map"
       ]
     },
     "obligations": [
