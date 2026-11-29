@@ -1317,7 +1317,7 @@ theorem pi_connected_fibers (c a : ℝ) (hc : TipParameter c) (ha : a < 1/10)
     · intro hy
       exact Subtype.ext (show q c a y.val=q c a x.val from hy.2)
   rw [he]
-  exact isEmbedding_subtype_val.isPreconnected_preimage.mpr
+  exact IsInducing.subtypeVal.isPreconnected_image.mp
     (by
       have him : (Subtype.val : core c → ℝ) '' ((Subtype.val : core c → ℝ) ⁻¹' C) = C := by
         apply Subset.antisymm (image_preimage_subset _ _)
@@ -1438,6 +1438,228 @@ theorem original_gate_list_not_injective (c a : ℝ) (hc : TipParameter c)
   have he := hi (original_gate_collision c a hc ha).1
   cases he
 
+
+/-! ## A finite marked path with actual cellular dynamics -/
+
+/-- These are the actual forward orbit of the critical point and the
+two source dividing endpoints. The critical orbit closes after its
+strict preperiod and the two dividing endpoint orbits coincide after
+one step. No vertex representing a conjectured translation cell is
+invented here. -/
+def physicalMarks (c a : ℝ) : Set ℝ :=
+  range (fun n : Fin 19 => P c n.val) ∪
+    (range (fun n : Fin 3 => R c n.val a) ∪ {-a})
+
+theorem physicalMarks_finite (c a : ℝ) : (physicalMarks c a).Finite :=
+  (finite_range _).union ((finite_range _).union (finite_singleton _))
+
+theorem physicalMarks_forward (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    MapsTo (f c) (physicalMarks c a) (physicalMarks c a) := by
+  intro x hx
+  rcases hx with ⟨n,rfl⟩ | (⟨n,rfl⟩ | hx)
+  · left
+    by_cases h : n.val+1<19
+    · exact ⟨⟨n.val+1,h⟩,rfl⟩
+    · have hn : n.val=18 := by omega
+      refine ⟨10,?_⟩
+      change P c 10=P c (n.val+1)
+      rw [hn]
+      exact (P_periodic_tail c hc 0).symm
+  · right
+    left
+    by_cases h : n.val+1<3
+    · exact ⟨⟨n.val+1,h⟩,rfl⟩
+    · have hn : n.val=2 := by omega
+      refine ⟨0,?_⟩
+      change a=R c (n.val+1) a
+      rw [hn,ha.2.2]
+  · have he : x = -a := hx
+    rw [he]
+    exact Or.inr (Or.inl ⟨1,by change f c a = f c (-a); simp [f]⟩)
+
+theorem physicalMarks_in_S (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    physicalMarks c a ⊆ S c a := by
+  have h0 : (0:ℝ) ∈ S c a := U_subset_S c a
+    (K_subset_U c a (K_in_spine c a hc ha.1) (K_contains_zero c hc))
+  have hl := U_subset_S c a (endpoints_in_U c a ha).1
+  have hr := U_subset_S c a (endpoints_in_U c a ha).2
+  intro x hx
+  rcases hx with ⟨n,rfl⟩ | (⟨n,rfl⟩ | hx)
+  · exact S_all_iterates c a hc ha n.val h0
+  · exact S_all_iterates c a hc ha n.val hr
+  · have he : x = -a := hx
+    rwa [he]
+
+private theorem range_ncard_le {X Y : Type*} [Finite X] (g : X → Y) :
+    (range g).ncard ≤ Nat.card X := by
+  rw [← image_univ,← Set.ncard_univ X]
+  exact Set.ncard_image_le (Set.toFinite (univ : Set X))
+
+theorem physicalMarks_bound (c a : ℝ) : (physicalMarks c a).ncard ≤ 23 := by
+  have h1 : (range (fun n : Fin 19 => P c n.val)).ncard ≤ 19 := by
+    simpa [Nat.card_eq_fintype_card] using range_ncard_le (fun n : Fin 19 => P c n.val)
+  have h2 : (range (fun n : Fin 3 => R c n.val a)).ncard ≤ 3 := by
+    simpa [Nat.card_eq_fintype_card] using range_ncard_le (fun n : Fin 3 => R c n.val a)
+  have h3 := Set.ncard_union_le (range (fun n : Fin 3 => R c n.val a)) ({-a} : Set ℝ)
+  have h4 := Set.ncard_union_le (range (fun n : Fin 19 => P c n.val))
+    (range (fun n : Fin 3 => R c n.val a) ∪ {-a})
+  rw [Set.ncard_singleton] at h3
+  unfold physicalMarks
+  omega
+
+def vertices (c a : ℝ) : Set ℝ := q c a '' physicalMarks c a
+
+theorem vertices_finite (c a : ℝ) : (vertices c a).Finite :=
+  (physicalMarks_finite c a).image _
+
+theorem vertices_bound (c a : ℝ) : (vertices c a).ncard ≤ 23 :=
+  (Set.ncard_image_le (physicalMarks_finite c a)).trans (physicalMarks_bound c a)
+
+theorem vertices_in_T (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) : vertices c a ⊆ T c a := by
+  rintro _ ⟨x,hx,rfl⟩
+  exact (pi c a ⟨x,S_in_core c a hc ha.2.1 (physicalMarks_in_S c a hc ha hx)⟩).property
+
+theorem endpoint_vertices (c a : ℝ) :
+    q c a c ∈ vertices c a ∧ q c a (f c c) ∈ vertices c a := by
+  constructor
+  · exact ⟨c,Or.inl ⟨1,by simp [P,R,f]⟩,rfl⟩
+  · exact ⟨f c c,Or.inl ⟨2,by simp [P,R,f]⟩,rfl⟩
+
+theorem nine_phase_vertices (c a : ℝ) (n : Fin 9) :
+    q c a (P c n.val) ∈ vertices c a :=
+  ⟨P c n.val,Or.inl ⟨⟨n.val,by omega⟩,rfl⟩,rfl⟩
+
+theorem tau_preserves_vertices (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) (t : T c a)
+    (ht : t.val ∈ vertices c a) :
+    (tau c a hc t).val ∈ vertices c a := by
+  obtain ⟨x,hx,he⟩ := ht
+  let z : core c := ⟨x,S_in_core c a hc ha.2.1 (physicalMarks_in_S c a hc ha hx)⟩
+  have hpi : pi c a z = t := Subtype.ext he
+  rw [← hpi,tau_commutes c a hc ha]
+  exact ⟨f c x,physicalMarks_forward c a hc ha hx,rfl⟩
+
+theorem all_iterates_preserve_vertices (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a)
+    (t : T c a) (ht : t.val ∈ vertices c a) (n : ℕ) :
+    ((tau c a hc)^[n] t).val ∈ vertices c a := by
+  induction n with
+  | zero => exact ht
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    exact tau_preserves_vertices c a hc ha _ ih
+
+/-- The geometric edges are the consecutive closed subintervals
+between the actual finite marked vertices. -/
+def pathEdges (V : Set ℝ) : Set (ℝ × ℝ) :=
+  {e | e.1 ∈ V ∧ e.2 ∈ V ∧ e.1<e.2 ∧ Disjoint V (Ioo e.1 e.2)}
+
+theorem pathEdges_finite (V : Set ℝ) (hV : V.Finite) : (pathEdges V).Finite :=
+  (hV.prod hV).subset (fun _ h => ⟨h.1,h.2.1⟩)
+
+theorem finite_path_cover (V : Set ℝ) (hV : V.Finite) (l r : ℝ)
+    (hl : l ∈ V) (hr : r ∈ V) (x : ℝ) (hx : x ∈ Icc l r) :
+    x ∈ V ∨ ∃ e ∈ pathEdges V, x ∈ Ioo e.1 e.2 := by
+  by_cases hm : x∈V
+  · exact Or.inl hm
+  right
+  obtain ⟨u,hu⟩ := ((hV.subset (inter_subset_left : V ∩ Iic x ⊆ V)).isCompact).exists_isGreatest
+    ⟨l,hl,hx.1⟩
+  obtain ⟨v,hv⟩ := ((hV.subset (inter_subset_left : V ∩ Ici x ⊆ V)).isCompact).exists_isLeast
+    ⟨r,hr,hx.2⟩
+  have hu' : u < x := lt_of_le_of_ne hu.1.2 (fun he => hm (he ▸ hu.1.1))
+  have hv' : x < v := lt_of_le_of_ne hv.1.2 (fun he => hm (he.symm ▸ hv.1.1))
+  refine ⟨(u,v),⟨hu.1.1,hv.1.1,hu'.trans hv',?_⟩,⟨hu',hv'⟩⟩
+  apply Set.disjoint_left.mpr
+  intro y hyV hy
+  rcases le_total y x with h | h
+  · exact (not_le_of_gt hy.1) (hu.2 ⟨hyV,h⟩)
+  · exact (not_le_of_gt hy.2) (hv.2 ⟨hyV,h⟩)
+
+theorem path_edge_interiors_disjoint (V : Set ℝ) (e d : ℝ × ℝ)
+    (he : e∈pathEdges V) (hd : d∈pathEdges V) (hne : e≠d) :
+    Disjoint (Ioo e.1 e.2) (Ioo d.1 d.2) := by
+  apply Set.disjoint_left.mpr
+  intro x hx hy
+  have hleft : e.1=d.1 := by
+    rcases lt_trichotomy e.1 d.1 with h | h | h
+    · exact (Set.disjoint_left.mp he.2.2.2 hd.1 ⟨h,hy.1.trans hx.2⟩).elim
+    · exact h
+    · exact (Set.disjoint_left.mp hd.2.2.2 he.1 ⟨h,hx.1.trans hy.2⟩).elim
+  have hright : e.2=d.2 := by
+    rcases lt_trichotomy e.2 d.2 with h | h | h
+    · exact (Set.disjoint_left.mp hd.2.2.2 he.2.1 ⟨hy.1.trans hx.2,h⟩).elim
+    · exact h
+    · exact (Set.disjoint_left.mp he.2.2.2 hd.2.1 ⟨hx.1.trans hy.2,h⟩).elim
+  exact hne (Prod.ext hleft hright)
+
+theorem physical_path_cover (c a : ℝ) (x : T c a) :
+    x.val ∈ vertices c a ∨
+      ∃ e ∈ pathEdges (vertices c a), x.val ∈ Ioo e.1 e.2 :=
+  finite_path_cover _ (vertices_finite c a) _ _
+    (endpoint_vertices c a).1 (endpoint_vertices c a).2 _ x.property
+
+theorem physical_path_minimal (c a : ℝ) (A : Set ℝ) (hA : IsPreconnected A)
+    (hm : vertices c a ⊆ A) : T c a ⊆ A :=
+  hA.Icc_subset (hm (endpoint_vertices c a).1) (hm (endpoint_vertices c a).2)
+
+/-- The enlargement does not merge two distinct original spine atoms:
+equality of the fixed observations on I is still exactly containment
+of the intervening interval in the original compactum. -/
+theorem original_spine_exact_trace (c a : ℝ) (hc : TipParameter c)
+    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a)
+    (x y : ℝ) (hx : x∈I a) (hy : y∈I a) :
+    q c a x=q c a y ↔ x=y ∨ uIcc x y ⊆ U c a := by
+  rw [q_equal_iff]
+  have hI : uIcc x y ⊆ I a := by
+    rcases le_total x y with h | h
+    · rw [uIcc_of_le h]
+      exact Icc_subset_Icc hx.1 hy.2
+    · rw [uIcc_of_ge h]
+      exact Icc_subset_Icc hy.1 hx.2
+  constructor
+  · rintro (h | hsub)
+    · exact Or.inl h
+    · right
+      rw [← S_trace_spine c a hc ha]
+      exact fun z hz => ⟨hsub hz,hI hz⟩
+  · rintro (h | hsub)
+    · exact Or.inl h
+    · exact Or.inr (hsub.trans (U_subset_S c a))
+
+/-- A nonvacuous positive physical theorem on a fixed algebraic
+polynomial. This certifies the nine-phase path and its full
+polynomial dynamics, not membership in the still unspecified
+native virtual-Molecule proof-use catalogue. -/
+theorem actual_tip_nine_phase_path :
+    let c := tip
+    let a := aTip
+    f c '' S c a = S c a ∧
+    S c a ∩ I a = U c a ∧
+    (∀ n : Fin 9, core c ∩ q c a ⁻¹' {q c a (P c n.val)} = D c n.val) ∧
+    Injective (fun n : Fin 9 => q c a (P c n.val)) ∧
+    Continuous (pi c a) ∧ Surjective (pi c a) ∧
+    (∀ t, IsPreconnected (pi c a ⁻¹' {t})) ∧
+    (vertices c a).Finite ∧ (vertices c a).ncard ≤ 23 ∧
+    Continuous (tau c a tip_parameter) ∧
+    (∀ x : core c, ∀ n : ℕ,
+      ((tau c a tip_parameter)^[n] (pi c a x)).val = q c a (R c n x.val)) ∧
+    (∀ t : T c a, t.val ∈ vertices c a →
+      ((tau c a tip_parameter)^[9] t).val ∈ vertices c a) := by
+  dsimp only
+  exact ⟨S_image_exact tip aTip tip_parameter aTip_spec,
+    S_trace_spine tip aTip tip_parameter aTip_spec,
+    fun n => q_terminal_phase_fiber tip aTip tip_parameter aTip_spec n.val (by omega),
+    q_phase_distinct tip aTip tip_parameter aTip_spec,
+    pi_continuous _ _,pi_surjective _ _,
+    pi_connected_fibers tip aTip tip_parameter aTip_spec.2.1,
+    vertices_finite _ _,vertices_bound _ _,
+    tau_continuous tip aTip tip_parameter aTip_spec,
+    physical_iterate_semiconjugacy tip aTip tip_parameter aTip_spec,
+    fun t ht => all_iterates_preserve_vertices tip aTip tip_parameter aTip_spec t ht 9⟩
 
 end
 end LoopsTipNinePhaseSaturation

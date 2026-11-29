@@ -6231,7 +6231,25 @@
         "tau_continuous",
         "physical_iterate_semiconjugacy",
         "original_gate_collision",
-        "original_gate_list_not_injective"
+        "original_gate_list_not_injective",
+        "physicalMarks_finite",
+        "physicalMarks_forward",
+        "physicalMarks_in_S",
+        "physicalMarks_bound",
+        "vertices_finite",
+        "vertices_bound",
+        "vertices_in_T",
+        "endpoint_vertices",
+        "nine_phase_vertices",
+        "tau_preserves_vertices",
+        "all_iterates_preserve_vertices",
+        "pathEdges_finite",
+        "finite_path_cover",
+        "path_edge_interiors_disjoint",
+        "physical_path_cover",
+        "physical_path_minimal",
+        "original_spine_exact_trace",
+        "actual_tip_nine_phase_path"
       ]
     },
     "obligations": [
