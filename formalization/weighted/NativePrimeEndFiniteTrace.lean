@@ -363,6 +363,73 @@ theorem cofinal_impression (N : NativeData) (a : ℕ) (θ : NativeAngle)
       exact mem_iInter.mp hz n
     exact closure_mono (image_mono hn) hz'
 
+
+/-- Exact positive-class clause of the corrected ledger row on the actual
+physical traces. No sector or boundary table is needed once the root and
+first-level ray-cut identities are obtained from the native KL source.
+The finite-reset criterion is a further way to establish the left side. -/
+theorem actual_singleton_interior_iff (N : NativeData) (a : ℕ) (θ : NativeAngle) :
+    (N.limit a = {θ} ∧ ∀ n, θ ∈ interior (N.A n a)) ↔
+    (∀ ε > 0, ∃ n, N.Q n a \ filledLocus N.c ⊆
+      N.ψ '' PrimeEndSectorFilters.wedge θ ε) ∧
+    (∀ n, ∃ ε > 0, N.ψ '' PrimeEndSectorFilters.wedge θ ε ⊆
+      N.Q n a \ filledLocus N.c) ∧
+    PrimeEndImpressionDecomposition.fullImpression N.ψ θ = ⋂ n, N.Q n a := by
+  constructor
+  · rintro ⟨he,hi⟩
+    have hm : θ ∈ N.limit a := by rw [he]; exact mem_singleton θ
+    have hc : PrimeEndSectorFilters.Cofinal (fun n => N.A n a) (height N.H N.q) θ := by
+      apply (PrimeEndSectorFilters.whole_trace_cofinal_iff
+        (fun n => N.A n a) (height N.H N.q) θ
+        (fun n => N.angles_compact n a) (N.angles_antitone a)
+        (fun n => height_pos N.H N.q n N.hH)
+        (height_antitone N.H N.q N.hH N.qPos)
+        (height_small N.H N.q N.hH N.qPos) hm).2
+      exact ⟨he,fun n => Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp (hi n))⟩
+    refine ⟨?_,?_,N.cofinal_impression a θ hc⟩
+    · intro ε hε
+      obtain ⟨n,hn⟩ := hc.1 ε hε
+      exact ⟨n,by rw [N.physical_trace]; exact image_mono hn⟩
+    · intro n
+      obtain ⟨ε,hε,hn⟩ := hc.2 n
+      exact ⟨ε,hε,by rw [N.physical_trace]; exact image_mono hn⟩
+  · rintro ⟨hf,hr,_⟩
+    have hc : PrimeEndSectorFilters.Cofinal (fun n => N.A n a) (height N.H N.q) θ := by
+      constructor
+      · intro ε hε
+        obtain ⟨n,hn⟩ := hf ε hε
+        refine ⟨n,?_⟩
+        intro p hp
+        have hm : N.ψ p ∈ N.Q n a \ filledLocus N.c := by
+          rw [N.physical_trace]
+          exact ⟨p,hp,rfl⟩
+        obtain ⟨u,hu,he⟩ := hn hm
+        have h : u = p := N.chartInj hu.2.1 hp.2.1 he
+        simpa only [h] using hu
+      · intro n
+        obtain ⟨ε,hε,hn⟩ := hr n
+        refine ⟨ε,hε,?_⟩
+        intro p hp
+        have hm := hn (show N.ψ p ∈ N.ψ '' PrimeEndSectorFilters.wedge θ ε from ⟨p,hp,rfl⟩)
+        rw [N.physical_trace] at hm
+        obtain ⟨u,hu,he⟩ := hm
+        have h : u = p := N.chartInj hu.2.1 hp.2.1 he
+        simpa only [h] using hu
+    have hm : θ ∈ N.limit a := by
+      apply mem_iInter.mpr
+      intro n
+      obtain ⟨ε,hε,hs⟩ := hc.2 n
+      have hp : (θ,ε/2) ∈ PrimeEndSectorFilters.wedge θ ε :=
+        ⟨by simpa [Metric.mem_ball] using hε,by linarith,by linarith⟩
+      exact (hs hp).1
+    obtain ⟨he,hi⟩ := (PrimeEndSectorFilters.whole_trace_cofinal_iff
+      (fun n => N.A n a) (height N.H N.q) θ
+      (fun n => N.angles_compact n a) (N.angles_antitone a)
+      (fun n => height_pos N.H N.q n N.hH)
+      (height_antitone N.H N.q N.hH N.qPos)
+      (height_small N.H N.q N.hH N.qPos) hm).1 hc
+    exact ⟨he,fun n => mem_interior_iff_mem_nhds.mpr (Metric.mem_nhds_iff.mpr (hi n))⟩
+
 end NativeData
 end
 end NativePrimeEndFiniteTrace

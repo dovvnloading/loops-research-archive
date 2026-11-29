@@ -718,7 +718,7 @@ theorem alternating_lateReset (N : NativeData) (hq : N.q = 2) (hr : N.root = roo
     (hb : ∀ b, N.B b = branch b) (hw : ∀ a, N.ω a = alternating a) :
     (table N hq hr hb).LateReset := by
   intro M
-  refine ⟨2*M,by omega,4,⟨3,by decide⟩,?_⟩
+  refine ⟨2*M,by omega,4,⟨3,by change 3 < 4; decide⟩,?_⟩
   intro j
   have h0 : N.ω (2*M) = true := by rw [hw]; simp [alternating,Nat.mul_mod]
   have h1 : N.ω (2*M+1) = false := by

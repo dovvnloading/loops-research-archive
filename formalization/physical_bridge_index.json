@@ -6126,7 +6126,8 @@
         "limit_in_root",
         "limit_in_branch",
         "limit_subsingleton_tail",
-        "cofinal_impression"
+        "cofinal_impression",
+        "actual_singleton_interior_iff"
       ],
       "formalization/weighted/NativePrimeEndFiniteReset.lean": [
         "return_affineLift",
