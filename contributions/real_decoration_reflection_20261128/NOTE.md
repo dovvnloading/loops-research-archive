@@ -23,11 +23,21 @@ research/mlc_unified/critical_chronology_and_retimed_telescope.md, §15.2,
 at every positive finite depth, not just at the previously treated
 real depth-one example.
 
+Moreover, if w=uL^k with k≥1, the scaled gap is at least
+d^k/(d-1): some two angles in its actual footprint satisfy
+d^k ≤ (d-1)d^|w| dist(x,y). Hence no finite C bounds the scaled
+diameters d^|w| diam A_w along any sequence of words with arbitrarily
+long terminal left blocks. This includes prefixes of the non-eventually-
+constant address L R LL R LLL R LLLL R ... just before the successive
+right letters. This is a rate obstruction even for nonendpoint
+addresses; it does not imply that their unscaled diameters do not shrink.
+
 ## Evidence
 
 Lean module: formalization/weighted/NativeDecorationPhaseDispersion.lean.
 The principal theorems are native_word_phase_dispersion and
-native_word_no_single_affine_lift. Compilation and dependency audit are
+native_word_no_single_affine_lift, native_long_left_suffix_phase_growth,
+and native_unbounded_left_runs_no_uniform_rate. Compilation and dependency audit are
 required before this claim is accepted.
 
 The physical object is the same Q_w of DIRECT_DECORATION_PULLBACK_COMPACTIFICATION:
@@ -91,6 +101,25 @@ pair. The result holds independently of the real cut chosen for each
 word. A common affine lift of inverse degree d^|w| would have just
 such an image.
 
+**Long-suffix strengthening.** Native left-branch injectivity and the
+prefix nesting Q_Lv⊆Q_L are exactly Lemma 5.1 of
+virtual_cantor_pullback_compactification.md. Each of the two actual
+dividing-point boundary rays contains a positive-height germ in Q_L;
+this is stronger than one-point membership and follows from the ray
+boundary of the KL puzzle. No hypothesis on the radial sectors at deeper
+levels is assumed. native_fixed_ray_germs proves persistence of each
+germ directly: take its first-level cap H, a previous-level cap E, and
+restrict to min(H,E/d); the physical image lies in the previous cylinder,
+so its preimage in the next cylinder agrees with the original ray point
+by injectivity on Q_L. native_prefix_gap lifts the two witnesses through
+an arbitrary prefix with at most a factor d per preceding letter.
+Combining with the fixed-ray gap yields the stated scaled growth;
+native_unbounded_left_runs_no_uniform_rate uses the elementary lower
+bound d^k≥k+1 when d≥2 to contradict a proposed uniform C. The
+fixed-ray persistence itself was already observed in #156; the new
+statement is the quantitative growth for arbitrary prefixes and the
+unbounded-run obstruction, not a re-proof of the endpoint example.
+
 **Earlier work and distinction.** Prior PRs #156, #193, #196, #201,
 #206, #211, #221, and #285 and their referee comments were checked.
 The written #156 counterexample treats real escape-depth one and
@@ -119,7 +148,7 @@ using Lean/Mathlib. No open obligation is used as a premise.
 ## Boundary
 
 This is an obstruction to the named *single common affine inverse
-lift* route, not a proof that every infinite footprint has more than
+lift* route and the uniform constant-factor affine contraction rate, not a proof that every infinite footprint has more than
 one point. The lower bound decreases with word length. It does not rule
 out genuine multisector Böttcher transport or prove any remaining
 prime-end cofinality or impression identification. The full ledger

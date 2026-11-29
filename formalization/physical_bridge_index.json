@@ -6049,7 +6049,11 @@
         "circle_nsmul_dist_le",
         "circle_real_interval_dist",
         "native_word_phase_dispersion",
-        "native_word_no_single_affine_lift"
+        "native_word_no_single_affine_lift",
+        "native_fixed_ray_germs",
+        "native_prefix_gap",
+        "native_long_left_suffix_phase_growth",
+        "native_unbounded_left_runs_no_uniform_rate"
       ]
     },
     "obligations": [
