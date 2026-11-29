@@ -6200,6 +6200,12 @@
         "perturb_deriv_ne_zero",
         "perturb_image_contains_disk",
         "budget_inverse_disk"
+      ],
+      "formalization/weighted/H3BudgetActualSelectedReturn.lean": [
+        "power_preimage_preconnected",
+        "budget_realizes_selected_component",
+        "regular_selected_budget",
+        "critical_selected_budget"
       ]
     },
     "obligations": [
