@@ -6408,7 +6408,19 @@
         "enlargedInventory_compact",
         "enlargedInventory_forward",
         "actual_enlarged_terminal_atom",
-        "actual_eighteen_critical_on_terminal"
+        "actual_eighteen_critical_on_terminal",
+        "enlargedCarrier_escapes_internal_target"
+      ],
+      "formalization/weighted/TipNativeScaleScope.lean": [
+        "actual_internal_escape_one",
+        "actual_ambient_alpha_fixed",
+        "actual_ambient_radius_range",
+        "actual_ambient_escape_one",
+        "labels_of_escape_one",
+        "actual_internal_half_decoration",
+        "actual_ambient_half_decoration",
+        "actual_positive_virtual_copy_exclusion",
+        "actual_G_clock_not_rooted_shift"
       ]
     }
   }

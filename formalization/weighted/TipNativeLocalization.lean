@@ -150,7 +150,9 @@ theorem regular_real_axis_lift (c u : ℝ) (n : ℕ) (hz : R c n u=0)
     have hg : Continuous g := by
       apply continuous_iff_continuousAt.mpr
       intro t
-      exact (Complex.continuousAt_sqrt (Complex.mem_slitPlane_iff.mp (hslit t))).comp
+      have hs : 0≤(δ t-(c:ℂ)).re ∨ (δ t-(c:ℂ)).im≠0 :=
+        (Complex.mem_slitPlane_iff.mp (hslit t)).imp le_of_lt id
+      exact (Complex.continuousAt_sqrt hs).comp
         (hδ.sub continuous_const).continuousAt
     have hg0 : g 0=((|u|:ℝ):ℂ) := by
       dsimp [g]
@@ -557,6 +559,24 @@ theorem actual_eighteen_critical_on_terminal :
     · subst x
       apply hregular 9 (by decide)
       rw [complex_R,R_even,hur,Complex.ofReal_zero]
+
+/-- The full physical forward enlargement cannot be contained in the
+central degree-two G domain of the accepted second-scale puzzle.
+The actual point c=f(0), already retained in the real hull, is
+outside the certified central target disk of radius 1/4. -/
+theorem enlargedCarrier_escapes_internal_target :
+    ¬ enlargedCarrier⊆Metric.ball (0:ℂ) (1/4) := by
+  have hc := parameter_coarse tip tip_parameter
+  have hreal : tip∈core tip := by
+    change tip≤tip ∧ tip≤f tip tip
+    exact ⟨le_rfl,by unfold f; linarith [sq_nonneg tip]⟩
+  have htip : (tip:ℂ)∈enlargedCarrier :=
+    enlargedCarrier_contains_core ⟨tip,hreal,rfl⟩
+  intro h
+  have hb := Metric.mem_ball.mp (h htip)
+  rw [dist_zero_right,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_neg (show tip<0 by linarith [hc.2])] at hb
+  linarith [hc.2]
 
 end
 end LoopsTipNativeLocalization

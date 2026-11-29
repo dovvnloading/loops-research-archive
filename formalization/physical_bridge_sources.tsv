@@ -706,3 +706,4 @@ formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
 formalization/weighted/TipNativeLocalization.lean	METADATA
+formalization/weighted/TipNativeScaleScope.lean	METADATA
