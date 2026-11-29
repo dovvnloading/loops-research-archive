@@ -398,4 +398,121 @@ theorem critical_ray_closed_successor
   exact critical_ray_successor_singleton c γ a A h0 hγ hland hext hproper
     a.property ha hAc hAs hba
 
+
+/-- The strict parameter case is an orbit relation on the actual
+quadratic, not a property of a supplied separator or model. -/
+def CriticalStrictlyPreperiodic (c : ℂ) : Prop :=
+  ∃ m p : ℕ, 0 < m ∧ 0 < p ∧ orbit c (m+p) 0 = orbit c m 0 ∧
+    ∀ k : ℕ, 0 < k → orbit c k 0 ≠ 0
+
+/-- The particular geometric consequence of the imported Schleicher
+critical-value landing theorem and the normalized Böttcher coordinate.
+This is a proposition, not a new axiom. -/
+def CriticalValueLandedRay (c : ℂ) : Prop :=
+  ∃ γ : ℝ → ℂ, ContinuousOn γ (Ici 0) ∧ γ 0 = c ∧
+    (∀ t > 0, γ t ∉ quadraticFilled c) ∧
+    (∀ M : ℝ, ∃ T : ℝ, ∀ t ≥ T, M < ‖γ t‖)
+
+/-- Every specified index of the actual selected chain has full-carrier
+separation in the strictly preperiodic parameter case. The imported
+landing theorem is an explicit premise, as are the already established
+canonical terminal-sheet/iterate facts. The proof constructs the base
+successor from the closure of the actual first inverse sheet and
+deletes Q_n itself in the ambient filled-set subtype. This theorem
+does not assert any proof-used Wave marking. -/
+theorem misiurewicz_selected_separator_all_indices
+    (c : ℂ) (hc : CriticalStrictlyPreperiodic c)
+    (himport : CriticalStrictlyPreperiodic c → CriticalValueLandedRay c)
+    (h0 : (0 : ℂ) ∈ quadraticFilled c)
+    (α p : ℕ → quadraticFilled c)
+    (O Q L : ℕ → Set (quadraticFilled c)) (H : ℕ)
+    (ha : (α 0 : ℂ) ≠ 0) (hopp : (α 1 : ℂ) = -(α 0 : ℂ))
+    (hOc : IsPreconnected (O 1))
+    (hcl : closure (O 1) = O 1 ∪ {α 1})
+    (havoid : (⟨0,h0⟩ : quadraticFilled c) ∉ O 1)
+    (hfront : ∀ n < H, frontier (O n) ⊆ {α n})
+    (hpO : ∀ n < H, p n ∈ O n)
+    (hpQ : ∀ n < H, p n ∈ Q n)
+    (hinj : ∀ n < H, InjOn ((quadraticFilledMap c)^[n]) (O n ∪ {α n}))
+    (hp : ∀ n < H, ((quadraticFilledMap c)^[n]) (p n) = ⟨0,h0⟩)
+    (hα : ∀ n < H, (((quadraticFilledMap c)^[n]) (α n) : ℂ) = (α 0 : ℂ))
+    (hL : ∀ n < H, L (n+1) ⊆ O n)
+    (hLimage : ∀ n < H, MapsTo ((quadraticFilledMap c)^[n])
+      (L (n+1)) (closure (O 1))) :
+    ∀ n < H, Disjoint (L (n+1)) (connectedComponentIn (Q n)ᶜ (α n)) := by
+  obtain ⟨γ,hγ,hland,hext,hproper⟩ := himport hc
+  have hbase := critical_ray_closed_successor c γ (α 0) (α 1) (O 1)
+    h0 hγ hland hext hproper ha hopp hOc hcl havoid
+  intro n hn
+  rw [Set.disjoint_left]
+  intro y hy hyC
+  let g : quadraticFilled c → ℂ := fun z => (((quadraticFilledMap c)^[n]) z : ℂ)
+  have hg : Continuous g := continuous_subtype_val.comp
+    ((LoopsStationaryPhysicalItinerary.quadratic_filled_continuous_open c).1.iterate n)
+  have hm : MapsTo g ((Q n)ᶜ ∩ (O n ∪ {α n})) (quadraticFilled c \ {0}) := by
+    intro z hz
+    refine ⟨(((quadraticFilledMap c)^[n]) z).property,?_⟩
+    intro hzero
+    have he : ((quadraticFilledMap c)^[n]) z = ((quadraticFilledMap c)^[n]) (p n) := by
+      rw [hp n hn]
+      exact Subtype.ext hzero
+    have hzp := hinj n hn hz.2 (Or.inl (hpO n hn)) he
+    exact hz.1 (hzp.symm ▸ hpQ n hn)
+  have hroot : α n ∈ (Q n)ᶜ := connectedComponentIn_nonempty_iff.mp ⟨y,hyC⟩
+  have hgy : g y ∈ ((↑) : quadraticFilled c → ℂ) '' closure (O 1) :=
+    ⟨((quadraticFilledMap c)^[n]) y,hLimage n hn hy,rfl⟩
+  have hsep : g y ∉ connectedComponentIn (quadraticFilled c \ {0}) (g (α n)) := by
+    rw [show g (α n) = (α 0 : ℂ) from hα n hn]
+    exact fun h => Set.disjoint_left.mp hbase hgy h
+  exact (separator_transport (O n) (Q n)ᶜ (quadraticFilled c \ {0})
+    (α n) y g (hfront n hn) hroot (Or.inl (hL n hn hy)) hg.continuousOn hm hsep) hyC
+
+/-- The two access germs are constructed from the actual exterior
+coordinate and can both be truncated in any specified open neighborhood
+of the critical point. This gives literal confinement of the ray
+germs in an embedded neighborhood, not confinement of arbitrary
+proof-used Wave portions or identification of their native marking. -/
+theorem critical_pair_germs_in_neighborhood (c : ℂ) (B ψ : ℂ → ℂ)
+    (u : ℂ) (γ : ℝ → ℂ) (U : Set ℂ)
+    (hu : ‖u‖ = 1)
+    (hB : ∀ z ∉ quadraticFilled c, B (z^2+c) = (B z)^2)
+    (hinj : InjOn B (quadraticFilled c)ᶜ)
+    (hψ : ∀ w : ℂ, 1 < ‖w‖ → ψ w ∉ quadraticFilled c ∧ B (ψ w) = w)
+    (hγ : ContinuousWithinAt γ (Ici 0) 0) (hγ0 : γ 0 = c)
+    (hext : ∀ t > 0, γ t ∉ quadraticFilled c)
+    (hγB : ∀ t > 0, B (γ t) = ((1+t : ℝ) : ℂ) * u^2)
+    (hUo : IsOpen U) (hU0 : (0 : ℂ) ∈ U) :
+    ∃ δ₁ δ₂ : ℝ → ℂ, ∃ ε > 0,
+      δ₁ 0 = 0 ∧ δ₂ 0 = 0 ∧
+      δ₁ '' Ioi 0 = exteriorRay c B u ∧
+      δ₂ '' Ioi 0 = exteriorRay c B (-u) ∧
+      Disjoint (δ₁ '' Ioi 0) (δ₂ '' Ioi 0) ∧
+      (∀ t : ℝ, 0 < t → t < ε →
+        δ₁ t ∈ U \ quadraticFilled c ∧ δ₂ t ∈ U \ quadraticFilled c) := by
+  obtain ⟨δ₁,h₁,hc₁,hd₁,hr₁⟩ := critical_inverse_ray_construct c B ψ u γ
+    hu hB hinj hψ hγ hγ0 hext hγB
+  have hneg : ‖-u‖ = 1 := by simpa using hu
+  have hγB' (t : ℝ) (ht : 0 < t) :
+      B (γ t) = ((1+t : ℝ) : ℂ)*(-u)^2 := by
+    rw [show (-u)^2 = u^2 by ring]
+    exact hγB t ht
+  obtain ⟨δ₂,h₂,hc₂,hd₂,hr₂⟩ := critical_inverse_ray_construct c B ψ (-u) γ
+    hneg hB hinj hψ hγ hγ0 hext hγB'
+  have hune : u ≠ 0 := by intro h; simp [h] at hu
+  have hdis : Disjoint (δ₁ '' Ioi 0) (δ₂ '' Ioi 0) := by
+    rw [hr₁,hr₂]
+    exact opposite_rays_disjoint c B u hune
+  obtain ⟨r,hr,hball⟩ := Metric.isOpen_iff.mp hUo 0 hU0
+  obtain ⟨s,hs,hsclose⟩ := Metric.continuousWithinAt_iff.mp hc₁ r hr
+  obtain ⟨t,ht,htclose⟩ := Metric.continuousWithinAt_iff.mp hc₂ r hr
+  refine ⟨δ₁,δ₂,min s t,lt_min hs ht,h₁,h₂,hr₁,hr₂,hdis,?_⟩
+  intro v hv hvmin
+  have hvi : v ∈ Ici (0 : ℝ) := hv.le
+  have hvdist : dist v 0 = v := by rw [Real.dist_eq,sub_zero,abs_of_pos hv]
+  have h₁r := hsclose hvi (by rw [hvdist]; exact lt_of_lt_of_le hvmin (min_le_left _ _))
+  have h₂r := htclose hvi (by rw [hvdist]; exact lt_of_lt_of_le hvmin (min_le_right _ _))
+  rw [h₁] at h₁r
+  rw [h₂] at h₂r
+  exact ⟨⟨hball h₁r,(hd₁ v hv).1⟩,⟨hball h₂r,(hd₂ v hv).1⟩⟩
+
 end LoopsStationaryCriticalRayPair
