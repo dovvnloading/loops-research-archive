@@ -6139,6 +6139,17 @@
         "physical_endpoint_degree",
         "mapping_telescope_of_four",
         "mapping_telescope_native_decomposition"
+      ],
+      "formalization/weighted/TelescopeNativeFilledCores.lean": [
+        "filled_projection_chart",
+        "continuous_old_point",
+        "continuous_sheet_chart",
+        "continuous_filled_projection",
+        "filled_chart_embedding",
+        "embedded_closed_chart",
+        "extended_map_chart",
+        "continuous_extended_map",
+        "mapping_telescope_filled_decomposition"
       ]
     },
     "obligations": [
