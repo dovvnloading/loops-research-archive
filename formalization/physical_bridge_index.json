@@ -6141,6 +6141,14 @@
         "extendHistory_mem",
         "joint_history_limit",
         "eventually_actual_prefix"
+      ],
+      "formalization/weighted/QuadraticUniformInverseDisks.lean": [
+        "nearRoot_mem_ball",
+        "root_unique_in_ball",
+        "nearRoot_analyticOn",
+        "nearRoot_center",
+        "returnInverse_disk",
+        "uniform_critical_return_graph"
       ]
     },
     "obligations": [
