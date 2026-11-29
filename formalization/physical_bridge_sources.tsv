@@ -183,6 +183,7 @@ formalization/weighted/GlobalWindowThickness.lean	METADATA
 formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
 formalization/weighted/H3BudgetActualSelectedReturn.lean	METADATA
 formalization/weighted/H3BudgetInverseDisk.lean	METADATA
+formalization/weighted/H3ElementaryReturnAdmissibility.lean	METADATA
 formalization/weighted/H3NormalizedOrbitBudget.lean	METADATA
 formalization/weighted/H3NormalizedReturnAtlas.lean	METADATA
 formalization/weighted/H3NormalizedReturnReconstruction.lean	METADATA

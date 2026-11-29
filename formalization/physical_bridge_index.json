@@ -6206,6 +6206,24 @@
         "budget_realizes_selected_component",
         "regular_selected_budget",
         "critical_selected_budget"
+      ],
+      "formalization/weighted/H3ElementaryReturnAdmissibility.lean": [
+        "elementary_critical_value_excluded",
+        "elementary_coefficient_bound",
+        "rightRoot_square",
+        "rightRoot_close",
+        "rightRoot_sector",
+        "rightRoot_pair",
+        "discriminant_distance",
+        "elementaryInverse_zero",
+        "elementary_denominator",
+        "elementary_inverse_bound",
+        "elementary_inverse_equation",
+        "elementary_inverse_analytic",
+        "elementary_inverse_two_sided",
+        "elementary_inverse_parameter_bound",
+        "elementary_actual_return_chart",
+        "elementary_graph_sequence_limit"
       ]
     },
     "obligations": [
