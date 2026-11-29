@@ -321,7 +321,7 @@ theorem bounded_budget_actual_subdisk (b : ℕ → ℂ) (n : ℕ)
     linarith
   have hGa : AnalyticOnNhd ℂ G D := by
     intro w hw
-    have ha : AnalyticAt ℂ (fun z : ℂ => z/q) w := analyticAt_id.div_const q
+    have ha : AnalyticAt ℂ (fun z : ℂ => z/q) w := analyticAt_id.div_const
     have hc := AnalyticAt.comp (g := h) (f := fun z : ℂ => z/q) (hha _ (hdiv w hw)) ha
     exact analyticAt_const.mul hc
   have hG0 : G 0=0 := by simp [G,hh0]
