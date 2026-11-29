@@ -6135,7 +6135,15 @@
         "critical_inverse_ray_construct",
         "critical_ray_closed_successor",
         "misiurewicz_selected_separator_all_indices",
-        "critical_pair_germs_in_neighborhood"
+        "critical_pair_germs_in_neighborhood",
+        "period_four_tip_angle_certificate",
+        "period_four_tip_angle_orbit",
+        "four_phase_disjointness",
+        "period_four_parabolic_bound",
+        "preconnected_crossing_forces_gate",
+        "period_four_reflected_deep_point",
+        "period_four_short_return_three_preimages",
+        "period_four_earlier_return_contact"
       ]
     },
     "obligations": [

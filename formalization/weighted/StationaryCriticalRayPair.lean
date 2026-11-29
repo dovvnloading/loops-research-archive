@@ -515,4 +515,213 @@ theorem critical_pair_germs_in_neighborhood (c : ℂ) (B ψ : ℂ → ℂ)
   rw [h₂] at h₂r
   exact ⟨⟨hball h₁r,(hd₁ v hv).1⟩,⟨hball h₂r,(hd₂ v hv).1⟩⟩
 
+
+/-- The two binary substitutions for the Chebyshev tip in the
+period-four portrait (3/15,4/15) are explicit rational angles.
+Their denominators and the wake inequalities are exact. -/
+theorem period_four_tip_angle_certificate :
+    (4 : ℚ)/16 + ((3 : ℚ)/15)/16 = 21/80 ∧
+    (3 : ℚ)/16 + ((4 : ℚ)/15)/16 = 49/240 ∧
+    (1 : ℚ)/7 < 3/15 ∧ (3 : ℚ)/15 < 49/240 ∧
+    (49 : ℚ)/240 < 21/80 ∧ (21 : ℚ)/80 < 4/15 ∧
+    (4 : ℚ)/15 < 2/7 := by norm_num
+
+/-- The numerator itinerary at denominator 80 is strictly preperiodic
+with a four-step initial part and a four-cycle. -/
+theorem period_four_tip_angle_orbit :
+    (2^4*21 : ℕ) % 80 = 16 ∧
+    (2^5*21 : ℕ) % 80 = 32 ∧
+    (2^6*21 : ℕ) % 80 = 64 ∧
+    (2^7*21 : ℕ) % 80 = 48 ∧
+    (2^8*21 : ℕ) % 80 = 16 ∧
+    (∀ k : Fin 4, (2^k.val*21 : ℕ) % 80 % 16 ≠ 0) ∧
+    (∀ i j : Fin 4, i ≠ j →
+      (2^(i.val+4)*21 : ℕ) % 80 ≠ (2^(j.val+4)*21 : ℕ) % 80) := by
+  refine ⟨by decide,by decide,by decide,by decide,by decide,?_,?_⟩
+  · intro k
+    fin_cases k <;> decide
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all <;> decide
+
+/-- The actual four phase continua of a period-four tuning are disjoint
+once the three successive critical-value sectors are disjoint. This
+does not assume the primitive property of the fourth phase. -/
+theorem four_phase_disjointness {X : Type*} (F : X → X)
+    (Q₀ Q₁ Q₂ Q₃ : Set X)
+    (h01 : MapsTo F Q₀ Q₁) (h12 : MapsTo F Q₁ Q₂)
+    (h23 : MapsTo F Q₂ Q₃) (h30 : MapsTo F Q₃ Q₀)
+    (hd12 : Disjoint Q₁ Q₂) (hd13 : Disjoint Q₁ Q₃)
+    (hd23 : Disjoint Q₂ Q₃) :
+    Disjoint Q₀ Q₁ ∧ Disjoint Q₀ Q₂ ∧ Disjoint Q₀ Q₃ := by
+  refine ⟨?_,?_,?_⟩
+  · rw [Set.disjoint_left]
+    intro z hz₀ hz₁
+    exact Set.disjoint_left.mp hd12 (h01 hz₀) (h12 hz₁)
+  · rw [Set.disjoint_left]
+    intro z hz₀ hz₂
+    exact Set.disjoint_left.mp hd13 (h01 hz₀) (h23 hz₂)
+  · rw [Set.disjoint_left]
+    intro z hz₀ hz₃
+    exact Set.disjoint_left.mp hd12 (h01 (h30 hz₃)) (h12 (h01 hz₀))
+
+/-- The rotation-one-third period-four cycle has two components in
+the critical limb and one in each other limb; b=2 is a legitimate
+occupancy bound with q>b. The other parabolic bound is automatic,
+because [-2,2] represents all residues modulo three. -/
+def periodFourLimb (i : Fin 4) : Fin 3 :=
+  if i = 3 then 0 else ⟨i.val % 3, Nat.mod_lt _ (by decide)⟩
+
+theorem period_four_parabolic_bound :
+    (∀ j : Fin 3, (Finset.univ.filter (fun i : Fin 4 => periodFourLimb i = j)).card ≤ 2) ∧
+    (2 : ℕ) < 3 ∧
+    (∀ j : Fin 3, ∃ k : ℤ, -2 ≤ k ∧ k ≤ 2 ∧ (j.val : ℤ) = k) := by
+  refine ⟨?_,by decide,?_⟩
+  · intro j
+    fin_cases j <;> decide
+  · intro j
+    refine ⟨j.val,by omega,?_ ,rfl⟩
+    have hj := j.isLt
+    omega
+
+/-- The component gate is forced by connectedness: a connected set
+meeting a component and its outside cannot omit the deleted point. -/
+theorem preconnected_crossing_forces_gate {X : Type*} [TopologicalSpace X]
+    (J O : Set X) (a x y d : X)
+    (hO : O = connectedComponentIn ({a}ᶜ : Set X) d)
+    (hJ : IsPreconnected J) (hx : x ∈ J) (hy : y ∈ J)
+    (hxO : x ∈ O) (hyO : y ∉ O) :
+    a ∈ J := by
+  by_contra hn
+  have hsub : J ⊆ ({a}ᶜ : Set X) := by
+    intro z hz
+    intro he
+    have hza : z = a := he
+    subst z
+    exact hn hz
+  have hxy := hJ.subset_connectedComponentIn hx hsub hy
+  rw [hO] at hxO hyO
+  have he := connectedComponentIn_eq hxO
+  exact hyO (he ▸ hxy)
+
+/-- Reflection of a point in limb two whose next two images lie in
+the critical limb is in the second selected inverse sheet. The
+degree-two root count is performed in the actual filled quadratic. -/
+theorem period_four_reflected_deep_point (c : ℂ)
+    (D O₂ : Set (quadraticFilled c)) (x : quadraticFilled c)
+    (hcover : D ⊆ quadraticFilledMap c '' D)
+    (hx : x ∉ D)
+    (hfx : quadraticFilledMap c x ∈ D)
+    (hf₂x : quadraticFilledMap c (quadraticFilledMap c x) ∈ D)
+    (hO₂ : O₂ = {z | z ∈ D ∧ quadraticFilledMap c z ∈ D ∧
+      quadraticFilledMap c (quadraticFilledMap c z) ∈ D}) :
+    ∃ z ∈ O₂, (z : ℂ) = -(x : ℂ) := by
+  obtain ⟨z,hz,hfe⟩ := hcover hfx
+  have hneq : z ≠ x := fun h => hx (h ▸ hz)
+  have he : (z : ℂ)^2+c = (x : ℂ)^2+c :=
+    congrArg Subtype.val hfe
+  have hp : ((z : ℂ)-(x : ℂ))*((z : ℂ)+(x : ℂ)) = 0 := by
+    linear_combination he
+  have hneg : (z : ℂ) = -(x : ℂ) := by
+    rcases mul_eq_zero.mp hp with h | h
+    · exact False.elim (hneq (Subtype.ext (sub_eq_zero.mp h)))
+    · linear_combination h
+  refine ⟨z,?_,hneg⟩
+  rw [hO₂]
+  exact ⟨hz,hfe ▸ hfx,by rw [hfe]; exact hf₂x⟩
+
+/-- A connected symmetric candidate shorter critical return of degree
+two would have three distinct preimages of the dividing fixed point.
+This excludes periods two and three in the actual period-four,
+rotation-one-third case. The critical phase point in the candidate is
+forced by its invariant critical orbit (proved below). -/
+theorem period_four_short_return_three_preimages (c : ℂ)
+    (J D O₂ : Set (quadraticFilled c))
+    (zero a a₁ a₂ d x : quadraticFilled c)
+    (hz : (zero : ℂ) = 0)
+    (hD : D = connectedComponentIn ({a}ᶜ : Set (quadraticFilled c)) zero)
+    (hO₂ : O₂ = connectedComponentIn ({a₂}ᶜ : Set (quadraticFilled c)) d)
+    (hO₂it : O₂ = {z | z ∈ D ∧ quadraticFilledMap c z ∈ D ∧
+      quadraticFilledMap c (quadraticFilledMap c z) ∈ D})
+    (haD : a ∉ D) (hcover : D ⊆ quadraticFilledMap c '' D)
+    (hJc : IsPreconnected J) (hzero : zero ∈ J)
+    (hxJ : x ∈ J) (hxD : x ∉ D)
+    (hfx : quadraticFilledMap c x ∈ D)
+    (hf₂x : quadraticFilledMap c (quadraticFilledMap c x) ∈ D)
+    (hsym : ∀ z ∈ J, ∀ w : quadraticFilled c, (w : ℂ) = -(z : ℂ) → w ∈ J)
+    (ha₁ : (a₁ : ℂ) = -(a : ℂ))
+    (haa₁ : a ≠ a₁) (haa₂ : a ≠ a₂) (ha₁a₂ : a₁ ≠ a₂)
+    (hfix : quadraticFilledMap c a = a)
+    (hpre₁ : quadraticFilledMap c a₁ = a)
+    (hpre₂ : quadraticFilledMap c a₂ = a₁) :
+    ∀ m : ℕ, 2 ≤ m →
+      ∃ u v w : quadraticFilled c,
+        u ∈ J ∧ v ∈ J ∧ w ∈ J ∧ u ≠ v ∧ u ≠ w ∧ v ≠ w ∧
+        ((quadraticFilledMap c)^[m]) u = a ∧
+        ((quadraticFilledMap c)^[m]) v = a ∧
+        ((quadraticFilledMap c)^[m]) w = a := by
+  have haJ : a ∈ J := by
+    by_cases haz : a = zero
+    · exact haz ▸ hzero
+    · have hzeroD : zero ∈ D := by
+        rw [hD]
+        exact mem_connectedComponentIn (by simpa [eq_comm] using haz)
+      exact preconnected_crossing_forces_gate J D a zero x zero
+        hD hJc hzero hxJ hzeroD hxD
+  have ha₁J : a₁ ∈ J := hsym a haJ a₁ ha₁
+  obtain ⟨z,hzO,hzne⟩ := period_four_reflected_deep_point c D O₂ x
+    hcover hxD hfx hf₂x hO₂it
+  have hzJ : z ∈ J := hsym x hxJ z hzne
+  have haO : a ∉ O₂ := by
+    rw [hO₂it]
+    exact fun h => haD h.1
+  have ha₂J : a₂ ∈ J := preconnected_crossing_forces_gate J O₂ a₂ z a d
+    hO₂ hJc hzJ haJ hzO haO
+  intro m hm
+  let F := quadraticFilledMap c
+  have hF0 : ∀ k : ℕ, F^[k] a = a := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih => rw [Function.iterate_succ_apply',ih]; exact hfix
+  have hF1 : ∀ k : ℕ, F^[k+1] a₁ = a := by
+    intro k
+    rw [Function.iterate_succ_apply,hpre₁]
+    exact hF0 k
+  have hF2 : ∀ k : ℕ, F^[k+2] a₂ = a := by
+    intro k
+    rw [show k+2 = (k+1)+1 by omega,Function.iterate_succ_apply,hpre₂]
+    exact hF1 k
+  obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le hm
+  refine ⟨a,a₁,a₂,haJ,ha₁J,ha₂J,haa₁,haa₂,ha₁a₂,hF0 _,?_,?_⟩
+  · rw [show 2+k = (k+1)+1 by omega]
+    exact hF1 _
+  · rw [show 2+k = k+2 by omega]
+    exact hF2 _
+
+/-- The earlier return orbit necessarily meets the period-four phase
+two, not merely a model label: for m=2 use the second critical
+iterate, and for m=3 use two successive return steps. -/
+theorem period_four_earlier_return_contact (c : ℂ)
+    (zero : quadraticFilled c) (Q₀ Q₁ Q₂ Q₃ J : Set (quadraticFilled c))
+    (m : ℕ) (hm : m = 2 ∨ m = 3)
+    (hzQ : zero ∈ Q₀) (hzJ : zero ∈ J)
+    (h01 : MapsTo (quadraticFilledMap c) Q₀ Q₁)
+    (h12 : MapsTo (quadraticFilledMap c) Q₁ Q₂)
+    (h23 : MapsTo (quadraticFilledMap c) Q₂ Q₃)
+    (h30 : MapsTo (quadraticFilledMap c) Q₃ Q₀)
+    (hJ : MapsTo ((quadraticFilledMap c)^[m]) J J) :
+    (J ∩ Q₂).Nonempty := by
+  let F := quadraticFilledMap c
+  have h1 : F zero ∈ Q₁ := h01 hzQ
+  have h2 : F (F zero) ∈ Q₂ := h12 h1
+  rcases hm with rfl | rfl
+  · refine ⟨F (F zero),?_,h2⟩
+    simpa [F,Function.iterate_succ_apply'] using hJ hzJ
+  · have h3 : F (F (F zero)) ∈ Q₃ := h23 h2
+    have h4 : F (F (F (F zero))) ∈ Q₀ := h30 h3
+    have h5 : F (F (F (F (F zero)))) ∈ Q₁ := h01 h4
+    have h6 : F (F (F (F (F (F zero))))) ∈ Q₂ := h12 h5
+    refine ⟨F (F (F (F (F (F zero))))),?_,h6⟩
+    simpa [F,Function.iterate_succ_apply'] using hJ (hJ hzJ)
+
 end LoopsStationaryCriticalRayPair
