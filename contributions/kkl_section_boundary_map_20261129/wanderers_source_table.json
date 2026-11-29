@@ -604,7 +604,7 @@
       "id": "constZ",
       "ty": ".scalar",
       "loc": "D.1 non-Galois proof",
-      "expr": "C(|χ(Y)|,|B|,D!) with adjusted degree budget for Galois estimate"
+      "expr": "Galois topology budget at upper degree bound D!, after monotone enlargement"
     },
     {
       "id": "boundZ",
@@ -856,7 +856,7 @@
       "id": "errorFunction",
       "ty": ".errorFunction",
       "loc": "D.2",
-      "expr": "nonnegative additive constant function of absolute Euler characteristic, target compact-family cardinality and degree bound"
+      "expr": "nonnegative topology budget for final theorem; chosen to dominate the Galois budget evaluated at factorial degree"
     },
     {
       "id": "absChiY",
@@ -875,6 +875,108 @@
       "ty": ".nat",
       "loc": "D.1 Galois proof",
       "expr": "2*d sheet multiplicity bound"
+    },
+    {
+      "id": "galoisErrorFunction",
+      "ty": ".errorFunction",
+      "loc": "D.1 non-Galois proof",
+      "expr": "nonnegative Galois-case topology budget, chosen nondecreasing in degree by a finite maximum"
+    },
+    {
+      "id": "constDz",
+      "ty": ".scalar",
+      "loc": "D.1 non-Galois proof",
+      "expr": "Galois budget at exact degree Dz=deg(gz)"
+    },
+    {
+      "id": "boundDz",
+      "ty": ".scalar",
+      "loc": "D.1 non-Galois proof",
+      "expr": "exact D.2 right side before degree-budget enlargement"
+    },
+    {
+      "id": "Mkl",
+      "ty": ".scalar",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "KL09 threshold M, strictly greater than 8; not the KKL buffer-width literal"
+    },
+    {
+      "id": "halfM",
+      "ty": ".scalar",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "M/2, the KL09 harmonic-buffer width"
+    },
+    {
+      "id": "harmP",
+      "ty": "(.harmonicRectangle .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "candidate harmonic rectangle realizing sigmaFp on the common surface X; existence is a transfer demand, not asserted"
+    },
+    {
+      "id": "harmQ",
+      "ty": "(.harmonicRectangle .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "candidate harmonic rectangle realizing Fq on the common surface X; existence is a transfer demand, not asserted"
+    },
+    {
+      "id": "harmPL",
+      "ty": "(.harmonicRectangle .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "left side harmonic subrectangle of harmP of width M/2"
+    },
+    {
+      "id": "harmPR",
+      "ty": "(.harmonicRectangle .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "right side harmonic subrectangle of harmP of width M/2"
+    },
+    {
+      "id": "harmQL",
+      "ty": "(.harmonicRectangle .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "left side harmonic subrectangle of harmQ of width M/2"
+    },
+    {
+      "id": "harmQR",
+      "ty": "(.harmonicRectangle .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "right side harmonic subrectangle of harmQ of width M/2"
+    },
+    {
+      "id": "klLeaf1",
+      "ty": "(.path .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "candidate vertical leaf of harmPL chosen simultaneously with the other three by the imported conclusion"
+    },
+    {
+      "id": "klLeaf2",
+      "ty": "(.path .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "candidate vertical leaf of harmPR chosen simultaneously with the other three by the imported conclusion"
+    },
+    {
+      "id": "klLeaf3",
+      "ty": "(.path .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "candidate vertical leaf of harmQL chosen simultaneously with the other three by the imported conclusion"
+    },
+    {
+      "id": "klLeaf4",
+      "ty": "(.path .x)",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "candidate vertical leaf of harmQR chosen simultaneously with the other three by the imported conclusion"
+    },
+    {
+      "id": "harmWidthP",
+      "ty": ".scalar",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "extremal width of harmP"
+    },
+    {
+      "id": "harmWidthQ",
+      "ty": ".scalar",
+      "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
+      "expr": "extremal width of harmQ"
     }
   ],
   "sigs": [
@@ -1153,14 +1255,15 @@
       ],
       "hyps": [
         {
-          "formula": "KL09 Lemma 2.14 requires harmonic rectangles of width > M > 8; buffers width M/2",
+          "formula": "Transfer demand: arbitrary KKL route fibers with width-four buffers must support a disjoint-leaf selection argument; the harmonic-rectangle version is not literally instantiated at M/2=4.",
           "inds": [
             0,
             1,
             2,
             3,
             4,
-            5
+            5,
+            10
           ],
           "status": "adaptation required"
         },
@@ -1176,7 +1279,7 @@
             8,
             9
           ],
-          "status": "demand"
+          "status": "output demand"
         },
         {
           "formula": "bufferWidth=4; sigma∈Deck(X/Y); KL09 harmonic rectangle threshold and exact four-width choice are separate",
@@ -1188,7 +1291,7 @@
           "status": "demand"
         }
       ],
-      "conclusion": "KL09 Lemma 2.14 pp.579–580; exact-width-4/arbitrary-partial-foliation version is a separate required justification"
+      "conclusion": "Choose four pairwise disjoint actual KKL leaves; conditional harmonic realization is recorded separately in kl09_four_buffers. A direct adaptation via KL09 Lemma 2.13 would need genuinely vertical realizations, width additivity and crossing-measure control."
     },
     {
       "key": "work_backwards",
@@ -1338,17 +1441,9 @@
             3
           ],
           "status": "source hypothesis"
-        },
-        {
-          "formula": "refinement ramifies only over critical values of f",
-          "inds": [
-            2,
-            6
-          ],
-          "status": "demand"
         }
       ],
-      "conclusion": "KL09 Proposition 3.1 p.584: factorization g=f∘h, Galois degree ≤N!"
+      "conclusion": "KL09 Proposition 3.1 p.584: exists Galois branched cover g:S→V and h:S→U, g=f∘h, degree(g)≤N!, critical values of g contained in critical values of f"
     },
     {
       "key": "galois_case_reuse",
@@ -1596,7 +1691,7 @@
           "status": "demand"
         },
         {
-          "formula": "Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering",
+          "formula": "Xc=X∖unionA, Yc=Y∖unionB and g0 is the restricted unbranched covering",
           "inds": [
             0,
             1,
@@ -1885,7 +1980,7 @@
           "status": "demand"
         },
         {
-          "formula": "Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering",
+          "formula": "Xc=X∖unionA, Yc=Y∖unionB and g0 is the restricted unbranched covering",
           "inds": [
             0,
             1,
@@ -3362,11 +3457,31 @@
         {
           "name": "card",
           "ty": ".nat"
+        },
+        {
+          "name": "exactError",
+          "ty": ".scalar"
+        },
+        {
+          "name": "exactBound",
+          "ty": ".scalar"
+        },
+        {
+          "name": "GaloisBudget",
+          "ty": ".errorFunction"
+        },
+        {
+          "name": "finalBudget",
+          "ty": ".errorFunction"
+        },
+        {
+          "name": "absChi",
+          "ty": ".nat"
         }
       ],
       "hyps": [
         {
-          "formula": "Galois case bound on widthZ; widthZ=m·width, dz=d·m, m≥1",
+          "formula": "Galois estimate widthZ≤exactBound; widthZ=m·width, dz=d·m, m≥1",
           "inds": [
             0,
             1,
@@ -3374,19 +3489,24 @@
             3,
             4,
             5,
-            11
+            17
           ],
           "status": "demand"
         },
         {
-          "formula": "Dz≤D!, nonnegative error and redefine C depending on D to dominate C(D!)/m",
+          "formula": "Dz≤D!; enlarge Galois budget monotonically so exactError≤errorZ; final budget at D dominates errorZ/m",
           "inds": [
             2,
             6,
             7,
             8,
             9,
-            10
+            10,
+            16,
+            18,
+            19,
+            20,
+            15
           ],
           "status": "demand"
         },
@@ -3406,9 +3526,147 @@
             6
           ],
           "status": "demand"
+        },
+        {
+          "formula": "exactError=GaloisBudget(absChi,card,Dz); errorZ=GaloisBudget(absChi,card,D!); error=finalBudget(absChi,card,D); absChi=|chi|",
+          "inds": [
+            16,
+            18,
+            20,
+            15,
+            7,
+            9,
+            8,
+            10,
+            19,
+            6,
+            14
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "exactBound=2*dz/n*wadNorm+exactError≤boundZ",
+          "inds": [
+            17,
+            5,
+            3,
+            13,
+            16,
+            11
+          ],
+          "status": "demand"
         }
       ],
       "conclusion": "width≤bound; final division and additive topology/degree budget are separate required steps"
+    },
+    {
+      "key": "kl09_four_buffers",
+      "node": "cite:DED9A6F81117B70548D2AF87",
+      "formal": [
+        {
+          "name": "S",
+          "ty": "(.surface .x)"
+        },
+        {
+          "name": "M",
+          "ty": ".scalar"
+        },
+        {
+          "name": "Mhalf",
+          "ty": ".scalar"
+        },
+        {
+          "name": "Palpha",
+          "ty": "(.harmonicRectangle .x)"
+        },
+        {
+          "name": "Pbeta",
+          "ty": "(.harmonicRectangle .x)"
+        },
+        {
+          "name": "widthP",
+          "ty": ".scalar"
+        },
+        {
+          "name": "widthQ",
+          "ty": ".scalar"
+        },
+        {
+          "name": "BLalpha",
+          "ty": "(.harmonicRectangle .x)"
+        },
+        {
+          "name": "BRalpha",
+          "ty": "(.harmonicRectangle .x)"
+        },
+        {
+          "name": "BLbeta",
+          "ty": "(.harmonicRectangle .x)"
+        },
+        {
+          "name": "BRbeta",
+          "ty": "(.harmonicRectangle .x)"
+        },
+        {
+          "name": "gammaLalpha",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "gammaRalpha",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "gammaLbeta",
+          "ty": "(.path .x)"
+        },
+        {
+          "name": "gammaRbeta",
+          "ty": "(.path .x)"
+        }
+      ],
+      "hyps": [
+        {
+          "formula": "M>8 and Mhalf=M/2",
+          "inds": [
+            1,
+            2
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "Palpha and Pbeta harmonic rectangles in common Riemann surface S; their widths exceed M",
+          "inds": [
+            0,
+            3,
+            4,
+            5,
+            6,
+            1
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "BLalpha and BRalpha are harmonic subrectangles attached respectively to the two vertical sides of Palpha, each of width Mhalf",
+          "inds": [
+            3,
+            7,
+            8,
+            2
+          ],
+          "status": "demand"
+        },
+        {
+          "formula": "BLbeta and BRbeta are harmonic subrectangles attached respectively to the two vertical sides of Pbeta, each of width Mhalf",
+          "inds": [
+            4,
+            9,
+            10,
+            2
+          ],
+          "status": "demand"
+        }
+      ],
+      "conclusion": "KL09 Lemma 2.14 p.579: four simultaneous pairwise disjoint vertical leaves, respectively in BLalpha, BRalpha, BLbeta, BRbeta. Output slots are witnesses; no assertion of actual harmonic realization of KKL buffers."
     }
   ],
   "calls": [
@@ -3557,7 +3815,8 @@
           "sigmaLeft",
           "sigmaRight",
           "leftQ",
-          "rightQ"
+          "rightQ",
+          "bufferWidth"
         ],
         [
           "sigmaLeft",
@@ -3644,10 +3903,6 @@
           "Y",
           "g",
           "D"
-        ],
-        [
-          "g",
-          "gz"
         ]
       ]
     },
@@ -3669,9 +3924,9 @@
         "Wcan",
         "chiY",
         "numB",
-        "constZ",
+        "constDz",
         "widthFz",
-        "boundZ",
+        "boundDz",
         "unionB",
         "criticalValuesZ",
         "preBz",
@@ -3686,7 +3941,7 @@
         "Yc",
         "gz0",
         "wadNorm",
-        "errorFunction",
+        "galoisErrorFunction",
         "absChiY",
         "minVisits"
       ],
@@ -3774,14 +4029,14 @@
           "wadNorm",
           "dz",
           "n",
-          "constZ",
-          "boundZ"
+          "constDz",
+          "boundDz"
         ],
         [
           "absChiY",
           "chiY",
-          "constZ",
-          "errorFunction",
+          "constDz",
+          "galoisErrorFunction",
           "numB",
           "Dz",
           "minVisits",
@@ -4597,7 +4852,12 @@
         "boundD",
         "wadNorm",
         "chiY",
-        "numB"
+        "numB",
+        "constDz",
+        "boundDz",
+        "galoisErrorFunction",
+        "errorFunction",
+        "absChiY"
       ],
       "hypActual": [
         [
@@ -4607,7 +4867,7 @@
           "n",
           "d",
           "dz",
-          "boundZ"
+          "boundDz"
         ],
         [
           "m",
@@ -4615,7 +4875,12 @@
           "Dz",
           "factD",
           "constZ",
-          "constD"
+          "constD",
+          "constDz",
+          "galoisErrorFunction",
+          "errorFunction",
+          "absChiY",
+          "numB"
         ],
         [
           "boundZ",
@@ -4629,6 +4894,75 @@
           "chiY",
           "numB",
           "D"
+        ],
+        [
+          "constDz",
+          "galoisErrorFunction",
+          "absChiY",
+          "numB",
+          "Dz",
+          "constZ",
+          "factD",
+          "constD",
+          "errorFunction",
+          "D",
+          "chiY"
+        ],
+        [
+          "boundDz",
+          "dz",
+          "n",
+          "wadNorm",
+          "constDz",
+          "boundZ"
+        ]
+      ]
+    },
+    {
+      "key": "kl09_four_buffers",
+      "origin": "occ:81A05C29BFB24C0E0D9FD994",
+      "signature": "kl09_four_buffers",
+      "actual": [
+        "X",
+        "Mkl",
+        "halfM",
+        "harmP",
+        "harmQ",
+        "harmWidthP",
+        "harmWidthQ",
+        "harmPL",
+        "harmPR",
+        "harmQL",
+        "harmQR",
+        "klLeaf1",
+        "klLeaf2",
+        "klLeaf3",
+        "klLeaf4"
+      ],
+      "hypActual": [
+        [
+          "Mkl",
+          "halfM"
+        ],
+        [
+          "X",
+          "harmP",
+          "harmQ",
+          "harmWidthP",
+          "harmWidthQ",
+          "Mkl"
+        ],
+        [
+          "harmP",
+          "harmPL",
+          "harmPR",
+          "halfM"
+        ],
+        [
+          "harmQ",
+          "harmQL",
+          "harmQR",
+          "halfM"
         ]
       ]
     }
@@ -4698,6 +5032,7 @@
         "cite:DED9A6F81117B70548D2AF87"
       ],
       "keys": [
+        "kl09_four_buffers",
         "four_buffers"
       ]
     },
@@ -5854,6 +6189,61 @@
         ".nat"
       ],
       "result": ".nat"
+    },
+    {
+      "key": "galois_budget_function",
+      "args": [],
+      "result": ".errorFunction"
+    },
+    {
+      "key": "kl_threshold",
+      "args": [],
+      "result": ".scalar"
+    },
+    {
+      "key": "half_scalar",
+      "args": [
+        ".scalar"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "harmonic_realization_x",
+      "args": [
+        "(.foliation .x)",
+        "(.surface .x)"
+      ],
+      "result": "(.harmonicRectangle .x)"
+    },
+    {
+      "key": "harmonic_left_buffer_x",
+      "args": [
+        "(.harmonicRectangle .x)",
+        ".scalar"
+      ],
+      "result": "(.harmonicRectangle .x)"
+    },
+    {
+      "key": "harmonic_right_buffer_x",
+      "args": [
+        "(.harmonicRectangle .x)",
+        ".scalar"
+      ],
+      "result": "(.harmonicRectangle .x)"
+    },
+    {
+      "key": "harmonic_vertical_leaf_x",
+      "args": [
+        "(.harmonicRectangle .x)"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "harmonic_rectangle_width_x",
+      "args": [
+        "(.harmonicRectangle .x)"
+      ],
+      "result": ".scalar"
     }
   ],
   "derivations": [
@@ -7174,11 +7564,155 @@
       ]
     },
     {
+      "key": "galoisErrorFunction",
+      "constructor": "galois_budget_function",
+      "role": "choice",
+      "inputs": []
+    },
+    {
+      "key": "constDz",
+      "constructor": "topology_error",
+      "role": "definition",
+      "inputs": [
+        "galoisErrorFunction",
+        "absChiY",
+        "numB",
+        "Dz"
+      ]
+    },
+    {
+      "key": "boundDz",
+      "constructor": "wanderers_bound",
+      "role": "definition",
+      "inputs": [
+        "dz",
+        "n",
+        "wadNorm",
+        "constDz"
+      ]
+    },
+    {
+      "key": "Mkl",
+      "constructor": "kl_threshold",
+      "role": "choice",
+      "inputs": []
+    },
+    {
+      "key": "halfM",
+      "constructor": "half_scalar",
+      "role": "definition",
+      "inputs": [
+        "Mkl"
+      ]
+    },
+    {
+      "key": "harmP",
+      "constructor": "harmonic_realization_x",
+      "role": "repair",
+      "inputs": [
+        "sigmaFp",
+        "X"
+      ]
+    },
+    {
+      "key": "harmQ",
+      "constructor": "harmonic_realization_x",
+      "role": "repair",
+      "inputs": [
+        "Fq",
+        "X"
+      ]
+    },
+    {
+      "key": "harmPL",
+      "constructor": "harmonic_left_buffer_x",
+      "role": "definition",
+      "inputs": [
+        "harmP",
+        "halfM"
+      ]
+    },
+    {
+      "key": "harmPR",
+      "constructor": "harmonic_right_buffer_x",
+      "role": "definition",
+      "inputs": [
+        "harmP",
+        "halfM"
+      ]
+    },
+    {
+      "key": "harmQL",
+      "constructor": "harmonic_left_buffer_x",
+      "role": "definition",
+      "inputs": [
+        "harmQ",
+        "halfM"
+      ]
+    },
+    {
+      "key": "harmQR",
+      "constructor": "harmonic_right_buffer_x",
+      "role": "definition",
+      "inputs": [
+        "harmQ",
+        "halfM"
+      ]
+    },
+    {
+      "key": "klLeaf1",
+      "constructor": "harmonic_vertical_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "harmPL"
+      ]
+    },
+    {
+      "key": "klLeaf2",
+      "constructor": "harmonic_vertical_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "harmPR"
+      ]
+    },
+    {
+      "key": "klLeaf3",
+      "constructor": "harmonic_vertical_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "harmQL"
+      ]
+    },
+    {
+      "key": "klLeaf4",
+      "constructor": "harmonic_vertical_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "harmQR"
+      ]
+    },
+    {
+      "key": "harmWidthP",
+      "constructor": "harmonic_rectangle_width_x",
+      "role": "definition",
+      "inputs": [
+        "harmP"
+      ]
+    },
+    {
+      "key": "harmWidthQ",
+      "constructor": "harmonic_rectangle_width_x",
+      "role": "definition",
+      "inputs": [
+        "harmQ"
+      ]
+    },
+    {
       "key": "constZ",
       "constructor": "topology_error",
       "role": "definition",
       "inputs": [
-        "errorFunction",
+        "galoisErrorFunction",
         "absChiY",
         "numB",
         "factD"
@@ -7303,11 +7837,11 @@
     },
     {
       "key": "four_buffers",
-      "kind": "theoremCall",
+      "kind": "analyticDemand",
       "anchors": [
         {
           "node": "cite:DED9A6F81117B70548D2AF87",
-          "locator": "KL09 Lemma 2.14, four disjoint leaves with buffer hypotheses"
+          "locator": "KKL Appendix D, 2393: width-four partial-foliation adaptation of KL09 Lemma 2.14"
         }
       ]
     },
@@ -7592,6 +8126,16 @@
         {
           "node": "def:B92BADD6C886D983E289A5DC",
           "locator": "KKL inequality D.2"
+        }
+      ]
+    },
+    {
+      "key": "kl09_four_buffers",
+      "kind": "theoremCall",
+      "anchors": [
+        {
+          "node": "cite:DED9A6F81117B70548D2AF87",
+          "locator": "KL09 Lemma 2.14 p.579: exact harmonic-rectangle signature and existential witnesses"
         }
       ]
     }

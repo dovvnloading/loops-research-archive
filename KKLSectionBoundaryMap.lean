@@ -80,6 +80,7 @@ inductive Ty where
   | route (c : Carrier)
   | pathClass (c : Carrier)
   | foliation (c : Carrier)
+  | harmonicRectangle (c : Carrier)
   | rectangle (c : Carrier)
   | rectangleFamily (c : Carrier)
   | metric (c : Carrier)
@@ -411,7 +412,7 @@ def wandererBinders : List Binder := [
   ⟨"restriction", (.geometricRestriction .z .x), "D.1 non-Galois proof ∀ γ in F", "for every liftLeaf, all proper oriented paths in Z with traces contained in h⁻¹(trace liftLeaf), not identified with parameterized fiber product"⟩,
   ⟨"dz", .nat, "D.1 non-Galois proof", "d*degree(h)"⟩,
   ⟨"widthFz", .scalar, "D.1 non-Galois proof", "norm of width of Fz"⟩,
-  ⟨"constZ", .scalar, "D.1 non-Galois proof", "C(|χ(Y)|,|B|,D!) with adjusted degree budget for Galois estimate"⟩,
+  ⟨"constZ", .scalar, "D.1 non-Galois proof", "Galois topology budget at upper degree bound D!, after monotone enlargement"⟩,
   ⟨"boundZ", .scalar, "D.1 non-Galois proof", "2*dz/n * norm(Wcan) + constZ"⟩,
   ⟨"S1", (.surface .cut1), "D.3 C1", "base-cut surface for C1's initial component"⟩,
   ⟨"S2", (.surface .cut2), "D.3 C2", "base-cut surface for C2's initial component"⟩,
@@ -453,10 +454,27 @@ def wandererBinders : List Binder := [
   ⟨"Zc", (.surface .zc), "D.1 Galois reuse", "Z minus union Az"⟩,
   ⟨"gz0", (.map .zc .yc), "D.1 Galois reuse", "gz restricted to complementary surfaces"⟩,
   ⟨"kLemma", .nat, "D.3 universal route index", "index k in D.3, separate from the Galois proof's rectangle index"⟩,
-  ⟨"errorFunction", .errorFunction, "D.2", "nonnegative additive constant function of absolute Euler characteristic, target compact-family cardinality and degree bound"⟩,
+  ⟨"errorFunction", .errorFunction, "D.2", "nonnegative topology budget for final theorem; chosen to dominate the Galois budget evaluated at factorial degree"⟩,
   ⟨"absChiY", .nat, "D.2", "absolute Euler characteristic of Y"⟩,
   ⟨"minVisits", .nat, "D.1", "n−1 intermediate visits required by D.1"⟩,
-  ⟨"twoD", .nat, "D.1 Galois proof", "2*d sheet multiplicity bound"⟩
+  ⟨"twoD", .nat, "D.1 Galois proof", "2*d sheet multiplicity bound"⟩,
+  ⟨"galoisErrorFunction", .errorFunction, "D.1 non-Galois proof", "nonnegative Galois-case topology budget, chosen nondecreasing in degree by a finite maximum"⟩,
+  ⟨"constDz", .scalar, "D.1 non-Galois proof", "Galois budget at exact degree Dz=deg(gz)"⟩,
+  ⟨"boundDz", .scalar, "D.1 non-Galois proof", "exact D.2 right side before degree-budget enlargement"⟩,
+  ⟨"Mkl", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "KL09 threshold M, strictly greater than 8; not the KKL buffer-width literal"⟩,
+  ⟨"halfM", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "M/2, the KL09 harmonic-buffer width"⟩,
+  ⟨"harmP", (.harmonicRectangle .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate harmonic rectangle realizing sigmaFp on the common surface X; existence is a transfer demand, not asserted"⟩,
+  ⟨"harmQ", (.harmonicRectangle .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate harmonic rectangle realizing Fq on the common surface X; existence is a transfer demand, not asserted"⟩,
+  ⟨"harmPL", (.harmonicRectangle .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "left side harmonic subrectangle of harmP of width M/2"⟩,
+  ⟨"harmPR", (.harmonicRectangle .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "right side harmonic subrectangle of harmP of width M/2"⟩,
+  ⟨"harmQL", (.harmonicRectangle .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "left side harmonic subrectangle of harmQ of width M/2"⟩,
+  ⟨"harmQR", (.harmonicRectangle .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "right side harmonic subrectangle of harmQ of width M/2"⟩,
+  ⟨"klLeaf1", (.path .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate vertical leaf of harmPL chosen simultaneously with the other three by the imported conclusion"⟩,
+  ⟨"klLeaf2", (.path .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate vertical leaf of harmPR chosen simultaneously with the other three by the imported conclusion"⟩,
+  ⟨"klLeaf3", (.path .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate vertical leaf of harmQL chosen simultaneously with the other three by the imported conclusion"⟩,
+  ⟨"klLeaf4", (.path .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate vertical leaf of harmQR chosen simultaneously with the other three by the imported conclusion"⟩,
+  ⟨"harmWidthP", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "extremal width of harmP"⟩,
+  ⟨"harmWidthQ", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "extremal width of harmQ"⟩
 ]
 
 def wandererSignatures : List Signature := [
@@ -479,19 +497,19 @@ def wandererSignatures : List Signature := [
     [⟨"same-route leaves parallel, disjoint, suitable rectangle and 1≤k≤route height", [0, 1, 3, 6], "demand"⟩, ⟨"two side buffers removed and surviving family determines nested little rectangle", [1, 2, 4, 5], "adaptation required"⟩],
     "KL09 §2.3, §2.6 and Lemma 2.11: Q_k and truncated Q_k"⟩,
   ⟨"four_buffers", "cite:DED9A6F81117B70548D2AF87", [⟨"P", (.foliation .x)⟩, ⟨"Q", (.foliation .x)⟩, ⟨"B1L", (.foliation .x)⟩, ⟨"B1R", (.foliation .x)⟩, ⟨"B2L", (.foliation .x)⟩, ⟨"B2R", (.foliation .x)⟩, ⟨"leaf1", (.path .x)⟩, ⟨"leaf2", (.path .x)⟩, ⟨"leaf3", (.path .x)⟩, ⟨"leaf4", (.path .x)⟩, ⟨"bufferWidth", .scalar⟩, ⟨"deck", (.deckGroup .x .y)⟩, ⟨"sigma", (.map .x .x)⟩],
-    [⟨"KL09 Lemma 2.14 requires harmonic rectangles of width > M > 8; buffers width M/2", [0, 1, 2, 3, 4, 5], "adaptation required"⟩, ⟨"one leaf from each indicated buffer, all four pairwise disjoint", [2, 3, 4, 5, 6, 7, 8, 9], "demand"⟩, ⟨"bufferWidth=4; sigma∈Deck(X/Y); KL09 harmonic rectangle threshold and exact four-width choice are separate", [10, 11, 12], "demand"⟩],
-    "KL09 Lemma 2.14 pp.579–580; exact-width-4/arbitrary-partial-foliation version is a separate required justification"⟩,
+    [⟨"Transfer demand: arbitrary KKL route fibers with width-four buffers must support a disjoint-leaf selection argument; the harmonic-rectangle version is not literally instantiated at M/2=4.", [0, 1, 2, 3, 4, 5, 10], "adaptation required"⟩, ⟨"one leaf from each indicated buffer, all four pairwise disjoint", [2, 3, 4, 5, 6, 7, 8, 9], "output demand"⟩, ⟨"bufferWidth=4; sigma∈Deck(X/Y); KL09 harmonic rectangle threshold and exact four-width choice are separate", [10, 11, 12], "demand"⟩],
+    "Choose four pairwise disjoint actual KKL leaves; conditional harmonic realization is recorded separately in kl09_four_buffers. A direct adaptation via KL09 Lemma 2.13 would need genuinely vertical realizations, width additivity and crossing-measure control."⟩,
   ⟨"work_backwards", "def:280043528B9DE1A853DF62F8", [⟨"X", (.surface .x)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"C", (.path .x)⟩, ⟨"C1", (.path .x)⟩, ⟨"C2", (.path .x)⟩, ⟨"rt(C)", (.route .x)⟩, ⟨"rt(C1)", (.route .x)⟩, ⟨"rt(C2)", (.route .x)⟩, ⟨"k", .nat⟩, ⟨"delta_k(C)", (.path .xc)⟩, ⟨"Q_k(C1,C2)", (.rectangle .xc)⟩],
     [⟨"three good paths relative to A", [0, 1, 2, 3, 4], "demand"⟩, ⟨"rt(C1)=rt(C2)", [6, 7], "demand"⟩, ⟨"height(rt(C))=height(rt(C1))", [5, 6], "demand"⟩, ⟨"k in valid range and δ_k(C) contained in Q_k(C1,C2)", [8, 9, 10], "demand"⟩, ⟨"Q_k defined: disjoint parallel bounding paths with common compatible base and roof", [1, 3, 4, 6, 8, 10], "definition precondition"⟩],
     "D.3 conclusion rt(C)=rt(C1); proof of D.3 not supplied here"⟩,
   ⟨"galois_refinement", "cite:DED9A6F81117B70548D2AF87", [⟨"U", (.surface .x)⟩, ⟨"V", (.surface .y)⟩, ⟨"f", (.map .x .y)⟩, ⟨"N", .nat⟩, ⟨"S", (.surface .z)⟩, ⟨"h", (.map .z .x)⟩, ⟨"g", (.map .z .y)⟩, ⟨"degree(g)", .nat⟩],
-    [⟨"f branched cover of degree N", [0, 1, 2, 3], "source hypothesis"⟩, ⟨"refinement ramifies only over critical values of f", [2, 6], "demand"⟩],
-    "KL09 Proposition 3.1 p.584: factorization g=f∘h, Galois degree ≤N!"⟩,
+    [⟨"f branched cover of degree N", [0, 1, 2, 3], "source hypothesis"⟩],
+    "KL09 Proposition 3.1 p.584: exists Galois branched cover g:S→V and h:S→U, g=f∘h, degree(g)≤N!, critical values of g contained in critical values of f"⟩,
   ⟨"galois_case_reuse", "def:B92BADD6C886D983E289A5DC", [⟨"X", (.surface .z)⟩, ⟨"Y", (.surface .y)⟩, ⟨"g", (.map .z .y)⟩, ⟨"D", .nat⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .z)⟩, ⟨"Ahat", (.compactFamily .z)⟩, ⟨"d", .nat⟩, ⟨"n", .nat⟩, ⟨"F", (.foliation .z)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩, ⟨"C", .scalar⟩, ⟨"width", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"unionB", (.pointSet .y)⟩, ⟨"criticalValues", (.pointSet .y)⟩, ⟨"preB", (.pointSet .z)⟩, ⟨"unionA", (.pointSet .z)⟩, ⟨"unionAhat", (.pointSet .z)⟩, ⟨"gSelected", (.restrictedMap .z .y)⟩, ⟨"leaf", (.path .z)⟩, ⟨"start", (.compact .z)⟩, ⟨"end", (.compact .z)⟩, ⟨"visits", .nat⟩, ⟨"Xc", (.surface .zc)⟩, ⟨"Yc", (.surface .yc)⟩, ⟨"g0", (.map .zc .yc)⟩, ⟨"wadNorm", .scalar⟩, ⟨"errorFunction", .errorFunction⟩, ⟨"absChi", .nat⟩, ⟨"minVisits", .nat⟩],
-    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩, ⟨"absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1", [31, 11, 13, 30, 12, 3, 32, 8], "demand"⟩],
+    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X∖unionA, Yc=Y∖unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩, ⟨"absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1", [31, 11, 13, 30, 12, 3, 32, 8], "demand"⟩],
     "D.2 exactly with the D.1 signature instantiated at Z, gz, Dz, Az, Ahz, dz, Fz; adjust the topology/degree budget in divide"⟩,
   ⟨"theorem_statement", "", [⟨"X", (.surface .x)⟩, ⟨"Y", (.surface .y)⟩, ⟨"g", (.map .x .y)⟩, ⟨"D", .nat⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"Ahat", (.compactFamily .x)⟩, ⟨"d", .nat⟩, ⟨"n", .nat⟩, ⟨"F", (.foliation .x)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩, ⟨"C", .scalar⟩, ⟨"width", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"unionB", (.pointSet .y)⟩, ⟨"criticalValues", (.pointSet .y)⟩, ⟨"preB", (.pointSet .x)⟩, ⟨"unionA", (.pointSet .x)⟩, ⟨"unionAhat", (.pointSet .x)⟩, ⟨"gSelected", (.restrictedMap .x .y)⟩, ⟨"leaf", (.path .x)⟩, ⟨"start", (.compact .x)⟩, ⟨"end", (.compact .x)⟩, ⟨"visits", .nat⟩, ⟨"Xc", (.surface .xc)⟩, ⟨"Yc", (.surface .yc)⟩, ⟨"g0", (.map .xc .yc)⟩, ⟨"wadNorm", .scalar⟩, ⟨"errorFunction", .errorFunction⟩, ⟨"absChi", .nat⟩, ⟨"minVisits", .nat⟩],
-    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X\\u2216unionA, Yc=Y\\u2216unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩, ⟨"absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1", [31, 11, 13, 30, 12, 3, 32, 8], "demand"⟩],
+    [⟨"g proper holomorphic degree D, B finite disjoint compact connected contains all critical values", [0, 1, 2, 3, 4], "source hypothesis"⟩, ⟨"A components of preimage; Ahat subfamily; restricted fiber cardinality ≤d", [2, 4, 5, 6, 7], "source hypothesis"⟩, ⟨"F oriented partial foliation and leaf conditions (start, end, intermediate visits, no crossing of start)", [5, 6, 8, 9], "source hypothesis"⟩, ⟨"n>0; finite topology for finite error", [8, 11, 12], "implicit domain requirement"⟩, ⟨"criticalValues⊆unionB; preB=g⁻¹(unionB); A is the connected-component family of preB, with unionA=preB", [2, 4, 16, 17, 18, 5, 19], "demand"⟩, ⟨"Ahat⊂A and gSelected=g|unionAhat:unionAhat→unionB, at most d preimages per target point", [2, 6, 5, 20, 16, 21, 7], "demand"⟩, ⟨"for every oriented leaf of F, its initial end is in start∈Ahat", [9, 22, 23, 6], "demand"⟩, ⟨"for every oriented leaf of F, its terminal end is in end∈A", [9, 22, 24, 5], "demand"⟩, ⟨"for every oriented leaf of F, it visits at least n−1 distinct intermediate elements of A", [9, 22, 5, 25, 8], "demand"⟩, ⟨"for every oriented leaf of F, it does not cross through start", [9, 22, 23], "demand"⟩, ⟨"Xc=X∖unionA, Yc=Y∖unionB and g0 is the restricted unbranched covering", [0, 1, 26, 27, 19, 16, 2, 28], "demand"⟩, ⟨"Wcan is the canonical h+v WAD on Yc, wadNorm=norm Wcan; bound=2*d/n*wadNorm+C", [27, 10, 29, 7, 8, 13, 15], "demand"⟩, ⟨"absChi=|chi|, C is the evaluation of errorFunction at (absChi,card,D); minVisits=n−1", [31, 11, 13, 30, 12, 3, 32, 8], "demand"⟩],
     "width(F) ≤ boundD; statement, not established analytic truth"⟩,
   ⟨"leaf_binders", "", [⟨"F", (.foliation .x)⟩, ⟨"γ", (.path .x)⟩, ⟨"Ahat", (.compactFamily .x)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"start", (.compact .x)⟩, ⟨"end", (.compact .x)⟩, ⟨"n", .nat⟩, ⟨"visits", .nat⟩],
     [⟨"for every γ in F, start∈Ahat and end∈A; ≥n−1 intermediate components; γ does not cross start", [0, 1, 2, 3, 4, 5, 6], "source hypothesis"⟩, ⟨"the number visits counts distinct intermediate components of A", [1, 3, 7], "demand"⟩],
@@ -544,9 +562,12 @@ def wandererSignatures : List Signature := [
   ⟨"lift_degree_width", "", [⟨"h", (.map .z .x)⟩, ⟨"g", (.map .x .y)⟩, ⟨"gz", (.map .z .y)⟩, ⟨"m", .nat⟩, ⟨"d", .nat⟩, ⟨"dz", .nat⟩, ⟨"Ah", (.compactFamily .x)⟩, ⟨"Ahz", (.compactFamily .z)⟩, ⟨"F", (.foliation .x)⟩, ⟨"Fz", (.foliation .z)⟩, ⟨"w", .scalar⟩, ⟨"wz", .scalar⟩, ⟨"selectedMap", (.restrictedMap .x .y)⟩, ⟨"selectedMapZ", (.restrictedMap .z .y)⟩, ⟨"unionAh", (.pointSet .x)⟩, ⟨"unionAhz", (.pointSet .z)⟩, ⟨"unionB", (.pointSet .y)⟩],
     [⟨"m=deg h positive; gz=g∘h; count fibers on selected inverse-image union", [0, 1, 2, 3, 4, 5, 6, 7], "demand"⟩, ⟨"unbranched leaf-lift width multiplicativity, branch locus handled at compact components", [0, 3, 8, 9, 10, 11], "demand"⟩, ⟨"source and refined restricted maps are on the compact unions (not maps between families), with common target unionB", [12, 13, 14, 15, 16, 4, 5], "demand"⟩],
     "width(Fz)=m·width(F); dz=d·m bounds selected multiplicity"⟩,
-  ⟨"divide", "", [⟨"widthZ", .scalar⟩, ⟨"width", .scalar⟩, ⟨"m", .nat⟩, ⟨"n", .nat⟩, ⟨"d", .nat⟩, ⟨"dz", .nat⟩, ⟨"D", .nat⟩, ⟨"Dz", .nat⟩, ⟨"D!", .nat⟩, ⟨"errorZ", .scalar⟩, ⟨"error", .scalar⟩, ⟨"boundZ", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"wadNorm", .scalar⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩],
-    [⟨"Galois case bound on widthZ; widthZ=m·width, dz=d·m, m≥1", [0, 1, 2, 3, 4, 5, 11], "demand"⟩, ⟨"Dz≤D!, nonnegative error and redefine C depending on D to dominate C(D!)/m", [2, 6, 7, 8, 9, 10], "demand"⟩, ⟨"boundZ=2*dz/n*wadNorm+errorZ; bound=2*d/n*wadNorm+error; error depends only on |chi|, card, D", [11, 12, 5, 4, 3, 13, 9, 10, 14, 15, 6], "demand"⟩],
-    "width≤bound; final division and additive topology/degree budget are separate required steps"⟩
+  ⟨"divide", "", [⟨"widthZ", .scalar⟩, ⟨"width", .scalar⟩, ⟨"m", .nat⟩, ⟨"n", .nat⟩, ⟨"d", .nat⟩, ⟨"dz", .nat⟩, ⟨"D", .nat⟩, ⟨"Dz", .nat⟩, ⟨"D!", .nat⟩, ⟨"errorZ", .scalar⟩, ⟨"error", .scalar⟩, ⟨"boundZ", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"wadNorm", .scalar⟩, ⟨"chi", .integer⟩, ⟨"card", .nat⟩, ⟨"exactError", .scalar⟩, ⟨"exactBound", .scalar⟩, ⟨"GaloisBudget", .errorFunction⟩, ⟨"finalBudget", .errorFunction⟩, ⟨"absChi", .nat⟩],
+    [⟨"Galois estimate widthZ≤exactBound; widthZ=m·width, dz=d·m, m≥1", [0, 1, 2, 3, 4, 5, 17], "demand"⟩, ⟨"Dz≤D!; enlarge Galois budget monotonically so exactError≤errorZ; final budget at D dominates errorZ/m", [2, 6, 7, 8, 9, 10, 16, 18, 19, 20, 15], "demand"⟩, ⟨"boundZ=2*dz/n*wadNorm+errorZ; bound=2*d/n*wadNorm+error; error depends only on |chi|, card, D", [11, 12, 5, 4, 3, 13, 9, 10, 14, 15, 6], "demand"⟩, ⟨"exactError=GaloisBudget(absChi,card,Dz); errorZ=GaloisBudget(absChi,card,D!); error=finalBudget(absChi,card,D); absChi=|chi|", [16, 18, 20, 15, 7, 9, 8, 10, 19, 6, 14], "demand"⟩, ⟨"exactBound=2*dz/n*wadNorm+exactError≤boundZ", [17, 5, 3, 13, 16, 11], "demand"⟩],
+    "width≤bound; final division and additive topology/degree budget are separate required steps"⟩,
+  ⟨"kl09_four_buffers", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .x)⟩, ⟨"M", .scalar⟩, ⟨"Mhalf", .scalar⟩, ⟨"Palpha", (.harmonicRectangle .x)⟩, ⟨"Pbeta", (.harmonicRectangle .x)⟩, ⟨"widthP", .scalar⟩, ⟨"widthQ", .scalar⟩, ⟨"BLalpha", (.harmonicRectangle .x)⟩, ⟨"BRalpha", (.harmonicRectangle .x)⟩, ⟨"BLbeta", (.harmonicRectangle .x)⟩, ⟨"BRbeta", (.harmonicRectangle .x)⟩, ⟨"gammaLalpha", (.path .x)⟩, ⟨"gammaRalpha", (.path .x)⟩, ⟨"gammaLbeta", (.path .x)⟩, ⟨"gammaRbeta", (.path .x)⟩],
+    [⟨"M>8 and Mhalf=M/2", [1, 2], "demand"⟩, ⟨"Palpha and Pbeta harmonic rectangles in common Riemann surface S; their widths exceed M", [0, 3, 4, 5, 6, 1], "demand"⟩, ⟨"BLalpha and BRalpha are harmonic subrectangles attached respectively to the two vertical sides of Palpha, each of width Mhalf", [3, 7, 8, 2], "demand"⟩, ⟨"BLbeta and BRbeta are harmonic subrectangles attached respectively to the two vertical sides of Pbeta, each of width Mhalf", [4, 9, 10, 2], "demand"⟩],
+    "KL09 Lemma 2.14 p.579: four simultaneous pairwise disjoint vertical leaves, respectively in BLalpha, BRalpha, BLbeta, BRbeta. Output slots are witnesses; no assertion of actual harmonic realization of KKL buffers."⟩
 ]
 
 def wandererCalls : List Call := [
@@ -556,10 +577,10 @@ def wandererCalls : List Call := [
   ⟨"route_def_C2", "occ:537AA405009C55FE0B1B3DBE", "route_def_C2", ["S2", "R2", "C2cut"], [["S2", "R2"], ["S2", "R2", "C2cut"]]⟩,
   ⟨"good_trim", "occ:808461F2B90A43B35EAB1FE2", "good_trim", ["trimS", "trimR", "trimCut"], [["trimS", "trimR"], ["trimS", "trimR", "trimCut"]]⟩,
   ⟨"little_rectangles", "occ:085B42F69F56264E37BDB8F1", "little_rectangles", ["p", "Fp", "FtP", "k", "Qp", "QtP", "A"], [["p", "Fp", "k", "A"], ["Fp", "FtP", "Qp", "QtP"]]⟩,
-  ⟨"four_buffers", "occ:81A05C29BFB24C0E0D9FD994", "four_buffers", ["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4", "bufferWidth", "deck", "sigma"], [["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ"], ["sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4"], ["bufferWidth", "deck", "sigma"]]⟩,
+  ⟨"four_buffers", "occ:81A05C29BFB24C0E0D9FD994", "four_buffers", ["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4", "bufferWidth", "deck", "sigma"], [["sigmaFp", "Fq", "sigmaLeft", "sigmaRight", "leftQ", "rightQ", "bufferWidth"], ["sigmaLeft", "sigmaRight", "leftQ", "rightQ", "l1", "l2", "l3", "l4"], ["bufferWidth", "deck", "sigma"]]⟩,
   ⟨"work_backwards", "occ:3B8BF01C5ABC756D943CD048", "work_backwards", ["X", "A", "callC", "callC1", "callC2", "callRt", "callRt1", "callRt2", "k", "callDelta", "callRect"], [["X", "A", "callC", "callC1", "callC2"], ["callRt1", "callRt2"], ["callRt", "callRt1"], ["k", "callDelta", "callRect"], ["A", "callC1", "callC2", "callRt1", "k", "callRect"]]⟩,
-  ⟨"galois_refinement", "occ:6C5E85B8826816D94488D11D", "galois_refinement", ["X", "Y", "g", "D", "Z", "h", "gz", "Dz"], [["X", "Y", "g", "D"], ["g", "gz"]]⟩,
-  ⟨"galois_case_reuse", "occ:3041C913B2545087741E7814", "galois_case_reuse", ["Z", "Y", "gz", "Dz", "B", "Az", "Ahz", "dz", "n", "Fz", "Wcan", "chiY", "numB", "constZ", "widthFz", "boundZ", "unionB", "criticalValuesZ", "preBz", "unionAz", "unionAhz", "selectedMapZ", "leafZ", "startZ", "finishZ", "visitsZ", "Zc", "Yc", "gz0", "wadNorm", "errorFunction", "absChiY", "minVisits"], [["Z", "Y", "gz", "Dz", "B"], ["gz", "B", "Az", "Ahz", "dz"], ["Az", "Ahz", "n", "Fz"], ["n", "chiY", "numB"], ["gz", "B", "unionB", "criticalValuesZ", "preBz", "Az", "unionAz"], ["gz", "Ahz", "Az", "unionAhz", "unionB", "selectedMapZ", "dz"], ["Fz", "leafZ", "startZ", "Ahz"], ["Fz", "leafZ", "finishZ", "Az"], ["Fz", "leafZ", "Az", "visitsZ", "n"], ["Fz", "leafZ", "startZ"], ["Z", "Y", "Zc", "Yc", "unionAz", "unionB", "gz", "gz0"], ["Yc", "Wcan", "wadNorm", "dz", "n", "constZ", "boundZ"], ["absChiY", "chiY", "constZ", "errorFunction", "numB", "Dz", "minVisits", "n"]]⟩,
+  ⟨"galois_refinement", "occ:6C5E85B8826816D94488D11D", "galois_refinement", ["X", "Y", "g", "D", "Z", "h", "gz", "Dz"], [["X", "Y", "g", "D"]]⟩,
+  ⟨"galois_case_reuse", "occ:3041C913B2545087741E7814", "galois_case_reuse", ["Z", "Y", "gz", "Dz", "B", "Az", "Ahz", "dz", "n", "Fz", "Wcan", "chiY", "numB", "constDz", "widthFz", "boundDz", "unionB", "criticalValuesZ", "preBz", "unionAz", "unionAhz", "selectedMapZ", "leafZ", "startZ", "finishZ", "visitsZ", "Zc", "Yc", "gz0", "wadNorm", "galoisErrorFunction", "absChiY", "minVisits"], [["Z", "Y", "gz", "Dz", "B"], ["gz", "B", "Az", "Ahz", "dz"], ["Az", "Ahz", "n", "Fz"], ["n", "chiY", "numB"], ["gz", "B", "unionB", "criticalValuesZ", "preBz", "Az", "unionAz"], ["gz", "Ahz", "Az", "unionAhz", "unionB", "selectedMapZ", "dz"], ["Fz", "leafZ", "startZ", "Ahz"], ["Fz", "leafZ", "finishZ", "Az"], ["Fz", "leafZ", "Az", "visitsZ", "n"], ["Fz", "leafZ", "startZ"], ["Z", "Y", "Zc", "Yc", "unionAz", "unionB", "gz", "gz0"], ["Yc", "Wcan", "wadNorm", "dz", "n", "constDz", "boundDz"], ["absChiY", "chiY", "constDz", "galoisErrorFunction", "numB", "Dz", "minVisits", "n"]]⟩,
   ⟨"theorem_statement", "prose:theorem_statement", "theorem_statement", ["X", "Y", "g", "D", "B", "A", "Ah", "d", "n", "F", "Wcan", "chiY", "numB", "constD", "widthF", "boundD", "unionB", "criticalValues", "preB", "unionA", "unionAh", "selectedMap", "leaf", "start", "finish", "visits", "Xc", "Yc", "g0", "wadNorm", "errorFunction", "absChiY", "minVisits"], [["X", "Y", "g", "D", "B"], ["g", "B", "A", "Ah", "d"], ["A", "Ah", "n", "F"], ["n", "chiY", "numB"], ["g", "B", "unionB", "criticalValues", "preB", "A", "unionA"], ["g", "Ah", "A", "unionAh", "unionB", "selectedMap", "d"], ["F", "leaf", "start", "Ah"], ["F", "leaf", "finish", "A"], ["F", "leaf", "A", "visits", "n"], ["F", "leaf", "start"], ["X", "Y", "Xc", "Yc", "unionA", "unionB", "g", "g0"], ["Yc", "Wcan", "wadNorm", "d", "n", "constD", "boundD"], ["absChiY", "chiY", "constD", "errorFunction", "numB", "D", "minVisits", "n"]]⟩,
   ⟨"leaf_binders", "prose:leaf_binders", "leaf_binders", ["F", "leaf", "Ah", "A", "start", "finish", "n", "visits"], [["F", "leaf", "Ah", "A", "start", "finish", "n"], ["leaf", "A", "visits"]]⟩,
   ⟨"route_prefix", "prose:route_prefix", "route_prefix", ["S", "R", "Ccut", "kLemma", "prefix", "later", "earlier", "parallelClass", "delta", "rtC"], [["S", "R", "Ccut", "kLemma", "prefix", "later", "earlier"], ["prefix", "later", "earlier", "parallelClass", "delta"]]⟩,
@@ -578,7 +599,8 @@ def wandererCalls : List Call := [
   ⟨"lift_compacts", "prose:lift_compacts", "lift_compacts", ["h", "g", "gz", "B", "A", "Ah", "Az", "Ahz", "unionB", "unionAz", "unionAhz", "preBz", "criticalValuesZ"], [["h", "g", "gz", "B", "A", "Ah", "Az", "Ahz"], ["criticalValuesZ", "unionB", "gz", "preBz", "Az", "Ahz", "unionAz", "unionAhz"]]⟩,
   ⟨"lift_foliation", "prose:lift_foliation", "lift_foliation", ["h", "F", "Fz", "lift", "restriction", "Az", "Ahz", "n", "FhatPrinted", "liftLeaf"], [["F", "Fz"], ["h", "F", "Fz", "lift", "restriction"], ["Fz", "Az", "Ahz", "n"], ["FhatPrinted", "F", "liftLeaf"]]⟩,
   ⟨"lift_degree_width", "prose:lift_degree_width", "lift_degree_width", ["h", "g", "gz", "m", "d", "dz", "Ah", "Ahz", "F", "Fz", "widthF", "widthFz", "selectedMap", "selectedMapZ", "unionAh", "unionAhz", "unionB"], [["h", "g", "gz", "m", "d", "dz", "Ah", "Ahz"], ["h", "m", "F", "Fz", "widthF", "widthFz"], ["selectedMap", "selectedMapZ", "unionAh", "unionAhz", "unionB", "d", "dz"]]⟩,
-  ⟨"divide", "prose:divide", "divide", ["widthFz", "widthF", "m", "n", "d", "dz", "D", "Dz", "factD", "constZ", "constD", "boundZ", "boundD", "wadNorm", "chiY", "numB"], [["widthFz", "widthF", "m", "n", "d", "dz", "boundZ"], ["m", "D", "Dz", "factD", "constZ", "constD"], ["boundZ", "boundD", "dz", "d", "n", "wadNorm", "constZ", "constD", "chiY", "numB", "D"]]⟩
+  ⟨"divide", "prose:divide", "divide", ["widthFz", "widthF", "m", "n", "d", "dz", "D", "Dz", "factD", "constZ", "constD", "boundZ", "boundD", "wadNorm", "chiY", "numB", "constDz", "boundDz", "galoisErrorFunction", "errorFunction", "absChiY"], [["widthFz", "widthF", "m", "n", "d", "dz", "boundDz"], ["m", "D", "Dz", "factD", "constZ", "constD", "constDz", "galoisErrorFunction", "errorFunction", "absChiY", "numB"], ["boundZ", "boundD", "dz", "d", "n", "wadNorm", "constZ", "constD", "chiY", "numB", "D"], ["constDz", "galoisErrorFunction", "absChiY", "numB", "Dz", "constZ", "factD", "constD", "errorFunction", "D", "chiY"], ["boundDz", "dz", "n", "wadNorm", "constDz", "boundZ"]]⟩,
+  ⟨"kl09_four_buffers", "occ:81A05C29BFB24C0E0D9FD994", "kl09_four_buffers", ["X", "Mkl", "halfM", "harmP", "harmQ", "harmWidthP", "harmWidthQ", "harmPL", "harmPR", "harmQL", "harmQR", "klLeaf1", "klLeaf2", "klLeaf3", "klLeaf4"], [["Mkl", "halfM"], ["X", "harmP", "harmQ", "harmWidthP", "harmWidthQ", "Mkl"], ["harmP", "harmPL", "harmPR", "halfM"], ["harmQ", "harmQL", "harmQR", "halfM"]]⟩
 ]
 
 def wandererAtoms : List AtomicRow := [
@@ -586,7 +608,7 @@ def wandererAtoms : List AtomicRow := [
   ⟨"occ:537AA405009C55FE0B1B3DBE", 0, 2370, 2370, 80, ["cite:DED9A6F81117B70548D2AF87"], ["route_def_C", "route_def_C1", "route_def_C2"]⟩,
   ⟨"occ:808461F2B90A43B35EAB1FE2", 0, 2390, 2390, 110, ["cite:DED9A6F81117B70548D2AF87"], ["good_trim"]⟩,
   ⟨"occ:085B42F69F56264E37BDB8F1", 0, 2391, 2391, 471, ["cite:DED9A6F81117B70548D2AF87"], ["little_rectangles"]⟩,
-  ⟨"occ:81A05C29BFB24C0E0D9FD994", 0, 2393, 2393, 196, ["cite:DED9A6F81117B70548D2AF87"], ["four_buffers"]⟩,
+  ⟨"occ:81A05C29BFB24C0E0D9FD994", 0, 2393, 2393, 196, ["cite:DED9A6F81117B70548D2AF87"], ["kl09_four_buffers", "four_buffers"]⟩,
   ⟨"occ:3B8BF01C5ABC756D943CD048", 0, 2393, 2393, 465, ["def:280043528B9DE1A853DF62F8"], ["work_backwards"]⟩,
   ⟨"occ:6C5E85B8826816D94488D11D", 0, 2406, 2406, 43, ["cite:DED9A6F81117B70548D2AF87"], ["galois_refinement"]⟩,
   ⟨"occ:3041C913B2545087741E7814", 0, 2406, 2406, 396, ["def:B92BADD6C886D983E289A5DC"], ["galois_case_reuse"]⟩
@@ -732,7 +754,15 @@ def wandererConstructors : List ConstructorSig := [
   ⟨"topology_budget_function", [], .errorFunction⟩,
   ⟨"absolute_euler", [.integer], .nat⟩,
   ⟨"predecessor_nat", [.nat], .nat⟩,
-  ⟨"twice_degree", [.nat], .nat⟩
+  ⟨"twice_degree", [.nat], .nat⟩,
+  ⟨"galois_budget_function", [], .errorFunction⟩,
+  ⟨"kl_threshold", [], .scalar⟩,
+  ⟨"half_scalar", [.scalar], .scalar⟩,
+  ⟨"harmonic_realization_x", [(.foliation .x), (.surface .x)], (.harmonicRectangle .x)⟩,
+  ⟨"harmonic_left_buffer_x", [(.harmonicRectangle .x), .scalar], (.harmonicRectangle .x)⟩,
+  ⟨"harmonic_right_buffer_x", [(.harmonicRectangle .x), .scalar], (.harmonicRectangle .x)⟩,
+  ⟨"harmonic_vertical_leaf_x", [(.harmonicRectangle .x)], (.path .x)⟩,
+  ⟨"harmonic_rectangle_width_x", [(.harmonicRectangle .x)], .scalar⟩
 ]
 
 def wandererDerivations : List Derivation := [
@@ -880,7 +910,24 @@ def wandererDerivations : List Derivation := [
   ⟨"twoD", "twice_degree", "definition", ["d"]⟩,
   ⟨"constD", "topology_error", "definition", ["errorFunction", "absChiY", "numB", "D"]⟩,
   ⟨"boundD", "wanderers_bound", "definition", ["d", "n", "wadNorm", "constD"]⟩,
-  ⟨"constZ", "topology_error", "definition", ["errorFunction", "absChiY", "numB", "factD"]⟩,
+  ⟨"galoisErrorFunction", "galois_budget_function", "choice", []⟩,
+  ⟨"constDz", "topology_error", "definition", ["galoisErrorFunction", "absChiY", "numB", "Dz"]⟩,
+  ⟨"boundDz", "wanderers_bound", "definition", ["dz", "n", "wadNorm", "constDz"]⟩,
+  ⟨"Mkl", "kl_threshold", "choice", []⟩,
+  ⟨"halfM", "half_scalar", "definition", ["Mkl"]⟩,
+  ⟨"harmP", "harmonic_realization_x", "repair", ["sigmaFp", "X"]⟩,
+  ⟨"harmQ", "harmonic_realization_x", "repair", ["Fq", "X"]⟩,
+  ⟨"harmPL", "harmonic_left_buffer_x", "definition", ["harmP", "halfM"]⟩,
+  ⟨"harmPR", "harmonic_right_buffer_x", "definition", ["harmP", "halfM"]⟩,
+  ⟨"harmQL", "harmonic_left_buffer_x", "definition", ["harmQ", "halfM"]⟩,
+  ⟨"harmQR", "harmonic_right_buffer_x", "definition", ["harmQ", "halfM"]⟩,
+  ⟨"klLeaf1", "harmonic_vertical_leaf_x", "choice", ["harmPL"]⟩,
+  ⟨"klLeaf2", "harmonic_vertical_leaf_x", "choice", ["harmPR"]⟩,
+  ⟨"klLeaf3", "harmonic_vertical_leaf_x", "choice", ["harmQL"]⟩,
+  ⟨"klLeaf4", "harmonic_vertical_leaf_x", "choice", ["harmQR"]⟩,
+  ⟨"harmWidthP", "harmonic_rectangle_width_x", "definition", ["harmP"]⟩,
+  ⟨"harmWidthQ", "harmonic_rectangle_width_x", "definition", ["harmQ"]⟩,
+  ⟨"constZ", "topology_error", "definition", ["galoisErrorFunction", "absChiY", "numB", "factD"]⟩,
   ⟨"boundZ", "wanderers_bound", "definition", ["dz", "n", "wadNorm", "constZ"]⟩
 ]
 
@@ -900,7 +947,7 @@ def wandererCallees : List DemandCallee := [
   ⟨"route_def_C2", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §§2.2–2.3, good paths and routes"⟩]⟩,
   ⟨"good_trim", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.2, good paths"⟩]⟩,
   ⟨"little_rectangles", .construction, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.3 and Lemma 2.11, little rectangles"⟩]⟩,
-  ⟨"four_buffers", .theoremCall, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Lemma 2.14, four disjoint leaves with buffer hypotheses"⟩]⟩,
+  ⟨"four_buffers", .analyticDemand, [⟨"cite:DED9A6F81117B70548D2AF87", "KKL Appendix D, 2393: width-four partial-foliation adaptation of KL09 Lemma 2.14"⟩]⟩,
   ⟨"work_backwards", .theoremCall, [⟨"def:280043528B9DE1A853DF62F8", "KKL Lemma D.3"⟩]⟩,
   ⟨"galois_refinement", .theoremCall, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Proposition 3.1, Galois refinement"⟩]⟩,
   ⟨"galois_case_reuse", .theoremCall, [⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩, ⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1, Galois case"⟩]⟩,
@@ -922,7 +969,8 @@ def wandererCallees : List DemandCallee := [
   ⟨"lift_compacts", .construction, [⟨"", "waves-with-Misha.tex:2406-2410: refined compact-component families"⟩, ⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Proposition 3.1"⟩]⟩,
   ⟨"lift_foliation", .construction, [⟨"", "waves-with-Misha.tex:2406-2410: lifted foliation and printed notation-repair demand"⟩, ⟨"def:BEEA1886E33DA8BDD829A026", "KKL A.3 pullbacks; keep covering leaf lifts distinct from trace restrictions"⟩]⟩,
   ⟨"lift_degree_width", .analyticDemand, [⟨"", "waves-with-Misha.tex:2406-2410: degree and lifted-width scaling"⟩]⟩,
-  ⟨"divide", .analyticDemand, [⟨"", "waves-with-Misha.tex:2406-2410: degree division and topology-budget adjustment"⟩, ⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩]⟩
+  ⟨"divide", .analyticDemand, [⟨"", "waves-with-Misha.tex:2406-2410: degree division and topology-budget adjustment"⟩, ⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩]⟩,
+  ⟨"kl09_four_buffers", .theoremCall, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Lemma 2.14 p.579: exact harmonic-rectangle signature and existential witnesses"⟩]⟩
 ]
 
 def wandererSymbolSites : List SymbolSite := [
@@ -1522,7 +1570,7 @@ theorem wanderer_prose_total :
 
 theorem wanderer_table_typed :
     validPackage wandererPackage = true ∧
-    wandererBinders.length = 146 ∧ wandererCalls.length = 29 ∧
+    wandererBinders.length = 163 ∧ wandererCalls.length = 30 ∧
     wandererProse.length = 19 := by
   decide +kernel
 
@@ -1533,12 +1581,12 @@ theorem wanderer_symbols_total :
 
 theorem wanderer_callees_total :
     validCalleeTable wandererPackage = true ∧
-    wandererCallees.length = 29 := by
+    wandererCallees.length = 30 := by
   decide +kernel
 
 theorem wanderer_binder_graph_typed :
     validDerivationGraph wandererPackage = true ∧
-    wandererDerivations.length = 146 := by
+    wandererDerivations.length = 163 := by
   decide +kernel
 
 theorem distinct_lift_and_restriction :
@@ -1566,6 +1614,7 @@ def refineTy : Ty → Ty
   | .route c => .route (refineCarrier c)
   | .pathClass c => .pathClass (refineCarrier c)
   | .foliation c => .foliation (refineCarrier c)
+  | .harmonicRectangle c => .harmonicRectangle (refineCarrier c)
   | .rectangle c => .rectangle (refineCarrier c)
   | .rectangleFamily c => .rectangleFamily (refineCarrier c)
   | .metric c => .metric (refineCarrier c)

@@ -16,7 +16,7 @@ has a unique owner for every occurrence. Appendix D (Wanderers) has eight
 occurrences, fewer than the 18 Value occurrences. This packet constructs
 a direct finite typed demand table for those eight occurrences, and a
 source-audited inventory of 19 additional prose invocation anchors. It also has 275 separately indexed symbol/expression-use sites, including implicit quantified operands, with a typed binding at each site. It
-provides 146 binder records, 29 formal-to-actual call records, hypothesis
+provides 163 binder records, 30 formal-to-actual call records, hypothesis
 operand substitutions, an acyclic typed constructor-operand graph for every binder, and separate types for parameterized lifts and
 all-trace geometric restrictions. The Lean certificate checks exact occurrence
 identity, resolved node, per-call origin, total substitution and type matching and topologically ordered constructor dependencies.
@@ -62,7 +62,7 @@ citations to the same KL:QA boundary node receive distinct call records.
 | 2370:80 | KL:QA route definition | route_def_C, route_def_C1, route_def_C2 |
 | 2390:110 | KL:QA good paths | good_trim |
 | 2391:471 | KL:QA little rectangles | little_rectangles |
-| 2393:196 | KL:QA buffers | four_buffers |
+| 2393:196 | KL:QA buffers | kl09_four_buffers, four_buffers |
 | 2393:465 | D.3 work backwards | work_backwards |
 | 2406:43 | KL:QA Galois refinement | galois_refinement |
 | 2406:396 | D.2 inequality | galois_case_reuse |
@@ -86,11 +86,10 @@ actual binder keys, checked in Lean.
 The KL09 route imports require bordered surfaces with suitable
 archipelago boundary regularity, not merely arbitrary compact
 connected sets. The four-buffer argument uses KL09's separation
-hypotheses, and the printed D.3 proof is omitted. These are demands,
+hypotheses, and the printed D.3 proof is omitted. The exact KL09 Lemma 2.14 signature uses harmonic rectangles of widths greater than M>8, with side rectangles of width M/2. Its conditional harmonic realization has its own constructor sorts and witness slots; the width-four KKL partial-foliation demand is a separate row, not an identification of M/2 with 4. Proposition 3.1 records the containment of branch values as an output, not a hypothesis. These are demands,
 not assumptions of this finite theorem. The Galois step records
 the printed undefined F-hat as its own typed notation-repair binder (candidate F),
-not an established identification. The additive error constant and
-width scaling/degree division are explicit required steps. These
+not an established identification. The exact D.2 reuse uses the Galois budget at Dz=deg(gz), then enlarges it to a monotone degree budget at D!; the final theorem budget is a separate function of D, not the same fixed constant silently evaluated at a different argument. Width scaling/degree division and this budget enlargement are explicit required steps. These
 analytic repairs remain separate from checking a finite signature
 substitution.
 

@@ -100,14 +100,14 @@ sigs = index(T["sigs"], "key")
 calls = index(T["calls"], "key")
 atoms = index(T["atomicRows"], "id")
 prose = index(T["proseRows"], "origin")
-assert len(terms) == 146 and len(calls) == 29 and len(prose) == 19
+assert len(terms) == 163 and len(calls) == 30 and len(prose) == 19
 assert list(atoms) == [o["id"] for o, _ in wanderers]
 expected_keys = {
     (2344,84): ["qa_context"],
     (2370,80): ["route_def_C", "route_def_C1", "route_def_C2"],
     (2390,110): ["good_trim"],
     (2391,471): ["little_rectangles"],
-    (2393,196): ["four_buffers"],
+    (2393,196): ["kl09_four_buffers", "four_buffers"],
     (2393,465): ["work_backwards"],
     (2406,43): ["galois_refinement"],
     (2406,396): ["galois_case_reuse"],
@@ -154,6 +154,11 @@ for d in T["derivations"]:
     assert terms[d["key"]]["ty"] == op["result"]
     done.add(d["key"])
 assert derivations["FhatPrinted"]["role"] == "repair"
+assert derivations["constDz"]["inputs"] == ["galoisErrorFunction","absChiY","numB","Dz"]
+assert derivations["constZ"]["inputs"] == ["galoisErrorFunction","absChiY","numB","factD"]
+assert calls["galois_case_reuse"]["actual"][13:16] == ["constDz","widthFz","boundDz"]
+assert terms["harmP"]["ty"] == "(.harmonicRectangle .x)" and terms["sigmaFp"]["ty"] == "(.foliation .x)"
+assert derivations["harmP"]["role"] == derivations["harmQ"]["role"] == "repair"
 assert derivations["lift"]["constructor"] != derivations["restriction"]["constructor"]
 assert derivations["lift"]["inputs"] == derivations["restriction"]["inputs"] == ["h","liftLeaf"]
 known = index(T["knownDefinitions"], "id")
