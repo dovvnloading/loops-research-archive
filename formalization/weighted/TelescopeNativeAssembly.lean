@@ -43,7 +43,8 @@ theorem native_carrier_route {c : ℂ} (C : NativeCycle c) (h1 : NativeS1 C)
         simpa [hlast, C.J.closed] using hy
     have hseg := ih (s+1) (by omega) (orbit c (C.J.clock s) z) hstep
     rw [routeTime, quadratic_orbit_add]
-    convert hseg using 1 <;> omega
+    rw [show s + (n+1) = s+1+n by omega]
+    exact hseg
 
 /-- The actual unmarked outputs of the cyclic collar construction and
 the selected planar compiler: bounded Jordan charts, the relative-cover
@@ -128,7 +129,6 @@ theorem reference_lift_agrees {B D : BasedDomain}
     apply Subtype.ext
     change Q.physical (L (R.sheet z)) = Q.physical (S.sheet (g z))
     rw [hl, R.projects, S.projects]
-    rfl
   have hbase : (L ∘ R.sheet) R.base = (S.sheet ∘ g) R.base := by
     change L (R.sheet R.base) = S.sheet (g R.base)
     rw [R.base_lift]
@@ -204,7 +204,9 @@ theorem mapping_telescope_of_four {c : ℂ} (C : NativeCycle c)
   refine ⟨K, W, physical_endpoint_degree W h1, ?_, ?_, ?_, ?_, ?_⟩
   · intro j
     apply W.carrier_inside j
-    exact native_carrier_route C h1 0 j.val (by omega) W.startCritical W.critical_inside
+    simpa only [Nat.zero_add, NativeCycle.H] using
+      native_carrier_route C h1 0 j.val (by simpa using j.isLt.le)
+        W.startCritical W.critical_inside
   · intro j p hp
     exact phase_test_preserved (K.source j) (K.target j) id
       (C.incConnector j) p.1 p.2 (W.inc j) (W.inc_base j)
