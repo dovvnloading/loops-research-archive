@@ -28,6 +28,53 @@ square of the declared physical critical-source scale. This is one
 explicit sufficient orbit condition for the new quantitative chart
 obligation, not an inference from bounded H3 potentials.
 
+### Source-level elementary-return subcase (candidate before formalization)
+
+For a genuine one-step regular return of the actual quadratic, keep the
+declared anchor x != 0, nonzero affine source scale a, target scale
+2*x*a, and the prescribed source equal to the component through x of
+the full preimage of the round target disk of radius |2*x*a|.
+If this actual component is univalent, the target disk cannot contain
+the physical critical value c. Indeed every open preimage component
+of that disk maps onto it (properness and openness of the actual
+quadratic); a component reaching c contains 0 and cannot be univalent.
+Consequently |2*x*a| <= |x|^2 and |a/(2*x)| <= 1/4.
+This uses the degree-one stage condition of a genuine selected
+return, not a numerical lower bound on orbit distance.
+
+In the prescribed coordinates p_b(z)=z+b*z^2 and b=a/(2*x).
+For every |b|<=1/4 construct
+s_b(w)=the square root of 1+4*b*w nearer to 1, and
+g_b(w)=(s_b(w)-1)/(2*b) for b != 0, or g_0(w)=w.
+For |w|<1 the chosen root lies in |s-1|<1, is analytic,
+and the inverse equation is p_b(g_b(w))=w. On the full unit disk
+|g_b(w)|<=2|w|, and for any |u|,|v|<=r<1,
+  (1/2)|u-v| <= |g_b(u)-g_b(v)| <= |u-v|/(1-r).
+No absolute smallness of b is required. Identify the chart on the
+prescribed univalent component using its connected image and the
+uniqueness of its inverse. The initial critical map itself is exactly
+z^2 in the prescribed derivative-of-power normalization; a degree-two
+return with just one regular tail step uses the same g_b as a
+power-coordinate inverse.
+
+This proves uniform analytic nondegeneration on every fixed interior
+subdisk for this explicit class of actual affine-normalized elementary
+returns. It does not choose a smaller physical source scale to force
+the budget. Classical comparison: elementary quadratic inverse and
+the local holomorphic inverse theorem. For longer genuine univalent
+returns, classical normalized univalent distortion gives a local
+compact-disk conclusion provided the physical affine scales and
+target disk are prescribed as above; that full univalent distortion
+theorem is not formalized in this repository. No claim of priority
+over it.
+
+The source's `QL_RETURN_FACTORIZATION` licenses actual univalent
+stages at genuine ql endpoints. It does not prescribe a common
+affine round-disk atlas for all four regimes, nor a uniform positive
+physical chart radius relative to the marked scales. Thus this
+subcase must not be counted as discharge of the entire H3 quantitative
+part without proving that further source link.
+
 ## Evidence
 
 Candidate before formalization. Closest classical results are the
