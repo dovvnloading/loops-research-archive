@@ -321,6 +321,9 @@ def claims : Array Claim := #[
   ⟨"PARAMETRIZED_PULLBACK_KKL_EXHAUSTION_NO_GO", .ledgerProved, [281, 282, 15], []⟩,
   ⟨"FINITE_BINDER_PROOF_USE_LEDGER_COMPILER", .ledgerProved, [147, 283], []⟩,
   ⟨"KKL_BOUNDED_VISITS_ARITHMETIC_AFTER_GROWTH", .ledgerProved, [], [85]⟩,
+  -- PR #287 referee: route dead, obligation remains open. The two exact archived
+  -- occurrence ownership obstructions are no_total_endpoint_boundary_selector and
+  -- no_label_factored_source_selector in KKLSourceOccurrenceCover.lean.
   ⟨"KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP", .openGoal, [284, 84, 15, 283], []⟩,
   ⟨"KKL_WANDERERS_THEOREM_COMPLETE_REPAIR", .openGoal, [286], []⟩,
   ⟨"KKL_LOCALIZED_WANDERERS_ROUTE_REALIZATION_CERTIFICATE", .openGoal, [286], []⟩,

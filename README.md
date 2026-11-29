@@ -716,6 +716,8 @@ The [Research validation workflow](./.github/workflows/lean-proofs.yml) runs the
 
 The [465-entry source-locked ledger](./ledger.json) (snapshot **2026-07-27**) records **34** imported results, **316** archive-internal proofs of their stated claims, and **115** open obligations. These categories are an **inventory, not progress percentages or evidence that MLC is nearly solved**. Newer November certificates are documented in their own audits; they do not automatically promote the global ledger gates.
 
+`KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP` — **route dead; obligation remains open** ([PR #287 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/287#issuecomment-7248085465)). The two excluded routes are the total coordinate-overlap assignment (even with resolved-definition overlap and genuine external-boundary fallback) on the archived 396 occurrences and 37 D/W/T spans, and a single source-overlapping display-row owner per resolved reference identity on covered occurrences. [Lean certificate](./KKLSourceOccurrenceCover.lean) · [merged note](./contributions/kkl_occurrence_cover_obstruction_20261128/NOTE.md).
+
 Imported theory, finite machine-checked steps, conditional implications and still-open geometric constructions must be read separately. Consult the [dependency map](./RESEARCH_MAP.md) and [interactive ledger](https://dovvnloading.github.io/loops-research-archive/#ledger) for exact claim IDs.
 
 ## The open frontier

@@ -273,6 +273,13 @@ These remain **open** and do not alter the 34 imported / 316 proved / 115 open c
 
 At the source lock the ledger contains 465 obligations: 34 imported, 316 proved, and 115 open. A count does not determine mathematical importance; the dependency graph and terminal open gates do.
 
+**Reviewed obstruction — `KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP` (route dead; obligation remains open).** [PR #287 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/287#issuecomment-7248085465) records exactly two exclusions:
+
+1. On the archived 396 atomic source occurrences and 37 D/W/T display spans, no total assignment to a display row or external-boundary token exists when admissible rows must overlap the occurrence's own source coordinates or a resolved definition's coordinates, and the boundary token is permitted only for genuine external-boundary occurrences.
+2. On the subset of those occurrences having at least one source-overlapping D/W/T display row, no assignment from resolved reference-node identity to a single display row exists that assigns every resolved node of every such occurrence a row overlapping that occurrence's own source coordinates.
+
+Evidence: [Lean certificate](./KKLSourceOccurrenceCover.lean) · [merged note](./contributions/kkl_occurrence_cover_obstruction_20261128/NOTE.md) (`KKLSourceOccurrenceCover.no_total_endpoint_boundary_selector`, `KKLSourceOccurrenceCover.no_label_factored_source_selector`). The original typed source boundary-map demand and all downstream obligations retain their statuses and dependencies.
+
 ### 4. Canonical research record
 
 [`research/mlc_unified/`](./research/mlc_unified/) is the primary working record behind the manuscripts and ledger. Its entry point is [`research/mlc_unified/README.md`](./research/mlc_unified/README.md). Major classes of material include:
