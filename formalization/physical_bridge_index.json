@@ -6134,6 +6134,30 @@
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
     ]
   },
+  "stationary-complement-singleton-20261129": {
+    "guide": "contributions/stationary_complement_singleton_20261129/NOTE.md#stationary-complement-singleton-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryRelativeCutpoint.lean": [
+        "singleton_fiber_small_carrier_neighborhood",
+        "native_small_carrier_neighborhoods",
+        "impression_from_singleton_fiber",
+        "common_ambient_cap",
+        "relative_cuts_shrink_at_ambient_singleton",
+        "small_crosscut_confines_shadow",
+        "relative_impression_singleton",
+        "ambient_singletons_from_fiber_theorem",
+        "native_relative_impression_from_kiwi",
+        "native_terminal_hsingle",
+        "native_terminal_hsingle_from_kiwi",
+        "native_cutpoint_only_empty",
+        "strict_prefix_complement_from_remaining",
+        "strict_prefix_complement_from_kiwi"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT"
+    ]
+  },
   "h3-inverse-graph-assembly-20261129": {
     "guide": "contributions/h3_inverse_graph_assembly_20261129/NOTE.md#h3-inverse-graph-assembly-20261129",
     "theorems": {
