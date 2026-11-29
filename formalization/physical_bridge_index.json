@@ -6154,7 +6154,13 @@
         "arcStar_preconnected",
         "model_hull_eq_arcStar",
         "regulated_hull_unique",
-        "regulated_hull_assembly"
+        "regulated_hull_assembly",
+        "no_ordered_periodic_branch",
+        "trapping_branch_unique",
+        "cycle4_unique",
+        "named_carrier_from_geodesics",
+        "named_period4_geometric_lift",
+        "period4_portrait_decomposition"
       ]
     },
     "obligations": [

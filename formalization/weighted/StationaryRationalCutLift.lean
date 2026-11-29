@@ -521,4 +521,329 @@ theorem regulated_hull_assembly (p : X → Y) (D : ArcSystem Y)
     hpartition, preimage_union, hmarks]
 
 
+
+
+/-! ## Exclusion of extra invariant branches
+
+The order on a periodic component is the rooted dendrite order.
+A strictly monotone orbit converges in the compact dendrite. On the
+natural periodically repelling model a convergent return orbit is
+eventually stationary, by lifting it to its singleton periodic fiber.
+-/
+
+def forwardSeq {W : Type*} (F : W → W) (x : W) : ℕ → W
+  | 0 => x
+  | n+1 => F (forwardSeq F x n)
+
+private theorem forwardSeq_add {W : Type*} (F : W → W) (x : W) (m n : ℕ) :
+    forwardSeq F (forwardSeq F x m) n = forwardSeq F x (m+n) := by
+  induction n with
+  | zero => simp [forwardSeq]
+  | succ n ih =>
+    simpa only [forwardSeq, Nat.add_succ] using congrArg F ih
+
+private theorem forwardSeq_mem {W : Type*} (F : W → W) (C : Set W)
+    (h : MapsTo F C C) {x : W} (hx : x ∈ C) :
+    ∀ n, forwardSeq F x n ∈ C := by
+  intro n
+  induction n with
+  | zero => exact hx
+  | succ n ih => exact h ih
+
+/-- A periodic branch disjoint from the central mark has a rooted
+order, and its injective return preserves that order. The witness is
+chosen near the fixed root, not assumed to have a convergent orbit. -/
+structure PeriodicBranchOrder (H : Y → Y) (C : Set Y) where
+  rel : Y → Y → Prop
+  injectiveOn : InjOn H C
+  preserve : ∀ {x y : Y}, x ∈ C → y ∈ C →
+    rel x y → rel (H x) (H y)
+  witness : ∃ x ∈ C, x ≠ H x ∧ (rel x (H x) ∨ rel (H x) x)
+  limits : ∀ u : ℕ → Y,
+    ((∀ n, rel (u n) (u (n+1))) ∨ (∀ n, rel (u (n+1)) (u n))) →
+    ∃ w, Filter.Tendsto u Filter.atTop (𝓝 w)
+
+/-- On a map with no nonstationary convergent forward orbit, there
+cannot be a periodic branch with these rooted-order properties. -/
+theorem no_ordered_periodic_branch (H : Y → Y) (C : Set Y)
+    (D : PeriodicBranchOrder H C) (hmap : MapsTo H C C)
+    (hnoasym : ∀ x w, Filter.Tendsto (forwardSeq H x) Filter.atTop (𝓝 w) →
+      ∃ n, forwardSeq H x n = forwardSeq H x (n+1)) : False := by
+  obtain ⟨x, hx, hne, hrel⟩ := D.witness
+  have hm := forwardSeq_mem H C hmap hx
+  have hstrict : ∀ n, forwardSeq H x n ≠ forwardSeq H x (n+1) := by
+    intro n
+    induction n with
+    | zero => exact hne
+    | succ n ih =>
+      intro he
+      exact ih (D.injectiveOn (hm n) (hm (n+1)) he)
+  have hmono :
+      (∀ n, D.rel (forwardSeq H x n) (forwardSeq H x (n+1))) ∨
+      (∀ n, D.rel (forwardSeq H x (n+1)) (forwardSeq H x n)) := by
+    rcases hrel with hu | hd
+    · left
+      intro n
+      induction n with
+      | zero => exact hu
+      | succ n ih => exact D.preserve (hm n) (hm (n+1)) ih
+    · right
+      intro n
+      induction n with
+      | zero => exact hd
+      | succ n ih => exact D.preserve (hm (n+1)) (hm n) ih
+  obtain ⟨w, hw⟩ := D.limits (forwardSeq H x) hmono
+  obtain ⟨n, hn⟩ := hnoasym x w hw
+  exact hstrict n hn
+
+def NoAsymptoticOrbit (R : Y → Y) : Prop :=
+  ∀ m : ℕ, 0 < m → ∀ x w,
+    Filter.Tendsto (forwardSeq (fun y => forwardSeq R y m) x)
+      Filter.atTop (𝓝 w) →
+    ∃ n, forwardSeq (fun y => forwardSeq R y m) x n =
+      forwardSeq (fun y => forwardSeq R y m) x (n+1)
+
+/-- Components of the difference of two nested subdendrites. The
+null-family property is expressed along injective itineraries; no
+condition asserts that the difference is empty. The periodic order
+data are obtained at the unique attachment root of a periodic branch. -/
+structure TrappingBranchData (R : Y → Y) (A B U : Set Y) (ι : Type*) where
+  branch : ι → Set Y
+  step : ι → ι
+  cover : ∀ x ∈ B \ A, ∃ i, x ∈ branch i
+  sub : ∀ i, branch i ⊆ B \ A
+  maps : ∀ i, MapsTo R (branch i) (branch (step i))
+  nullFamily : ∀ i, Injective (forwardSeq step i) →
+    ∃ N, ∀ n, N ≤ n → branch (forwardSeq step i n) ⊆ U
+  order : ∀ i m, 0 < m → forwardSeq step i m = i →
+    PeriodicBranchOrder (fun x => forwardSeq R x m) (branch i)
+
+private theorem branch_orbit_mem {ι : Type*} (R : Y → Y) (A B U : Set Y)
+    (D : TrappingBranchData R A B U ι) (i : ι) {x : Y}
+    (hx : x ∈ D.branch i) :
+    ∀ n, forwardSeq R x n ∈ D.branch (forwardSeq D.step i n) := by
+  intro n
+  induction n with
+  | zero => exact hx
+  | succ n ih => exact D.maps (forwardSeq D.step i n) ih
+
+/-- A nested invariant continuum cannot have an extra component:
+either its orbit of components never repeats, and nullness traps
+its tail inside the isolating neighbourhood, or it is eventually
+periodic and the rooted-order argument gives a contradiction. -/
+theorem trapping_branch_unique {ι : Type*} (R : Y → Y) (A B U : Set Y)
+    (hAB : A ⊆ B) (D : TrappingBranchData R A B U ι)
+    (htrap : ∀ x, (∀ n, forwardSeq R x n ∈ U) → x ∈ A)
+    (hnoasym : NoAsymptoticOrbit R) : A = B := by
+  apply Subset.antisymm hAB
+  intro x hx
+  by_contra hnot
+  obtain ⟨i, hi⟩ := D.cover x ⟨hx, hnot⟩
+  have hm := branch_orbit_mem R A B U D i hi
+  by_cases hinj : Injective (forwardSeq D.step i)
+  · obtain ⟨N, hN⟩ := D.nullFamily i hinj
+    have htail : ∀ n, forwardSeq R (forwardSeq R x N) n ∈ U := by
+      intro n
+      rw [forwardSeq_add]
+      exact hN (N+n) (by omega) (hm (N+n))
+    exact (D.sub (forwardSeq D.step i N) (hm N)).2
+      (htrap (forwardSeq R x N) htail)
+  · have hrep : ∃ m n : ℕ, m < n ∧
+        forwardSeq D.step i m = forwardSeq D.step i n := by
+      by_contra hnr
+      apply hinj
+      intro m n he
+      rcases lt_trichotomy m n with hlt | heq | hgt
+      · exact False.elim (hnr ⟨m,n,hlt,he⟩)
+      · exact heq
+      · exact False.elim (hnr ⟨n,m,hgt,he.symm⟩)
+    obtain ⟨m,n,hmn,he⟩ := hrep
+    let j := forwardSeq D.step i m
+    let k := n-m
+    have hk : 0 < k := by dsimp [k]; omega
+    have hp : forwardSeq D.step j k = j := by
+      change forwardSeq D.step (forwardSeq D.step i m) (n-m) =
+        forwardSeq D.step i m
+      rw [forwardSeq_add, show m+(n-m)=n by omega]
+      exact he.symm
+    have hmaps : MapsTo (fun y => forwardSeq R y k) (D.branch j) (D.branch j) := by
+      intro y hy
+      have hh := branch_orbit_mem R A B U D j hy k
+      rw [hp] at hh
+      exact hh
+    exact no_ordered_periodic_branch _ _ (D.order j k hk hp) hmaps
+      (hnoasym k hk)
+
+/-- Two marked degree-two primitive cycles have identical phases
+when one is the isolating survivor with a dense backward critical
+orbit. The arbitrary second cycle is never defined by the survivor. -/
+theorem cycle4_unique {ι : Type*} (G : Y → Y) (crit : Y)
+    (A B : PrimitiveCycle4 G crit) (U : Set Y)
+    (hlocal : ∀ S : Set Y, IsConnected S → crit ∉ S → InjOn G S)
+    (hdense : A.zero ⊆ closure
+      {x | x ∈ A.zero ∧ ∃ n : ℕ, ((return4 G)^[n]) x = crit})
+    (htrap : ∀ x, (∀ n, forwardSeq (return4 G) x n ∈ U) → x ∈ A.zero)
+    (hnoasym : NoAsymptoticOrbit (return4 G))
+    (hbranches : A.zero ⊆ B.zero →
+      MapsTo (return4 G) (B.zero \ A.zero) (B.zero \ A.zero) →
+      TrappingBranchData (return4 G) A.zero B.zero U ι) :
+    A.zero = B.zero ∧ A.one = B.one ∧ A.two = B.two ∧ A.three = B.three := by
+  have hAB := cycle4_contains_backward_dense G crit A B hlocal hdense
+  have houtside : MapsTo (return4 G) (B.zero \ A.zero) (B.zero \ A.zero) := by
+    intro x hx
+    exact ⟨return4_maps_cycle G crit B hx.1,
+      fun hy => hx.2 (cycle4_backward_cross G crit B A hlocal hx.1 hy)⟩
+  have h0 := trapping_branch_unique (return4 G) A.zero B.zero U hAB
+    (hbranches hAB houtside) htrap hnoasym
+  have h1 : A.one = B.one := by rw [← A.map01, ← B.map01, h0]
+  have h2 : A.two = B.two := by rw [← A.map12, ← B.map12, h1]
+  have h3 : A.three = B.three := by rw [← A.map23, ← B.map23, h2]
+  exact ⟨h0,h1,h2,h3⟩
+
+def cycle4Mark {G : Y → Y} {crit : Y} (A : PrimitiveCycle4 G crit)
+    (i : Fin 4) : Set Y :=
+  if i.val = 0 then A.zero else if i.val = 1 then A.one
+  else if i.val = 2 then A.two else A.three
+
+/-- A named geometric carrier can be checked by its two source
+properties, containment of each marked geodesic and absence of
+extraneous projections. These imply both regulated-hull properties;
+in particular they do not assume that it is saturated. -/
+theorem named_carrier_from_geodesics (p : X → Y) (D : ArcSystem Y)
+    (a : X) (M T : Set X) (B : Set Y)
+    (ha : a ∈ M) (hB : IsPreconnected B) (hMB : p '' M ⊆ B)
+    (hBleast : ∀ S : Set Y, IsPreconnected S → p '' M ⊆ S → B ⊆ S)
+    (hpaths : ∀ x ∈ M, ∀ y ∈ M, p ⁻¹' (D.arc (p x) (p y)) ⊆ T)
+    (hproj : p '' T ⊆ B) :
+    Regulated p D T ∧ (∀ W : Set X, Regulated p D W → M ⊆ W → T ⊆ W) := by
+  have hstar := model_hull_eq_arcStar D (p a) (p '' M) B
+    (mem_image_of_mem p ha) hB hMB hBleast
+  have hlift : p ⁻¹' B ⊆ T := by
+    intro x hx
+    have hx' : p x ∈ B := hx
+    rw [hstar] at hx'
+    obtain ⟨y, ⟨z,hz,rfl⟩, hxy⟩ := hx'
+    exact hpaths a ha z hz hxy
+  constructor
+  · intro x hx y hy
+    exact fun z hz => hlift (D.contained B hB (p x)
+      (hproj (mem_image_of_mem p hx)) (p y) (hproj (mem_image_of_mem p hy)) hz)
+  · intro W hW hMW x hx
+    have hx' := hproj (mem_image_of_mem p hx)
+    rw [hstar] at hx'
+    obtain ⟨y, ⟨z,hz,rfl⟩, hxy⟩ := hx'
+    exact hW a (hMW ha) z (hMW hz) hxy
+
+/-- The named-object conclusion on the actual filled quadratic
+locus. The constructed cycle A and the independently supplied
+source cycle B are not equated in the inputs. The source carrier T
+is not defined as a preimage. Its two path conditions refer to the
+unique geodesic continua and marked hull, not to any selected lift.
+-/
+theorem named_period4_geometric_lift {ι : Type*} [T2Space Y]
+    (c : ℂ) (p : quadraticFilled c → Y) (G : Y → Y)
+    (hp : Continuous p) (hsurj : Surjective p)
+    (hf : ∀ y, IsPreconnected (p ⁻¹' {y}))
+    (hs : Semiconj p (quadraticFilledMap c) G)
+    (crit alpha : quadraticFilled c) (a : ℕ → quadraticFilled c)
+    (A B : PrimitiveCycle4 G (p crit)) (U : Set Y)
+    (hlocal : ∀ S : Set Y, IsConnected S → p crit ∉ S → InjOn G S)
+    (hdense : A.zero ⊆ closure
+      {x | x ∈ A.zero ∧ ∃ n : ℕ, ((return4 G)^[n]) x = p crit})
+    (htrap : ∀ x, (∀ n, forwardSeq (return4 G) x n ∈ U) → x ∈ A.zero)
+    (hnoasym : NoAsymptoticOrbit (return4 G))
+    (hbranches : A.zero ⊆ B.zero →
+      MapsTo (return4 G) (B.zero \ A.zero) (B.zero \ A.zero) →
+      TrappingBranchData (return4 G) A.zero B.zero U ι)
+    (K : Fin 4 → Set (quadraticFilled c))
+    (hcut : ∀ i, p ⁻¹' cycle4Mark A i = K i)
+    (D : ArcSystem Y) (T : Set (quadraticFilled c)) (Tcom : Set Y)
+    (hTcom : IsPreconnected Tcom)
+    (hmarks : (⋃ i, cycle4Mark B i) ⊆ Tcom)
+    (hTcomleast : ∀ W : Set Y, IsPreconnected W →
+      (⋃ i, cycle4Mark B i) ⊆ W → Tcom ⊆ W)
+    (hpaths : ∀ x ∈ (⋃ i, K i), ∀ y ∈ (⋃ i, K i),
+      p ⁻¹' (D.arc (p x) (p y)) ⊆ T)
+    (hproj : p '' T ⊆ Tcom)
+    (h0 : a 0 ∈ K 0)
+    (hα : p ⁻¹' ({p alpha} : Set Y) = {alpha})
+    (hne : a 0 ≠ alpha)
+    (ha : ∀ n, quadraticFilledMap c (a (n+1)) = a n) :
+    let F := quadraticFilledMap c
+    let L := connectedComponentIn ({alpha} : Set (quadraticFilled c))ᶜ (a 0)
+    let Lcom := connectedComponentIn ({p alpha} : Set Y)ᶜ (p (a 0))
+    (∀ n, p ⁻¹' selected G Tcom Lcom (p ∘ a) n = selected F T L a n) ∧
+    (∀ i, p ⁻¹' cycle4Mark B i = K i) ∧
+    (∀ i, p '' K i = cycle4Mark B i) ∧ T = p ⁻¹' Tcom := by
+  letI : CompactSpace (quadraticFilled c) :=
+    isCompact_iff_compactSpace.mp (quadratic_filled_compact c)
+  obtain ⟨e0,e1,e2,e3⟩ := cycle4_unique G (p crit) A B U hlocal hdense
+    htrap hnoasym hbranches
+  have he : ∀ i, cycle4Mark A i = cycle4Mark B i := by
+    intro i
+    simp only [cycle4Mark,e0,e1,e2,e3]
+  have hnamed : ∀ i, p ⁻¹' cycle4Mark B i = K i := by
+    intro i
+    rw [← he i]
+    exact hcut i
+  have himages : ∀ i, p '' K i = cycle4Mark B i := by
+    intro i
+    rw [← hnamed i]
+    exact image_preimage_eq _ hsurj
+  let M : Set (quadraticFilled c) := ⋃ i, K i
+  have hMimage : p '' M = ⋃ i, cycle4Mark B i := by
+    rw [show p '' M = ⋃ i, p '' K i from image_iUnion]
+    simp only [himages]
+  have ham : a 0 ∈ M := mem_iUnion.mpr ⟨0,h0⟩
+  have hMB : p '' M ⊆ Tcom := by rw [hMimage]; exact hmarks
+  have hleast : ∀ W : Set Y, IsPreconnected W → p '' M ⊆ W → Tcom ⊆ W := by
+    intro W hw hm
+    apply hTcomleast W hw
+    rwa [← hMimage]
+  have ⟨hreg,hregleast⟩ := named_carrier_from_geodesics p D (a 0) M T Tcom
+    ham hTcom hMB hleast hpaths hproj
+  have hMT : M ⊆ T := fun x hx => hpaths x hx x hx (D.left _ _)
+  have hT := regulated_hull_unique p D (a 0) M T Tcom ham hTcom hMB hleast
+    hMT hreg hregleast
+  dsimp only
+  let F := quadraticFilledMap c
+  let L := connectedComponentIn ({alpha} : Set (quadraticFilled c))ᶜ (a 0)
+  let Lcom := connectedComponentIn ({p alpha} : Set Y)ᶜ (p (a 0))
+  have hL : L = p ⁻¹' Lcom :=
+    punctured_component_full_lift p hp hsurj hf alpha (a 0) hα hne
+  have hbase : selected F T L a 0 = p ⁻¹' selected G Tcom Lcom (p ∘ a) 0 := by
+    change T ∩ L = p ⁻¹' (Tcom ∩ Lcom)
+    rw [hT,hL,preimage_inter]
+  have hmem : a 0 ∈ T ∩ L := ⟨hMT ham,mem_connectedComponentIn hne⟩
+  have hchain := selected_pullback_chain_full_lift p F G hp hsurj hf hs
+    (selected F T L a) (selected G Tcom Lcom (p ∘ a)) (fun n => a (n+1))
+    hbase (fun _ => rfl) (fun _ => rfl)
+    (fun n => by rw [ha n]; exact selected_anchor F T L a hmem ha n)
+  exact ⟨fun n => (hchain n).symm,hnamed,himages,hT⟩
+
+/-- The portrait restriction is fixed before the two lift conclusions
+are tested. The complementary class retains precisely the other
+periods or other characteristic pairs. -/
+def PeriodFourPortrait (P : ℕ) (left right : ℚ) : Prop :=
+  P = 4 ∧ left = 1/5 ∧ right = 4/15
+
+def PeriodFourCase {I : Type*} (P : I → ℕ) (left right : I → ℚ)
+    (lift : I → Prop) : Prop :=
+  ∀ i, PeriodFourPortrait (P i) (left i) (right i) → lift i
+
+def OtherPortraitCase {I : Type*} (P : I → ℕ) (left right : I → ℚ)
+    (lift : I → Prop) : Prop :=
+  ∀ i, ¬ PeriodFourPortrait (P i) (left i) (right i) → lift i
+
+theorem period4_portrait_decomposition {I : Type*} (P : I → ℕ)
+    (left right : I → ℚ) (lift : I → Prop)
+    (hfour : PeriodFourCase P left right lift)
+    (hother : OtherPortraitCase P left right lift) :
+    ∀ i, lift i := by
+  intro i
+  by_cases h : PeriodFourPortrait (P i) (left i) (right i)
+  · exact hfour i h
+  · exact hother i h
+
+
 end LoopsStationaryRationalCutLift
