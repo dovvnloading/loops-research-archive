@@ -335,6 +335,7 @@ formalization/weighted/TelescopeConformalInverse.lean	CONSTRUCT
 formalization/weighted/TelescopeDeckInvolution.lean	CONSTRUCT
 formalization/weighted/TelescopeDeckRigidity.lean	CONSTRUCT
 formalization/weighted/TelescopeMovingDeck.lean	CONSTRUCT
+formalization/weighted/TelescopeNativeAssembly.lean	METADATA
 formalization/weighted/TelescopeNativeBasin.lean	METADATA
 formalization/weighted/TelescopeNativeParts.lean	METADATA
 formalization/weighted/TelescopeParameterReturn.lean	CONSTRUCT

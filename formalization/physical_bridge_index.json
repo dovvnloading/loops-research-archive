@@ -6132,6 +6132,12 @@
       "formalization/weighted/TelescopeNativeParts.lean": [
         "phase_test_preserved",
         "native_cycle_s2"
+      ],
+      "formalization/weighted/TelescopeNativeAssembly.lean": [
+        "reference_lift_agrees",
+        "physical_endpoint_degree",
+        "mapping_telescope_of_four",
+        "mapping_telescope_native_decomposition"
       ]
     },
     "obligations": [

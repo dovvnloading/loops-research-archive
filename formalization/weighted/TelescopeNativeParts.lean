@@ -155,11 +155,36 @@ def Peripheral (B : BasedDomain) (H : Set ℂ) : Prop :=
       ∃ x : (D \ H : Set ℂ), ∃ h : i x = B.point,
         (FundamentalGroup.mapOfEq i h).range = B.subgroup
 
+/-- A one-sheeted peripheral reference chart, before the cyclic collar
+construction. Its basepoint is the specified point of the cover. -/
+structure PeripheralReference {B : BasedDomain} (P : SelectedCover B)
+    (H : Set ℂ) where
+  D : Set ℂ
+  jordan : JordanDisk D
+  inside : H ⊆ D
+  connected : IsConnected (D \ H)
+  section : C((D \ H : Set ℂ), P.total)
+  projects : ∀ z, P.physical (section z) = (z : ℂ)
+  base : (D \ H : Set ℂ)
+  base_eq : (base : ℂ) = P.physical P.point
+  base_lift : section base = P.point
+
 structure CoverSystem {c : ℂ} (C : NativeCycle c) where
   source : ∀ j, SelectedCover (C.src j)
   target : ∀ j, SelectedCover (C.dst j)
   source_peripheral : ∀ j, Peripheral (C.src j) (C.H j)
   target_peripheral : ∀ j, Peripheral (C.dst j) (C.H j)
+  sourceRef : ∀ j, PeripheralReference (source j) (C.H j)
+  targetRef : ∀ j, PeripheralReference (target j) (C.H j)
+  inc_local : ∀ j, (sourceRef j).D \ C.H j ⊆ (targetRef j).D \ C.H j
+  ret_local : ∀ j, MapsTo (C.P j) ((sourceRef j).D \ C.H j)
+    ((targetRef (nextStage j)).D \ C.H (nextStage j))
+  inc_base : ∀ j, (targetRef j).section
+    ⟨(sourceRef j).base, inc_local j (sourceRef j).base.property⟩ =
+      (target j).liftEnd (C.incConnector j)
+  ret_base : ∀ j, (targetRef (nextStage j)).section
+    ⟨C.P j (sourceRef j).base, ret_local j (sourceRef j).base.property⟩ =
+      (target (nextStage j)).liftEnd (C.retConnector j)
 
 /-- S4: peripheral covers with the actual prescribed phase comparisons.
 The comparisons are at the marked path level, before choosing any
