@@ -28,7 +28,9 @@ theorem disk_deriv_lower (f : DiskFunction) (M m : ℝ)
   have hd := (ha z hz).differentiableAt.hasDerivAt
   have ht := hd.tendsto_slope.norm
   have hb₀ : ∀ᶠ w in 𝓝[≠] z, w ∈ openDisk :=
-    (Metric.isOpen_ball.mem_nhds hz).filter_mono nhdsWithin_le_nhds
+    Filter.Eventually.filter_mono
+      (show ∀ᶠ w in 𝓝 z, w ∈ openDisk from Metric.isOpen_ball.mem_nhds hz)
+      nhdsWithin_le_nhds
   have hn : ∀ᶠ w in 𝓝[≠] z, w ≠ z := self_mem_nhdsWithin
   apply ge_of_tendsto ht
   filter_upwards [hb₀,hn] with w hw hne
@@ -61,14 +63,16 @@ theorem disk_analytic_inverse (f : DiskFunction) (M m : ℝ) (hm : 0 < m)
     rw [← (ha z hz).hasStrictDerivAt.map_nhds_eq (hne z hz)]
     exact Filter.mem_map.mpr
       (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) fun w hw => ⟨w,hw,rfl⟩)
-  refine ⟨hopen,?_⟩
-  rintro _ ⟨z,hz,rfl⟩
-  have hleft : LeftInvOn g h openDisk := hinj.leftInvOn_invFunOn
-  have hloc : ∀ᶠ w in 𝓝 z, g (h w) = w :=
-    (Metric.isOpen_ball.mem_nhds hz).mono (fun _ hw => hleft hw)
-  have hlocal := (ha z hz).analyticAt_localInverse (hne z hz)
-  exact hlocal.congr
-    ((ha z hz).hasStrictDerivAt.hasStrictFDerivAt_equiv (hne z hz)).localInverse_unique hloc |>.symm
+  have hdiff : DifferentiableOn ℂ g (h '' openDisk) := by
+    rintro _ ⟨z,hz,rfl⟩
+    have hleft : LeftInvOn g h openDisk := hinj.leftInvOn_invFunOn
+    have hloc : ∀ᶠ w in 𝓝 z, g (h w) = w :=
+      Filter.Eventually.mono
+        (show ∀ᶠ w in 𝓝 z, w ∈ openDisk from Metric.isOpen_ball.mem_nhds hz)
+        (fun _ hw => hleft hw)
+    have hd := ((ha z hz).hasStrictDerivAt.to_local_left_inverse (hne z hz) hloc).hasDerivAt
+    exact hd.differentiableAt.differentiableWithinAt
+  exact ⟨hopen,hdiff.analyticOnNhd hopen⟩
 
 /-- The limiting source is reconstructed from the actual inverse
 power-coordinate graph, not assumed to be supplied by an ambient limit. -/
@@ -81,7 +85,7 @@ def powerReturn (d : ℕ) (f : DiskFunction) (z : ℂ) : ℂ :=
 theorem power_proper (d : ℕ) (hd : d = 1 ∨ d = 2) :
     IsProperMap (fun z : ℂ => z^d) := by
   rcases hd with rfl | rfl
-  · simpa only [pow_one] using (isProperMap_id : IsProperMap (id : ℂ → ℂ))
+  · simpa only [pow_one,id_eq] using (isProperMap_id : IsProperMap (id : ℂ → ℂ))
   · simpa only [add_zero] using quadratic_proper (0 : ℂ)
 
 theorem power_return_reconstruction (d : ℕ) (hd : d = 1 ∨ d = 2)
@@ -121,7 +125,9 @@ theorem power_return_reconstruction (d : ℕ) (hd : d = 1 ∨ d = 2)
       exact ⟨⟨w,hw,he.symm⟩,by change g (z^d) = w; rw [he,hgleft hw]⟩
   refine ⟨ho.preimage (continuous_id.pow d),h0S,?_,hmap,hfiber,?_⟩
   · intro z hz
-    exact (hga _ hz).comp (analyticAt_id.pow d)
+    have h_id : AnalyticAt ℂ (fun w : ℂ => w) z := analyticAt_id
+    have hpow : AnalyticAt ℂ (fun w : ℂ => w^d) z := h_id.pow d
+    exact (hga (z^d) hz).comp hpow
   · intro B hB hBV
     have hC : IsCompact (h '' B) := hB.image_of_continuousOn
       (fun w hw => (ha w (hBV hw)).continuousAt.continuousWithinAt)
@@ -159,7 +165,7 @@ theorem selected_map_eq_power (R : SelectedReturn) (f : DiskFunction)
   rcases h with ⟨_,_,_,_,_,_,hmap,_,_,hfiber⟩
   intro z hz
   have he := (hfiber _ (hmap hz) z).mp ⟨hz,rfl⟩
-  change R.map z = Function.invFunOn (diskExtend f) openDisk (z^R.degree)
+  change R.map z = Function.invFunOn (diskExtend f) (Metric.ball 0 1) (z^R.degree)
   rw [he,hinj.leftInvOn_invFunOn (hmap hz)]
 
 /-- Each labeled limiting graph yields an actual open analytic return
