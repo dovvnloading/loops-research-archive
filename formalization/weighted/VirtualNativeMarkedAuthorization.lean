@@ -56,7 +56,7 @@ def PrimeEndCircle.Valid {X : Type*} [TopologicalSpace X]
   (∀ θ, Complex.exp (2 * (Real.pi : ℂ) *
     (B.phase θ : ℂ) * Complex.I) = (θ : ℂ))
 
-def approach {X : Type*} [TopologicalSpace X]
+noncomputable def approach {X : Type*} [TopologicalSpace X]
     (B : PrimeEndCircle X) (θ : Circle) : Filter X :=
   Filter.map B.chart (nhdsWithin (θ : ℂ) (outerAnnulus B.radius))
 
