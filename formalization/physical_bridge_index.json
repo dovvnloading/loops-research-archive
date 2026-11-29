@@ -6121,7 +6121,9 @@
         "projection_fixed_point",
         "continuous_partial_factor",
         "history_fixed_homeomorph",
-        "extraction_iff_history_realization"
+        "extraction_iff_history_realization",
+          "upper_semicontinuous_fibers",
+          "native_record_history_tree_implies_extraction"
       ]
     },
     "obligations": [

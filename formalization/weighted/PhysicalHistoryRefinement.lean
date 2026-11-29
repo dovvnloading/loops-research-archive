@@ -339,6 +339,16 @@ def Extracted {T : Type*} [TopologicalSpace T] (Good : (P.carrier → T) → Pro
       (∀ x : P.domain a, τ ⟨π x.val,x.val,x.property,rfl⟩ = π (step P a x.val)) ∧
       ∀ t, Test a t.val (τ t)
 
+/-- The residual realization problem has no descended arrows or
+fiberwise equality-preservation hypothesis. The observations may be
+chosen from the native marking records. -/
+def HistoryTreeRealization {T : Type*} [TopologicalSpace T]
+    (Good : (P.carrier → T) → Prop) (Test : A → T → T → Prop) : Prop :=
+  ∃ (p : P.carrier → T) (e : HistoryQuotient P p ≃ₜ T),
+    Good (e ∘ projection P p) ∧
+      ∀ a (x : P.domain a),
+        Test a (e (projection P p x.val)) (e (projection P p (step P a x.val)))
+
 /-- Exact decomposition for a prescribed geometric target. The remaining
 realization problem is to exhibit a homeomorphism from the already
 constructed history quotient to the target, with its static marks and
@@ -349,10 +359,8 @@ theorem extraction_iff_history_realization {T : Type*} [TopologicalSpace T] [T2S
     (hC : IsCompact P.carrier)
     (Good : (P.carrier → T) → Prop) (Test : A → T → T → Prop) :
     (∃ π : P.carrier → T, Extracted P Good Test π) ↔
-    ∃ (p : P.carrier → T) (e : HistoryQuotient P p ≃ₜ T),
-      Good (e ∘ projection P p) ∧
-        ∀ a (x : P.domain a),
-          Test a (e (projection P p x.val)) (e (projection P p (step P a x.val))) := by
+      HistoryTreeRealization P Good Test := by
+  unfold HistoryTreeRealization
   constructor
   · rintro ⟨π,hp,hs,hconn,hgood,hsat,harrow⟩
     have hcompat : Compatible P π := by
@@ -397,6 +405,47 @@ theorem extraction_iff_history_realization {T : Type*} [TopologicalSpace T] [T2S
     have he : (⟨π x,x,hx,rfl⟩ : π '' P.domain a) = t := Subtype.ext hxt
     rw [← he,hs ⟨x,hx⟩]
     exact htest a ⟨x,hx⟩
+
+/-- The actual full-carrier and native marking requirements are
+supplied by the source-specific predicate Native on physical records.
+Compactness is the only part of that record used in the dynamics proof. -/
+def NativeCarrierRecord (Native : PhysicalReturns A → Prop) : Prop :=
+  IsCompact P.carrier ∧ Native P
+
+/-- Upper semicontinuity of the carrier's fiber decomposition, stated
+using open neighborhoods of entire fibers in the physical carrier. -/
+def UpperSemicontinuousFibers {T : Type*} [TopologicalSpace T]
+    (π : P.carrier → T) : Prop :=
+  ∀ (t : T) (U : Set P.carrier), IsOpen U → π ⁻¹' {t} ⊆ U →
+    ∃ V : Set T, IsOpen V ∧ t ∈ V ∧ π ⁻¹' V ⊆ U
+
+theorem upper_semicontinuous_fibers {T : Type*} [TopologicalSpace T] [T2Space T]
+    (hC : IsCompact P.carrier) (π : P.carrier → T) (hp : Continuous π) :
+    UpperSemicontinuousFibers P π := by
+  letI : CompactSpace P.carrier := isCompact_iff_compactSpace.mp hC
+  intro t U hU hsub
+  refine ⟨(π '' Uᶜ)ᶜ, (hp.isClosedMap Uᶜ hU.isClosed_compl).isOpen_compl, ?_, ?_⟩
+  · rintro ⟨x,hx,hxt⟩
+    exact hx (hsub (show x ∈ π ⁻¹' {t} from hxt))
+  · intro x hx
+    by_contra h
+    exact hx ⟨x,h,rfl⟩
+
+/-- The two named geometric tasks together imply extraction on the
+same physical record, with all specified pointwise arrow tests and
+upper semicontinuous connected fibers. Neither task supplies a
+descended map. The native and marking predicates are retained,
+not weakened. -/
+theorem native_record_history_tree_implies_extraction
+    {T : Type*} [TopologicalSpace T] [T2Space T]
+    (Native : PhysicalReturns A → Prop)
+    (Good : (P.carrier → T) → Prop) (Test : A → T → T → Prop)
+    (hNative : NativeCarrierRecord P Native)
+    (hTree : HistoryTreeRealization P Good Test) :
+    Native P ∧ ∃ π : P.carrier → T, Extracted P Good Test π ∧
+      UpperSemicontinuousFibers P π := by
+  obtain ⟨π,hπ⟩ := (extraction_iff_history_realization P hNative.1 Good Test).2 hTree
+  exact ⟨hNative.2,π,hπ,upper_semicontinuous_fibers P hNative.1 π hπ.1⟩
 
 end
 end LoopsPhysicalHistoryRefinement
