@@ -6063,7 +6063,10 @@
         "witnesses_trace_eq",
         "good_subordinate",
         "bad_not_subordinate",
-        "no_trace_endpoint_classifier"
+        "no_trace_endpoint_classifier",
+        "restriction_eq_of_trace_eq",
+        "chart_subordinate_iff",
+        "no_chart_classifier_with_restriction"
       ]
     },
     "obligations": [

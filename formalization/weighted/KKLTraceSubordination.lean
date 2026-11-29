@@ -123,13 +123,11 @@ private theorem badAngle_continuous (a b : ℝ) : Continuous (badAngle a b) := b
 private theorem goodAngle_zero (a b : ℝ) : goodAngle a b 0 = a := by
   norm_num [goodAngle, rise, fall, slide, clamp]
 private theorem goodAngle_one (a b : ℝ) : goodAngle a b 1 = b := by
-  norm_num [goodAngle, rise, fall, slide, clamp]
-  ring
+  norm_num [goodAngle, rise, fall, slide, clamp] <;> ring
 private theorem badAngle_zero (a b : ℝ) : badAngle a b 0 = a := by
   norm_num [badAngle, rise, slide, clamp]
 private theorem badAngle_one (a b : ℝ) : badAngle a b 1 = b + period := by
-  norm_num [badAngle, rise, slide, clamp]
-  ring
+  norm_num [badAngle, rise, slide, clamp] <;> ring
 
 def liftHeight (t : I) : I := ⟨heightR t, height_nonneg t,
   (height_le_half t).trans (by norm_num)⟩
@@ -394,7 +392,7 @@ private def angularMap : C(Ann,{z : ℂ // z ≠ 0}) :=
 private def expCover : ℂ → {z : ℂ // z ≠ 0} :=
   fun z => ⟨Complex.exp z,Complex.exp_ne_zero z⟩
 
-private def cutOpen : Set Ann :=
+def cutOpen : Set Ann :=
   {z | (z.2 : ℂ) ∈ Complex.slitPlane}
 
 private theorem cut_isOpen : IsOpen cutOpen :=
@@ -455,7 +453,9 @@ theorem bad_not_subordinate (a b : ℝ) (B : Set Ann)
   have hlog (x : ℝ) (hx : -Real.pi < x ∧ x < Real.pi) :
       Complex.log (Circle.exp x : ℂ) = (x:ℂ)*Complex.I := by
     rw [Circle.coe_exp]
-    apply Complex.log_exp <;> simpa using hx.1 <;> try simpa using hx.2.le
+    apply Complex.log_exp
+    · simpa [Complex.mul_im] using hx.1
+    · simpa [Complex.mul_im] using hx.2.le
   have hL0 : L 0 = (a:ℂ)*Complex.I := by
     change (badAngle a b 0 : ℂ)*Complex.I = _
     rw [badAngle_zero]
@@ -478,7 +478,7 @@ theorem bad_not_subordinate (a b : ℝ) (B : Set Ann)
   have hrelLift : L.HomotopicRel M ({0,1} : Set I) := by
     obtain ⟨F⟩ := hhom
     exact ⟨cov.liftHomotopyRel F ⟨0,by simp,hL0.trans hM0.symm⟩ hL hM⟩
-  have he := hrelLift.eq_of_mem (show (1:I) ∈ ({0,1} : Set I) by simp)
+  have he := hrelLift.fst_eq_snd (show (1:I) ∈ ({0,1} : Set I) by simp)
   rw [hL1,hM1] at he
   have hi := congrArg Complex.im he
   simp at hi
@@ -499,6 +499,127 @@ theorem no_trace_endpoint_classifier (a b : ℝ) (B : Set Ann)
   have hg := (hclass (good a b) hp).mpr (good_subordinate a b B hB)
   rw [witnesses_trace_eq a b,h0,h1] at hg
   exact bad_not_subordinate a b B ha hb hcut ((hclass (bad a b) hq).mp hg)
+
+
+/-- The actual A.3.2 all-trace-contained proper-path relation. -/
+def restrictionFamily {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (iota : Y → X) (V : Set Y) (γ : Curve X) : Set (Curve Y) :=
+  {δ | Proper V δ ∧ trace δ ⊆ iota ⁻¹' trace γ}
+
+theorem restriction_eq_of_trace_eq {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] (iota : Y → X) (V : Set Y)
+    {γ η : Curve X} (h : trace γ = trace η) :
+    restrictionFamily iota V γ = restrictionFamily iota V η := by
+  unfold restrictionFamily
+  rw [h]
+
+/-- Push an actual continuous path through a chart of the ideal closure. -/
+def chartPath {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (γ : Curve X) : Curve Y :=
+  ⟨fun t => e (γ t),e.continuous.comp γ.continuous⟩
+
+private theorem chart_trace {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (γ : Curve X) : trace (chartPath e γ) = e '' trace γ := by
+  ext y
+  constructor
+  · rintro ⟨t,ht,rfl⟩
+    exact ⟨γ t,⟨t,ht,rfl⟩,rfl⟩
+  · rintro ⟨x,⟨t,ht,rfl⟩,rfl⟩
+    exact ⟨t,ht,rfl⟩
+
+private theorem chart_proper {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (V : Set X) (γ : Curve X) (h : Proper V γ) :
+    Proper (e '' V) (chartPath e γ) := by
+  refine ⟨?_,?_,?_⟩
+  · rintro ⟨x,hx,he⟩
+    exact h.1 (e.injective he ▸ hx)
+  · rintro ⟨x,hx,he⟩
+    exact h.2.1 (e.injective he ▸ hx)
+  · intro t ht
+    exact ⟨γ t,h.2.2 t ht,rfl⟩
+
+private theorem chart_rel {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (V : Set X) (γ η : Curve X) (h : ProperRel V γ η) :
+    ProperRel (e '' V) (chartPath e γ) (chartPath e η) := by
+  obtain ⟨H,h0,h1,hs,ht,hV⟩ := h
+  refine ⟨⟨fun p => e (H p),e.continuous.comp H.continuous⟩,?_,?_,?_,?_,?_⟩
+  · intro t
+    exact congrArg e (h0 t)
+  · intro t
+    exact congrArg e (h1 t)
+  · intro s
+    exact congrArg e (hs s)
+  · intro s
+    exact congrArg e (ht s)
+  · intro s t h
+    exact ⟨H (s,t),hV s t h,rfl⟩
+
+private theorem chart_subordinate {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (V B : Set X) (γ : Curve X) (h : Subordinate V B γ) :
+    Subordinate (e '' V) (e '' B) (chartPath e γ) := by
+  intro U hU hBU
+  have hsub : B ⊆ e ⁻¹' U := fun x hx => hBU ⟨x,hx,rfl⟩
+  obtain ⟨η,hp,hη,hrel⟩ := h (e ⁻¹' U) (hU.preimage e.continuous) hsub
+  refine ⟨chartPath e η,chart_proper e V η hp,?_,chart_rel e V γ η hrel⟩
+  rintro _ ⟨t,rfl⟩
+  exact hη ⟨t,rfl⟩
+
+private theorem chart_symm_path {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (γ : Curve X) : chartPath e.symm (chartPath e γ) = γ := by
+  ext t
+  exact e.symm_apply_apply (γ t)
+
+/-- Subordination is preserved AND reflected on the entire actual ideal
+completion, not merely on a finite marking or a sampled set of paths. -/
+theorem chart_subordinate_iff {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (V B : Set X) (γ : Curve X) :
+    Subordinate (e '' V) (e '' B) (chartPath e γ) ↔ Subordinate V B γ := by
+  constructor
+  · intro h
+    have h' := chart_subordinate e.symm (e '' V) (e '' B) (chartPath e γ) h
+    have hV : e.symm '' (e '' V) = V := by
+      rw [Set.image_image]
+      ext x
+      simp
+    have hB : e.symm '' (e '' B) = B := by
+      rw [Set.image_image]
+      ext x
+      simp
+    rwa [hV,hB,chart_symm_path] at h'
+  · exact chart_subordinate e V B γ
+
+/-- On any supplied actual ideal annular chart, even retaining the complete
+geometric source restriction family, as a set of proper paths, cannot
+repair a trace-and-endpoint classifier. The source map is arbitrary. -/
+theorem no_chart_classifier_with_restriction
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : Ann ≃ₜ X) (iota : Y → X) (Vsource : Set Y)
+    (a b : ℝ) (B : Set Ann)
+    (ha : -Real.pi < a ∧ a < Real.pi) (hb : -Real.pi < b ∧ b < Real.pi)
+    (hB : ∀ t : I, collar a b 0 t ∈ B) (hcut : B ⊆ cutOpen) :
+    ¬ ∃ classify : Set X → X → X → Set (Curve Y) → Prop,
+      ∀ γ : Curve X, Proper (e '' annInterior) γ →
+        (classify (trace γ) (γ 0) (γ 1) (restrictionFamily iota Vsource γ) ↔
+          Subordinate (e '' annInterior) (e '' B) γ) := by
+  rintro ⟨classify,hclass⟩
+  let g := chartPath e (good a b)
+  let v := chartPath e (bad a b)
+  obtain ⟨hp,hq⟩ := witnesses_proper a b
+  have hpg : Proper (e '' annInterior) g := chart_proper e _ _ hp
+  have hpv : Proper (e '' annInterior) v := chart_proper e _ _ hq
+  have htr : trace g = trace v := by
+    change trace (chartPath e (good a b)) = trace (chartPath e (bad a b))
+    rw [chart_trace,chart_trace,witnesses_trace_eq]
+  have hends := witnesses_endpoints a b
+  have h0 : g 0 = v 0 := congrArg e hends.1
+  have h1 : g 1 = v 1 := congrArg e hends.2
+  have hrestr := restriction_eq_of_trace_eq iota Vsource htr
+  have hsub : Subordinate (e '' annInterior) (e '' B) g :=
+    (chart_subordinate_iff e _ _ _).mpr (good_subordinate a b B hB)
+  have h := (hclass g hpg).mpr hsub
+  rw [htr,h0,h1,hrestr] at h
+  exact bad_not_subordinate a b B ha hb hcut
+    ((chart_subordinate_iff e _ _ _).mp ((hclass v hpv).mp h))
 
 end
 end KKLTraceSubordination
