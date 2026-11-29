@@ -5506,7 +5506,7 @@
   {
    "id": "H4_RIGIDITY",
    "status": "open",
-   "statement": "Controlled marked towers yield connected relative parameter neighborhoods forming a basis at the parameter with diameters tending to zero, either directly or through a precisely applicable trivial-fiber theorem.",
+   "statement": "Controlled marked towers yield connected relative parameter neighborhoods forming a basis at the parameter with diameters tending to zero, either directly or through a precisely applicable trivial-fiber theorem. Referee decision, PR #288: route dead (obligation remains open). For every quadratic center of f_c(z)=z^2+c of exact critical period 2m ≥ 6, let sigma be the ordinary local Thurston pullback in the full marked moduli chart normalized at the critical point, critical value and infinity, and let F(x)=(x_{2j}/x_2)_{0 ≤ j < m} forget the odd cycle marks and normalize the retained ones. There is no set-theoretic function H on the retained coordinates satisfying F ∘ sigma^2 = H ∘ F on an open neighborhood of the center marking. The literal period-halving rigidity route via this two-step descent without extra marking data is dead; no other route or ledger status is changed. Evidence: formalization/weighted/ThurstonEvenForgetting.lean (ThurstonEvenForgetting.actual_center_fixed, ThurstonEvenForgetting.rescaled_valid_eventually and ThurstonEvenForgetting.no_factor_on_open_marked_chart); contributions/h4_thurston_even_forgetting_20261128/NOTE.md.",
    "deps": [
     "H3_COERCIVITY"
    ],

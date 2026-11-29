@@ -483,6 +483,10 @@ def claims : Array Claim := #[
   ⟨"H2_ENTROPY_DICHOTOMY", .openGoal, [376, 414, 415, 416, 441, 77, 403, 407, 68], []⟩,
   ⟨"MBTT", .openGoal, [376, 409, 411, 412, 414, 442], []⟩,
   ⟨"H3_COERCIVITY", .openGoal, [376, 443, 39, 370], []⟩,
+  -- PR #288 referee: route dead, obligation remains open. Ordinary two-step
+  -- Thurston pullback cannot descend through literal even-mark forgetting and
+  -- renormalization without extra marking data at quadratic centers of period 2m ≥ 6.
+  -- See ThurstonEvenForgetting.no_factor_on_open_marked_chart and the merged note.
   ⟨"H4_RIGIDITY", .openGoal, [444], []⟩,
   ⟨"CONDITIONAL_REDUCTION", .ledgerProved, [0, 39], [376, 443, 444, 445]⟩,
   ⟨"UNIVERSAL_PROTECTED_TOWER_CLOSURE", .openGoal, [376, 443, 444, 445], []⟩,

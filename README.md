@@ -718,6 +718,8 @@ The [465-entry source-locked ledger](./ledger.json) (snapshot **2026-07-27**) re
 
 `KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP` — **route dead; obligation remains open** ([PR #287 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/287#issuecomment-7248085465)). The two excluded routes are the total coordinate-overlap assignment (even with resolved-definition overlap and genuine external-boundary fallback) on the archived 396 occurrences and 37 D/W/T spans, and a single source-overlapping display-row owner per resolved reference identity on covered occurrences. [Lean certificate](./KKLSourceOccurrenceCover.lean) · [merged note](./contributions/kkl_occurrence_cover_obstruction_20261128/NOTE.md).
 
+`H4_RIGIDITY` — **route dead; obligation remains open** ([PR #288 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/288#issuecomment-7248249900)). At every quadratic center of exact even period `2m ≥ 6`, ordinary twice-iterated Thurston pullback in the full normalized marked chart has no local set-theoretic factor through the even-mark forgetful map `F(x) = (x_{2j}/x_2)_{0 ≤ j < m}`. Only the literal period-halving route without extra marking data is excluded. [Lean certificate](./formalization/weighted/ThurstonEvenForgetting.lean) · [merged note](./contributions/h4_thurston_even_forgetting_20261128/NOTE.md).
+
 Imported theory, finite machine-checked steps, conditional implications and still-open geometric constructions must be read separately. Consult the [dependency map](./RESEARCH_MAP.md) and [interactive ledger](https://dovvnloading.github.io/loops-research-archive/#ledger) for exact claim IDs.
 
 ## The open frontier

@@ -280,6 +280,10 @@ At the source lock the ledger contains 465 obligations: 34 imported, 316 proved,
 
 Evidence: [Lean certificate](./KKLSourceOccurrenceCover.lean) · [merged note](./contributions/kkl_occurrence_cover_obstruction_20261128/NOTE.md) (`KKLSourceOccurrenceCover.no_total_endpoint_boundary_selector`, `KKLSourceOccurrenceCover.no_label_factored_source_selector`). The original typed source boundary-map demand and all downstream obligations retain their statuses and dependencies.
 
+**Reviewed obstruction — `H4_RIGIDITY` (route dead; obligation remains open).** [PR #288 referee decision](https://github.com/dovvnloading/loops-research-archive/pull/288#issuecomment-7248249900) rules out the literal period-halving rigidity route: for every quadratic center of `f_c(z)=z^2+c` of exact critical period `2m ≥ 6`, let `sigma` denote ordinary local Thurston pullback in the full marked moduli chart normalized at the critical point, critical value and infinity. The map `F(x) = (x_{2j}/x_2)_{0 ≤ j < m}` forgets the odd marks and renormalizes. No set-theoretic function `H` satisfies `F ∘ sigma^2 = H ∘ F` on an open neighborhood of the center marking.
+
+Evidence: [Lean certificate](./formalization/weighted/ThurstonEvenForgetting.lean) · [merged note](./contributions/h4_thurston_even_forgetting_20261128/NOTE.md) (`ThurstonEvenForgetting.actual_center_fixed`, `ThurstonEvenForgetting.rescaled_valid_eventually`, `ThurstonEvenForgetting.no_factor_on_open_marked_chart`). The original connected-relative-neighborhood rigidity demand, its dependency on `H3_COERCIVITY`, and every other route and ledger status remain unchanged.
+
 ### 4. Canonical research record
 
 [`research/mlc_unified/`](./research/mlc_unified/) is the primary working record behind the manuscripts and ledger. Its entry point is [`research/mlc_unified/README.md`](./research/mlc_unified/README.md). Major classes of material include:
