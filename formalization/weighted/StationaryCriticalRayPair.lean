@@ -70,7 +70,8 @@ theorem critical_value_ray_inverse (c : ℂ) (B : ℂ → ℂ) (u : ℂ)
   · rintro (hz | ⟨hzK, t, ht, he⟩)
     · left
       have hz2 : z^2 = 0 := by linear_combination hz
-      exact pow_eq_zero hz2
+      rw [pow_two] at hz2
+      exact (mul_eq_zero.mp hz2).elim id id
     · have hz : z ∉ quadraticFilled c :=
         fun h => hzK ((quadratic_filled_complete_invariant c z).2 h)
       have h := (radial_square_pair (B z) u).1
@@ -151,7 +152,8 @@ theorem critical_ray_pair_singleton_contact (c : ℂ) (R : Set ℂ)
     rw [hR] at hh
     have he : z^2+c = c := hh
     have hz2 : z^2 = 0 := by linear_combination he
-    exact mem_singleton_iff.mpr (pow_eq_zero hz2)
+    rw [pow_two] at hz2
+    exact mem_singleton_iff.mpr ((mul_eq_zero.mp hz2).elim id id)
   · intro hz
     have he : z = 0 := hz
     subst z
@@ -185,7 +187,7 @@ theorem landed_critical_ray_singleton_separator (c : ℂ) (γ : ℝ → ℂ) (a 
   let R := γ '' Ici 0
   have hRcl := landed_ray_closed γ hγ hproper
   have hRc : IsPreconnected R := isPreconnected_Ici.image γ hγ
-  have hc : c ∈ R := ⟨0,le_rfl,hland⟩
+  have hc : c ∈ R := ⟨0,mem_Ici.mpr le_rfl,hland⟩
   have hR : R ∩ quadraticFilled c = {c} := by
     ext z
     constructor
