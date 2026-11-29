@@ -714,48 +714,73 @@ theorem terminal_in_pulledInventory (L : CrossLengths c a) (hc : TipParameter c)
   obtain ⟨x,hx,he⟩ := hm.2
   exact ⟨x,K_subset_U c a (K_in_spine c a hc ha.1) hx,he⟩
 
-set_option maxHeartbeats 2000000 in
+private theorem component_image_bound {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y]
+    (W : Set X) (V : Set Y) (F : X→Y) (hF : Continuous F)
+    (hm : MapsTo F W V) (x : X) (hx : x∈W) :
+    MapsTo F (connectedComponentIn W x) (connectedComponentIn V (F x)) := by
+  have hC : IsPreconnected (F '' connectedComponentIn W x) :=
+    isPreconnected_connectedComponentIn.image _ hF.continuousOn
+  have hsub : F '' connectedComponentIn W x⊆V := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact hm (connectedComponentIn_subset W x hz)
+  have ha : F x∈F '' connectedComponentIn W x :=
+    ⟨x,mem_connectedComponentIn hx,rfl⟩
+  exact fun z hz => hC.subset_connectedComponentIn ha hsub ⟨z,hz,rfl⟩
+
+private theorem orbit_zero_re (c : ℝ) (n : ℕ) :
+    (orbit (c:ℂ) n 0).re=P c n := by
+  have h := complex_R c n 0
+  simpa only [Complex.ofReal_zero,Complex.ofReal_re,P] using congrArg Complex.re h
+
+private theorem pulled_image_in_S (L : CrossLengths c a) :
+    MapsTo (fun z : ℂ => (orbit (c:ℂ) 9 z).re) (pulledInventory L) (S c a) := by
+  intro z hz
+  obtain ⟨x,hx,he⟩ := hz.2
+  change (orbit (c:ℂ) 9 z).re∈S c a
+  have hh := congrArg Complex.re he
+  rw [Complex.ofReal_re] at hh
+  rw [←hh]
+  exact U_subset_S c a hx
+
+private theorem pulled_component_image_K (L : CrossLengths c a) (hc : TipParameter c)
+    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
+    MapsTo (fun z : ℂ => (orbit (c:ℂ) 9 z).re)
+      (connectedComponentIn (pulledInventory L) (0:ℂ)) (K c) := by
+  have h0K : (0:ℂ)∈planar (K c) := ⟨0,K_contains_zero c hc,by simp⟩
+  have h0W : (0:ℂ)∈pulledInventory L := terminal_in_pulledInventory L hc ha h0K
+  have hF : Continuous (fun z : ℂ => (orbit (c:ℂ) 9 z).re) :=
+    Complex.continuous_re.comp ((orbit_continuous 9).comp
+      (continuous_const.prodMk continuous_id))
+  have hm := component_image_bound (pulledInventory L) (S c a)
+    (fun z : ℂ => (orbit (c:ℂ) 9 z).re) hF (pulled_image_in_S L) 0 h0W
+  have ht : (orbit (c:ℂ) 9 0).re=P c 9 := orbit_zero_re c 9
+  have hleft : P c 9∈K c :=
+    ⟨le_rfl,by linarith [(source_critical_bounds c hc).2.2.2.2.1,k_pos hc]⟩
+  have hcomp : connectedComponentIn (S c a) ((orbit (c:ℂ) 9 0).re)=K c :=
+    (congrArg (connectedComponentIn (S c a)) ht).trans
+      (terminal_exact_component c a hc ha _ hleft)
+  rw [hcomp] at hm
+  exact hm
+
 theorem central_pulled_atom (L : CrossLengths c a) (hc : TipParameter c)
-    (ha : 3/32 < a ∧ a < 1/10 ∧ R c 3 a=a) :
+    (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
     connectedComponentIn (pulledInventory L) (0:ℂ)=planar (K c) := by
   have hK := terminal_in_pulledInventory L hc ha
   have h0 : (0:ℂ)∈planar (K c) := ⟨0,K_contains_zero c hc,by simp⟩
   have hconn : IsPreconnected (planar (K c)) :=
     isPreconnected_Icc.image _ Complex.continuous_ofReal.continuousOn
   apply Subset.antisymm _ (hconn.subset_connectedComponentIn h0 hK)
-  let B := connectedComponentIn (pulledInventory L) (0:ℂ)
-  let F : ℂ→ℝ := fun z => (orbit (c:ℂ) 9 z).re
-  have hF : Continuous F :=
-    Complex.continuous_re.comp ((orbit_continuous 9).comp
-      (continuous_const.prodMk continuous_id))
-  have him : F '' B⊆S c a := by
-    rintro _ ⟨z,hz,rfl⟩
-    have h := connectedComponentIn_subset (pulledInventory L) 0 hz
-    obtain ⟨x,hx,he⟩ := h.2
-    change (orbit (c:ℂ) 9 z).re∈S c a
-    rw [←he,Complex.ofReal_re]
-    exact U_subset_S c a hx
-  have hP : P c 9∈F '' B := by
-    refine ⟨0,mem_connectedComponentIn (hK h0),?_⟩
-    change (orbit (c:ℂ) 9 0).re=P c 9
-    rw [←Complex.ofReal_zero,complex_R,Complex.ofReal_re]
-    rfl
-  have hC : IsPreconnected (F '' B) :=
-    isPreconnected_connectedComponentIn.image _ hF.continuousOn
-  have hsub := hC.subset_connectedComponentIn hP him
-  have hleft : P c 9∈K c :=
-    ⟨le_rfl,by linarith [(source_critical_bounds c hc).2.2.2.2.1,k_pos hc]⟩
-  rw [terminal_exact_component c a hc ha _ hleft] at hsub
   intro z hz
-  have h := connectedComponentIn_subset (pulledInventory L) 0 hz
-  have hreal : orbit (c:ℂ) 9 z∈planar (K c) := by
-    obtain ⟨x,hx,he⟩ := h.2
-    have hmem : F z∈K c := hsub ⟨z,hz,rfl⟩
-    change (orbit (c:ℂ) 9 z).re∈K c at hmem
-    rw [←he,Complex.ofReal_re] at hmem
-    exact ⟨x,hmem,he⟩
-  rw [←cross_preimage_terminal L hc]
-  exact ⟨h.1,hreal⟩
+  have hzW : z∈pulledInventory L := connectedComponentIn_subset _ _ hz
+  have hmem : (orbit (c:ℂ) 9 z).re∈K c := pulled_component_image_K L hc ha hz
+  obtain ⟨x,hx,he⟩ := hzW.2
+  have hre : x=(orbit (c:ℂ) 9 z).re := by
+    simpa only [Complex.ofReal_re] using congrArg Complex.re he
+  have hxK : x∈K c := hre.symm ▸ hmem
+  have hp : z∈cross L ∩ orbit (c:ℂ) 9 ⁻¹' planar (K c) :=
+    ⟨hzW.1,⟨x,hxK,he⟩⟩
+  exact (cross_preimage_terminal L hc) ▸ hp
 
 theorem actual_central_pulled_atom :
     connectedComponentIn (pulledInventory actualLengths) (0:ℂ)=planar (K tip) :=
@@ -922,8 +947,8 @@ theorem endpoint_sectors_injective (L : CrossLengths c a) (hc : TipParameter c)
     Injective (fun g : Bool×Bool =>
       connectedComponentIn (box L \ cross L) (endpointGerm c g t)) := by
   intro g h he
-  change connectedComponentIn (box L \\ cross L) (endpointGerm c g t) =
-    connectedComponentIn (box L \\ cross L) (endpointGerm c h t) at he
+  change connectedComponentIn (box L \ cross L) (endpointGerm c g t) =
+    connectedComponentIn (box L \ cross L) (endpointGerm c h t) at he
   rw [quadrant_exact_component L g _ (endpoint_germ_sector L hc g t ht hs),
     quadrant_exact_component L h _ (endpoint_germ_sector L hc h t ht hs)] at he
   by_contra hn
@@ -1123,7 +1148,7 @@ theorem regularRegion_open (c : ℝ) : IsOpen (regularRegion c) := by
           ((isOpen_lt continuous_const (stageRe_continuous c 5)).inter
             ((isOpen_lt (stageRe_continuous c 6) continuous_const).inter
               ((isOpen_lt (stageRe_continuous c 7) continuous_const).inter
-                (isOpen_lt continuous_const (stageRe_continuous c 8)))))))
+                (isOpen_lt continuous_const (stageRe_continuous c 8))))))))
 
 theorem cross_in_regularRegion (L : CrossLengths c a) (hc : TipParameter c) :
     cross L⊆regularRegion c := by
@@ -1256,8 +1281,8 @@ theorem eight_lifted_germs_injective (L : CrossLengths c a) (hc : TipParameter c
     have h := lt_min (by linarith [L.r_lo] : 0 < L.r)
       (by linarith [L.s_lo] : 0 < L.s)
     linarith
-  have hr : t < L.r := by dsimp [t]; linarith [min_le_left L.r L.s]
-  have hs : t < L.s := by dsimp [t]; linarith [min_le_right L.r L.s]
+  have hr : t < L.r := by dsimp [t]; linarith [min_le_left L.r L.s,L.r_lo]
+  have hs : t < L.s := by dsimp [t]; linarith [min_le_right L.r L.s,L.s_lo]
   have H (u : Bool×(Bool×Bool)) : liftedGerm c u t∈quadrant L u.2 := by
     rcases u with ⟨b,u⟩
     cases b
@@ -1292,7 +1317,7 @@ theorem actual_eight_intrinsic_germs :
 /-! ## Enlarging a connected terminal fiber cannot increase cut capacity -/
 
 def radialPoint (i : Fin 4) (t : ℝ) : ℂ :=
-  ![(-t:ℂ),axis t,(t:ℂ),axis (-t)] i
+  ![((-t:ℝ):ℂ),axis t,(t:ℂ),axis (-t)] i
 def radialCoord (i : Fin 4) (z : ℂ) : ℝ :=
   ![-z.re,z.im,z.re,-z.im] i
 def radialCap (L : CrossLengths c a) (i : Fin 4) : ℝ :=
@@ -1413,7 +1438,8 @@ theorem connected_fiber_radial_bound
     rintro ⟨w,hw,he⟩
     have hpos : 0 < radialCoord i w.val := by
       change radialCoord i w.val=t at he
-      rwa [he]
+      rw [he]
+      exact ht.1
     have hww : radialPoint i t=w.val := by
       change radialCoord i w.val=t at he
       rw [←he]
@@ -1453,6 +1479,33 @@ theorem actual_connected_fiber_eight_flag_no_go
   have hne' : e i≠e j := fun he => hne (Fin.ext (congrArg (fun k : Fin 8 => k.val) he))
   exact h (e i) (e j) hne' hm
 
+
+
+/-- The cross is forced by the four actual endpoint lifts in the
+prescribed ninth preimage, even if the carrier is not stipulated to
+be maximal. No other connected enlargement inside that inverse
+set can change the central carrier. -/
+theorem forced_cross_of_endpoints (A : Set ℂ) (hA : IsPreconnected A)
+    (h0 : (0:ℂ)∈A) (hsub : A⊆preimage tip aTip 9)
+    (hends : ∀ i : Fin 4, radialPoint i (radialCap actualLengths i)∈A) :
+    A=cross actualLengths := by
+  have hAC : A⊆cross actualLengths :=
+    actual_ninth_cross ▸ (hA.subset_connectedComponentIn h0 hsub)
+  apply Subset.antisymm hAC
+  intro z hz
+  by_cases he : z=0
+  · exact he.symm ▸ h0
+  obtain ⟨i,t,ht,heq⟩ := radial_cover_nonzero actualLengths z hz he
+  have hc : IsPreconnected (radialCoord i '' A) :=
+    hA.image _ (radialCoord_continuous i).continuousOn
+  have ha : (0:ℝ)∈radialCoord i '' A := ⟨0,h0,radial_coord_zero i⟩
+  have hb : radialCap actualLengths i∈radialCoord i '' A :=
+    ⟨radialPoint i _,hends i,radial_coord_point i _⟩
+  obtain ⟨w,hw,hew⟩ := hc.Icc_subset ha hb ⟨ht.1.le,ht.2⟩
+  have hpos : 0 < radialCoord i w := hew.symm ▸ ht.1
+  have huni := radial_point_unique actualLengths i w (hAC hw) hpos
+  rw [hew,heq] at huni
+  exact huni.symm ▸ hw
 
 end
 end LoopsTipNinePhaseCross

@@ -6334,7 +6334,8 @@
         "radial_point_unique",
         "radial_cover_nonzero",
         "connected_fiber_radial_bound",
-        "actual_connected_fiber_eight_flag_no_go"
+        "actual_connected_fiber_eight_flag_no_go",
+        "forced_cross_of_endpoints"
       ]
     },
     "obligations": [
