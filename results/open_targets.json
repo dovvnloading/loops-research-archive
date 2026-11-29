@@ -3,8 +3,8 @@
   "generated_by": "python code/contribute.py targets",
   "note": "Derived from ledger.json. Ready means every prerequisite is proved or imported. Downstream counts obligations that depend on the row through deps or hypotheses.",
   "counts": {
-    "open": 115,
-    "ready": 20
+    "open": 116,
+    "ready": 21
   },
   "ready": [
     {
@@ -21,9 +21,21 @@
       "evidence_path": "research/mlc_unified/kkl_stationary_n2_selected_predecessor_endpoint.md"
     },
     {
-      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
-      "downstream": 53,
-      "statement": "Prove conditional proof-used compatibility through H=b+2: every independently supplied depth-n proper restriction whose deep endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^n and carries its actual-component address w_n. This is a universal compatibility assertion only; it does not construct the restriction, its endpoint occurrence, or its host. Those existential clauses remain in the incoming-window anchor, so no occurrence is assumed circularly.",
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "downstream": 54,
+      "statement": "In the original native stationary Kahn/KKL setting let H=b+2, L_0^0,...,L_0^H be the canonical Q_0-selected chain and w_n=(L_0^1,...,L_0^n) its actual-component addresses. For an independently supplied depth-n proper restriction with the declared central small-Julia parent itinerary, let J_k be the physical cluster footprint at its specified deep inner ideal endpoint under the actual mixed covering/immersion projection M_k, 0<=k<=n, M_0=I_n and M_n=P_n. Write D for the physical critical limb, a=alpha_F for the fixed cutpoint, T for the native Hubbard carrier and Q_0 for the actual central small-Julia continuum. For every 1<=n<H, prove that for every such restriction with a in J_n, or J_k intersect D empty for some 0<=k<=n, or (T intersect D disconnected and J_n intersect Q_0 empty), the entire deep footprint is contained in the canonical Q_0-selected component L_0^n and the restriction carries the actual-component address w_n, with each entry equal to the whole canonical connected component at the corresponding positive depth.",
+      "prerequisites": [
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
+        "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
+      ],
+      "open_prerequisites": [],
+      "evidence": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#exact-case-decomposition",
+      "evidence_path": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md"
+    },
+    {
+      "id": "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
+      "downstream": 54,
+      "statement": "In the original native stationary Kahn/KKL setting, let H=b+2 and L_0^0,...,L_0^H be the canonical Q_0-selected chain. At n=H, prove that every independently supplied depth-H proper restriction whose specified deep inner ideal endpoint follows the declared central small-Julia parent itinerary lands in the canonical Q_0-selected component L_0^H and carries its actual-component address w_H=(L_0^1,...,L_0^H), with equality of the ordered actual connected subsets.",
       "prerequisites": [
         "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
         "KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN"
@@ -284,12 +296,14 @@
       "prerequisites": [
         "KKL_STATIONARY_MAXIMAL_ONE_SIDED_WINDOW_REDUCTION",
         "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
-        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
         "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE",
         "KKL_STATIONARY_LINE1598_TREE_DISJOINTNESS_REDUCTION"
       ],
       "open_prerequisites": [
-        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
         "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE"
       ],
       "evidence": "kkl_stationary_n2_incoming_window_anchor.md#7-exact-anchor-and-failure-records",
@@ -2004,10 +2018,12 @@
         "KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN",
         "KKL_STATIONARY_SELECTED_ALPHA_PREDECESSOR_CHAIN",
         "KKL_STATIONARY_SELECTED_ENDPOINT_CYCLE_AVOIDANCE",
-        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
       ],
       "open_prerequisites": [
-        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
       ],
       "evidence": "kkl_stationary_n2_selected_predecessor_endpoint.md#7-minimal-gate-sufficient-certificate-and-endpoint-coherence",
       "evidence_path": "research/mlc_unified/kkl_stationary_n2_selected_predecessor_endpoint.md"
