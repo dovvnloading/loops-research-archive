@@ -32,6 +32,97 @@ circle is also allowed at length M, and is not a punctured circle. -/
 def NativeMarking.LengthK (c : NativeMarking X M) (k : ℕ) (I : Set X) : Prop :=
   (∃ s : Fin M, I = c.run s k) ∨ (k = M ∧ I = Set.univ)
 
+/-- The actual open marking atom, excluding its marked endpoints. -/
+def NativeMarking.atom (c : NativeMarking X M) (i : Fin M) : Set X :=
+  {x | c.label x = i ∧ c.endpoint x = false}
+
+/-- KKL A.1's length: count the actual open marking atoms contained in I. -/
+noncomputable def NativeMarking.sourceLength (c : NativeMarking X M) (I : Set X) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun i => c.atom i ⊆ I)).card
+
+theorem atom_subset_run_iff (c : NativeMarking X M) (s i : Fin M) (k : ℕ) :
+    c.atom i ⊆ c.run s k ↔
+      (s.val ≤ i.val ∧ i.val < s.val+k) ∨ i.val+M < s.val+k := by
+  constructor
+  · intro h
+    obtain ⟨x,hx,ha⟩ := c.atom_exists i
+    have hx' : x ∈ c.run s k := h (show x ∈ c.atom i from ⟨hx,ha⟩)
+    have hs := hx'.1
+    simpa only [hx] using hs
+  · intro h x hx
+    have hl : c.label x = i := hx.1
+    have he : c.endpoint x = false := hx.2
+    exact ⟨by simpa only [hl] using h, Or.inl he⟩
+
+/-- Exactly k distinct actual marking atoms occur in a proper cyclic
+run of length k, including a run whose two extremities coincide. -/
+theorem run_source_length (c : NativeMarking X M) (s : Fin M)
+    {k : ℕ} (hkM : k ≤ M) :
+    c.sourceLength (c.run s k) = k := by
+  classical
+  have hsM := s.isLt
+  let f (j : Fin k) : Fin M :=
+    ⟨if s.val+j.val < M then s.val+j.val else s.val+j.val-M, by
+      have hj := j.isLt
+      split <;> omega⟩
+  have hf : Function.Injective f := by
+    intro j l he
+    have hj := j.isLt
+    have hl := l.isLt
+    have h := congrArg Fin.val he
+    change (if s.val+j.val < M then s.val+j.val else s.val+j.val-M) =
+      (if s.val+l.val < M then s.val+l.val else s.val+l.val-M) at h
+    apply Fin.ext
+    by_cases h₁ : s.val+j.val < M <;> by_cases h₂ : s.val+l.val < M <;>
+      simp only [h₁,h₂,if_true,if_false] at h <;> omega
+  have himage : (Finset.univ : Finset (Fin k)).image f =
+      Finset.univ.filter (fun i => c.atom i ⊆ c.run s k) := by
+    ext i
+    simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_filter,
+      atom_subset_run_iff]
+    constructor
+    · rintro ⟨j,rfl⟩
+      have hj := j.isLt
+      change (s.val ≤ (if s.val+j.val < M then s.val+j.val else s.val+j.val-M) ∧
+        (if s.val+j.val < M then s.val+j.val else s.val+j.val-M) < s.val+k) ∨
+        (if s.val+j.val < M then s.val+j.val else s.val+j.val-M)+M < s.val+k
+      by_cases h : s.val+j.val < M <;> simp only [h,if_true,if_false] <;> omega
+    · intro hi
+      have hiM := i.isLt
+      rcases hi with ⟨h₁,h₂⟩ | h
+      · let j : Fin k := ⟨i.val-s.val, by omega⟩
+        refine ⟨j, Fin.ext ?_⟩
+        change (if s.val+(i.val-s.val) < M then s.val+(i.val-s.val)
+          else s.val+(i.val-s.val)-M) = i.val
+        split <;> omega
+      · let j : Fin k := ⟨i.val+M-s.val, by omega⟩
+        refine ⟨j, Fin.ext ?_⟩
+        change (if s.val+(i.val+M-s.val) < M then s.val+(i.val+M-s.val)
+          else s.val+(i.val+M-s.val)-M) = i.val
+        split <;> omega
+  unfold NativeMarking.sourceLength
+  rw [← himage, Finset.card_image_of_injective _ hf]
+  simp
+
+theorem lengthK_has_source_length (c : NativeMarking X M) {k : ℕ}
+    (hkM : k ≤ M) {I : Set X} (hi : c.LengthK k I) :
+    c.sourceLength I = k := by
+  classical
+  rcases hi with ⟨s,rfl⟩ | ⟨h,rfl⟩
+  · exact run_source_length c s hkM
+  · simp [NativeMarking.sourceLength, h]
+
+/-- Lemma 4.8's elementary graph-count step on the actual limb hull.
+v1 counts the distinguished vertices including alpha, v2 the other
+branch vertices, e the edges. The degree sum bounds v1+3*v2 by 2*e.
+The actual side census is (4.10). -/
+theorem limb_bound_from_tree_counts (b v1 v2 e r : ℕ)
+    (hv : v1 ≤ b+1) (htree : e+1 = v1+v2)
+    (hdeg : v1+3*v2 ≤ 2*e) (hside : r ≤ 2*(e+v1-1)) :
+    r ≤ 6*b := by
+  omega
+
 def goodStarts (M r k : ℕ) : Finset (Fin M) :=
   Finset.univ.filter (fun s => s.val < r ∨ M < s.val + k)
 
@@ -227,10 +318,10 @@ theorem count_step (c : NativeMarking X M) (hM : 0 < M)
   unfold CountStep
   rw [critical_count_exact c hM hr hrM hk]
   by_cases h : k = M
-  · simp only [h, if_true]
+  · rw [if_pos h, h]
     have hmin : min M (r+M-1) ≤ M := min_le_left _ _
     omega
-  · simp only [h, if_false, Nat.add_zero]
+  · rw [if_neg h, Nat.add_zero]
     have hmin : min M (r+k-1) ≤ r+k-1 := min_le_right _ _
     omega
 

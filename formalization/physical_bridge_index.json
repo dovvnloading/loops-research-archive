@@ -6138,6 +6138,10 @@
     "guide": "contributions/kkl_bounded_visits_20261129/NOTE.md#kkl-bounded-visits-20261129",
     "theorems": {
       "formalization/weighted/KKLBoundedVisits.lean": [
+        "atom_subset_run_iff",
+        "run_source_length",
+        "lengthK_has_source_length",
+        "limb_bound_from_tree_counts",
         "meets_iff_start",
         "run_start_injective",
         "run_ne_full",
