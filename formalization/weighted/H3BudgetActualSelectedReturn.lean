@@ -126,7 +126,9 @@ theorem budget_realizes_selected_component (R : SelectedReturn)
       refine ⟨by rw [← he]; exact hgm hw',?_⟩
       rw [hmap]
       change p (z^d) ∈ openDisk
-      rw [← he,hgr hw']
+      rw [← he]
+      change perturbIter b n (g w) ∈ openDisk
+      rw [hgr hw']
       exact hw
     · rintro ⟨hz,hw⟩
       refine ⟨R.map z,hw,?_⟩

@@ -85,8 +85,9 @@ theorem rightRoot_square (w : ℂ) : (rightRoot w)^2 = w := by
 
 theorem rightRoot_close (w : ℂ) : ‖rightRoot w-1‖ ≤ ‖w-1‖ := by
   have h := nearRoot_linear_bound 0 0 1 w 1 (by norm_num)
-  simpa only [rightRoot,norm_sub_rev (rightRoot w) 1,norm_sub_rev w 1,
-    norm_one,mul_one,sub_self,norm_zero,add_zero] using h
+  change ‖nearRoot 0 w 1-1‖ ≤ ‖w-1‖
+  rw [norm_sub_rev (nearRoot 0 w 1) 1,norm_sub_rev w 1]
+  simpa only [norm_one,mul_one,sub_self,norm_zero,add_zero] using h
 
 /-- Sector control includes the boundary point zero, where the two
 quadratic roots meet. -/
