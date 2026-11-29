@@ -6260,7 +6260,11 @@
         "budget_scale",
         "perturb_scale",
         "bounded_budget_actual_subdisk",
-        "actual_positive_regular_subdisk"
+        "actual_positive_regular_subdisk",
+        "selected_component_scale",
+        "scaled_ray_selected_budget",
+        "actual_scaled_ray_budget",
+        "collared_ray_return_chart"
       ],
       "formalization/weighted/H3PositiveReturnRadii.lean": [
         "smaller_positive_root",

@@ -382,5 +382,139 @@ theorem actual_positive_regular_subdisk (R : SelectedReturn)
   rw [he,hsource]
   exact bounded_budget_actual_subdisk b R.depth hb
 
+/-- Exact transport of the selected component under a nonzero complex
+dilation. No change of connected branch is allowed. -/
+theorem selected_component_scale (b : ℕ → ℂ) (n : ℕ) (q : ℂ) (hq : q ≠ 0) :
+    (fun z : ℂ => q*z) '' selectedComponent (fun i => q*b i) n =
+      connectedComponentIn
+        (perturbIter b n ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0 := by
+  let d : ℕ → ℂ := fun i => q*b i
+  let U := selectedComponent d n
+  let V := connectedComponentIn (perturbIter b n ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0
+  have hqn : 0 < ‖q‖ := norm_pos_iff.mpr hq
+  have hu0 : (0:ℂ) ∈ U := by
+    apply mem_connectedComponentIn
+    change perturbIter d n 0 ∈ openDisk
+    rw [perturb_zero]
+    simp [openDisk]
+  have hv0 : (0:ℂ) ∈ V := by
+    apply mem_connectedComponentIn
+    change perturbIter b n 0 ∈ Metric.ball (0:ℂ) ‖q‖
+    rw [perturb_zero]
+    exact Metric.mem_ball_self hqn
+  have hmul : (fun z : ℂ => q*z) '' U ⊆ V := by
+    have hc : IsPreconnected ((fun z : ℂ => q*z) '' U) :=
+      isPreconnected_connectedComponentIn.image _ (continuous_const.mul continuous_id).continuousOn
+    apply hc.subset_connectedComponentIn
+    · exact ⟨0,hu0,by simp⟩
+    · rintro _ ⟨z,hz,rfl⟩
+      have hz' : ‖perturbIter d n z‖ < 1 := by
+        have h := connectedComponentIn_subset _ _ hz
+        change perturbIter d n z ∈ openDisk at h
+        simpa only [openDisk,Metric.mem_ball,dist_zero_right] using h
+      change perturbIter b n (q*z) ∈ Metric.ball (0:ℂ) ‖q‖
+      rw [Metric.mem_ball,dist_zero_right,perturb_scale,norm_mul]
+      exact (mul_lt_mul_of_pos_left hz' hqn).trans_eq (mul_one _)
+  have hdiv : (fun z : ℂ => z/q) '' V ⊆ U := by
+    have hc : IsPreconnected ((fun z : ℂ => z/q) '' V) :=
+      isPreconnected_connectedComponentIn.image _ (continuous_id.div_const q).continuousOn
+    apply hc.subset_connectedComponentIn
+    · exact ⟨0,hv0,by simp⟩
+    · rintro _ ⟨z,hz,rfl⟩
+      have hz' : ‖perturbIter b n z‖ < ‖q‖ := by
+        have h := connectedComponentIn_subset _ _ hz
+        change perturbIter b n z ∈ Metric.ball (0:ℂ) ‖q‖ at h
+        simpa only [Metric.mem_ball,dist_zero_right] using h
+      have he : perturbIter b n z = q*perturbIter d n (z/q) := by
+        have h := perturb_scale b q (z/q) n
+        rw [show q*(z/q)=z by field_simp [hq] <;> ring] at h
+        exact h
+      rw [he,norm_mul] at hz'
+      change perturbIter d n (z/q) ∈ openDisk
+      rw [openDisk,Metric.mem_ball,dist_zero_right]
+      apply (mul_lt_mul_left₀ hqn).mp
+      simpa only [mul_one] using hz'
+  apply Subset.antisymm hmul
+  intro z hz
+  exact ⟨z/q,hdiv ⟨z,hz,rfl⟩,by field_simp [hq] <;> ring⟩
+
+/-- The real reciprocal telescope extends to any common complex ray.
+An enlarged concentric target improves the original coefficient budget
+by exactly the dilation factor. -/
+theorem scaled_ray_selected_budget (b : ℕ → ℂ) (n : ℕ) (q : ℂ)
+    (hq : q ≠ 0) (hphase : ∀ i < n, (q*b i).im = 0 ∧ 0 ≤ (q*b i).re)
+    (hi : InjOn (perturbIter b n)
+      (connectedComponentIn (perturbIter b n ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0)) :
+    ‖q‖*budget b n ≤ 1 := by
+  let d : ℕ → ℂ := fun i => q*b i
+  let a : ℕ → ℝ := fun i => (d i).re
+  have he (i : ℕ) (hi' : i < n) : d i = (a i:ℂ) := by
+    apply Complex.ext
+    · simp [a]
+    · simpa [d,a] using (hphase i hi').1
+  have hmap : perturbIter d n = perturbIter (fun i => (a i:ℂ)) n :=
+    perturb_prefix_congr _ _ _ he
+  have hinj : InjOn (perturbIter d n) (selectedComponent d n) := by
+    intro x hx y hy hxy
+    have hC := selected_component_scale b n q hq
+    have hx' : q*x ∈ connectedComponentIn
+        (perturbIter b n ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0 :=
+      hC ▸ (show q*x ∈ (fun z : ℂ => q*z) '' selectedComponent d n from ⟨x,hx,rfl⟩)
+    have hy' : q*y ∈ connectedComponentIn
+        (perturbIter b n ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0 :=
+      hC ▸ (show q*y ∈ (fun z : ℂ => q*z) '' selectedComponent d n from ⟨y,hy,rfl⟩)
+    have h := hi hx' hy' (by rw [perturb_scale,perturb_scale]; exact congrArg (fun z : ℂ => q*z) hxy)
+    exact mul_left_cancel₀ hq h
+  have hinj' : InjOn (perturbIter (fun i => (a i:ℂ)) n)
+      (selectedComponent (fun i => (a i:ℂ)) n) := by
+    simpa only [selectedComponent,hmap] using hinj
+  have hb := positive_selected_budget a n (fun i hi' => (hphase i hi').2) hinj'
+  rw [← budget_prefix_congr d (fun i => (a i:ℂ)) n he] at hb
+  simpa only [d,budget_scale] using hb
+
+/-- Apply the scaled-ray telescope to the exact quadratic iterate in
+its original derivative normalization. -/
+theorem actual_scaled_ray_budget (R : SelectedReturn) (q : ℂ)
+    (hq : q ≠ 0) (ha : R.sourceScale ≠ 0)
+    (hx : ∀ i < R.depth, returnOrbit R.c R.origin i ≠ 0)
+    (hscale : R.targetScale = orbitScale R.c R.origin R.sourceScale R.depth)
+    (hphase : ∀ i < R.depth,
+      (q*orbitCoefficient R.c R.origin R.sourceScale i).im = 0 ∧
+      0 ≤ (q*orbitCoefficient R.c R.origin R.sourceScale i).re)
+    (hi : InjOn R.map (connectedComponentIn
+      (R.map ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0)) :
+    ‖q‖*budget (orbitCoefficient R.c R.origin R.sourceScale) R.depth ≤ 1 := by
+  have hm : R.map = perturbIter (orbitCoefficient R.c R.origin R.sourceScale) R.depth := by
+    funext z
+    unfold SelectedReturn.map
+    rw [orbit_normalization_exact _ _ _ _ _ hx,hscale]
+    field_simp [orbitScale_ne_zero _ _ _ ha _ hx] <;> ring
+  rw [hm] at hi
+  exact scaled_ray_selected_budget _ _ q hq hphase hi
+
+/-- Local actual return class with a common coefficient ray and a
+univalent concentric target collar. This class is defined on the actual
+quadratic restriction; it is not a type of full UPTCR checkpoints. -/
+def CollaredRayReturn (R : SelectedReturn) : Prop :=
+  0 < R.depth ∧ R.degree = 1 ∧ R.sourceScale ≠ 0 ∧
+  (∀ i < R.depth, returnOrbit R.c R.origin i ≠ 0) ∧
+  R.targetScale = orbitScale R.c R.origin R.sourceScale R.depth ∧
+  R.source = connectedComponentIn (R.map ⁻¹' openDisk) 0 ∧
+  ∃ q : ℂ, ‖q‖ = 100 ∧
+    (∀ i < R.depth, (q*orbitCoefficient R.c R.origin R.sourceScale i).im = 0 ∧
+      0 ≤ (q*orbitCoefficient R.c R.origin R.sourceScale i).re) ∧
+    InjOn R.map (connectedComponentIn (R.map ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0)
+
+/-- Full closed-disk estimates, not merely an interior inverse disk.
+The smaller numerical budget follows from the collar and ray hypothesis;
+the physical source, target and affine scales are retained. -/
+theorem collared_ray_return_chart (R : SelectedReturn) (h : CollaredRayReturn R) :
+    ∃ f : DiskFunction, R.realizes f ∧ f ∈ diskBounds 2 (1/2) := by
+  rcases h with ⟨hn,hd,ha,hx,hscale,hs,q,hq,hphase,hi⟩
+  have hq0 : q ≠ 0 := norm_pos_iff.mp (by rw [hq]; norm_num)
+  have hb := actual_scaled_ray_budget R q hq0 ha hx hscale hphase hi
+  rw [hq] at hb
+  exact regular_selected_budget R hn ha hd hx hscale (by linarith) hs
+
 end
 end H3PositiveReturnBudget
