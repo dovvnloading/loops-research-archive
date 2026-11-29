@@ -6194,6 +6194,12 @@
         "orbitScale_ne_zero",
         "orbit_normalization_exact",
         "critical_normalization_exact"
+      ],
+      "formalization/weighted/H3BudgetInverseDisk.lean": [
+        "perturb_injOn",
+        "perturb_deriv_ne_zero",
+        "perturb_image_contains_disk",
+        "budget_inverse_disk"
       ]
     },
     "obligations": [
