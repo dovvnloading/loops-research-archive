@@ -134,19 +134,23 @@ abbrev HistoryQuotient {Y : Type*} (p : P.carrier → Y) :=
   Quotient (historySetoid P p)
 
 def projection {Y : Type*} (p : P.carrier → Y) :
-    P.carrier → HistoryQuotient P p := Quotient.mk'
+    P.carrier → HistoryQuotient P p := @Quotient.mk' _ (historySetoid P p)
 
 theorem projection_eq_iff {Y : Type*} (p : P.carrier → Y) (x y : P.carrier) :
     projection P p x = projection P p y ↔ y ∈ historyComponent P p x := by
   constructor
   · intro h
-    have he : historyComponent P p x = historyComponent P p y := Quotient.exact h
+    have he : historyComponent P p x = historyComponent P p y :=
+      @Quotient.exact _ (historySetoid P p) x y h
     exact (historyComponent_eq_iff P p x y).2 he.symm
   · intro h
-    exact Quotient.sound ((historyComponent_eq_iff P p x y).1 h).symm
+    exact @Quotient.sound _ (historySetoid P p) x y
+      ((historyComponent_eq_iff P p x y).1 h).symm
 
 theorem projection_continuous {Y : Type*} (p : P.carrier → Y) :
-    Continuous (projection P p) := continuous_quotient_mk'
+    Continuous (projection P p) := by
+  change Continuous (@Quotient.mk' _ (historySetoid P p))
+  exact continuous_quotient_mk'
 
 theorem projection_surjective {Y : Type*} (p : P.carrier → Y) :
     Surjective (projection P p) := by
@@ -306,7 +310,7 @@ theorem history_fixed_homeomorph {T : Type*} [TopologicalSpace T] [T2Space T]
   classical
   let f : HistoryQuotient P p → T := Quotient.lift p (by
     intro x y h
-    exact projection_refines P p x y (Quotient.sound h))
+    exact projection_refines P p x y (@Quotient.sound _ (historySetoid P p) x y h))
   have hf : Continuous f := hp.quotient_lift _
   have hbij : Bijective f := by
     constructor
@@ -380,7 +384,7 @@ theorem extraction_iff_history_realization {T : Type*} [TopologicalSpace T] [T2S
       have he : π ⁻¹' {e s} = projection P p ⁻¹' {s} := by
         ext x
         change e (projection P p x) = e s ↔ projection P p x = s
-        exact ⟨e.injective,congrArg e⟩
+        exact ⟨fun h => e.injective h,fun h => congrArg e h⟩
       rw [he]
       exact projection_connected_fibers P p s
     have hp : Continuous π := e.continuous.comp (projection_continuous P p)
