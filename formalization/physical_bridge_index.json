@@ -6145,7 +6145,9 @@
         "sixth_return_domain_excludes_terminal",
         "no_complete_six_step_root_transition",
         "no_complete_G_clock_six_window",
-        "for",
+        "noncentral_G_phases_outside",
+        "complete_native_G_cycle_not_on_spine",
+        "complete_terminal_domain_not_two_branch_list",
         "actual_tip_return_clock_witness"
       ]
     },

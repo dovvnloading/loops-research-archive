@@ -87,12 +87,12 @@ theorem scaled_square (g : Int) (hg : 0 < g) (b : Bounds) (x : ℝ)
   change ((L/g : Int) : ℝ) ≤ x^2 * (g : ℝ) ∧
     x^2 * (g : ℝ) ≤ ((-((-U)/g) : Int) : ℝ)
   constructor
-  · apply (mul_le_mul_right₀ hgR).mp
+  · apply le_of_mul_le_mul_right _ hgR
     calc
       ((L/g : Int) : ℝ) * (g : ℝ) ≤ (L : ℝ) := hd
       _ ≤ v^2 := hL
       _ = x^2 * (g : ℝ) * (g : ℝ) := by dsimp [v]; ring
-  · apply (mul_le_mul_right₀ hgR).mp
+  · apply le_of_mul_le_mul_right _ hgR
     calc
       x^2 * (g : ℝ) * (g : ℝ) = v^2 := by dsimp [v]; ring
       _ ≤ (U : ℝ) := hU
@@ -261,15 +261,16 @@ theorem outside10_real (B : Bounds) (x : ℝ) (hx : Scaled grid B x)
   rcases h with h | h
   · left
     have hi : 10 * (B.hi : ℝ) < -(grid : ℝ) := by exact_mod_cast h
-    apply (mul_lt_mul_right₀ hg).mp
+    apply (mul_lt_mul_iff_right₀ hg).mp
     linarith [hx.2]
   · right
     have hl : (grid : ℝ) < 10 * (B.lo : ℝ) := by exact_mod_cast h
-    apply (mul_lt_mul_right₀ hg).mp
+    apply (mul_lt_mul_iff_right₀ hg).mp
     linarith [hx.1]
 
 theorem first_eight_integer_outside (j : Fin 8) :
     Outside10 (criticalBox (j.val+1)) := by
+  unfold Outside10
   revert j
   decide +kernel
 
@@ -298,11 +299,11 @@ theorem terminal_endpoint_bounds (c : ℝ) (hc : c ∈ Icc tipLeft tipRight) :
   have hb18 := critical_bounds c hc 18
   have hg := grid_real_positive
   refine ⟨?_,?_,?_,?_⟩
-  · apply (mul_lt_mul_right₀ hg).mp
+  · apply (mul_lt_mul_iff_right₀ hg).mp
     linarith [hb9.1]
   · exact neg_of_mul_neg_left (hb9.2.trans_lt h₂) hg.le
   · exact pos_of_mul_pos_left (h₃.trans_le hb18.1) hg.le
-  · apply (mul_lt_mul_right₀ hg).mp
+  · apply (mul_lt_mul_iff_right₀ hg).mp
     linarith [hb18.2]
 
 /-- The physical endpoint relation yields an actual periodic orbit
@@ -334,6 +335,7 @@ theorem dividing_integer_bounds :
     10*(pointAfterAt grid 3 tipBracket aUpperBox).hi < grid := by
   decide +kernel
 
+set_option maxHeartbeats 1200000 in
 theorem dividing_fixed_point_exists (c : ℝ) (hc : c ∈ Icc tipLeft tipRight) :
     ∃ a : ℝ, 3/32 < a ∧ a < 1/10 ∧ realOrbit c 3 a = a := by
   have hl := scaled_iteration grid grid_positive 3 tipBracket aLowerBox c _
@@ -345,10 +347,10 @@ theorem dividing_fixed_point_exists (c : ℝ) (hc : c ∈ Icc tipLeft tipRight) 
   have hri : 10*((pointAfterAt grid 3 tipBracket aUpperBox).hi : ℝ) < (grid : ℝ) := by
     exact_mod_cast dividing_integer_bounds.2
   have hlo : (3/32:ℝ) < realOrbit c 3 (3/32) := by
-    apply (mul_lt_mul_right₀ grid_real_positive).mp
+    apply (mul_lt_mul_iff_right₀ grid_real_positive).mp
     linarith [hl.1]
   have hhi : realOrbit c 3 (1/10) < (1/10:ℝ) := by
-    apply (mul_lt_mul_right₀ grid_real_positive).mp
+    apply (mul_lt_mul_iff_right₀ grid_real_positive).mp
     linarith [hr.2]
   let F : ℝ → ℝ := fun x => x - realOrbit c 3 x
   have hC : Continuous (fun x : ℝ => realOrbit c 3 x) :=
@@ -405,7 +407,7 @@ theorem first_critical_spine_return_nine (c a : ℝ) (hc : c ∈ Icc tipLeft tip
     exact ⟨by linarith [hterm.1],by linarith [hterm.2.1]⟩
   · intro n hn h9 hmem
     have he : orbit (c : ℂ) n 0 = (P c n : ℂ) := by
-      simpa only [Complex.ofReal_zero] using complexOrbit_real c n 0
+      simpa only [Complex.ofReal_zero, P] using complexOrbit_real c n 0
     rw [he,real_mem_spine] at hmem
     rcases first_eight_real_outside c hc n hn h9 with h | h
     · linarith [hmem.1]
@@ -435,6 +437,7 @@ theorem terminal_box_scaled (x : ℝ) (hx : x ∈ Icc (-(1:ℝ)/32) (1/32)) :
 
 theorem terminal_image_integer_outside (j : Fin 8) :
     Outside10 (terminalImageBox (j.val+1)) := by
+  unfold Outside10
   revert j
   decide +kernel
 
@@ -491,6 +494,54 @@ theorem no_complete_G_clock_six_window (c a : ℝ)
     (h3 : orbit (c : ℂ) 3 0 ∈ used) : False :=
   (first_critical_spine_return_nine c a hc ha hb).2 3 (by decide) (by decide) (hs h3)
 
+/-- The actual native period-three cycle for G=f^3 at the second
+source scale, as given in the accepted terminal-nest proof. -/
+def Gcycle (c : ℝ) : Set ℂ :=
+  terminal c ∪ (orbit (c : ℂ) 3 '' terminal c ∪ orbit (c : ℂ) 6 '' terminal c)
+
+/-- Neither of the other two actual native G-phase packets meets I. -/
+theorem noncentral_G_phases_outside (c a : ℝ)
+    (hc : c ∈ Icc tipLeft tipRight) (hb : a < 1/10) :
+    Disjoint (orbit (c : ℂ) 3 '' terminal c) (spine a) ∧
+      Disjoint (orbit (c : ℂ) 6 '' terminal c) (spine a) :=
+  ⟨terminal_image_outside c a hc hb 3 (by decide) (by decide),
+    terminal_image_outside c a hc hb 6 (by decide) (by decide)⟩
+
+/-- Using the actual native terminal Hubbard-tree cycle as the
+positive case cannot meet the old requirement that the complete
+used support be contained in I. The complete cycle is an original
+source requirement, not a gate list chosen after contraction. -/
+theorem complete_native_G_cycle_not_on_spine (c a : ℝ)
+    (hc : c ∈ Icc tipLeft tipRight) (hb : a < 1/10) :
+    ¬ Gcycle c ⊆ spine a := by
+  intro h
+  have h0 := critical_zero_in_terminal c hc
+  have him : orbit (c : ℂ) 3 0 ∈ orbit (c : ℂ) 3 '' terminal c :=
+    ⟨0,h0,rfl⟩
+  exact Set.disjoint_left.mp (noncentral_G_phases_outside c a hc hb).1
+    him (h (show orbit (c : ℂ) 3 0 ∈ Gcycle c from Or.inr (Or.inl him)))
+
+/-- Project the exact arrow-list restriction in the former
+MatchesWindow test. The only two permitted domains return to I
+under f^6; the actual source's separate terminal domain cannot
+occur in either position, with either possible side label. -/
+theorem complete_terminal_domain_not_two_branch_list (c a : ℝ)
+    (hc : c ∈ Icc tipLeft tipRight) (hb : a < 1/10) (A B : Set ℂ)
+    (hA : MapsTo (orbit (c : ℂ) 6) A (spine a))
+    (hB : MapsTo (orbit (c : ℂ) 6) B (spine a)) (side : Bool) :
+    (6,terminal c,side) ∉
+      ([(6,A,false),(6,B,true)] : List (ℕ × Set ℂ × Bool)) := by
+  intro h
+  have h0 := critical_zero_in_terminal c hc
+  simp only [List.mem_cons,List.mem_singleton] at h
+  rcases h with h | h
+  · have he : terminal c = A := congrArg (fun x : ℕ × Set ℂ × Bool => x.2.1) h
+    exact Set.disjoint_left.mp (sixth_return_domain_excludes_terminal c a hc hb A hA)
+      (he ▸ h0) h0
+  · have he : terminal c = B := congrArg (fun x : ℕ × Set ℂ × Bool => x.2.1) h
+    exact Set.disjoint_left.mp (sixth_return_domain_excludes_terminal c a hc hb B hB)
+      (he ▸ h0) h0
+
 /-- Nonvacuous physical witness: the source equation, the dividing
 fixed-point bracket and the true first-return and whole-packet exit
 claims hold for an actual real quadratic. This is NOT an existence
@@ -511,9 +562,9 @@ theorem actual_tip_return_clock_witness :
   refine ⟨c,a,hl,hr,?_,ha,hb,?_,terminal_inside_spine c a hc ha,
     critical_zero_in_terminal c hc,h9.1,h9.2,terminal_image_outside c a hc hb⟩
   · have he18 : orbit (c : ℂ) 18 0 = (P c 18 : ℂ) := by
-      simpa only [Complex.ofReal_zero] using complexOrbit_real c 18 0
+      simpa only [Complex.ofReal_zero, P] using complexOrbit_real c 18 0
     have he9 : orbit (c : ℂ) 9 0 = (P c 9 : ℂ) := by
-      simpa only [Complex.ofReal_zero] using complexOrbit_real c 9 0
+      simpa only [Complex.ofReal_zero, P] using complexOrbit_real c 9 0
     rw [he18,he9,hroot]
     push_cast
     rfl
