@@ -32,6 +32,20 @@ uniform version by an explicit recursive invariant. This is an estimate
 in the original, unrescaled polynomial coordinates; it cannot be silently
 transferred to normalized renormalization coordinates.
 
+The next precise construction is a multiplicity-compatible parent projection:
+pushing M_{n+1} through (F_c,F_d) gives exactly two copies of M_n. Also,
+extend a finite backward history of actual depth n by choosing additional
+quadratic preimages. On any parameter disk |c|≤C and terminal disk |w|≤R
+with R≥0 and R+C≤R², every vertex stays in the same closed disk |z|≤R.
+The closed space of such histories is compact in the product topology.
+Consequently a sequence of arbitrarily long actual finite histories and
+any already compact first-countable side-state encoding have one
+common subsequence with a genuine limiting inverse history and side state.
+This last extraction is a classical inverse-limit compactness argument,
+but its source map, extension and finite-prefix identities are explicit.
+It concerns the ambient unrescaled branch relation, not the marked
+renormalization topology.
+
 ## Evidence
 
 Classical screen: continuity of polynomial root multisets is classical,
