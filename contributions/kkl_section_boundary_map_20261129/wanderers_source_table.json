@@ -7142,7 +7142,7 @@
     },
     {
       "key": "four_buffers",
-      "kind": "theorem",
+      "kind": "theoremCall",
       "anchors": [
         {
           "node": "cite:DED9A6F81117B70548D2AF87",
@@ -7152,7 +7152,7 @@
     },
     {
       "key": "work_backwards",
-      "kind": "theorem",
+      "kind": "theoremCall",
       "anchors": [
         {
           "node": "def:280043528B9DE1A853DF62F8",
@@ -7162,7 +7162,7 @@
     },
     {
       "key": "galois_refinement",
-      "kind": "theorem",
+      "kind": "theoremCall",
       "anchors": [
         {
           "node": "cite:DED9A6F81117B70548D2AF87",
@@ -7172,7 +7172,7 @@
     },
     {
       "key": "galois_case_reuse",
-      "kind": "theorem",
+      "kind": "theoremCall",
       "anchors": [
         {
           "node": "def:B92BADD6C886D983E289A5DC",

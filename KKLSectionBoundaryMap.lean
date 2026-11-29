@@ -155,7 +155,7 @@ structure Derivation where
   deriving DecidableEq
 
 inductive DemandKind where
-  | bibliographic | definition | construction | theorem | statement | analyticDemand
+  | bibliographic | definition | construction | theoremCall | statement | analyticDemand
   deriving DecidableEq
 
 structure DefinitionNode where
@@ -865,10 +865,10 @@ def wandererCallees : List DemandCallee := [
   ⟨"route_def_C2", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §§2.2–2.3, good paths and routes"⟩]⟩,
   ⟨"good_trim", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.2, good paths"⟩]⟩,
   ⟨"little_rectangles", .construction, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §2.3 and Lemma 2.11, little rectangles"⟩]⟩,
-  ⟨"four_buffers", .theorem, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Lemma 2.14, four disjoint leaves with buffer hypotheses"⟩]⟩,
-  ⟨"work_backwards", .theorem, [⟨"def:280043528B9DE1A853DF62F8", "KKL Lemma D.3"⟩]⟩,
-  ⟨"galois_refinement", .theorem, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Proposition 3.1, Galois refinement"⟩]⟩,
-  ⟨"galois_case_reuse", .theorem, [⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩, ⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1, Galois case"⟩]⟩,
+  ⟨"four_buffers", .theoremCall, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Lemma 2.14, four disjoint leaves with buffer hypotheses"⟩]⟩,
+  ⟨"work_backwards", .theoremCall, [⟨"def:280043528B9DE1A853DF62F8", "KKL Lemma D.3"⟩]⟩,
+  ⟨"galois_refinement", .theoremCall, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 Proposition 3.1, Galois refinement"⟩]⟩,
+  ⟨"galois_case_reuse", .theoremCall, [⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩, ⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1, Galois case"⟩]⟩,
   ⟨"theorem_statement", .statement, [⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1"⟩, ⟨"def:B92BADD6C886D983E289A5DC", "KKL inequality D.2"⟩, ⟨"def:F57645773235C06807226877", "KKL A.2.3, canonical WAD"⟩]⟩,
   ⟨"leaf_binders", .definition, [⟨"def:EEFD45304E204EA585A28D0F", "KKL Theorem D.1, quantified leaf conditions"⟩]⟩,
   ⟨"route_prefix", .definition, [⟨"cite:DED9A6F81117B70548D2AF87", "KL09 §§2.2–2.3, first-hit prefixes and relative parallelism"⟩]⟩,

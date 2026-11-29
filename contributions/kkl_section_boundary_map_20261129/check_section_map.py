@@ -166,7 +166,7 @@ for d in known.values():
 callees = index(T["callees"], "key")
 assert set(callees) == set(sigs)
 for c in callees.values():
-    assert c["kind"] in ["bibliographic","definition","construction","theorem","statement","analyticDemand"]
+    assert c["kind"] in ["bibliographic","definition","construction","theoremCall","statement","analyticDemand"]
     assert c["anchors"] and all(a["locator"] and (a["node"] == "" or a["node"] in known) for a in c["anchors"])
     assert not sigs[c["key"]]["node"] or sigs[c["key"]]["node"] in [a["node"] for a in c["anchors"]]
 generated = [
