@@ -100,7 +100,7 @@ sigs = index(T["sigs"], "key")
 calls = index(T["calls"], "key")
 atoms = index(T["atomicRows"], "id")
 prose = index(T["proseRows"], "origin")
-assert len(terms) == 163 and len(calls) == 30 and len(prose) == 19
+assert len(terms) == 165 and len(calls) == 30 and len(prose) == 19
 assert list(atoms) == [o["id"] for o, _ in wanderers]
 expected_keys = {
     (2344,84): ["qa_context"],
@@ -157,6 +157,8 @@ assert derivations["FhatPrinted"]["role"] == "repair"
 assert derivations["constDz"]["inputs"] == ["galoisErrorFunction","absChiY","numB","Dz"]
 assert derivations["constZ"]["inputs"] == ["galoisErrorFunction","absChiY","numB","factD"]
 assert calls["galois_case_reuse"]["actual"][13:16] == ["constDz","widthFz","boundDz"]
+assert derivations["constGaloisD"]["inputs"] == ["galoisErrorFunction","absChiY","numB","D"]
+assert derivations["constD"]["inputs"] == ["errorFunction","absChiY","numB","D"]
 assert terms["harmP"]["ty"] == "(.harmonicRectangle .x)" and terms["sigmaFp"]["ty"] == "(.foliation .x)"
 assert derivations["harmP"]["role"] == derivations["harmQ"]["role"] == "repair"
 assert derivations["lift"]["constructor"] != derivations["restriction"]["constructor"]

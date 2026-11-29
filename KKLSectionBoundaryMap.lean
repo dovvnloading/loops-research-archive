@@ -458,7 +458,7 @@ def wandererBinders : List Binder := [
   ⟨"absChiY", .nat, "D.2", "absolute Euler characteristic of Y"⟩,
   ⟨"minVisits", .nat, "D.1", "n−1 intermediate visits required by D.1"⟩,
   ⟨"twoD", .nat, "D.1 Galois proof", "2*d sheet multiplicity bound"⟩,
-  ⟨"galoisErrorFunction", .errorFunction, "D.1 non-Galois proof", "nonnegative Galois-case topology budget, chosen nondecreasing in degree by a finite maximum"⟩,
+  ⟨"galoisErrorFunction", .errorFunction, "D.1 Galois proof (uniform degree budget)", "nonnegative Galois-case topology budget, chosen nondecreasing in degree by a finite maximum"⟩,
   ⟨"constDz", .scalar, "D.1 non-Galois proof", "Galois budget at exact degree Dz=deg(gz)"⟩,
   ⟨"boundDz", .scalar, "D.1 non-Galois proof", "exact D.2 right side before degree-budget enlargement"⟩,
   ⟨"Mkl", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "KL09 threshold M, strictly greater than 8; not the KKL buffer-width literal"⟩,
@@ -474,7 +474,9 @@ def wandererBinders : List Binder := [
   ⟨"klLeaf3", (.path .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate vertical leaf of harmQL chosen simultaneously with the other three by the imported conclusion"⟩,
   ⟨"klLeaf4", (.path .x), "D.1 citation KL09 Lemma 2.14 (conditional realization)", "candidate vertical leaf of harmQR chosen simultaneously with the other three by the imported conclusion"⟩,
   ⟨"harmWidthP", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "extremal width of harmP"⟩,
-  ⟨"harmWidthQ", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "extremal width of harmQ"⟩
+  ⟨"harmWidthQ", .scalar, "D.1 citation KL09 Lemma 2.14 (conditional realization)", "extremal width of harmQ"⟩,
+  ⟨"constGaloisD", .scalar, "D.1 Galois proof", "Galois-stage budget at actual original degree D"⟩,
+  ⟨"boundGaloisD", .scalar, "D.1 Galois proof", "Galois-stage D.2 bound at actual original degree D"⟩
 ]
 
 def wandererSignatures : List Signature := [
@@ -550,9 +552,9 @@ def wandererSignatures : List Signature := [
   ⟨"area", "", [⟨"g0", (.map .xc .yc)⟩, ⟨"rectangles", (.rectangleFamily .xc)⟩, ⟨"ρX", (.metric .xc)⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"m", .nat⟩, ⟨"area", .scalar⟩, ⟨"d", .nat⟩, ⟨"WcanAll", (.wad .yc)⟩, ⟨"wadAllNorm", .scalar⟩, ⟨"wadNorm", .scalar⟩, ⟨"support", (.pointSet .xc)⟩],
     [⟨"area formula on unbranched restriction; multiplicity bound ≤2d; canonical metric area equals norm of canonical WAD", [0, 1, 2, 3, 4, 6], "demand"⟩, ⟨"printed area estimate uses norm WcanAll; comparison with norm Wcan^{h+v} is a demand, not an implicit identification", [7, 8, 3, 9], "demand"⟩, ⟨"rhoX is restricted to support", [2, 10], "demand"⟩],
     "areaX ≤2d·norm(Wcan)"⟩,
-  ⟨"length_area", "", [⟨"F", (.foliation .x)⟩, ⟨"ρ", (.metric .xc)⟩, ⟨"length", .scalar⟩, ⟨"area", .scalar⟩, ⟨"n", .nat⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"d", .nat⟩, ⟨"loss", .scalar⟩, ⟨"C", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"originalF", (.foliation .x)⟩, ⟨"widthRet", .scalar⟩, ⟨"widthF", .scalar⟩, ⟨"trimWidth", .scalar⟩],
-    [⟨"metric is admissible on retained family after normalization; length and area bounds apply to same leaf family", [0, 1, 2, 3, 4], "demand"⟩, ⟨"width discarded ≤C; if n≥1 a 1/n² bound implies 1/n bound", [4, 5, 6, 7, 8], "demand"⟩, ⟨"widthRet is the width of the union of retained route fibers; widthF≤trimWidth≤widthRet+loss", [0, 7, 10, 11, 12, 13], "demand"⟩],
-    "width of original F ≤2d/n·norm(Wcan)+C; actual length-area derivation is a demand"⟩,
+  ⟨"length_area", "", [⟨"F", (.foliation .x)⟩, ⟨"ρ", (.metric .xc)⟩, ⟨"length", .scalar⟩, ⟨"area", .scalar⟩, ⟨"n", .nat⟩, ⟨"Wcan", (.wad .yc)⟩, ⟨"d", .nat⟩, ⟨"loss", .scalar⟩, ⟨"C", .scalar⟩, ⟨"bound", .scalar⟩, ⟨"originalF", (.foliation .x)⟩, ⟨"widthRet", .scalar⟩, ⟨"widthF", .scalar⟩, ⟨"trimWidth", .scalar⟩, ⟨"finalError", .scalar⟩, ⟨"finalBound", .scalar⟩, ⟨"D", .nat⟩, ⟨"GaloisBudget", .errorFunction⟩, ⟨"finalBudget", .errorFunction⟩, ⟨"absChi", .nat⟩, ⟨"card", .nat⟩],
+    [⟨"metric is admissible on retained family after normalization; length and area bounds apply to same leaf family", [0, 1, 2, 3, 4], "demand"⟩, ⟨"width discarded ≤C; if n≥1 a 1/n² bound implies 1/n bound", [4, 5, 6, 7, 8], "demand"⟩, ⟨"widthRet is the width of the union of retained route fibers; widthF≤trimWidth≤widthRet+loss", [0, 7, 10, 11, 12, 13], "demand"⟩, ⟨"GaloisBudget is chosen nondecreasing in degree; finalBudget at D dominates GaloisBudget at D and D!; this gives finalBound≥bound", [8, 9, 14, 15, 16, 17, 18, 19, 20], "demand"⟩],
+    "Galois-stage width of original F≤bound; hence width≤finalBound after topology-budget enlargement. The geometric length-area estimate and budget choice are separate demands."⟩,
   ⟨"lift_compacts", "", [⟨"h", (.map .z .x)⟩, ⟨"g", (.map .x .y)⟩, ⟨"gz", (.map .z .y)⟩, ⟨"B", (.compactFamily .y)⟩, ⟨"A", (.compactFamily .x)⟩, ⟨"Ahat", (.compactFamily .x)⟩, ⟨"Az", (.compactFamily .z)⟩, ⟨"Ahz", (.compactFamily .z)⟩, ⟨"unionB", (.pointSet .y)⟩, ⟨"unionAz", (.pointSet .z)⟩, ⟨"unionAhz", (.pointSet .z)⟩, ⟨"preBz", (.pointSet .z)⟩, ⟨"criticalValuesZ", (.pointSet .y)⟩],
     [⟨"gz=g∘h, branch values of gz in union B; component refinement of inverse images, selection preserved", [0, 1, 2, 3, 4, 5, 6, 7], "demand"⟩, ⟨"criticalValuesZ⊂unionB; preBz=gz⁻¹(unionB); Az are its components; unionAz and unionAhz are the actual source unions", [12, 8, 2, 11, 6, 7, 9, 10], "demand"⟩],
     "Az, Ahz are families of components, not raw inverse-image point sets"⟩,
@@ -587,7 +589,7 @@ def wandererCalls : List Call := [
   ⟨"work_backwards_statement", "prose:work_backwards_statement", "work_backwards_statement", ["X", "A", "C", "C1", "C2", "rtC", "rtC1", "rtC2", "kLemma", "delta", "Q12"], [["X", "A", "C", "C1", "C2"], ["rtC1", "rtC2"], ["rtC", "rtC1"], ["kLemma", "delta", "Q12"], ["A", "C1", "C2", "rtC1", "kLemma", "Q12"]]⟩,
   ⟨"trim", "prose:trim", "trim", ["F", "A", "Ah", "leaf", "trimLeaf", "n", "Ft", "widthF", "trimWidth"], [["F", "A", "Ah", "leaf", "n"], ["F", "leaf", "trimLeaf", "Ft"], ["F", "Ft", "widthF", "trimWidth"]]⟩,
   ⟨"route_partition", "prose:route_partition", "route_partition", ["Ft", "p", "Fp", "muP", "A", "numRoutes"], [["Ft", "p", "Fp", "A"], ["Fp", "muP"], ["Ft", "A", "numRoutes"]]⟩,
-  ⟨"buffer_loss", "prose:buffer_loss", "buffer_loss", ["Fp", "leftP", "rightP", "FtP", "numRoutes", "loss", "constD", "bufferWidth", "Fret"], [["Fp", "leftP", "rightP", "FtP"], ["numRoutes", "loss", "constD"], ["bufferWidth", "Fret", "FtP"]]⟩,
+  ⟨"buffer_loss", "prose:buffer_loss", "buffer_loss", ["Fp", "leftP", "rightP", "FtP", "numRoutes", "loss", "constGaloisD", "bufferWidth", "Fret"], [["Fp", "leftP", "rightP", "FtP"], ["numRoutes", "loss", "constGaloisD"], ["bufferWidth", "Fret", "FtP"]]⟩,
   ⟨"deck_overlap", "prose:deck_overlap", "deck_overlap", ["g", "sigma", "sigma0", "p", "q", "sigmaP", "Qp", "Qq", "sigmaQp", "classSigma", "classQ", "deck", "Xc"], [["g", "sigma", "sigma0"], ["Qp", "Qq", "sigmaQp", "classSigma", "classQ"], ["sigma", "p", "sigmaP"], ["deck", "sigma", "Xc", "classSigma", "classQ"]]⟩,
   ⟨"choose_triple", "prose:choose_triple", "choose_triple", ["l1", "l2", "l3", "l4", "callC", "callC1", "callC2", "callDelta", "callRect", "sigmaP", "q"], [["l1", "l2", "l3", "l4", "callC", "callC1", "callC2", "sigmaP", "q"], ["callC", "callC1", "callC2", "callDelta", "callRect"]]⟩,
   ⟨"inject_canonical", "prose:inject_canonical", "inject_canonical", ["g0", "QtP", "canonicalRect", "Wcan"], [["g0"], ["g0", "QtP", "canonicalRect", "Wcan"]]⟩,
@@ -595,7 +597,7 @@ def wandererCalls : List Call := [
   ⟨"same_orientation", "prose:same_orientation", "same_orientation", ["g0", "QtP", "QtQ", "sigma", "p", "q", "sigmaP"], [["g0", "QtP", "QtQ", "sigma", "p", "q", "sigmaP"]]⟩,
   ⟨"deck_count", "prose:deck_count", "deck_count", ["g", "Ah", "d", "p", "q", "rectUnion", "mult", "relation", "deck", "targetPoint", "rectSupport", "selectedMap"], [["g", "Ah", "d", "p", "q", "rectUnion"], ["d", "rectUnion", "mult"], ["relation", "deck", "p", "q", "targetPoint", "rectSupport", "selectedMap", "d"]]⟩,
   ⟨"area", "prose:area", "area", ["g0", "rectUnion", "rhoX", "Wcan", "mult", "areaX", "d", "WcanAll", "wadAllNorm", "wadNorm", "rectSupport"], [["g0", "rectUnion", "rhoX", "Wcan", "mult", "d"], ["WcanAll", "wadAllNorm", "Wcan", "wadNorm"], ["rhoX", "rectSupport"]]⟩,
-  ⟨"length_area", "prose:length_area", "length_area", ["Fret", "rhoX", "rhoLength", "areaX", "n", "Wcan", "d", "loss", "constD", "boundD", "F", "widthRet", "widthF", "trimWidth"], [["Fret", "rhoX", "rhoLength", "areaX", "n"], ["n", "Wcan", "d", "loss", "constD"], ["Fret", "loss", "F", "widthRet", "widthF", "trimWidth"]]⟩,
+  ⟨"length_area", "prose:length_area", "length_area", ["Fret", "rhoX", "rhoLength", "areaX", "n", "Wcan", "d", "loss", "constGaloisD", "boundGaloisD", "F", "widthRet", "widthF", "trimWidth", "constD", "boundD", "D", "galoisErrorFunction", "errorFunction", "absChiY", "numB"], [["Fret", "rhoX", "rhoLength", "areaX", "n"], ["n", "Wcan", "d", "loss", "constGaloisD"], ["Fret", "loss", "F", "widthRet", "widthF", "trimWidth"], ["constGaloisD", "boundGaloisD", "constD", "boundD", "D", "galoisErrorFunction", "errorFunction", "absChiY", "numB"]]⟩,
   ⟨"lift_compacts", "prose:lift_compacts", "lift_compacts", ["h", "g", "gz", "B", "A", "Ah", "Az", "Ahz", "unionB", "unionAz", "unionAhz", "preBz", "criticalValuesZ"], [["h", "g", "gz", "B", "A", "Ah", "Az", "Ahz"], ["criticalValuesZ", "unionB", "gz", "preBz", "Az", "Ahz", "unionAz", "unionAhz"]]⟩,
   ⟨"lift_foliation", "prose:lift_foliation", "lift_foliation", ["h", "F", "Fz", "lift", "restriction", "Az", "Ahz", "n", "FhatPrinted", "liftLeaf"], [["F", "Fz"], ["h", "F", "Fz", "lift", "restriction"], ["Fz", "Az", "Ahz", "n"], ["FhatPrinted", "F", "liftLeaf"]]⟩,
   ⟨"lift_degree_width", "prose:lift_degree_width", "lift_degree_width", ["h", "g", "gz", "m", "d", "dz", "Ah", "Ahz", "F", "Fz", "widthF", "widthFz", "selectedMap", "selectedMapZ", "unionAh", "unionAhz", "unionB"], [["h", "g", "gz", "m", "d", "dz", "Ah", "Ahz"], ["h", "m", "F", "Fz", "widthF", "widthFz"], ["selectedMap", "selectedMapZ", "unionAh", "unionAhz", "unionB", "d", "dz"]]⟩,
@@ -928,7 +930,9 @@ def wandererDerivations : List Derivation := [
   ⟨"harmWidthP", "harmonic_rectangle_width_x", "definition", ["harmP"]⟩,
   ⟨"harmWidthQ", "harmonic_rectangle_width_x", "definition", ["harmQ"]⟩,
   ⟨"constZ", "topology_error", "definition", ["galoisErrorFunction", "absChiY", "numB", "factD"]⟩,
-  ⟨"boundZ", "wanderers_bound", "definition", ["dz", "n", "wadNorm", "constZ"]⟩
+  ⟨"boundZ", "wanderers_bound", "definition", ["dz", "n", "wadNorm", "constZ"]⟩,
+  ⟨"constGaloisD", "topology_error", "definition", ["galoisErrorFunction", "absChiY", "numB", "D"]⟩,
+  ⟨"boundGaloisD", "wanderers_bound", "definition", ["d", "n", "wadNorm", "constGaloisD"]⟩
 ]
 
 def wandererDefinitionNodes : List DefinitionNode := [
@@ -1187,7 +1191,7 @@ def wandererSymbolSites : List SymbolSite := [
   ⟨"Galois.count_area:22", "2396–2404", "B", (.compactFamily .y)⟩,
   ⟨"Galois.count_area:23", "2396–2404", "retained width", .scalar⟩,
   ⟨"Galois.count_area:24", "2396–2404", "buffer loss", .scalar⟩,
-  ⟨"Galois.count_area:25", "2396–2404", "D.2 right-hand side", .scalar⟩,
+  ⟨"Galois.count_area:25", "2396–2404", "Galois-stage D.2 right-hand side", .scalar⟩,
   ⟨"NonGalois.refinement:01", "2406", "g", (.map .x .y)⟩,
   ⟨"NonGalois.refinement:02", "2406", "h:breve X→X", (.map .z .x)⟩,
   ⟨"NonGalois.refinement:03", "2406", "breve X", (.surface .z)⟩,
@@ -1465,7 +1469,7 @@ def wandererSymbolBindings : List SymbolBinding := [
   ⟨"Galois.count_area:22", "B"⟩,
   ⟨"Galois.count_area:23", "widthRet"⟩,
   ⟨"Galois.count_area:24", "loss"⟩,
-  ⟨"Galois.count_area:25", "boundD"⟩,
+  ⟨"Galois.count_area:25", "boundGaloisD"⟩,
   ⟨"NonGalois.refinement:01", "g"⟩,
   ⟨"NonGalois.refinement:02", "h"⟩,
   ⟨"NonGalois.refinement:03", "Z"⟩,
@@ -1517,7 +1521,7 @@ def wandererSymbolBindings : List SymbolBinding := [
   ⟨"NonGalois.inequality:10", "Y"⟩,
   ⟨"NonGalois.inequality:11", "unionB"⟩,
   ⟨"NonGalois.inequality:12", "B"⟩,
-  ⟨"NonGalois.inequality:13", "errorFunction"⟩,
+  ⟨"NonGalois.inequality:13", "galoisErrorFunction"⟩,
   ⟨"NonGalois.inequality:14", "constZ"⟩,
   ⟨"NonGalois.inequality:15", "absChiY"⟩,
   ⟨"NonGalois.inequality:16", "chiY"⟩,
@@ -1570,7 +1574,7 @@ theorem wanderer_prose_total :
 
 theorem wanderer_table_typed :
     validPackage wandererPackage = true ∧
-    wandererBinders.length = 163 ∧ wandererCalls.length = 30 ∧
+    wandererBinders.length = 165 ∧ wandererCalls.length = 30 ∧
     wandererProse.length = 19 := by
   decide +kernel
 
@@ -1586,7 +1590,7 @@ theorem wanderer_callees_total :
 
 theorem wanderer_binder_graph_typed :
     validDerivationGraph wandererPackage = true ∧
-    wandererDerivations.length = 163 := by
+    wandererDerivations.length = 165 := by
   decide +kernel
 
 theorem distinct_lift_and_restriction :
@@ -1634,6 +1638,21 @@ def signaturePair (p : Package) (a b : String) (refine : Ty → Ty) : Bool :=
 theorem internal_calls_use_declared_signatures :
     signaturePair wandererPackage "work_backwards_statement" "work_backwards" id = true ∧
     signaturePair wandererPackage "theorem_statement" "galois_case_reuse" refineTy = true := by
+  decide +kernel
+
+/-- Same-sort substitutions that must not be conflated: the actual degree
+budget of the refined cover, the factorial enlargement, and the final
+budget are different constructor applications. -/
+theorem exact_budget_substitutions :
+    (callFor wandererPackage "galois_case_reuse").map
+      (fun c => (c.actuals[13]?, c.actuals[15]?, c.actuals[30]?)) =
+        some (some "constDz", some "boundDz", some "galoisErrorFunction") ∧
+    (wandererDerivations.find? (fun d => d.key == "constDz")).map
+      (·.inputs) = some ["galoisErrorFunction", "absChiY", "numB", "Dz"] ∧
+    (wandererDerivations.find? (fun d => d.key == "constZ")).map
+      (·.inputs) = some ["galoisErrorFunction", "absChiY", "numB", "factD"] ∧
+    (wandererDerivations.find? (fun d => d.key == "constD")).map
+      (·.inputs) = some ["errorFunction", "absChiY", "numB", "D"] := by
   decide +kernel
 
 def SectionMap (s : Section) (p : Package) : Prop :=

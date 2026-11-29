@@ -6148,6 +6148,7 @@
         "wanderer_binder_graph_typed",
         "distinct_lift_and_restriction",
         "internal_calls_use_declared_signatures",
+        "exact_budget_substitutions",
         "wanderers_checked_section",
         "wanderer_section_map",
         "section_owner",

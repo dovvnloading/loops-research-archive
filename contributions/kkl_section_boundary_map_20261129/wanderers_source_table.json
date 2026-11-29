@@ -879,7 +879,7 @@
     {
       "id": "galoisErrorFunction",
       "ty": ".errorFunction",
-      "loc": "D.1 non-Galois proof",
+      "loc": "D.1 Galois proof (uniform degree budget)",
       "expr": "nonnegative Galois-case topology budget, chosen nondecreasing in degree by a finite maximum"
     },
     {
@@ -977,6 +977,18 @@
       "ty": ".scalar",
       "loc": "D.1 citation KL09 Lemma 2.14 (conditional realization)",
       "expr": "extremal width of harmQ"
+    },
+    {
+      "id": "constGaloisD",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "Galois-stage budget at actual original degree D"
+    },
+    {
+      "id": "boundGaloisD",
+      "ty": ".scalar",
+      "loc": "D.1 Galois proof",
+      "expr": "Galois-stage D.2 bound at actual original degree D"
     }
   ],
   "sigs": [
@@ -3058,6 +3070,34 @@
         {
           "name": "trimWidth",
           "ty": ".scalar"
+        },
+        {
+          "name": "finalError",
+          "ty": ".scalar"
+        },
+        {
+          "name": "finalBound",
+          "ty": ".scalar"
+        },
+        {
+          "name": "D",
+          "ty": ".nat"
+        },
+        {
+          "name": "GaloisBudget",
+          "ty": ".errorFunction"
+        },
+        {
+          "name": "finalBudget",
+          "ty": ".errorFunction"
+        },
+        {
+          "name": "absChi",
+          "ty": ".nat"
+        },
+        {
+          "name": "card",
+          "ty": ".nat"
         }
       ],
       "hyps": [
@@ -3094,9 +3134,24 @@
             13
           ],
           "status": "demand"
+        },
+        {
+          "formula": "GaloisBudget is chosen nondecreasing in degree; finalBudget at D dominates GaloisBudget at D and D!; this gives finalBound≥bound",
+          "inds": [
+            8,
+            9,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "status": "demand"
         }
       ],
-      "conclusion": "width of original F ≤2d/n·norm(Wcan)+C; actual length-area derivation is a demand"
+      "conclusion": "Galois-stage width of original F≤bound; hence width≤finalBound after topology-budget enlargement. The geometric length-area estimate and budget choice are separate demands."
     },
     {
       "key": "lift_compacts",
@@ -4374,7 +4429,7 @@
         "FtP",
         "numRoutes",
         "loss",
-        "constD",
+        "constGaloisD",
         "bufferWidth",
         "Fret"
       ],
@@ -4388,7 +4443,7 @@
         [
           "numRoutes",
           "loss",
-          "constD"
+          "constGaloisD"
         ],
         [
           "bufferWidth",
@@ -4664,12 +4719,19 @@
         "Wcan",
         "d",
         "loss",
-        "constD",
-        "boundD",
+        "constGaloisD",
+        "boundGaloisD",
         "F",
         "widthRet",
         "widthF",
-        "trimWidth"
+        "trimWidth",
+        "constD",
+        "boundD",
+        "D",
+        "galoisErrorFunction",
+        "errorFunction",
+        "absChiY",
+        "numB"
       ],
       "hypActual": [
         [
@@ -4684,7 +4746,7 @@
           "Wcan",
           "d",
           "loss",
-          "constD"
+          "constGaloisD"
         ],
         [
           "Fret",
@@ -4693,6 +4755,17 @@
           "widthRet",
           "widthF",
           "trimWidth"
+        ],
+        [
+          "constGaloisD",
+          "boundGaloisD",
+          "constD",
+          "boundD",
+          "D",
+          "galoisErrorFunction",
+          "errorFunction",
+          "absChiY",
+          "numB"
         ]
       ]
     },
@@ -7728,6 +7801,28 @@
         "wadNorm",
         "constZ"
       ]
+    },
+    {
+      "key": "constGaloisD",
+      "constructor": "topology_error",
+      "role": "definition",
+      "inputs": [
+        "galoisErrorFunction",
+        "absChiY",
+        "numB",
+        "D"
+      ]
+    },
+    {
+      "key": "boundGaloisD",
+      "constructor": "wanderers_bound",
+      "role": "definition",
+      "inputs": [
+        "d",
+        "n",
+        "wadNorm",
+        "constGaloisD"
+      ]
     }
   ],
   "knownDefinitions": [
@@ -9422,7 +9517,7 @@
     {
       "id": "Galois.count_area:25",
       "span": "2396–2404",
-      "printed": "D.2 right-hand side",
+      "printed": "Galois-stage D.2 right-hand side",
       "expected": ".scalar"
     },
     {
@@ -10647,7 +10742,7 @@
     },
     {
       "id": "Galois.count_area:25",
-      "actual": "boundD"
+      "actual": "boundGaloisD"
     },
     {
       "id": "NonGalois.refinement:01",
@@ -10855,7 +10950,7 @@
     },
     {
       "id": "NonGalois.inequality:13",
-      "actual": "errorFunction"
+      "actual": "galoisErrorFunction"
     },
     {
       "id": "NonGalois.inequality:14",
