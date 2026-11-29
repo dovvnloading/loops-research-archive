@@ -81,9 +81,8 @@ theorem perturb_budget_control (b : ℕ → ℂ) (n : ℕ)
       have hUV : ‖u-v‖ ≤ 2*‖z-w‖ := by
         have he : u-v = (z-w)+((u-v)-(z-w)) := by ring
         calc
-          ‖u-v‖ ≤ ‖z-w‖+‖(u-v)-(z-w)‖ := by
-            rw [he] at *
-            exact norm_add_le _ _
+          ‖u-v‖ = ‖(z-w)+((u-v)-(z-w))‖ := congrArg norm he
+          _ ≤ ‖z-w‖+‖(u-v)-(z-w)‖ := norm_add_le _ _
           _ ≤ ‖z-w‖+12*budget b n*‖z-w‖ := add_le_add_left hD _
           _ ≤ 2*‖z-w‖ := by
             have hh : 1+12*budget b n ≤ 2 := by linarith
