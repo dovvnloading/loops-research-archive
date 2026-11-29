@@ -6099,5 +6099,64 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "native-prime-end-finite-reset-20261129": {
+    "guide": "contributions/native_prime_end_finite_reset_20261129/NOTE.md#native-prime-end-finite-reset-20261129",
+    "theorems": {
+      "formalization/weighted/NativePrimeEndFiniteTrace.lean": [
+        "returnAngle_continuous",
+        "degree_pos",
+        "degree_ge_two",
+        "height_pos",
+        "height_scale",
+        "height_antitone",
+        "height_small",
+        "chart_exterior",
+        "chart_mem_iff",
+        "chart_trace_of_mem",
+        "physical_trace",
+        "angles_compact",
+        "angles_step_subset",
+        "angles_antitone",
+        "angular_bij",
+        "angles_nonempty",
+        "limit_nonempty",
+        "limit_shift",
+        "limit_iterate_maps",
+        "limit_in_root",
+        "limit_in_branch",
+        "limit_subsingleton_tail",
+        "cofinal_impression"
+      ],
+      "formalization/weighted/NativePrimeEndFiniteReset.lean": [
+        "return_affineLift",
+        "circle_dist_le_one",
+        "affineLift_contract",
+        "sector_in_root",
+        "lift_point",
+        "first_parent",
+        "first_pair_contract",
+        "finite_angle_surj",
+        "finite_angle_maps",
+        "word_parent",
+        "finite_reset_iff_constant",
+        "backward_pair_bound",
+        "singleton_of_lateReset",
+        "lateReset_of_singleton",
+        "ancestor_block_congr",
+        "lateReset_of_recurrent_block",
+        "left_constant_member",
+        "fixed_limit_forces_left",
+        "singleton_avoids_fixed",
+        "singleton_root_interior",
+        "singleton_branch_interior",
+        "singleton_all_interior",
+        "angular_cofinality_iff_lateReset",
+        "native_restricted_cofinality_and_impression"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }

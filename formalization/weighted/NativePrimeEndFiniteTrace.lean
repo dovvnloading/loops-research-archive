@@ -60,7 +60,7 @@ theorem height_pos (H : ℝ) (q n : ℕ) (hH : 0 < H) : 0 < height H q n := by
 theorem height_scale (H : ℝ) (q n : ℕ) :
     degree q * height H q (n+1) = height H q n := by
   have hd : degree q ≠ 0 := (degree_pos q).ne'
-  have he : degree q * (1 / degree q) = 1 := by field_simp
+  have he : degree q * (1 / degree q) = 1 := by field_simp [hd]
   unfold height
   rw [pow_succ]
   calc
@@ -75,7 +75,8 @@ theorem height_antitone (H : ℝ) (q : ℕ) (hH : 0 < H) (hq : 0 < q) :
   have hd := degree_ge_two q hq
   have hp := height_pos H q (n+1) hH
   have he := height_scale H q n
-  nlinarith only [hd, hp, he]
+  have hm := mul_le_mul_of_nonneg_right (show (1:ℝ) ≤ degree q by linarith) hp.le
+  simpa only [one_mul,he] using hm
 
 theorem height_small (H : ℝ) (q : ℕ) (hH : 0 < H) (hq : 0 < q) :
     ∀ ε > 0, ∃ n, height H q n < ε := by

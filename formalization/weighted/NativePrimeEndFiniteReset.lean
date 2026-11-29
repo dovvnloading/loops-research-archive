@@ -36,7 +36,7 @@ theorem return_affineLift (q : ℕ) (k : ℤ) (t : ℝ) :
   have hd : degree q ≠ 0 := (degree_pos q).ne'
   have he : (2:ℕ)^q • ((t+(k:ℝ))/degree q) = t+(k:ℝ) := by
     rw [nsmul_eq_mul,hc]
-    field_simp
+    field_simp [hd]
   rw [he, AddCircle.coe_add]
   have hz : ((k:ℝ) : NativeAngle) = 0 :=
     (AddCircle.coe_eq_zero_iff (1:ℝ)).2 ⟨k,by simp [zsmul_eq_mul]⟩
@@ -68,7 +68,8 @@ theorem affineLift_contract (q : ℕ) (hq : 0 < q) (k : ℤ) (l r x y : ℝ)
   calc
     dist (affineLift q k x) (affineLift q k y) =
         ‖((((x+(k:ℝ))/degree q-(y+(k:ℝ))/degree q : ℝ)) : NativeAngle)‖ := by
-          rw [affineLift, affineLift, dist_eq_norm, ← AddCircle.coe_sub]
+          unfold affineLift
+          rw [dist_eq_norm, ← AddCircle.coe_sub]
     _ ≤ ‖(x+(k:ℝ))/degree q-(y+(k:ℝ))/degree q‖ :=
       QuotientAddGroup.norm_mk_le_norm
     _ = (1 / degree q)*|x-y| := by
@@ -308,6 +309,39 @@ theorem lateReset_of_singleton (T : SectorTable N) (h : (N.limit 0).Subsingleton
         mem_iUnion.mpr ⟨i,by simpa only [if_neg hij] using hi⟩
       exact False.elim (hk hx hbad)
   exact ⟨a,le_rfl,k,j,(T.finite_reset_iff_constant k a j).1 hsub⟩
+
+/-- Parent products depend only on the finite address block. -/
+theorem ancestor_block_congr (T : SectorTable N) (n a b : ℕ)
+    (h : ∀ i < n, N.ω (a+i) = N.ω (b+i)) :
+    T.ancestor n a = T.ancestor n b := by
+  induction n generalizing a b with
+  | zero => rfl
+  | succ n ih =>
+    have h0 : N.ω a = N.ω b := by simpa only [Nat.add_zero] using h 0 (by omega)
+    have ht : ∀ i < n, N.ω (a+1+i) = N.ω (b+1+i) := by
+      intro i hi
+      rw [show a+1+i = a+(i+1) by omega,show b+1+i = b+(i+1) by omega]
+      exact h (i+1) (by omega)
+    have he := ih (a+1) (b+1) ht
+    funext j
+    change T.parent (N.ω a) (T.ancestor n (a+1) j) =
+      T.parent (N.ω b) (T.ancestor n (b+1) j)
+    rw [h0,he]
+
+/-- In particular a specific finite synchronizing word occurring at
+arbitrarily late positions certifies the cofinality class. This
+formulation is a finite matrix/automaton test followed only by a
+recurrence condition on the explicit address. -/
+theorem lateReset_of_recurrent_block (T : SectorTable N) (k b : ℕ) (j : Fin T.s)
+    (hreset : ∀ i, T.ancestor k b i = j)
+    (hrecur : ∀ M, ∃ a ≥ M, ∀ i < k, N.ω (a+i) = N.ω (b+i)) :
+    T.LateReset := by
+  intro M
+  obtain ⟨a,ha,h⟩ := hrecur M
+  refine ⟨a,ha,k,j,?_⟩
+  intro i
+  rw [T.ancestor_block_congr k a b h]
+  exact hreset i
 
 end SectorTable
 
