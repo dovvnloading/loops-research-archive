@@ -6140,7 +6140,11 @@
         "cylinder_same_depth_unique",
         "native_continuation_all_block_times",
         "native_stage_anchor_from_continuation",
-        "native_fixed_family_address_stable"
+        "native_fixed_family_address_stable",
+        "target_depth",
+        "anchor_membership_iff",
+        "marked_anchor_iff_root_continuation",
+        "root_continuation_implies_ledger"
       ]
     },
     "obligations": [

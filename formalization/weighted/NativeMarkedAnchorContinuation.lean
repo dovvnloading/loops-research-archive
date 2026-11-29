@@ -152,7 +152,10 @@ theorem cylinder_same_depth_unique (c : ℂ) (q : ℕ)
   have hl : w.length = 0 := by
     rw [hw, List.length_append] at hlen
     omega
-  have hnil : w = [] := List.length_eq_zero_iff.mp hl
+  have hnil : w = [] := by
+    cases w with
+    | nil => rfl
+    | cons a w => simp at hl
   simpa [hnil] using hw.symm
 
 /-- A single actual depth-H root continuation authorizes the explicit
@@ -203,25 +206,28 @@ actual word cylinder; no selection from all global inverse components
 is made here. -/
 theorem native_stage_anchor_from_continuation {c : ℂ} {W X : Type*}
     [TopologicalSpace X] (s : NativeStage c W X)
-    (q : ℕ) (φ : ℕ → ℂ → ℂ) (P : Set ℂ)
+    (q : ℕ) (φ : Alphabet → ℂ → ℂ) (P : Set ℂ)
     (hφ : ∀ a, MapsTo (φ a) P P)
     (hleft : ∀ a z, z ∈ P → (quad c)^[q] (φ a z) = z)
     (hdisj : ∀ a b, a ≠ b → Disjoint (φ a '' P) (φ b '' P))
-    (u : List ℕ) (k : ℕ) (hkw : k ≤ s.sourceWord.length) (hku : k ≤ u.length)
+    (encode : Alphabet → ℕ) (w u : List Alphabet)
+    (hsource : s.sourceWord = w.map encode)
+    (k : ℕ) (hkw : k ≤ w.length) (hku : k ≤ u.length)
     (hroot : s.geom.rootAnchor ∈ cylinder φ P u)
     (hsection : s.geom.sectionMap s.geom.rootAnchor =
-      wordSection φ s.sourceWord s.geom.rootAnchor)
+      wordSection φ w s.geom.rootAnchor)
     (hclock : s.geom.time = q*k)
-    (v : W) (hword : s.targetWord v = s.sourceWord.drop k ++ u.take k)
-    (hdecl : s.geom.openCylinder v = cylinder φ P (s.targetWord v))
+    (v : W) (hword : s.targetWord v = (w.drop k ++ u.take k).map encode)
+    (hdecl : ∀ z : List Alphabet, s.targetWord v = z.map encode →
+      s.geom.openCylinder v = cylinder φ P z)
     (hloc : s.geom.openCylinder v ⊆ s.geom.localization) :
-    s.geom.Anchored v := by
-  refine ⟨?_, hloc⟩
-  rw [hdecl, hword]
+    s.geom.Anchored v ∧ (s.targetWord v).length = s.sourceWord.length := by
+  refine ⟨⟨?_, hloc⟩, s.equal_depth v⟩
+  rw [hdecl (w.drop k ++ u.take k) hword]
   change (quad c)^[s.geom.time] (s.geom.sectionMap s.geom.rootAnchor) ∈ _
   rw [hclock, hsection]
   exact (native_continuation_all_block_times c q φ P hφ hleft hdisj
-    s.sourceWord u k hkw hku s.geom.rootAnchor hroot).2.1
+    w u k hkw hku s.geom.rootAnchor hroot).2.1
 
 /-- The same actual root continuation on a fixed source word and clock
 forces the same declared address before and after a root enlargement,
@@ -241,4 +247,122 @@ theorem native_fixed_family_address_stable (c : ℂ) (q : ℕ)
     w u k hkw hku a ha).2.2
   exact (h v₀ h₀ hm₀).trans (h v₁ h₁ hm₁).symm
 
+/-! ## Exact smaller residual for an actual fixed-family demanded block -/
+
+variable {c : ℂ} {I : Type*} {Words : I → Type*} {X : Type*}
+  [TopologicalSpace X]
+
+/-- A supplied native block whose demanded stages use the same actual
+direct-decoration separator and inverse charts at whole-block clocks.
+The alphabet may be exactly Fin 2. The labels in NativeStage are
+identified with these physical words, not used to define the geometry. -/
+structure FixedFamilyCorridor (B : NativeBlock c I Words X) (Alphabet : Type*) where
+  q : ℕ
+  φ : Alphabet → ℂ → ℂ
+  P : Set ℂ
+  branch_maps : ∀ a, MapsTo (φ a) P P
+  branch_left : ∀ a z, z ∈ P → (quad c)^[q] (φ a z) = z
+  branch_disjoint : ∀ a b, a ≠ b → Disjoint (φ a '' P) (φ b '' P)
+  encode : Alphabet → ℕ
+  anchor : ℂ
+  anchor_mem : anchor ∈ P
+  horizon : ℕ
+  blockTime : I → ℕ
+  source : I → List Alphabet
+  target : (i : I) → Words i → List Alphabet
+  source_label : ∀ i, (B.stage i).sourceWord = (source i).map encode
+  target_label : ∀ i v, (B.stage i).targetWord v = (target i v).map encode
+  time_eq : ∀ i, (B.stage i).geom.time = q * blockTime i
+  stepClock_eq : ∀ i, (B.stage i).stepClock = q
+  targetBase_eq : ∀ i, (B.stage i).geom.target = P
+  rootAnchor_eq : ∀ i, (B.stage i).geom.rootAnchor = anchor
+  section_eq : ∀ i, (B.stage i).geom.sectionMap anchor = wordSection φ (source i) anchor
+  declared_eq : ∀ i v, (B.stage i).geom.openCylinder v = cylinder φ P (target i v)
+  time_le_depth : ∀ i, blockTime i ≤ (source i).length
+  time_le_horizon : ∀ i, blockTime i ≤ horizon
+  maxStage : I
+  maxStage_time : blockTime maxStage = horizon
+
+namespace FixedFamilyCorridor
+
+variable {B : NativeBlock c I Words X} {A : Type*}
+
+theorem target_depth (C : FixedFamilyCorridor B A) (i : I) (v : Words i) :
+    (C.target i v).length = (C.source i).length := by
+  have h := (B.stage i).equal_depth v
+  rw [C.source_label i, C.target_label i v] at h
+  simpa only [List.length_map] using h
+
+theorem anchor_membership_iff (C : FixedFamilyCorridor B A) (i : I) (v : Words i) :
+    (B.stage i).geom.anchor ∈ (B.stage i).geom.openCylinder v ↔
+      (quad c)^[C.q*C.blockTime i] (wordSection C.φ (C.source i) C.anchor) ∈
+        cylinder C.φ C.P (C.target i v) := by
+  unfold Stage.anchor
+  rw [C.time_eq i, C.rootAnchor_eq i, C.section_eq i, C.declared_eq i v]
+
+/-- A single root-cylinder membership at the largest demanded block
+time, plus native word/localization and metadata data for the explicit
+continuation words. This replaces every demanded-stage point test. -/
+def RootContinuationAuthorization (C : FixedFamilyCorridor B A) : Prop :=
+  ∃ u : List A, u.length = C.horizon ∧ C.anchor ∈ cylinder C.φ C.P u ∧
+    ∃ word : (i : I) → Words i,
+      (∀ i, C.target i (word i) =
+          (C.source i).drop (C.blockTime i) ++ u.take (C.blockTime i) ∧
+        (B.stage i).geom.openCylinder (word i) ⊆ (B.stage i).geom.localization) ∧
+      NativeMetadata B word
+
+/-- The native residual has an exact smaller point certificate on this
+source subfamily. A root continuation at the maximum block time is
+necessary and sufficient for every actual demanded-stage anchor, with
+the very same marked word selector. -/
+theorem marked_anchor_iff_root_continuation (C : FixedFamilyCorridor B A) :
+    LoopsNativeVirtualAuthorization.NativeMarkedAnchorAuthorization B ↔
+      C.RootContinuationAuthorization := by
+  constructor
+  · rintro ⟨word, ha, hm⟩
+    let i := C.maxStage
+    let k := C.blockTime i
+    let p := (C.source i).take k
+    let t := (C.source i).drop k
+    have hp : p.length = k := by
+      simp [p, k, List.length_take, Nat.min_eq_left (C.time_le_depth i)]
+    have hpt : p ++ t = C.source i := List.take_append_drop k (C.source i)
+    have hv : (C.target i (word i)).length = (p ++ t).length := by
+      rw [hpt]
+      exact C.target_depth i (word i)
+    have hmem := (C.anchor_membership_iff i (word i)).mp (ha i).1
+    have hmem' : (quad c)^[C.q*p.length] (wordSection C.φ (p ++ t) C.anchor) ∈
+        cylinder C.φ C.P (C.target i (word i)) := by
+      rw [hp, hpt]
+      exact hmem
+    obtain ⟨u, hu, _, hroot⟩ := (actual_equal_depth_ownership c C.q C.φ C.P
+      C.branch_maps C.branch_left C.branch_disjoint C.anchor C.anchor_mem
+      p t (C.target i (word i)) hv).mp hmem'
+    have huH : u.length = C.horizon := hu.trans (hp.trans C.maxStage_time)
+    refine ⟨u, huH, hroot, word, ?_, hm⟩
+    intro j
+    have hku : C.blockTime j ≤ u.length := by rw [huH]; exact C.time_le_horizon j
+    have ht := native_continuation_all_block_times c C.q C.φ C.P
+      C.branch_maps C.branch_left C.branch_disjoint (C.source j) u (C.blockTime j)
+      (C.time_le_depth j) hku C.anchor hroot
+    exact ⟨ht.2.2 (C.target j (word j)) (C.target_depth j (word j))
+      ((C.anchor_membership_iff j (word j)).mp (ha j).1), (ha j).2⟩
+  · rintro ⟨u, huH, hroot, word, hw, hm⟩
+    refine ⟨word, ?_, hm⟩
+    intro i
+    have hku : C.blockTime i ≤ u.length := by rw [huH]; exact C.time_le_horizon i
+    have ht := native_continuation_all_block_times c C.q C.φ C.P
+      C.branch_maps C.branch_left C.branch_disjoint (C.source i) u (C.blockTime i)
+      (C.time_le_depth i) hku C.anchor hroot
+    refine ⟨(C.anchor_membership_iff i (word i)).mpr ?_, (hw i).2⟩
+    rw [(hw i).1]
+    exact ht.2.1
+
+theorem root_continuation_implies_ledger (C : FixedFamilyCorridor B A)
+    (h : C.RootContinuationAuthorization) :
+    VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION B :=
+  native_marked_anchor_implies_ledger B ((marked_anchor_iff_root_continuation C).mpr h)
+
+end FixedFamilyCorridor
 end LoopsNativeMarkedAnchorContinuation
+
