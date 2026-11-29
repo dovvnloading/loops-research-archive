@@ -319,4 +319,206 @@ theorem quadratic_two_cut_selected_lift [T2Space Y]
   rw [hU] at ht
   exact ht
 
+
+/-! ## Identification by primitive return cycles and regulated hulls -/
+
+/-- The degree-two central step and the three noncritical phases of a
+primitive period-four cycle. The data refer to geometric sets, not to
+the vertices of a finite tree. -/
+structure PrimitiveCycle4 (G : Y → Y) (crit : Y) where
+  zero : Set Y
+  one : Set Y
+  two : Set Y
+  three : Set Y
+  critical : crit ∈ zero
+  closedZero : IsClosed zero
+  connOne : IsConnected one
+  connTwo : IsConnected two
+  connThree : IsConnected three
+  avoidOne : crit ∉ one
+  avoidTwo : crit ∉ two
+  avoidThree : crit ∉ three
+  central : G ⁻¹' one = zero
+  map01 : G '' zero = one
+  map12 : G '' one = two
+  map23 : G '' two = three
+  map30 : G '' three = zero
+
+def return4 (G : Y → Y) : Y → Y := fun x => G (G (G (G x)))
+
+private theorem phase_image_mem (G : Y → Y) {S T : Set Y}
+    (h : G '' S = T) {x : Y} (hx : x ∈ S) : G x ∈ T := by
+  rw [← h]
+  exact mem_image_of_mem G hx
+
+theorem return4_maps_cycle (G : Y → Y) (crit : Y) (A : PrimitiveCycle4 G crit) :
+    MapsTo (return4 G) A.zero A.zero := by
+  intro x hx
+  exact phase_image_mem G A.map30
+    (phase_image_mem G A.map23 (phase_image_mem G A.map12
+      (phase_image_mem G A.map01 hx)))
+
+private theorem common_phase_injective (G : Y → Y) (crit : Y)
+    (hlocal : ∀ S : Set Y, IsConnected S → crit ∉ S → InjOn G S)
+    {S T : Set Y} (hS : IsConnected S) (hT : IsConnected T)
+    (hs : crit ∉ S) (ht : crit ∉ T) (hmeet : (S ∩ T).Nonempty) :
+    InjOn G (S ∪ T) := by
+  apply hlocal _ (IsConnected.union hmeet hS hT)
+  intro hc
+  exact hc.elim hs ht
+
+private theorem backwards_common_phase (G : Y → Y)
+    {S T V : Set Y} (hi : InjOn G (S ∪ T)) (hmap : G '' T = V)
+    {x : Y} (hx : x ∈ S) (hy : G x ∈ V) : x ∈ T := by
+  rw [← hmap] at hy
+  obtain ⟨y, hy, he⟩ := hy
+  have hxy : x = y := hi (Or.inl hx) (Or.inr hy) he.symm
+  rw [hxy]
+  exact hy
+
+/-- Two independently marked cycles cannot make different choices
+of a noncritical inverse branch on their common phase intersection.
+The central inverse is complete for each degree-two cycle. -/
+theorem cycle4_backward_cross (G : Y → Y) (crit : Y)
+    (A B : PrimitiveCycle4 G crit)
+    (hlocal : ∀ S : Set Y, IsConnected S → crit ∉ S → InjOn G S)
+    {x : Y} (hx : x ∈ A.zero) (hy : return4 G x ∈ B.zero) :
+    x ∈ B.zero := by
+  have ha1 := phase_image_mem G A.map01 A.critical
+  have hb1 := phase_image_mem G B.map01 B.critical
+  have ha2 := phase_image_mem G A.map12 ha1
+  have hb2 := phase_image_mem G B.map12 hb1
+  have ha3 := phase_image_mem G A.map23 ha2
+  have hb3 := phase_image_mem G B.map23 hb2
+  have h1 := common_phase_injective G crit hlocal A.connOne B.connOne
+    A.avoidOne B.avoidOne ⟨G crit, ha1, hb1⟩
+  have h2 := common_phase_injective G crit hlocal A.connTwo B.connTwo
+    A.avoidTwo B.avoidTwo ⟨G (G crit), ha2, hb2⟩
+  have h3 := common_phase_injective G crit hlocal A.connThree B.connThree
+    A.avoidThree B.avoidThree ⟨G (G (G crit)), ha3, hb3⟩
+  have hx1 := phase_image_mem G A.map01 hx
+  have hx2 := phase_image_mem G A.map12 hx1
+  have hx3 := phase_image_mem G A.map23 hx2
+  have hy3 : G (G (G x)) ∈ B.three :=
+    backwards_common_phase G h3 B.map30 hx3 hy
+  have hy2 : G (G x) ∈ B.two :=
+    backwards_common_phase G h2 B.map23 hx2 hy3
+  have hy1 : G x ∈ B.one :=
+    backwards_common_phase G h1 B.map12 hx1 hy2
+  rw [← B.central]
+  exact hy1
+
+/-- Density of the actual return's backward critical orbit forces
+inclusion in every independently given primitive degree-two cycle.
+No equality of the two marks is used. -/
+theorem cycle4_contains_backward_dense (G : Y → Y) (crit : Y)
+    (A B : PrimitiveCycle4 G crit)
+    (hlocal : ∀ S : Set Y, IsConnected S → crit ∉ S → InjOn G S)
+    (hdense : A.zero ⊆ closure
+      {x | x ∈ A.zero ∧ ∃ n : ℕ, ((return4 G)^[n]) x = crit}) :
+    A.zero ⊆ B.zero := by
+  apply hdense.trans
+  apply closure_minimal _ B.closedZero
+  rintro x ⟨hx, n, hn⟩
+  induction n generalizing x with
+  | zero =>
+    have he : x = crit := by simpa using hn
+    rw [he]
+    exact B.critical
+  | succ n ih =>
+    apply cycle4_backward_cross G crit A B hlocal hx
+    apply ih (return4 G x) (return4_maps_cycle G crit A hx)
+    simpa only [Function.iterate_succ_apply] using hn
+
+/-- Data of the unique arcs of a dendrite. The separation theorem
+implies that a preconnected subset contains the arc between each
+pair of its points. -/
+structure ArcSystem (Y : Type*) [TopologicalSpace Y] where
+  arc : Y → Y → Set Y
+  left : ∀ a b, a ∈ arc a b
+  right : ∀ a b, b ∈ arc a b
+  preconnected : ∀ a b, IsPreconnected (arc a b)
+  contained : ∀ S : Set Y, IsPreconnected S →
+    ∀ a ∈ S, ∀ b ∈ S, arc a b ⊆ S
+
+def arcStar (D : ArcSystem Y) (a : Y) (M : Set Y) : Set Y :=
+  {x | ∃ b ∈ M, x ∈ D.arc a b}
+
+/-- The union of the arcs from one marked point to all marks is
+preconnected. This does not use the choice of a finite subdivision. -/
+theorem arcStar_preconnected (D : ArcSystem Y) (a : Y) (M : Set Y)
+    (ha : a ∈ M) : IsPreconnected (arcStar D a M) := by
+  intro U V hU hV hcov hmeetU hmeetV
+  have hroot : a ∈ arcStar D a M := ⟨a, ha, D.left a a⟩
+  rcases hcov hroot with haU | haV
+  · obtain ⟨x, hxH, hxV⟩ := hmeetV
+    obtain ⟨b, hb, hx⟩ := hxH
+    have hs : D.arc a b ⊆ arcStar D a M := fun _ hz => ⟨b, hb, hz⟩
+    obtain ⟨z, hz, hzU, hzV⟩ := D.preconnected a b U V hU hV
+      (fun _ hz => hcov (hs hz)) ⟨a, D.left a b, haU⟩ ⟨x, hx, hxV⟩
+    exact ⟨z, hs hz, hzU, hzV⟩
+  · obtain ⟨x, hxH, hxU⟩ := hmeetU
+    obtain ⟨b, hb, hx⟩ := hxH
+    have hs : D.arc a b ⊆ arcStar D a M := fun _ hz => ⟨b, hb, hz⟩
+    obtain ⟨z, hz, hzU, hzV⟩ := D.preconnected a b U V hU hV
+      (fun _ hz => hcov (hs hz)) ⟨x, hx, hxU⟩ ⟨a, D.left a b, haV⟩
+    exact ⟨z, hs hz, hzU, hzV⟩
+
+/-- An independently specified least connected model hull equals the
+arc hull of its marks. -/
+theorem model_hull_eq_arcStar (D : ArcSystem Y) (a : Y) (M B : Set Y)
+    (ha : a ∈ M) (hB : IsPreconnected B) (hMB : M ⊆ B)
+    (hleast : ∀ W : Set Y, IsPreconnected W → M ⊆ W → B ⊆ W) :
+    B = arcStar D a M := by
+  apply Subset.antisymm
+  · exact hleast _ (arcStar_preconnected D a M ha)
+      (fun b hb => ⟨b, hb, D.right a b⟩)
+  · rintro x ⟨b, hb, hx⟩
+    exact D.contained B hB a (hMB ha) b (hMB hb) hx
+
+/-- Convexity for the source geodesic continua, including the entire
+fiber if two endpoints have the same projection. -/
+def Regulated (p : X → Y) (D : ArcSystem Y) (T : Set X) : Prop :=
+  ∀ a ∈ T, ∀ b ∈ T, p ⁻¹' (D.arc (p a) (p b)) ⊆ T
+
+/-- The unique least regulated physical hull of the marked sets is
+the full lift of the independently specified least model hull. The
+physical set W is arbitrary and not defined to be that preimage. -/
+theorem regulated_hull_unique (p : X → Y) (D : ArcSystem Y)
+    (a : X) (M W : Set X) (B : Set Y)
+    (ha : a ∈ M) (hB : IsPreconnected B) (hMB : p '' M ⊆ B)
+    (hBleast : ∀ S : Set Y, IsPreconnected S → p '' M ⊆ S → B ⊆ S)
+    (hMW : M ⊆ W) (hW : Regulated p D W)
+    (hWleast : ∀ T : Set X, Regulated p D T → M ⊆ T → W ⊆ T) :
+    W = p ⁻¹' B := by
+  have hstar := model_hull_eq_arcStar D (p a) (p '' M) B
+    (mem_image_of_mem p ha) hB hMB hBleast
+  apply Subset.antisymm
+  · apply hWleast
+    · intro x hx y hy z hz
+      exact D.contained B hB (p x) hx (p y) hy hz
+    · intro x hx
+      exact hMB (mem_image_of_mem p hx)
+  · intro x hx
+    have hx' : p x ∈ B := hx
+    rw [hstar] at hx'
+    obtain ⟨y, hy, hxy⟩ := hx'
+    obtain ⟨b, hb, rfl⟩ := hy
+    exact hW a (hMW ha) b (hMW hb) hxy
+
+/-- The assembled union is consequently independent of a partition
+of the model hull into marked continua and its remaining geometric
+pieces. -/
+theorem regulated_hull_assembly (p : X → Y) (D : ArcSystem Y)
+    (a : X) (M W : Set X) (B E : Set Y)
+    (ha : a ∈ M) (hB : IsPreconnected B) (hMB : p '' M ⊆ B)
+    (hBleast : ∀ S : Set Y, IsPreconnected S → p '' M ⊆ S → B ⊆ S)
+    (hMW : M ⊆ W) (hW : Regulated p D W)
+    (hWleast : ∀ T : Set X, Regulated p D T → M ⊆ T → W ⊆ T)
+    (hmarks : p ⁻¹' (p '' M) = M) (hpartition : B = p '' M ∪ E) :
+    W = M ∪ p ⁻¹' E := by
+  rw [regulated_hull_unique p D a M W B ha hB hMB hBleast hMW hW hWleast,
+    hpartition, preimage_union, hmarks]
+
+
 end LoopsStationaryRationalCutLift

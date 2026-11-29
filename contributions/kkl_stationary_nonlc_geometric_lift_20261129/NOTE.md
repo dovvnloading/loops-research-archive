@@ -9,6 +9,10 @@ human_review: none
 
 # Exact geometric selected-predecessor lift for the orbit-portrait tuning class
 
+## Draft revision status
+
+This revision is under development. The independent referee of #317 rejected the source identifications. New uniqueness arguments are being added; the inherited case A claim below is not yet a completed discharge at this draft checkpoint.
+
 ## Claim
 
 Let the source stationary hypotheses be as in the target and its selected-chain prerequisite: a periodically repelling, non-locally-connected, prime primitively renormalizable finite-width KKL map, rotation 1/q, parabolically b-bounded, q>b, H=b+2. The following is a case of the corrected **actual-object** problem, not an equivalent reformulation of it.

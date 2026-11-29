@@ -6147,7 +6147,14 @@
         "selected_anchor",
         "constructed_selected_all_depths",
         "quadratic_two_cut_selected_lift",
-        "selectedSeed_full_preimage"
+        "selectedSeed_full_preimage",
+        "return4_maps_cycle",
+        "cycle4_backward_cross",
+        "cycle4_contains_backward_dense",
+        "arcStar_preconnected",
+        "model_hull_eq_arcStar",
+        "regulated_hull_unique",
+        "regulated_hull_assembly"
       ]
     },
     "obligations": [
