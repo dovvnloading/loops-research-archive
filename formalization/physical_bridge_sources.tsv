@@ -367,6 +367,7 @@ formalization/weighted/ThurstonEvenForgetting.lean	METADATA
 formalization/weighted/ThurstonLosslessFactor.lean	METADATA
 formalization/weighted/ThurstonStrideAlgebra.lean	METADATA
 formalization/weighted/ThurstonStrideFactor.lean	METADATA
+formalization/weighted/TipNinePhaseCross.lean	METADATA
 formalization/weighted/TipNinePhaseSaturation.lean	METADATA
 formalization/weighted/TwoLevelCollisions.lean	METADATA
 formalization/weighted/TwoLevelConjugacy.lean	METADATA
