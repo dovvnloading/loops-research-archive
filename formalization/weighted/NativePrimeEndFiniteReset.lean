@@ -620,7 +620,7 @@ def table (N : NativeData) (hq : N.q = 2) (hr : N.root = root)
     refine ⟨j,(t+(off b j : ℝ))/4,⟨?_,?_⟩,?_⟩
     · linarith [ht.1]
     · linarith [ht.2]
-    · simp [affineLift,hq,degree]
+    · norm_num [affineLift,hq,degree]
   liftInParent := by
     intro b j t ht
     refine ⟨(t+(off b j : ℝ))/4,⟨?_,?_⟩,?_⟩
@@ -628,7 +628,7 @@ def table (N : NativeData) (hq : N.q = 2) (hr : N.root = root)
       cases b <;> fin_cases j <;> norm_num [lo,hi,off,par] at h ⊢ <;> linarith
     · have h := ht.2
       cases b <;> fin_cases j <;> norm_num [lo,hi,off,par] at h ⊢ <;> linarith
-    · simp [affineLift,hq,degree]
+    · norm_num [affineLift,hq,degree]
 
 /-- The four-letter word RLRL is a genuine synchronization, including
 the two initially distinct middle sectors. The check uses reduction of
@@ -678,10 +678,10 @@ private theorem branch_angle_interior (a : ℕ) :
   by_cases h : a % 2 = 0
   · simp only [angle,alternating,if_pos h,decide_true]
     apply interior_mono (subset_iUnion _ (0:Fin 4))
-    exact interior_arc (by norm_num [lo,off]) (by norm_num [hi,off])
+    exact interior_arc (by norm_num [lo,off,h]) (by norm_num [hi,off,h])
   · simp only [angle,alternating,if_neg h,decide_false]
     apply interior_mono (subset_iUnion _ (3:Fin 4))
-    exact interior_arc (by norm_num [lo,off]) (by norm_num [hi,off])
+    exact interior_arc (by norm_num [lo,off,h]) (by norm_num [hi,off,h])
 
 /-- Every finite stage of the explicit alternating address has the
 declared angle in its ordinary interior, independently of the
@@ -718,7 +718,7 @@ theorem alternating_lateReset (N : NativeData) (hq : N.q = 2) (hr : N.root = roo
     (hb : ∀ b, N.B b = branch b) (hw : ∀ a, N.ω a = alternating a) :
     (table N hq hr hb).LateReset := by
   intro M
-  refine ⟨2*M,by omega,4,3,?_⟩
+  refine ⟨2*M,by omega,4,⟨3,by decide⟩,?_⟩
   intro j
   have h0 : N.ω (2*M) = true := by rw [hw]; simp [alternating,Nat.mul_mod]
   have h1 : N.ω (2*M+1) = false := by
@@ -878,7 +878,7 @@ theorem root_graph_footprint : graphFootprint (face 3 36) = root := by
   ext θ
   constructor
   · rintro ⟨p,hp,ht⟩
-    simp only [List.mem_cons,List.mem_singleton] at hp
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hp
     rcases hp with h|h|h|h
     · subst p; exact mem_iUnion.mpr ⟨0,by rw [root_arc_eq]; exact ht⟩
     · subst p; exact mem_iUnion.mpr ⟨1,by rw [root_arc_eq]; exact ht⟩
@@ -900,7 +900,7 @@ theorem branch_graph_footprint (b : Bool) :
     ext θ
     constructor
     · rintro ⟨p,hp,ht⟩
-      simp only [List.mem_cons,List.mem_singleton] at hp
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at hp
       rcases hp with h|h|h|h
       · subst p; exact mem_iUnion.mpr ⟨3,by rw [branch_arc_eq]; exact ht⟩
       · subst p; exact mem_iUnion.mpr ⟨0,by rw [branch_arc_eq]; exact ht⟩
@@ -916,7 +916,7 @@ theorem branch_graph_footprint (b : Bool) :
     ext θ
     constructor
     · rintro ⟨p,hp,ht⟩
-      simp only [List.mem_cons,List.mem_singleton] at hp
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at hp
       rcases hp with h|h|h|h
       · subst p; exact mem_iUnion.mpr ⟨2,by rw [branch_arc_eq]; exact ht⟩
       · subst p; exact mem_iUnion.mpr ⟨3,by rw [branch_arc_eq]; exact ht⟩
