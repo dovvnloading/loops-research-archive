@@ -12,22 +12,22 @@ structure Cycle (n : ℕ) where
   zero_mark : mark 0=0
   one_mark : mark 1=1
   closing_mark : mark n=0
-  distinct : ∀ {i j : ℕ}, i<n → j<n → i≠j → mark i≠mark j
+  distinct : ∀ {i j : ℕ}, i < n → j < n → i ≠ j → mark i ≠ mark j
 
 def Pull {n : ℕ} (x y : Cycle n) : Prop :=
-  ∀ i<n, (x.mark 2-1)*(y.mark i)^2+1=x.mark (i+1)
+  ∀ i < n, (x.mark 2-1)*(y.mark i)^2+1=x.mark (i+1)
 
 def coeff {n : ℕ} (w : ℕ → Cycle n) (j : ℕ) : ℂ := (w j).mark 2-1
 
 def Chain {n : ℕ} (w : ℕ → Cycle n) (r : ℕ) : Prop :=
-  ∀ j<r, Pull (w j) (w (j+1))
+  ∀ j < r, Pull (w j) (w (j+1))
 
-theorem mark_ne_zero {n : ℕ} (x : Cycle n) {i : ℕ} (hi : i<n) (hpos : 0<i) :
+theorem mark_ne_zero {n : ℕ} (x : Cycle n) {i : ℕ} (hi : i < n) (hpos : 0 < i) :
     x.mark i ≠ 0 := by
-  have h := x.distinct hi (by omega : 0<n) (by omega : i≠0)
+  have h := x.distinct hi (by omega : 0 < n) (by omega : i ≠ 0)
   simpa only [x.zero_mark] using h
 
-theorem coeff_ne_zero {n : ℕ} (hn : 2<n) (w : ℕ → Cycle n) (j : ℕ) :
+theorem coeff_ne_zero {n : ℕ} (hn : 2 < n) (w : ℕ → Cycle n) (j : ℕ) :
     coeff w j ≠ 0 := by
   apply sub_ne_zero.mpr
   have h := (w j).distinct (i:=2) (j:=1) hn (by omega) (by omega)
@@ -35,7 +35,7 @@ theorem coeff_ne_zero {n : ℕ} (hn : 2<n) (w : ℕ → Cycle n) (j : ℕ) :
 
 /-- The closing label stands for the distinct label zero. -/
 theorem closing_distinct {n : ℕ} (x : Cycle n) {i j : ℕ}
-    (hi : 0<i) (hi' : i≤n) (hj : 0<j) (hj' : j≤n) (hne : i≠j) :
+    (hi : 0 < i) (hi' : i ≤ n) (hj : 0 < j) (hj' : j ≤ n) (hne : i ≠ j) :
     x.mark i ≠ x.mark j := by
   by_cases hI : i=n
   · rw [hI,x.closing_mark]
@@ -48,7 +48,7 @@ theorem closing_distinct {n : ℕ} (x : Cycle n) {i j : ℕ}
 /-- All actual cover equations through the block, with the variable the
 square of the last coordinate. This also applies to shorter prefixes. -/
 theorem block_eval {n : ℕ} (k : ℕ) (w : ℕ → Cycle n)
-    (hw : Chain w (k+1)) (i : ℕ) (hi : i+(k+1)≤n) :
+    (hw : Chain w (k+1)) (i : ℕ) (hi : i+(k+1) ≤ n) :
     (blockPoly (coeff w) k 1).eval (((w (k+1)).mark i)^2) =
       (w 0).mark (i+(k+1)) := by
   induction k generalizing w with
@@ -71,21 +71,22 @@ theorem block_eval {n : ℕ} (k : ℕ) (w : ℕ → Cycle n)
 
 /-- The square of each retained terminal mark is distinct: equality
 would force a collision of the corresponding shifted initial labels. -/
-theorem stride_squares_injective (r m : ℕ) (hr : 0<r) (w : ℕ → Cycle (r*m))
+theorem stride_squares_injective (r m : ℕ) (hr : 0 < r) (w : ℕ → Cycle (r*m))
     (k : ℕ) (hk : r=k+1) (hw : Chain w r) :
     Function.Injective (fun j : Fin m => ((w r).mark (r*j.val))^2) := by
   intro i j he
   by_contra hn
-  have hij : i.val≠j.val := fun h=>hn (Fin.ext h)
-  have hi : r*i.val+r≤r*m := by
+  have hij : i.val ≠ j.val := fun h=>hn (Fin.ext h)
+  have hi : r*i.val+r ≤ r*m := by
     rw [← Nat.mul_succ]
     exact Nat.mul_le_mul_left r (by omega)
-  have hj : r*j.val+r≤r*m := by
+  have hj : r*j.val+r ≤ r*m := by
     rw [← Nat.mul_succ]
     exact Nat.mul_le_mul_left r (by omega)
   have h1 := block_eval k w (by simpa [hk] using hw) (r*i.val) (by simpa [hk] using hi)
   have h2 := block_eval k w (by simpa [hk] using hw) (r*j.val) (by simpa [hk] using hj)
   rw [← hk] at h1 h2
+  change ((w r).mark (r*i.val))^2 = ((w r).mark (r*j.val))^2 at he
   rw [he] at h1
   have hne : r*i.val+r ≠ r*j.val+r := by
     intro h
@@ -98,19 +99,19 @@ by the first nonzero retained mark, with infinity implicit. -/
 def readout (r m : ℕ) (x : Cycle (r*m)) (j : Fin m) : ℂ :=
   x.mark (r*j.val)/x.mark r
 
-theorem scale_nonzero (r m : ℕ) (hr : 0<r) (hm : 1<m)
+theorem scale_nonzero (r m : ℕ) (hr : 0 < r) (hm : 1 < m)
     (x X : Cycle (r*m)) : X.mark r / x.mark r ≠ 0 := by
   have hlt : r < r*m := by
     simpa using Nat.mul_lt_mul_of_pos_left hm hr
   exact div_ne_zero (mark_ne_zero X hlt hr) (mark_ne_zero x hlt hr)
 
-theorem readout_scale (r m : ℕ) (hr : 0<r) (hm : 1<m)
+theorem readout_scale (r m : ℕ) (hr : 0 < r) (hm : 1 < m)
     (x X : Cycle (r*m)) (h : readout r m x=readout r m X)
-    (j : ℕ) (hj : j≤m) :
+    (j : ℕ) (hj : j ≤ m) :
     X.mark (r*j)=(X.mark r/x.mark r)*x.mark (r*j) := by
   by_cases he : j=m
   · simp [he,x.closing_mark,X.closing_mark]
-  · have hlt : r<r*m := by simpa using Nat.mul_lt_mul_of_pos_left hm hr
+  · have hlt : r < r*m := by simpa using Nat.mul_lt_mul_of_pos_left hm hr
     have hx := mark_ne_zero x hlt hr
     have hX := mark_ne_zero X hlt hr
     have hh := congrFun h (⟨j,by omega⟩ : Fin m)
@@ -121,7 +122,7 @@ theorem readout_scale (r m : ℕ) (hr : 0<r) (hm : 1<m)
 /-- Core new result: two normalized cyclic readouts force an identity of
 actual nested cover polynomials. The degree bound is in the *square*
 variable, so m > 2^k suffices for stride k+1. -/
-theorem stride_polynomial_identity (k m : ℕ) (hm : 1<m) (hcount : 2^k<m) (hn : 2<(k+1)*m)
+theorem stride_polynomial_identity (k m : ℕ) (hm : 1 < m) (hcount : 2^k < m) (hn : 2 < (k+1)*m)
     (w W : ℕ → Cycle ((k+1)*m)) (hw : Chain w (k+1)) (hW : Chain W (k+1))
     (hi : readout (k+1) m (w 0)=readout (k+1) m (W 0))
     (ho : readout (k+1) m (w (k+1))=readout (k+1) m (W (k+1))) :
@@ -129,14 +130,14 @@ theorem stride_polynomial_identity (k m : ℕ) (hm : 1<m) (hcount : 2^k<m) (hn :
       C ((W 0).mark (k+1)/(w 0).mark (k+1))*blockPoly (coeff w) k 1 := by
   let s := (W 0).mark (k+1)/(w 0).mark (k+1)
   let t := (W (k+1)).mark (k+1)/(w (k+1)).mark (k+1)
-  have hs : s≠0 := scale_nonzero _ _ (by omega) hm _ _
-  have ht : t≠0 := scale_nonzero _ _ (by omega) hm _ _
+  have hs : s ≠ 0 := scale_nonzero _ _ (by omega) hm _ _
+  have ht : t ≠ 0 := scale_nonzero _ _ (by omega) hm _ _
   change blockPoly (coeff W) k (t^2)=C s*blockPoly (coeff w) k 1
   apply Polynomial.eq_of_natDegree_lt_card_of_eval_eq
     (f:=fun j : Fin m => ((w (k+1)).mark ((k+1)*j.val))^2)
   · exact stride_squares_injective (k+1) m (by omega) w k rfl hw
   · intro j
-    have hbound : (k+1)*j.val+(k+1)≤(k+1)*m := by
+    have hbound : (k+1)*j.val+(k+1) ≤ (k+1)*m := by
       rw [← Nat.mul_succ]
       exact Nat.mul_le_mul_left _ (by omega)
     have h1 := block_eval k w hw ((k+1)*j.val) hbound
@@ -156,23 +157,23 @@ theorem stride_polynomial_identity (k m : ℕ) (hm : 1<m) (hcount : 2^k<m) (hn :
 
 /-- All outer coefficients and the original forgotten scale are determined
 by the two readouts. The final coefficient retains only the terminal scale. -/
-theorem stride_recovers_coefficients (k m : ℕ) (hk : 1≤k) (hcount : 2^k<m)
+theorem stride_recovers_coefficients (k m : ℕ) (hk : 1 ≤ k) (hcount : 2^k < m)
     (w W : ℕ → Cycle ((k+1)*m)) (hw : Chain w (k+1)) (hW : Chain W (k+1))
     (hi : readout (k+1) m (w 0)=readout (k+1) m (W 0))
     (ho : readout (k+1) m (w (k+1))=readout (k+1) m (W (k+1))) :
     (w 0).mark (k+1)=(W 0).mark (k+1) ∧
-      (∀ i<k, coeff w i=coeff W i) ∧
+      (∀ i < k, coeff w i=coeff W i) ∧
       (coeff W k)*(((W (k+1)).mark (k+1)/(w (k+1)).mark (k+1))^2)=coeff w k := by
-  have hpow : 0<2^k := by positivity
-  have hm : 1<m := by omega
-  have hn : 2<(k+1)*m := by
-    have h := Nat.mul_le_mul_right m (show 2≤k+1 by omega)
+  have hpow : 0 < 2^k := by positivity
+  have hm : 1 < m := by omega
+  have hn : 2 < (k+1)*m := by
+    have h := Nat.mul_le_mul_right m (show 2 ≤ k+1 by omega)
     omega
-  have hlt : k+1<(k+1)*m := by simpa using Nat.mul_lt_mul_of_pos_left hm (by omega : 0<k+1)
+  have hlt : k+1 < (k+1)*m := by simpa using Nat.mul_lt_mul_of_pos_left hm (by omega : 0 < k+1)
   let s := (W 0).mark (k+1)/(w 0).mark (k+1)
   let t := (W (k+1)).mark (k+1)/(w (k+1)).mark (k+1)
-  have hs : s≠0 := scale_nonzero _ _ (by omega) hm _ _
-  have ht : t≠0 := scale_nonzero _ _ (by omega) hm _ _
+  have hs : s ≠ 0 := scale_nonzero _ _ (by omega) hm _ _
+  have ht : t ≠ 0 := scale_nonzero _ _ (by omega) hm _ _
   have h := stride_polynomial_identity k m hm hcount hn w W hw hW hi ho
   obtain ⟨hs1,hrest,hlast⟩ := blockPoly_scaled_rigidity k (coeff W) (coeff w)
     (t^2) 1 s (fun i _=>coeff_ne_zero hn W i) (fun i _=>coeff_ne_zero hn w i)
@@ -187,7 +188,7 @@ theorem stride_recovers_coefficients (k m : ℕ) (hk : 1≤k) (hcount : 2^k<m)
 the outer coefficients; the two fixed anchors handle labels zero and one. -/
 theorem first_block_eq {n : ℕ} (k : ℕ) (w W : ℕ → Cycle n)
     (hw : Chain w (k+1)) (hW : Chain W (k+1))
-    (hc : ∀ i<k, coeff w i=coeff W i) (j : ℕ) (hj : j<k+1) (hn : k+1≤n) :
+    (hc : ∀ i < k, coeff w i=coeff W i) (j : ℕ) (hj : j < k+1) (hn : k+1 ≤ n) :
     (w 0).mark j=(W 0).mark j := by
   cases j with
   | zero => rw [(w 0).zero_mark,(W 0).zero_mark]
@@ -207,21 +208,21 @@ theorem first_block_eq {n : ℕ} (k : ℕ) (w W : ℕ → Cycle n)
 /-- A history of blocks with actual consecutive cover equations and matching
 endpoints. No choices of inverse branches are fixed. -/
 def History (r n : ℕ) (x : ℕ → Cycle n) (w : ℕ → ℕ → Cycle n) (N : ℕ) : Prop :=
-  ∀ t<N, w t 0=x t ∧ w t r=x (t+1) ∧ Chain (w t) r
+  ∀ t < N, w t 0=x t ∧ w t r=x (t+1) ∧ Chain (w t) r
 
-theorem stride_word_recovers_marking (k m : ℕ) (hk : 1≤k) (hm : 2^k<m)
+theorem stride_word_recovers_marking (k m : ℕ) (hk : 1 ≤ k) (hm : 2^k < m)
     (x X : ℕ → Cycle ((k+1)*m)) (w W : ℕ → ℕ → Cycle ((k+1)*m))
     (hx : History (k+1) ((k+1)*m) x w m)
     (hX : History (k+1) ((k+1)*m) X W m)
-    (hobs : ∀ t≤m, readout (k+1) m (x t)=readout (k+1) m (X t)) :
-    ∀ i<(k+1)*m, (x 0).mark i=(X 0).mark i := by
-  have hpow : 0<2^k := by positivity
-  have hm1 : 1<m := by omega
-  have hn : k+1≤(k+1)*m := by
-    simpa using Nat.mul_le_mul_left (k+1) (by omega : 1≤m)
-  have hrecovery (t : ℕ) (ht : t<m) :
+    (hobs : ∀ t ≤ m, readout (k+1) m (x t)=readout (k+1) m (X t)) :
+    ∀ i < (k+1)*m, (x 0).mark i=(X 0).mark i := by
+  have hpow : 0 < 2^k := by positivity
+  have hm1 : 1 < m := by omega
+  have hn : k+1 ≤ (k+1)*m := by
+    simpa using Nat.mul_le_mul_left (k+1) (by omega : 1 ≤ m)
+  have hrecovery (t : ℕ) (ht : t < m) :
       (x t).mark (k+1)=(X t).mark (k+1) ∧
-      (∀ i<k, coeff (w t) i=coeff (W t) i) ∧
+      (∀ i < k, coeff (w t) i=coeff (W t) i) ∧
       coeff (W t) k*(((X (t+1)).mark (k+1)/(x (t+1)).mark (k+1))^2)=coeff (w t) k := by
     obtain ⟨ha,hb,hc⟩ := hx t ht
     obtain ⟨hA,hB,hC⟩ := hX t ht
@@ -229,17 +230,17 @@ theorem stride_word_recovers_marking (k m : ℕ) (hk : 1≤k) (hm : 2^k<m)
       (by rw [ha,hA]; exact hobs t (by omega))
       (by rw [hb,hB]; exact hobs (t+1) (by omega))
     simpa only [ha,hA,hb,hB] using h
-  have hcoeff (t : ℕ) (ht : t+1<m) : ∀ i≤k, coeff (w t) i=coeff (W t) i := by
+  have hcoeff (t : ℕ) (ht : t+1 < m) : ∀ i ≤ k, coeff (w t) i=coeff (W t) i := by
     obtain ⟨_,hrest,hlast⟩ := hrecovery t (by omega)
     have hs := (hrecovery (t+1) ht).1
-    have hlt : k+1<(k+1)*m := by simpa using Nat.mul_lt_mul_of_pos_left hm1 (by omega : 0<k+1)
+    have hlt : k+1 < (k+1)*m := by simpa using Nat.mul_lt_mul_of_pos_left hm1 (by omega : 0 < k+1)
     rw [← hs,div_self (mark_ne_zero (x (t+1)) hlt (by omega))] at hlast
     intro i hi
     by_cases he : i=k
     · rw [he]
       simpa using hlast.symm
     · exact hrest i (by omega)
-  have htri (j : ℕ) : ∀ t l : ℕ, t+j<m → l<k+1 →
+  have htri (j : ℕ) : ∀ t l : ℕ, t+j < m → l < k+1 →
       (x t).mark ((k+1)*j+l)=(X t).mark ((k+1)*j+l) := by
     induction j with
     | zero =>
@@ -252,8 +253,8 @@ theorem stride_word_recovers_marking (k m : ℕ) (hk : 1≤k) (hm : 2^k<m)
         intro t l ht hl
         obtain ⟨ha,hb,hc⟩ := hx t (by omega)
         obtain ⟨hA,hB,hC⟩ := hX t (by omega)
-        have hindex : (k+1)*j+l+(k+1)≤(k+1)*m := by
-          have h := Nat.mul_le_mul_left (k+1) (show j+2≤m by omega)
+        have hindex : (k+1)*j+l+(k+1) ≤ (k+1)*m := by
+          have h := Nat.mul_le_mul_left (k+1) (show j+2 ≤ m by omega)
           rw [Nat.mul_add] at h
           omega
         have h1 := block_eval k (w t) hc ((k+1)*j+l) hindex
@@ -268,8 +269,8 @@ theorem stride_word_recovers_marking (k m : ℕ) (hk : 1≤k) (hm : 2^k<m)
   intro i hi
   let j := i/(k+1)
   let l := i%(k+1)
-  have hj : j<m := (Nat.div_lt_iff_lt_mul (by omega : 0<k+1)).mpr (by simpa [Nat.mul_comm] using hi)
-  have hl : l<k+1 := Nat.mod_lt _ (by omega)
+  have hj : j < m := (Nat.div_lt_iff_lt_mul (by omega : 0 < k+1)).mpr (by simpa [Nat.mul_comm] using hi)
+  have hl : l < k+1 := Nat.mod_lt _ (by omega)
   have h := htri j 0 l (by omega) hl
   have he : (k+1)*j+l=i := by
     dsimp [j,l]
@@ -278,18 +279,18 @@ theorem stride_word_recovers_marking (k m : ℕ) (hk : 1≤k) (hm : 2^k<m)
 
 /-- No deterministic quotient carrying the cyclic stride readout can
 identify different initial markings of valid histories. -/
-theorem stride_factor_lossless (k m : ℕ) (hk : 1≤k) (hm : 2^k<m)
+theorem stride_factor_lossless (k m : ℕ) (hk : 1 ≤ k) (hm : 2^k < m)
     (x X : ℕ → Cycle ((k+1)*m)) (w W : ℕ → ℕ → Cycle ((k+1)*m))
     (hx : History (k+1) ((k+1)*m) x w m)
     (hX : History (k+1) ((k+1)*m) X W m)
     {S : Type*} (advance : S→S) (decode : S→Fin m→ℂ)
-    (s t : ℕ→S) (hs : ∀ j<m, s (j+1)=advance (s j))
-    (ht : ∀ j<m, t (j+1)=advance (t j))
-    (hr : ∀ j≤m, readout (k+1) m (x j)=decode (s j))
-    (hR : ∀ j≤m, readout (k+1) m (X j)=decode (t j))
+    (s t : ℕ→S) (hs : ∀ j < m, s (j+1)=advance (s j))
+    (ht : ∀ j < m, t (j+1)=advance (t j))
+    (hr : ∀ j ≤ m, readout (k+1) m (x j)=decode (s j))
+    (hR : ∀ j ≤ m, readout (k+1) m (X j)=decode (t j))
     (h0 : s 0=t 0) :
-    ∀ i<(k+1)*m, (x 0).mark i=(X 0).mark i := by
-  have he (j : ℕ) : j≤m → s j=t j := by
+    ∀ i < (k+1)*m, (x 0).mark i=(X 0).mark i := by
+  have he (j : ℕ) : j ≤ m → s j=t j := by
     induction j with
     | zero => intro _; exact h0
     | succ j ih =>
@@ -301,10 +302,10 @@ theorem stride_factor_lossless (k m : ℕ) (hk : 1≤k) (hm : 2^k<m)
 
 /-- Every exact-period quadratic center is a fixed point of this actual
 finite chart, with no assumption on the renormalization type. -/
-theorem actual_center_cycle {n : ℕ} (hn : 2<n) (c : ℂ) (hc : c≠0)
+theorem actual_center_cycle {n : ℕ} (hn : 2 < n) (c : ℂ) (hc : c ≠ 0)
     (hp : QuadraticEscape.orbit c n 0=0)
-    (hd : ∀ {i j : ℕ}, i<n → j<n → i≠j →
-      QuadraticEscape.orbit c i 0≠QuadraticEscape.orbit c j 0) :
+    (hd : ∀ {i j : ℕ}, i < n → j < n → i ≠ j →
+      QuadraticEscape.orbit c i 0 ≠ QuadraticEscape.orbit c j 0) :
     ∃ x : Cycle n, (∀ i, x.mark i=QuadraticEscape.orbit c i 0/c) ∧ Pull x x := by
   let x : Cycle n :=
     { mark := fun i=>QuadraticEscape.orbit c i 0/c
@@ -318,7 +319,7 @@ theorem actual_center_cycle {n : ℕ} (hn : 2<n) (c : ℂ) (hc : c≠0)
         exact he }
   have hcoef : x.mark 2-1=c := by
     change QuadraticEscape.orbit c 2 0/c-1=c
-    simp only [QuadraticEscape.orbit,zero_pow (by norm_num : (2:ℕ)≠0),zero_add]
+    simp only [QuadraticEscape.orbit,zero_pow (by norm_num : (2:ℕ) ≠ 0),zero_add]
     field_simp [hc] <;> ring
   refine ⟨x,fun _=>rfl,?_⟩
   intro i hi
