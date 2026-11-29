@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="stationary-parent-residual-20261129"></a>
+
 # Native predecessor compatibility: residual cases (draft)
 
 ## Claim

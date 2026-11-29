@@ -6117,5 +6117,22 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
     ]
+  },
+  "stationary-parent-residual-20261129": {
+    "guide": "contributions/stationary_parent_residual_20261129/NOTE.md#stationary-parent-residual-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryParentResidual.lean": [
+        "punctured_limb_compact_bridge",
+        "native_root_preconnected",
+        "disconnected_root_case_empty",
+        "deepest_mark_forces_all_contacts",
+        "selection_excludes_cutpoint",
+        "native_selection_from_two_remaining_cases",
+        "inclusive_horizon_physical_case"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
+    ]
   }
 }
