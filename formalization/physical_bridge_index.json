@@ -6117,5 +6117,22 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
     ]
+  },
+  "mapping-telescope-native-decomposition-20261129": {
+    "guide": "contributions/mapping_telescope_native_decomposition_20261129/NOTE.md#mapping-telescope-native-decomposition-20261129",
+    "theorems": {
+      "formalization/weighted/TelescopeNativeBasin.lean": [
+        "orbit_filled_mem_iff",
+        "orbit_interior_mem_iff",
+        "orbit_julia_mem_iff",
+        "marked_julia_no_interior_return_critical",
+        "holds",
+        "marked_julia_no_attracting_or_parabolic",
+        "native_s2"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
   }
 }
