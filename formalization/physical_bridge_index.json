@@ -6129,6 +6129,18 @@
         "exceptionBudget_zero",
         "shadow_by_exception_budget",
         "bounded_exception_shadowing"
+      ],
+      "formalization/weighted/QuadraticInverseHistoryCompactness.lean": [
+        "pairedLeaves_parent",
+        "actual_return_proper",
+        "extendHistory_prefix",
+        "extendHistory_step",
+        "inverse_stays_bounded",
+        "boundedHistories_closed",
+        "boundedHistories_compact",
+        "extendHistory_mem",
+        "joint_history_limit",
+        "eventually_actual_prefix"
       ]
     },
     "obligations": [
