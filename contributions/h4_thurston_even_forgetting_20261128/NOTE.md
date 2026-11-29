@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="h4-thurston-even-forgetting-20261128"></a>
+
 # Candidate: failure of two-step Thurston pullback descent under even-mark forgetting
 
 ## Claim

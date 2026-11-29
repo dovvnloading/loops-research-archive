@@ -5992,5 +5992,20 @@
     "obligations": [
       "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
     ]
+  },
+  "h4-thurston-even-forgetting-20261128": {
+    "guide": "contributions/h4_thurston_even_forgetting_20261128/NOTE.md#h4-thurston-even-forgetting-20261128",
+    "theorems": {
+      "formalization/weighted/ThurstonEvenForgetting.lean": [
+        "two_ratios_recover_marks",
+        "two_covers_recover_scale",
+        "two_step_recovers_first_even",
+        "no_two_step_even_factor",
+        "rescaling_obstructs_descent"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }

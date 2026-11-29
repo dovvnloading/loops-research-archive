@@ -361,6 +361,7 @@ formalization/weighted/ThreeReturnParent.lean	METADATA
 formalization/weighted/ThreeReturnParentTopology.lean	METADATA
 formalization/weighted/ThreeReturnPhysical.lean	METADATA
 formalization/weighted/ThreeReturnRealization.lean	METADATA
+formalization/weighted/ThurstonEvenForgetting.lean	METADATA
 formalization/weighted/TwoLevelCollisions.lean	METADATA
 formalization/weighted/TwoLevelConjugacy.lean	METADATA
 formalization/weighted/TwoLevelGateDomain.lean	METADATA
