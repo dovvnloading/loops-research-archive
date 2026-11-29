@@ -6161,7 +6161,11 @@
         "cycle4_unique",
         "named_carrier_from_geodesics",
         "named_period4_geometric_lift",
-        "period4_portrait_decomposition"
+        "native_lift_incidence",
+        "native_period4_case",
+        "period4_portrait_case_proved",
+        "period4_portrait_decomposition",
+        "period4_portrait_remaining"
       ]
     },
     "obligations": [

@@ -588,7 +588,9 @@ private theorem forwardSeq_add {W : Type*} (F : W → W) (x : W) (m n : ℕ) :
   induction n with
   | zero => simp [forwardSeq]
   | succ n ih =>
-    simpa only [forwardSeq, Nat.add_succ] using congrArg F ih
+    rw [Nat.add_succ]
+    change F (forwardSeq F (forwardSeq F x m) n) = F (forwardSeq F x (m+n))
+    exact congrArg F ih
 
 private theorem forwardSeq_mem {W : Type*} (F : W → W) (C : Set W)
     (h : MapsTo F C C) {x : W} (hx : x ∈ C) :
@@ -863,35 +865,191 @@ theorem named_period4_geometric_lift {ι : Type*} [T2Space Y]
     change T ∩ L = p ⁻¹' (Tcom ∩ Lcom)
     rw [hT,hL,preimage_inter]
   have hmem : a 0 ∈ T ∩ L := ⟨hMT ham,mem_connectedComponentIn hne⟩
+  have haF : ∀ n, F (a (n+1)) = a n := ha
   have hchain := selected_pullback_chain_full_lift p F G hp hsurj hf hs
     (selected F T L a) (selected G Tcom Lcom (p ∘ a)) (fun n => a (n+1))
     hbase (fun _ => rfl) (fun _ => rfl)
-    (fun n => by rw [ha n]; exact selected_anchor F T L a hmem ha n)
+    (fun n => by rw [haF n]; exact selected_anchor F T L a hmem haF n)
   exact ⟨fun n => (hchain n).symm,hnamed,himages,hT⟩
 
-/-- The portrait restriction is fixed before the two lift conclusions
-are tested. The complementary class retains precisely the other
-periods or other characteristic pairs. -/
+
+/-! ## Decomposition of the actual geometric-lift predicate -/
+
+/-- The target sets are independent named subsets of the actual
+quadratic filled locus and its geometric model. They are not
+defined as phaseMark or assembledCarrier. The period and portrait
+are part of the native input, not tests of the target conclusion. -/
+structure NativeGeometricLiftInstance (Y : Type*) where
+  parameter : ℂ
+  projection : quadraticFilled parameter → Y
+  period : ℕ
+  horizon : ℕ
+  leftAngle : ℚ
+  rightAngle : ℚ
+  physicalMark : ℕ → Set (quadraticFilled parameter)
+  modelMark : ℕ → Set Y
+  physicalSelected : ℕ → Set (quadraticFilled parameter)
+  modelSelected : ℕ → Set Y
+
+def NativeGeometricLiftConclusion (N : NativeGeometricLiftInstance Y) : Prop :=
+  (∀ n, n ≤ N.horizon →
+    N.projection ⁻¹' N.modelSelected n = N.physicalSelected n) ∧
+  (∀ i, i < N.period → N.projection '' N.physicalMark i ⊆ N.modelMark i)
+
+theorem native_lift_incidence (N : NativeGeometricLiftInstance Y)
+    (h : NativeGeometricLiftConclusion N)
+    (n i : ℕ) (hn : n ≤ N.horizon) (hi : i < N.period)
+    (hinc : N.modelMark i ⊆ N.modelSelected n) :
+    N.physicalMark i ⊆ N.physicalSelected n := by
+  intro x hx
+  rw [← h.1 n hn]
+  exact hinc (h.2 i hi (mem_image_of_mem N.projection hx))
+
+/-- The period-four source interface. The analytic construction of
+the cut data, the independent return cycle, the branch geometry,
+and the named paths is verified in NOTE.md §§1–4. In particular
+there is no input identifying the independent model marks with the
+constructed cycle, or asserting a full-preimage equality for T or
+for either named selected chain. -/
+structure NativePeriodFourData (N : NativeGeometricLiftInstance Y) (ι : Type*) where
+  G : Y → Y
+  continuous : Continuous N.projection
+  onto : Surjective N.projection
+  fibers : ∀ y, IsPreconnected (N.projection ⁻¹' {y})
+  conjugacy : Semiconj N.projection (quadraticFilledMap N.parameter) G
+  fiberImage : ∀ y, quadraticFilledMap N.parameter '' (N.projection ⁻¹' {y}) =
+    N.projection ⁻¹' {G y}
+  critical : quadraticFilled N.parameter
+  alpha : quadraticFilled N.parameter
+  anchors : ℕ → quadraticFilled N.parameter
+  constructed : PrimitiveCycle4 G (N.projection critical)
+  sourceCycle : PrimitiveCycle4 G (N.projection critical)
+  cutRegion : Set Y
+  constructedPhase : ∀ i : Fin 4,
+    cycle4Mark constructed i = phaseMark G 4 cutRegion i.val
+  physicalPhase : ∀ i : Fin 4, N.physicalMark i.val =
+    phaseMark (quadraticFilledMap N.parameter) 4
+      (N.projection ⁻¹' cutRegion) i.val
+  modelPhase : ∀ i : Fin 4, N.modelMark i.val = cycle4Mark sourceCycle i
+  neighbourhood : Set Y
+  connectedInjectivity : ∀ S : Set Y, IsConnected S →
+    N.projection critical ∉ S → InjOn G S
+  backwardDensity : constructed.zero ⊆ closure
+    {x | x ∈ constructed.zero ∧ ∃ n : ℕ,
+      ((return4 G)^[n]) x = N.projection critical}
+  trapping : ∀ x, (∀ n, forwardSeq (return4 G) x n ∈ neighbourhood) →
+    x ∈ constructed.zero
+  noAsymptotic : NoAsymptoticOrbit (return4 G)
+  branches : constructed.zero ⊆ sourceCycle.zero →
+    MapsTo (return4 G) (sourceCycle.zero \ constructed.zero)
+      (sourceCycle.zero \ constructed.zero) →
+    TrappingBranchData (return4 G) constructed.zero sourceCycle.zero neighbourhood ι
+  arcs : ArcSystem Y
+  physicalCarrier : Set (quadraticFilled N.parameter)
+  modelCarrier : Set Y
+  modelConnected : IsPreconnected modelCarrier
+  modelContainsMarks : (⋃ i, cycle4Mark sourceCycle i) ⊆ modelCarrier
+  modelLeast : ∀ W : Set Y, IsPreconnected W →
+    (⋃ i, cycle4Mark sourceCycle i) ⊆ W → modelCarrier ⊆ W
+  physicalPaths : ∀ x ∈ (⋃ i : Fin 4, N.physicalMark i.val),
+    ∀ y ∈ (⋃ i : Fin 4, N.physicalMark i.val),
+      N.projection ⁻¹' (arcs.arc (N.projection x) (N.projection y)) ⊆ physicalCarrier
+  physicalProjection : N.projection '' physicalCarrier ⊆ modelCarrier
+  criticalAnchor : anchors 0 ∈ N.physicalMark 0
+  alphaFiber : N.projection ⁻¹' ({N.projection alpha} : Set Y) = {alpha}
+  anchorNe : anchors 0 ≠ alpha
+  anchorStep : ∀ n, quadraticFilledMap N.parameter (anchors (n+1)) = anchors n
+  physicalChain : ∀ n, N.physicalSelected n =
+    selected (quadraticFilledMap N.parameter) physicalCarrier
+      (connectedComponentIn ({alpha} : Set (quadraticFilled N.parameter))ᶜ
+        (anchors 0)) anchors n
+  modelChain : ∀ n, N.modelSelected n =
+    selected G modelCarrier
+      (connectedComponentIn ({N.projection alpha} : Set Y)ᶜ
+        (N.projection (anchors 0))) (N.projection ∘ anchors) n
+
+/-- A particular portrait defines a class before any lift equality
+is tested. Its complement consists precisely of the other portraits. -/
 def PeriodFourPortrait (P : ℕ) (left right : ℚ) : Prop :=
   P = 4 ∧ left = 1/5 ∧ right = 4/15
 
-def PeriodFourCase {I : Type*} (P : I → ℕ) (left right : I → ℚ)
-    (lift : I → Prop) : Prop :=
-  ∀ i, PeriodFourPortrait (P i) (left i) (right i) → lift i
+/-- The fixed-portrait actual-instance case, including the previously
+proved rational-cut transport. The two independent source objects
+are identified by the two uniqueness theorems in the proof above. -/
+theorem native_period4_case {ι : Type*} [T2Space Y]
+    (N : NativeGeometricLiftInstance Y)
+    (hportrait : PeriodFourPortrait N.period N.leftAngle N.rightAngle)
+    (S : NativePeriodFourData N ι) :
+    NativeGeometricLiftConclusion N := by
+  have hcut : ∀ i : Fin 4, N.projection ⁻¹' cycle4Mark S.constructed i =
+      N.physicalMark i.val := by
+    intro i
+    rw [S.constructedPhase i, S.physicalPhase i]
+    exact phaseMark_full_preimage N.projection (quadraticFilledMap N.parameter)
+      S.G S.conjugacy S.fiberImage 4 S.cutRegion i.val
+  have ht := named_period4_geometric_lift N.parameter N.projection S.G
+    S.continuous S.onto S.fibers S.conjugacy S.critical S.alpha S.anchors
+    S.constructed S.sourceCycle S.neighbourhood S.connectedInjectivity
+    S.backwardDensity S.trapping S.noAsymptotic S.branches
+    (fun i : Fin 4 => N.physicalMark i.val) hcut S.arcs
+    S.physicalCarrier S.modelCarrier S.modelConnected S.modelContainsMarks
+    S.modelLeast S.physicalPaths S.physicalProjection S.criticalAnchor
+    S.alphaFiber S.anchorNe S.anchorStep
+  dsimp only at ht
+  obtain ⟨hchain, _, himages, _⟩ := ht
+  constructor
+  · intro n hn
+    rw [S.modelChain n, S.physicalChain n]
+    exact hchain n
+  · intro i hi
+    have hi4 : i < 4 := by rw [← hportrait.1]; exact hi
+    let j : Fin 4 := ⟨i,hi4⟩
+    have hm := S.modelPhase j
+    change N.modelMark i = cycle4Mark S.sourceCycle j at hm
+    rw [hm]
+    intro x hx
+    rw [← himages j]
+    exact hx
 
-def OtherPortraitCase {I : Type*} (P : I → ℕ) (left right : I → ℚ)
-    (lift : I → Prop) : Prop :=
-  ∀ i, ¬ PeriodFourPortrait (P i) (left i) (right i) → lift i
+def KKL_STATIONARY_NONLC_PERIOD4_PORTRAIT_GEOMETRIC_LIFT
+    {I : Type*} (N : I → NativeGeometricLiftInstance Y) : Prop :=
+  ∀ i, PeriodFourPortrait (N i).period (N i).leftAngle (N i).rightAngle →
+    NativeGeometricLiftConclusion (N i)
 
-theorem period4_portrait_decomposition {I : Type*} (P : I → ℕ)
-    (left right : I → ℚ) (lift : I → Prop)
-    (hfour : PeriodFourCase P left right lift)
-    (hother : OtherPortraitCase P left right lift) :
-    ∀ i, lift i := by
+def KKL_STATIONARY_NONLC_OTHER_PORTRAITS_GEOMETRIC_LIFT
+    {I : Type*} (N : I → NativeGeometricLiftInstance Y) : Prop :=
+  ∀ i, ¬ PeriodFourPortrait (N i).period (N i).leftAngle (N i).rightAngle →
+    NativeGeometricLiftConclusion (N i)
+
+/-- The fixed-portrait substatement is proved, with the source
+realization interface constructed in the accompanying mathematics. -/
+theorem period4_portrait_case_proved {I ι : Type*} [T2Space Y]
+    (N : I → NativeGeometricLiftInstance Y)
+    (source : ∀ i, PeriodFourPortrait (N i).period (N i).leftAngle
+      (N i).rightAngle → NativePeriodFourData (N i) ι) :
+    KKL_STATIONARY_NONLC_PERIOD4_PORTRAIT_GEOMETRIC_LIFT N := by
+  intro i hi
+  exact native_period4_case (N i) hi (source i hi)
+
+/-- Exact decomposition of the two named geometric-lift conclusions.
+Only the complementary portrait class is left after the preceding
+case theorem; neither class is defined by success of a lift test. -/
+theorem period4_portrait_decomposition {I : Type*}
+    (N : I → NativeGeometricLiftInstance Y)
+    (hfour : KKL_STATIONARY_NONLC_PERIOD4_PORTRAIT_GEOMETRIC_LIFT N)
+    (hother : KKL_STATIONARY_NONLC_OTHER_PORTRAITS_GEOMETRIC_LIFT N) :
+    ∀ i, NativeGeometricLiftConclusion (N i) := by
   intro i
-  by_cases h : PeriodFourPortrait (P i) (left i) (right i)
+  by_cases h : PeriodFourPortrait (N i).period (N i).leftAngle (N i).rightAngle
   · exact hfour i h
   · exact hother i h
 
+theorem period4_portrait_remaining {I ι : Type*} [T2Space Y]
+    (N : I → NativeGeometricLiftInstance Y)
+    (source : ∀ i, PeriodFourPortrait (N i).period (N i).leftAngle
+      (N i).rightAngle → NativePeriodFourData (N i) ι)
+    (hother : KKL_STATIONARY_NONLC_OTHER_PORTRAITS_GEOMETRIC_LIFT N) :
+    ∀ i, NativeGeometricLiftConclusion (N i) :=
+  period4_portrait_decomposition N (period4_portrait_case_proved N source) hother
 
 end LoopsStationaryRationalCutLift
