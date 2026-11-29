@@ -22,12 +22,13 @@ open LoopsQuadraticInverseGraphMatching LoopsQuadraticInverseHistoryCompactness
 noncomputable section
 
 abbrev ClosedDisk := Metric.closedBall (0 : ℂ) 1
-abbrev DiskFunction := ClosedDisk →ᵇ ℂ
+abbrev DiskFunction := BoundedContinuousFunction (↥ClosedDisk) ℂ
 
 def diskZero : ClosedDisk := ⟨0, by simp⟩
 
-def diskExtend (f : DiskFunction) (z : ℂ) : ℂ :=
-  if hz : z ∈ Metric.closedBall (0 : ℂ) 1 then f ⟨z,hz⟩ else 0
+def diskExtend (f : DiskFunction) (z : ℂ) : ℂ := by
+  classical
+  exact if hz : z ∈ Metric.closedBall (0 : ℂ) 1 then f ⟨z,hz⟩ else 0
 
 theorem diskExtend_coe (f : DiskFunction) (z : ClosedDisk) :
     diskExtend f z = f z := by
