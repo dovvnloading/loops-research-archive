@@ -183,6 +183,45 @@ theorem selected_anchor (F : X → X) (T D : Set X) (a : ℕ → X)
     rw [ha n]
     exact ih
 
+
+/-- Seed predecessors of the critical small continuum, with the
+same point selection as the limb predecessor chain. -/
+def selectedSeed (F : X → X) (K : Set X) (a : ℕ → X) : ℕ → Set X
+  | 0 => K
+  | n+1 => connectedComponentIn (F ⁻¹' selectedSeed F K a n) (a (n+1))
+
+/-- The geometric model seed chain is not an arbitrary selected chain.
+Starting with the constructed central mark and choosing the actual
+critical-limb inverse points, the whole selected seed lifts exactly,
+including at depth zero. This identifies the anchors for the L chain. -/
+theorem selectedSeed_full_preimage [CompactSpace X] [T2Space Y]
+    (p : X → Y) (F : X → X) (G : Y → Y)
+    (hp : Continuous p) (hsurj : Surjective p)
+    (hf : ∀ y, IsPreconnected (p ⁻¹' {y}))
+    (hs : Semiconj p F G) (P : ℕ) (U : Set Y) (a : ℕ → X)
+    (h0 : a 0 ∈ centralMark F P (p ⁻¹' U))
+    (ha : ∀ n, F (a (n+1)) = a n) :
+    ∀ n, p ⁻¹' selectedSeed G (centralMark G P U) (p ∘ a) n =
+      selectedSeed F (centralMark F P (p ⁻¹' U)) a n := by
+  have hmem : ∀ n, a n ∈ selectedSeed F (centralMark F P (p ⁻¹' U)) a n := by
+    intro n
+    induction n with
+    | zero => exact h0
+    | succ n ih =>
+      apply mem_connectedComponentIn
+      change F (a (n+1)) ∈ selectedSeed F (centralMark F P (p ⁻¹' U)) a n
+      rw [ha n]
+      exact ih
+  have hbase : selectedSeed F (centralMark F P (p ⁻¹' U)) a 0 =
+      p ⁻¹' selectedSeed G (centralMark G P U) (p ∘ a) 0 :=
+    (centralMark_full_preimage p F G hs P U).symm
+  have hchain := selected_pullback_chain_full_lift p F G hp hsurj hf hs
+    (selectedSeed F (centralMark F P (p ⁻¹' U)) a)
+    (selectedSeed G (centralMark G P U) (p ∘ a)) (fun n => a (n+1))
+    hbase (fun _ => rfl) (fun _ => rfl)
+    (fun n => by rw [ha n]; exact hmem n)
+  exact fun n => (hchain n).symm
+
 /-- The physical and model selected chains with the source critical
 predecessor anchors. Their base sets and phase marks are calculated
 from the common rational cuts; there is no base full-lift or mark
