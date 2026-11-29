@@ -6369,7 +6369,18 @@
         "phase_disjoint_ninth_preimage",
         "actual_retained_phase_forces_escape",
         "actual_positive_orbit_horizon_escapes",
-        "actual_regular_precritical_anchor"
+        "actual_regular_precritical_anchor",
+        "regular_real_axis_lift",
+        "actual_axis_lift",
+        "actual_global_ninth_atom",
+        "actual_terminal_pullback_isolation",
+        "enlargedCarrier_contains_core",
+        "enlargedCarrier_contains_cross",
+        "enlargedCarrier_compact_connected",
+        "enlargedCarrier_forward",
+        "enlargedCarrier_in_filled",
+        "enlargedCarrier_full_Julia",
+        "actual_enlarged_axis_lift"
       ]
     }
   }
