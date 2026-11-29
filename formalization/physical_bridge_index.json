@@ -6108,7 +6108,10 @@
         "proper_path_tail_data",
         "central_parent_induction",
         "physical_root_case_selection",
-        "parent_selection_partition"
+        "direct_Q_parent_case",
+        "actual_parent_word",
+        "parent_selection_partition",
+        "native_selection_from_complement"
       ]
     },
     "obligations": [

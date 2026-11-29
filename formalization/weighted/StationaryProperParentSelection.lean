@@ -238,10 +238,12 @@ read from the same restriction rather than from a selected anchor. -/
 def ProperParentSelection {X : Type*} [TopologicalSpace X]
     (F : X → X) (i : X → Z) (M : ℕ → Y → Z) (S : ℕ → Set Y)
     (L : ℕ → Set X) (n : ℕ) : Prop :=
-  ∀ j, 0 < j → j ≤ n →
+  (∀ j, 0 < j → j ≤ n →
     endpointFootprint (M (n-j)) S ⊆ i '' L j ∧
     ∀ x : X, i x ∈ endpointFootprint (M (n-j)) S →
-      L j = connectedComponentIn ((F^[j]) ⁻¹' L 0) x
+      L j = connectedComponentIn ((F^[j]) ⁻¹' L 0) x) ∧
+  ∃ x : X, ∀ j ≤ n,
+    i ((F^[n-j]) x) ∈ endpointFootprint (M (n-j)) S
 
 /-- The ambient proper restriction case. K is the pulled filled set,
 e is the proved filled-graph homeomorphism, and M k are the actual
@@ -344,13 +346,57 @@ theorem physical_root_case_selection
   have hsel := central_parent_induction F D T Q L A q a d n
     hF hfix hDcomp hopen hD hcover hinj hL0 hLD hQ0 hQsub hq
     hQparent hLparent hAconn hAparent hAt hAavoid hAcontact hAroot
-  intro j hj hjn
-  obtain ⟨hs, ha⟩ := hsel j hj hjn
-  rw [← hAphysical j hjn]
-  refine ⟨image_mono hs, ?_⟩
-  intro x hx
-  obtain ⟨y, hy, he⟩ := hx
-  exact ha x ((hi he) ▸ hy)
+  refine ⟨?_, ?_⟩
+  · intro j hj hjn
+    obtain ⟨hs, ha⟩ := hsel j hj hjn
+    rw [← hAphysical j hjn]
+    refine ⟨image_mono hs, ?_⟩
+    intro x hx
+    obtain ⟨y, hy, he⟩ := hx
+    exact ha x ((hi he) ▸ hy)
+  · obtain ⟨z, hz⟩ := hneE
+    refine ⟨p ⟨z, hz⟩, ?_⟩
+    intro j hj
+    rw [← hAphysical j hj]
+    exact ⟨_, ⟨⟨z, hz⟩, rfl⟩, rfl⟩
+
+/-- Every raw physical Q-parent mark whose entire nonempty footprint
+is supported by its declared small Julia set passes the case test.
+The proof does not use the selected carrier components. -/
+theorem direct_Q_parent_case {X : Type*} [TopologicalSpace X]
+    (i : X → Z) (hi : Injective i) (M : ℕ → Y → Z) (S : ℕ → Set Y)
+    (D L0 : Set X) (Q : ℕ → Set X) (a : X) (n : ℕ)
+    (havoid : a ∉ D) (hQ : ∀ j ≤ n, Q j ⊆ D)
+    (hne : ∀ k ≤ n, (endpointFootprint (M k) S).Nonempty)
+    (hmark : ∀ k ≤ n, endpointFootprint (M k) S ⊆ i '' Q (n-k)) :
+    PhysicalRootCase i M S D (Q 0) L0 a n := by
+  refine ⟨?_, ?_, Or.inr ?_⟩
+  · intro h
+    obtain ⟨x, hx, he⟩ := hmark n le_rfl h
+    exact havoid ((hi he) ▸ hQ (n-n) (by omega) hx)
+  · intro k hk
+    obtain ⟨y, hy⟩ := hne k hk
+    exact ⟨y, hy, image_mono (hQ (n-k) (by omega)) (hmark k hk hy)⟩
+  · obtain ⟨y, hy⟩ := hne n le_rfl
+    refine ⟨y, hy, ?_⟩
+    simpa only [Nat.sub_self] using hmark n le_rfl hy
+
+/-- The ordered actual-component address is read from one limiting
+point of the same occurrence. All choices of that point give the
+same entries by ProperParentSelection, so no word is preassigned. -/
+theorem actual_parent_word {X : Type*} [TopologicalSpace X]
+    (F : X → X) (i : X → Z) (M : ℕ → Y → Z) (S : ℕ → Set Y)
+    (L : ℕ → Set X) (n : ℕ)
+    (hsel : ProperParentSelection F i M S L n) :
+    ∃ x : X, (∀ j ≤ n,
+      i ((F^[n-j]) x) ∈ endpointFootprint (M (n-j)) S) ∧
+      (fun k : Fin n => connectedComponentIn ((F^[k.val+1]) ⁻¹' L 0)
+        ((F^[n-(k.val+1)]) x)) = (fun k : Fin n => L (k.val+1)) := by
+  obtain ⟨hentries, x, hx⟩ := hsel
+  refine ⟨x, hx, ?_⟩
+  funext k
+  have hk : k.val+1 ≤ n := Nat.succ_le_of_lt k.isLt
+  exact ((hentries _ (by omega) hk).2 _ (hx _ hk)).symm
 
 /-- Explicit partition of the original compatibility test, not an
 equivalent single residual: one side is the proved physical-root class,
@@ -372,5 +418,40 @@ theorem parent_selection_partition {X : Type*} [TopologicalSpace X]
   by_cases h : PhysicalRootCase i M S D Q0 (L 0) a n
   · exact hproved h
   · exact hremaining h
+
+/-- The only remaining case hypothesis in the native proper restriction
+setting is the complementary class. The positive case is discharged
+by the proved theorem above. -/
+theorem native_selection_from_complement
+    {X : Type*} [TopologicalSpace X]
+    (F : X → X) (D T : Set X) (Q L : ℕ → Set X) (q : ℕ → X)
+    (a d : X) (n : ℕ)
+    (hF : Continuous F) (hfix : F a = a)
+    (hDcomp : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (hopen : IsOpenMap F) (hD : IsOpen D)
+    (hcover : D ⊆ F '' D) (hinj : InjOn F (D ∩ F ⁻¹' D))
+    (hL0 : L 0 = T ∩ D) (hLD : ∀ j ≤ n, L j ⊆ D)
+    (hQ0 : IsPreconnected (Q 0))
+    (hQsub : ∀ j ≤ n, Q j ⊆ L j)
+    (hq : ∀ j ≤ n, q j ∈ Q j)
+    (hQparent : ∀ j < n, F '' Q (j+1) = Q j)
+    (hLparent : ∀ j < n, L (j+1) =
+      connectedComponentIn (F ⁻¹' L j) (q (j+1)))
+    (i : X → Z) (hi : Injective i) (K : Set Y) (e : K ≃ₜ X)
+    (M : ℕ → Y → Z) (hM : ∀ k ≤ n, Continuous (M k))
+    (hproper : IsProperMap (M n))
+    (hK : (M n) ⁻¹' range i = K)
+    (hgraph : ∀ (z : K) k, k ≤ n → M k z = i ((F^[k]) (e z)))
+    (S : ℕ → Set Y) (hcompact : IsCompact (closure (M n '' S 0)))
+    (hnest : Antitone S) (hne : ∀ m, (S m).Nonempty)
+    (hconn : ∀ m, IsPreconnected (S m))
+    (hinner : endpointFootprint (M n) S ⊆ i '' T)
+    (hremaining : ComplementaryParentSelection F i M S D (Q 0) L a n) :
+    ProperParentSelection F i M S L n := by
+  apply parent_selection_partition F i M S D (Q 0) L a n _ hremaining
+  exact physical_root_case_selection F D T Q L q a d n
+    hF hfix hDcomp hopen hD hcover hinj hL0 hLD hQ0 hQsub hq
+    hQparent hLparent i hi K e M hM hproper hK hgraph S hcompact
+    hnest hne hconn hinner
 
 end LoopsStationaryProperParentSelection

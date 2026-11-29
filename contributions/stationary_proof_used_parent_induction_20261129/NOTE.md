@@ -36,7 +36,7 @@ Use the exact definitions in
 (X=K(F)), (D=\mathfrak L_0), (a=\alpha_F), (Q_0) the critical
 primitive small Julia continuum, (Q_{j+1}=\phi_0(Q_j)),
 (L_j=L_0^j), (L_0=T\cap D).
-The branch (phi_0) is the unique inverse in (D) above (D). The
+The branch (φ₀) is the unique inverse in (D) above (D). The
 canonical (L_{j+1}) is a **whole** component of (F^{-1}(L_j)) containing
 (Q_{j+1}). This fixes the component sequence independently of the path.
 
@@ -55,9 +55,9 @@ maps, not an extension of (F) to arbitrary ambient paths.
 Fix the deep endpoint of the supplied proper path (reverse its
 parameterization if necessary). Take cofinal connected nonempty tails
 (S_m=\gamma((0,r_m))), (r_m\downarrow0). In the ambient stage-0 surface put
-[
+$
  J_k=\bigcap_m\overline{M_k(S_m)}^{U^0}.
-]
+$
 All these are defined without reference to (L_j), and use the same
 endpoint occurrence, not unrelated branches of a trace. Inclusion of
 (X) into (U^0) is implicit in the following tests.
@@ -98,9 +98,9 @@ For (E=\bigcap_m\overline{S_m}^{U^n}), properness of (P_n) makes
 (P_n^{-1}(\overline{P_n(S_0)})) compact. Every source tail closure is a
 closed subset of it. Nested compactness and connectedness give a
 nonempty connected compact (E). For each continuous (M_k) we have
-[
+$
  M_k(E)=\bigcap_m\overline{M_k(S_m)}=J_k.
-]
+$
 Indeed continuous images commute with closure of a relatively compact
 set and with decreasing nonempty compact intersections. This proves
 both directions, including the existence of a single limiting source
@@ -147,9 +147,9 @@ every depth in the positive class, not just at its deepest point.
 
 To verify the actual-component word, for every (x\in A_j), (j>0),
 the selected component is the full component
-[
+$
  L_j=\operatorname{Comp}_x((F^j)^{-1}(L_0)).
-]
+$
 For (j=1) this is the proved predecessor component anchored at any
 point of (A_1\subset L_1). For the induction, (F(x)\in A_{j-1});
 the component-of-a-pullback composition identity
@@ -175,24 +175,105 @@ and limb contacts without LC.
 
 The Lean module `StationaryProperParentSelection.lean` gives
 `proper_tail_covariance`, `proper_path_tail_data`,
-`central_parent_induction`, `physical_root_case_selection`, and
-`parent_selection_partition`. The latter explicitly assembles the
-disjoint cases; `ComplementaryParentSelection` denotes only the
+`central_parent_induction`, `physical_root_case_selection`,
+`direct_Q_parent_case`, `actual_parent_word`,
+`parent_selection_partition`, and `native_selection_from_complement`.
+The final theorem uses the proved positive case directly and requires
+only the complementary case hypothesis; `actual_parent_word` extracts
+an ordered tuple from one common endpoint point, not independent
+anchors at different stages; `ComplementaryParentSelection` denotes only the
 complement. Every word entry is an equality of whole connected sets.
 The tests and conclusions are about the actual endpoint footprints
 of the ambient maps and the actual filled graph. They are not a
 finite labelled surrogate.
 
-**Nonvacuity audit:** the positive condition is not a test for
-the conclusion. In particular a genuine inner endpoint supported on
-the central small-Julia mark at each parent has compact footprint
-contained in that mark, hence in (D), and its terminal mark is (Q_0),
-which avoids (a). This verifies the physical tests on independently
-supplied direct physical (Q)-marked occurrences. It does not infer
-existence of a particular leaf of (A_n) or a proof-used host from
-the availability of a continuum. A native witness for the conditional
-class is described in the following verification amendment; the
-incoming-window existential demand is not used.
+### Actual nonempty class (native restriction witness)
+
+The conditional row quantifies independently supplied proper restrictions;
+it does not demand that we construct the occurrence of a particular
+unbreakable Wave. To exhibit a nonempty class of such native inputs,
+use the actual periodically repelling quadratic parameter from the
+merged [exact native first-return audit](../../research/independent_audits/virtual-reached-clock_20261126/NOTE.md),
+§4.2, reviewed in [#160](https://github.com/dovvnloading/loops-research-archive/pull/160).
+This is not using that PR's open target as a hypothesis: its independently
+proved parameter calculation and KL first-child construction give the
+following concrete input. Let \(x_j=f_c^j(0)\) and let \(c_*\) be the
+unique root of \(x_6+x_3=0\) in
+\((-179033/100000,-179032/100000)\). The cited rational interval
+certificate gives \(a_*=x_3\in(1/5,1/4)\), \(x_6=-a_*\),
+\(x_4<-17/10\), \(x_5>6/5\), \(x_2>7/5\), and the primitive
+period-three central quadratic-like first return \(f_{c_*}^3\).
+Its critical point has finite orbit ending in the repelling period-three
+cycle. The same source verifies periodic repellence and the
+rotation-\(1/2\) limb data. This is a real Misiurewicz quadratic.
+The witness is for the conditional compatibility row (which has no
+\(q>b\) hypothesis), not the later high-type Wave count.
+
+Here is the physical carrier check. The critical little filled set is
+exactly \([-a_*,a_*]\). The cited audit proves this interval lies in
+the central first-child domain and is invariant under the proper
+degree-two return. To prove equality, straighten the connected return
+using the imported DOUADY_HUBBARD_CONNECTED_QUADRATIC_LIKE_STRAIGHTENING.
+The straightened quadratic has critical value \(s\ne0\) mapping to
+a distinct fixed point \(p\); \(p^2+s=p=s^2+s\) forces \(p=-s\),
+hence \(s=-2,p=2\). The filled set of \(z^2-2\) is \([-2,2]\),
+as follows also from \(z=u+u^{-1}\), which semiconjugates squaring:
+points off this interval have \(|u|>1\) and escape. Under the
+straightening homeomorphism the two interval endpoints \(a_*,-a_*\)
+map to \(-2,2\); the connected interval image contains both ends
+and is the whole filled interval. Thus there are no extra points
+in the critical little filled set.
+
+The other two cycle members are
+\(K_1=[c_*,x_4]\), \(K_2=[x_5,x_2]\). The ambient real invariant
+interval contains the real segment \([c_*,x_2]\); this segment joins
+all three cycle members. In the native LC physical category the
+filled set is a dendrite (KKL_STATIONARY_LC_TERMINAL_SHEET_MCI).
+Here local connectivity also follows from the classical postcritically
+finite Misiurewicz theorem. Its unique arcs between real points
+are those real segments. Consequently the native least carrier
+\(T\) is exactly \([c_*,x_2]\). The dividing fixed point is negative;
+\(K_2\) lies in the critical limb and \(f(K_2)=Q_0\).
+The proved unique critical-limb inverse therefore gives \(Q_1=K_2\).
+The full depth-one pulled carrier is
+\[
+ f^{-1}(T)=[-|c_*|,|c_*|],
+\]
+since \(w-c_*\) is nonnegative for \(w\in T\), and
+\(x_2-c_*=c_*^2\).
+
+Take an ordinary polynomial-like restriction of \(f_{c_*}\) over
+a sufficiently large equipotential disk and its degree-two preimage,
+with the inclusion immersion (a native special case of the
+Kahn/KKL pair). Pick two distinct sufficiently close real points
+\(u,v\) in the interior of \(K_2\). The upper semicircle with diameter
+\([u,v]\) is in the source and target disks because \(K_2\) is compact
+in both; its interior is off both real carriers. Its endpoints
+are distinct inner ideal accesses in the two interval complements.
+The path is proper on both surfaces, and since the entire open
+target path lies in the source complement, its restriction through
+the inclusion is the whole path. Orient the specified deep endpoint
+toward \(u\). The actual two parent footprints are
+\(J_0=\{u\}\subset Q_1\) and \(J_1=\{f(u)\}\subset Q_0\).
+They have the declared physical \(Q\)-parent itinerary and satisfy
+all three independent tests. Depth \(n=1\) belongs to \(1\le n<b+2\).
+The same witness works for all choices of sufficiently close interior
+endpoints, not just one chosen coordinate. Thus the case is nonempty
+on native independently supplied restriction inputs, rather than
+on an invented symbolic tower.
+
+In Lean, direct_Q_parent_case proves the raw-mark inclusion test for
+nonempty physical footprints supported in the declared Q-parent
+continua, and the main theorem handles arbitrary proper restrictions
+in the wider physical-root class. The explicit parameter and the
+existence of the ordinary source proper restriction above are
+source-level identification/nonvacuity arguments; we do not claim a
+formal construction of the KKL proof-used leaf family. In particular
+we do **not** assert that the displayed semicircle is a member of a
+particular \(A_n\) selected by an unbreakable-Wave execution. If
+"proof-used" is strengthened beyond the ledger's independently
+supplied conditional domain to require a specified such execution,
+its actual occurrence remains in the separate incoming-window gate.
 
 ## Dependencies
 
@@ -204,7 +285,11 @@ KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN,
 KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN,
 PQL_ITERATE_FILLED_GRAPH_NATURALITY,
 TERMINAL_NATIVE_HUBBARD_CARRIER_FULLNESS,
-KKL_STATIONARY_LC_TERMINAL_SHEET_MCI (only for the LC corollary).
+KKL_STATIONARY_LC_TERMINAL_SHEET_MCI (for the LC corollary and witness),
+DOUADY_HUBBARD_CONNECTED_QUADRATIC_LIKE_STRAIGHTENING (witness only).
+The actual parameter and native return calculation in #160 §4.2 are
+used as an already established geometric construction, not as an
+assumption of its open ledger obligation.
 Use standard compactness, continuity and annular ideal-end definitions
 of the native source. Formal proof dependencies are the already merged
 StationaryPhysicalItinerary, SaturatedTelescope, PrimeEndSectorImpressions
