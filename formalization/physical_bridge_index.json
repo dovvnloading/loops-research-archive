@@ -6128,6 +6128,10 @@
         "marked_julia_no_interior_return_critical",
         "marked_julia_no_attracting_or_parabolic",
         "native_s2"
+      ],
+      "formalization/weighted/TelescopeNativeParts.lean": [
+        "phase_test_preserved",
+        "native_cycle_s2"
       ]
     },
     "obligations": [
