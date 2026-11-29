@@ -743,6 +743,16 @@ private theorem pulled_image_in_S (L : CrossLengths c a) :
   rw [←hh]
   exact U_subset_S c a hx
 
+private theorem component_image_bound_at {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y]
+    (W : Set X) (V J : Set Y) (F : X→Y) (hF : Continuous F)
+    (hm : MapsTo F W V) (x : X) (hx : x∈W)
+    (y : Y) (hy : F x=y) (hJ : connectedComponentIn V y=J) :
+    MapsTo F (connectedComponentIn W x) J := by
+  have h := component_image_bound W V F hF hm x hx
+  rw [hy,hJ] at h
+  exact h
+
 private theorem pulled_component_image_K (L : CrossLengths c a) (hc : TipParameter c)
     (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
     MapsTo (fun z : ℂ => (orbit (c:ℂ) 9 z).re)
@@ -752,16 +762,12 @@ private theorem pulled_component_image_K (L : CrossLengths c a) (hc : TipParamet
   have hF : Continuous (fun z : ℂ => (orbit (c:ℂ) 9 z).re) :=
     Complex.continuous_re.comp ((orbit_continuous 9).comp
       (continuous_const.prodMk continuous_id))
-  have hm := component_image_bound (pulledInventory L) (S c a)
-    (fun z : ℂ => (orbit (c:ℂ) 9 z).re) hF (pulled_image_in_S L) 0 h0W
-  have ht : (orbit (c:ℂ) 9 0).re=P c 9 := orbit_zero_re c 9
   have hleft : P c 9∈K c :=
-    ⟨le_rfl,by linarith [(source_critical_bounds c hc).2.2.2.2.1,k_pos hc]⟩
-  have hcomp : connectedComponentIn (S c a) ((orbit (c:ℂ) 9 0).re)=K c :=
-    (congrArg (connectedComponentIn (S c a)) ht).trans
-      (terminal_exact_component c a hc ha _ hleft)
-  rw [hcomp] at hm
-  exact hm
+    ⟨le_rfl,le_trans (source_critical_bounds c hc).2.2.2.2.1.le (k_pos hc).le⟩
+  exact component_image_bound_at (pulledInventory L) (S c a) (K c)
+    (fun z : ℂ => (orbit (c:ℂ) 9 z).re) hF (pulled_image_in_S L)
+    (0:ℂ) h0W (P c 9) (orbit_zero_re c 9)
+    (terminal_exact_component c a hc ha (P c 9) hleft)
 
 theorem central_pulled_atom (L : CrossLengths c a) (hc : TipParameter c)
     (ha : 3/32<a ∧ a<1/10 ∧ R c 3 a=a) :
