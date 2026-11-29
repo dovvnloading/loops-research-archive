@@ -122,9 +122,12 @@ theorem budget_realizes_selected_component (R : SelectedReturn)
     constructor
     · rintro ⟨w,hw,he⟩
       have hw' : w ∈ targetDisk := hsub (Metric.ball_subset_closedBall hw)
-      refine ⟨he ▸ hgm hw',?_⟩
-      rw [hmap,← he]
-      simpa only [p,hgr hw'] using hw
+      change g w = z^d at he
+      refine ⟨by rw [← he]; exact hgm hw',?_⟩
+      rw [hmap]
+      change p (z^d) ∈ openDisk
+      rw [← he,hgr hw']
+      exact hw
     · rintro ⟨hz,hw⟩
       refine ⟨R.map z,hw,?_⟩
       rw [hmap]
@@ -133,7 +136,7 @@ theorem budget_realizes_selected_component (R : SelectedReturn)
   have hrel : closure U ∩ R.map ⁻¹' openDisk ⊆ U := by
     intro z hz
     let B : Set ℂ := (fun w : ℂ => w^d) ⁻¹' Metric.closedBall (0:ℂ) 2
-    have hBc : IsClosed B := isClosed_closedBall.preimage (continuous_id.pow d)
+    have hBc : IsClosed B := (Metric.isClosed_closedBall : IsClosed (Metric.closedBall (0:ℂ) 2)).preimage (continuous_id.pow d)
     have hUB : U ⊆ B := fun w hw =>
       Metric.ball_subset_closedBall ((hUdesc w).mp hw).1
     have hzB : z ∈ B := (hBc.closure_subset_iff.mpr hUB) hz.1
