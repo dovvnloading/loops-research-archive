@@ -6117,5 +6117,24 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
     ]
+  },
+  "stationary-ray-pair-20261129": {
+    "guide": "contributions/stationary_ray_pair_20261129/NOTE.md#stationary-ray-pair-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryCriticalRayPair.lean": [
+        "radial_square_pair",
+        "critical_value_ray_inverse",
+        "opposite_rays_disjoint",
+        "landed_ray_closed",
+        "critical_ray_pair_singleton_contact",
+        "critical_ray_pair_plane_separator",
+        "landed_critical_ray_singleton_separator",
+        "critical_ray_successor_singleton",
+        "canonical_critical_predecessor_singleton"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION"
+    ]
   }
 }
