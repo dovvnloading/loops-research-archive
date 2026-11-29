@@ -444,7 +444,7 @@ theorem singleton_all_interior (E : BoundaryTable N) (hs : (N.limit 0).Subsingle
       (isOpen_interior.preimage (returnAngle_continuous N.q))
     have hsub : U ⊆ N.A (n+1) a := by
       intro y hy
-      exact ⟨interior_subset hy.1,interior_subset hy.2⟩
+      exact ⟨interior_subset hy.1,show returnAngle N.q y ∈ N.A n (a+1) from interior_subset hy.2⟩
     have hm : x ∈ U := ⟨E.singleton_branch_interior hs a x hx,
       ih (a+1) _ ((N.limit_shift a).1 hx)⟩
     exact interior_maximal hsub hU hm
@@ -703,7 +703,7 @@ theorem alternating_interior (N : NativeData) (hq : N.q = 2) (hr : N.root = root
       (isOpen_interior.preimage (returnAngle_continuous N.q))
     have hs : U ⊆ N.A (n+1) a := by
       intro x hx
-      exact ⟨interior_subset hx.1,interior_subset hx.2⟩
+      exact ⟨interior_subset hx.1,show returnAngle N.q x ∈ N.A n (a+1) from interior_subset hx.2⟩
     apply interior_maximal hs hU
     refine ⟨?_,?_⟩
     · rw [hb,hw]
