@@ -441,8 +441,14 @@ theorem native_source_image_open (s : NativeStage c W X)
       have h : s.sourceProjection ⟨s.geom.sectionMap a, hφ⟩ =
           s.sourceProjection ⟨z, hz'⟩ := by
         apply Subtype.ext
-        exact (s.sourceProjection_eq _).trans
-          ((s.geom.section_eq a ha').trans (s.sourceProjection_eq _).symm)
+        calc
+          (s.sourceProjection ⟨s.geom.sectionMap a, hφ⟩ : ℂ) =
+              (quad c)^[s.geom.clock] (s.geom.sectionMap a) :=
+            s.sourceProjection_eq ⟨s.geom.sectionMap a, hφ⟩
+          _ = a := s.geom.section_eq a ha'
+          _ = (quad c)^[s.geom.clock] z := rfl
+          _ = (s.sourceProjection ⟨z, hz'⟩ : ℂ) :=
+            (s.sourceProjection_eq ⟨z, hz'⟩).symm
       exact ⟨a, ha', congrArg Subtype.val (s.sourceProjection.injective h)⟩
   rw [he]
   exact isOpen_interior.inter
@@ -489,11 +495,10 @@ theorem native_phase_image (s : NativeStage c W X) (k l : ℕ) (hkl : k ≤ l) :
     (quad c)^[l-k] '' s.phaseDomain k = s.phaseDomain l := by
   unfold NativeStage.phaseDomain
   rw [Set.image_image]
-  have he : (quad c)^[l-k] ∘ (quad c)^[k] = (quad c)^[l] := by
+  have he : (fun z : ℂ => (quad c)^[l-k] ((quad c)^[k] z)) = (quad c)^[l] := by
     funext z
-    change (quad c)^[l-k] ((quad c)^[k] z) = (quad c)^[l] z
     rw [← Function.iterate_add_apply, Nat.sub_add_cancel hkl]
-  rw [he]
+  exact congrArg (fun f : ℂ → ℂ => f '' s.sourceImage) he
 
 theorem native_phase_injective (s : NativeStage c W X) (k l : ℕ)
     (hkl : k ≤ l) (hl : l ≤ s.geom.clock) :
