@@ -137,7 +137,9 @@ theorem singleton_fiber_small_carrier_neighborhood (p : X → V)
     LoopsTerminalFiberExclusion.compact_connected_envelope W' {p a}
       hW'o hW'c isCompact_singleton (singleton_subset_iff.mpr hpW')
   have haBi : p a ∈ interior B := haB (mem_singleton _)
-  have haB' : a ∈ p ⁻¹' B := interior_subset haBi
+  have haB' : a ∈ p ⁻¹' B := by
+    change p a ∈ B
+    exact interior_subset haBi
   have hBk' : IsConnected (p ⁻¹' B) :=
     ⟨⟨a, haB'⟩, preconnected_preimage_closed_fibers p hp.isClosedMap hsurj
       hf hBk.isPreconnected⟩
@@ -151,7 +153,9 @@ theorem singleton_fiber_small_carrier_neighborhood (p : X → V)
     have hzW : p z ∈ W := hW's (hBW hz.2)
     exact hzW ⟨z, hzO, rfl⟩
   · intro z hz
-    exact ⟨hz.1, interior_subset hz.2⟩
+    refine ⟨hz.1, ?_⟩
+    change p z ∈ B
+    exact interior_subset (show p z ∈ interior B from hz.2)
 
 end Root
 
