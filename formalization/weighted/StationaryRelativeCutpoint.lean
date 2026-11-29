@@ -412,6 +412,90 @@ theorem ambient_singletons_from_fiber_theorem
   obtain ⟨y, hy⟩ := hambient θ ha
   exact impression_from_singleton_fiber X p a hf _ ha y hy
 
+/-- Native source inputs before the two geometric consequences
+(ambient singleton impressions and small relative neighborhoods)
+are derived. The quotient is on the genuine filled-set subtype. -/
+structure NativeCarrierEndInputs (X : Set Z) (T : Set X) (a : X)
+    (far : Z) (A V : Type*) [MetricSpace A] [CompactSpace A]
+    [TopologicalSpace V] [CompactSpace V] [T2Space V] [LocallyConnectedSpace V] where
+  filledCompact : IsCompact X
+  carrierClosed : IsClosed T
+  carrierConnected : IsConnected T
+  quotient : X → V
+  quotientContinuous : Continuous quotient
+  quotientOnto : Surjective quotient
+  quotientFibers : ∀ y, IsPreconnected (quotient ⁻¹' {y})
+  fixedFiber : quotient ⁻¹' ({quotient a} : Set V) = {a}
+  continuumIntersection : ∀ U W : Set X, IsClosed U → IsClosed W →
+    IsConnected U → IsConnected W → IsPreconnected (U ∩ W)
+  chain : ActualShadowChain ((Subtype.val : X → Z) '' T) far
+  coord : Z → A
+  radii : ℕ → ℝ
+  radiiNest : Antitone radii
+  radiiPos : ∀ m, 0 < radii m
+  radiiSmall : ∀ ε > 0, ∃ m, radii m < ε
+  denseExterior : Dense Xᶜ
+  carrierFull : IsPreconnected (((Subtype.val : X → Z) '' T)ᶜ)
+  farOutside : far ∉ (Subtype.val : X → Z) '' T
+  capConnected : ∀ θ m, IsPreconnected (ambientCap X coord radii θ m)
+  ambientFiber : ∀ θ, (a : Z) ∈ chainImpression (ambientCap X coord radii θ) →
+    ∃ y : V, chainImpression (ambientCap X coord radii θ) ⊆
+      (Subtype.val : X → Z) '' (quotient ⁻¹' ({y} : Set V))
+  smallRegions : ∀ ε > 0, ∃ O : Set Z, IsOpen O ∧ (a : Z) ∈ O ∧
+    O ⊆ ball (a : Z) ε ∧ far ∉ O ∧ IsPreconnected Oᶜ
+  planeSeparation : PlanarPointSeparation (Z := Z)
+
+/-- Assemble the relative geometry from the imported ambient quotient
+and actual primitive crosscut data. Both geometric consequence fields
+are proved here, not supplied as additional endpoint hypotheses. -/
+def NativeCarrierEndInputs.geometry
+    {V : Type*} [TopologicalSpace V] [CompactSpace V] [T2Space V]
+    [LocallyConnectedSpace V]
+    {X : Set Z} {T : Set X} {a : X} {far : Z}
+    (d : NativeCarrierEndInputs X T a far A V) :
+    RelativeEndGeometry X ((Subtype.val : X → Z) '' T) (a : Z) far A where
+  chain := d.chain
+  coord := d.coord
+  radii := d.radii
+  radiiNest := d.radiiNest
+  radiiPos := d.radiiPos
+  radiiSmall := d.radiiSmall
+  denseExterior := d.denseExterior
+  carrierSubset := by
+    rintro _ ⟨x, _, rfl⟩
+    exact x.property
+  carrierClosed := by
+    letI : CompactSpace X := isCompact_iff_compactSpace.mp d.filledCompact
+    exact (d.carrierClosed.isCompact.image continuous_subtype_val).isClosed
+  carrierConnected := d.carrierConnected.image _ continuous_subtype_val.continuousOn
+  carrierFull := d.carrierFull
+  farOutside := d.farOutside
+  ambientCapConnected := d.capConnected
+  ambientSingleton := ambient_singletons_from_fiber_theorem X d.quotient a d.fixedFiber
+    d.coord d.radii d.ambientFiber
+  carrierNeighborhoods := by
+    intro haT
+    obtain ⟨x, hx, he⟩ := haT
+    have heq : x = a := Subtype.ext he
+    exact native_small_carrier_neighborhoods X d.filledCompact T d.carrierClosed
+      d.carrierConnected a (heq ▸ hx) d.quotient d.quotientContinuous
+      d.quotientOnto d.quotientFibers d.fixedFiber d.continuumIntersection
+  smallRegions := d.smallRegions
+  planeSeparation := d.planeSeparation
+
+/-- The actual relative singleton follows directly from the native
+ambient fiber and crosscut data, with no small-neighborhood or
+ambient-singleton consequence as an extra argument. -/
+theorem native_relative_impression_from_kiwi
+    {V : Type*} [TopologicalSpace V] [CompactSpace V] [T2Space V]
+    [LocallyConnectedSpace V]
+    (X : Set Z) (T : Set X) (a : X) (far : Z)
+    (d : NativeCarrierEndInputs X T a far A V)
+    (ha : (a : Z) ∈ chainImpression d.chain.shadow) :
+    chainImpression d.chain.shadow = {(a : Z)} :=
+  relative_impression_singleton X ((Subtype.val : X → Z) '' T) a far d.geometry ha
+
+
 end Physical
 
 section Restriction
@@ -443,6 +527,41 @@ theorem native_terminal_hsingle
     have hh := hsub ⟨x, hx, rfl⟩
     rw [hI] at hh
     exact mem_singleton_iff.mpr (hji hh)
+  · exact singleton_subset_iff.mpr ha
+
+
+/-- Source-facing hsingle from primitive native geometry, rather
+than from a supplied relative singleton or a supplied principal
+point. The whole deduction from the imported ambient fiber is
+performed by native_relative_impression_from_kiwi. -/
+theorem native_terminal_hsingle_from_kiwi
+    {V : Type*} [TopologicalSpace V] [CompactSpace V] [T2Space V]
+    [LocallyConnectedSpace V]
+    (X : Set Z) (T : Set X) (a : X) (far : Z)
+    (d : NativeCarrierEndInputs X T a far A V)
+    (j : U → Z) (hj : Continuous j) (hji : Injective j)
+    (a0 : U) (ha0 : j a0 = (a : Z))
+    (P : Y → U) (S : ℕ → Set Y)
+    (hcofinal : ∀ m, ∃ l, j '' (P '' S l) ⊆ d.chain.shadow m)
+    (ha : a0 ∈ endpointFootprint P S) :
+    endpointFootprint P S = {a0} := by
+  have hsub : j '' endpointFootprint P S ⊆ chainImpression d.chain.shadow := by
+    rintro _ ⟨x, hx, rfl⟩
+    apply mem_iInter.mpr
+    intro m
+    obtain ⟨l, hl⟩ := hcofinal m
+    exact closure_mono hl
+      (image_closure_subset_closure_image hj ⟨x, mem_iInter.mp hx l, rfl⟩)
+  have hac : (a : Z) ∈ chainImpression d.chain.shadow := by
+    rw [← ha0]
+    exact hsub ⟨a0, ha, rfl⟩
+  have hs := native_relative_impression_from_kiwi X T a far d hac
+  apply Subset.antisymm
+  · intro x hx
+    have h := hsub ⟨x, hx, rfl⟩
+    rw [hs] at h
+    have he : j x = (a : Z) := h
+    exact mem_singleton_iff.mpr (hji (he.trans ha0.symm))
   · exact singleton_subset_iff.mpr ha
 
 /-- Misses are tested first, so the cutpoint-only class excludes all
@@ -512,6 +631,52 @@ theorem strict_prefix_complement_from_remaining {W : Type*} [TopologicalSpace W]
     · intro h
       exact hneg ⟨ha, hall, Or.inr h⟩
   exact hroot ⟨hm, ha, hrootbad.1, hrootbad.2⟩
+
+/-- The strict-prefix case assembly with only the primitive native
+inputs. In particular the relative singleton and the compact
+carrier neighborhoods are not hypotheses of this theorem. -/
+theorem strict_prefix_complement_from_kiwi {W V : Type*} [TopologicalSpace W]
+    [TopologicalSpace V] [CompactSpace V] [T2Space V] [LocallyConnectedSpace V]
+    (F : W → W) (i : W → U) (hi : Injective i) (D Q0 : Set W)
+    (L : ℕ → Set W) (a : W) (haD : a ∉ D)
+    (M : ℕ → Y → U) (S : ℕ → Set Y) (b n : ℕ)
+    (_hn : 0 < n) (_hH : n < b+2)
+    (X : Set Z) (T : Set X) (aX : X) (far : Z)
+    (d : NativeCarrierEndInputs X T aX far A V)
+    (j : U → Z) (hj : Continuous j) (hji : Injective j)
+    (haX : j (i a) = (aX : Z))
+    (hcofinal : ∀ m, ∃ l, j '' (M n '' S l) ⊆ d.chain.shadow m)
+    (hmiss : MissedContact i M S D n → ProperParentSelection F i M S L n)
+    (hroot : DisconnectedRootOnly i M S D Q0 (L 0) a n →
+      ProperParentSelection F i M S L n) :
+    ComplementaryParentSelection F i M S D Q0 L a n := by
+  classical
+  intro hneg
+  by_cases hm : MissedContact i M S D n
+  · exact hmiss hm
+  have ha : i a ∉ endpointFootprint (M n) S := by
+    intro hac
+    have hs := native_terminal_hsingle_from_kiwi X T aX far d
+      j hj hji (i a) haX (M n) S hcofinal hac
+    apply hm
+    refine ⟨n, le_rfl, ?_⟩
+    rw [hs]
+    rintro ⟨z, hz, w, hw, he⟩
+    have hz' : z = i a := hz
+    exact haD ((hi (he.trans hz')) ▸ hw)
+  have hall : ∀ k ≤ n, (endpointFootprint (M k) S ∩ i '' D).Nonempty := by
+    intro k hk
+    by_contra h
+    exact hm ⟨k, hk, h⟩
+  have hrootbad : ¬ IsPreconnected (L 0) ∧
+      ¬ (endpointFootprint (M n) S ∩ i '' Q0).Nonempty := by
+    constructor
+    · intro h
+      exact hneg ⟨ha, hall, Or.inl h⟩
+    · intro h
+      exact hneg ⟨ha, hall, Or.inr h⟩
+  exact hroot ⟨hm, ha, hrootbad.1, hrootbad.2⟩
+
 
 end Restriction
 end LoopsStationaryRelativeCutpoint

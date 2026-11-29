@@ -6133,9 +6133,12 @@
         "small_crosscut_confines_shadow",
         "relative_impression_singleton",
         "ambient_singletons_from_fiber_theorem",
+        "native_relative_impression_from_kiwi",
         "native_terminal_hsingle",
+        "native_terminal_hsingle_from_kiwi",
         "native_cutpoint_only_empty",
-        "strict_prefix_complement_from_remaining"
+        "strict_prefix_complement_from_remaining",
+        "strict_prefix_complement_from_kiwi"
       ]
     },
     "obligations": [

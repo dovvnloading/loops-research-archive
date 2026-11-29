@@ -190,6 +190,15 @@ and \(J_n\cap Q_0=\varnothing\).
 These are disjoint and exhaust the original COMPLEMENT class.
 The theorem strict_prefix_complement_from_remaining invokes
 native_cutpoint_only_empty and requires only M and R.
+The source-facing strict_prefix_complement_from_kiwi theorem goes
+one level further: NativeCarrierEndInputs.geometry constructs the
+relative geometry record from the primitive native quotient, ambient
+impression-fiber containment, and crosscut data, discharging both
+small carrier neighborhoods and ambient singleton impressions inside
+Lean. native_terminal_hsingle_from_kiwi invokes this construction and
+the full relative singleton deduction. The final source-facing
+assembly therefore does not accept hsingle, a principal-point
+hypothesis, or a small-relative-neighborhood consequence as input.
 Both remaining classes retain the same original native
 restriction quantifier and actual-component conclusion.
 All cutpoint records in M remain in M; no statement about their
