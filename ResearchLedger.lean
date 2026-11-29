@@ -473,6 +473,12 @@ def claims : Array Claim := #[
   ⟨"VIRTUAL_CYLINDER_TARGET_ADDRESS_SELECTOR", .openGoal, [174, 222, 304, 418], []⟩,
   ⟨"VIRTUAL_WAVE_DEMAND_SCHEMA", .openGoal, [148, 149], []⟩,
   ⟨"VIRTUAL_FINITE_WORD_ROOT_PORTRAIT_AUTHORIZATION", .openGoal, [226, 221, 153, 222, 419, 420], []⟩,
+  -- Open: whole-trace cofinality exactly on singleton, finite-stage-interior footprints.
+  -- Retain ordinary/one-sided sector tracks, full impression equality and separate protection.
+  -- Merged PR #156, NOTE.md Section 5 (referee comment 7192034131): actual ambient
+  -- q=2,n=1 real 3/9 Misiurewicz all-left address has two distinct prime ends 1/3 and 2/3
+  -- with the same impression {alpha}; the universal whole-trace clause is false.
+  -- See research/independent_audits/decoration_end_cofinality_20261126/NOTE.md.
   ⟨"DIRECT_DECORATION_END_PRIME_END_COFINALITY", .openGoal, [174], []⟩,
   ⟨"VIRTUAL_END_BLOWUP_REALIZATION", .openGoal, [421, 422, 301, 234, 302], []⟩,
   ⟨"VIRTUAL_DISCONNECTED_MARKING_TRANSFER", .openGoal, [174, 222, 303, 419, 421, 422, 423], []⟩,
