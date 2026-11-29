@@ -152,7 +152,8 @@ theorem central_parent_induction (F : X → X) (D T : Set X)
     have hcomp := limb_inverse_component F D B a d (q 1) hfix hDcomp
       hopen hD hcover hinj (hBsub.trans (hLD 0 (Nat.zero_le n))) hBpre hqb
     rw [hcomp, hLparent 0 hn]
-    apply Subset.antisymm (connectedComponentIn_mono _ (fun z hz => hBsub hz))
+    have hsubpre : F ⁻¹' B ⊆ F ⁻¹' L 0 := preimage_mono hBsub
+    apply Subset.antisymm (connectedComponentIn_mono (q 1) hsubpre)
     have hLpre : IsPreconnected (L 1) := hpreL 0 hn
     have himage : IsPreconnected (F '' L 1) := hLpre.image F hF.continuousOn
     have himageSub : F '' L 1 ⊆ L 0 := by
@@ -215,7 +216,7 @@ theorem central_parent_induction (F : X → X) (D T : Set X)
       have ht : (F^[k+1]) (F x) ∈ L 0 := by
         have h := hAL (k+1) (by omega) hfx
         rw [he] at h
-        exact connectedComponentIn_subset _ _ h
+        exact connectedComponentIn_subset ((F^[k+1]) ⁻¹' L 0) (F x) h
       rw [hcomp, he, LoopsSaturatedTelescope.component_pullback_comp F
         (F^[k+1]) (L 0) x hF ht]
       rw [← Function.iterate_succ]
@@ -299,6 +300,7 @@ theorem physical_root_case_selection
       rw [har, Function.iterate_succ_apply']
     · rintro _ ⟨z, rfl⟩
       refine ⟨(F^[n-(j+1)]) (p z), ⟨z, rfl⟩, ?_⟩
+      change F ((F^[n-(j+1)]) (p z)) = (F^[n-j]) (p z)
       rw [har, Function.iterate_succ_apply']
   have hAphysical (j : ℕ) (hj : j ≤ n) :
       i '' A j = endpointFootprint (M (n-j)) S := by
