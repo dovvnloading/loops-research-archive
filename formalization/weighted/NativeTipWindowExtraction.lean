@@ -144,8 +144,17 @@ theorem vertex_strictMono (H : WindowGeometry D) : StrictMono (vertex D) := by
   intro i j hij
   fin_cases i <;> fin_cases j <;>
     first
-    | exact False.elim (by omega)
-    | linarith
+    | exact h₁
+    | exact h₂
+    | exact h₃
+    | exact h₄
+    | exact h₁.trans h₂
+    | exact h₁.trans (h₂.trans h₃)
+    | exact h₁.trans (h₂.trans (h₃.trans h₄))
+    | exact h₂.trans h₃
+    | exact h₂.trans (h₃.trans h₄)
+    | exact h₃.trans h₄
+    | (exfalso; revert hij; decide)
 
 theorem marker_in_inventory (H : WindowGeometry D) (i : Fin 5) :
     markPoint D i ∈ inventory D := by
@@ -186,8 +195,19 @@ closed subintervals. -/
 def edge (i : Fin 4) : Set ℝ :=
   Icc (vertex D i.castSucc) (vertex D i.succ)
 
-theorem finite_path_is_tree : (SimpleGraph.pathGraph 5).IsTree :=
-  SimpleGraph.isTree_pathGraph_add_one 4
+theorem finite_path_is_tree : (SimpleGraph.pathGraph 5).IsTree := by
+  letI : DecidableRel (SimpleGraph.pathGraph 5).Adj := fun i j =>
+    decidable_of_iff (i.val + 1 = j.val ∨ j.val + 1 = i.val)
+      SimpleGraph.pathGraph_adj.symm
+  rw [SimpleGraph.isTree_iff_connected_and_card]
+  refine ⟨SimpleGraph.pathGraph_connected 4,?_⟩
+  rw [Nat.card_eq_fintype_card,← SimpleGraph.edgeFinset_card,
+    Nat.card_eq_fintype_card,Fintype.card_fin]
+  have hc : ((Finset.univ : Finset (Fin 5 × Fin 5)).filter
+      (fun xy => (SimpleGraph.pathGraph 5).Adj xy.1 xy.2)).card = 8 := by decide
+  have h := (SimpleGraph.pathGraph 5).two_mul_card_edgeFinset
+  rw [hc] at h
+  omega
 
 theorem edge_cover (H : WindowGeometry D) :
     (⋃ i : Fin 4, edge D i) = Target D := by
@@ -197,8 +217,11 @@ theorem edge_cover (H : WindowGeometry D) :
   apply Subset.antisymm
   · intro x hx
     obtain ⟨i,hi⟩ := mem_iUnion.mp hx
-    have h0 : (0 : Fin 5) ≤ i.castSucc := by omega
-    have h4 : i.succ ≤ (4 : Fin 5) := by omega
+    have h0 : (0 : Fin 5) ≤ i.castSucc := by change 0 ≤ i.val; omega
+    have h4 : i.succ ≤ (4 : Fin 5) := by
+      change i.val + 1 ≤ 4
+      have hi' := i.isLt
+      omega
     exact ⟨((vertex_strictMono D H).monotone h0).trans hi.1,
       hi.2.trans ((vertex_strictMono D H).monotone h4)⟩
   · intro x hx
@@ -214,7 +237,8 @@ theorem edge_cover (H : WindowGeometry D) :
 theorem edge_connected (H : WindowGeometry D) (i : Fin 4) :
     IsConnected (edge D i) := by
   apply isConnected_Icc
-  exact (vertex_strictMono D H (by omega : i.castSucc < i.succ)).le
+  have h : i.castSucc < i.succ := by change i.val < i.val + 1; omega
+  exact (vertex_strictMono D H h).le
 
 theorem edge_interiors_disjoint (H : WindowGeometry D)
     (i j : Fin 4) (hij : i < j) :
@@ -222,7 +246,9 @@ theorem edge_interiors_disjoint (H : WindowGeometry D)
       (Ioo (vertex D j.castSucc) (vertex D j.succ)) := by
   apply Set.disjoint_left.mpr
   intro x hx hy
-  have hle : i.succ ≤ j.castSucc := by omega
+  have hle : i.succ ≤ j.castSucc := by
+    change i.val + 1 ≤ j.val
+    exact hij
   have hh := (vertex_strictMono D H).monotone hle
   exact (not_lt_of_ge hh) (hy.1.trans hx.2)
 
@@ -395,7 +421,7 @@ theorem full_branch_factor (H : WindowGeometry D) (k : Bool) :
       · intro ht
         obtain ⟨x,hx⟩ := domainPoint_surjective D k t
         refine ⟨x,?_,hx⟩
-        change τ (ρ x) ∈ S
+        change τ (domainPoint D k x) ∈ S
         rwa [hx]
       · rintro ⟨x,hx,rfl⟩
         exact hx
@@ -442,8 +468,9 @@ theorem domain_images_are_edges (H : WindowGeometry D) (k : Bool) :
         exact ⟨z,rfl⟩
       exact ⟨coord_mono D hz.1,coord_mono D hz.2⟩
     · apply hconn.Icc_subset
-      · exact ⟨rightPoint D,by change coord D (D.branch false (rightPoint D)) = _;
-          rw [branch_at_right_exact D false]; rfl⟩
+      · refine ⟨rightPoint D,?_⟩
+        change coord D (D.branch false (rightPoint D)) = coord D (leftPoint D)
+        simp [branch_at_right_exact D false]
       · exact ⟨leftPoint D,rfl⟩
   · change range f = Icc (coord D (plusPoint D)) (coord D (rightPoint D))
     apply Subset.antisymm
@@ -454,8 +481,9 @@ theorem domain_images_are_edges (H : WindowGeometry D) (k : Bool) :
       exact ⟨coord_mono D hz.1,coord_mono D hz.2⟩
     · apply hconn.Icc_subset
       · exact ⟨leftPoint D,rfl⟩
-      · exact ⟨rightPoint D,by change coord D (D.branch true (rightPoint D)) = _;
-          rw [branch_at_right_exact D true]; rfl⟩
+      · refine ⟨rightPoint D,?_⟩
+        change coord D (D.branch true (rightPoint D)) = coord D (rightPoint D)
+        simp [branch_at_right_exact D true]
 
 /-- The physical order on the two branch intervals induces the signed
 order on the quotient, with strictness whenever the target points
@@ -532,6 +560,334 @@ theorem physical_carrier_full (H : WindowGeometry D) :
   rw [frontier,(quadratic_filled_compact (D.c : ℂ)).isClosed.closure_eq,
     H.empty_interior,diff_empty]
   exact (physicalRoot D).root_in_filled
+
+
+/-!
+The following signature is deliberately a record of *inputs*, not a
+definition of a virtual molecule. It keeps the original cell list and
+the ordered gate list (including multiplicity). Matching it is a
+source test, not the existence of a marked tree or a quotient map.
+-/
+
+/-- Physical embedding of the real spine. -/
+def inPlane (x : Spine D.a) : ℂ := (x.val : ℂ)
+
+theorem inPlane_range : range (inPlane D) = (physicalRoot D).root := by
+  ext z
+  constructor
+  · rintro ⟨x,rfl⟩
+    exact ⟨x.val,x.property,rfl⟩
+  · rintro ⟨x,hx,rfl⟩
+    exact ⟨⟨x,hx⟩,rfl⟩
+
+def planeSpine (x : Spine D.a) : (physicalRoot D).root :=
+  ⟨inPlane D x,by rw [← inPlane_range D]; exact ⟨x,rfl⟩⟩
+
+theorem planeSpine_continuous : Continuous (planeSpine D) :=
+  (Complex.continuous_ofReal.comp continuous_subtype_val).subtype_mk _
+
+theorem planeSpine_bijective : Bijective (planeSpine D) := by
+  constructor
+  · intro x y h
+    apply Subtype.ext
+    exact Complex.ofReal_injective (congrArg Subtype.val h)
+  · intro z
+    have hz : z.val ∈ range (inPlane D) := by rw [inPlane_range D]; exact z.property
+    obtain ⟨x,hx⟩ := hz
+    exact ⟨x,Subtype.ext hx⟩
+
+/-- The quotient is on the actual planar carrier, using its real-spine
+coordinate homeomorphism; it is not on a separately chosen model. -/
+def planeSpineHomeomorph : Spine D.a ≃ₜ (physicalRoot D).root := by
+  letI : CompactSpace (Spine D.a) := isCompact_iff_compactSpace.mp isCompact_Icc
+  exact (Equiv.ofBijective (planeSpine D) (planeSpine_bijective D)).toHomeomorphOfContinuousClosed
+    (planeSpine_continuous D) (planeSpine_continuous D).isClosedMap
+
+def planePi : (physicalRoot D).root → Target D :=
+  pi D ∘ (planeSpineHomeomorph D).symm
+
+theorem planePi_continuous : Continuous (planePi D) :=
+  (pi_continuous D).comp (planeSpineHomeomorph D).symm.continuous
+
+theorem planePi_surjective : Surjective (planePi D) :=
+  (pi_surjective D).comp (planeSpineHomeomorph D).symm.surjective
+
+theorem planePi_commutes (x : Spine D.a) :
+    planePi D (planeSpine D x) = pi D x := by
+  change pi D ((planeSpineHomeomorph D).symm (planeSpineHomeomorph D x)) = pi D x
+  rw [Homeomorph.symm_apply_apply]
+
+theorem planePi_fiber (t : Target D) :
+    planePi D ⁻¹' {t} = (planeSpineHomeomorph D) '' (pi D ⁻¹' {t}) := by
+  ext z
+  constructor
+  · intro hz
+    refine ⟨(planeSpineHomeomorph D).symm z,hz,?_⟩
+    exact (planeSpineHomeomorph D).apply_symm_apply z
+  · rintro ⟨x,hx,rfl⟩
+    change pi D ((planeSpineHomeomorph D).symm (planeSpineHomeomorph D x)) = t
+    rw [Homeomorph.symm_apply_apply]
+    exact hx
+
+theorem planePi_connected_fibers (t : Target D) :
+    IsPreconnected (planePi D ⁻¹' {t}) := by
+  rw [planePi_fiber D t]
+  exact (pi_connected_fibers D t).image _ (planeSpineHomeomorph D).continuous.continuousOn
+
+theorem planePi_upper_semicontinuous (t : Target D) (O : Set (physicalRoot D).root)
+    (hO : IsOpen O) (hsub : planePi D ⁻¹' {t} ⊆ O) :
+    ∃ V : Set (Target D), IsOpen V ∧ t ∈ V ∧ planePi D ⁻¹' V ⊆ O := by
+  letI : CompactSpace (physicalRoot D).root :=
+    isCompact_iff_compactSpace.mp (physicalRoot D).compact_root
+  refine ⟨(planePi D '' Oᶜ)ᶜ,
+    ((planePi_continuous D).isClosedMap _ hO.isClosed_compl).isOpen_compl,?_,?_⟩
+  · rintro ⟨x,hx,hxt⟩
+    exact hx (hsub hxt)
+  · intro x hx
+    by_contra h
+    exact hx ⟨x,h,rfl⟩
+
+/-- Every actual domain boundary is a marked vertex and the descended
+map sends its endpoints to the corresponding marked extreme vertices.
+The two source domains are closed outer edges, hence these are
+cellular maps for the five-mark path CW structure. -/
+theorem branch_cellular_endpoints (H : WindowGeometry D) (k : Bool) :
+    ∃ τ : domainImage D k → Target D, Continuous τ ∧
+      (∀ x : Spine D.a, τ (domainPoint D k x) = pi D x) ∧
+      ((τ (domainPoint D k (leftPoint D))).val = vertex D 0) ∧
+      ((τ (domainPoint D k (rightPoint D))).val = vertex D 4) ∧
+      (domainPoint D k (leftPoint D)).val.val =
+        (if k then vertex D 3 else vertex D 1) ∧
+      (domainPoint D k (rightPoint D)).val.val =
+        (if k then vertex D 4 else vertex D 0) := by
+  obtain ⟨τ,hτ,hsem,_⟩ := full_branch_factor D H k
+  refine ⟨τ,hτ,hsem,?_,?_,?_,?_⟩
+  · rw [hsem]; rfl
+  · rw [hsem]; rfl
+  · cases k <;> rfl
+  · change coord D (D.branch k (rightPoint D)) = _
+    rw [branch_at_right_exact D k]
+    cases k <;> rfl
+
+/-- The allowed gate catalogue is cyclically ordered by the physical
+boundary traversal. The gate list includes no duplicates. -/
+def gateList : List TipGate :=
+  [TipGate.leftEnd,TipGate.rootLoUpper,TipGate.rightEnd,TipGate.rootLoLower]
+
+def gateRecord (g : TipGate) : ℂ × Bool :=
+  (inPlane D (gateLanding D g),gateSide g)
+
+def rawGateList : List (ℂ × Bool) := gateList.map (gateRecord D)
+
+theorem gateList_exact : gateList.toFinset = windowGates := by decide
+
+theorem gateList_nodup : gateList.Nodup := by decide
+
+theorem gateList_boundary_slots :
+    gateList.map (fun g => (ribbonFlag g).val) = [0,2,4,6] := by decide
+
+/-- The gate landing on the terminal packet is its single declared
+cluster; both retained orientations are distinct boundary flags. -/
+theorem terminal_packet_cluster : markCluster D 2 = terminalPacket D.c D.a :=
+  terminal_component D
+
+/-- Raw gate incidence for the four specified records. This compares
+physical gate landings, not arbitrary gate names alone. -/
+theorem plane_gate_injection :
+    Injective (fun g : {g : TipGate // g ∈ windowGates} =>
+      (planePi D (planeSpine D (gateLanding D g.val)),gateSide g.val)) := by
+  intro g h he
+  apply window_gate_signature_injective D
+  have hfst := congrArg Prod.fst he
+  rw [planePi_commutes,planePi_commutes] at hfst
+  have hq := (pi_eq_iff D _ _).1 hfst
+  have hs := congrArg Prod.snd he
+  exact Prod.ext hq hs
+
+/-- The native data used for the case test. In particular `cells` is
+the list of original usable cells with their physical supports, not
+the list of edges of our output tree. Each ordered gate record is
+retained, and the sign of each selected branch is retained. The list
+fields record multiplicity rather than replacing lists by sets.
+
+This is an input signature, not a claim that every actual virtual
+block has such a signature or that a given block matches this window. -/
+structure RootBlockInput where
+  parameter : ℂ
+  horizon : ℕ
+  localization : Set ℂ
+  usedSupport : Set ℂ
+  ambientInventory : Set ℂ
+  cells : List (Set ℂ)
+  clusters : List (Set ℂ)
+  gates : List (ℂ × Bool)
+  arrows : List (ℕ × Set ℂ × Bool)
+
+/-- The exact positive case, expressed by physical input data. It does
+not posit a quotient or an access-faithful realization. In particular
+a block declaring all six precontraction accesses is not in the case.
+The complete used support must be contained in the physical spine.
+-/
+structure MatchesWindow (B : RootBlockInput) : Prop where
+  geometry : WindowGeometry D
+  parameter_eq : B.parameter = (D.c : ℂ)
+  horizon_eq : B.horizon = 6
+  localization_contains : (physicalRoot D).root ⊆ B.localization
+  used_contained : B.usedSupport ⊆ (physicalRoot D).root
+  ambient_eq : B.ambientInventory = (physicalRoot D).inventory
+  cells_eq : B.cells = [(physicalRoot D).root]
+  clusters_eq : B.clusters = List.ofFn (fun i : Fin 5 => inPlane D '' markCluster D i)
+  gates_eq : B.gates = rawGateList D
+  arrows_eq : B.arrows =
+    [(6,inPlane D '' range (D.branch false),false),
+     (6,inPlane D '' range (D.branch true),true)]
+
+def TipWindowClass (B : RootBlockInput) : Prop :=
+  ∃ D : TipSpine, MatchesWindow D B
+
+def TipWindowComplement (B : RootBlockInput) : Prop :=
+  ∀ D : TipSpine, ¬ MatchesWindow D B
+
+/-- The explicit complement is failure to match any permitted physical
+tip signature. No uninstantiated native predicate is used. -/
+theorem window_class_complement (B : RootBlockInput) :
+    TipWindowClass B ∨ TipWindowComplement B := by
+  classical
+  by_cases h : TipWindowClass B
+  · exact Or.inl h
+  · exact Or.inr (fun D hD => h ⟨D,hD⟩)
+
+/-- All topological, finite-cell and physical dynamics clauses of the
+specified one-cell real-spine input. This certificate names the actual
+carrier, fixed quotient and fixed finite tree; there is no candidate
+observation or homeomorphism chosen as a hypothesis. -/
+structure WindowExtraction (B : RootBlockInput) : Prop where
+  carrier_connected : IsConnected (physicalRoot D).root
+  carrier_compact : IsCompact (physicalRoot D).root
+  carrier_full : IsConnected ((physicalRoot D).root)ᶜ
+  carrier_julia : (physicalRoot D).root ⊆ frontier (quadraticFilled B.parameter)
+  location : (physicalRoot D).root ⊆ B.localization
+  required_coverage : B.usedSupport ⊆ (physicalRoot D).root
+  ambient_coverage : B.ambientInventory ⊆ (physicalRoot D).root
+  quotient_continuous : Continuous (planePi D)
+  quotient_onto : Surjective (planePi D)
+  quotient_monotone : ∀ t, IsPreconnected (planePi D ⁻¹' {t})
+  quotient_usc : ∀ (t : Target D) (O : Set (physicalRoot D).root), IsOpen O →
+    planePi D ⁻¹' {t} ⊆ O → ∃ V : Set (Target D),
+      IsOpen V ∧ t ∈ V ∧ planePi D ⁻¹' V ⊆ O
+  tree : (SimpleGraph.pathGraph 5).IsTree
+  ordered_vertices : StrictMono (vertex D)
+  edges_cover : (⋃ i : Fin 4, edge D i) = Target D
+  edges_connected : ∀ i, IsConnected (edge D i)
+  no_crossing_edges : ∀ i j : Fin 4, i < j →
+    Disjoint (Ioo (vertex D i.castSucc) (vertex D i.succ))
+      (Ioo (vertex D j.castSucc) (vertex D j.succ))
+  selected_clusters : ∀ i, pi D ⁻¹' {pi D (markPoint D i)} = markCluster D i
+  distinct_clusters : Injective (markCluster D)
+  gate_injection : Injective (fun g : {g : TipGate // g ∈ windowGates} =>
+    (planePi D (planeSpine D (gateLanding D g.val)),gateSide g.val))
+  distinct_flags : Injective (fun g : {g : TipGate // g ∈ windowGates} => ribbonFlag g.val)
+  cyclic_slots : gateList.map (fun g => (ribbonFlag g).val) = [0,2,4,6]
+  original_cell_count : B.cells.length = 1
+  universal_incidence : B.clusters.length + B.gates.length ≤ 9
+  cell_connected : IsConnected (Target D : Set ℝ)
+  cell_minimal : ∀ S : Set ℝ, IsPreconnected S →
+    vertex D 0 ∈ S → vertex D 4 ∈ S → (Target D : Set ℝ) ⊆ S
+  domains_saturated : ∀ k x y, x ∈ range (D.branch k) →
+    pi D x = pi D y → y ∈ range (D.branch k)
+  domain_edges : ∀ k, (Subtype.val : Target D → ℝ) '' domainImage D k =
+    if k then edge D 3 else edge D 0
+  cellular_actions : ∀ k, ∃ τ : domainImage D k → Target D, Continuous τ ∧
+    (∀ x : Spine D.a, τ (domainPoint D k x) = pi D x) ∧
+    (∀ x : Spine D.a, (τ (domainPoint D k x)).val =
+      gapCoordinate (realInventory (inventory D)) (-D.a)
+        (orbit (D.c : ℂ) 6 ((D.branch k x).val : ℂ)).re)
+  marked_endpoints : ∀ k, ∃ τ : domainImage D k → Target D, Continuous τ ∧
+    (∀ x : Spine D.a, τ (domainPoint D k x) = pi D x) ∧
+    ((τ (domainPoint D k (leftPoint D))).val = vertex D 0) ∧
+    ((τ (domainPoint D k (rightPoint D))).val = vertex D 4) ∧
+    (domainPoint D k (leftPoint D)).val.val =
+      (if k then vertex D 3 else vertex D 1) ∧
+    (domainPoint D k (rightPoint D)).val.val =
+      (if k then vertex D 4 else vertex D 0)
+  atom_transport : ∀ k x, pi D ⁻¹' {pi D (D.branch k x)} =
+    D.branch k '' (pi D ⁻¹' {pi D x})
+  signed_transport : ∀ x y : Spine D.a, coord D x < coord D y →
+    coord D (D.branch false y) < coord D (D.branch false x) ∧
+    coord D (D.branch true x) < coord D (D.branch true y)
+  all_ambient_atoms : ∀ x : Spine D.a, x ∈ inventory D →
+    pi D ⁻¹' {pi D x} = connectedComponentIn (inventory D) x
+  inactive_no_merger : ∀ x i, x ∉ markCluster D i → pi D x ≠ pi D (markPoint D i)
+  no_new_branch : ∀ t : Target D,
+    (Target D : Set ℝ) \\ {t.val} =
+      Ico (vertex D 0) t.val ∪ Ioc t.val (vertex D 4) ∧
+    IsPreconnected (Ico (vertex D 0) t.val) ∧
+    IsPreconnected (Ioc t.val (vertex D 4))
+
+/-- The positive case is proved on the original record: the chosen
+cell is its actual sole cell, no defects are added, and the uniform
+constant nine counts its five declared cluster and four gate records.
+The graph is the reduced marked path; all its vertices are marked.
+-/
+theorem extract_matched_window (B : RootBlockInput) (h : MatchesWindow D B) :
+    WindowExtraction D B := by
+  obtain ⟨hc,hcomp,hfull,hj⟩ := physical_carrier_full D h.geometry
+  refine {
+    carrier_connected := hc
+    carrier_compact := hcomp
+    carrier_full := hfull
+    carrier_julia := ?_
+    location := h.localization_contains
+    required_coverage := h.used_contained
+    ambient_coverage := ?_
+    quotient_continuous := planePi_continuous D
+    quotient_onto := planePi_surjective D
+    quotient_monotone := planePi_connected_fibers D
+    quotient_usc := planePi_upper_semicontinuous D
+    tree := finite_path_is_tree
+    ordered_vertices := vertex_strictMono D h.geometry
+    edges_cover := edge_cover D h.geometry
+    edges_connected := edge_connected D h.geometry
+    no_crossing_edges := edge_interiors_disjoint D h.geometry
+    selected_clusters := marked_cluster_exact D h.geometry
+    distinct_clusters := marked_clusters_distinct D h.geometry
+    gate_injection := plane_gate_injection D
+    distinct_flags := ribbon_flag_injective
+    cyclic_slots := gateList_boundary_slots
+    original_cell_count := ?_
+    universal_incidence := ?_
+    cell_connected := ?_
+    cell_minimal := one_cell_minimal D
+    domains_saturated := branch_domain_saturated D h.geometry
+    domain_edges := domain_images_are_edges D h.geometry
+    cellular_actions := full_branch_factor D h.geometry
+    marked_endpoints := branch_cellular_endpoints D h.geometry
+    atom_transport := branch_fiber_exact D h.geometry
+    signed_transport := signed_branch_order D h.geometry
+    all_ambient_atoms := pi_atom_fiber D
+    inactive_no_merger := inactive_does_not_merge_mark D h.geometry
+    no_new_branch := target_cut_two_sides D
+  }
+  · rw [h.parameter_eq]; exact hj
+  · rw [h.ambient_eq]; exact (physicalRoot D).inventory_in_root
+  · rw [h.cells_eq]; rfl
+  · rw [h.clusters_eq,h.gates_eq]
+    simp [rawGateList,gateList]
+  · change IsConnected (Icc (vertex D 0) (vertex D 4))
+    exact isConnected_Icc ((vertex_strictMono D h.geometry)
+      (by decide : (0 : Fin 5) < 4)).le
+
+/-- The two cases exhaust every supplied physical input record, and
+on the positive side all the explicit extraction clauses are proved.
+The complementary case asks only for records that fail the physical
+match. No source completeness or existence of a matching virtual
+block is asserted by this case distinction. -/
+theorem root_record_extraction_by_cases (B : RootBlockInput) :
+    (∃ D : TipSpine, MatchesWindow D B ∧ WindowExtraction D B) ∨
+      TipWindowComplement B := by
+  rcases window_class_complement B with ⟨D,hD⟩ | hn
+  · exact Or.inl ⟨D,hD,extract_matched_window D B hD⟩
+  · exact Or.inr hn
 
 end
 end LoopsNativeTipWindowExtraction

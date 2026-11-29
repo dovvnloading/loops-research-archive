@@ -6227,7 +6227,25 @@
         "ribbon_flag_injective",
         "ribbon_flag_order",
         "window_incidence_bound",
-        "physical_carrier_full"
+        "physical_carrier_full",
+        "inPlane_range",
+        "planeSpine_continuous",
+        "planeSpine_bijective",
+        "planePi_continuous",
+        "planePi_surjective",
+        "planePi_commutes",
+        "planePi_fiber",
+        "planePi_connected_fibers",
+        "planePi_upper_semicontinuous",
+        "branch_cellular_endpoints",
+        "gateList_exact",
+        "gateList_nodup",
+        "gateList_boundary_slots",
+        "terminal_packet_cluster",
+        "plane_gate_injection",
+        "window_class_complement",
+        "extract_matched_window",
+        "root_record_extraction_by_cases"
       ]
     },
     "obligations": [
