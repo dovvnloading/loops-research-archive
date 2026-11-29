@@ -78,7 +78,7 @@ theorem nearRoot_analyticOn (c a : ℂ) (r : ℝ) (ha : 1 ≤ ‖a‖) (hr : r �
   have hgq : (g t)^2+c = t := by
     dsimp [g]
     rw [mul_pow,← Complex.exp_nat_mul]
-    have he : (2:ℂ)*(Complex.log (A t)/2) = Complex.log (A t) := by ring
+    have he : ((2:ℕ):ℂ)*(Complex.log (A t)/2) = Complex.log (A t) := by norm_num <;> ring
     rw [he,Complex.exp_log (Complex.slitPlane_ne_zero ht)]
     dsimp [A]
     field_simp [hb0] <;> ring
@@ -177,7 +177,7 @@ theorem uniform_critical_return_graph (c : ℂ) (n : ℕ) (r : ℝ)
     rcases hga.is_constant_or_isOpen hconv.isPreconnected with ⟨v,hv⟩ | hopen
     · exfalso
       have he : w₀ = w₀+((r/2:ℝ):ℂ) :=
-        hginj hw₀ hw₁ (by rw [hv _ hw₀,hv _ hw₁])
+        hginj hw₀ hw₁ (by exact (hv _ hw₀).trans (hv _ hw₁).symm)
       have hne : ((r/2:ℝ):ℂ) ≠ 0 := by exact_mod_cast (ne_of_gt (half_pos hr))
       apply hne
       linear_combination -he
