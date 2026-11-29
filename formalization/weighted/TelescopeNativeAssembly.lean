@@ -20,6 +20,31 @@ open scoped BigOperators
 
 noncomputable section
 
+/-- Actual carrier transport is forced by S1 for every consecutive
+segment, including the last stage which closes at the first carrier. -/
+theorem native_carrier_route {c : ℂ} (C : NativeCycle c) (h1 : NativeS1 C)
+    (s n : ℕ) (hbound : s + n ≤ C.J.length)
+    (z : ℂ) (hz : z ∈ C.J.carrier s) :
+    orbit c (routeTime C.J.clock s n) z ∈ C.J.carrier (s+n) := by
+  induction n generalizing s z with
+  | zero => simpa [routeTime, orbit] using hz
+  | succ n ih =>
+    have hs : s < C.J.length := by omega
+    let j : Fin C.J.length := ⟨s, hs⟩
+    have heq := (h1.1 j).2.2.2.1
+    have hy : orbit c (C.J.clock s) z ∈ C.H (nextStage j) := by
+      rw [← heq]
+      exact ⟨z, hz, rfl⟩
+    change orbit c (C.J.clock s) z ∈ C.J.carrier ((s+1) % C.J.length) at hy
+    have hstep : orbit c (C.J.clock s) z ∈ C.J.carrier (s+1) := by
+      by_cases hlt : s+1 < C.J.length
+      · simpa [Nat.mod_eq_of_lt hlt] using hy
+      · have hlast : s+1 = C.J.length := by omega
+        simpa [hlast, C.J.closed] using hy
+    have hseg := ih (s+1) (by omega) (orbit c (C.J.clock s) z) hstep
+    rw [routeTime, quadratic_orbit_add]
+    convert hseg using 1 <;> omega
+
 /-- The actual unmarked outputs of the cyclic collar construction and
 the selected planar compiler: bounded Jordan charts, the relative-cover
 maps, and a factorization of the physical endpoint at its critical
@@ -60,7 +85,6 @@ structure PhysicalCollars {c : ℂ} (C : NativeCycle c) (K : CoverSystem C) wher
   b : ℕ
   clock_eq : C.time = a + 1 + b
   critical_eq : orbit c a startCritical = 0
-  critical_target : orbit c b c ∈ B C.first
   middle : Set ℂ
   suffix : Set ℂ
   suffix_component : suffix =
@@ -72,7 +96,6 @@ structure PhysicalCollars {c : ℂ} (C : NativeCycle c) (K : CoverSystem C) wher
   prefix_injective : InjOn (orbit c a) U
   suffix_injective : InjOn (orbit c b) suffix
   full_route : ∀ z ∈ U, ∀ j, orbit c (routeTime C.J.clock 0 j.val) z ∈ A j
-  critical_route : ∀ j, orbit c (routeTime C.J.clock 0 j.val) startCritical ∈ C.H j
 
 /-- The precise external interface used from #154, Lemmas 2.1–2.2 and
 §§3–4, the planar compiler and QL_RETURN_FACTORIZATION. It is a named
@@ -92,26 +115,26 @@ theorem reference_lift_agrees {B D : BasedDomain}
     (f : ℂ → ℂ) (hf : Continuous f) (hm : MapsTo f (R.D \ H) (S.D \ H'))
     (L : C(P.total, Q.total))
     (hl : ∀ z, Q.physical (L z) = f (P.physical z))
-    (hb : L P.point = S.section ⟨f R.base, hm R.base.property⟩) :
-    ∀ z : (R.D \ H : Set ℂ), L (R.section z) = S.section ⟨f z, hm z.property⟩ := by
+    (hb : L P.point = S.sheet ⟨f R.base, hm R.base.property⟩) :
+    ∀ z : (R.D \ H : Set ℂ), L (R.sheet z) = S.sheet ⟨f z, hm z.property⟩ := by
   letI : PreconnectedSpace (R.D \ H : Set ℂ) :=
     isPreconnected_iff_preconnectedSpace.mp R.connected.isPreconnected
   let g : (R.D \ H : Set ℂ) → (S.D \ H' : Set ℂ) :=
     fun z => ⟨f z, hm z.property⟩
   have hg : Continuous g :=
     (hf.comp continuous_subtype_val).subtype_mk _
-  have hproj : Q.projection ∘ (L ∘ R.section) = Q.projection ∘ (S.section ∘ g) := by
+  have hproj : Q.projection ∘ (L ∘ R.sheet) = Q.projection ∘ (S.sheet ∘ g) := by
     funext z
     apply Subtype.ext
-    change Q.physical (L (R.section z)) = Q.physical (S.section (g z))
+    change Q.physical (L (R.sheet z)) = Q.physical (S.sheet (g z))
     rw [hl, R.projects, S.projects]
     rfl
-  have hbase : (L ∘ R.section) R.base = (S.section ∘ g) R.base := by
-    change L (R.section R.base) = S.section (g R.base)
+  have hbase : (L ∘ R.sheet) R.base = (S.sheet ∘ g) R.base := by
+    change L (R.sheet R.base) = S.sheet (g R.base)
     rw [R.base_lift]
     exact hb
-  have he := Q.covering.eq_of_comp_eq (L.continuous.comp R.section.continuous)
-    (S.section.continuous.comp hg) hproj R.base hbase
+  have he := Q.covering.eq_of_comp_eq (L.continuous.comp R.sheet.continuous)
+    (S.sheet.continuous.comp hg) hproj R.base hbase
   intro z
   exact congrFun he z
 
@@ -128,12 +151,23 @@ def EndpointDegree {c : ℂ} {C : NativeCycle c} {K : CoverSystem C}
       analyticOrderNatAt (fun w => orbit c C.time w - v) z) = 2
 
 theorem physical_endpoint_degree {c : ℂ} {C : NativeCycle c}
-    {K : CoverSystem C} (W : PhysicalCollars C K) : EndpointDegree W := by
+    {K : CoverSystem C} (W : PhysicalCollars C K)
+    (h1 : NativeS1 C) : EndpointDegree W := by
+  have h0 : W.startCritical ∈ C.J.carrier 0 := W.critical_inside
+  have ht := native_carrier_route C h1 0 C.J.length (by simp) W.startCritical h0
+  have hret : orbit c C.time W.startCritical ∈ C.H C.first := by
+    simpa [NativeCycle.time, NativeCycle.H, NativeCycle.first, C.J.closed] using ht
+  rw [W.clock_eq, quadratic_orbit_add, quadratic_orbit_add, W.critical_eq] at hret
+  have hcv : orbit c W.b c ∈ W.B C.first := by
+    apply W.compact_inside C.first
+    apply subset_closure
+    apply W.carrier_inside C.first
+    simpa [orbit] using hret
   unfold EndpointDegree
   rw [W.clock_eq]
   exact selected_saturated_return_full_degree c W.a W.b W.U W.middle W.suffix
     (W.B C.first) W.startCritical W.critical_eq (W.jordanB C.first).1
-    (W.jordanB C.first).2.1 W.critical_target W.suffix_component
+    (W.jordanB C.first).2.1 hcv W.suffix_component
     W.middle_component W.prefix_component W.prefix_injective W.suffix_injective
 
 /-- Output of the native decomposition. The charts and maps are the
@@ -144,16 +178,17 @@ with the actual polynomial on those annuli. -/
 def MappingTelescope {c : ℂ} (C : NativeCycle c) : Prop :=
   ∃ (K : CoverSystem C) (W : PhysicalCollars C K),
     EndpointDegree W ∧
+    (∀ j, orbit c (routeTime C.J.clock 0 j.val) W.startCritical ∈ W.A j) ∧
     (∀ j, ∀ p ∈ C.incMarks j,
       W.inc j ((K.source j).liftEnd p.1) = (K.target j).liftEnd p.2) ∧
     (∀ j, ∀ p ∈ C.retMarks j,
       W.ret j ((K.source j).liftEnd p.1) = (K.target (nextStage j)).liftEnd p.2) ∧
     (∀ j, ∀ z : ((K.sourceRef j).D \ C.H j : Set ℂ),
-      W.inc j ((K.sourceRef j).section z) =
-        (K.targetRef j).section ⟨z, K.inc_local j z.property⟩) ∧
+      W.inc j ((K.sourceRef j).sheet z) =
+        (K.targetRef j).sheet ⟨z, K.inc_local j z.property⟩) ∧
     (∀ j, ∀ z : ((K.sourceRef j).D \ C.H j : Set ℂ),
-      W.ret j ((K.sourceRef j).section z) =
-        (K.targetRef (nextStage j)).section
+      W.ret j ((K.sourceRef j).sheet z) =
+        (K.targetRef (nextStage j)).sheet
           ⟨C.P j z, K.ret_local j z.property⟩)
 
 /-- S1–S4 suffice for the native result, with the precise previously
@@ -166,7 +201,10 @@ theorem mapping_telescope_of_four {c : ℂ} (C : NativeCycle c)
     (h4 : NativeS4 C) : MappingTelescope C := by
   obtain ⟨K, hK⟩ := h4
   obtain ⟨W⟩ := hphysical c C K h1 h2 h3
-  refine ⟨K, W, physical_endpoint_degree W, ?_, ?_, ?_, ?_⟩
+  refine ⟨K, W, physical_endpoint_degree W h1, ?_, ?_, ?_, ?_, ?_⟩
+  · intro j
+    apply W.carrier_inside j
+    exact native_carrier_route C h1 0 j.val (by omega) W.startCritical W.critical_inside
   · intro j p hp
     exact phase_test_preserved (K.source j) (K.target j) id
       (C.incConnector j) p.1 p.2 (W.inc j) (W.inc_base j)

@@ -163,11 +163,11 @@ structure PeripheralReference {B : BasedDomain} (P : SelectedCover B)
   jordan : JordanDisk D
   inside : H ⊆ D
   connected : IsConnected (D \ H)
-  section : C((D \ H : Set ℂ), P.total)
-  projects : ∀ z, P.physical (section z) = (z : ℂ)
+  sheet : C((D \ H : Set ℂ), P.total)
+  projects : ∀ z, P.physical (sheet z) = (z : ℂ)
   base : (D \ H : Set ℂ)
   base_eq : (base : ℂ) = P.physical P.point
-  base_lift : section base = P.point
+  base_lift : sheet base = P.point
 
 structure CoverSystem {c : ℂ} (C : NativeCycle c) where
   source : ∀ j, SelectedCover (C.src j)
@@ -179,10 +179,10 @@ structure CoverSystem {c : ℂ} (C : NativeCycle c) where
   inc_local : ∀ j, (sourceRef j).D \ C.H j ⊆ (targetRef j).D \ C.H j
   ret_local : ∀ j, MapsTo (C.P j) ((sourceRef j).D \ C.H j)
     ((targetRef (nextStage j)).D \ C.H (nextStage j))
-  inc_base : ∀ j, (targetRef j).section
+  inc_base : ∀ j, (targetRef j).sheet
     ⟨(sourceRef j).base, inc_local j (sourceRef j).base.property⟩ =
       (target j).liftEnd (C.incConnector j)
-  ret_base : ∀ j, (targetRef (nextStage j)).section
+  ret_base : ∀ j, (targetRef (nextStage j)).sheet
     ⟨C.P j (sourceRef j).base, ret_local j (sourceRef j).base.property⟩ =
       (target (nextStage j)).liftEnd (C.retConnector j)
 

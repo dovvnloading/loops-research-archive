@@ -6134,6 +6134,7 @@
         "native_cycle_s2"
       ],
       "formalization/weighted/TelescopeNativeAssembly.lean": [
+        "native_carrier_route",
         "reference_lift_agrees",
         "physical_endpoint_degree",
         "mapping_telescope_of_four",
