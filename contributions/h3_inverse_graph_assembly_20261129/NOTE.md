@@ -162,7 +162,40 @@ admissibility predicate will be set equal to the H3 conclusion.
   target subsets. No connectedness or normalized lower source-radius bound
   is asserted.
 
-All three modules are registered in the existing weighted build and bridge
+### Normalized-return and marked-assembly decomposition
+
+- `H3NormalizedReturnAtlas.lean`: `SelectedReturn.realizes` identifies the
+  entire prescribed normalized source restriction of the actual iterate
+  with an exact inverse power-coordinate graph. The quantitative condition
+  `H3_UNIFORM_MARKED_ANALYTIC_ADMISSIBILITY` is uniform in checkpoints
+  for each fixed bound and label. `normalized_graph_compactness_of_uniform`
+  and `joint_normalized_atlas_limit` extract analytic injective inverse
+  charts on one subsequence, with their lower and upper distance estimates,
+  alongside actual ambient inverse histories, side-state convergence and
+  the fixed-depth root matches. `marked_graph_incidence_limit` preserves
+  the marked graph equations.
+- `H3NormalizedReturnReconstruction.lean`: `disk_deriv_lower`,
+  `disk_analytic_inverse`, `power_return_reconstruction`,
+  `selected_source_eq_power`, `selected_map_eq_power`, and
+  `normalized_graph_limits_are_proper`. Construct the limiting open source,
+  holomorphic proper map and exact degree-one or degree-two fiber relation
+  from the limiting inverse chart itself. At each finite checkpoint the
+  selected physical source and map are exactly those reconstructed from
+  the chart. No normality or nondegeneracy conclusion is assumed.
+- `H3SourceMarkedDecomposition.lean`: `H3_COERCIVITY` is the sequential
+  admissible, nondegenerate full-marked-record compactness proposition at
+  a fixed source presentation. Its record has all seven slots of the
+  source, not just graph coordinates. The theorem
+  `H3_COERCIVITY_of_uniform_and_realization` combines the preceding
+  analytic limit construction with two named hypotheses:
+  `H3_UNIFORM_MARKED_ANALYTIC_ADMISSIBILITY` and
+  `H3_MARKED_ATLAS_AND_OBSERVABLE_REALIZATION`. The second concerns the
+  source's fixed overlap, cover, end and observable relations, exact
+  finite-checkpoint readout, continuity of reconstruction on the
+  compatibility locus, and local recognition from proper charts. It
+  contains no subsequence or compactness predicate for the full marked record.
+
+All six modules are registered in the existing weighted build and bridge
 index. No additional axioms or open ledger obligation are invoked. The
 GitHub Actions build and contribution intake are the validation path here;
 no local Lean toolchain was available.
@@ -187,35 +220,41 @@ is assumed as proved.
 
 ## Boundary
 
-A source-faithful decomposition has to additionally establish that the
-selected normalized analytic domains and all marked objects (including
-relative covers, prime ends, response and Value) are represented in the
-same topology and satisfy local extension and nondegeneracy estimates.
-ResearchGates.H3 has an uninstantiated compactness predicate; replacing
-it by compactness of G_n would not prove the ledger H3. The theorem `joint_branch_graph_assembly` is an actual ambient-graph
-assembly theorem, not a Lean implication to the entire ledger statement.
+The two-part implication is at a fixed source interface. It is not an
+unconditional proof of H3, and is not yet an instantiated decomposition
+of the complete physical ledger proposition. Definition 4.1 and UPTCR-5
+do not furnish a common Lean type and topology for all ql, psi-ql,
+sectorial and puzzle-marked checkpoints. This prevents replacing the
+source parameters with an arbitrary instance and calling it the actual
+ledger statement.
 
-Name the remaining source-realization problem **H3_UNIFORM_MARKED_ANALYTIC_ADMISSIBILITY**
-(proposed research label only, not a ledger row). A concrete analytic subproblem
-is to obtain, for actual selected returns of unbounded depth and in the
-source-prescribed normalized coordinates, uniformly positive target radii
-and nondegenerate holomorphic inverse charts on those disks, including the
-initial quadratic critical step, or the appropriate source-defined replacement
-at virtual checkpoints. The source's potential, incidence and congestion
-bounds have not been shown to imply either the separated-orbit or bounded-
-exception hypotheses above. Even an unrescaled fixed target disk does not
-control the normalized source size. In addition the local analytic charts
-must assemble the actual carriers, relative covers, marked prime ends,
-response forms and Value features, with the correct transition and convergence
-relations. The global inverse graph alone does not encode those objects.
+**H3_UNIFORM_MARKED_ANALYTIC_ADMISSIBILITY** is the quantitative analytic
+part: for the actual selected normalized restrictions, prove the stated
+positive lower and finite upper power-inverse distance estimates from the
+source's bounded potential, incidence and congestion, independently of
+return depth. The exact source and normalization are fixed beforehand.
+The theorem is a sufficient quantitative certificate, not a proved
+necessary characterization of H3.
 
-This names the precise outstanding source-realization issue without claiming
-that it is a single strictly smaller sufficient hypothesis. A qualifying
-proved decomposition of full H3 is still missing. Recommended ledger action:
-record the proved ambient inverse-graph/side-state compactness lemma and the
-conditional uniform inverse-disk construction as partial evidence under H3;
-leave H3_COERCIVITY open and its dependency list unchanged. No ledger edit,
-closure, or new proved dependency is justified by this contribution.
+**H3_MARKED_ATLAS_AND_OBSERVABLE_REALIZATION** is the distinct remaining
+source clause. Supply the actual full marked types/topologies and a
+source-faithful chart presentation, verify the genuine overlap/relative
+cover/protected-end relations and continuity of response and Value
+readout, and verify local admissible nondegenerate recognition of the
+reconstructed record from the proper analytic charts and compatible
+data. Neither a symbolic compactification nor a bare polynomial inverse
+history gives this identification. The Lean statement exposes rather
+than discharges the recognition requirement. Compactness of the full
+record is not one of its hypotheses.
+
+Recommended ledger action: record the proved normalized-return analytic
+assembly and the conditional two-part implication, with the two named
+open parts above as a proposed source-interface decomposition. Do not
+promote H3_COERCIVITY or delete its existing dependencies; accepting the
+decomposition as a decomposition of the *actual* ledger statement still
+requires the physical source realization and identification. No ledger
+file has been changed. The separate stacked PR #309 attacks the first
+part by an actual derivative-normalized finite orbit budget.
 
 ## Attribution
 

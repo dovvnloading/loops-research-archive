@@ -228,7 +228,7 @@ theorem joint_normalized_atlas_limit {S : Type*} [TopologicalSpace S]
       ((continuous_apply k).comp (continuous_fst.comp continuous_snd)).continuousAt.tendsto.comp hlim
     have hb := Set.mem_univ_pi.mp hq.2.1 k
     exact ⟨disk_uniform_analytic_limit _ _ hl (fun j => (hf (φ j) k).1.2.2.2.2.2.2.2.1),
-      diskBounds_injOn _ _ (hpos k).1 _ hb,hb.1⟩
+      diskBounds_injOn _ _ (hpos k).1 _ hb,hb.1,M k,m k,(hpos k).1,(hpos k).2,hb⟩
   · have hcl : Tendsto (fun j => c (φ j)) atTop (𝓝 p.1) :=
       (continuous_fst.comp continuous_fst).continuousAt.tendsto.comp hlim
     have htl : Tendsto (fun j => extendHistory (c (φ j)) (x (φ j)) (n (φ j)) 0)
