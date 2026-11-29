@@ -6184,6 +6184,8 @@
         "native_three_mark_order",
         "gate_order_preserved",
         "fixed_intrinsic_gate_test",
+        "gate_signature_eq_iff_flag",
+        "fixed_intrinsic_signature_test",
         "all_six_intrinsic_gate_test_fails",
         "fixed_tip_root_record_reduction"
       ]

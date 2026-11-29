@@ -645,13 +645,13 @@ theorem fixed_intrinsic_gate_test (G : Finset TipGate) :
   · intro h
     constructor
     · intro hlo hhi
-      have he := h (a := ⟨TipGate.rootLoUpper,hlo⟩)
-        (b := ⟨TipGate.rootHiUpper,hhi⟩) rfl
+      have he := @h ⟨TipGate.rootLoUpper,hlo⟩
+        ⟨TipGate.rootHiUpper,hhi⟩ rfl
       have hc := congrArg Subtype.val he
       cases hc
     · intro hlo hhi
-      have he := h (a := ⟨TipGate.rootLoLower,hlo⟩)
-        (b := ⟨TipGate.rootHiLower,hhi⟩) rfl
+      have he := @h ⟨TipGate.rootLoLower,hlo⟩
+        ⟨TipGate.rootHiLower,hhi⟩ rfl
       have hc := congrArg Subtype.val he
       cases hc
   · rintro ⟨hu,hl⟩ ⟨g,hg⟩ ⟨h,hh⟩ he
@@ -665,6 +665,50 @@ theorem fixed_intrinsic_gate_test (G : Finset TipGate) :
       | exact False.elim (hu hh hg)
       | exact False.elim (hl hg hh)
       | exact False.elim (hl hh hg)
+
+
+/-- The explicit four-slot record has exactly the same collisions as
+the signature computed from the physical quotient landing and side.
+In particular the finite residual is a property of the fixed
+geometric quotient, not of a separate hypothetical flag map. -/
+theorem gate_signature_eq_iff_flag (g h : TipGate) :
+    gateSignature (inventory D) (gateLanding D) gateSide g =
+      gateSignature (inventory D) (gateLanding D) gateSide h ↔
+      gateFlag g = gateFlag h := by
+  have hm := native_three_mark_order D
+  have hh : atomProjection (inventory D) (hiPoint D) =
+      atomProjection (inventory D) (loPoint D) :=
+    (interval_coordinate_exact _ (inventory_compact D) _ _).1 hm.2.1.symm
+  have hL : atomProjection (inventory D) (leftPoint D) ≠
+      atomProjection (inventory D) (loPoint D) :=
+    fun he => (ne_of_lt hm.1)
+      ((interval_coordinate_exact _ (inventory_compact D) _ _).2 he)
+  have hr : (intervalCoordinate (inventory D) (loPoint D)).val <
+      (intervalCoordinate (inventory D) (rightPoint D)).val := by
+    rw [hm.2.1]
+    exact hm.2.2
+  have hR : atomProjection (inventory D) (loPoint D) ≠
+      atomProjection (inventory D) (rightPoint D) :=
+    fun he => (ne_of_lt hr)
+      ((interval_coordinate_exact _ (inventory_compact D) _ _).2 he)
+  have hLR : atomProjection (inventory D) (leftPoint D) ≠
+      atomProjection (inventory D) (rightPoint D) :=
+    fun he => (ne_of_lt (hm.1.trans hr))
+      ((interval_coordinate_exact _ (inventory_compact D) _ _).2 he)
+  cases g <;> cases h <;>
+    simp [gateSignature,gateLanding,gateSide,gateFlag,hh,hL,hR,hLR,
+      Ne.symm hL,Ne.symm hR,Ne.symm hLR]
+
+theorem fixed_intrinsic_signature_test (G : Finset TipGate) :
+    Injective (fun g : {g : TipGate // g ∈ G} =>
+      gateSignature (inventory D) (gateLanding D) gateSide g.val) ↔
+      IntrinsicGateResidual G := by
+  rw [← fixed_intrinsic_gate_test G]
+  constructor
+  · intro h x y he
+    exact h ((gate_signature_eq_iff_flag D _ _).2 he)
+  · intro h x y he
+    exact h ((gate_signature_eq_iff_flag D _ _).1 he)
 
 theorem all_six_intrinsic_gate_test_fails :
     ¬ IntrinsicGateResidual (Finset.univ : Finset TipGate) := by
@@ -685,9 +729,10 @@ theorem fixed_tip_root_record_reduction (G : Finset TipGate)
       Continuous τ ∧ ∀ x : preRootDomain D,
         τ ⟨observe D x.val,x.val,x.property,rfl⟩ =
           observe D (preRootMap D x)) ∧
-    Injective (fun g : {g : TipGate // g ∈ G} => gateFlag g.val) :=
+    Injective (fun g : {g : TipGate // g ∈ G} =>
+      gateSignature (inventory D) (gateLanding D) gateSide g.val) :=
   ⟨native_tip_fixed_history_interval D,preRoot_continuous_factor D,
-    (fixed_intrinsic_gate_test G).2 hG⟩
+    (fixed_intrinsic_signature_test D G).2 hG⟩
 
 end
 end LoopsNativeTipHistory
