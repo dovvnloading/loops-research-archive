@@ -6180,9 +6180,14 @@
     "guide": "contributions/kkl_nonlc_factorization_20261129/NOTE.md#kkl-nonlc-factorization-20261129",
     "theorems": {
       "formalization/weighted/KKLNonLCFiberLocalMaximality.lean": [
+        "monotone_equal_on_span",
+        "projected_span_in_fiber",
         "admissible_iff_fiberwise",
         "safe_block_union",
         "every_maximal_contains_block",
+        "untested_fibers_forced",
+        "geometric_block_ne_maximal",
+        "maximal_pullbacks_share_untested",
         "every_maximal_push_contains_model",
         "arbitrary_maximal_orbit_contains_model",
         "inner_saturation_of_maximal_orbit",

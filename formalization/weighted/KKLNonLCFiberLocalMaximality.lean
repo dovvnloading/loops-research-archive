@@ -45,6 +45,39 @@ def FiberLocal (source : W → Set B) (target : W → Set A)
   ∀ w, ∃ b : B₀, source w ⊆ mB ⁻¹' ({b} : Set B₀) ∧
     target w ⊆ mA ⁻¹' ({r b} : Set A₀)
 
+/-- Equal lifted endpoint values force equality on the entire lifted
+segment, with either orientation of the proper path. -/
+theorem monotone_equal_on_span (f : ℝ → ℝ) (hf : Monotone f)
+    (u v : ℝ) (he : f u = f v) (t : ℝ)
+    (ht : t ∈ Set.Icc (min u v) (max u v)) : f t = f u := by
+  by_cases h : u ≤ v
+  · have htu : u ≤ t := by simpa only [min_eq_left h] using ht.1
+    have htv : t ≤ v := by simpa only [max_eq_right h] using ht.2
+    have h₁ := hf htu
+    have h₂ := hf htv
+    rw [← he] at h₂
+    exact le_antisymm h₂ h₁
+  · have h' : v ≤ u := le_of_lt (lt_of_not_ge h)
+    have htv : v ≤ t := by simpa only [min_eq_right h'] using ht.1
+    have htu : t ≤ u := by simpa only [max_eq_left h'] using ht.2
+    have h₁ := hf htv
+    have h₂ := hf htu
+    rw [← he] at h₁
+    exact le_antisymm h₂ h₁
+
+/-- The projected winding-sensitive support lies in a single model
+access fiber, not just its two endpoint accesses. -/
+theorem projected_span_in_fiber {C D : Type*}
+    (m : C → D) (proj : ℝ → C) (proj₀ : ℝ → D)
+    (F : ℝ → ℝ) (hMon : Monotone F)
+    (hLift : ∀ t, m (proj t) = proj₀ (F t))
+    (u v : ℝ) (hEnd : F u = F v) (b : D)
+    (hb : proj₀ (F u) = b) :
+    proj '' Set.Icc (min u v) (max u v) ⊆ m ⁻¹' ({b} : Set D) := by
+  rintro _ ⟨t, ht, rfl⟩
+  change m (proj t) = b
+  rw [hLift t, monotone_equal_on_span F hMon u v hEnd t ht, hb]
+
 /-- The exact admissibility predicate decomposes into its separate
 physical model-access fibers. This does not assert that maximal sets
 must be unions of entire fibers. -/
@@ -108,6 +141,66 @@ theorem every_maximal_contains_block
     (fun _ hx => Or.inl hx)
   intro b hb
   exact h (Or.inr hb)
+
+/-- A host outside the census of singleton tests is unconstrained:
+every maximal admissible set contains its *entire* physical fiber,
+independently of the target subset. -/
+theorem untested_fibers_forced
+    (source : W → Set B) (target : W → Set A)
+    (mB : B → B₀) (E : Set B₀)
+    (hHosts : ∀ w, ∃ b ∈ E, source w ⊆ mB ⁻¹' ({b} : Set B₀))
+    (X : Set A) (Y : Set B)
+    (hY : MaximalAdmissible source target X Y) :
+    mB ⁻¹' Eᶜ ⊆ Y := by
+  have hAdm : Admissible source target X (Y ∪ mB ⁻¹' Eᶜ) := by
+    intro w hw
+    obtain ⟨b, hb, hs⟩ := hHosts w
+    apply hY.1 w
+    intro x hx
+    rcases hw hx with hy | hbad
+    · exact hy
+    · exfalso
+      have he : mB x = b := hs hx
+      have hn : mB x ∉ E := hbad
+      exact hn (he.symm ▸ hb)
+  have hMax := hY.2 _ hAdm (fun _ hx => Or.inl hx)
+  intro x hx
+  exact hMax (Or.inr hx)
+
+/-- A single genuine physical access above an untested model host
+outside the candidate block witnesses failure of exact factorization.
+The note obtains such hosts by second countability of the model
+dendrite and surjectivity of its nested contour collapse. -/
+theorem geometric_block_ne_maximal
+    (source : W → Set B) (target : W → Set A)
+    (mB : B → B₀) (r : B₀ → A₀) (E : Set B₀)
+    (hHosts : ∀ w, ∃ b ∈ E, source w ⊆ mB ⁻¹' ({b} : Set B₀))
+    (S : Set A₀) (X : Set A) (Y : Set B)
+    (hY : MaximalAdmissible source target X Y)
+    (b : B₀) (hb : b ∉ E) (hrb : r b ∉ S)
+    (x : B) (hx : mB x = b) :
+    x ∈ Y ∧ x ∉ mB ⁻¹' (r ⁻¹' S) := by
+  constructor
+  · apply untested_fibers_forced source target mB E hHosts X Y hY
+    change mB x ∉ E
+    simpa only [hx] using hb
+  · intro h
+    change r (mB x) ∈ S at h
+    exact hrb (by simpa only [hx] using h)
+
+/-- All maximal pullbacks, even of disjoint marked atoms, share
+every untested physical fiber. -/
+theorem maximal_pullbacks_share_untested
+    (source : W → Set B) (target : W → Set A)
+    (mB : B → B₀) (E : Set B₀)
+    (hHosts : ∀ w, ∃ b ∈ E, source w ⊆ mB ⁻¹' ({b} : Set B₀))
+    (X₁ X₂ : Set A) (Y₁ Y₂ : Set B)
+    (h₁ : MaximalAdmissible source target X₁ Y₁)
+    (h₂ : MaximalAdmissible source target X₂ Y₂) :
+    mB ⁻¹' Eᶜ ⊆ Y₁ ∩ Y₂ := by
+  intro x hx
+  exact ⟨untested_fibers_forced source target mB E hHosts X₁ Y₁ h₁ hx,
+    untested_fibers_forced source target mB E hHosts X₂ Y₂ h₂ hx⟩
 
 /-- The complete image equality for the model covering is the archived
 equal-degree prime-end covering transport, not an asserted equality
