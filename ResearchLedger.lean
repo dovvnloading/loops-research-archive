@@ -7,7 +7,7 @@ Generated from the canonical `ledger.json` source lock.
 Run `python code/verify_lean_frontier_sync.py` after any ledger edit.
 
 This encodes the status *reported by the research ledger*, NOT a proof of
-the 465 mathematical statements. In particular, `.ledgerProved` is a
+the 476 mathematical statements. In particular, `.ledgerProved` is a
 documentary status and may carry open hypothesis references. Hypotheses
 are kept distinct from ordinary dependencies to prevent promotion of a
 conditional theorem to an unconditional one.
@@ -473,6 +473,12 @@ def claims : Array Claim := #[
   ⟨"VIRTUAL_CYLINDER_TARGET_ADDRESS_SELECTOR", .openGoal, [174, 222, 304, 418], []⟩,
   ⟨"VIRTUAL_WAVE_DEMAND_SCHEMA", .openGoal, [148, 149], []⟩,
   ⟨"VIRTUAL_FINITE_WORD_ROOT_PORTRAIT_AUTHORIZATION", .openGoal, [226, 221, 153, 222, 419, 420], []⟩,
+  -- Open: whole-trace cofinality exactly on singleton, finite-stage-interior footprints.
+  -- Retain ordinary/one-sided sector tracks, full impression equality and separate protection.
+  -- Merged PR #156, NOTE.md Section 5 (referee comment 7192034131): actual ambient
+  -- q=2,n=1 real 3/9 Misiurewicz all-left address has two distinct prime ends 1/3 and 2/3
+  -- with the same impression {alpha}; the universal whole-trace clause is false.
+  -- See research/independent_audits/decoration_end_cofinality_20261126/NOTE.md.
   ⟨"DIRECT_DECORATION_END_PRIME_END_COFINALITY", .openGoal, [174], []⟩,
   ⟨"VIRTUAL_END_BLOWUP_REALIZATION", .openGoal, [421, 422, 301, 234, 302], []⟩,
   ⟨"VIRTUAL_DISCONNECTED_MARKING_TRANSFER", .openGoal, [174, 222, 303, 419, 421, 422, 423], []⟩,
@@ -515,6 +521,25 @@ def claims : Array Claim := #[
   -- ThurstonLosslessFactor.equal_factor_states_force_same_marking;
   -- contributions/h4_thurston_lossless_factor_20261128/NOTE.md.
   -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/292#issuecomment-7248550509
+  -- PR #296 referee: route dead; obligation remains open. For every integer stride r ≥ 3 and
+  -- integer m > 2^(r-1), at every quadratic center of f_c(z)=z^2+c of exact critical period
+  -- rm, let sigma be the ordinary local Thurston pullback on the full marked moduli chart
+  -- normalized at the critical point, critical value and infinity, and let
+  -- F_r(x)=(x_{rj}/x_r)_{0 ≤ j < m}. For any open neighborhood U of the center marking on
+  -- which sigma^r is defined, any set S, and any functions E:U→S, D:S→C^m, H:S→S satisfying
+  -- D(E(x))=F_r(x) on U and E(sigma^r x)=H(E(x)) whenever x,sigma^r x are in U, there exists
+  -- an open neighborhood V contained in U of the center marking on which E is injective on the
+  -- full finite marking. The higher-stride rigidity route via a genuinely locally lossy
+  -- deterministic factor of ordinary r-fold pullback preserving this normalized cyclic stride
+  -- readout is dead in that range. The stride-two case was already recorded in #292; no other
+  -- route or ledger status is changed.
+  -- Evidence: ThurstonStride.blockPoly_scaled_rigidity; ThurstonStride.stride_polynomial_identity;
+  -- ThurstonStride.stride_recovers_coefficients; ThurstonStride.stride_word_recovers_marking;
+  -- ThurstonStride.stride_factor_lossless; ThurstonStride.actual_center_cycle;
+  -- contributions/h4_thurston_stride_rigidity_20261128/NOTE.md.
+  -- The finite cover results and center normalization are Lean-checked; the local ordinary
+  -- Thurston chart identification and neighborhood shrinking are written mathematics.
+  -- Referee: https://github.com/dovvnloading/loops-research-archive/pull/296#issuecomment-7249439868
   ⟨"H4_RIGIDITY", .openGoal, [444], []⟩,
   ⟨"CONDITIONAL_REDUCTION", .ledgerProved, [0, 39], [376, 443, 444, 445]⟩,
   ⟨"UNIVERSAL_PROTECTED_TOWER_CLOSURE", .openGoal, [376, 443, 444, 445], []⟩,
@@ -534,7 +559,18 @@ def claims : Array Claim := #[
   ⟨"VIRTUAL_VERTEX_PACKAGE_SELECTOR", .openGoal, [161, 162, 160, 425, 432, 308], []⟩,
   ⟨"VIRTUAL_SCALE_TO_PUZZLE_SELECTOR", .openGoal, [426, 432, 308, 461], []⟩,
   ⟨"VIRTUAL_ATTACHMENT_FREE_ANCHOR", .openGoal, [437, 374, 375, 417, 145, 146], []⟩,
-  ⟨"MLC", .openGoal, [0, 376, 443, 444, 445, 446], []⟩
+  ⟨"MLC", .openGoal, [0, 376, 443, 444, 445, 446], []⟩,
+  ⟨"SCHLEICHER_RATIONAL_PARAMETER_RAY_LANDING", .sourceImported, [], []⟩,
+  ⟨"MILNOR_RATIONAL_DYNAMICAL_RAY_LANDING", .sourceImported, [], []⟩,
+  ⟨"MILNOR_BOTTCHER_CONNECTED_POLYNOMIAL", .sourceImported, [], []⟩,
+  ⟨"DOUADY_HUBBARD_TUNING_EMBEDDING", .sourceImported, [], []⟩,
+  ⟨"DOUADY_TUNING_BINARY_ANGLE_SUBSTITUTION", .sourceImported, [], []⟩,
+  ⟨"MILNOR_ORBIT_PORTRAIT_WAKE", .sourceImported, [], []⟩,
+  ⟨"CURGUS_MASCIONI_ROOT_MULTISET_CONTINUITY", .sourceImported, [], []⟩,
+  ⟨"MUNKRES_TYCHONOFF_PRODUCT_COMPACTNESS", .sourceImported, [], []⟩,
+  ⟨"RUDIN_ARZELA_ASCOLI", .sourceImported, [], []⟩,
+  ⟨"RUDIN_HOLOMORPHIC_LOCALLY_UNIFORM_LIMIT", .sourceImported, [], []⟩,
+  ⟨"RUDIN_HOLOMORPHIC_OPEN_MAPPING", .sourceImported, [], []⟩
 ]
 
 def countWith (s : Status) : Nat :=
@@ -573,8 +609,8 @@ def unblockedOpenCount : Nat :=
     c.status == .openGoal &&
       c.deps.all (fun d => (claims[d]!).status != .openGoal))).length
 
-theorem exact_ledger_size : claims.size = 465 := by decide +kernel
-theorem imported_count : countWith .sourceImported = 34 := by decide +kernel
+theorem exact_ledger_size : claims.size = 476 := by decide +kernel
+theorem imported_count : countWith .sourceImported = 45 := by decide +kernel
 theorem documentary_proved_count : countWith .ledgerProved = 316 := by decide +kernel
 theorem open_count : countWith .openGoal = 115 := by decide +kernel
 theorem recorded_dependency_count : dependencyCount = 1035 := by decide +kernel
