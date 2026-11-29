@@ -6099,5 +6099,24 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "kkl-stationary-nonlc-geometric-lift-20261129": {
+    "guide": "contributions/kkl_stationary_nonlc_geometric_lift_20261129/NOTE.md#kkl-stationary-nonlc-geometric-lift-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryRationalCutLift.lean": [
+        "rayCut_frontier",
+        "rayCut_full_preimage",
+        "survivor_full_preimage",
+        "centralMark_full_preimage",
+        "phaseMark_full_preimage",
+        "assembledCarrier_full_preimage",
+        "selected_anchor",
+        "constructed_selected_all_depths",
+        "quadratic_two_cut_selected_lift"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
   }
 }
