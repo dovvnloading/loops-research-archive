@@ -6180,5 +6180,24 @@
     "obligations": [
       "H3_COERCIVITY"
     ]
+  },
+  "h3-normalized-radius-budget-20261129": {
+    "guide": "contributions/h3_normalized_radius_budget_20261129/NOTE.md#h3-normalized-radius-budget-20261129",
+    "theorems": {
+      "formalization/weighted/H3NormalizedOrbitBudget.lean": [
+        "budget_nonneg",
+        "perturb_zero",
+        "perturb_analytic",
+        "perturb_budget_control",
+        "perturb_deviation_lip",
+        "perturb_two_sided",
+        "orbitScale_ne_zero",
+        "orbit_normalization_exact",
+        "critical_normalization_exact"
+      ]
+    },
+    "obligations": [
+      "H3_COERCIVITY"
+    ]
   }
 }

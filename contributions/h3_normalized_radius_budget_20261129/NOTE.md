@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="h3-normalized-radius-budget-20261129"></a>
+
 # An actual normalized inverse-disk construction at unbounded return depth
 
 ## Claim
