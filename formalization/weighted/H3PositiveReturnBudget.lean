@@ -516,5 +516,112 @@ theorem collared_ray_return_chart (R : SelectedReturn) (h : CollaredRayReturn R)
   rw [hq] at hb
   exact regular_selected_budget R hn ha hd hx hscale (by linarith) hs
 
+/-- A small budget controls the entire selected component, not just
+injectivity in a disk whose relation to that component is unknown. -/
+theorem selected_inj_of_budget (b : ℕ → ℂ) (n : ℕ) (h : budget b n ≤ 1/100) :
+    InjOn (perturbIter b n) (selectedComponent b n) := by
+  let C := selectedComponent b n
+  let S := perturbIter b n ⁻¹' openDisk
+  have h0 : (0:ℂ) ∈ S := by
+    change perturbIter b n 0 ∈ openDisk
+    rw [perturb_zero]
+    simp [openDisk]
+  have hsub : C ⊆ sourceDisk := by
+    apply isPreconnected_connectedComponentIn.subset_of_closure_inter_subset Metric.isOpen_ball
+    · exact ⟨0,mem_connectedComponentIn h0,by simp [sourceDisk]⟩
+    · intro z hz
+      have hz2 : z ∈ Metric.closedBall (0:ℂ) 2 :=
+        Metric.isClosed_closedBall.closure_subset_iff.mpr Metric.ball_subset_closedBall hz.1
+      have hn : ‖z‖ ≤ 2 := by simpa [Metric.mem_closedBall,dist_zero_right] using hz2
+      have hmem : perturbIter b n z ∈ openDisk :=
+        connectedComponentIn_subset S 0 hz.2
+      have hp : ‖perturbIter b n z‖ < 1 := by
+        simpa only [openDisk,Metric.mem_ball,dist_zero_right] using hmem
+      have hl := (perturb_two_sided b n h z 0 hn (by simp)).1
+      rw [perturb_zero,sub_zero,sub_zero] at hl
+      rw [sourceDisk,Metric.mem_ball,dist_zero_right]
+      linarith
+  exact (perturb_injOn b n h).mono (hsub.trans Metric.ball_subset_closedBall)
+
+/-- Nonemptiness at the level of actual local quadratic restrictions:
+every actual parameter and every regular anchor admits this explicit
+one-step chart. This does not assert that the chart is the entire
+marked checkpoint or that its radius is a prescribed source radius. -/
+theorem collared_ray_return_exists (c x : ℂ) (hx : x ≠ 0) :
+    ∃ R : SelectedReturn, R.c = c ∧ R.origin = x ∧ R.depth = 1 ∧
+      CollaredRayReturn R := by
+  let a : ℂ := x/10000
+  let R₀ : SelectedReturn := ⟨c,1,x,a,2*x*a,∅,1⟩
+  let R : SelectedReturn :=
+    { R₀ with source := connectedComponentIn (R₀.map ⁻¹' openDisk) 0 }
+  have ha : a ≠ 0 := div_ne_zero hx (by norm_num)
+  have hregular : ∀ i < R.depth, returnOrbit R.c R.origin i ≠ 0 := by
+    intro i hi
+    change i < 1 at hi
+    have hi0 : i = 0 := by omega
+    subst i
+    exact hx
+  have hscale : R.targetScale = orbitScale R.c R.origin R.sourceScale R.depth := rfl
+  let b := orbitCoefficient R.c R.origin R.sourceScale
+  have hb0 : b 0 = (1:ℂ)/20000 := by
+    change (x/10000)/(2*x) = (1:ℂ)/20000
+    field_simp [hx] <;> ring
+  have hm : R.map = perturbIter b 1 := by
+    funext z
+    unfold SelectedReturn.map
+    rw [orbit_normalization_exact _ _ _ _ _ hregular,hscale]
+    field_simp [orbitScale_ne_zero _ _ _ ha _ hregular] <;> ring
+  let q : ℂ := 100
+  have hq : q ≠ 0 := by norm_num [q]
+  have hqn : ‖q‖ = 100 := by norm_num [q]
+  let d : ℕ → ℂ := fun i => q*b i
+  have hd0 : d 0 = ((1/200:ℝ):ℂ) := by
+    dsimp [d,q]
+    rw [hb0]
+    norm_num [Complex.ofReal_div]
+  have hb : budget d 1 ≤ 1/100 := by
+    change 0+‖d 0‖ ≤ 1/100
+    rw [hd0,Complex.norm_real,Real.norm_of_nonneg (by norm_num)]
+    norm_num
+  have hi := selected_inj_of_budget d 1 hb
+  have hC := selected_component_scale b 1 q hq
+  have hi' : InjOn (perturbIter b 1)
+      (connectedComponentIn (perturbIter b 1 ⁻¹' Metric.ball (0:ℂ) ‖q‖) 0) := by
+    intro u hu v hv he
+    rw [← hC] at hu hv
+    obtain ⟨s,hs,rfl⟩ := hu
+    obtain ⟨t,ht,rfl⟩ := hv
+    rw [perturb_scale,perturb_scale] at he
+    have hst : s=t := hi hs ht (mul_left_cancel₀ hq he)
+    rw [hst]
+  refine ⟨R,rfl,rfl,rfl,by decide,rfl,ha,hregular,hscale,rfl,q,hqn,?_,?_⟩
+  · intro i hi
+    change i < 1 at hi
+    have hi0 : i=0 := by omega
+    subst i
+    change (d 0).im = 0 ∧ 0 ≤ (d 0).re
+    rw [hd0]
+    norm_num
+  · rw [hm]
+    exact hi'
+
+/-- The uniform quantitative analytic clause is discharged for arrays
+of actual collared ray returns, with constants independent of labels
+and return depths. The quantifier is over actual polynomial returns;
+no full marked topology is asserted here. -/
+theorem collared_ray_atlas_uniform (R : ℕ → ℕ → SelectedReturn)
+    (h : ∀ j k, CollaredRayReturn (R j k)) :
+    H3NormalizedReturnAtlas.H3_UNIFORM_MARKED_ANALYTIC_ADMISSIBILITY R := by
+  refine ⟨fun _ => 2,fun _ => 1/2,fun _ => ⟨by norm_num,by norm_num⟩,?_⟩
+  exact fun j k => collared_ray_return_chart (R j k) (h j k)
+
+/-- A common subsequence retains all the actual local inverse graphs
+in this collared ray class. This is local analytic graph compactness,
+not a reconstruction theorem for the full UPTCR marked records. -/
+theorem collared_ray_atlas_limit (R : ℕ → ℕ → SelectedReturn)
+    (h : ∀ j k, CollaredRayReturn (R j k)) :
+    NormalizedGraphCompactness R :=
+  normalized_graph_compactness_of_uniform R (collared_ray_atlas_uniform R h)
+
 end
 end H3PositiveReturnBudget

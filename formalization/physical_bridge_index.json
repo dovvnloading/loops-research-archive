@@ -6264,7 +6264,11 @@
         "selected_component_scale",
         "scaled_ray_selected_budget",
         "actual_scaled_ray_budget",
-        "collared_ray_return_chart"
+        "collared_ray_return_chart",
+        "selected_inj_of_budget",
+        "collared_ray_return_exists",
+        "collared_ray_atlas_uniform",
+        "collared_ray_atlas_limit"
       ],
       "formalization/weighted/H3PositiveReturnRadii.lean": [
         "smaller_positive_root",

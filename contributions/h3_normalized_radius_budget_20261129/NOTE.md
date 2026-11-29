@@ -121,6 +121,51 @@ The phase/sign restriction defines a genuine explicit class of
 actual normalized polynomial returns; the source H3 bounds do not
 currently imply that all checkpoints belong to this class.
 
+### Continuation on PR #325 (draft; awaiting kernel check)
+
+The exact head of #309 was inherited, and the new PR targets main rather
+than the old stacked base. The old intake failures were caused by the
+comparison against that stale base, including unrelated merged status
+records and a second ledger target. The old weighted log
+(job 141259465432) reports the induction argument order and the parser
+ambiguity at the real inequality in H3PositiveReturnRadii. These were
+repaired in c3e5f30995615fdb6783c38b93e60d12932f5ed2. No trust checks
+or ledger records were modified.
+
+The new scaled-ray construction uses a complex q != 0. Dilation
+z -> q*z carries the entire selected component for coefficients q*b_i
+onto the selected component for b_i over the disk of radius |q|.
+If q*b_i are nonnegative real and that enlarged component is univalent,
+the real reciprocal telescope gives |q| sum |b_i| <= 1. In particular
+a 100-fold target collar implies the 1/100 budget in the ORIGINAL
+normalization, so the original prescribed unit disk has the full
+closed-disk bounds in SelectedReturn.realizes and diskBounds 2 (1/2).
+This includes complex coefficients on a common ray (not arbitrary
+independently varying phases). The candidate declarations are
+selected_component_scale, scaled_ray_selected_budget,
+actual_scaled_ray_budget, collared_ray_return_chart, selected_inj_of_budget,
+collared_ray_return_exists, collared_ray_atlas_uniform and
+collared_ray_atlas_limit. The explicit local witness uses any actual
+quadratic parameter and any regular anchor x != 0 with one step,
+source scale x/10000, target scale 2*x*(x/10000), and the entire
+selected preimage component. The chosen chart is a local restriction,
+not an assertion about a prescribed chart in a full marked tower.
+
+This is an attack on the local quantitative part of H3, not an
+accepted ledger decomposition. In particular, the source's
+UPTCR-5 concerns the full marked checkpoints of Section 3, with
+UPTCR-1 through UPTCR-4 supplying their physical data. At the base
+main commit 8e5326bfa7f274ce98e1286869b328d5fa8e76cd, H1_MARKED_CONSTRUCTION
+and MBTT are still open; neither is used as a theorem. The Lean
+SelectedReturn type does not by itself encode the source's complete
+marked checkpoint. The witness above establishes nonemptiness only
+for actual local returns. It cannot be used as a witness for a full
+UPTCR checkpoint. The complementary actual chart class, the source
+identification/nonemptiness of a checkpoint class, and
+H3_MARKED_ATLAS_AND_OBSERVABLE_REALIZATION are still open. No ledger
+change is requested unless a genuine source-level decomposition is
+proved.
+
 ## Evidence
 
 Candidate before formalization. Closest classical results are the
