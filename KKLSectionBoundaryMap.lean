@@ -63,7 +63,7 @@ theorem wanderers_strict_subcase :
 base-cut source, and the Galois refinement. A hypothesis record is a
 request for a proposition, not a proof of that proposition. -/
 inductive Carrier where
-  | x | y | z | xc | yc | zc | cut
+  | x | y | z | xc | yc | zc | cut | cut1 | cut2 | cutTrim
   deriving DecidableEq, BEq
 
 inductive Ty where
@@ -141,12 +141,27 @@ structure ProseRow where
   calls : List String
   deriving DecidableEq
 
+structure ConstructorSig where
+  key : String
+  args : List Ty
+  resultTy : Ty
+  deriving DecidableEq
+
+structure Derivation where
+  key : String
+  constructorKey : String
+  role : String
+  inputs : List String
+  deriving DecidableEq
+
 structure Package where
   binders : List Binder
   signatures : List Signature
   calls : List Call
   atoms : List AtomicRow
   prose : List ProseRow
+  constructors : List ConstructorSig
+  derivations : List Derivation
 
 def unique (xs : List String) : Bool :=
   xs.eraseDups.length == xs.length
@@ -198,7 +213,28 @@ def validProse (p : Package) (a : ProseRow) : Bool :=
   !a.calls.isEmpty && unique a.calls &&
   a.calls.all (fun k => callAt p a.origin k && resolvedNode p k == some "")
 
+def validDerivation (p : Package) (d : Derivation) : Bool :=
+  match p.constructors.find? (fun c => c.key == d.constructorKey) with
+  | none => false
+  | some c =>
+    binderType p d.key == some c.resultTy &&
+      d.inputs.map (binderType p) == c.args.map some &&
+      ["declared", "universal", "choice", "definition", "repair"].contains d.role
+
+def orderedDeps : List Derivation → List String → Bool
+  | [], _ => true
+  | d :: ds, done =>
+    d.inputs.all done.contains && orderedDeps ds (d.key :: done)
+
+def validDerivationGraph (p : Package) : Bool :=
+  unique (p.constructors.map (·.key)) &&
+    unique (p.derivations.map (·.key)) &&
+    p.binders.length == p.derivations.length &&
+    p.binders.all (fun b => p.derivations.any (fun d => d.key == b.key)) &&
+    p.derivations.all (validDerivation p) && orderedDeps p.derivations []
+
 def validPackage (p : Package) : Bool :=
+  validDerivationGraph p &&
   unique (p.binders.map (·.key)) && unique (p.signatures.map (·.key)) &&
   unique (p.calls.map (·.key)) && unique (p.atoms.map (·.id)) &&
   unique (p.prose.map (·.origin)) &&
@@ -239,12 +275,12 @@ def wandererBinders : List Binder := [
   ⟨"C1", (.path .x), "D.3 universal triple", "first good path relative to A"⟩,
   ⟨"C2", (.path .x), "D.3 universal triple", "second good path relative to A"⟩,
   ⟨"Ccut", (.path .cut), "D.3 universal triple", "C in base-cut surface S"⟩,
-  ⟨"C1cut", (.path .cut), "D.3 universal triple", "C1 in S1"⟩,
-  ⟨"C2cut", (.path .cut), "D.3 universal triple", "C2 in S2"⟩,
+  ⟨"C1cut", (.path .cut1), "D.3 universal triple", "C1 in S1"⟩,
+  ⟨"C2cut", (.path .cut2), "D.3 universal triple", "C2 in S2"⟩,
   ⟨"rtC", (.route .x), "D.3", "KL route of C with its initial boundary component retained"⟩,
   ⟨"rtC1", (.route .x), "D.3", "KL route of C1 with its initial boundary component retained"⟩,
   ⟨"rtC2", (.route .x), "D.3", "KL route of C2 with its initial boundary component retained"⟩,
-  ⟨"k", .nat, "D.3 and Galois proof", "route index 1≤k≤height (the source leaves k implicit)"⟩,
+  ⟨"k", .nat, "D.1 Galois proof ∀ rectangle index", "index k of a little rectangle at an attained route"⟩,
   ⟨"prefix", (.path .cut), "KL09 §2.3 / D.3", "initial segment of Ccut up to first entry into kth distinct visited compactum"⟩,
   ⟨"later", (.compactFamily .cut), "KL09 §2.3 / D.3", "Λ_k: kth and still-unvisited compacts"⟩,
   ⟨"earlier", (.compactFamily .cut), "KL09 §2.3 / D.3", "Ω_k: compacts visited before k"⟩,
@@ -313,13 +349,13 @@ def wandererBinders : List Binder := [
   ⟨"widthFz", .scalar, "D.1 non-Galois proof", "norm of width of Fz"⟩,
   ⟨"constZ", .scalar, "D.1 non-Galois proof", "C(|χ(Y)|,|B|,D!) with adjusted degree budget for Galois estimate"⟩,
   ⟨"boundZ", .scalar, "D.1 non-Galois proof", "2*dz/n * norm(Wcan) + constZ"⟩,
-  ⟨"S1", (.surface .cut), "D.3 C1", "base-cut surface for C1's initial component"⟩,
-  ⟨"S2", (.surface .cut), "D.3 C2", "base-cut surface for C2's initial component"⟩,
-  ⟨"R1", (.compactFamily .cut), "D.3 C1", "remaining archipelago in S1"⟩,
-  ⟨"R2", (.compactFamily .cut), "D.3 C2", "remaining archipelago in S2"⟩,
-  ⟨"trimS", (.surface .cut), "D.1 Galois proof ∀ leaf", "base-cut surface for trimmed leaf's initial component"⟩,
-  ⟨"trimR", (.compactFamily .cut), "D.1 Galois proof ∀ leaf", "remaining archipelago in trimS"⟩,
-  ⟨"trimCut", (.path .cut), "D.1 Galois proof ∀ leaf", "trimLeaf in trimS"⟩,
+  ⟨"S1", (.surface .cut1), "D.3 C1", "base-cut surface for C1's initial component"⟩,
+  ⟨"S2", (.surface .cut2), "D.3 C2", "base-cut surface for C2's initial component"⟩,
+  ⟨"R1", (.compactFamily .cut1), "D.3 C1", "remaining archipelago in S1"⟩,
+  ⟨"R2", (.compactFamily .cut2), "D.3 C2", "remaining archipelago in S2"⟩,
+  ⟨"trimS", (.surface .cutTrim), "D.1 Galois proof ∀ leaf", "base-cut surface for trimmed leaf's initial component"⟩,
+  ⟨"trimR", (.compactFamily .cutTrim), "D.1 Galois proof ∀ leaf", "remaining archipelago in trimS"⟩,
+  ⟨"trimCut", (.path .cutTrim), "D.1 Galois proof ∀ leaf", "trimLeaf in trimS"⟩,
   ⟨"Fret", (.foliation .x), "D.1 Galois proof", "union of retained route fibers after buffer removal"⟩,
   ⟨"widthRet", .scalar, "D.1 Galois proof", "width norm of Fret"⟩,
   ⟨"unionB", (.pointSet .y), "D.1", "union of the target compact family B"⟩,
@@ -351,7 +387,8 @@ def wandererBinders : List Binder := [
   ⟨"preBz", (.pointSet .z), "D.1 Galois reuse", "gz⁻¹(union B)"⟩,
   ⟨"criticalValuesZ", (.pointSet .y), "D.1 Galois reuse", "critical-value locus of gz"⟩,
   ⟨"Zc", (.surface .zc), "D.1 Galois reuse", "Z minus union Az"⟩,
-  ⟨"gz0", (.map .zc .yc), "D.1 Galois reuse", "gz restricted to complementary surfaces"⟩
+  ⟨"gz0", (.map .zc .yc), "D.1 Galois reuse", "gz restricted to complementary surfaces"⟩,
+  ⟨"kLemma", .nat, "D.3 universal route index", "index k in D.3, separate from the Galois proof's rectangle index"⟩
 ]
 
 def wandererSignatures : List Signature := [
@@ -361,13 +398,13 @@ def wandererSignatures : List Signature := [
   ⟨"route_def_C", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cut)⟩, ⟨"A_j", (.compactFamily .cut)⟩, ⟨"C", (.path .cut)⟩],
     [⟨"S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity", [0, 1], "adaptation required"⟩, ⟨"C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago", [0, 1, 2], "demand"⟩],
     "KL09 §2.2–2.3 pp.568–573: first-visit route with parallel classes, terminal segments and associated rectangles"⟩,
-  ⟨"route_def_C1", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cut)⟩, ⟨"A_j", (.compactFamily .cut)⟩, ⟨"C", (.path .cut)⟩],
+  ⟨"route_def_C1", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cut1)⟩, ⟨"A_j", (.compactFamily .cut1)⟩, ⟨"C", (.path .cut1)⟩],
     [⟨"S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity", [0, 1], "adaptation required"⟩, ⟨"C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago", [0, 1, 2], "demand"⟩],
     "same formal route constructor at C1"⟩,
-  ⟨"route_def_C2", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cut)⟩, ⟨"A_j", (.compactFamily .cut)⟩, ⟨"C", (.path .cut)⟩],
+  ⟨"route_def_C2", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cut2)⟩, ⟨"A_j", (.compactFamily .cut2)⟩, ⟨"C", (.path .cut2)⟩],
     [⟨"S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity", [0, 1], "adaptation required"⟩, ⟨"C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago", [0, 1, 2], "demand"⟩],
     "same formal route constructor at C2"⟩,
-  ⟨"good_trim", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cut)⟩, ⟨"A_j", (.compactFamily .cut)⟩, ⟨"C", (.path .cut)⟩],
+  ⟨"good_trim", "cite:DED9A6F81117B70548D2AF87", [⟨"S", (.surface .cutTrim)⟩, ⟨"A_j", (.compactFamily .cutTrim)⟩, ⟨"C", (.path .cutTrim)⟩],
     [⟨"S is a suitable bordered finite-type surface; A_j are archipelagos with disjoint closures and required boundary regularity", [0, 1], "adaptation required"⟩, ⟨"C starts on the base boundary, ends at first contact with its terminal archipelago, interior avoids base boundary and terminal archipelago", [0, 1, 2], "demand"⟩],
     "KL09 good-path definition for arbitrary trimmed leaf in its own cut surface"⟩,
   ⟨"little_rectangles", "cite:DED9A6F81117B70548D2AF87", [⟨"route", (.route .x)⟩, ⟨"family", (.foliation .x)⟩, ⟨"truncated", (.foliation .x)⟩, ⟨"k", .nat⟩, ⟨"Q", (.rectangle .xc)⟩, ⟨"Qtilde", (.rectangle .xc)⟩, ⟨"A", (.compactFamily .x)⟩],
@@ -457,8 +494,8 @@ def wandererCalls : List Call := [
   ⟨"galois_case_reuse", "occ:3041C913B2545087741E7814", "galois_case_reuse", ["Z", "Y", "gz", "Dz", "B", "Az", "Ahz", "dz", "n", "Fz", "Wcan", "chiY", "numB", "constZ", "widthFz", "boundZ", "unionB", "criticalValuesZ", "preBz", "unionAz", "unionAhz", "selectedMapZ", "leafZ", "startZ", "finishZ", "visitsZ", "Zc", "Yc", "gz0", "wadNorm"], [["Z", "Y", "gz", "Dz", "B"], ["gz", "B", "Az", "Ahz", "dz"], ["Az", "Ahz", "n", "Fz"], ["n", "chiY", "numB"], ["gz", "B", "unionB", "criticalValuesZ", "preBz", "Az", "unionAz"], ["gz", "Ahz", "Az", "unionAhz", "unionB", "selectedMapZ", "dz"], ["Fz", "leafZ", "startZ", "Ahz"], ["Fz", "leafZ", "finishZ", "Az"], ["Fz", "leafZ", "Az", "visitsZ", "n"], ["Fz", "leafZ", "startZ"], ["Z", "Y", "Zc", "Yc", "unionAz", "unionB", "gz", "gz0"], ["Yc", "Wcan", "wadNorm", "dz", "n", "constZ", "boundZ"]]⟩,
   ⟨"theorem_statement", "prose:theorem_statement", "theorem_statement", ["X", "Y", "g", "D", "B", "A", "Ah", "d", "n", "F", "Wcan", "chiY", "numB", "constD", "widthF", "boundD", "unionB", "criticalValues", "preB", "unionA", "unionAh", "selectedMap", "leaf", "start", "finish", "visits", "Xc", "Yc", "g0", "wadNorm"], [["X", "Y", "g", "D", "B"], ["g", "B", "A", "Ah", "d"], ["A", "Ah", "n", "F"], ["n", "chiY", "numB"], ["g", "B", "unionB", "criticalValues", "preB", "A", "unionA"], ["g", "Ah", "A", "unionAh", "unionB", "selectedMap", "d"], ["F", "leaf", "start", "Ah"], ["F", "leaf", "finish", "A"], ["F", "leaf", "A", "visits", "n"], ["F", "leaf", "start"], ["X", "Y", "Xc", "Yc", "unionA", "unionB", "g", "g0"], ["Yc", "Wcan", "wadNorm", "d", "n", "constD", "boundD"]]⟩,
   ⟨"leaf_binders", "prose:leaf_binders", "leaf_binders", ["F", "leaf", "Ah", "A", "start", "finish", "n", "visits"], [["F", "leaf", "Ah", "A", "start", "finish", "n"], ["leaf", "A", "visits"]]⟩,
-  ⟨"route_prefix", "prose:route_prefix", "route_prefix", ["S", "R", "Ccut", "k", "prefix", "later", "earlier", "parallelClass", "delta", "rtC"], [["S", "R", "Ccut", "k", "prefix", "later", "earlier"], ["prefix", "later", "earlier", "parallelClass", "delta"]]⟩,
-  ⟨"work_backwards_statement", "prose:work_backwards_statement", "work_backwards_statement", ["X", "A", "C", "C1", "C2", "rtC", "rtC1", "rtC2", "k", "delta", "Q12"], [["X", "A", "C", "C1", "C2"], ["rtC1", "rtC2"], ["rtC", "rtC1"], ["k", "delta", "Q12"], ["A", "C1", "C2", "rtC1", "k", "Q12"]]⟩,
+  ⟨"route_prefix", "prose:route_prefix", "route_prefix", ["S", "R", "Ccut", "kLemma", "prefix", "later", "earlier", "parallelClass", "delta", "rtC"], [["S", "R", "Ccut", "kLemma", "prefix", "later", "earlier"], ["prefix", "later", "earlier", "parallelClass", "delta"]]⟩,
+  ⟨"work_backwards_statement", "prose:work_backwards_statement", "work_backwards_statement", ["X", "A", "C", "C1", "C2", "rtC", "rtC1", "rtC2", "kLemma", "delta", "Q12"], [["X", "A", "C", "C1", "C2"], ["rtC1", "rtC2"], ["rtC", "rtC1"], ["kLemma", "delta", "Q12"], ["A", "C1", "C2", "rtC1", "kLemma", "Q12"]]⟩,
   ⟨"trim", "prose:trim", "trim", ["F", "A", "Ah", "leaf", "trimLeaf", "n", "Ft", "widthF", "trimWidth"], [["F", "A", "Ah", "leaf", "n"], ["F", "leaf", "trimLeaf", "Ft"], ["F", "Ft", "widthF", "trimWidth"]]⟩,
   ⟨"route_partition", "prose:route_partition", "route_partition", ["Ft", "p", "Fp", "muP", "A", "numRoutes"], [["Ft", "p", "Fp", "A"], ["Fp", "muP"], ["Ft", "A", "numRoutes"]]⟩,
   ⟨"buffer_loss", "prose:buffer_loss", "buffer_loss", ["Fp", "leftP", "rightP", "FtP", "numRoutes", "loss", "constD", "bufferWidth", "Fret"], [["Fp", "leftP", "rightP", "FtP"], ["numRoutes", "loss", "constD"], ["bufferWidth", "Fret", "FtP"]]⟩,
@@ -508,10 +545,273 @@ def wandererProse : List ProseRow := [
   ⟨"prose:lift_degree_width", "2406–2410", "width and selected-fiber scaling", ["lift_degree_width"]⟩,
   ⟨"prose:divide", "2406–2410", "finish non-Galois reduction by degree division", ["divide"]⟩
 ]
+
+def wandererConstructors : List ConstructorSig := [
+  ⟨"declared_X", [], (.surface .x)⟩,
+  ⟨"declared_Y", [], (.surface .y)⟩,
+  ⟨"declared_g", [(.surface .x), (.surface .y)], (.map .x .y)⟩,
+  ⟨"degree_xy", [(.map .x .y)], .nat⟩,
+  ⟨"declared_B", [(.surface .y)], (.compactFamily .y)⟩,
+  ⟨"union_y", [(.compactFamily .y)], (.pointSet .y)⟩,
+  ⟨"criticalValues_xy", [(.map .x .y)], (.pointSet .y)⟩,
+  ⟨"preimage_xy", [(.map .x .y), (.pointSet .y)], (.pointSet .x)⟩,
+  ⟨"components_x", [(.pointSet .x)], (.compactFamily .x)⟩,
+  ⟨"union_x", [(.compactFamily .x)], (.pointSet .x)⟩,
+  ⟨"declared_Ah", [(.compactFamily .x)], (.compactFamily .x)⟩,
+  ⟨"restrict_xy", [(.map .x .y), (.pointSet .x), (.pointSet .y)], (.restrictedMap .x .y)⟩,
+  ⟨"declared_d", [(.restrictedMap .x .y)], .nat⟩,
+  ⟨"declared_n", [], .nat⟩,
+  ⟨"declared_F", [(.surface .x)], (.foliation .x)⟩,
+  ⟨"leaf_x", [(.foliation .x)], (.path .x)⟩,
+  ⟨"initial_component_x", [(.path .x), (.compactFamily .x)], (.compact .x)⟩,
+  ⟨"terminal_component_x", [(.path .x), (.compactFamily .x)], (.compact .x)⟩,
+  ⟨"distinct_intermediate_visits_x", [(.path .x), (.compactFamily .x), (.compact .x), (.compact .x)], .nat⟩,
+  ⟨"complement_x", [(.surface .x), (.pointSet .x)], (.surface .xc)⟩,
+  ⟨"complement_y", [(.surface .y), (.pointSet .y)], (.surface .yc)⟩,
+  ⟨"cover_on_complements_xy", [(.map .x .y), (.surface .xc), (.surface .yc)], (.map .xc .yc)⟩,
+  ⟨"canonical_hv_yc", [(.surface .yc)], (.wad .yc)⟩,
+  ⟨"canonical_all_yc", [(.surface .yc)], (.wad .yc)⟩,
+  ⟨"wad_norm_yc", [(.wad .yc)], .scalar⟩,
+  ⟨"euler_y", [(.surface .y)], .integer⟩,
+  ⟨"card_compact_family_y", [(.compactFamily .y)], .nat⟩,
+  ⟨"topology_error", [.integer, .nat, .nat], .scalar⟩,
+  ⟨"foliation_width_x", [(.foliation .x)], .scalar⟩,
+  ⟨"wanderers_bound", [.nat, .nat, .scalar, .scalar], .scalar⟩,
+  ⟨"good_path_x", [(.surface .x), (.compactFamily .x)], (.path .x)⟩,
+  ⟨"cut_base_cut", [(.surface .x), (.compactFamily .x), (.path .x)], (.surface .cut)⟩,
+  ⟨"remaining_archipelago_cut", [(.surface .cut), (.compactFamily .x)], (.compactFamily .cut)⟩,
+  ⟨"path_in_base_cut_cut", [(.path .x), (.surface .cut)], (.path .cut)⟩,
+  ⟨"route_with_base_cut", [(.surface .cut), (.compactFamily .cut), (.path .cut), (.path .x)], (.route .x)⟩,
+  ⟨"cut_base_cut1", [(.surface .x), (.compactFamily .x), (.path .x)], (.surface .cut1)⟩,
+  ⟨"remaining_archipelago_cut1", [(.surface .cut1), (.compactFamily .x)], (.compactFamily .cut1)⟩,
+  ⟨"path_in_base_cut_cut1", [(.path .x), (.surface .cut1)], (.path .cut1)⟩,
+  ⟨"route_with_base_cut1", [(.surface .cut1), (.compactFamily .cut1), (.path .cut1), (.path .x)], (.route .x)⟩,
+  ⟨"cut_base_cut2", [(.surface .x), (.compactFamily .x), (.path .x)], (.surface .cut2)⟩,
+  ⟨"remaining_archipelago_cut2", [(.surface .cut2), (.compactFamily .x)], (.compactFamily .cut2)⟩,
+  ⟨"path_in_base_cut_cut2", [(.path .x), (.surface .cut2)], (.path .cut2)⟩,
+  ⟨"route_with_base_cut2", [(.surface .cut2), (.compactFamily .cut2), (.path .cut2), (.path .x)], (.route .x)⟩,
+  ⟨"route_index_lemma", [(.route .x), (.route .x), (.route .x)], .nat⟩,
+  ⟨"first_hit_prefix_cut", [(.path .cut), (.compactFamily .cut), .nat], (.path .cut)⟩,
+  ⟨"unvisited_archipelago_cut", [(.compactFamily .cut), (.path .cut), .nat], (.compactFamily .cut)⟩,
+  ⟨"visited_archipelago_cut", [(.compactFamily .cut), (.path .cut), .nat], (.compactFamily .cut)⟩,
+  ⟨"relative_parallel_class_cut", [(.path .cut), (.surface .cut), (.compactFamily .cut), (.compactFamily .cut)], (.pathClass .cut)⟩,
+  ⟨"terminal_segment_xc", [(.path .x), (.compactFamily .x), (.surface .xc), .nat], (.path .xc)⟩,
+  ⟨"between_paths_xc", [(.path .x), (.path .x), (.compactFamily .x), (.surface .xc), .nat], (.rectangle .xc)⟩,
+  ⟨"trim_at_nth_visit", [(.path .x), (.compactFamily .x), .nat], (.path .x)⟩,
+  ⟨"trim_foliation", [(.foliation .x), (.compactFamily .x), .nat], (.foliation .x)⟩,
+  ⟨"cut_base_cutTrim", [(.surface .x), (.compactFamily .x), (.path .x)], (.surface .cutTrim)⟩,
+  ⟨"remaining_archipelago_cutTrim", [(.surface .cutTrim), (.compactFamily .x)], (.compactFamily .cutTrim)⟩,
+  ⟨"path_in_base_cut_cutTrim", [(.path .x), (.surface .cutTrim)], (.path .cutTrim)⟩,
+  ⟨"attained_route_x", [(.foliation .x), (.compactFamily .x), .nat], (.route .x)⟩,
+  ⟨"route_index_galois", [(.route .x), (.route .x), .nat], .nat⟩,
+  ⟨"route_fiber_x", [(.foliation .x), (.route .x), (.compactFamily .x)], (.foliation .x)⟩,
+  ⟨"width_measure_x", [(.foliation .x)], (.measure .x)⟩,
+  ⟨"four_literal", [], .scalar⟩,
+  ⟨"buffer_left_x", [(.foliation .x), .scalar], (.foliation .x)⟩,
+  ⟨"buffer_right_x", [(.foliation .x), .scalar], (.foliation .x)⟩,
+  ⟨"remove_buffers_x", [(.foliation .x), (.foliation .x), (.foliation .x)], (.foliation .x)⟩,
+  ⟨"little_rectangle_xc", [(.foliation .x), (.surface .xc), (.compactFamily .x), .nat], (.rectangle .xc)⟩,
+  ⟨"all_buffer_retained_fibers_x", [(.foliation .x), (.compactFamily .x), .scalar], (.foliation .x)⟩,
+  ⟨"deck_group_xy", [(.map .x .y)], (.deckGroup .x .y)⟩,
+  ⟨"deck_witness_xy", [(.deckGroup .x .y), (.rectangle .xc), (.rectangle .xc)], (.map .x .x)⟩,
+  ⟨"deck_on_complement_x", [(.map .x .x), (.surface .xc)], (.map .xc .xc)⟩,
+  ⟨"deck_route_x", [(.map .x .x), (.route .x)], (.route .x)⟩,
+  ⟨"deck_foliation_x", [(.map .x .x), (.foliation .x)], (.foliation .x)⟩,
+  ⟨"deck_rectangle_xc", [(.map .xc .xc), (.rectangle .xc)], (.rectangle .xc)⟩,
+  ⟨"oriented_rectangle_class_xc", [(.rectangle .xc), (.surface .xc)], (.pathClass .xc)⟩,
+  ⟨"buffer_leaf_x", [(.foliation .x)], (.path .x)⟩,
+  ⟨"selected_other_leaf", [(.path .x), (.path .x), (.path .x), (.path .x), .nat], (.path .x)⟩,
+  ⟨"selected_first_bounding_leaf", [(.path .x), (.path .x), (.path .x), (.path .x), .nat], (.path .x)⟩,
+  ⟨"selected_second_bounding_leaf", [(.path .x), (.path .x), (.path .x), (.path .x), .nat], (.path .x)⟩,
+  ⟨"route_of_selected_good_path_x", [(.path .x), (.compactFamily .x)], (.route .x)⟩,
+  ⟨"corresponding_canonical_rectangle_yc", [(.map .xc .yc), (.rectangle .xc), (.wad .yc)], (.rectangle .yc)⟩,
+  ⟨"canonical_metric_yc", [(.surface .yc), (.wad .yc)], (.metric .yc)⟩,
+  ⟨"pullback_metric_on_rectangles", [(.map .xc .yc), (.metric .yc), (.foliation .x), (.compactFamily .x)], (.metric .xc)⟩,
+  ⟨"retained_rectangle_family", [(.foliation .x), (.surface .xc), (.compactFamily .x), .nat, .scalar], (.rectangleFamily .xc)⟩,
+  ⟨"union_rectangles_xc", [(.rectangleFamily .xc)], (.pointSet .xc)⟩,
+  ⟨"restrict_metric_xc", [(.metric .xc), (.pointSet .xc)], (.metric .xc)⟩,
+  ⟨"retained_leaf_length_lower_bound", [(.metric .xc), (.foliation .x), (.rectangleFamily .xc), .nat], .scalar⟩,
+  ⟨"point_yc", [(.surface .yc)], (.point .yc)⟩,
+  ⟨"fiber_multiplicity_xyc", [(.map .xc .yc), (.pointSet .xc), (.point .yc)], .nat⟩,
+  ⟨"area_restricted_metric_xc", [(.metric .xc), (.pointSet .xc)], .scalar⟩,
+  ⟨"deck_route_relation_x", [(.deckGroup .x .y), (.foliation .x), (.compactFamily .x)], (.routeRelation .x)⟩,
+  ⟨"route_count_x", [(.foliation .x), (.compactFamily .x)], .nat⟩,
+  ⟨"discarded_width_x", [(.foliation .x), (.foliation .x)], .scalar⟩,
+  ⟨"galois_refinement_surface", [(.map .x .y)], (.surface .z)⟩,
+  ⟨"galois_refinement_map", [(.surface .z), (.map .x .y)], (.map .z .x)⟩,
+  ⟨"compose_zxy", [(.map .z .x), (.map .x .y)], (.map .z .y)⟩,
+  ⟨"degree_zy", [(.map .z .y)], .nat⟩,
+  ⟨"degree_zx", [(.map .z .x)], .nat⟩,
+  ⟨"factorial", [.nat], .nat⟩,
+  ⟨"preimage_zy", [(.map .z .y), (.pointSet .y)], (.pointSet .z)⟩,
+  ⟨"criticalValues_zy", [(.map .z .y)], (.pointSet .y)⟩,
+  ⟨"components_z", [(.pointSet .z)], (.compactFamily .z)⟩,
+  ⟨"refined_selected_components_z", [(.map .z .x), (.compactFamily .x), (.compactFamily .z)], (.compactFamily .z)⟩,
+  ⟨"union_z", [(.compactFamily .z)], (.pointSet .z)⟩,
+  ⟨"restrict_zy", [(.map .z .y), (.pointSet .z), (.pointSet .y)], (.restrictedMap .z .y)⟩,
+  ⟨"complement_z", [(.surface .z), (.pointSet .z)], (.surface .zc)⟩,
+  ⟨"cover_on_complements_zy", [(.map .z .y), (.surface .zc), (.surface .yc)], (.map .zc .yc)⟩,
+  ⟨"unresolved_notation_Fhat", [(.foliation .x)], (.foliation .x)⟩,
+  ⟨"fiber_product_parameterized_zx", [(.map .z .x), (.path .x)], (.parameterizedLift .z .x)⟩,
+  ⟨"all_trace_contained_proper_paths_zx", [(.map .z .x), (.path .x)], (.geometricRestriction .z .x)⟩,
+  ⟨"foliation_from_parameterized_lifts_z", [(.map .z .x), (.foliation .x), (.parameterizedLift .z .x)], (.foliation .z)⟩,
+  ⟨"multiply_degrees", [.nat, .nat], .nat⟩,
+  ⟨"foliation_width_z", [(.foliation .z)], .scalar⟩,
+  ⟨"leaf_z", [(.foliation .z)], (.path .z)⟩,
+  ⟨"initial_component_z", [(.path .z), (.compactFamily .z)], (.compact .z)⟩,
+  ⟨"terminal_component_z", [(.path .z), (.compactFamily .z)], (.compact .z)⟩,
+  ⟨"distinct_intermediate_visits_z", [(.path .z), (.compactFamily .z), (.compact .z), (.compact .z)], .nat⟩
+]
+
+def wandererDerivations : List Derivation := [
+  ⟨"X", "declared_X", "declared", []⟩,
+  ⟨"Y", "declared_Y", "declared", []⟩,
+  ⟨"g", "declared_g", "declared", ["X", "Y"]⟩,
+  ⟨"D", "degree_xy", "definition", ["g"]⟩,
+  ⟨"B", "declared_B", "declared", ["Y"]⟩,
+  ⟨"unionB", "union_y", "definition", ["B"]⟩,
+  ⟨"criticalValues", "criticalValues_xy", "definition", ["g"]⟩,
+  ⟨"preB", "preimage_xy", "definition", ["g", "unionB"]⟩,
+  ⟨"A", "components_x", "definition", ["preB"]⟩,
+  ⟨"unionA", "union_x", "definition", ["A"]⟩,
+  ⟨"Ah", "declared_Ah", "declared", ["A"]⟩,
+  ⟨"unionAh", "union_x", "definition", ["Ah"]⟩,
+  ⟨"selectedMap", "restrict_xy", "definition", ["g", "unionAh", "unionB"]⟩,
+  ⟨"d", "declared_d", "declared", ["selectedMap"]⟩,
+  ⟨"n", "declared_n", "declared", []⟩,
+  ⟨"F", "declared_F", "declared", ["X"]⟩,
+  ⟨"leaf", "leaf_x", "universal", ["F"]⟩,
+  ⟨"start", "initial_component_x", "definition", ["leaf", "Ah"]⟩,
+  ⟨"finish", "terminal_component_x", "definition", ["leaf", "A"]⟩,
+  ⟨"visits", "distinct_intermediate_visits_x", "definition", ["leaf", "A", "start", "finish"]⟩,
+  ⟨"Xc", "complement_x", "definition", ["X", "unionA"]⟩,
+  ⟨"Yc", "complement_y", "definition", ["Y", "unionB"]⟩,
+  ⟨"g0", "cover_on_complements_xy", "definition", ["g", "Xc", "Yc"]⟩,
+  ⟨"Wcan", "canonical_hv_yc", "definition", ["Yc"]⟩,
+  ⟨"WcanAll", "canonical_all_yc", "definition", ["Yc"]⟩,
+  ⟨"wadNorm", "wad_norm_yc", "definition", ["Wcan"]⟩,
+  ⟨"wadAllNorm", "wad_norm_yc", "definition", ["WcanAll"]⟩,
+  ⟨"chiY", "euler_y", "definition", ["Y"]⟩,
+  ⟨"numB", "card_compact_family_y", "definition", ["B"]⟩,
+  ⟨"constD", "topology_error", "definition", ["chiY", "numB", "D"]⟩,
+  ⟨"widthF", "foliation_width_x", "definition", ["F"]⟩,
+  ⟨"boundD", "wanderers_bound", "definition", ["d", "n", "wadNorm", "constD"]⟩,
+  ⟨"C", "good_path_x", "universal", ["X", "A"]⟩,
+  ⟨"C1", "good_path_x", "universal", ["X", "A"]⟩,
+  ⟨"C2", "good_path_x", "universal", ["X", "A"]⟩,
+  ⟨"S", "cut_base_cut", "definition", ["X", "A", "C"]⟩,
+  ⟨"R", "remaining_archipelago_cut", "definition", ["S", "A"]⟩,
+  ⟨"Ccut", "path_in_base_cut_cut", "definition", ["C", "S"]⟩,
+  ⟨"rtC", "route_with_base_cut", "definition", ["S", "R", "Ccut", "C"]⟩,
+  ⟨"S1", "cut_base_cut1", "definition", ["X", "A", "C1"]⟩,
+  ⟨"R1", "remaining_archipelago_cut1", "definition", ["S1", "A"]⟩,
+  ⟨"C1cut", "path_in_base_cut_cut1", "definition", ["C1", "S1"]⟩,
+  ⟨"rtC1", "route_with_base_cut1", "definition", ["S1", "R1", "C1cut", "C1"]⟩,
+  ⟨"S2", "cut_base_cut2", "definition", ["X", "A", "C2"]⟩,
+  ⟨"R2", "remaining_archipelago_cut2", "definition", ["S2", "A"]⟩,
+  ⟨"C2cut", "path_in_base_cut_cut2", "definition", ["C2", "S2"]⟩,
+  ⟨"rtC2", "route_with_base_cut2", "definition", ["S2", "R2", "C2cut", "C2"]⟩,
+  ⟨"kLemma", "route_index_lemma", "universal", ["rtC", "rtC1", "rtC2"]⟩,
+  ⟨"prefix", "first_hit_prefix_cut", "definition", ["Ccut", "R", "kLemma"]⟩,
+  ⟨"later", "unvisited_archipelago_cut", "definition", ["R", "prefix", "kLemma"]⟩,
+  ⟨"earlier", "visited_archipelago_cut", "definition", ["R", "prefix", "kLemma"]⟩,
+  ⟨"parallelClass", "relative_parallel_class_cut", "definition", ["prefix", "S", "later", "earlier"]⟩,
+  ⟨"delta", "terminal_segment_xc", "definition", ["C", "A", "Xc", "kLemma"]⟩,
+  ⟨"Q12", "between_paths_xc", "definition", ["C1", "C2", "A", "Xc", "kLemma"]⟩,
+  ⟨"trimLeaf", "trim_at_nth_visit", "definition", ["leaf", "A", "n"]⟩,
+  ⟨"Ft", "trim_foliation", "definition", ["F", "A", "n"]⟩,
+  ⟨"trimWidth", "foliation_width_x", "definition", ["Ft"]⟩,
+  ⟨"trimS", "cut_base_cutTrim", "definition", ["X", "A", "trimLeaf"]⟩,
+  ⟨"trimR", "remaining_archipelago_cutTrim", "definition", ["trimS", "A"]⟩,
+  ⟨"trimCut", "path_in_base_cut_cutTrim", "definition", ["trimLeaf", "trimS"]⟩,
+  ⟨"p", "attained_route_x", "universal", ["Ft", "A", "n"]⟩,
+  ⟨"q", "attained_route_x", "universal", ["Ft", "A", "n"]⟩,
+  ⟨"k", "route_index_galois", "universal", ["p", "q", "n"]⟩,
+  ⟨"Fp", "route_fiber_x", "definition", ["Ft", "p", "A"]⟩,
+  ⟨"Fq", "route_fiber_x", "definition", ["Ft", "q", "A"]⟩,
+  ⟨"muP", "width_measure_x", "definition", ["Fp"]⟩,
+  ⟨"bufferWidth", "four_literal", "definition", []⟩,
+  ⟨"leftP", "buffer_left_x", "definition", ["Fp", "bufferWidth"]⟩,
+  ⟨"rightP", "buffer_right_x", "definition", ["Fp", "bufferWidth"]⟩,
+  ⟨"leftQ", "buffer_left_x", "definition", ["Fq", "bufferWidth"]⟩,
+  ⟨"rightQ", "buffer_right_x", "definition", ["Fq", "bufferWidth"]⟩,
+  ⟨"FtP", "remove_buffers_x", "definition", ["Fp", "leftP", "rightP"]⟩,
+  ⟨"FtQ", "remove_buffers_x", "definition", ["Fq", "leftQ", "rightQ"]⟩,
+  ⟨"Qp", "little_rectangle_xc", "definition", ["Fp", "Xc", "A", "k"]⟩,
+  ⟨"Qq", "little_rectangle_xc", "definition", ["Fq", "Xc", "A", "k"]⟩,
+  ⟨"QtP", "little_rectangle_xc", "definition", ["FtP", "Xc", "A", "k"]⟩,
+  ⟨"QtQ", "little_rectangle_xc", "definition", ["FtQ", "Xc", "A", "k"]⟩,
+  ⟨"Fret", "all_buffer_retained_fibers_x", "definition", ["Ft", "A", "bufferWidth"]⟩,
+  ⟨"widthRet", "foliation_width_x", "definition", ["Fret"]⟩,
+  ⟨"deck", "deck_group_xy", "definition", ["g"]⟩,
+  ⟨"sigma", "deck_witness_xy", "choice", ["deck", "Qp", "Qq"]⟩,
+  ⟨"sigma0", "deck_on_complement_x", "definition", ["sigma", "Xc"]⟩,
+  ⟨"sigmaP", "deck_route_x", "definition", ["sigma", "p"]⟩,
+  ⟨"sigmaFp", "deck_foliation_x", "definition", ["sigma", "Fp"]⟩,
+  ⟨"sigmaLeft", "deck_foliation_x", "definition", ["sigma", "leftP"]⟩,
+  ⟨"sigmaRight", "deck_foliation_x", "definition", ["sigma", "rightP"]⟩,
+  ⟨"sigmaQp", "deck_rectangle_xc", "definition", ["sigma0", "Qp"]⟩,
+  ⟨"classSigma", "oriented_rectangle_class_xc", "definition", ["sigmaQp", "Xc"]⟩,
+  ⟨"classQ", "oriented_rectangle_class_xc", "definition", ["Qq", "Xc"]⟩,
+  ⟨"l1", "buffer_leaf_x", "choice", ["sigmaLeft"]⟩,
+  ⟨"l2", "buffer_leaf_x", "choice", ["sigmaRight"]⟩,
+  ⟨"l3", "buffer_leaf_x", "choice", ["leftQ"]⟩,
+  ⟨"l4", "buffer_leaf_x", "choice", ["rightQ"]⟩,
+  ⟨"callC", "selected_other_leaf", "choice", ["l1", "l2", "l3", "l4", "k"]⟩,
+  ⟨"callC1", "selected_first_bounding_leaf", "choice", ["l1", "l2", "l3", "l4", "k"]⟩,
+  ⟨"callC2", "selected_second_bounding_leaf", "choice", ["l1", "l2", "l3", "l4", "k"]⟩,
+  ⟨"callRt", "route_of_selected_good_path_x", "definition", ["callC", "A"]⟩,
+  ⟨"callRt1", "route_of_selected_good_path_x", "definition", ["callC1", "A"]⟩,
+  ⟨"callRt2", "route_of_selected_good_path_x", "definition", ["callC2", "A"]⟩,
+  ⟨"callDelta", "terminal_segment_xc", "definition", ["callC", "A", "Xc", "k"]⟩,
+  ⟨"callRect", "between_paths_xc", "definition", ["callC1", "callC2", "A", "Xc", "k"]⟩,
+  ⟨"canonicalRect", "corresponding_canonical_rectangle_yc", "definition", ["g0", "QtP", "Wcan"]⟩,
+  ⟨"rhoY", "canonical_metric_yc", "definition", ["Yc", "WcanAll"]⟩,
+  ⟨"rhoAll", "pullback_metric_on_rectangles", "definition", ["g0", "rhoY", "Ft", "A"]⟩,
+  ⟨"rectUnion", "retained_rectangle_family", "definition", ["Ft", "Xc", "A", "n", "bufferWidth"]⟩,
+  ⟨"rectSupport", "union_rectangles_xc", "definition", ["rectUnion"]⟩,
+  ⟨"rhoX", "restrict_metric_xc", "definition", ["rhoAll", "rectSupport"]⟩,
+  ⟨"rhoLength", "retained_leaf_length_lower_bound", "definition", ["rhoX", "Fret", "rectUnion", "n"]⟩,
+  ⟨"targetPoint", "point_yc", "universal", ["Yc"]⟩,
+  ⟨"mult", "fiber_multiplicity_xyc", "definition", ["g0", "rectSupport", "targetPoint"]⟩,
+  ⟨"areaX", "area_restricted_metric_xc", "definition", ["rhoX", "rectSupport"]⟩,
+  ⟨"relation", "deck_route_relation_x", "definition", ["deck", "Ft", "A"]⟩,
+  ⟨"numRoutes", "route_count_x", "definition", ["Ft", "A"]⟩,
+  ⟨"loss", "discarded_width_x", "definition", ["Ft", "Fret"]⟩,
+  ⟨"Z", "galois_refinement_surface", "choice", ["g"]⟩,
+  ⟨"h", "galois_refinement_map", "choice", ["Z", "g"]⟩,
+  ⟨"gz", "compose_zxy", "definition", ["h", "g"]⟩,
+  ⟨"Dz", "degree_zy", "definition", ["gz"]⟩,
+  ⟨"m", "degree_zx", "definition", ["h"]⟩,
+  ⟨"factD", "factorial", "definition", ["D"]⟩,
+  ⟨"preBz", "preimage_zy", "definition", ["gz", "unionB"]⟩,
+  ⟨"criticalValuesZ", "criticalValues_zy", "definition", ["gz"]⟩,
+  ⟨"Az", "components_z", "definition", ["preBz"]⟩,
+  ⟨"Ahz", "refined_selected_components_z", "definition", ["h", "Ah", "Az"]⟩,
+  ⟨"unionAz", "union_z", "definition", ["Az"]⟩,
+  ⟨"unionAhz", "union_z", "definition", ["Ahz"]⟩,
+  ⟨"selectedMapZ", "restrict_zy", "definition", ["gz", "unionAhz", "unionB"]⟩,
+  ⟨"Zc", "complement_z", "definition", ["Z", "unionAz"]⟩,
+  ⟨"gz0", "cover_on_complements_zy", "definition", ["gz", "Zc", "Yc"]⟩,
+  ⟨"FhatPrinted", "unresolved_notation_Fhat", "repair", ["F"]⟩,
+  ⟨"liftLeaf", "leaf_x", "universal", ["FhatPrinted"]⟩,
+  ⟨"lift", "fiber_product_parameterized_zx", "definition", ["h", "liftLeaf"]⟩,
+  ⟨"restriction", "all_trace_contained_proper_paths_zx", "definition", ["h", "liftLeaf"]⟩,
+  ⟨"Fz", "foliation_from_parameterized_lifts_z", "definition", ["h", "FhatPrinted", "lift"]⟩,
+  ⟨"dz", "multiply_degrees", "definition", ["d", "m"]⟩,
+  ⟨"widthFz", "foliation_width_z", "definition", ["Fz"]⟩,
+  ⟨"constZ", "topology_error", "definition", ["chiY", "numB", "factD"]⟩,
+  ⟨"boundZ", "wanderers_bound", "definition", ["dz", "n", "wadNorm", "constZ"]⟩,
+  ⟨"leafZ", "leaf_z", "universal", ["Fz"]⟩,
+  ⟨"startZ", "initial_component_z", "definition", ["leafZ", "Ahz"]⟩,
+  ⟨"finishZ", "terminal_component_z", "definition", ["leafZ", "Az"]⟩,
+  ⟨"visitsZ", "distinct_intermediate_visits_z", "definition", ["leafZ", "Az", "startZ", "finishZ"]⟩
+]
 -- END WANDERERS SOURCE TABLE
 
 def wandererPackage : Package :=
-  ⟨wandererBinders, wandererSignatures, wandererCalls, wandererAtoms, wandererProse⟩
+  ⟨wandererBinders, wandererSignatures, wandererCalls, wandererAtoms, wandererProse,
+    wandererConstructors, wandererDerivations⟩
 
 theorem wanderer_atomic_total :
     (sectionOccurrences .wanderers).all (validAtomic wandererPackage) = true ∧
@@ -548,8 +848,13 @@ theorem wanderer_prose_total :
 
 theorem wanderer_table_typed :
     validPackage wandererPackage = true ∧
-    wandererBinders.length = 141 ∧ wandererCalls.length = 29 ∧
+    wandererBinders.length = 142 ∧ wandererCalls.length = 29 ∧
     wandererProse.length = 19 := by
+  decide +kernel
+
+theorem wanderer_binder_graph_typed :
+    validDerivationGraph wandererPackage = true ∧
+    wandererDerivations.length = 142 := by
   decide +kernel
 
 theorem distinct_lift_and_restriction :

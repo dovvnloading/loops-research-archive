@@ -170,13 +170,13 @@
     },
     {
       "id": "C1cut",
-      "ty": "(.path .cut)",
+      "ty": "(.path .cut1)",
       "loc": "D.3 universal triple",
       "expr": "C1 in S1"
     },
     {
       "id": "C2cut",
-      "ty": "(.path .cut)",
+      "ty": "(.path .cut2)",
       "loc": "D.3 universal triple",
       "expr": "C2 in S2"
     },
@@ -201,8 +201,8 @@
     {
       "id": "k",
       "ty": ".nat",
-      "loc": "D.3 and Galois proof",
-      "expr": "route index 1≤k≤height (the source leaves k implicit)"
+      "loc": "D.1 Galois proof ∀ rectangle index",
+      "expr": "index k of a little rectangle at an attained route"
     },
     {
       "id": "prefix",
@@ -614,43 +614,43 @@
     },
     {
       "id": "S1",
-      "ty": "(.surface .cut)",
+      "ty": "(.surface .cut1)",
       "loc": "D.3 C1",
       "expr": "base-cut surface for C1's initial component"
     },
     {
       "id": "S2",
-      "ty": "(.surface .cut)",
+      "ty": "(.surface .cut2)",
       "loc": "D.3 C2",
       "expr": "base-cut surface for C2's initial component"
     },
     {
       "id": "R1",
-      "ty": "(.compactFamily .cut)",
+      "ty": "(.compactFamily .cut1)",
       "loc": "D.3 C1",
       "expr": "remaining archipelago in S1"
     },
     {
       "id": "R2",
-      "ty": "(.compactFamily .cut)",
+      "ty": "(.compactFamily .cut2)",
       "loc": "D.3 C2",
       "expr": "remaining archipelago in S2"
     },
     {
       "id": "trimS",
-      "ty": "(.surface .cut)",
+      "ty": "(.surface .cutTrim)",
       "loc": "D.1 Galois proof ∀ leaf",
       "expr": "base-cut surface for trimmed leaf's initial component"
     },
     {
       "id": "trimR",
-      "ty": "(.compactFamily .cut)",
+      "ty": "(.compactFamily .cutTrim)",
       "loc": "D.1 Galois proof ∀ leaf",
       "expr": "remaining archipelago in trimS"
     },
     {
       "id": "trimCut",
-      "ty": "(.path .cut)",
+      "ty": "(.path .cutTrim)",
       "loc": "D.1 Galois proof ∀ leaf",
       "expr": "trimLeaf in trimS"
     },
@@ -845,6 +845,12 @@
       "ty": "(.map .zc .yc)",
       "loc": "D.1 Galois reuse",
       "expr": "gz restricted to complementary surfaces"
+    },
+    {
+      "id": "kLemma",
+      "ty": ".nat",
+      "loc": "D.3 universal route index",
+      "expr": "index k in D.3, separate from the Galois proof's rectangle index"
     }
   ],
   "sigs": [
@@ -899,15 +905,15 @@
       "formal": [
         {
           "name": "S",
-          "ty": "(.surface .cut)"
+          "ty": "(.surface .cut1)"
         },
         {
           "name": "A_j",
-          "ty": "(.compactFamily .cut)"
+          "ty": "(.compactFamily .cut1)"
         },
         {
           "name": "C",
-          "ty": "(.path .cut)"
+          "ty": "(.path .cut1)"
         }
       ],
       "hyps": [
@@ -937,15 +943,15 @@
       "formal": [
         {
           "name": "S",
-          "ty": "(.surface .cut)"
+          "ty": "(.surface .cut2)"
         },
         {
           "name": "A_j",
-          "ty": "(.compactFamily .cut)"
+          "ty": "(.compactFamily .cut2)"
         },
         {
           "name": "C",
-          "ty": "(.path .cut)"
+          "ty": "(.path .cut2)"
         }
       ],
       "hyps": [
@@ -975,15 +981,15 @@
       "formal": [
         {
           "name": "S",
-          "ty": "(.surface .cut)"
+          "ty": "(.surface .cutTrim)"
         },
         {
           "name": "A_j",
-          "ty": "(.compactFamily .cut)"
+          "ty": "(.compactFamily .cutTrim)"
         },
         {
           "name": "C",
-          "ty": "(.path .cut)"
+          "ty": "(.path .cutTrim)"
         }
       ],
       "hyps": [
@@ -3858,7 +3864,7 @@
         "S",
         "R",
         "Ccut",
-        "k",
+        "kLemma",
         "prefix",
         "later",
         "earlier",
@@ -3871,7 +3877,7 @@
           "S",
           "R",
           "Ccut",
-          "k",
+          "kLemma",
           "prefix",
           "later",
           "earlier"
@@ -3898,7 +3904,7 @@
         "rtC",
         "rtC1",
         "rtC2",
-        "k",
+        "kLemma",
         "delta",
         "Q12"
       ],
@@ -3919,7 +3925,7 @@
           "rtC1"
         ],
         [
-          "k",
+          "kLemma",
           "delta",
           "Q12"
         ],
@@ -3928,7 +3934,7 @@
           "C1",
           "C2",
           "rtC1",
-          "k",
+          "kLemma",
           "Q12"
         ]
       ]
@@ -4784,6 +4790,2248 @@
       "anchor": "finish non-Galois reduction by degree division",
       "keys": [
         "divide"
+      ]
+    }
+  ],
+  "constructors": [
+    {
+      "key": "declared_X",
+      "args": [],
+      "result": "(.surface .x)"
+    },
+    {
+      "key": "declared_Y",
+      "args": [],
+      "result": "(.surface .y)"
+    },
+    {
+      "key": "declared_g",
+      "args": [
+        "(.surface .x)",
+        "(.surface .y)"
+      ],
+      "result": "(.map .x .y)"
+    },
+    {
+      "key": "degree_xy",
+      "args": [
+        "(.map .x .y)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "declared_B",
+      "args": [
+        "(.surface .y)"
+      ],
+      "result": "(.compactFamily .y)"
+    },
+    {
+      "key": "union_y",
+      "args": [
+        "(.compactFamily .y)"
+      ],
+      "result": "(.pointSet .y)"
+    },
+    {
+      "key": "criticalValues_xy",
+      "args": [
+        "(.map .x .y)"
+      ],
+      "result": "(.pointSet .y)"
+    },
+    {
+      "key": "preimage_xy",
+      "args": [
+        "(.map .x .y)",
+        "(.pointSet .y)"
+      ],
+      "result": "(.pointSet .x)"
+    },
+    {
+      "key": "components_x",
+      "args": [
+        "(.pointSet .x)"
+      ],
+      "result": "(.compactFamily .x)"
+    },
+    {
+      "key": "union_x",
+      "args": [
+        "(.compactFamily .x)"
+      ],
+      "result": "(.pointSet .x)"
+    },
+    {
+      "key": "declared_Ah",
+      "args": [
+        "(.compactFamily .x)"
+      ],
+      "result": "(.compactFamily .x)"
+    },
+    {
+      "key": "restrict_xy",
+      "args": [
+        "(.map .x .y)",
+        "(.pointSet .x)",
+        "(.pointSet .y)"
+      ],
+      "result": "(.restrictedMap .x .y)"
+    },
+    {
+      "key": "declared_d",
+      "args": [
+        "(.restrictedMap .x .y)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "declared_n",
+      "args": [],
+      "result": ".nat"
+    },
+    {
+      "key": "declared_F",
+      "args": [
+        "(.surface .x)"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "leaf_x",
+      "args": [
+        "(.foliation .x)"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "initial_component_x",
+      "args": [
+        "(.path .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.compact .x)"
+    },
+    {
+      "key": "terminal_component_x",
+      "args": [
+        "(.path .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.compact .x)"
+    },
+    {
+      "key": "distinct_intermediate_visits_x",
+      "args": [
+        "(.path .x)",
+        "(.compactFamily .x)",
+        "(.compact .x)",
+        "(.compact .x)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "complement_x",
+      "args": [
+        "(.surface .x)",
+        "(.pointSet .x)"
+      ],
+      "result": "(.surface .xc)"
+    },
+    {
+      "key": "complement_y",
+      "args": [
+        "(.surface .y)",
+        "(.pointSet .y)"
+      ],
+      "result": "(.surface .yc)"
+    },
+    {
+      "key": "cover_on_complements_xy",
+      "args": [
+        "(.map .x .y)",
+        "(.surface .xc)",
+        "(.surface .yc)"
+      ],
+      "result": "(.map .xc .yc)"
+    },
+    {
+      "key": "canonical_hv_yc",
+      "args": [
+        "(.surface .yc)"
+      ],
+      "result": "(.wad .yc)"
+    },
+    {
+      "key": "canonical_all_yc",
+      "args": [
+        "(.surface .yc)"
+      ],
+      "result": "(.wad .yc)"
+    },
+    {
+      "key": "wad_norm_yc",
+      "args": [
+        "(.wad .yc)"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "euler_y",
+      "args": [
+        "(.surface .y)"
+      ],
+      "result": ".integer"
+    },
+    {
+      "key": "card_compact_family_y",
+      "args": [
+        "(.compactFamily .y)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "topology_error",
+      "args": [
+        ".integer",
+        ".nat",
+        ".nat"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "foliation_width_x",
+      "args": [
+        "(.foliation .x)"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "wanderers_bound",
+      "args": [
+        ".nat",
+        ".nat",
+        ".scalar",
+        ".scalar"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "good_path_x",
+      "args": [
+        "(.surface .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "cut_base_cut",
+      "args": [
+        "(.surface .x)",
+        "(.compactFamily .x)",
+        "(.path .x)"
+      ],
+      "result": "(.surface .cut)"
+    },
+    {
+      "key": "remaining_archipelago_cut",
+      "args": [
+        "(.surface .cut)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.compactFamily .cut)"
+    },
+    {
+      "key": "path_in_base_cut_cut",
+      "args": [
+        "(.path .x)",
+        "(.surface .cut)"
+      ],
+      "result": "(.path .cut)"
+    },
+    {
+      "key": "route_with_base_cut",
+      "args": [
+        "(.surface .cut)",
+        "(.compactFamily .cut)",
+        "(.path .cut)",
+        "(.path .x)"
+      ],
+      "result": "(.route .x)"
+    },
+    {
+      "key": "cut_base_cut1",
+      "args": [
+        "(.surface .x)",
+        "(.compactFamily .x)",
+        "(.path .x)"
+      ],
+      "result": "(.surface .cut1)"
+    },
+    {
+      "key": "remaining_archipelago_cut1",
+      "args": [
+        "(.surface .cut1)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.compactFamily .cut1)"
+    },
+    {
+      "key": "path_in_base_cut_cut1",
+      "args": [
+        "(.path .x)",
+        "(.surface .cut1)"
+      ],
+      "result": "(.path .cut1)"
+    },
+    {
+      "key": "route_with_base_cut1",
+      "args": [
+        "(.surface .cut1)",
+        "(.compactFamily .cut1)",
+        "(.path .cut1)",
+        "(.path .x)"
+      ],
+      "result": "(.route .x)"
+    },
+    {
+      "key": "cut_base_cut2",
+      "args": [
+        "(.surface .x)",
+        "(.compactFamily .x)",
+        "(.path .x)"
+      ],
+      "result": "(.surface .cut2)"
+    },
+    {
+      "key": "remaining_archipelago_cut2",
+      "args": [
+        "(.surface .cut2)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.compactFamily .cut2)"
+    },
+    {
+      "key": "path_in_base_cut_cut2",
+      "args": [
+        "(.path .x)",
+        "(.surface .cut2)"
+      ],
+      "result": "(.path .cut2)"
+    },
+    {
+      "key": "route_with_base_cut2",
+      "args": [
+        "(.surface .cut2)",
+        "(.compactFamily .cut2)",
+        "(.path .cut2)",
+        "(.path .x)"
+      ],
+      "result": "(.route .x)"
+    },
+    {
+      "key": "route_index_lemma",
+      "args": [
+        "(.route .x)",
+        "(.route .x)",
+        "(.route .x)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "first_hit_prefix_cut",
+      "args": [
+        "(.path .cut)",
+        "(.compactFamily .cut)",
+        ".nat"
+      ],
+      "result": "(.path .cut)"
+    },
+    {
+      "key": "unvisited_archipelago_cut",
+      "args": [
+        "(.compactFamily .cut)",
+        "(.path .cut)",
+        ".nat"
+      ],
+      "result": "(.compactFamily .cut)"
+    },
+    {
+      "key": "visited_archipelago_cut",
+      "args": [
+        "(.compactFamily .cut)",
+        "(.path .cut)",
+        ".nat"
+      ],
+      "result": "(.compactFamily .cut)"
+    },
+    {
+      "key": "relative_parallel_class_cut",
+      "args": [
+        "(.path .cut)",
+        "(.surface .cut)",
+        "(.compactFamily .cut)",
+        "(.compactFamily .cut)"
+      ],
+      "result": "(.pathClass .cut)"
+    },
+    {
+      "key": "terminal_segment_xc",
+      "args": [
+        "(.path .x)",
+        "(.compactFamily .x)",
+        "(.surface .xc)",
+        ".nat"
+      ],
+      "result": "(.path .xc)"
+    },
+    {
+      "key": "between_paths_xc",
+      "args": [
+        "(.path .x)",
+        "(.path .x)",
+        "(.compactFamily .x)",
+        "(.surface .xc)",
+        ".nat"
+      ],
+      "result": "(.rectangle .xc)"
+    },
+    {
+      "key": "trim_at_nth_visit",
+      "args": [
+        "(.path .x)",
+        "(.compactFamily .x)",
+        ".nat"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "trim_foliation",
+      "args": [
+        "(.foliation .x)",
+        "(.compactFamily .x)",
+        ".nat"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "cut_base_cutTrim",
+      "args": [
+        "(.surface .x)",
+        "(.compactFamily .x)",
+        "(.path .x)"
+      ],
+      "result": "(.surface .cutTrim)"
+    },
+    {
+      "key": "remaining_archipelago_cutTrim",
+      "args": [
+        "(.surface .cutTrim)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.compactFamily .cutTrim)"
+    },
+    {
+      "key": "path_in_base_cut_cutTrim",
+      "args": [
+        "(.path .x)",
+        "(.surface .cutTrim)"
+      ],
+      "result": "(.path .cutTrim)"
+    },
+    {
+      "key": "attained_route_x",
+      "args": [
+        "(.foliation .x)",
+        "(.compactFamily .x)",
+        ".nat"
+      ],
+      "result": "(.route .x)"
+    },
+    {
+      "key": "route_index_galois",
+      "args": [
+        "(.route .x)",
+        "(.route .x)",
+        ".nat"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "route_fiber_x",
+      "args": [
+        "(.foliation .x)",
+        "(.route .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "width_measure_x",
+      "args": [
+        "(.foliation .x)"
+      ],
+      "result": "(.measure .x)"
+    },
+    {
+      "key": "four_literal",
+      "args": [],
+      "result": ".scalar"
+    },
+    {
+      "key": "buffer_left_x",
+      "args": [
+        "(.foliation .x)",
+        ".scalar"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "buffer_right_x",
+      "args": [
+        "(.foliation .x)",
+        ".scalar"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "remove_buffers_x",
+      "args": [
+        "(.foliation .x)",
+        "(.foliation .x)",
+        "(.foliation .x)"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "little_rectangle_xc",
+      "args": [
+        "(.foliation .x)",
+        "(.surface .xc)",
+        "(.compactFamily .x)",
+        ".nat"
+      ],
+      "result": "(.rectangle .xc)"
+    },
+    {
+      "key": "all_buffer_retained_fibers_x",
+      "args": [
+        "(.foliation .x)",
+        "(.compactFamily .x)",
+        ".scalar"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "deck_group_xy",
+      "args": [
+        "(.map .x .y)"
+      ],
+      "result": "(.deckGroup .x .y)"
+    },
+    {
+      "key": "deck_witness_xy",
+      "args": [
+        "(.deckGroup .x .y)",
+        "(.rectangle .xc)",
+        "(.rectangle .xc)"
+      ],
+      "result": "(.map .x .x)"
+    },
+    {
+      "key": "deck_on_complement_x",
+      "args": [
+        "(.map .x .x)",
+        "(.surface .xc)"
+      ],
+      "result": "(.map .xc .xc)"
+    },
+    {
+      "key": "deck_route_x",
+      "args": [
+        "(.map .x .x)",
+        "(.route .x)"
+      ],
+      "result": "(.route .x)"
+    },
+    {
+      "key": "deck_foliation_x",
+      "args": [
+        "(.map .x .x)",
+        "(.foliation .x)"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "deck_rectangle_xc",
+      "args": [
+        "(.map .xc .xc)",
+        "(.rectangle .xc)"
+      ],
+      "result": "(.rectangle .xc)"
+    },
+    {
+      "key": "oriented_rectangle_class_xc",
+      "args": [
+        "(.rectangle .xc)",
+        "(.surface .xc)"
+      ],
+      "result": "(.pathClass .xc)"
+    },
+    {
+      "key": "buffer_leaf_x",
+      "args": [
+        "(.foliation .x)"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "selected_other_leaf",
+      "args": [
+        "(.path .x)",
+        "(.path .x)",
+        "(.path .x)",
+        "(.path .x)",
+        ".nat"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "selected_first_bounding_leaf",
+      "args": [
+        "(.path .x)",
+        "(.path .x)",
+        "(.path .x)",
+        "(.path .x)",
+        ".nat"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "selected_second_bounding_leaf",
+      "args": [
+        "(.path .x)",
+        "(.path .x)",
+        "(.path .x)",
+        "(.path .x)",
+        ".nat"
+      ],
+      "result": "(.path .x)"
+    },
+    {
+      "key": "route_of_selected_good_path_x",
+      "args": [
+        "(.path .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.route .x)"
+    },
+    {
+      "key": "corresponding_canonical_rectangle_yc",
+      "args": [
+        "(.map .xc .yc)",
+        "(.rectangle .xc)",
+        "(.wad .yc)"
+      ],
+      "result": "(.rectangle .yc)"
+    },
+    {
+      "key": "canonical_metric_yc",
+      "args": [
+        "(.surface .yc)",
+        "(.wad .yc)"
+      ],
+      "result": "(.metric .yc)"
+    },
+    {
+      "key": "pullback_metric_on_rectangles",
+      "args": [
+        "(.map .xc .yc)",
+        "(.metric .yc)",
+        "(.foliation .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.metric .xc)"
+    },
+    {
+      "key": "retained_rectangle_family",
+      "args": [
+        "(.foliation .x)",
+        "(.surface .xc)",
+        "(.compactFamily .x)",
+        ".nat",
+        ".scalar"
+      ],
+      "result": "(.rectangleFamily .xc)"
+    },
+    {
+      "key": "union_rectangles_xc",
+      "args": [
+        "(.rectangleFamily .xc)"
+      ],
+      "result": "(.pointSet .xc)"
+    },
+    {
+      "key": "restrict_metric_xc",
+      "args": [
+        "(.metric .xc)",
+        "(.pointSet .xc)"
+      ],
+      "result": "(.metric .xc)"
+    },
+    {
+      "key": "retained_leaf_length_lower_bound",
+      "args": [
+        "(.metric .xc)",
+        "(.foliation .x)",
+        "(.rectangleFamily .xc)",
+        ".nat"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "point_yc",
+      "args": [
+        "(.surface .yc)"
+      ],
+      "result": "(.point .yc)"
+    },
+    {
+      "key": "fiber_multiplicity_xyc",
+      "args": [
+        "(.map .xc .yc)",
+        "(.pointSet .xc)",
+        "(.point .yc)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "area_restricted_metric_xc",
+      "args": [
+        "(.metric .xc)",
+        "(.pointSet .xc)"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "deck_route_relation_x",
+      "args": [
+        "(.deckGroup .x .y)",
+        "(.foliation .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": "(.routeRelation .x)"
+    },
+    {
+      "key": "route_count_x",
+      "args": [
+        "(.foliation .x)",
+        "(.compactFamily .x)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "discarded_width_x",
+      "args": [
+        "(.foliation .x)",
+        "(.foliation .x)"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "galois_refinement_surface",
+      "args": [
+        "(.map .x .y)"
+      ],
+      "result": "(.surface .z)"
+    },
+    {
+      "key": "galois_refinement_map",
+      "args": [
+        "(.surface .z)",
+        "(.map .x .y)"
+      ],
+      "result": "(.map .z .x)"
+    },
+    {
+      "key": "compose_zxy",
+      "args": [
+        "(.map .z .x)",
+        "(.map .x .y)"
+      ],
+      "result": "(.map .z .y)"
+    },
+    {
+      "key": "degree_zy",
+      "args": [
+        "(.map .z .y)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "degree_zx",
+      "args": [
+        "(.map .z .x)"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "factorial",
+      "args": [
+        ".nat"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "preimage_zy",
+      "args": [
+        "(.map .z .y)",
+        "(.pointSet .y)"
+      ],
+      "result": "(.pointSet .z)"
+    },
+    {
+      "key": "criticalValues_zy",
+      "args": [
+        "(.map .z .y)"
+      ],
+      "result": "(.pointSet .y)"
+    },
+    {
+      "key": "components_z",
+      "args": [
+        "(.pointSet .z)"
+      ],
+      "result": "(.compactFamily .z)"
+    },
+    {
+      "key": "refined_selected_components_z",
+      "args": [
+        "(.map .z .x)",
+        "(.compactFamily .x)",
+        "(.compactFamily .z)"
+      ],
+      "result": "(.compactFamily .z)"
+    },
+    {
+      "key": "union_z",
+      "args": [
+        "(.compactFamily .z)"
+      ],
+      "result": "(.pointSet .z)"
+    },
+    {
+      "key": "restrict_zy",
+      "args": [
+        "(.map .z .y)",
+        "(.pointSet .z)",
+        "(.pointSet .y)"
+      ],
+      "result": "(.restrictedMap .z .y)"
+    },
+    {
+      "key": "complement_z",
+      "args": [
+        "(.surface .z)",
+        "(.pointSet .z)"
+      ],
+      "result": "(.surface .zc)"
+    },
+    {
+      "key": "cover_on_complements_zy",
+      "args": [
+        "(.map .z .y)",
+        "(.surface .zc)",
+        "(.surface .yc)"
+      ],
+      "result": "(.map .zc .yc)"
+    },
+    {
+      "key": "unresolved_notation_Fhat",
+      "args": [
+        "(.foliation .x)"
+      ],
+      "result": "(.foliation .x)"
+    },
+    {
+      "key": "fiber_product_parameterized_zx",
+      "args": [
+        "(.map .z .x)",
+        "(.path .x)"
+      ],
+      "result": "(.parameterizedLift .z .x)"
+    },
+    {
+      "key": "all_trace_contained_proper_paths_zx",
+      "args": [
+        "(.map .z .x)",
+        "(.path .x)"
+      ],
+      "result": "(.geometricRestriction .z .x)"
+    },
+    {
+      "key": "foliation_from_parameterized_lifts_z",
+      "args": [
+        "(.map .z .x)",
+        "(.foliation .x)",
+        "(.parameterizedLift .z .x)"
+      ],
+      "result": "(.foliation .z)"
+    },
+    {
+      "key": "multiply_degrees",
+      "args": [
+        ".nat",
+        ".nat"
+      ],
+      "result": ".nat"
+    },
+    {
+      "key": "foliation_width_z",
+      "args": [
+        "(.foliation .z)"
+      ],
+      "result": ".scalar"
+    },
+    {
+      "key": "leaf_z",
+      "args": [
+        "(.foliation .z)"
+      ],
+      "result": "(.path .z)"
+    },
+    {
+      "key": "initial_component_z",
+      "args": [
+        "(.path .z)",
+        "(.compactFamily .z)"
+      ],
+      "result": "(.compact .z)"
+    },
+    {
+      "key": "terminal_component_z",
+      "args": [
+        "(.path .z)",
+        "(.compactFamily .z)"
+      ],
+      "result": "(.compact .z)"
+    },
+    {
+      "key": "distinct_intermediate_visits_z",
+      "args": [
+        "(.path .z)",
+        "(.compactFamily .z)",
+        "(.compact .z)",
+        "(.compact .z)"
+      ],
+      "result": ".nat"
+    }
+  ],
+  "derivations": [
+    {
+      "key": "X",
+      "constructor": "declared_X",
+      "role": "declared",
+      "inputs": []
+    },
+    {
+      "key": "Y",
+      "constructor": "declared_Y",
+      "role": "declared",
+      "inputs": []
+    },
+    {
+      "key": "g",
+      "constructor": "declared_g",
+      "role": "declared",
+      "inputs": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "key": "D",
+      "constructor": "degree_xy",
+      "role": "definition",
+      "inputs": [
+        "g"
+      ]
+    },
+    {
+      "key": "B",
+      "constructor": "declared_B",
+      "role": "declared",
+      "inputs": [
+        "Y"
+      ]
+    },
+    {
+      "key": "unionB",
+      "constructor": "union_y",
+      "role": "definition",
+      "inputs": [
+        "B"
+      ]
+    },
+    {
+      "key": "criticalValues",
+      "constructor": "criticalValues_xy",
+      "role": "definition",
+      "inputs": [
+        "g"
+      ]
+    },
+    {
+      "key": "preB",
+      "constructor": "preimage_xy",
+      "role": "definition",
+      "inputs": [
+        "g",
+        "unionB"
+      ]
+    },
+    {
+      "key": "A",
+      "constructor": "components_x",
+      "role": "definition",
+      "inputs": [
+        "preB"
+      ]
+    },
+    {
+      "key": "unionA",
+      "constructor": "union_x",
+      "role": "definition",
+      "inputs": [
+        "A"
+      ]
+    },
+    {
+      "key": "Ah",
+      "constructor": "declared_Ah",
+      "role": "declared",
+      "inputs": [
+        "A"
+      ]
+    },
+    {
+      "key": "unionAh",
+      "constructor": "union_x",
+      "role": "definition",
+      "inputs": [
+        "Ah"
+      ]
+    },
+    {
+      "key": "selectedMap",
+      "constructor": "restrict_xy",
+      "role": "definition",
+      "inputs": [
+        "g",
+        "unionAh",
+        "unionB"
+      ]
+    },
+    {
+      "key": "d",
+      "constructor": "declared_d",
+      "role": "declared",
+      "inputs": [
+        "selectedMap"
+      ]
+    },
+    {
+      "key": "n",
+      "constructor": "declared_n",
+      "role": "declared",
+      "inputs": []
+    },
+    {
+      "key": "F",
+      "constructor": "declared_F",
+      "role": "declared",
+      "inputs": [
+        "X"
+      ]
+    },
+    {
+      "key": "leaf",
+      "constructor": "leaf_x",
+      "role": "universal",
+      "inputs": [
+        "F"
+      ]
+    },
+    {
+      "key": "start",
+      "constructor": "initial_component_x",
+      "role": "definition",
+      "inputs": [
+        "leaf",
+        "Ah"
+      ]
+    },
+    {
+      "key": "finish",
+      "constructor": "terminal_component_x",
+      "role": "definition",
+      "inputs": [
+        "leaf",
+        "A"
+      ]
+    },
+    {
+      "key": "visits",
+      "constructor": "distinct_intermediate_visits_x",
+      "role": "definition",
+      "inputs": [
+        "leaf",
+        "A",
+        "start",
+        "finish"
+      ]
+    },
+    {
+      "key": "Xc",
+      "constructor": "complement_x",
+      "role": "definition",
+      "inputs": [
+        "X",
+        "unionA"
+      ]
+    },
+    {
+      "key": "Yc",
+      "constructor": "complement_y",
+      "role": "definition",
+      "inputs": [
+        "Y",
+        "unionB"
+      ]
+    },
+    {
+      "key": "g0",
+      "constructor": "cover_on_complements_xy",
+      "role": "definition",
+      "inputs": [
+        "g",
+        "Xc",
+        "Yc"
+      ]
+    },
+    {
+      "key": "Wcan",
+      "constructor": "canonical_hv_yc",
+      "role": "definition",
+      "inputs": [
+        "Yc"
+      ]
+    },
+    {
+      "key": "WcanAll",
+      "constructor": "canonical_all_yc",
+      "role": "definition",
+      "inputs": [
+        "Yc"
+      ]
+    },
+    {
+      "key": "wadNorm",
+      "constructor": "wad_norm_yc",
+      "role": "definition",
+      "inputs": [
+        "Wcan"
+      ]
+    },
+    {
+      "key": "wadAllNorm",
+      "constructor": "wad_norm_yc",
+      "role": "definition",
+      "inputs": [
+        "WcanAll"
+      ]
+    },
+    {
+      "key": "chiY",
+      "constructor": "euler_y",
+      "role": "definition",
+      "inputs": [
+        "Y"
+      ]
+    },
+    {
+      "key": "numB",
+      "constructor": "card_compact_family_y",
+      "role": "definition",
+      "inputs": [
+        "B"
+      ]
+    },
+    {
+      "key": "constD",
+      "constructor": "topology_error",
+      "role": "definition",
+      "inputs": [
+        "chiY",
+        "numB",
+        "D"
+      ]
+    },
+    {
+      "key": "widthF",
+      "constructor": "foliation_width_x",
+      "role": "definition",
+      "inputs": [
+        "F"
+      ]
+    },
+    {
+      "key": "boundD",
+      "constructor": "wanderers_bound",
+      "role": "definition",
+      "inputs": [
+        "d",
+        "n",
+        "wadNorm",
+        "constD"
+      ]
+    },
+    {
+      "key": "C",
+      "constructor": "good_path_x",
+      "role": "universal",
+      "inputs": [
+        "X",
+        "A"
+      ]
+    },
+    {
+      "key": "C1",
+      "constructor": "good_path_x",
+      "role": "universal",
+      "inputs": [
+        "X",
+        "A"
+      ]
+    },
+    {
+      "key": "C2",
+      "constructor": "good_path_x",
+      "role": "universal",
+      "inputs": [
+        "X",
+        "A"
+      ]
+    },
+    {
+      "key": "S",
+      "constructor": "cut_base_cut",
+      "role": "definition",
+      "inputs": [
+        "X",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "key": "R",
+      "constructor": "remaining_archipelago_cut",
+      "role": "definition",
+      "inputs": [
+        "S",
+        "A"
+      ]
+    },
+    {
+      "key": "Ccut",
+      "constructor": "path_in_base_cut_cut",
+      "role": "definition",
+      "inputs": [
+        "C",
+        "S"
+      ]
+    },
+    {
+      "key": "rtC",
+      "constructor": "route_with_base_cut",
+      "role": "definition",
+      "inputs": [
+        "S",
+        "R",
+        "Ccut",
+        "C"
+      ]
+    },
+    {
+      "key": "S1",
+      "constructor": "cut_base_cut1",
+      "role": "definition",
+      "inputs": [
+        "X",
+        "A",
+        "C1"
+      ]
+    },
+    {
+      "key": "R1",
+      "constructor": "remaining_archipelago_cut1",
+      "role": "definition",
+      "inputs": [
+        "S1",
+        "A"
+      ]
+    },
+    {
+      "key": "C1cut",
+      "constructor": "path_in_base_cut_cut1",
+      "role": "definition",
+      "inputs": [
+        "C1",
+        "S1"
+      ]
+    },
+    {
+      "key": "rtC1",
+      "constructor": "route_with_base_cut1",
+      "role": "definition",
+      "inputs": [
+        "S1",
+        "R1",
+        "C1cut",
+        "C1"
+      ]
+    },
+    {
+      "key": "S2",
+      "constructor": "cut_base_cut2",
+      "role": "definition",
+      "inputs": [
+        "X",
+        "A",
+        "C2"
+      ]
+    },
+    {
+      "key": "R2",
+      "constructor": "remaining_archipelago_cut2",
+      "role": "definition",
+      "inputs": [
+        "S2",
+        "A"
+      ]
+    },
+    {
+      "key": "C2cut",
+      "constructor": "path_in_base_cut_cut2",
+      "role": "definition",
+      "inputs": [
+        "C2",
+        "S2"
+      ]
+    },
+    {
+      "key": "rtC2",
+      "constructor": "route_with_base_cut2",
+      "role": "definition",
+      "inputs": [
+        "S2",
+        "R2",
+        "C2cut",
+        "C2"
+      ]
+    },
+    {
+      "key": "kLemma",
+      "constructor": "route_index_lemma",
+      "role": "universal",
+      "inputs": [
+        "rtC",
+        "rtC1",
+        "rtC2"
+      ]
+    },
+    {
+      "key": "prefix",
+      "constructor": "first_hit_prefix_cut",
+      "role": "definition",
+      "inputs": [
+        "Ccut",
+        "R",
+        "kLemma"
+      ]
+    },
+    {
+      "key": "later",
+      "constructor": "unvisited_archipelago_cut",
+      "role": "definition",
+      "inputs": [
+        "R",
+        "prefix",
+        "kLemma"
+      ]
+    },
+    {
+      "key": "earlier",
+      "constructor": "visited_archipelago_cut",
+      "role": "definition",
+      "inputs": [
+        "R",
+        "prefix",
+        "kLemma"
+      ]
+    },
+    {
+      "key": "parallelClass",
+      "constructor": "relative_parallel_class_cut",
+      "role": "definition",
+      "inputs": [
+        "prefix",
+        "S",
+        "later",
+        "earlier"
+      ]
+    },
+    {
+      "key": "delta",
+      "constructor": "terminal_segment_xc",
+      "role": "definition",
+      "inputs": [
+        "C",
+        "A",
+        "Xc",
+        "kLemma"
+      ]
+    },
+    {
+      "key": "Q12",
+      "constructor": "between_paths_xc",
+      "role": "definition",
+      "inputs": [
+        "C1",
+        "C2",
+        "A",
+        "Xc",
+        "kLemma"
+      ]
+    },
+    {
+      "key": "trimLeaf",
+      "constructor": "trim_at_nth_visit",
+      "role": "definition",
+      "inputs": [
+        "leaf",
+        "A",
+        "n"
+      ]
+    },
+    {
+      "key": "Ft",
+      "constructor": "trim_foliation",
+      "role": "definition",
+      "inputs": [
+        "F",
+        "A",
+        "n"
+      ]
+    },
+    {
+      "key": "trimWidth",
+      "constructor": "foliation_width_x",
+      "role": "definition",
+      "inputs": [
+        "Ft"
+      ]
+    },
+    {
+      "key": "trimS",
+      "constructor": "cut_base_cutTrim",
+      "role": "definition",
+      "inputs": [
+        "X",
+        "A",
+        "trimLeaf"
+      ]
+    },
+    {
+      "key": "trimR",
+      "constructor": "remaining_archipelago_cutTrim",
+      "role": "definition",
+      "inputs": [
+        "trimS",
+        "A"
+      ]
+    },
+    {
+      "key": "trimCut",
+      "constructor": "path_in_base_cut_cutTrim",
+      "role": "definition",
+      "inputs": [
+        "trimLeaf",
+        "trimS"
+      ]
+    },
+    {
+      "key": "p",
+      "constructor": "attained_route_x",
+      "role": "universal",
+      "inputs": [
+        "Ft",
+        "A",
+        "n"
+      ]
+    },
+    {
+      "key": "q",
+      "constructor": "attained_route_x",
+      "role": "universal",
+      "inputs": [
+        "Ft",
+        "A",
+        "n"
+      ]
+    },
+    {
+      "key": "k",
+      "constructor": "route_index_galois",
+      "role": "universal",
+      "inputs": [
+        "p",
+        "q",
+        "n"
+      ]
+    },
+    {
+      "key": "Fp",
+      "constructor": "route_fiber_x",
+      "role": "definition",
+      "inputs": [
+        "Ft",
+        "p",
+        "A"
+      ]
+    },
+    {
+      "key": "Fq",
+      "constructor": "route_fiber_x",
+      "role": "definition",
+      "inputs": [
+        "Ft",
+        "q",
+        "A"
+      ]
+    },
+    {
+      "key": "muP",
+      "constructor": "width_measure_x",
+      "role": "definition",
+      "inputs": [
+        "Fp"
+      ]
+    },
+    {
+      "key": "bufferWidth",
+      "constructor": "four_literal",
+      "role": "definition",
+      "inputs": []
+    },
+    {
+      "key": "leftP",
+      "constructor": "buffer_left_x",
+      "role": "definition",
+      "inputs": [
+        "Fp",
+        "bufferWidth"
+      ]
+    },
+    {
+      "key": "rightP",
+      "constructor": "buffer_right_x",
+      "role": "definition",
+      "inputs": [
+        "Fp",
+        "bufferWidth"
+      ]
+    },
+    {
+      "key": "leftQ",
+      "constructor": "buffer_left_x",
+      "role": "definition",
+      "inputs": [
+        "Fq",
+        "bufferWidth"
+      ]
+    },
+    {
+      "key": "rightQ",
+      "constructor": "buffer_right_x",
+      "role": "definition",
+      "inputs": [
+        "Fq",
+        "bufferWidth"
+      ]
+    },
+    {
+      "key": "FtP",
+      "constructor": "remove_buffers_x",
+      "role": "definition",
+      "inputs": [
+        "Fp",
+        "leftP",
+        "rightP"
+      ]
+    },
+    {
+      "key": "FtQ",
+      "constructor": "remove_buffers_x",
+      "role": "definition",
+      "inputs": [
+        "Fq",
+        "leftQ",
+        "rightQ"
+      ]
+    },
+    {
+      "key": "Qp",
+      "constructor": "little_rectangle_xc",
+      "role": "definition",
+      "inputs": [
+        "Fp",
+        "Xc",
+        "A",
+        "k"
+      ]
+    },
+    {
+      "key": "Qq",
+      "constructor": "little_rectangle_xc",
+      "role": "definition",
+      "inputs": [
+        "Fq",
+        "Xc",
+        "A",
+        "k"
+      ]
+    },
+    {
+      "key": "QtP",
+      "constructor": "little_rectangle_xc",
+      "role": "definition",
+      "inputs": [
+        "FtP",
+        "Xc",
+        "A",
+        "k"
+      ]
+    },
+    {
+      "key": "QtQ",
+      "constructor": "little_rectangle_xc",
+      "role": "definition",
+      "inputs": [
+        "FtQ",
+        "Xc",
+        "A",
+        "k"
+      ]
+    },
+    {
+      "key": "Fret",
+      "constructor": "all_buffer_retained_fibers_x",
+      "role": "definition",
+      "inputs": [
+        "Ft",
+        "A",
+        "bufferWidth"
+      ]
+    },
+    {
+      "key": "widthRet",
+      "constructor": "foliation_width_x",
+      "role": "definition",
+      "inputs": [
+        "Fret"
+      ]
+    },
+    {
+      "key": "deck",
+      "constructor": "deck_group_xy",
+      "role": "definition",
+      "inputs": [
+        "g"
+      ]
+    },
+    {
+      "key": "sigma",
+      "constructor": "deck_witness_xy",
+      "role": "choice",
+      "inputs": [
+        "deck",
+        "Qp",
+        "Qq"
+      ]
+    },
+    {
+      "key": "sigma0",
+      "constructor": "deck_on_complement_x",
+      "role": "definition",
+      "inputs": [
+        "sigma",
+        "Xc"
+      ]
+    },
+    {
+      "key": "sigmaP",
+      "constructor": "deck_route_x",
+      "role": "definition",
+      "inputs": [
+        "sigma",
+        "p"
+      ]
+    },
+    {
+      "key": "sigmaFp",
+      "constructor": "deck_foliation_x",
+      "role": "definition",
+      "inputs": [
+        "sigma",
+        "Fp"
+      ]
+    },
+    {
+      "key": "sigmaLeft",
+      "constructor": "deck_foliation_x",
+      "role": "definition",
+      "inputs": [
+        "sigma",
+        "leftP"
+      ]
+    },
+    {
+      "key": "sigmaRight",
+      "constructor": "deck_foliation_x",
+      "role": "definition",
+      "inputs": [
+        "sigma",
+        "rightP"
+      ]
+    },
+    {
+      "key": "sigmaQp",
+      "constructor": "deck_rectangle_xc",
+      "role": "definition",
+      "inputs": [
+        "sigma0",
+        "Qp"
+      ]
+    },
+    {
+      "key": "classSigma",
+      "constructor": "oriented_rectangle_class_xc",
+      "role": "definition",
+      "inputs": [
+        "sigmaQp",
+        "Xc"
+      ]
+    },
+    {
+      "key": "classQ",
+      "constructor": "oriented_rectangle_class_xc",
+      "role": "definition",
+      "inputs": [
+        "Qq",
+        "Xc"
+      ]
+    },
+    {
+      "key": "l1",
+      "constructor": "buffer_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "sigmaLeft"
+      ]
+    },
+    {
+      "key": "l2",
+      "constructor": "buffer_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "sigmaRight"
+      ]
+    },
+    {
+      "key": "l3",
+      "constructor": "buffer_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "leftQ"
+      ]
+    },
+    {
+      "key": "l4",
+      "constructor": "buffer_leaf_x",
+      "role": "choice",
+      "inputs": [
+        "rightQ"
+      ]
+    },
+    {
+      "key": "callC",
+      "constructor": "selected_other_leaf",
+      "role": "choice",
+      "inputs": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "k"
+      ]
+    },
+    {
+      "key": "callC1",
+      "constructor": "selected_first_bounding_leaf",
+      "role": "choice",
+      "inputs": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "k"
+      ]
+    },
+    {
+      "key": "callC2",
+      "constructor": "selected_second_bounding_leaf",
+      "role": "choice",
+      "inputs": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "k"
+      ]
+    },
+    {
+      "key": "callRt",
+      "constructor": "route_of_selected_good_path_x",
+      "role": "definition",
+      "inputs": [
+        "callC",
+        "A"
+      ]
+    },
+    {
+      "key": "callRt1",
+      "constructor": "route_of_selected_good_path_x",
+      "role": "definition",
+      "inputs": [
+        "callC1",
+        "A"
+      ]
+    },
+    {
+      "key": "callRt2",
+      "constructor": "route_of_selected_good_path_x",
+      "role": "definition",
+      "inputs": [
+        "callC2",
+        "A"
+      ]
+    },
+    {
+      "key": "callDelta",
+      "constructor": "terminal_segment_xc",
+      "role": "definition",
+      "inputs": [
+        "callC",
+        "A",
+        "Xc",
+        "k"
+      ]
+    },
+    {
+      "key": "callRect",
+      "constructor": "between_paths_xc",
+      "role": "definition",
+      "inputs": [
+        "callC1",
+        "callC2",
+        "A",
+        "Xc",
+        "k"
+      ]
+    },
+    {
+      "key": "canonicalRect",
+      "constructor": "corresponding_canonical_rectangle_yc",
+      "role": "definition",
+      "inputs": [
+        "g0",
+        "QtP",
+        "Wcan"
+      ]
+    },
+    {
+      "key": "rhoY",
+      "constructor": "canonical_metric_yc",
+      "role": "definition",
+      "inputs": [
+        "Yc",
+        "WcanAll"
+      ]
+    },
+    {
+      "key": "rhoAll",
+      "constructor": "pullback_metric_on_rectangles",
+      "role": "definition",
+      "inputs": [
+        "g0",
+        "rhoY",
+        "Ft",
+        "A"
+      ]
+    },
+    {
+      "key": "rectUnion",
+      "constructor": "retained_rectangle_family",
+      "role": "definition",
+      "inputs": [
+        "Ft",
+        "Xc",
+        "A",
+        "n",
+        "bufferWidth"
+      ]
+    },
+    {
+      "key": "rectSupport",
+      "constructor": "union_rectangles_xc",
+      "role": "definition",
+      "inputs": [
+        "rectUnion"
+      ]
+    },
+    {
+      "key": "rhoX",
+      "constructor": "restrict_metric_xc",
+      "role": "definition",
+      "inputs": [
+        "rhoAll",
+        "rectSupport"
+      ]
+    },
+    {
+      "key": "rhoLength",
+      "constructor": "retained_leaf_length_lower_bound",
+      "role": "definition",
+      "inputs": [
+        "rhoX",
+        "Fret",
+        "rectUnion",
+        "n"
+      ]
+    },
+    {
+      "key": "targetPoint",
+      "constructor": "point_yc",
+      "role": "universal",
+      "inputs": [
+        "Yc"
+      ]
+    },
+    {
+      "key": "mult",
+      "constructor": "fiber_multiplicity_xyc",
+      "role": "definition",
+      "inputs": [
+        "g0",
+        "rectSupport",
+        "targetPoint"
+      ]
+    },
+    {
+      "key": "areaX",
+      "constructor": "area_restricted_metric_xc",
+      "role": "definition",
+      "inputs": [
+        "rhoX",
+        "rectSupport"
+      ]
+    },
+    {
+      "key": "relation",
+      "constructor": "deck_route_relation_x",
+      "role": "definition",
+      "inputs": [
+        "deck",
+        "Ft",
+        "A"
+      ]
+    },
+    {
+      "key": "numRoutes",
+      "constructor": "route_count_x",
+      "role": "definition",
+      "inputs": [
+        "Ft",
+        "A"
+      ]
+    },
+    {
+      "key": "loss",
+      "constructor": "discarded_width_x",
+      "role": "definition",
+      "inputs": [
+        "Ft",
+        "Fret"
+      ]
+    },
+    {
+      "key": "Z",
+      "constructor": "galois_refinement_surface",
+      "role": "choice",
+      "inputs": [
+        "g"
+      ]
+    },
+    {
+      "key": "h",
+      "constructor": "galois_refinement_map",
+      "role": "choice",
+      "inputs": [
+        "Z",
+        "g"
+      ]
+    },
+    {
+      "key": "gz",
+      "constructor": "compose_zxy",
+      "role": "definition",
+      "inputs": [
+        "h",
+        "g"
+      ]
+    },
+    {
+      "key": "Dz",
+      "constructor": "degree_zy",
+      "role": "definition",
+      "inputs": [
+        "gz"
+      ]
+    },
+    {
+      "key": "m",
+      "constructor": "degree_zx",
+      "role": "definition",
+      "inputs": [
+        "h"
+      ]
+    },
+    {
+      "key": "factD",
+      "constructor": "factorial",
+      "role": "definition",
+      "inputs": [
+        "D"
+      ]
+    },
+    {
+      "key": "preBz",
+      "constructor": "preimage_zy",
+      "role": "definition",
+      "inputs": [
+        "gz",
+        "unionB"
+      ]
+    },
+    {
+      "key": "criticalValuesZ",
+      "constructor": "criticalValues_zy",
+      "role": "definition",
+      "inputs": [
+        "gz"
+      ]
+    },
+    {
+      "key": "Az",
+      "constructor": "components_z",
+      "role": "definition",
+      "inputs": [
+        "preBz"
+      ]
+    },
+    {
+      "key": "Ahz",
+      "constructor": "refined_selected_components_z",
+      "role": "definition",
+      "inputs": [
+        "h",
+        "Ah",
+        "Az"
+      ]
+    },
+    {
+      "key": "unionAz",
+      "constructor": "union_z",
+      "role": "definition",
+      "inputs": [
+        "Az"
+      ]
+    },
+    {
+      "key": "unionAhz",
+      "constructor": "union_z",
+      "role": "definition",
+      "inputs": [
+        "Ahz"
+      ]
+    },
+    {
+      "key": "selectedMapZ",
+      "constructor": "restrict_zy",
+      "role": "definition",
+      "inputs": [
+        "gz",
+        "unionAhz",
+        "unionB"
+      ]
+    },
+    {
+      "key": "Zc",
+      "constructor": "complement_z",
+      "role": "definition",
+      "inputs": [
+        "Z",
+        "unionAz"
+      ]
+    },
+    {
+      "key": "gz0",
+      "constructor": "cover_on_complements_zy",
+      "role": "definition",
+      "inputs": [
+        "gz",
+        "Zc",
+        "Yc"
+      ]
+    },
+    {
+      "key": "FhatPrinted",
+      "constructor": "unresolved_notation_Fhat",
+      "role": "repair",
+      "inputs": [
+        "F"
+      ]
+    },
+    {
+      "key": "liftLeaf",
+      "constructor": "leaf_x",
+      "role": "universal",
+      "inputs": [
+        "FhatPrinted"
+      ]
+    },
+    {
+      "key": "lift",
+      "constructor": "fiber_product_parameterized_zx",
+      "role": "definition",
+      "inputs": [
+        "h",
+        "liftLeaf"
+      ]
+    },
+    {
+      "key": "restriction",
+      "constructor": "all_trace_contained_proper_paths_zx",
+      "role": "definition",
+      "inputs": [
+        "h",
+        "liftLeaf"
+      ]
+    },
+    {
+      "key": "Fz",
+      "constructor": "foliation_from_parameterized_lifts_z",
+      "role": "definition",
+      "inputs": [
+        "h",
+        "FhatPrinted",
+        "lift"
+      ]
+    },
+    {
+      "key": "dz",
+      "constructor": "multiply_degrees",
+      "role": "definition",
+      "inputs": [
+        "d",
+        "m"
+      ]
+    },
+    {
+      "key": "widthFz",
+      "constructor": "foliation_width_z",
+      "role": "definition",
+      "inputs": [
+        "Fz"
+      ]
+    },
+    {
+      "key": "constZ",
+      "constructor": "topology_error",
+      "role": "definition",
+      "inputs": [
+        "chiY",
+        "numB",
+        "factD"
+      ]
+    },
+    {
+      "key": "boundZ",
+      "constructor": "wanderers_bound",
+      "role": "definition",
+      "inputs": [
+        "dz",
+        "n",
+        "wadNorm",
+        "constZ"
+      ]
+    },
+    {
+      "key": "leafZ",
+      "constructor": "leaf_z",
+      "role": "universal",
+      "inputs": [
+        "Fz"
+      ]
+    },
+    {
+      "key": "startZ",
+      "constructor": "initial_component_z",
+      "role": "definition",
+      "inputs": [
+        "leafZ",
+        "Ahz"
+      ]
+    },
+    {
+      "key": "finishZ",
+      "constructor": "terminal_component_z",
+      "role": "definition",
+      "inputs": [
+        "leafZ",
+        "Az"
+      ]
+    },
+    {
+      "key": "visitsZ",
+      "constructor": "distinct_intermediate_visits_z",
+      "role": "definition",
+      "inputs": [
+        "leafZ",
+        "Az",
+        "startZ",
+        "finishZ"
       ]
     }
   ]

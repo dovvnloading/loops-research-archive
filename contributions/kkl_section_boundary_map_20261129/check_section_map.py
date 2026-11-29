@@ -100,7 +100,7 @@ sigs = index(T["sigs"], "key")
 calls = index(T["calls"], "key")
 atoms = index(T["atomicRows"], "id")
 prose = index(T["proseRows"], "origin")
-assert len(terms) == 141 and len(calls) == 29 and len(prose) == 19
+assert len(terms) == 142 and len(calls) == 29 and len(prose) == 19
 assert list(atoms) == [o["id"] for o, _ in wanderers]
 expected_keys = {
     (2344,84): ["qa_context"],
@@ -142,6 +142,20 @@ for key, reference in [("work_backwards","work_backwards_statement"),("galois_ca
 assert terms["lift"]["ty"] == "(.parameterizedLift .z .x)"
 assert terms["restriction"]["ty"] == "(.geometricRestriction .z .x)"
 
+constructors = index(T["constructors"],"key")
+derivations = index(T["derivations"],"key")
+assert set(derivations) == set(terms)
+done = set()
+for d in T["derivations"]:
+    assert set(d["inputs"]) <= done
+    assert d["role"] in ["declared","universal","choice","definition","repair"]
+    op = constructors[d["constructor"]]
+    assert [terms[i]["ty"] for i in d["inputs"]] == op["args"]
+    assert terms[d["key"]]["ty"] == op["result"]
+    done.add(d["key"])
+assert derivations["FhatPrinted"]["role"] == "repair"
+assert derivations["lift"]["constructor"] != derivations["restriction"]["constructor"]
+assert derivations["lift"]["inputs"] == derivations["restriction"]["inputs"] == ["h","liftLeaf"]
 generated = [
     block("wandererBinders","Binder",[rec(q(t["id"]),t["ty"],q(t["loc"]),q(t["expr"])) for t in T["terms"]]),
     block("wandererSignatures","Signature",[
@@ -151,6 +165,8 @@ generated = [
     block("wandererCalls","Call",[rec(q(c["key"]),q(c["origin"]),q(c["signature"]),a(c["actual"]),a(c["hypActual"],a)) for c in T["calls"]]),
     block("wandererAtoms","AtomicRow",[rec(q(t["id"]),t["file"],t["line"],t["endLine"],t["column"],a(t["nodes"]),a(t["keys"])) for t in T["atomicRows"]]),
     block("wandererProse","ProseRow",[rec(q(t["origin"]),q(t["range"]),q(t["anchor"]),a(t["keys"])) for t in T["proseRows"]]),
+    block("wandererConstructors","ConstructorSig",[rec(q(t["key"]),a(t["args"],str),t["result"]) for t in T["constructors"]]),
+    block("wandererDerivations","Derivation",[rec(q(t["key"]),q(t["constructor"]),q(t["role"]),a(t["inputs"])) for t in T["derivations"]]),
 ]
 assert L.split("-- BEGIN WANDERERS SOURCE TABLE\n",1)[1].split("\n-- END WANDERERS SOURCE TABLE",1)[0] == "\n\n".join(generated)
 assert all(f"({q(t['origin'])}, {q(t['range'])})" in L.split("def wanderersProseInventory",1)[1].split("\n]",1)[0] for t in T["proseRows"])

@@ -16,10 +16,10 @@ has a unique owner for every occurrence. Appendix D (Wanderers) has eight
 occurrences, fewer than the 18 Value occurrences. This packet constructs
 a direct finite typed demand table for those eight occurrences, and a
 source-audited inventory of 19 additional prose invocation anchors. It
-provides 141 binder records, 29 formal-to-actual call records, hypothesis
-operand substitutions, and separate types for parameterized lifts and
+provides 142 binder records, 29 formal-to-actual call records, hypothesis
+operand substitutions, an acyclic typed constructor-operand graph for every binder, and separate types for parameterized lifts and
 all-trace geometric restrictions. The Lean certificate checks exact occurrence
-identity, resolved node, per-call origin, total substitution and type matching.
+identity, resolved node, per-call origin, total substitution and type matching and topologically ordered constructor dependencies.
 The section assembly theorem supplies the Appendix D finite-table case without
 assuming it, leaving eight strictly smaller section cases.
 
@@ -79,7 +79,7 @@ their compact-family complements, per-path base-cut surfaces and the
 Galois refinement; original/trimmed/retained foliations; route classes
 versus terminal segments and little rectangles; selected compact
 families versus their preimages; and lift fiber products versus all
-proper paths contained in the geometric trace. Every displayed
+proper paths contained in the geometric trace. The constructor graph identifies every binder as declared, universally quantified, chosen, defined, or a notation-repair input and checks the mathematical sorts of every dependent operand. Every displayed
 hypothesis has explicit formal operand indices and the corresponding
 actual binder keys, checked in Lean.
 
