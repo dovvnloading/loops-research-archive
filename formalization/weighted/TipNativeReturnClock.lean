@@ -319,67 +319,6 @@ theorem actual_period9_tail (c : ℝ) (h : P c 18 = -P c 9) (k : ℕ) :
     change (P c (19+k))^2+c = (P c (10+k))^2+c
     rw [ih]
 
-/-- Real fixed-point bracket for G=f^3, from the same outward
-arithmetic used by the actual 3/9 source audit. -/
-def aLowerBox : Bounds := ⟨3*grid/32,3*grid/32⟩
-def aUpperBox : Bounds := ⟨grid/10, -((-grid)/10)⟩
-
-theorem a_lower_scaled : Scaled grid aLowerBox (3/32:ℝ) := by
-  constructor <;> norm_num [aLowerBox,grid]
-
-theorem a_upper_scaled : Scaled grid aUpperBox (1/10:ℝ) := by
-  constructor <;> norm_num [aUpperBox,grid]
-
-theorem dividing_integer_bounds :
-    32*(pointAfterAt grid 3 tipBracket aLowerBox).lo > 3*grid ∧
-    10*(pointAfterAt grid 3 tipBracket aUpperBox).hi < grid := by
-  decide +kernel
-
-private theorem lower_from_scaled (g l x : ℝ) (hg : 0 < g)
-    (h : l ≤ x*g) (h' : 3*g < 32*l) : 3/32 < x := by
-  apply (mul_lt_mul_iff_right₀ hg).mp
-  linarith only [h,h']
-
-private theorem upper_from_scaled (g u x : ℝ) (hg : 0 < g)
-    (h : x*g ≤ u) (h' : 10*u < g) : x < 1/10 := by
-  apply (mul_lt_mul_iff_right₀ hg).mp
-  linarith only [h,h']
-
-private theorem fixed_of_signs (G : ℝ → ℝ) (hG : Continuous G)
-    (hlo : (3/32:ℝ) < G (3/32)) (hhi : G (1/10) < 1/10) :
-    ∃ a : ℝ, 3/32 < a ∧ a < 1/10 ∧ G a = a := by
-  let F : ℝ → ℝ := fun x => x - G x
-  have hF : Continuous F := continuous_id.sub hG
-  have hlF : F (3/32) < 0 := sub_neg.mpr hlo
-  have hrF : 0 < F (1/10) := sub_pos.mpr hhi
-  obtain ⟨a,ha,he⟩ := (intermediate_value_Icc
-    (by norm_num : (3/32:ℝ) ≤ 1/10) hF.continuousOn)
-    (show (0:ℝ) ∈ Icc (F (3/32)) (F (1/10)) from ⟨hlF.le,hrF.le⟩)
-  refine ⟨a,?_,?_,?_⟩
-  · exact lt_of_le_of_ne ha.1 (fun h => (ne_of_lt hlF) (h ▸ he))
-  · exact lt_of_le_of_ne ha.2 (fun h => (ne_of_gt hrF) (h ▸ he))
-  · change a-G a = 0 at he
-    linarith only [he]
-
-theorem dividing_fixed_point_exists (c : ℝ) (hc : c ∈ Icc tipLeft tipRight) :
-    ∃ a : ℝ, 3/32 < a ∧ a < 1/10 ∧ realOrbit c 3 a = a := by
-  have hl : Scaled grid (pointAfterAt grid 3 tipBracket aLowerBox)
-      (realOrbit c 3 (3/32)) :=
-    scaled_iteration grid grid_positive 3 tipBracket aLowerBox c (3/32)
-      (tip_parameter_scaled c hc) a_lower_scaled
-  have hr : Scaled grid (pointAfterAt grid 3 tipBracket aUpperBox)
-      (realOrbit c 3 (1/10)) :=
-    scaled_iteration grid grid_positive 3 tipBracket aUpperBox c (1/10)
-      (tip_parameter_scaled c hc) a_upper_scaled
-  have hli : 3*(grid : ℝ) < 32*((pointAfterAt grid 3 tipBracket aLowerBox).lo : ℝ) := by
-    exact_mod_cast dividing_integer_bounds.1
-  have hri : 10*((pointAfterAt grid 3 tipBracket aUpperBox).hi : ℝ) < (grid : ℝ) := by
-    exact_mod_cast dividing_integer_bounds.2
-  exact fixed_of_signs (realOrbit c 3)
-    ((realOrbit_continuous 3).comp (continuous_const.prodMk continuous_id))
-    (lower_from_scaled _ _ _ grid_real_positive hl.1 hli)
-    (upper_from_scaled _ _ _ grid_real_positive hr.2 hri)
-
 /-- The physical planar spine and terminal packet are the exact
 sets named by the accepted source, not a chosen quotient. -/
 def spine (a : ℝ) : Set ℂ := Complex.ofReal '' Icc (-a) a
@@ -555,25 +494,22 @@ theorem complete_terminal_domain_not_two_branch_list (c a : ℝ)
     exact Set.disjoint_left.mp (sixth_return_domain_excludes_terminal c a hc hb B hB)
       (he ▸ h0) h0
 
-/-- Nonvacuous physical witness: the source equation, the dividing
-fixed-point bracket and the true first-return and whole-packet exit
-claims hold for an actual real quadratic. This is NOT an existence
-theorem for a complete native virtual-Molecule block. -/
+/-- Nonvacuous physical parameter witness, with the obstruction uniform
+over the source dividing-point bracket. The identification of the actual
+dividing fixed point in that bracket is from #155, not assumed as a field
+of a virtual block. -/
 theorem actual_tip_return_clock_witness :
-    ∃ c a : ℝ, tipLeft < c ∧ c < tipRight ∧
+    ∃ c : ℝ, tipLeft < c ∧ c < tipRight ∧
       orbit (c : ℂ) 18 0 = -orbit (c : ℂ) 9 0 ∧
-      3/32 < a ∧ a < 1/10 ∧ orbit (c : ℂ) 3 (a : ℂ) = (a : ℂ) ∧
-      terminal c ⊆ spine a ∧ (0 : ℂ) ∈ terminal c ∧
-      orbit (c : ℂ) 9 0 ∈ spine a ∧
-      (∀ n : ℕ, 0 < n → n < 9 → orbit (c : ℂ) n 0 ∉ spine a) ∧
-      (∀ n : ℕ, 0 < n → n < 9 →
-        Disjoint (orbit (c : ℂ) n '' terminal c) (spine a)) := by
+      ∀ a : ℝ, 3/32 < a → a < 1/10 →
+        terminal c ⊆ spine a ∧ (0 : ℂ) ∈ terminal c ∧
+        orbit (c : ℂ) 9 0 ∈ spine a ∧
+        (∀ n : ℕ, 0 < n → n < 9 → orbit (c : ℂ) n 0 ∉ spine a) ∧
+        (∀ n : ℕ, 0 < n → n < 9 →
+          Disjoint (orbit (c : ℂ) n '' terminal c) (spine a)) := by
   obtain ⟨c,hl,hr,hroot⟩ := exists_real_tip
   have hc : c ∈ Icc tipLeft tipRight := ⟨hl.le,hr.le⟩
-  obtain ⟨a,ha,hb,hfix⟩ := dividing_fixed_point_exists c hc
-  have h9 := first_critical_spine_return_nine c a hc ha hb
-  refine ⟨c,a,hl,hr,?_,ha,hb,?_,terminal_inside_spine c a hc ha,
-    critical_zero_in_terminal c hc,h9.1,h9.2,terminal_image_outside c a hc hb⟩
+  refine ⟨c,hl,hr,?_,?_⟩
   · have he18 : orbit (c : ℂ) 18 0 = (P c 18 : ℂ) := by
       simpa only [Complex.ofReal_zero, P] using complexOrbit_real c 18 0
     have he9 : orbit (c : ℂ) 9 0 = (P c 9 : ℂ) := by
@@ -581,7 +517,10 @@ theorem actual_tip_return_clock_witness :
     rw [he18,he9,hroot]
     push_cast
     rfl
-  · rw [complexOrbit_real,hfix]
+  · intro a ha hb
+    have h9 := first_critical_spine_return_nine c a hc ha hb
+    exact ⟨terminal_inside_spine c a hc ha,critical_zero_in_terminal c hc,
+      h9.1,h9.2,terminal_image_outside c a hc hb⟩
 
 end
 end LoopsTipNativeReturnClock
