@@ -50,12 +50,12 @@ at the prefix itself. -/
 def descendants (D : Native c q) (w : List Bool) : Set ℂ :=
   liftWord D w '' finiteAtoms D
 
-def prefix (a : ℕ → Bool) : ℕ → List Bool
+def addressPrefix (a : ℕ → Bool) : ℕ → List Bool
   | 0 => []
-  | n+1 => prefix a n ++ [a n]
+  | n+1 => addressPrefix a n ++ [a n]
 
 def endFiber (D : Native c q) (a : ℕ → Bool) : Set ℂ :=
-  ⋂ n : ℕ, cylinder D (prefix a n)
+  ⋂ n : ℕ, cylinder D (addressPrefix a n)
 
 def package (D : Native c q) : Set ℂ :=
   finiteAtoms D ∪ ⋃ a : ℕ → Bool, endFiber D a
@@ -105,19 +105,19 @@ theorem cylinder_preconnected (D : Native c q) (w : List Bool) :
   D.connected_puzzle.image _ (liftWord_continuousOn D w)
 
 theorem prefix_cylinder_antitone (D : Native c q) (a : ℕ → Bool) :
-    Antitone (fun n => cylinder D (prefix a n)) := by
+    Antitone (fun n => cylinder D (addressPrefix a n)) := by
   apply antitone_nat_of_succ_le
   intro n
-  exact cylinder_append_subset D (prefix a n) [a n]
+  exact cylinder_append_subset D (addressPrefix a n) [a n]
 
 theorem endFiber_preconnected (D : Native c q) (a : ℕ → Bool) :
     IsPreconnected (endFiber D a) := by
-  let Q := fun n => cylinder D (prefix a n)
+  let Q := fun n => cylinder D (addressPrefix a n)
   have hanti := prefix_cylinder_antitone D a
   apply LoopsLeastCarrier.directed_carrier_preconnected (Q 0)
-    (cylinder_compact D (prefix a 0)) Q
-    (fun n => cylinder_compact D (prefix a n))
-    (fun n => cylinder_preconnected D (prefix a n))
+    (cylinder_compact D (addressPrefix a 0)) Q
+    (fun n => cylinder_compact D (addressPrefix a n))
+    (fun n => cylinder_preconnected D (addressPrefix a n))
     (fun n => hanti (Nat.zero_le n))
   intro m n
   exact ⟨max m n,hanti (le_max_left m n),hanti (le_max_right m n)⟩
@@ -283,9 +283,9 @@ theorem native_every_end_contains_all_labels {Y : Type*} [TopologicalSpace Y] [T
     rw [continuousOn_iff_continuous_restrict] at hπ
     exact hπ
   let A : ℕ → Set C := fun n =>
-    (Subtype.val : C → ℂ) ⁻¹' cylinder D (prefix a n) ∩ p ⁻¹' {s}
+    (Subtype.val : C → ℂ) ⁻¹' cylinder D (addressPrefix a n) ∩ p ⁻¹' {s}
   have hclosed (n : ℕ) : IsClosed (A n) :=
-    ((cylinder_compact D (prefix a n)).isClosed.preimage continuous_subtype_val).inter
+    ((cylinder_compact D (addressPrefix a n)).isClosed.preimage continuous_subtype_val).inter
       (isClosed_singleton.preimage hp)
   have hanti : Antitone A := by
     intro m n hmn z hz
@@ -294,11 +294,11 @@ theorem native_every_end_contains_all_labels {Y : Type*} [TopologicalSpace Y] [T
     intro m n
     exact ⟨max m n,hanti (le_max_left m n),hanti (le_max_right m n)⟩
   have hne (n : ℕ) : (A n).Nonempty := by
-    have hm : s ∈ π '' descendants D (prefix a n) := by
+    have hm : s ∈ π '' descendants D (addressPrefix a n) := by
       rw [native_prefix_label_saturation D π hfin h]
       exact hs
     obtain ⟨z,hz,hzs⟩ := hm
-    have hz' := descendants_inside D (prefix a n) hz
+    have hz' := descendants_inside D (addressPrefix a n) hz
     exact ⟨⟨z,hFC hz'.1⟩,hz'.2,mem_singleton_iff.mpr hzs⟩
   obtain ⟨z,hz⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
     A hdir hne (fun n => (hclosed n).isCompact) hclosed
@@ -313,8 +313,10 @@ theorem native_single_end_clustering_forces_constant {Y : Type*}
     (hFC : finiteAtoms D ⊆ C) (hπ : ContinuousOn π C)
     (hfin : (π '' finiteAtoms D).Finite) (h : Descends D π)
     (a : ℕ → Bool) (ha : (π '' endFiber D a).Subsingleton) :
-    (π '' finiteAtoms D).Subsingleton :=
-  ha.mono (native_every_end_contains_all_labels D π C hC hFC hπ hfin h a)
+    (π '' finiteAtoms D).Subsingleton := by
+  intro x hx y hy
+  have hsub := native_every_end_contains_all_labels D π C hC hFC hπ hfin h a
+  exact ha (hsub hx) (hsub hy)
 
 /-- This stronger obstruction permits the infinite fibers to have
 nontrivial size. If the finite-atom labels are nonconstant, no actual

@@ -79,7 +79,7 @@ The module formalization/weighted/NativeRootedFiniteFactor.lean works with
 the actual complex polynomial iterate QuadraticEscape.orbit c q. Its
 structure Native records only the physical puzzle and inverse branch data
 from the closed direct-decoration theorem; the functions liftWord,
-cylinder, atom, finiteAtoms, descendants, prefix, endFiber, and package
+cylinder, atom, finiteAtoms, descendants, addressPrefix, endFiber, and package
 construct the actual geometric sets by images and nested intersections.
 In particular no abstract finite-state dynamics or symbolic substitute
 carrier is used as a hypothesis. The branches are defined on the closed
