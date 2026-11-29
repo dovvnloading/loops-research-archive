@@ -67,6 +67,7 @@ theorem graphParent_image (n : ℕ) :
   · rcases p with ⟨c,z,w⟩
     intro hp
     obtain ⟨x,hx⟩ := quadratic_surjective c z
+    change x^2+c = z at hx
     refine ⟨(c,x,w), ?_, ?_⟩
     · change returnOrbit c x (n+1) = w
       rw [return_shift, hx]
@@ -330,7 +331,10 @@ theorem shadow_by_exception_budget (c d : ℂ) (δ E R : ℝ)
           _ ≤ B+δ := add_le_add hu hc
           _ ≤ R*B := hB
           _ = B*R := mul_comm _ _
-        have he : ‖x-y‖ ≤ B := (mul_le_mul_right₀ (by linarith : 0 < R)).mp hmul
+        have he : ‖x-y‖ ≤ B := by
+          by_contra! hlt
+          have hh := mul_lt_mul_of_pos_right hlt (by linarith : 0 < R)
+          linarith
         simpa only [exceptionCount, if_pos hx, Nat.add_zero, m, B] using he
       · have hp : ‖x-y‖^2 ≤ ‖(x^2+c)-w‖+‖c-d‖ :=
           nearRoot_square_bound c d (x^2+c) w x rfl
