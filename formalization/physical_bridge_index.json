@@ -6099,5 +6099,58 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "h1-tip-native-return-clock-20261129": {
+    "guide": "contributions/h1_tip_native_return_clock_20261129/NOTE.md#h1-tip-native-return-clock-20261129",
+    "theorems": {
+      "formalization/weighted/TipNativeReturnClock.lean": [
+        "scaled_add",
+        "scaled_square",
+        "realOrbit_shift",
+        "realOrbit_add",
+        "complexOrbit_real",
+        "realOrbit_continuous",
+        "scaled_iteration",
+        "grid_positive",
+        "grid_real_positive",
+        "tipLeft_lt_right",
+        "tip_parameter_scaled",
+        "left_parameter_scaled",
+        "right_parameter_scaled",
+        "zero_scaled",
+        "endpoint_integer_signs",
+        "tip_left_sign",
+        "tip_right_sign",
+        "P_continuous",
+        "exists_real_tip",
+        "critical_bounds",
+        "outside10_real",
+        "first_eight_integer_outside",
+        "first_eight_real_outside",
+        "cycle_hits_integer",
+        "terminal_endpoint_bounds",
+        "actual_period9_tail",
+        "a_lower_scaled",
+        "a_upper_scaled",
+        "dividing_integer_bounds",
+        "dividing_fixed_point_exists",
+        "real_mem_spine",
+        "critical_zero_in_terminal",
+        "terminal_inside_spine",
+        "first_critical_spine_return_nine",
+        "no_positive_return_in_six_window",
+        "terminal_box_scaled",
+        "terminal_image_integer_outside",
+        "terminal_image_outside",
+        "sixth_return_domain_excludes_terminal",
+        "no_complete_six_step_root_transition",
+        "no_complete_G_clock_six_window",
+        "for",
+        "actual_tip_return_clock_witness"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
   }
 }
