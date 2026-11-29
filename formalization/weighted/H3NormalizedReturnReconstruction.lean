@@ -29,8 +29,8 @@ theorem disk_deriv_lower (f : DiskFunction) (M m : ℝ)
   have ht := hd.tendsto_slope.norm
   have hb₀ : ∀ᶠ w in 𝓝[≠] z, w ∈ openDisk :=
     Filter.Eventually.filter_mono
-      (show ∀ᶠ w in 𝓝 z, w ∈ openDisk from Metric.isOpen_ball.mem_nhds hz)
       nhdsWithin_le_nhds
+      (show ∀ᶠ w in 𝓝 z, w ∈ openDisk from Metric.isOpen_ball.mem_nhds hz)
   have hn : ∀ᶠ w in 𝓝[≠] z, w ≠ z := self_mem_nhdsWithin
   apply ge_of_tendsto ht
   filter_upwards [hb₀,hn] with w hw hne
@@ -85,7 +85,8 @@ def powerReturn (d : ℕ) (f : DiskFunction) (z : ℂ) : ℂ :=
 theorem power_proper (d : ℕ) (hd : d = 1 ∨ d = 2) :
     IsProperMap (fun z : ℂ => z^d) := by
   rcases hd with rfl | rfl
-  · simpa only [pow_one,id_eq] using (isProperMap_id : IsProperMap (id : ℂ → ℂ))
+  · rw [show (fun z : ℂ => z^1) = id by funext z; simp]
+    exact isProperMap_id
   · simpa only [add_zero] using quadratic_proper (0 : ℂ)
 
 theorem power_return_reconstruction (d : ℕ) (hd : d = 1 ∨ d = 2)
@@ -127,7 +128,8 @@ theorem power_return_reconstruction (d : ℕ) (hd : d = 1 ∨ d = 2)
   · intro z hz
     have h_id : AnalyticAt ℂ (fun w : ℂ => w) z := analyticAt_id
     have hpow : AnalyticAt ℂ (fun w : ℂ => w^d) z := h_id.pow d
-    exact (hga (z^d) hz).comp hpow
+    have hc : AnalyticAt ℂ g ((fun w : ℂ => w^d) z) := hga (z^d) hz
+    exact hc.comp hpow
   · intro B hB hBV
     have hC : IsCompact (h '' B) := hB.image_of_continuousOn
       (fun w hw => (ha w (hBV hw)).continuousAt.continuousWithinAt)
