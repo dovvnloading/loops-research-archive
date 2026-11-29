@@ -627,7 +627,7 @@ theorem period_four_reflected_deep_point (c : ℂ)
     · linear_combination h
   refine ⟨z,?_,hneg⟩
   rw [hO₂]
-  exact ⟨hz,hfe ▸ hfx,by rw [hfe]; exact hf₂x⟩
+  exact ⟨hz,by rw [hfe]; exact hfx,by rw [hfe]; exact hf₂x⟩
 
 /-- A connected symmetric candidate shorter critical return of degree
 two would have three distinct preimages of the dividing fixed point.
@@ -661,7 +661,7 @@ theorem period_four_short_return_three_preimages (c : ℂ)
         ((quadraticFilledMap c)^[m]) w = a := by
   have haJ : a ∈ J := by
     by_cases haz : a = zero
-    · exact haz ▸ hzero
+    · rw [haz]; exact hzero
     · have hzeroD : zero ∈ D := by
         rw [hD]
         exact mem_connectedComponentIn (by simpa [eq_comm] using haz)
@@ -723,5 +723,313 @@ theorem period_four_earlier_return_contact (c : ℂ)
     have h6 : F (F (F (F (F (F zero))))) ∈ Q₂ := h12 h5
     refine ⟨F (F (F (F (F (F zero))))),?_,h6⟩
     simpa [F,Function.iterate_succ_apply'] using hJ (hJ hzJ)
+
+
+/-- The full inverse of a landed ray is an actual pair of simple
+closed-half-line parametrizations. The continuity of the inverse
+exterior coordinate is part of the imported Böttcher conjugacy. -/
+theorem critical_inverse_ray_simple (c : ℂ) (B ψ : ℂ → ℂ)
+    (u : ℂ) (γ : ℝ → ℂ) (h0 : (0 : ℂ) ∈ quadraticFilled c)
+    (hu : ‖u‖ = 1)
+    (hB : ∀ z ∉ quadraticFilled c, B (z^2+c) = (B z)^2)
+    (hinj : InjOn B (quadraticFilled c)ᶜ)
+    (hψ : ∀ w : ℂ, 1 < ‖w‖ → ψ w ∉ quadraticFilled c ∧ B (ψ w) = w)
+    (hψc : ContinuousOn ψ {w | 1 < ‖w‖})
+    (hγ : ContinuousWithinAt γ (Ici 0) 0) (hγ0 : γ 0 = c)
+    (hext : ∀ t > 0, γ t ∉ quadraticFilled c)
+    (hγB : ∀ t > 0, B (γ t) = ((1+t : ℝ) : ℂ) * u^2) :
+    ∃ δ : ℝ → ℂ, δ 0 = 0 ∧ ContinuousOn δ (Ici 0) ∧
+      InjOn δ (Ici 0) ∧
+      (∀ t > 0, δ t ∉ quadraticFilled c) ∧
+      (∀ t ∈ Ici (0 : ℝ), (δ t)^2+c = γ t) ∧
+      δ '' Ioi 0 = exteriorRay c B u := by
+  obtain ⟨δ,hδ0,hδc,hd,hr⟩ := critical_inverse_ray_construct c B ψ u γ
+    hu hB hinj hψ hγ hγ0 hext hγB
+  let v : ℝ → ℂ := fun t => (Real.sqrt (1+t) : ℂ) * u
+  have hv : Continuous v := by
+    dsimp [v]
+    fun_prop
+  have hvm : MapsTo v (Ioi (0 : ℝ)) {w : ℂ | 1 < ‖w‖} := by
+    intro t ht
+    change 1 < ‖(Real.sqrt (1+t) : ℂ)*u‖
+    rw [norm_mul,hu,mul_one,Complex.norm_real,Real.norm_eq_abs,
+      abs_of_nonneg (Real.sqrt_nonneg _)]
+    exact (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 1)).2
+      (by have h : 0 < t := ht; linarith)
+  have hδeq : EqOn δ (ψ ∘ v) (Ioi 0) := by
+    intro t ht
+    have hh : 0 < t := ht
+    obtain ⟨hψout,hψB⟩ := hψ (v t) (hvm ht)
+    exact hinj (hd t hh).1 hψout ((hd t hh).2.1.trans hψB.symm)
+  have hcontpos : ContinuousOn δ (Ioi 0) :=
+    (hψc.comp hv.continuousOn hvm).congr (fun t ht => (hδeq ht).symm)
+  have hc : ContinuousOn δ (Ici 0) := by
+    intro t ht
+    by_cases hz : t = 0
+    · subst t; exact hδc
+    · have hpos : 0 < t := lt_of_le_of_ne ht (Ne.symm hz)
+      exact (hcontpos.continuousAt (isOpen_Ioi.mem_nhds hpos)).continuousWithinAt
+  have hf (t : ℝ) (ht : t ∈ Ici (0 : ℝ)) : (δ t)^2+c = γ t := by
+    by_cases hz : t = 0
+    · subst t; simp [hδ0,hγ0]
+    · exact (hd t (lt_of_le_of_ne ht (Ne.symm hz))).2.2
+  have hune : u^2 ≠ 0 := by
+    intro h
+    have hh : u = 0 := by
+      rw [pow_two] at h
+      exact (mul_eq_zero.mp h).elim id id
+    simp [hh] at hu
+  have hi : InjOn δ (Ici 0) := by
+    intro t ht s hs h
+    by_cases ht0 : t = 0
+    · subst t
+      by_contra hns
+      have hspos : 0 < s := lt_of_le_of_ne hs hns
+      exact (hd s hspos).1 (by rw [← h,hδ0]; exact h0)
+    · have htpos : 0 < t := lt_of_le_of_ne ht (Ne.symm ht0)
+      by_cases hs0 : s = 0
+      · subst s
+        exact False.elim ((hd t htpos).1 (by rw [h,hδ0]; exact h0))
+      · have hspos : 0 < s := lt_of_le_of_ne hs (Ne.symm hs0)
+        have hg : γ t = γ s := by rw [← hf t ht,← hf s hs,h]
+        have he := congrArg B hg
+        rw [hγB t htpos,hγB s hspos] at he
+        have he' : ((1+t : ℝ) : ℂ) = ((1+s : ℝ) : ℂ) := mul_right_cancel₀ hune he
+        have he'' : 1+t = 1+s := by exact_mod_cast he'
+        linarith
+  exact ⟨δ,hδ0,hc,hi,fun t ht => (hd t ht).1,hf,hr⟩
+
+/-- A landed ray is cut at its first actual exit from the prescribed
+open neighborhood. No supplied exit time, star-shapedness or monotonic
+radial distance to the small continuum is required. -/
+theorem landed_ray_first_exit {X : Type*} [TopologicalSpace X]
+    (γ : ℝ → X) (U : Set X) (hU : IsOpen U)
+    (hc : ContinuousOn γ (Ici 0)) (h0 : γ 0 ∈ U)
+    (T : ℝ) (hT : 0 < T) (hout : γ T ∉ U) :
+    ∃ r > 0, r ≤ T ∧ γ r ∈ frontier U ∧ MapsTo γ (Ico 0 r) U := by
+  let A := Icc (0 : ℝ) T ∩ γ ⁻¹' Uᶜ
+  have hcc : ContinuousOn γ (Icc 0 T) := hc.mono (fun _ ht => ht.1)
+  have hAcl : IsClosed A := hcc.preimage_isClosed_of_isClosed isClosed_Icc hU.isClosed_compl
+  have hAc : IsCompact A := isCompact_Icc.of_isClosed_subset hAcl (fun _ ht => ht.1)
+  have hAT : T ∈ A := ⟨⟨hT.le,le_rfl⟩,hout⟩
+  obtain ⟨r,hr,hleast⟩ := hAc.exists_isLeast ⟨T,hAT⟩
+  have hrpos : 0 < r := by
+    have hn : r ≠ 0 := by
+      intro h
+      exact hr.2 (h.symm ▸ h0)
+    exact lt_of_le_of_ne hr.1.1 (Ne.symm hn)
+  have hbefore : MapsTo γ (Ico 0 r) U := by
+    intro t ht
+    by_contra hn
+    have htA : t ∈ A := ⟨⟨ht.1,le_trans ht.2.le hr.1.2⟩,hn⟩
+    exact (not_le_of_gt ht.2) (hleast htA)
+  have hrcl : r ∈ closure (Ico (0 : ℝ) r) := by
+    rw [closure_Ico hrpos.ne']
+    exact ⟨hrpos.le,le_rfl⟩
+  have hmemcl : γ r ∈ closure U :=
+    ((hc r hrpos.le).mono (fun _ ht => ht.1)).mem_closure hrcl hbefore
+  refine ⟨r,hrpos,hr.1.2,?_,hbefore⟩
+  rw [frontier,hU.interior_eq]
+  exact ⟨hmemcl,hr.2⟩
+
+/-- A simple closed parameter arc from the filled carrier to the actual
+outer boundary of its open localization, with no other carrier contact. -/
+structure PhysicalCollarCut (V K : Set ℂ) (r : ℝ) (δ : ℝ → ℂ) : Prop where
+  positive : 0 < r
+  continuousOn : ContinuousOn δ (Icc 0 r)
+  injectiveOn : InjOn δ (Icc 0 r)
+  inner : δ 0 ∈ K ∩ V
+  outer : δ r ∈ frontier V
+  noContact : ∀ t ∈ Ioc (0 : ℝ) r, δ t ∉ K
+  inside : MapsTo δ (Ioo 0 r) (V \ K)
+
+/-- Cut both reflected lifts at the same first exit of the target ray
+from the chosen Jordan neighborhood W of the critical value. Because
+W contains the critical value, V=f^{-1}(W) is the full quadratic
+localization, not a single arbitrarily chosen sheet. The cut interiors
+avoid the entire filled carrier. Their full positive traces are distinct
+but their central quadratic images agree exactly. -/
+theorem quadratic_collar_cut_pair (c : ℂ) (γ δ : ℝ → ℂ) (W : Set ℂ)
+    (hW : IsOpen W) (hcW : c ∈ W) (h0 : (0 : ℂ) ∈ quadraticFilled c)
+    (hγc : ContinuousOn γ (Ici 0)) (hγ0 : γ 0 = c)
+    (hγinj : InjOn γ (Ici 0))
+    (hδc : ContinuousOn δ (Ici 0)) (hδi : InjOn δ (Ici 0)) (hδ0 : δ 0 = 0)
+    (hext : ∀ t > 0, δ t ∉ quadraticFilled c)
+    (hf : ∀ t ∈ Ici (0 : ℝ), (δ t)^2+c = γ t)
+    (T : ℝ) (hT : 0 < T) (hout : γ T ∉ W) :
+    ∃ r > 0, r ≤ T ∧
+      PhysicalCollarCut ((fun z : ℂ => z^2+c) ⁻¹' W) (quadraticFilled c) r δ ∧
+      PhysicalCollarCut ((fun z : ℂ => z^2+c) ⁻¹' W) (quadraticFilled c) r (fun t => -δ t) ∧
+      Disjoint (δ '' Ioc 0 r) ((fun t => -δ t) '' Ioc 0 r) ∧
+      (fun z : ℂ => z^2+c) '' (δ '' Ioc 0 r) = γ '' Ioc 0 r ∧
+      (fun z : ℂ => z^2+c) '' ((fun t => -δ t) '' Ioc 0 r) = γ '' Ioc 0 r := by
+  obtain ⟨r,hr,hrT,hrfront,hbefore⟩ :=
+    landed_ray_first_exit γ W hW hγc (by rw [hγ0]; exact hcW) T hT hout
+  let f : ℂ → ℂ := fun z => z^2+c
+  let V := f ⁻¹' W
+  have hfcont : Continuous f := by dsimp [f]; fun_prop
+  have hV : IsOpen V := hW.preimage hfcont
+  have hroot : (0 : ℂ) ∈ V := by
+    change (0 : ℂ)^2+c ∈ W
+    simpa using hcW
+  have hfneg (t : ℝ) (ht : t ∈ Ici (0 : ℝ)) : f (-δ t) = γ t := by
+    change (-δ t)^2+c = γ t
+    rw [show (-δ t)^2 = (δ t)^2 by ring]
+    exact hf t ht
+  have hγout : γ r ∉ W := by
+    rw [frontier,hW.interior_eq] at hrfront
+    exact hrfront.2
+  have hcl : r ∈ closure (Ico (0 : ℝ) r) := by
+    rw [closure_Ico hr.ne']
+    exact ⟨hr.le,le_rfl⟩
+  have hδneg : ContinuousOn (fun t => -δ t) (Ici 0) := hδc.neg
+  have hbefore₁ : MapsTo δ (Ico 0 r) V := by
+    intro t ht
+    change f (δ t) ∈ W
+    rw [hf t ht.1]
+    exact hbefore ht
+  have hbefore₂ : MapsTo (fun t => -δ t) (Ico 0 r) V := by
+    intro t ht
+    change f (-δ t) ∈ W
+    rw [hfneg t ht.1]
+    exact hbefore ht
+  have hfront₁ : δ r ∈ frontier V := by
+    rw [frontier,hV.interior_eq]
+    refine ⟨((hδc r hr.le).mono (fun _ ht => ht.1)).mem_closure hcl hbefore₁,?_⟩
+    intro hv
+    exact hγout (hf r hr.le ▸ hv)
+  have hfront₂ : -δ r ∈ frontier V := by
+    rw [frontier,hV.interior_eq]
+    refine ⟨((hδneg r hr.le).mono (fun _ ht => ht.1)).mem_closure hcl hbefore₂,?_⟩
+    intro hv
+    exact hγout (hfneg r hr.le ▸ hv)
+  have hnegext (t : ℝ) (ht : 0 < t) : -δ t ∉ quadraticFilled c := by
+    intro h
+    have hmem := (quadratic_filled_complete_invariant c (-δ t)).2 h
+    rw [show (-δ t)^2 = (δ t)^2 by ring] at hmem
+    exact hext t ht ((quadratic_filled_complete_invariant c (δ t)).1 hmem)
+  have hsub : Icc (0 : ℝ) r ⊆ Ici 0 := fun _ ht => ht.1
+  have hcut₁ : PhysicalCollarCut V (quadraticFilled c) r δ := by
+    refine ⟨hr,hδc.mono hsub,hδi.mono hsub,?_,hfront₁,?_,?_⟩
+    · rw [hδ0]; exact ⟨h0,hroot⟩
+    · intro t ht; exact hext t ht.1
+    · intro t ht; exact ⟨hbefore₁ ⟨ht.1.le,ht.2⟩,hext t ht.1⟩
+  have hcut₂ : PhysicalCollarCut V (quadraticFilled c) r (fun t => -δ t) := by
+    refine ⟨hr,hδneg.mono hsub,?_,?_,hfront₂,?_,?_⟩
+    · intro t ht s hs h
+      exact hδi (hsub ht) (hsub hs) (neg_injective h)
+    · simp [hδ0,h0,hroot]
+    · intro t ht; exact hnegext t ht.1
+    · intro t ht; exact ⟨hbefore₂ ⟨ht.1.le,ht.2⟩,hnegext t ht.1⟩
+  have hdis : Disjoint (δ '' Ioc 0 r) ((fun t => -δ t) '' Ioc 0 r) := by
+    rw [Set.disjoint_left]
+    rintro z ⟨t,ht,rfl⟩ ⟨s,hs,he⟩
+    have he' : -δ s = δ t := he
+    have heq : δ s = -δ t := by linear_combination -he'
+    have hsq : (δ s)^2 = (δ t)^2 := by rw [heq]; ring
+    have hsame : γ s = γ t := by rw [← hf s hs.1.le,← hf t ht.1.le,hsq]
+    have hst : s = t := hγinj hs.1.le ht.1.le hsame
+    subst s
+    have hh : δ t = 0 := by linear_combination -he'
+    exact hext t ht.1 (hh.symm ▸ h0)
+  refine ⟨r,hr,hrT,hcut₁,hcut₂,hdis,?_,?_⟩
+  · ext z
+    constructor
+    · rintro ⟨_,⟨t,ht,rfl⟩,rfl⟩
+      exact ⟨t,ht,(hf t ht.1.le).symm⟩
+    · rintro ⟨t,ht,rfl⟩
+      exact ⟨δ t,⟨t,ht,rfl⟩,hf t ht.1.le⟩
+  · ext z
+    constructor
+    · rintro ⟨_,⟨t,ht,rfl⟩,rfl⟩
+      exact ⟨t,ht,(hfneg t ht.1.le).symm⟩
+    · rintro ⟨t,ht,rfl⟩
+      exact ⟨-δ t,⟨t,ht,rfl⟩,hfneg t ht.1.le⟩
+
+/-- The real physical full-pullback carrier has a unique attachment
+gate wherever it meets both sides of an open terminal inverse sheet.
+The gate belongs to both closures; it is not merely an upper bound on
+the attachment set. -/
+theorem terminal_carrier_attachment_eq_singleton {X : Type*}
+    [TopologicalSpace X] (T O : Set X) (a : X)
+    (hT : IsPreconnected T) (hO : IsOpen O) (hfront : frontier O ⊆ {a})
+    (hin : (T ∩ O).Nonempty) (hout : (T \ O).Nonempty) :
+    closure (T ∩ O) ∩ closure (T \ O) = {a} := by
+  have hA : IsClosed (closure (T ∩ O)) := isClosed_closure
+  have hB : IsClosed (closure (T \ O)) := isClosed_closure
+  have hcover : T ⊆ closure (T ∩ O) ∪ closure (T \ O) := by
+    intro z hz
+    by_cases ho : z ∈ O
+    · exact Or.inl (subset_closure ⟨hz,ho⟩)
+    · exact Or.inr (subset_closure ⟨hz,ho⟩)
+  obtain ⟨x,hx,hxo⟩ := hin
+  obtain ⟨y,hy,hyo⟩ := hout
+  have hnonA : (T ∩ closure (T ∩ O)).Nonempty :=
+    ⟨x,hx,subset_closure ⟨hx,hxo⟩⟩
+  have hnonB : (T ∩ closure (T \ O)).Nonempty :=
+    ⟨y,hy,subset_closure ⟨hy,hyo⟩⟩
+  obtain ⟨z,hz,hzA,hzB⟩ :=
+    (isPreconnected_closed_iff.mp hT)
+      (closure (T ∩ O)) (closure (T \ O)) hA hB hcover hnonA hnonB
+  have hs : closure (T ∩ O) ∩ closure (T \ O) ⊆ {a} := by
+    intro w hw
+    apply hfront
+    rw [frontier,hO.interior_eq]
+    refine ⟨closure_mono inter_subset_right hw.1,?_⟩
+    have hsub : T \ O ⊆ Oᶜ := fun _ h => h.2
+    exact (closure_minimal hsub hO.isClosed_compl) hw.2
+  have he : z = a := hs ⟨hzA,hzB⟩
+  apply Subset.antisymm hs
+  intro w hw
+  have hw' : w = a := hw
+  rw [hw',← he]
+  exact ⟨hzA,hzB⟩
+
+/-- Choose a genuine open native-marked port on the actual ideal
+circle, using density of the given native marking and the landing map.
+The open physical port meets the carrier only in the selected vertex.
+No refinement or replacement of the native marking is performed. -/
+theorem native_open_port_select {S X ι : Type*}
+    [TopologicalSpace S] [TopologicalSpace X]
+    (ℓ : S → X) (T Q U : Set X) (I : ι → Set S)
+    (hℓ : Continuous ℓ) (hrange : range ℓ = T)
+    (hI : ∀ i, IsOpen (I i)) (hdense : Dense (⋃ i, I i))
+    (hU : IsOpen U) (hne : (T ∩ U).Nonempty) (hQ : T ∩ U ⊆ Q) :
+    ∃ i, ∃ A : Set S, IsOpen A ∧ A.Nonempty ∧ A ⊆ I i ∧ MapsTo ℓ A (Q ∩ U) := by
+  obtain ⟨z,hz,hzU⟩ := hne
+  have hzR : z ∈ range ℓ := hrange.symm ▸ hz
+  obtain ⟨e,rfl⟩ := hzR
+  have hpre : IsOpen (ℓ ⁻¹' U) := hU.preimage hℓ
+  have hnepre : (ℓ ⁻¹' U).Nonempty := ⟨e,hzU⟩
+  have hhit : (⋃ i, I i) ∩ ℓ ⁻¹' U ≠ ∅ := by
+    obtain ⟨w,hw,hwU⟩ := hdense.inter_open_nonempty hpre hnepre
+    exact Set.nonempty_iff_ne_empty.mp ⟨w,hw,hwU⟩
+  obtain ⟨w,hw,hwU⟩ := Set.nonempty_iff_ne_empty.mpr hhit
+  obtain ⟨i,hi⟩ := mem_iUnion.mp hw
+  refine ⟨i,I i ∩ ℓ ⁻¹' U,(hI i).inter hpre,⟨w,hi,hwU⟩,inter_subset_left,?_⟩
+  intro t ht
+  have htT : ℓ t ∈ T := hrange ▸ mem_range_self t
+  exact ⟨hQ ⟨htT,ht.2⟩,ht.2⟩
+
+/-- Two genuine lifts of an interior native marked point necessarily
+have different fine interval tags when the marking is the covering
+pullback and the boundary covering is one-to-one on each fine atom.
+This records the deck flag rather than replacing it by a coarse label. -/
+theorem native_marked_deck_flags {S E ι κ : Type*}
+    (P : E → S) (I : ι → Set S) (J : κ → Set E)
+    (hJ : (⋃ j, J j) = P ⁻¹' (⋃ i, I i))
+    (hlocal : ∀ j, InjOn P (J j))
+    (e : S) (x y : E) (hx : P x = e) (hy : P y = e)
+    (hxy : x ≠ y) (i : ι) (hei : e ∈ I i) :
+    ∃ j k : κ, x ∈ J j ∧ y ∈ J k ∧ j ≠ k := by
+  have he : e ∈ ⋃ i, I i := mem_iUnion.mpr ⟨i,hei⟩
+  have hxJ : x ∈ ⋃ j, J j := by rw [hJ]; exact hx.symm ▸ he
+  have hyJ : y ∈ ⋃ j, J j := by rw [hJ]; exact hy.symm ▸ he
+  obtain ⟨j,hj⟩ := mem_iUnion.mp hxJ
+  obtain ⟨k,hk⟩ := mem_iUnion.mp hyJ
+  refine ⟨j,k,hj,hk,?_⟩
+  intro h
+  subst k
+  exact hxy (hlocal j hj hk (hx.trans hy.symm))
 
 end LoopsStationaryCriticalRayPair

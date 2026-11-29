@@ -6143,7 +6143,13 @@
         "preconnected_crossing_forces_gate",
         "period_four_reflected_deep_point",
         "period_four_short_return_three_preimages",
-        "period_four_earlier_return_contact"
+        "period_four_earlier_return_contact",
+        "critical_inverse_ray_simple",
+        "landed_ray_first_exit",
+        "quadratic_collar_cut_pair",
+        "terminal_carrier_attachment_eq_singleton",
+        "native_open_port_select",
+        "native_marked_deck_flags"
       ]
     },
     "obligations": [
