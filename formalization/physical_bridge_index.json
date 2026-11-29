@@ -6099,5 +6099,33 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "h1-cell-tree-extraction-scope-20261128": {
+    "guide": "contributions/h1_cell_tree_extraction_scope_20261128/NOTE.md#h1-cell-tree-extraction-scope-20261128",
+    "theorems": {
+      "formalization/weighted/PhysicalHistoryRefinement.lean": [
+        "step_physical",
+        "step_continuousOn",
+        "historyComponent_self",
+        "history_domain",
+        "historyComponent_eq_iff",
+        "historyComponent_step",
+        "projection_eq_iff",
+        "projection_continuous",
+        "projection_surjective",
+        "projection_fiber",
+        "projection_connected_fibers",
+        "projection_refines",
+        "projection_compatible",
+        "projection_coarsest",
+        "projection_fixed_point",
+        "continuous_partial_factor",
+        "history_fixed_homeomorph",
+        "extraction_iff_history_realization"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
   }
 }
