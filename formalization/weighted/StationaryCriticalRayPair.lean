@@ -685,11 +685,11 @@ theorem period_four_short_return_three_preimages (c : ℂ)
     | succ k ih => rw [Function.iterate_succ_apply',ih]; exact hfix
   have hF1 : ∀ k : ℕ, F^[k+1] a₁ = a := by
     intro k
-    rw [Function.iterate_succ_apply,hpre₁]
+    rw [Function.iterate_succ_apply,show F a₁ = a from hpre₁]
     exact hF0 k
   have hF2 : ∀ k : ℕ, F^[k+2] a₂ = a := by
     intro k
-    rw [show k+2 = (k+1)+1 by omega,Function.iterate_succ_apply,hpre₂]
+    rw [show k+2 = (k+1)+1 by omega,Function.iterate_succ_apply,show F a₂ = a₁ from hpre₂]
     exact hF1 k
   obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le hm
   refine ⟨a,a₁,a₂,haJ,ha₁J,ha₂J,haa₁,haa₂,ha₁a₂,hF0 _,?_,?_⟩
@@ -762,7 +762,7 @@ theorem critical_inverse_ray_simple (c : ℂ) (B ψ : ℂ → ℂ)
     obtain ⟨hψout,hψB⟩ := hψ (v t) (hvm ht)
     exact hinj (hd t hh).1 hψout ((hd t hh).2.1.trans hψB.symm)
   have hcontpos : ContinuousOn δ (Ioi 0) :=
-    (hψc.comp hv.continuousOn hvm).congr (fun t ht => (hδeq ht).symm)
+    (hψc.comp hv.continuousOn hvm).congr hδeq
   have hc : ContinuousOn δ (Ici 0) := by
     intro t ht
     by_cases hz : t = 0
@@ -897,12 +897,16 @@ theorem quadratic_collar_cut_pair (c : ℂ) (γ δ : ℝ → ℂ) (W : Set ℂ)
     rw [frontier,hV.interior_eq]
     refine ⟨((hδc r hr.le).mono (fun _ ht => ht.1)).mem_closure hcl hbefore₁,?_⟩
     intro hv
-    exact hγout (hf r hr.le ▸ hv)
+    change f (δ r) ∈ W at hv
+    rw [hf r hr.le] at hv
+    exact hγout hv
   have hfront₂ : -δ r ∈ frontier V := by
     rw [frontier,hV.interior_eq]
     refine ⟨((hδneg r hr.le).mono (fun _ ht => ht.1)).mem_closure hcl hbefore₂,?_⟩
     intro hv
-    exact hγout (hfneg r hr.le ▸ hv)
+    change f (-δ r) ∈ W at hv
+    rw [hfneg r hr.le] at hv
+    exact hγout hv
   have hnegext (t : ℝ) (ht : 0 < t) : -δ t ∉ quadraticFilled c := by
     intro h
     have hmem := (quadratic_filled_complete_invariant c (-δ t)).2 h
@@ -930,7 +934,7 @@ theorem quadratic_collar_cut_pair (c : ℂ) (γ δ : ℝ → ℂ) (W : Set ℂ)
     have hsame : γ s = γ t := by rw [← hf s hs.1.le,← hf t ht.1.le,hsq]
     have hst : s = t := hγinj hs.1.le ht.1.le hsame
     subst s
-    have hh : δ t = 0 := by linear_combination -he'
+    have hh : δ t = 0 := by linear_combination (-1/2 : ℂ)*he'
     exact hext t ht.1 (hh.symm ▸ h0)
   refine ⟨r,hr,hrT,hcut₁,hcut₂,hdis,?_,?_⟩
   · ext z
@@ -1001,10 +1005,7 @@ theorem native_open_port_select {S X ι : Type*}
   obtain ⟨e,rfl⟩ := hzR
   have hpre : IsOpen (ℓ ⁻¹' U) := hU.preimage hℓ
   have hnepre : (ℓ ⁻¹' U).Nonempty := ⟨e,hzU⟩
-  have hhit : (⋃ i, I i) ∩ ℓ ⁻¹' U ≠ ∅ := by
-    obtain ⟨w,hw,hwU⟩ := hdense.inter_open_nonempty hpre hnepre
-    exact Set.nonempty_iff_ne_empty.mp ⟨w,hw,hwU⟩
-  obtain ⟨w,hw,hwU⟩ := Set.nonempty_iff_ne_empty.mpr hhit
+  obtain ⟨w,hw,hwU⟩ := hdense.exists_mem_open hpre hnepre
   obtain ⟨i,hi⟩ := mem_iUnion.mp hw
   refine ⟨i,I i ∩ ℓ ⁻¹' U,(hI i).inter hpre,⟨w,hi,hwU⟩,inter_subset_left,?_⟩
   intro t ht
@@ -1023,8 +1024,8 @@ theorem native_marked_deck_flags {S E ι κ : Type*}
     (hxy : x ≠ y) (i : ι) (hei : e ∈ I i) :
     ∃ j k : κ, x ∈ J j ∧ y ∈ J k ∧ j ≠ k := by
   have he : e ∈ ⋃ i, I i := mem_iUnion.mpr ⟨i,hei⟩
-  have hxJ : x ∈ ⋃ j, J j := by rw [hJ]; exact hx.symm ▸ he
-  have hyJ : y ∈ ⋃ j, J j := by rw [hJ]; exact hy.symm ▸ he
+  have hxJ : x ∈ ⋃ j, J j := by rw [hJ]; change P x ∈ ⋃ i, I i; rw [hx]; exact he
+  have hyJ : y ∈ ⋃ j, J j := by rw [hJ]; change P y ∈ ⋃ i, I i; rw [hy]; exact he
   obtain ⟨j,hj⟩ := mem_iUnion.mp hxJ
   obtain ⟨k,hk⟩ := mem_iUnion.mp hyJ
   refine ⟨j,k,hj,hk,?_⟩
