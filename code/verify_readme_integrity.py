@@ -27,7 +27,7 @@ EXPECTED_SVGS = (
     "two-scale-return.svg",
     "complex-return-disks.svg",
 )
-EXPECTED_COUNTS = {"imported": 34, "proved": 316, "open": 115}
+EXPECTED_COUNTS = {"imported": 45, "proved": 322, "open": 117}
 EXPECTED_SOURCE_LOCK = "2026-07-27"
 
 LINK = re.compile(r"!?\[[^\]]+\]\((\./[^)#]+)(?:#[^)]+)?\)")
@@ -53,7 +53,7 @@ def check() -> None:
     obligations = json.loads((ROOT / "ledger.json").read_text(encoding="utf-8"))
     rows = obligations["obligations"]
     counts = dict(Counter(row["status"] for row in rows))
-    assert len(rows) == 465, "The source-locked ledger changed; review the README"
+    assert len(rows) == 484, "The source-locked ledger changed; review the README"
     assert counts == EXPECTED_COUNTS, (
         "The source-locked ledger counts must be updated with provenance", counts
     )

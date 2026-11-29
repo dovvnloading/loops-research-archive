@@ -6100,6 +6100,82 @@
       "H4_RIGIDITY"
     ]
   },
+  "stationary-proof-used-parent-induction-20261129": {
+    "guide": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#stationary-proof-used-parent-induction-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryProperParentSelection.lean": [
+        "proper_tail_covariance",
+        "proper_path_tail_data",
+        "central_parent_induction",
+        "physical_root_case_selection",
+        "direct_Q_parent_case",
+        "actual_parent_word",
+        "parent_selection_partition",
+        "native_selection_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
+    ]
+  },
+  "stationary-depth-h-20261129": {
+    "guide": "contributions/stationary_depth_h_20261129/NOTE.md#stationary-depth-h-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDepthHSelection.lean": [
+        "depth_H_physical_root_selection",
+        "depth_H_actual_word",
+        "depth_H_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
+    ]
+  },
+  "stationary-complement-singleton-20261129": {
+    "guide": "contributions/stationary_complement_singleton_20261129/NOTE.md#stationary-complement-singleton-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryRelativeCutpoint.lean": [
+        "singleton_fiber_small_carrier_neighborhood",
+        "native_small_carrier_neighborhoods",
+        "impression_from_singleton_fiber",
+        "common_ambient_cap",
+        "relative_cuts_shrink_at_ambient_singleton",
+        "small_crosscut_confines_shadow",
+        "relative_impression_singleton",
+        "ambient_singletons_from_fiber_theorem",
+        "native_relative_impression_from_kiwi",
+        "native_terminal_hsingle",
+        "native_terminal_hsingle_from_kiwi",
+        "native_cutpoint_only_empty",
+        "strict_prefix_complement_from_remaining",
+        "strict_prefix_complement_from_kiwi"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_CUTPOINT_ONLY",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+    ]
+  },
+  "stationary-disconnected-root-only-20261129": {
+    "guide": "contributions/stationary_disconnected_root_only_20261129/NOTE.md#stationary-disconnected-root-only-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDisconnectedRootOnly.lean": [
+        "native_root_connected",
+        "native_disconnected_root_only_empty",
+        "native_disconnected_root_only_selection"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+    ]
+  },
   "h3-inverse-graph-assembly-20261129": {
     "guide": "contributions/h3_inverse_graph_assembly_20261129/NOTE.md#h3-inverse-graph-assembly-20261129",
     "theorems": {
@@ -6175,6 +6251,82 @@
       "formalization/weighted/H3SourceMarkedDecomposition.lean": [
         "compatible_closed",
         "H3_COERCIVITY_of_uniform_and_realization"
+      ]
+    },
+    "obligations": [
+      "H3_COERCIVITY"
+    ]
+  },
+  "h3-normalized-radius-budget-20261129": {
+    "guide": "contributions/h3_normalized_radius_budget_20261129/NOTE.md#h3-normalized-radius-budget-20261129",
+    "theorems": {
+      "formalization/weighted/H3NormalizedOrbitBudget.lean": [
+        "budget_nonneg",
+        "perturb_zero",
+        "perturb_analytic",
+        "perturb_budget_control",
+        "perturb_deviation_lip",
+        "perturb_two_sided",
+        "orbitScale_ne_zero",
+        "orbit_normalization_exact",
+        "critical_normalization_exact"
+      ],
+      "formalization/weighted/H3BudgetInverseDisk.lean": [
+        "perturb_injOn",
+        "perturb_deriv_ne_zero",
+        "perturb_image_contains_disk",
+        "budget_inverse_disk"
+      ],
+      "formalization/weighted/H3BudgetActualSelectedReturn.lean": [
+        "power_preimage_preconnected",
+        "budget_realizes_selected_component",
+        "regular_selected_budget",
+        "critical_selected_budget"
+      ],
+      "formalization/weighted/H3ElementaryReturnAdmissibility.lean": [
+        "elementary_critical_value_excluded",
+        "elementary_coefficient_bound",
+        "rightRoot_square",
+        "rightRoot_close",
+        "rightRoot_sector",
+        "rightRoot_pair",
+        "discriminant_distance",
+        "elementaryInverse_zero",
+        "elementary_denominator",
+        "elementary_inverse_bound",
+        "elementary_inverse_equation",
+        "elementary_inverse_analytic",
+        "elementary_inverse_two_sided",
+        "elementary_inverse_parameter_bound",
+        "elementary_actual_return_chart",
+        "elementary_graph_sequence_limit"
+      ],
+      "formalization/weighted/H3PositiveReturnBudget.lean": [
+        "step_open_proper",
+        "perturb_open_proper",
+        "selectedComponent_onto",
+        "perturb_conj",
+        "real_inverse_exists",
+        "perturb_ofReal",
+        "realPerturb_nonneg_forward",
+        "budget_of_negative_endpoint",
+        "positive_selected_budget_for_radius",
+        "positive_selected_budget",
+        "perturb_prefix_congr",
+        "budget_prefix_congr",
+        "actual_positive_regular_budget",
+        "budget_scale",
+        "perturb_scale",
+        "bounded_budget_actual_subdisk",
+        "actual_positive_regular_subdisk"
+      ],
+      "formalization/weighted/H3PositiveReturnRadii.lean": [
+        "smaller_positive_root",
+        "safe_history_below",
+        "selected_safe_history",
+        "safe_ratio_step",
+        "safe_ratio_budget",
+        "selected_relative_budget"
       ]
     },
     "obligations": [

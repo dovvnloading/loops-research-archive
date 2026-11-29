@@ -181,8 +181,14 @@ formalization/weighted/GlobalWindowSecant.lean	METADATA
 formalization/weighted/GlobalWindowSignedChart.lean	METADATA
 formalization/weighted/GlobalWindowThickness.lean	METADATA
 formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
+formalization/weighted/H3BudgetActualSelectedReturn.lean	METADATA
+formalization/weighted/H3BudgetInverseDisk.lean	METADATA
+formalization/weighted/H3ElementaryReturnAdmissibility.lean	METADATA
+formalization/weighted/H3NormalizedOrbitBudget.lean	METADATA
 formalization/weighted/H3NormalizedReturnAtlas.lean	METADATA
 formalization/weighted/H3NormalizedReturnReconstruction.lean	METADATA
+formalization/weighted/H3PositiveReturnBudget.lean	METADATA
+formalization/weighted/H3PositiveReturnRadii.lean	METADATA
 formalization/weighted/H3SourceMarkedDecomposition.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
@@ -326,6 +332,8 @@ formalization/weighted/SpectralDominance.lean	CLONE EDGE
 formalization/weighted/StationaryCanonicalLift.lean	VARIABLE-EXIT
 formalization/weighted/StationaryCompactContact.lean	METADATA
 formalization/weighted/StationaryDeckSeparator.lean	VARIABLE-EXIT
+formalization/weighted/StationaryDepthHSelection.lean	METADATA
+formalization/weighted/StationaryDisconnectedRootOnly.lean	METADATA
 formalization/weighted/StationaryEndpointCover.lean	VARIABLE-EXIT
 formalization/weighted/StationaryEndpointVisits.lean	VARIABLE-EXIT
 formalization/weighted/StationaryFiberDynamics.lean	METADATA
@@ -334,6 +342,8 @@ formalization/weighted/StationaryMonotoneGeometry.lean	METADATA
 formalization/weighted/StationaryMultiInterface.lean	METADATA
 formalization/weighted/StationaryPacketGain.lean	VARIABLE-EXIT
 formalization/weighted/StationaryPrefixCharge.lean	VARIABLE-EXIT
+formalization/weighted/StationaryProperParentSelection.lean	METADATA
+formalization/weighted/StationaryRelativeCutpoint.lean	METADATA
 formalization/weighted/TelescopeCollarRecognition.lean	METADATA
 formalization/weighted/TelescopeCompactReturn.lean	CONSTRUCT
 formalization/weighted/TelescopeConformalInverse.lean	CONSTRUCT
