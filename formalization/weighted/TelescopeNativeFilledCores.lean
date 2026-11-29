@@ -64,11 +64,13 @@ theorem continuous_filled_projection {B : BasedDomain} {P : SelectedCover B} {H 
   change @Continuous (FilledSheet R) ℂ
     (TopologicalSpace.coinduced (oldPoint R) P.topology ⊔
       TopologicalSpace.coinduced (sheetChart R) inferInstance) _ (filledProjection R)
-  apply continuous_sup_dom.mpr
-  constructor
-  · apply continuous_coinduced_dom.mpr
+  refine (continuous_sup_dom (f := filledProjection R)
+    (t₁ := TopologicalSpace.coinduced (oldPoint R) P.topology)
+    (t₂ := TopologicalSpace.coinduced (sheetChart R) inferInstance)
+    (t₃ := inferInstance)).2 ⟨?_, ?_⟩
+  · apply (continuous_coinduced_dom (f := oldPoint R) (g := filledProjection R)).2
     exact continuous_subtype_val.comp P.covering.continuous
-  · apply continuous_coinduced_dom.mpr
+  · apply (continuous_coinduced_dom (f := sheetChart R) (g := filledProjection R)).2
     have he : filledProjection R ∘ sheetChart R = (fun z : R.D => (z : ℂ)) :=
       funext (filled_projection_chart R)
     rw [he]
@@ -104,6 +106,7 @@ theorem embedded_closed_chart {B : BasedDomain} {P : SelectedCover B} {H : Set �
         (fun z : closure A => (z : ℂ)) := by
       funext z
       exact filled_projection_chart R ⟨z,hA z.property⟩
+    change IsEmbedding (filledProjection R ∘ closedChart R A hA)
     rw [h]
     exact IsEmbedding.subtypeVal
   exact ⟨he, isCompact_range he.continuous⟩
@@ -149,11 +152,13 @@ theorem continuous_extended_map {B D : BasedDomain}
     (TopologicalSpace.coinduced (oldPoint R) P.topology ⊔
       TopologicalSpace.coinduced (sheetChart R) inferInstance) _
     (extendFilledMap R S f L hm)
-  apply continuous_sup_dom.mpr
-  constructor
-  · apply continuous_coinduced_dom.mpr
+  refine (continuous_sup_dom (f := extendFilledMap R S f L hm)
+    (t₁ := TopologicalSpace.coinduced (oldPoint R) P.topology)
+    (t₂ := TopologicalSpace.coinduced (sheetChart R) inferInstance)
+    (t₃ := filledSheetTopology S)).2 ⟨?_, ?_⟩
+  · apply (continuous_coinduced_dom (f := oldPoint R) (g := extendFilledMap R S f L hm)).2
     exact (continuous_old_point S).comp L.continuous
-  · apply continuous_coinduced_dom.mpr
+  · apply (continuous_coinduced_dom (f := sheetChart R) (g := extendFilledMap R S f L hm)).2
     have he : extendFilledMap R S f L hm ∘ sheetChart R =
         (sheetChart S) ∘ (fun z : R.D => (⟨f z,hD z.property⟩ : S.D)) :=
       funext (extended_map_chart R S f L hm hD hpunct hagree)
