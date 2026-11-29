@@ -6011,6 +6011,29 @@
       "KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP"
     ]
   },
+  "h4-thurston-even-forgetting-20261128": {
+    "guide": "contributions/h4_thurston_even_forgetting_20261128/NOTE.md#h4-thurston-even-forgetting-20261128",
+    "theorems": {
+      "formalization/weighted/ThurstonEvenForgetting.lean": [
+        "two_ratios_recover_marks",
+        "two_covers_recover_scale",
+        "two_step_recovers_first_even",
+        "no_two_step_even_factor",
+        "rescaling_obstructs_descent",
+        "actual_center_fixed",
+        "no_local_even_descent",
+        "sameEven_iff_retained_eq",
+        "rescaledMarks_continuous",
+        "rescaledMarks_one",
+        "eventually_all_lt",
+        "rescaled_valid_eventually",
+        "no_factor_on_open_marked_chart"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
   "real-decoration-reflection-20261128": {
     "guide": "contributions/real_decoration_reflection_20261128/NOTE.md#real-decoration-reflection-20261128",
     "theorems": {
