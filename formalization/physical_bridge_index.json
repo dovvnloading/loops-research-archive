@@ -5992,5 +5992,27 @@
     "obligations": [
       "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
     ]
+  },
+  "real-decoration-reflection-20261128": {
+    "guide": "contributions/real_decoration_reflection_20261128/NOTE.md#real-decoration-reflection-20261128",
+    "theorems": {
+      "formalization/weighted/NativeDecorationPhaseDispersion.lean": [
+        "halfTurn_ne_zero",
+        "double_halfTurn",
+        "chart_halfTurn",
+        "orbit_even",
+        "opposite_pullback_closures",
+        "chart_iterate",
+        "physical_footprint_image",
+        "fixed_ray_gap",
+        "circle_nsmul_dist_le",
+        "circle_real_interval_dist",
+        "native_word_phase_dispersion",
+        "native_word_no_single_affine_lift"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }
