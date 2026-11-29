@@ -6151,6 +6151,30 @@
         "fixed_interval_quotient",
         "fixed_interval_nontrivial",
         "fixed_gate_signature_iff"
+      ],
+      "formalization/weighted/NativeTipHistory.lean": [
+        "loPoint_mem",
+        "hiPoint_mem",
+        "approximant_word_formula",
+        "terminalPacket_compact",
+        "terminalPacket_preconnected",
+        "approximant_compact",
+        "inventory_compact",
+        "terminal_inside_inventory",
+        "branch_injective",
+        "terminal_component",
+        "inventory_unfold",
+        "preRoot_target",
+        "preRootMap_physical",
+        "preRootMap_image",
+        "preRootMap_continuous",
+        "preRootDomain_saturated",
+        "preRoot_equal_next",
+        "fixed_history_eq_iff",
+        "fixed_history_component",
+        "native_tip_fixed_history_interval",
+        "native_terminal_gate_collision",
+        "native_six_gate_signature_not_injective"
       ]
     },
     "obligations": [
