@@ -99,8 +99,8 @@ def main() -> None:
         for name in STATUS
     }
     assert ledger["counts"] == status_counts, (ledger["counts"], status_counts)
-    assert len(records) == 479
-    assert status_counts == {"imported": 45, "proved": 318, "open": 116}
+    assert len(records) == 482
+    assert status_counts == {"imported": 45, "proved": 320, "open": 117}
 
     edge_count = sum(len(x["deps"]) for x in ordered)
     hyp_edge_count = sum(len(assumptions(x)) for x in ordered)
@@ -115,7 +115,7 @@ def main() -> None:
         and all(by_id[d]["status"] != "open" for d in x["deps"])
     ]
     assert (edge_count, hyp_edge_count, conditional_count, len(ready_open)) == (
-        1042, 20, 15, 21
+        1049, 23, 16, 22
     )
     for i, x in enumerate(ordered):
         assert all(index[d] < i for d in [*x["deps"], *assumptions(x)])
