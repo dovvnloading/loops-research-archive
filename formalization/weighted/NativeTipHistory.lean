@@ -39,6 +39,8 @@ structure TipSpine where
   c : ℝ
   a : ℝ
   positive_a : 0 < a
+  dividing_bracket : (3 : ℝ) / 32 < a ∧ a < 1 / 10
+  dividing_fixed : orbit (c : ℂ) 3 (a : ℂ) = (a : ℂ)
   parameter_bracket :
     (-607918036626757496169199575185708826140 : ℝ) / 2^128 < c ∧
     c < (-607918036626757496169199575185708826139 : ℝ) / 2^128
@@ -52,6 +54,8 @@ structure TipSpine where
     orbit (c : ℂ) 6 ((branch k x).val : ℂ) = (x.val : ℂ)
   root_gap : ∀ k, Disjoint (terminalPacket c a) (range (branch k))
   branch_disjoint : Disjoint (range (branch false)) (range (branch true))
+  branch_at_right : ∀ k, (branch k ⟨a,by constructor <;> linarith⟩).val =
+    if k then a else -a
 
 variable (D : TipSpine)
 
@@ -447,6 +451,243 @@ theorem native_six_gate_signature_not_injective :
   intro h
   have he := h (native_terminal_gate_collision D)
   contradiction
+
+/-- Each physical branch carries the complete rooted-end inventory
+exactly to its trace in that branch, rather than dropping end points. -/
+theorem branch_inventory_iff (k : Bool) (x : Spine D.a) :
+    D.branch k x ∈ inventory D ↔ x ∈ inventory D := by
+  constructor
+  · intro hx
+    rw [inventory_unfold D] at hx
+    have hK : D.branch k x ∉ terminalPacket D.c D.a :=
+      fun h => (Set.disjoint_left.mp (D.root_gap k)) h ⟨x,rfl⟩
+    rcases hx with h | (⟨z,hz,he⟩ | ⟨z,hz,he⟩)
+    · exact (hK h).elim
+    · cases k
+      · exact branch_injective D false he ▸ hz
+      · exact ((Set.disjoint_left.mp D.branch_disjoint)
+          ⟨z,he⟩ ⟨x,rfl⟩).elim
+    · cases k
+      · exact ((Set.disjoint_left.mp D.branch_disjoint)
+          ⟨x,rfl⟩ ⟨z,he⟩).elim
+      · exact branch_injective D true he ▸ hz
+  · intro hx
+    rw [inventory_unfold D]
+    cases k
+    · exact Or.inr (Or.inl ⟨x,hx,rfl⟩)
+    · exact Or.inr (Or.inr ⟨x,hx,rfl⟩)
+
+theorem word_inventory_iff (w : List Bool) (x : Spine D.a) :
+    liftWord D w x ∈ inventory D ↔ x ∈ inventory D := by
+  induction w with
+  | nil => rfl
+  | cons k w ih =>
+    change D.branch k (liftWord D w x) ∈ inventory D ↔ x ∈ inventory D
+    exact (branch_inventory_iff D k _).trans ih
+
+theorem physical_word_parent (k : Bool) (w : List Bool) (x : Spine D.a) :
+    orbit (D.c : ℂ) 6 ((liftWord D (k::w) x).val : ℂ) =
+      ((liftWord D w x).val : ℂ) :=
+  D.branch_inverse k (liftWord D w x)
+
+/-- The entire native nonterminal domain is compact. Both branches
+carry the full inventory, and the terminal component is excluded. -/
+theorem preRootDomain_compact : IsCompact (preRootDomain D) := by
+  have he : preRootDomain D =
+      D.branch false '' inventory D ∪ D.branch true '' inventory D := by
+    ext x
+    constructor
+    · intro hx
+      have h := hx.1
+      rw [inventory_unfold D] at h
+      exact h.resolve_left hx.2
+    · rintro (⟨z,hz,rfl⟩ | ⟨z,hz,rfl⟩)
+      · exact ⟨(branch_inventory_iff D false z).2 hz,
+          fun h => (Set.disjoint_left.mp (D.root_gap false)) h ⟨z,rfl⟩⟩
+      · exact ⟨(branch_inventory_iff D true z).2 hz,
+          fun h => (Set.disjoint_left.mp (D.root_gap true)) h ⟨z,rfl⟩⟩
+  rw [he]
+  exact ((inventory_compact D).image (D.branch_continuous false)).union
+    ((inventory_compact D).image (D.branch_continuous true))
+
+/-- The actual sixth iterate descends continuously on its specified
+saturated domain, not on the terminal-cycle root. -/
+theorem preRoot_continuous_factor :
+    ∃ τ : (observe D '' preRootDomain D) → FixedQuotient D,
+      Continuous τ ∧ ∀ x : preRootDomain D,
+        τ ⟨observe D x.val,x.val,x.property,rfl⟩ =
+          observe D (preRootMap D x) := by
+  classical
+  let ρ : preRootDomain D → (observe D '' preRootDomain D) :=
+    fun x => ⟨observe D x.val,x.val,x.property,rfl⟩
+  let τ : (observe D '' preRootDomain D) → FixedQuotient D :=
+    fun y => observe D (preRootMap D
+      ⟨Classical.choose y.property,(Classical.choose_spec y.property).1⟩)
+  have hsem (x : preRootDomain D) : τ (ρ x) = observe D (preRootMap D x) := by
+    exact preRoot_equal_next D _ x (Classical.choose_spec (ρ x).property).2
+  have hs : Surjective ρ := by
+    intro t
+    obtain ⟨x,hx,he⟩ := t.property
+    exact ⟨⟨x,hx⟩,Subtype.ext he⟩
+  have hρ : Continuous ρ :=
+    ((atomProjection_continuous (inventory D)).comp continuous_subtype_val).subtype_mk _
+  have hc : Continuous (τ ∘ ρ) := by
+    have he : τ ∘ ρ = fun x => observe D (preRootMap D x) := funext hsem
+    rw [he]
+    exact (atomProjection_continuous _).comp (preRootMap_continuous D)
+  letI : CompactSpace (Spine D.a) := isCompact_iff_compactSpace.mp isCompact_Icc
+  letI : T2Space (FixedQuotient D) := atomQuotient_t2 _ (inventory_compact D)
+  letI : CompactSpace (preRootDomain D) :=
+    isCompact_iff_compactSpace.mp (preRootDomain_compact D)
+  refine ⟨τ,?_,hsem⟩
+  apply continuous_iff_isClosed.mpr
+  intro S hS
+  have he : τ ⁻¹' S = ρ '' ((τ ∘ ρ) ⁻¹' S) := by
+    ext y
+    constructor
+    · intro hy
+      obtain ⟨x,hx⟩ := hs y
+      refine ⟨x,?_,hx⟩
+      change τ (ρ x) ∈ S
+      rwa [hx]
+    · rintro ⟨x,hx,rfl⟩
+      exact hx
+  rw [he]
+  exact hρ.isClosedMap _ (hS.preimage hc)
+
+/-- The three physical marked vertices remain distinct; both terminal
+endpoint coordinates become the same strictly interior vertex. -/
+theorem terminal_fiber_exact :
+    observe D ⁻¹' {observe D (loPoint D)} = terminalPacket D.c D.a := by
+  change atomProjection (inventory D) ⁻¹'
+    {atomProjection (inventory D) (loPoint D)} = terminalPacket D.c D.a
+  rw [atomProjection_fiber_inside _ _ (terminal_inside_inventory D (loPoint_mem D)),
+    terminal_component D]
+
+theorem native_three_mark_order :
+    (intervalCoordinate (inventory D) (leftPoint D)).val <
+      (intervalCoordinate (inventory D) (loPoint D)).val ∧
+    (intervalCoordinate (inventory D) (loPoint D)).val =
+      (intervalCoordinate (inventory D) (hiPoint D)).val ∧
+    (intervalCoordinate (inventory D) (hiPoint D)).val <
+      (intervalCoordinate (inventory D) (rightPoint D)).val := by
+  have hh : observe D (hiPoint D) = observe D (loPoint D) := by
+    have h : hiPoint D ∈ observe D ⁻¹' {observe D (loPoint D)} := by
+      rw [terminal_fiber_exact D]
+      exact hiPoint_mem D
+    exact h
+  have hL : observe D (leftPoint D) ≠ observe D (loPoint D) := by
+    intro he
+    have h : leftPoint D ∈ observe D ⁻¹' {observe D (loPoint D)} := he
+    rw [terminal_fiber_exact D] at h
+    exact (not_le_of_gt D.root_inside.1) h.1
+  have hR : observe D (hiPoint D) ≠ observe D (rightPoint D) := by
+    intro he
+    have h : rightPoint D ∈ observe D ⁻¹' {observe D (loPoint D)} :=
+      he.symm.trans hh
+    rw [terminal_fiber_exact D] at h
+    exact (not_le_of_gt D.root_inside.2) h.2
+  have heL := (interval_coordinate_exact (inventory D) (inventory_compact D)
+    (leftPoint D) (loPoint D))
+  have heR := (interval_coordinate_exact (inventory D) (inventory_compact D)
+    (hiPoint D) (rightPoint D))
+  refine ⟨lt_of_le_of_ne (gapCoordinate_mono _ _ D.root_inside.1.le)
+    (fun h => hL (heL.1 h)),?_,
+    lt_of_le_of_ne (gapCoordinate_mono _ _ D.root_inside.2.le)
+      (fun h => hR (heR.1 h))⟩
+  exact (interval_coordinate_exact (inventory D) (inventory_compact D)
+    (loPoint D) (hiPoint D)).2 hh.symm
+
+/-- The four slots in the ribbon boundary of the marked interval:
+left endpoint, upper side of the terminal vertex, right endpoint,
+lower side of the terminal vertex. They are fixed by the source
+landing/sector data, not chosen to force an injective map. -/
+inductive TipFlag
+  | leftEnd | upper | rightEnd | lower
+  deriving DecidableEq, Fintype
+
+def gateFlag : TipGate → TipFlag
+  | .leftEnd => .leftEnd
+  | .rootLoUpper | .rootHiUpper => .upper
+  | .rightEnd => .rightEnd
+  | .rootLoLower | .rootHiLower => .lower
+
+def gateOrder : TipGate → Fin 6
+  | .leftEnd => 0
+  | .rootLoUpper => 1
+  | .rootHiUpper => 2
+  | .rightEnd => 3
+  | .rootHiLower => 4
+  | .rootLoLower => 5
+
+def flagOrder : TipFlag → Fin 4
+  | .leftEnd => 0
+  | .upper => 1
+  | .rightEnd => 2
+  | .lower => 3
+
+theorem gate_order_preserved (g h : TipGate)
+    (hle : gateOrder g ≤ gateOrder h) :
+    flagOrder (gateFlag g) ≤ flagOrder (gateFlag h) := by
+  cases g <;> cases h <;> simp_all [gateOrder,gateFlag,flagOrder] <;> decide
+
+/-- A literal finite test on the source-declared sublist of six
+intrinsic accesses. No candidate observation, homeomorphism or
+flag assignment occurs in the remaining condition. -/
+def IntrinsicGateResidual (G : Finset TipGate) : Prop :=
+  (TipGate.rootLoUpper ∈ G → TipGate.rootHiUpper ∉ G) ∧
+  (TipGate.rootLoLower ∈ G → TipGate.rootHiLower ∉ G)
+
+theorem fixed_intrinsic_gate_test (G : Finset TipGate) :
+    Injective (fun g : {g : TipGate // g ∈ G} => gateFlag g.val) ↔
+      IntrinsicGateResidual G := by
+  constructor
+  · intro h
+    constructor
+    · intro hlo hhi
+      have he := h (a := ⟨TipGate.rootLoUpper,hlo⟩)
+        (b := ⟨TipGate.rootHiUpper,hhi⟩) rfl
+      have hc := congrArg Subtype.val he
+      cases hc
+    · intro hlo hhi
+      have he := h (a := ⟨TipGate.rootLoLower,hlo⟩)
+        (b := ⟨TipGate.rootHiLower,hhi⟩) rfl
+      have hc := congrArg Subtype.val he
+      cases hc
+  · rintro ⟨hu,hl⟩ ⟨g,hg⟩ ⟨h,hh⟩ he
+    apply Subtype.ext
+    change gateFlag g = gateFlag h at he
+    cases g <;> cases h <;> simp only [gateFlag] at he <;>
+      first
+      | rfl
+      | contradiction
+      | exact False.elim (hu hg hh)
+      | exact False.elim (hu hh hg)
+      | exact False.elim (hl hg hh)
+      | exact False.elim (hl hh hg)
+
+theorem all_six_intrinsic_gate_test_fails :
+    ¬ IntrinsicGateResidual (Finset.univ : Finset TipGate) := by
+  intro h
+  exact h.1 (Finset.mem_univ _) (Finset.mem_univ _)
+
+/-- The actual selected sixth-iterate domains have a continuous
+factor, the canonical history quotient is an explicitly constructed
+nondegenerate marked interval, and the only finite-list question
+about the specified intrinsic flag injection is the literal
+two-pair exclusion test. This is a restricted root-record theorem,
+not a universal virtual-molecule extraction theorem. -/
+theorem fixed_tip_root_record_reduction (G : Finset TipGate)
+    (hG : IntrinsicGateResidual G) :
+    (∃ e : FixedQuotient D ≃ₜ intervalTarget (inventory D),
+      ∀ x, e (observe D x) = intervalCoordinate (inventory D) x) ∧
+    (∃ τ : (observe D '' preRootDomain D) → FixedQuotient D,
+      Continuous τ ∧ ∀ x : preRootDomain D,
+        τ ⟨observe D x.val,x.val,x.property,rfl⟩ =
+          observe D (preRootMap D x)) ∧
+    Injective (fun g : {g : TipGate // g ∈ G} => gateFlag g.val) :=
+  ⟨native_tip_fixed_history_interval D,preRoot_continuous_factor D,
+    (fixed_intrinsic_gate_test G).2 hG⟩
 
 end
 end LoopsNativeTipHistory

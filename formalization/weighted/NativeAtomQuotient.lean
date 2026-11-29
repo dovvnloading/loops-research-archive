@@ -73,8 +73,9 @@ theorem atomProjection_fiber_inside (U : Set X) (x : X) (hx : x ∈ U) :
   rw [atomProjection_eq_iff]
   constructor
   · intro h
-    rcases h with rfl | ⟨hy,_,he⟩
-    · exact ⟨⟨x,hx⟩,mem_connectedComponent,rfl⟩
+    rcases h with h | ⟨hy,_,he⟩
+    · subst y
+      exact ⟨⟨x,hx⟩,mem_connectedComponent,rfl⟩
     · exact ⟨⟨y,hy⟩,ConnectedComponents.coe_eq_coe'.mp he,rfl⟩
   · rintro ⟨z,hz,rfl⟩
     exact Or.inr ⟨z.property,hx,ConnectedComponents.coe_eq_coe'.mpr hz⟩
@@ -253,7 +254,9 @@ theorem atomProjection_preimage_preconnected [CompactSpace X] [T2Space X]
   obtain ⟨z,hz,hzA,hzB⟩ := (isPreconnected_closed_iff.mp
     (atomProjection_connected_fibers U v)) A B hA hB hsub
     ⟨a,ha',ha⟩ ⟨b,hb',hb⟩
-  exact ⟨z,(show p z = v from hz).symm ▸ hv,hzA,hzB⟩
+  refine ⟨z,?_,hzA,hzB⟩
+  change p z ∈ S
+  rwa [show p z = v from hz]
 
 /-- Exact component correspondence on any saturated cut. In particular
 directions at a contracted atom can be computed in its physical
@@ -267,7 +270,8 @@ theorem atomProjection_component_pullback [CompactSpace X] [T2Space X]
   apply Subset.antisymm
   · have hsub : p '' connectedComponentIn (p ⁻¹' S) x ⊆ S := by
       rintro _ ⟨z,hz,rfl⟩
-      exact connectedComponentIn_subset _ _ hz
+      change z ∈ p ⁻¹' S
+      exact connectedComponentIn_subset (p ⁻¹' S) x hz
     have hconn := isPreconnected_connectedComponentIn.image p
       (atomProjection_continuous U).continuousOn
     have hhit : p x ∈ p '' connectedComponentIn (p ⁻¹' S) x :=

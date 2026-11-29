@@ -6174,7 +6174,18 @@
         "fixed_history_component",
         "native_tip_fixed_history_interval",
         "native_terminal_gate_collision",
-        "native_six_gate_signature_not_injective"
+        "native_six_gate_signature_not_injective",
+        "branch_inventory_iff",
+        "word_inventory_iff",
+        "physical_word_parent",
+        "preRootDomain_compact",
+        "preRoot_continuous_factor",
+        "terminal_fiber_exact",
+        "native_three_mark_order",
+        "gate_order_preserved",
+        "fixed_intrinsic_gate_test",
+        "all_six_intrinsic_gate_test_fails",
+        "fixed_tip_root_record_reduction"
       ]
     },
     "obligations": [
