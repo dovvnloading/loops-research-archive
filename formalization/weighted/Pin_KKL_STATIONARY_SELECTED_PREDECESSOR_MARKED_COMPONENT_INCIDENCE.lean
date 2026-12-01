@@ -120,5 +120,9 @@ def IsExteriorChart (K : Set ℂ) (h : ℂ → ℂ) : Prop :=
 def angleDirection (t : ℝ) : ℂ :=
   Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Complex.I)
 
+/-- The physical ray of the exterior coordinate. -/
+def externalRay (h : ℂ → ℂ) (t : ℝ) : Set ℂ :=
+  h '' {z : ℂ | ∃ r : ℝ, 1 < r ∧ z = (r : ℂ) * angleDirection t}
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
