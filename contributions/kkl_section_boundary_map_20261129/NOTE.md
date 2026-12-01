@@ -150,6 +150,25 @@ in lockstep; the printed-site prefix traversal checks each of the same
 site, actual and type equalities, falling back to the original lookup
 for reused sites. No coverage or typing condition has been dropped.
 
+### Value continuation (locked-source reconciliation pending)
+
+The next package is the actual active value1.tex slice, lines 1–125. It has
+18 atomic rows, 16 authored prose anchors, 130 typed binders, 34 calls, and
+736 provisional scoped symbol/operand sites. The archived typed incidence and
+Value theorem are cited rather than re-proved. The literal exponent defect,
+wrong-way basic-value pullback notation, reversed extrema wording, and
+unresolved general-arc square inequality are retained as distinct demands.
+No map orientation or analytic repair is silently inferred. The Lean
+checks establish internal consistency of this candidate only; the source
+transcript is being reconciled independently with the SHA-locked TeX in CI.
+The fail-closed checker rejects any missing formula, atom, or word/event
+digest, and Value is still a complementary case until that comparison and
+its Lean transcript theorem are complete.
+
+Appendix C and D passed the complete kernel and intake gates at 6c7d920.
+The repaired uniqueness check uses a fuel-recursive numeric sort, with an
+exact equality fallback and a proof of equivalence to list uniqueness.
+
 ## Dependencies
 
 The target's four closed prerequisites are

@@ -6190,7 +6190,11 @@
         "cloning_transcript_typed",
         "cloning_checked_section",
         "cloning_source_section",
-        "assemble_with_cloning_and_wanderers"
+        "assemble_with_cloning_and_wanderers",
+        "value_atomic_total",
+        "value_table_typed",
+        "value_distinct_pullbacks_and_orientation",
+        "value_checked_section"
       ]
     },
     "obligations": [
