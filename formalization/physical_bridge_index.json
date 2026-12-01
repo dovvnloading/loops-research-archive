@@ -6190,6 +6190,9 @@
       ],
       "formalization/weighted/Pin_KKL_STATIONARY_TWO_OCCURRENCE_BINDER.lean": [
         "KKL_STATIONARY_TWO_OCCURRENCE_BINDER.statement_def"
+      ],
+      "formalization/weighted/Pin_KKL_STATIONARY_RETAINED_PORTION_REALIZATION.lean": [
+        "KKL_STATIONARY_RETAINED_PORTION_REALIZATION.statement_def"
       ]
     },
     "obligations": [
