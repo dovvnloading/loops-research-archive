@@ -6198,7 +6198,11 @@
         "value_transcript_typed",
         "value_literal_repairs_distinct",
         "value_source_section",
-        "assemble_with_value_cloning_wanderers"
+        "assemble_with_value_cloning_wanderers",
+        "optimism_atomic_total",
+        "optimism_table_typed",
+        "optimism_distinct_amplification_and_thresholds",
+        "optimism_checked_section"
       ]
     },
     "obligations": [
