@@ -108,5 +108,13 @@ Under rotation 1/q these are precisely the source's labelled limbs, j < q. -/
 def limb (g : ℂ → ℂ) (A : Set ℂ) (j : ℕ) : Set ℂ :=
   connectedComponentIn (filledJulia g A \ {alphaFixedPoint g A}) ((g^[j]) (criticalPoint g A))
 
+/-- An actual conformal exterior coordinate of the full planar continuum,
+with infinity mapped to infinity. Rotations of the coordinate are harmless. -/
+def IsExteriorChart (K : Set ℂ) (h : ℂ → ℂ) : Prop :=
+  BijOn h {z : ℂ | 1 < ‖z‖} Kᶜ ∧
+  DifferentiableOn ℂ h {z : ℂ | 1 < ‖z‖} ∧
+  (∀ z : ℂ, 1 < ‖z‖ → deriv h z ≠ 0) ∧
+  ∀ r : ℝ, ∃ s : ℝ, ∀ z : ℂ, s < ‖z‖ → r < ‖h z‖
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
