@@ -214,7 +214,7 @@ private theorem widthArithmetic (s : Setting X P L C I J) (e : ExitData s)
       s.WParent (s.A (s.b + 2)) ≤ s.WSource e.B := hdom
       _ ≤ (d : ℝ) * s.WTarget V + 2 * (d : ℝ) := hp.2.2.2.2
       _ ≤ (d : ℝ) * (2 * s.WRF) + 2 * (d : ℝ) :=
-        add_le_add_right (mul_le_mul_of_nonneg_left hc.2 hd0) _
+        add_le_add_left (mul_le_mul_of_nonneg_left hc.2 hd0) (2 * (d : ℝ))
       _ = (2 * (d : ℝ)) * (1 + s.WRF) := by ring
       _ ≤ (2 * ((2 ^ (s.b + 2) : ℕ) : ℝ)) * (1 + s.WRF) :=
         mul_le_mul_of_nonneg_right (by linarith) hR
@@ -228,7 +228,7 @@ private theorem widthArithmetic (s : Setting X P L C I J) (e : ExitData s)
       _ = (1 / ε) * s.WRF := by ring
   have hAbsorb : 1 + s.WRF ≤ (1 + 1 / ε) * s.WRF := by
     calc
-      1 + s.WRF ≤ (1 / ε) * s.WRF + s.WRF := add_le_add_right hrec _
+      1 + s.WRF ≤ (1 / ε) * s.WRF + s.WRF := add_le_add_left hrec s.WRF
       _ = (1 + 1 / ε) * s.WRF := by ring
   calc
     s.WParent (s.A (s.b + 2)) ≤
