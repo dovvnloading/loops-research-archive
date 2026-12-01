@@ -67,5 +67,14 @@ def IsPsiQuadraticLike (f iota g : ℂ → ℂ) (U V A B : Set ℂ) : Prop :=
 def criticalPoint (g : ℂ → ℂ) (A : Set ℂ) : ℂ :=
   if h : ∃ c ∈ A, deriv g c = 0 then Classical.choose h else 0
 
+/-- The period-P return is the actual iterate, on disks on which all
+intermediate iterates are defined, with connected critical filled set. -/
+def IsRenormalizationReturn (g : ℂ → ℂ) (A B R S : Set ℂ) (P : ℕ) : Prop :=
+  1 < P ∧ S ⊆ B ∧
+  (∀ x ∈ R, ∀ j < P, (g^[j]) x ∈ A) ∧
+  IsQuadraticLike (g^[P]) R S ∧
+  IsConnected (filledJulia (g^[P]) R) ∧
+  criticalPoint g A ∈ filledJulia (g^[P]) R
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
