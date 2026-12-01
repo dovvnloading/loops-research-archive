@@ -45,5 +45,23 @@ def IsQuadraticLike (f : ℂ → ℂ) (U V : Set ℂ) : Prop :=
 def filledJulia (f : ℂ → ℂ) (U : Set ℂ) : Set ℂ :=
   {z | ∀ n : ℕ, (f^[n]) z ∈ U}
 
+/-- The actual pair (f, iota) between conformal disks, with an embedded
+same-filled quadratic-like restriction g on A ⊂ B. K is defined by
+nonescape for that restriction, not supplied as independent data. -/
+def IsPsiQuadraticLike (f iota g : ℂ → ℂ) (U V A B : Set ℂ) : Prop :=
+  IsConformalDisk U ∧ IsConformalDisk V ∧ IsDoubleBranchedCover f U V ∧
+  MapsTo iota U V ∧ DifferentiableOn ℂ iota U ∧
+  (∀ x ∈ U, deriv iota x ≠ 0) ∧
+  IsQuadraticLike g A B ∧ B ⊆ V ∧
+  IsCompact (filledJulia g A) ∧ IsConnected (filledJulia g A) ∧
+  IsConnected (filledJulia g A)ᶜ ∧
+  IsCompact (U ∩ f ⁻¹' filledJulia g A) ∧
+  IsConnected (U ∩ f ⁻¹' filledJulia g A) ∧
+  IsConnected (U ∩ f ⁻¹' filledJulia g A)ᶜ ∧
+  U ∩ iota ⁻¹' filledJulia g A = U ∩ f ⁻¹' filledJulia g A ∧
+  ∃ W : Set ℂ, IsOpen W ∧ W ⊆ U ∧
+    U ∩ f ⁻¹' filledJulia g A ⊆ W ∧ BijOn iota W A ∧
+    ∀ x ∈ W, g (iota x) = f x
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
