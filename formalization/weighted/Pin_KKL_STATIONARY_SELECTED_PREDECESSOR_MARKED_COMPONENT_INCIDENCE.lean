@@ -97,5 +97,11 @@ def PeriodicallyRepelling (g : ℂ → ℂ) (A : Set ℂ) : Prop :=
   ∀ z ∈ filledJulia g A, ∀ n : ℕ, 0 < n → (g^[n]) z = z →
     1 < ‖deriv (g^[n]) z‖
 
+/-- The disconnecting fixed point alpha_F of the filled continuum. -/
+def alphaFixedPoint (g : ℂ → ℂ) (A : Set ℂ) : ℂ :=
+  if h : ∃ z ∈ filledJulia g A, g z = z ∧
+    ¬ IsConnected (filledJulia g A \ {z})
+  then Classical.choose h else 0
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
