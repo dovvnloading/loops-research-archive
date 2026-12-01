@@ -352,4 +352,169 @@ theorem selection_excludes_missed_contact
     exact hmiss ⟨_, hw, hd⟩
 
 end Restriction
+
+section RealSlit
+
+variable {X A : Type*} [TopologicalSpace X]
+    {Y Z : Type*} [MetricSpace Y] [MetricSpace Z]
+
+/-- Depth one in the physical real slit. The chart is on the filled
+set and r parametrizes the real segment. The mark is the geometric
+central Q₁ immersion pullback on the actual source ideal circle.
+Its support includes the attached contour; no endpoint contact
+or selected-component conclusion is a case hypothesis. -/
+def RealSlitCentralMarkCase
+    (F : X → X) (a d : X) (Imp : A → Set X)
+    (mark : Set A) (endPoint : A) (n : ℕ) : Prop :=
+  n = 1 ∧ endPoint ∈ mark ∧
+    ∃ (s t R alpha : ℝ) (coord : X → ℂ) (r : ℝ → X),
+      0 ≤ R ∧ 0 ≤ t ∧ t ≤ s ∧ s ≤ 2 ∧ -R ≤ t^2 - s ∧
+      alpha < -R ∧ Injective coord ∧ coord a = (alpha : ℂ) ∧
+      ContinuousOn r (Icc (-R) s) ∧
+      (∀ u ∈ Icc (-R) s, coord (r u) = (u : ℂ)) ∧ r 0 = d ∧
+      (∀ x : X, coord (F x) = (coord x)^2 - (s : ℂ)) ∧
+      (∀ theta ∈ mark, ∀ x ∈ Imp theta,
+        ∃ u ∈ Icc t s, coord x = (u : ℂ))
+
+/-- Both physical parent values of the whole central mark belong to
+the actual critical limb. This includes the attached slit where the
+immersion is improper as a path in the old tree complement. -/
+theorem real_slit_central_mark_support
+    (F : X → X) (D : Set X) (a d : X)
+    (Imp : A → Set X) (mark : Set A) (endPoint : A) (n : ℕ)
+    (hD : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (hcase : RealSlitCentralMarkCase F a d Imp mark endPoint n) :
+    ∀ x ∈ Imp endPoint, x ∈ D ∧ F x ∈ D := by
+  rcases hcase with ⟨_, hm, s, t, R, alpha, coord, r, hR, ht, hts,
+    hs, hlow, halpha, hci, haCoord, hrcont, hrcoord, hr0, hFcoord, hmark⟩
+  have hs0 : 0 ≤ s := ht.trans hts
+  have hzero : (0 : ℝ) ∈ Icc (-R) s := ⟨by linarith, hs0⟩
+  have hbase : d ∈ r '' Icc (-R) s := ⟨0, hzero, hr0⟩
+  have havoid : r '' Icc (-R) s ⊆ ({a} : Set X)ᶜ := by
+    rintro x ⟨u, hu, rfl⟩ hx
+    have hxa : r u = a := mem_singleton_iff.mp hx
+    have he : (u : ℂ) = (alpha : ℂ) :=
+      (hrcoord u hu).symm.trans ((congrArg coord hxa).trans haCoord)
+    have heu : u = alpha := by
+      simpa using congrArg Complex.re he
+    exact (not_le_of_gt halpha) (heu ▸ hu.1)
+  have hconn : IsPreconnected (r '' Icc (-R) s) :=
+    (isPreconnected_Icc : IsPreconnected (Icc (-R) s)).image r hrcont
+  have hsegD : r '' Icc (-R) s ⊆ D := by
+    rw [hD]
+    exact hconn.subset_connectedComponentIn hbase havoid
+  intro x hx
+  obtain ⟨u, hu, hxcoord⟩ := hmark endPoint hm x hx
+  have hu0 : 0 ≤ u := ht.trans hu.1
+  have huFull : u ∈ Icc (-R) s := ⟨by linarith, hu.2⟩
+  have hxu : x = r u := hci (hxcoord.trans (hrcoord u huFull).symm)
+  have htSq : t^2 ≤ u^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hu.1) (add_nonneg hu0 ht)]
+  have huSq : u^2 ≤ s^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hu.2) (add_nonneg hs0 hu0)]
+  have hsSq : s^2 ≤ 2*s := by
+    nlinarith [mul_nonneg hs0 (sub_nonneg.mpr hs)]
+  have huF : u^2-s ∈ Icc (-R) s := ⟨by linarith, by linarith⟩
+  have hFreal : coord (F x) = ((u^2-s : ℝ) : ℂ) := by
+    rw [hFcoord, hxcoord]
+    push_cast
+  have hFu : F x = r (u^2-s) := hci (hFreal.trans (hrcoord _ huF).symm)
+  constructor
+  · rw [hxu]
+    exact hsegD ⟨u, huFull, rfl⟩
+  · rw [hFu]
+    exact hsegD ⟨u^2-s, huF, rfl⟩
+
+/-- The exact MissedContact predicate is false on the real-slit case.
+Properness supplies a common nonempty endpoint limit, and the actual
+mixed projections agree on the filled graph. The source impression
+is that of the same specified endpoint, not of an unrelated mark. -/
+theorem native_real_slit_no_missed_contact
+    (F : X → X) (D T : Set X) (a d : X)
+    (Imp : A → Set X) (mark : Set A) (endPoint : A) (n : ℕ)
+    (hD : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (i : X → Z) (K : Set Y) (e : K ≃ₜ X)
+    (M : ℕ → Y → Z) (hM : ∀ k ≤ n, Continuous (M k))
+    (hproper : IsProperMap (M n))
+    (hK : (M n) ⁻¹' range i = K)
+    (hgraph : ∀ (v : K) k, k ≤ n → M k v = i ((F^[k]) (e v)))
+    (S : ℕ → Set Y) (hcompact : IsCompact (closure (M n '' S 0)))
+    (hnest : Antitone S) (hne : ∀ m, (S m).Nonempty)
+    (hconn : ∀ m, IsPreconnected (S m))
+    (hinner : endpointFootprint (M n) S ⊆ i '' T)
+    (hfoot : ∀ v : K, (v : Y) ∈ ⋂ m, closure (S m) →
+      e v ∈ Imp endPoint)
+    (hcase : RealSlitCentralMarkCase F a d Imp mark endPoint n) :
+    ¬ MissedContact i M S D n := by
+  have hn : n = 1 := hcase.1
+  have hs := real_slit_central_mark_support F D a d Imp mark endPoint n hD hcase
+  obtain ⟨hneE, _, hcov⟩ :=
+    proper_tail_covariance (M n) S (hM n le_rfl) hproper hcompact hnest hne hconn
+  let E : Set Y := ⋂ m, closure (S m)
+  have hEK : E ⊆ K := by
+    intro v hv
+    have hm : M n v ∈ endpointFootprint (M n) S := by
+      rw [← hcov (M n) (hM n le_rfl)]
+      exact ⟨v, hv, rfl⟩
+    rw [← hK]
+    obtain ⟨x, _, hx⟩ := hinner hm
+    exact ⟨x, hx⟩
+  obtain ⟨v, hv⟩ := hneE
+  let w : K := ⟨v, hEK hv⟩
+  have hw := hs (e w) (hfoot w hv)
+  rintro ⟨k, hk, hmiss⟩
+  have hlim : (F^[k]) (e w) ∈ D := by
+    have hk' : k = 0 ∨ k = 1 := by omega
+    rcases hk' with h | h
+    · simpa [h] using hw.1
+    · simpa [h] using hw.2
+  apply hmiss
+  refine ⟨M k v, ?_, ?_⟩
+  · rw [← hcov (M k) (hM k hk)]
+    exact ⟨v, hv, rfl⟩
+  · exact ⟨_, hlim, (hgraph w k hk).symm⟩
+
+/-- The complementary case retains the original predicates and
+excludes the real-slit central-mark case on the domain of proper
+restrictions before the missed-contact test is imposed. -/
+def RealSlitComplementaryMissedSelection
+    (F : X → X) (D : Set X) (a d : X)
+    (Imp : A → Set X) (mark : Set A) (endPoint : A)
+    (i : X → Z) (M : ℕ → Y → Z) (S : ℕ → Set Y)
+    (L : ℕ → Set X) (n : ℕ) : Prop :=
+  ¬ RealSlitCentralMarkCase F a d Imp mark endPoint n →
+    MissedContact i M S D n → ProperParentSelection F i M S L n
+
+/-- Exact strict-prefix missed-contact implication from the single
+named complementary case. The other branch is discharged by the
+real-slit exclusion theorem, without assuming an endpoint contact. -/
+theorem native_missed_selection_from_real_slit_complement
+    (F : X → X) (D T : Set X) (a d : X)
+    (Imp : A → Set X) (mark : Set A) (endPoint : A)
+    (L : ℕ → Set X) (b n : ℕ) (_hn : 0 < n) (_hH : n < b+2)
+    (hD : D = connectedComponentIn ({a} : Set X)ᶜ d)
+    (i : X → Z) (K : Set Y) (e : K ≃ₜ X)
+    (M : ℕ → Y → Z) (hM : ∀ k ≤ n, Continuous (M k))
+    (hproper : IsProperMap (M n))
+    (hK : (M n) ⁻¹' range i = K)
+    (hgraph : ∀ (v : K) k, k ≤ n → M k v = i ((F^[k]) (e v)))
+    (S : ℕ → Set Y) (hcompact : IsCompact (closure (M n '' S 0)))
+    (hnest : Antitone S) (hne : ∀ m, (S m).Nonempty)
+    (hconn : ∀ m, IsPreconnected (S m))
+    (hinner : endpointFootprint (M n) S ⊆ i '' T)
+    (hfoot : ∀ v : K, (v : Y) ∈ ⋂ m, closure (S m) →
+      e v ∈ Imp endPoint)
+    (hremaining : RealSlitComplementaryMissedSelection
+      F D a d Imp mark endPoint i M S L n) :
+    MissedContact i M S D n → ProperParentSelection F i M S L n := by
+  classical
+  intro hmiss
+  by_cases hcase : RealSlitCentralMarkCase F a d Imp mark endPoint n
+  · exact (native_real_slit_no_missed_contact F D T a d Imp mark endPoint n
+      hD i K e M hM hproper hK hgraph S hcompact hnest hne hconn
+      hinner hfoot hcase hmiss).elim
+  · exact hremaining hcase hmiss
+
+end RealSlit
+
 end LoopsStationaryMissedContact

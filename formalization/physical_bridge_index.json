@@ -6188,7 +6188,10 @@
         "critical_orbit_unique",
         "two_anchored_lifts_not_disjoint",
         "marked_lift_no_missed_contact",
-        "selection_excludes_missed_contact"
+        "selection_excludes_missed_contact",
+        "real_slit_central_mark_support",
+        "native_real_slit_no_missed_contact",
+        "native_missed_selection_from_real_slit_complement"
       ]
     },
     "obligations": [

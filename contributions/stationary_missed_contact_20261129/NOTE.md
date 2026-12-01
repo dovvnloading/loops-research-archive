@@ -18,7 +18,7 @@ all its physical parent footprints in the critical limb. No point of the
 supplied endpoint footprint is required to meet a selected small Julia set.
 The result is at arbitrary finite depth, including the terminal horizon.
 
-This is not yet a closure of the exact ledger row. An actual mark/sheet
+This is not yet a closure of the exact ledger row. Section 6 gives the requested real-slit case and its complementary assembly. An actual mark/sheet
 identification is necessary; #316 explicitly left physically unresolved
 ideal labels in its complement. We do not infer that identification from
 a list of declared labels or from the conclusion of KKL Lemma 6.31.
@@ -332,13 +332,103 @@ bc39c02aad237f1aadfa28e69343411121337be5; the source-level
 correction is subject to exact-head CI.
 
 
+
+### 6. Real-slit exclusion and complementary assembly
+
+At depth \(n=1\), take the actual real quadratic representative
+and the specified deep inner ideal endpoint in the **geometric**
+\(Q_1\) immersion-pulled mark. Suppose the mark's entire physical
+impression support lies in \([t,s]\) with \(0\le t\le s\le2\);
+the map in the physical chart is \(F(z)=z^2-s\).
+Require a number \(R\ge0\) with \(t^2-s\ge -R\), that the actual
+dividing fixed point has real coordinate \(\alpha<-R\), and that
+\([-R,s]\) belongs to the actual filled set. The real segment
+has its usual continuous parametrization through zero. These
+are independent geometry and map hypotheses, not contact tests
+on the restriction or its desired component conclusion.
+
+In the certified #316/#160 representative set \(s=-c_*\),
+\(t=x_5\), \(R=a_*=x_3\). Its exact orbit and parameter bracket
+give \(0<x_5\le x_2<s<2\), \(x_5^2-s=x_6=-R\), and
+\(\alpha_F<-0.9<-R\). The actual pulled tree is \([-s,s]\)
+in the filled set, so contains \([-R,s]\). As in §5 the full
+geometric central mark, including its sole attachment at \(x_2\),
+has physical support in \([x_5,s]\). The two slit banks and tip
+are the genuine prime-end circle and their impressions are the
+actual real landings. The proper semicircle restrictions between
+nearby interior points of \(Q_1\) from #316 are explicit members
+of this case, with the declared physical central parent itinerary.
+Their selected open covering interval membership is also verified:
+the positive segment \([x_5,s]\) maps into \([-R,x_2]\) on the
+open critical side, so its slit-bank contour is in the positive
+inverse lift of that root limb interval. This lift contains
+\(Q_1\) and is selected by §2. The case theorem below does not
+need this membership as a hypothesis.
+
+The actual segment \([-R,s]\) is connected, contains the critical
+point zero and avoids the dividing point, hence is contained in
+the component \(D\) containing zero. For any \(u\in[t,s]\),
+\[
+-R\le t^2-s\le u^2-s\le s^2-s\le s.
+\]
+Thus both \(u\) and \(F(u)\) are in \(D\). This covers the entire
+mark including the added slit, even where its direct immersion
+image is improper in the old tree complement. The theorem
+`real_slit_central_mark_support` proves the support claim using
+the real chart and connected-component definition. The theorem
+`native_real_slit_no_missed_contact` uses the common nonempty
+endpoint limit of #316 and its exact mixed-projection covariance
+to exclude the original `MissedContact` predicate. No physical
+\(Q_j\)-contact of the supplied endpoint is assumed, and no
+selected lift or mark anchor is chosen in this argument.
+
+**Case statements in the requested partition**, with the original
+independently supplied native restriction quantifier and horizon
+\(1\le n<H\):
+
+* **Proved:** for every restriction with the declared central
+  small-Julia parent itinerary satisfying the real-slit geometry
+  `RealSlitCentralMarkCase` above, if any \(J_k\cap D\) is empty,
+  then the deep footprint is contained in \(L_0^n\) and the
+  restriction carries the actual-component address \(w_n\).
+  The antecedent is impossible.
+* **Remaining:** for every such restriction **not** satisfying
+  `RealSlitCentralMarkCase` (including depths \(2\le n<H\)
+  and other depth-one geometries or marks), if any \(J_k\cap D\)
+  is empty, then the deep footprint is contained in \(L_0^n\)
+  and the restriction carries the actual-component address \(w_n\).
+  This is `RealSlitComplementaryMissedSelection`.
+
+The registered theorem
+`native_missed_selection_from_real_slit_complement` proves
+the original `MissedContact → ProperParentSelection`
+implication from the single named remaining statement, invoking
+the real-slit exclusion theorem on the other branch. The same
+endpoint, tail data, and exact existing component/address predicate
+are used. The physical chart, actual segment parametrization and
+full mark support are explicit source-level interfaces.
+
+**Scope:** the real-slit case is nonempty among the native
+restrictions with declared itinerary *before* testing for a miss.
+It is not nonempty among already-missed-contact records. Indeed
+`selection_excludes_missed_contact` shows that no successful
+subclass of those records can be nonempty. Therefore the remaining
+statement is extensionally equivalent to the original implication
+on the already-missed-contact domain: all missed-contact records
+are necessarily outside the discharged case. This is the requested
+geometric case partition of the underlying restriction domain,
+not a strict logical strength reduction of the already-missed-contact
+obligation. No full closure or independently successful subclass
+of missed contacts is claimed.
+
+
 ## Dependencies
 
 KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN,
 KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN,
 KKL_STATIONARY_CRITICAL_LIMB_INVERSE_BRANCH,
 PQL_ITERATE_FILLED_GRAPH_NATURALITY,
-KKL_NATIVE_TERMINAL_HUBBARD_CARRIER_FULLNESS,
+TERMINAL_NATIVE_HUBBARD_CARRIER_FULLNESS,
 KKL_IDEAL_PULLBACK_NATIVE (geometric marking test only),
 the proved physical-root theorem from #316, the singleton-impression
 theorem from #328, native root connectedness from #337, and the
@@ -354,8 +444,10 @@ Appendix A.1 and A.3.
 
 The general marked-lift recognition theorem does not establish
 membership in the selected lift for every unresolved declared
-itinerary. No exact row status change is proposed. It is not a
-decomposition claiming a nonempty successful missed-contact class.
+itinerary. Section 6 supports recording the proved real-slit case and
+its complement under the requested geometric partition convention.
+Keep the exact row open under the stricter smaller-missed-domain
+criterion; no nonempty successful missed-contact class is claimed.
 The terminal-depth complement is not closed. The explicit wrong-sheet
 example is not mislabeled as a full-itinerary counterexample.
 Local Lean is unavailable; build and intake require repository CI.
