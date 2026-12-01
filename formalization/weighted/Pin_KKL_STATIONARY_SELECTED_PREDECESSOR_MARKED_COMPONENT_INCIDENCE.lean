@@ -166,5 +166,15 @@ def IsParabolicallyBounded (g : ℂ → ℂ) (A R : Set ℂ) (P b q : ℕ) : Pro
 def HasFiniteOrbit (g : ℂ → ℂ) (z : ℂ) : Prop :=
   ∃ m n : ℕ, m < n ∧ (g^[m]) z = (g^[n]) z
 
+/-- Concrete separation by two exterior rays landing together at a
+finite-orbit point. This uses actual plane components, not a supplied
+equivalence relation. See NOTE for the non-LC identification boundary. -/
+def RayCutSeparates (g : ℂ → ℂ) (K : Set ℂ) (x y : ℂ) : Prop :=
+  ∃ (h : ℂ → ℂ) (a b : ℝ) (p : ℂ),
+    IsExteriorChart K h ∧ 0 ≤ a ∧ a < b ∧ b < 1 ∧ p ∈ K ∧
+    HasFiniteOrbit g p ∧ RayLandsAt K h a p ∧ RayLandsAt K h b p ∧
+    let cut := externalRay h a ∪ externalRay h b ∪ {p}
+    x ∉ cut ∧ y ∉ cut ∧ y ∉ connectedComponentIn cutᶜ x
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
