@@ -195,5 +195,16 @@ def selectedSmallJulia (g : ℂ → ℂ) (A R : Set ℂ) (P : ℕ) : ℕ → Set
   | 0 => smallJulia g R P 0
   | n + 1 => limb g A 0 ∩ g ⁻¹' selectedSmallJulia g A R P n
 
+/-- L_0^0 is the critical-limb part of the carrier. At every positive
+depth take the whole component of the full filled-set inverse that
+contains Q_n. The union over its points is the unique such component
+when the proved canonical-selection lemma applies. -/
+def selectedPredecessor (g : ℂ → ℂ) (A R : Set ℂ) (P : ℕ) : ℕ → Set ℂ
+  | 0 => HubbardCarrierCandidate g A R P ∩ limb g A 0
+  | n + 1 =>
+    ⋃ x ∈ selectedSmallJulia g A R P (n + 1),
+      connectedComponentIn
+        (filledJulia g A ∩ g ⁻¹' selectedPredecessor g A R P n) x
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
