@@ -365,6 +365,52 @@ inverse lift of that root limb interval. This lift contains
 \(Q_1\) and is selected by §2. The case theorem below does not
 need this membership as a hypothesis.
 
+
+For nonemptiness even after the usual marked-path filters, take the
+specified deep end at \(u=\sqrt{s}\) and the other end at
+\(w=-89/50\). The exact boxes of #160 give
+\(x_5<1.30<u<1.35<1.40<x_2\) and
+\(c_*<w<x_4\), as well as
+\(x_5<F(w)=7921/2500-s<x_2\).
+Take the open upper semicircle with diameter \([w,u]\) in sufficiently
+large equipotential disks. Both endpoints lie in the old slit,
+and the interior avoids both old and pulled slits, so the inclusion
+restriction is the whole path. The chosen deep end is an interior
+point of the \(Q_1\) mark and its actual covering image is \(0\)
+in \(Q_0\). This witnesses the same-end central itinerary
+independently of the other end.
+
+For the marking filters, the original physical cut order is
+\(x_4<\alpha_F<-R<R<x_5\), giving ten inner atoms as in
+[the archived actual slit-marking construction](../../research/independent_audits/tip_KKL_native_tree_marking_and_marked_wave_breakage_20261109.md)
+§§2–3 (use its argument with these actual ordered cuts).
+Index the left tip by \(I_0\), the upper bank in increasing
+real order by \(I_1,\ldots,I_4\), the right tip by \(I_5\), and
+the lower bank in reverse by \(I_6,\ldots,I_9\).
+The target path endpoints are \(I_0,I_5\).
+The full source covering cut list in increasing order is
+\[
+x_4,\ -x_2,\ -x_5,\ \alpha_F,\ -R,\ R,\
+-\alpha_F,\ x_5,\ x_2,\ -x_4 .
+\]
+This is obtained by the actual quadratic inverse of each target
+cut (use \(F(x_4)=x_5\), \(F(x_2)=R\), \(F(x_5)=-R\),
+\(F(\alpha_F)=\alpha_F\), and \(F(\pm R)=x_4\)).
+The source endpoints are the left tip \(S_0\) and the upper
+interval \(S_8\) between \(x_5,x_2\). Both endpoint pairs
+span more than two atoms, so Appendix A.1's short-support
+exclusion cannot remove the path. The two coarse immersion
+marks are distinct: the extra right tip belongs to the
+\(I_5\) pullback, and the old left tip belongs to the \(I_0\)
+pullback. Hence the restriction cannot be subordinate to one
+immersion block either. Its actual covering image has endpoints
+in \(I_5,I_3\), respectively, again spanning at least three atoms.
+Thus the example is a genuinely marked proper restriction,
+not an invented atom-word path or an assumed execution of a
+particular unbreakable Wave. This is a written native nonemptiness
+witness; the kernel theorem proves the case implication from
+the explicitly described actual geometric inputs.
+
 The actual segment \([-R,s]\) is connected, contains the critical
 point zero and avoids the dividing point, hence is contained in
 the component \(D\) containing zero. For any \(u\in[t,s]\),

@@ -417,7 +417,7 @@ theorem real_slit_central_mark_support
   have huF : u^2-s ∈ Icc (-R) s := ⟨by linarith, by linarith⟩
   have hFreal : coord (F x) = ((u^2-s : ℝ) : ℂ) := by
     rw [hFcoord, hxcoord]
-    push_cast
+    push_cast <;> rfl
   have hFu : F x = r (u^2-s) := hci (hFreal.trans (hrcoord _ huF).symm)
   constructor
   · rw [hxu]
