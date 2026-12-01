@@ -117,6 +117,7 @@ def locked():
         start,end=gen.line_span_offsets(s.text,s.line_starts,T["firstLine"],T["lastLine"])
         occ=[o for o in M["occurrences"] if o["source_file"]==s.file and start<=o["char_offset"]<end]
         atomic=[(o["char_offset"]-start,o["char_end_offset_exclusive"]-start,o["id"]) for o in occ]
+        v.ENV_NAMES.add("prop")
         aliases={"PF":["Perron","Frobenius"],"pql":["psi","ql"]}
         unresolved=[]
         # The extra aliases are only used for diagnostics: a nonempty list
@@ -128,6 +129,13 @@ def locked():
             except AssertionError as exc:
                 unknown=re.fullmatch(r"unclassified prose TeX command \\([A-Za-z@]+) at section offset (\d+)",str(exc))
                 if unknown is None:
+                    env=re.fullmatch(r"unclassified environment '([A-Za-z@*]+)'",str(exc))
+                    if env:
+                        name=env.group(1)
+                        require(name not in v.ENV_NAMES,"repeated unknown environment")
+                        unresolved.append(["environment",name])
+                        v.ENV_NAMES.add(name)
+                        continue
                     print("VALUE_UNKNOWN_PROSE "+json.dumps(unresolved),flush=True)
                     raise
                 command=unknown.group(1)
