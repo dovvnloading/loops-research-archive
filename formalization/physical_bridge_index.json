@@ -6205,7 +6205,10 @@
         "optimism_checked_section",
         "optimism_transcript_typed",
         "optimism_source_section",
-        "assemble_with_optimism_value_cloning_wanderers"
+        "assemble_with_optimism_value_cloning_wanderers",
+        "dichotomy_atomic_total",
+        "dichotomy_table_typed",
+        "dichotomy_checked_section"
       ]
     },
     "obligations": [

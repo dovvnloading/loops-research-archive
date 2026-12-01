@@ -208,3 +208,8 @@ untouched. No obstruction is being presented again as a solution.
 ### Section 3.2: parabolic optimism
 
 The 24 exact source occurrences in lines 688–749 have distinct typed call records (36 total, including 12 prose origins) and 73 scoped binders. The controlling amplification orientation, printed reversal, fixed-b HTND convention, exceptional-type enlargement, and three branch substitutions at N are separate demands. The trichotomy and tame theorem use only their archived imported statements; the wave-amplification entry remains open. The transcript is reconciled to 484 source events and 84 printed math islands. The explicit theorem assemble_with_optimism_value_cloning_wanderers supplies this fourth witness in the five-case residual assembly. Verification requires the locked-source checker and Lean kernel build on this head to pass.
+
+
+### Section 4: occupancy trichotomy (candidate, locked transcript pending)
+
+The 28 exact source occurrences in lines 750–912 are covered by 57 typed call records including 29 authored prose origins. The package separates the Julia complement, tree complement, limb-hull graph, marked intervals, and three distinct all-geometric inverse-trace restrictions from parameter-compatible lifts. The full-native occupancy theorem is imported only at its archived scope; the printed cycle-index and error-term ambiguities remain repair demands. The section witness is not supplied until the independent locked-source transcript and kernel checks succeed.
