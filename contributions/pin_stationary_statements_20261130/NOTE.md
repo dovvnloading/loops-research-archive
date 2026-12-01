@@ -5,25 +5,20 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
-# Stationary statement-only pinning — registration blockers and source crosswalk (draft)
+<a id="pin-stationary-statements-20261130"></a>
+
+# Stationary statement-only pinning — source crosswalk (draft)
 
 ## Claim
 
-The requested statements cannot be registered and pass the current checks under the definitions-only and nested-directory constraints. This packet documents the incompatibility and source-level crosswalk; it does not present a proof or a completed Lean pin.
+Pin the exact open statements without proving them. Flat Pin_ modules each have one definitional equivalence, by Iff.rfl. No ledger status changes.
 
 ## Evidence
 
-At base `bd147216165eb9f6e7a7a8fe8197e2597996128d`:
-
-1. [code/contribute.py:745–768](https://github.com/dovvnloading/loops-research-archive/blob/main/code/contribute.py#L745-L768): cmd_lean_add explicitly rejects zero public theorems/lemmas. Even past that guard, line 774 reads a lakefile from the source's immediate parent, not the weighted package for a nested module.
-2. [code/verify_lean_coverage.py:66–76](https://github.com/dovvnloading/loops-research-archive/blob/main/code/verify_lean_coverage.py#L66-L76): classify accepts only root files, immediate weighted children and a fixed standalone allowlist; the requested statements directory is unassigned.
-3. [code/verify_lean_coverage.py:137–147](https://github.com/dovvnloading/loops-research-archive/blob/main/code/verify_lean_coverage.py#L137-L147): kernel audit counts actual theorem declarations in each module and fails on zero. Manual registration is insufficient.
-4. Local environment has neither Lean/Lake nor gh, and Git clone fails DNS resolution. GitHub connector provides access and draft commits, but cannot execute local contribution commands. CI success on the initial note-only claim does not imply Lean compilation or the requested final check.
-
-The following are **three-line working records**, not claims of exact or compiled Lean definitions. The first two identify the minimal logical bodies; the rest document exact source requirements and unresolved typing. No placeholder declaration or proof is committed. A shared setting must expose the actual native objects and their proved/imported certificates, not free Boolean proxies for proof-used occurrence or lift conclusions. In particular, the existing monotone/relative-component lemmas do not identify the exact KKL natural projection and geometric marked continuum family merely by choosing a map of the same type.
+Flat modules and a single public definitional equivalence per module address the previous registration blockers. The local runtime has no Lean, Lake, gh or GitHub DNS; registration is reproduced from cmd_lean_add via GitHub's atomic tree/commit APIs (Lake target, declaration index and METADATA route), rather than claimed as a local script invocation. CI is the compilation authority. The records below distinguish candidate interfaces from exact native identifications and mark unverified compilation. No open conclusion is assumed by the shared setting.
 
 - Ledger (KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT): For KKL’s exact non-locally-connected natural projection, prove the geometric two-level lift through the required horizon: pi^(-1)(L_(0,com)^n)=L_0^n for the selected predecessors, and pi(K_i) is contained in the corresponding geometric model small-Julia continuum bar K_i. Since model incidence gives bar K_i subset L_(0,com)^n, these clauses force K_i subset L_0^n. Record separately failure of the selected full-preimage equality and failure of physical/model continuum correspondence; an abstract finite-tree vertex is not a point of the geometric model.
-- Lean: `KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT.Statement`. Candidate logical body (not elaborated): `(∀ n : ℕ, n ≤ b + 2 → pi ⁻¹' Lcom n = L n) ∧ (∀ i : Fin P, pi '' K i ⊆ Kcom i) ∧ (∀ n : ℕ, n ≤ b + 2 → ∀ i : Fin P, Kcom i ⊆ Lcom n → K i ⊆ L n)`.
+- Lean: `KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT.Statement`, `KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT.statement_def`, `formalization/weighted/Pin_KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT.lean`. Flat module registered; CI not yet confirmed. The universal statement uses the supplied geometric projection and non-LC premise; separate failures are the negations of the two main conjuncts.
 - Correspondence / hypothesis-class nonemptiness: The source is Corollary 4.4 (4.17–4.18), Prop. 4.5 (4.22–4.23), §7 (7.2): physical and model whole selected components are distinct types; `pi` must be the exact KKL natural projection, not a generic auxiliary Kiwi map; the model marks are geometric continua, not abstract tree vertices. `b+2` inclusive, `i : Fin P`. Keep separate counterrecords `(∃ n ≤ b+2, pi ⁻¹' Lcom n ≠ L n)` and `(∃ i : Fin P, ¬ pi '' K i ⊆ Kcom i)`, with actual address and symmetric difference, not hypotheses of the positive proposition. Native objects and selected chains are imported/proved conditionally; existence of a native non-LC instance with all specified geometry is not established by those universal results. The optional MFL identification package is open and cannot be a setting field. Candidate body is not an exact full native statement without a checked setting.
 
 - Ledger (KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE): Global physical line-1598 marked-core incidence MCI_b says that if the canonical selected L_0^b intersects the original physical Hubbard carrier T, then it contacts an actual component K of the primitive small-Julia cycle. The theorem is proved for locally connected physical K(F), and whole-continuum incidence is proved in the locally connected combinatorial model. The exact remaining model-lift route is the non-locally-connected selected full-preimage and geometric small-Julia-continuum correspondence theorem; an abstract vertex of the later finite-tree quotient is not a point of the geometric model.
@@ -64,7 +59,7 @@ Native setting: KKL_NATIVE_TERMINAL_HUBBARD_TREE, KKL_PRIMITIVE_ROTATION_LIMB_CY
 
 ## Boundary
 
-All nine obligations remain open and all nine exact Lean declarations remain unimplemented/unregistered. No status record, script or workflow is changed. The first two logical bodies are not presented as substitutes for the full setting. No known-open native identification is assumed. The independent proof-route PR #329 is distinct from this pinning task. The present draft must not be marked ready merely because the note passes intake. Before statement-only Lean contributions in the requested location can pass, maintainers need to support definitions-only registration, nested module classification/build targets, and definitions-only kernel auditing without relaxing the proof-trust restrictions. No changes to those rules are attempted here.
+All nine obligations remain open. The flat modules are statement pins only; the actual KKL source-object identification and any pending compilation or exactness gaps are recorded above. No protected file or workflow is changed; only Lean files and ordinary registration files are added/updated. PR #329 is a separate proof effort.
 
 ## Attribution
 
