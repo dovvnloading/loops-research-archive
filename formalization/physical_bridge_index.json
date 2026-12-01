@@ -6211,7 +6211,16 @@
         "dichotomy_checked_section",
         "dichotomy_transcript_typed",
         "dichotomy_source_section",
-        "assemble_with_dichotomy_optimism_value_cloning_wanderers"
+        "assemble_with_dichotomy_optimism_value_cloning_wanderers",
+        "value_locked_section",
+        "optimism_locked_section",
+        "dichotomy_locked_section",
+        "cloning_locked_section",
+        "wanderers_locked_section",
+        "locked_native_boundary_map_decomposition",
+        "locked_map_to_native_map",
+        "all_lift_restriction_types_distinct",
+        "locked_decomposition_counts"
       ]
     },
     "obligations": [
