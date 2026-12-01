@@ -181,7 +181,7 @@ def expand(s, macros, stack=()):
 
 LAYOUT = set(r"\left \right \middle \big \Big \bigg \Bigg \bigl \bigr \Bigl \Bigr \biggl \biggr \Biggl \Biggr \displaystyle \textstyle \scriptstyle \scriptscriptstyle \, \; \: \! \quad \qquad \enspace \thinspace \medspace \nonumber \notag \qed \qedhere \hfill \mathstrut \strut \operatorname \mathrm \rm \mathop \text \mbox \textup \limits \nolimits \protect".split()) | {r"\ ", r"\\"}
 ALIASES = {
-    r"\colon":":", r"\rightarrow":r"\to", r"\longrightarrow":r"\to",
+    r"\colon":":", r"\from":":", r"\rightarrow":r"\to", r"\longrightarrow":r"\to",
     r"\le":r"\leq", r"\leqslant":r"\leq", r"\ne":r"\neq",
     r"\varnothing":r"\emptyset", r"\smallsetminus":r"\setminus",
     r"\widehat":r"\hat", r"\widetilde":r"\tilde", r"\cal":r"\mathcal",
@@ -281,6 +281,7 @@ def source_events(active, atomic):
 
 def check_transcript(events, clauses, macros, locate):
     cursor, origins, atoms, math_count = 0, [], [], 0
+    formula_errors = []
     for c in clauses:
         part = events[cursor:cursor+c["events"]]
         pos = locate(part[0][0]) if part else "EOF"
@@ -294,12 +295,14 @@ def check_transcript(events, clauses, macros, locate):
         for event, expected in zip(raw_math,c["math"]):
             actual_tokens=math_tokens(event[3],macros)
             expected_tokens=math_tokens(expected["formula"],macros)
-            require(actual_tokens==expected_tokens, f"{c['name']}: formula mismatch at {locate(event[0])}; expected {expected_tokens!r}, got {actual_tokens!r}")
+            if actual_tokens != expected_tokens:
+                formula_errors.append(f"{c['name']}: formula mismatch at {locate(event[0])}; expected {expected_tokens!r}, got {actual_tokens!r}")
             math_count+=1
         cursor+=len(part)
         origins.extend(c["prose"])
         atoms.extend(actual_atoms)
     require(cursor==len(events), f"unassigned source events from {locate(events[cursor][0]) if cursor<len(events) else 'EOF'}")
+    require(not formula_errors, "\n".join(formula_errors))
     return origins,atoms,math_count
 
 def validate_lean_projection():
@@ -344,6 +347,11 @@ def self_test():
             raise AssertionError("negative test accepted a missing/extra/changed event, atom or math expression")
     macros=macro_definitions(r"\newcommand{\cF}{\mathcal F}\DeclareMathOperator{\rt}{rt}\def\wh#1{\widehat{#1}}")
     require(math_tokens(r"\rt(\wh{\cF})",macros)==math_tokens(r"\operatorname{rt}(\hat{\mathcal{F}})",{}),"macro normalization fixture")
+    # The locked D.1 source at 2348:46 prints g\\from X\\to Y;
+    # the published rendering uses a map-declaration colon. Preserve all
+    # other operators, domain and codomain tokens, and the independent digest.
+    require(math_tokens(r"g\from X\to Y",{})==math_tokens(r"g\colon X\to Y",{}),"locked map notation fixture")
+    require(math_tokens(r"g\from Y\to X",{})!=math_tokens(r"g\colon X\to Y",{}),"map carrier swap rejected")
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
