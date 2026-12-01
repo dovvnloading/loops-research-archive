@@ -33,6 +33,7 @@ structure Chain (X : Type*) [TopologicalSpace X] (b P : ℕ) where
   cycleConnected : ∀ i, IsConnected (K i)
   cycleDisjoint : ∀ i j, i ≠ j → Disjoint (K i) (K j)
   cycleInT : ∀ i, K i ⊆ T
+  cycleNext : ∀ i j : Fin P, j.val = (i.val+1) % P → F '' K i = K j
   leastT : ∀ B : Set X, IsCompact B → IsConnected B →
     (∀ i, K i ⊆ B) → T ⊆ B
   forwardT : MapsTo F T T
@@ -50,6 +51,8 @@ structure Chain (X : Type*) [TopologicalSpace X] (b P : ℕ) where
   Qinside : ∀ j ≤ b+2, Q j ⊆ L j
   markIn : ∀ j ≤ b+2, mark j ∈ Q j
   Qparent : ∀ j < b+2, F '' Q (j+1) = Q j
+  Qhomeomorph : ∀ j < b+2, ∃ e : Q (j+1) ≃ₜ Q j,
+    ∀ z, (e z : X) = F z
   Qcomponent : ∀ j < b+2, Q (j+1) =
     connectedComponentIn (F ⁻¹' Q j) (mark (j+1))
   Lparent : ∀ j < b+2, L (j+1) =
@@ -82,6 +85,16 @@ structure Setting (X V : Type*) [TopologicalSpace X] [TopologicalSpace V] where
   model : Chain V b P
   limbs : ℕ → Set X
   limbZero : limbs 0 = physical.D
+  limbNonempty : ∀ j < q, (limbs j).Nonempty
+  limbDisjoint : ∀ j k, j < q → k < q → j ≠ k → Disjoint (limbs j) (limbs k)
+  limbPartition : (⋃ j < q, limbs j) = ({physical.alpha 0} : Set X)ᶜ
+  criticalValueLimb : physical.F physical.critical ∈ limbs 1
+  criticalLimbImage : physical.F '' (limbs 0) = (Set.univ : Set X)
+  noncriticalLimbMap : ∀ j, 0 < j → j < q →
+    ∃ e : limbs j ≃ₜ limbs ((j+1) % q), ∀ z, (e z : X) = physical.F z
+  criticalFiber : physical.F ⁻¹' ({physical.F physical.critical} : Set X) = {physical.critical}
+  regularFiber : ∀ x : X, x ≠ physical.F physical.critical →
+    ∃ y z : X, y ≠ z ∧ physical.F ⁻¹' ({x} : Set X) = {y,z}
   limbBound : ∀ j < q, ∃ I : Finset (Fin P), I.card ≤ b ∧
     ∀ i, physical.K i ⊆ limbs j → i ∈ I
   modelLocallyConnected : LocallyConnectedSpace V
