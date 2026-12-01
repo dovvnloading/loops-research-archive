@@ -41,5 +41,9 @@ def IsQuadraticLike (f : ℂ → ℂ) (U V : Set ℂ) : Prop :=
   IsJordanDisk U ∧ IsJordanDisk V ∧ IsCompact (closure U) ∧
   closure U ⊆ V ∧ IsDoubleBranchedCover f U V
 
+/-- The nonescaping set; values of the total extension outside U play no role. -/
+def filledJulia (f : ℂ → ℂ) (U : Set ℂ) : Set ℂ :=
+  {z | ∀ n : ℕ, (f^[n]) z ∈ U}
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
