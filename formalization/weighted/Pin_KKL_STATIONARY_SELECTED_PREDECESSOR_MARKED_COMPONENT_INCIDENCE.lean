@@ -21,5 +21,9 @@ def IsConformalDisk (U : Set ℂ) : Prop :=
     DifferentiableOn ℂ h (Metric.ball (0 : ℂ) 1) ∧
     ∀ z ∈ Metric.ball (0 : ℂ) 1, deriv h z ≠ 0
 
+/-- A Jordan disk as the image of the unit disk by a plane homeomorphism. -/
+def IsJordanDisk (U : Set ℂ) : Prop :=
+  ∃ h : ℂ ≃ₜ ℂ, h '' Metric.ball (0 : ℂ) 1 = U
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
