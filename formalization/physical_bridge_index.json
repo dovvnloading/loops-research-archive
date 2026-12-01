@@ -6187,6 +6187,9 @@
       ],
       "formalization/weighted/Pin_KKL_STATIONARY_INCOMING_WINDOW_ANCHOR.lean": [
         "KKL_STATIONARY_INCOMING_WINDOW_ANCHOR.statement_def"
+      ],
+      "formalization/weighted/Pin_KKL_STATIONARY_TWO_OCCURRENCE_BINDER.lean": [
+        "KKL_STATIONARY_TWO_OCCURRENCE_BINDER.statement_def"
       ]
     },
     "obligations": [
