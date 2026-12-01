@@ -176,5 +176,18 @@ def RayCutSeparates (g : ℂ → ℂ) (K : Set ℂ) (x y : ℂ) : Prop :=
     let cut := externalRay h a ∪ externalRay h b ∪ {p}
     x ∉ cut ∧ y ∉ cut ∧ y ∉ connectedComponentIn cutᶜ x
 
+/-- The least connected physical hull in the LC case. In the non-LC
+case use an intrinsic saturated-hull construction from actual ray cuts.
+The source identification of this latter construction with KKL's
+particular lifted Hubbard continuum is NOT established (see NOTE). -/
+def HubbardCarrierCandidate (g : ℂ → ℂ) (A R : Set ℂ) (P : ℕ) : Set ℂ :=
+  let K := filledJulia g A
+  let C := primitiveCycle g R P
+  if LocallyConnectedSpace K then
+    ⋂₀ {T : Set ℂ | IsConnected T ∧ C ⊆ T ∧ T ⊆ K}
+  else
+    ⋂₀ {T : Set ℂ | IsCompact T ∧ IsConnected T ∧ C ⊆ T ∧ T ⊆ K ∧
+      ∀ x ∈ T, ∀ y ∈ K, ¬ RayCutSeparates g K x y → y ∈ T}
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
