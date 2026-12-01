@@ -5822,1820 +5822,1814 @@
   "symbolSites": [
     {
       "id": "C.cross:1.1",
-      "span": "main 2238–2244; cross, math island 1, operand 1",
+      "span": "main 2240:5; cross, math island 1, operand 1",
       "printed": "A",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.cross:2.1",
-      "span": "main 2238–2244; cross, math island 2, operand 1",
+      "span": "main 2240:52; cross, math island 2, operand 1",
       "printed": "V",
       "expected": "(.vertexSet .graphBase)"
     },
     {
       "id": "C.cross:3.1",
-      "span": "main 2238–2244; cross, math island 3, operand 1",
-      "printed": "E\\subset V",
+      "span": "main 2240:64; cross, math island 3, operand 1",
+      "printed": "E \\subset V",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.cross:3.2",
-      "span": "main 2238–2244; cross, math island 3, operand 2",
-      "printed": "E\\subset V",
+      "span": "main 2240:64; cross, math island 3, operand 2",
+      "printed": "E \\subset V",
       "expected": "(.vertexSet .graphBase)"
     },
     {
       "id": "C.cross:4.1",
-      "span": "main 2238–2244; cross, math island 4, operand 1",
+      "span": "main 2241:13; cross, math island 4, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.cross:5.1",
-      "span": "main 2238–2244; cross, math island 5, operand 1",
+      "span": "main 2241:46; cross, math island 5, operand 1",
       "printed": "A",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.cross:6.1",
-      "span": "main 2238–2244; cross, math island 6, operand 1",
-      "printed": "N\\in\\mathbb{N}",
+      "span": "main 2242:19; cross, math island 6, operand 1",
+      "printed": "N \\in \\N",
       "expected": ".nat"
     },
     {
       "id": "C.cross:7.1",
-      "span": "main 2238–2244; cross, math island 7, operand 1",
+      "span": "main 2242:63; cross, math island 7, operand 1",
       "printed": "A",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.cross:8.1",
-      "span": "main 2238–2244; cross, math island 8, operand 1",
+      "span": "main 2242:77; cross, math island 8, operand 1",
       "printed": "N-1",
       "expected": ".nat"
     },
     {
       "id": "C.cross:8.2",
-      "span": "main 2238–2244; cross, math island 8, operand 2",
+      "span": "main 2242:77; cross, math island 8, operand 2",
       "printed": "N-1",
       "expected": ".nat"
     },
     {
       "id": "C.cross:9.1",
-      "span": "main 2238–2244; cross, math island 9, operand 1",
+      "span": "main 2242:94; cross, math island 9, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.cross:10.1",
-      "span": "main 2238–2244; cross, math island 10, operand 1",
+      "span": "main 2243:24; cross, math island 10, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.cross:11.1",
-      "span": "main 2238–2244; cross, math island 11, operand 1",
-      "printed": "(A,E,N)",
+      "span": "main 2244:8; cross, math island 11, operand 1",
+      "printed": "(A, E, N)",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.cross:11.2",
-      "span": "main 2238–2244; cross, math island 11, operand 2",
-      "printed": "(A,E,N)",
+      "span": "main 2244:8; cross, math island 11, operand 2",
+      "printed": "(A, E, N)",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.cross:11.3",
-      "span": "main 2238–2244; cross, math island 11, operand 3",
-      "printed": "(A,E,N)",
+      "span": "main 2244:8; cross, math island 11, operand 3",
+      "printed": "(A, E, N)",
       "expected": ".nat"
     },
     {
       "id": "C.clone:1.1",
-      "span": "main 2245–2248; clone, math island 1, operand 1",
+      "span": "main 2245:15; clone, math island 1, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.clone:2.1",
-      "span": "main 2245–2248; clone, math island 2, operand 1",
+      "span": "main 2245:40; clone, math island 2, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.clone:3.1",
-      "span": "main 2245–2248; clone, math island 3, operand 1",
+      "span": "main 2245:57; clone, math island 3, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.clone:4.1",
-      "span": "main 2245–2248; clone, math island 4, operand 1",
+      "span": "main 2245:66; clone, math island 4, operand 1",
       "printed": "n+1",
       "expected": ".nat"
     },
     {
       "id": "C.clone:4.2",
-      "span": "main 2245–2248; clone, math island 4, operand 2",
+      "span": "main 2245:66; clone, math island 4, operand 2",
       "printed": "n+1",
       "expected": ".nat"
     },
     {
       "id": "C.clone:5.1",
-      "span": "main 2245–2248; clone, math island 5, operand 1",
-      "printed": "E_0,\\ldots,E_n",
+      "span": "main 2245:79; clone, math island 5, operand 1",
+      "printed": "E_0, \\ldots, E_n",
       "expected": ".vertexSetFamily"
     },
     {
       "id": "C.clone:5.2",
-      "span": "main 2245–2248; clone, math island 5, operand 2",
-      "printed": "E_0,\\ldots,E_n",
+      "span": "main 2245:79; clone, math island 5, operand 2",
+      "printed": "E_0, \\ldots, E_n",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.clone:5.3",
-      "span": "main 2245–2248; clone, math island 5, operand 3",
-      "printed": "E_0,\\ldots,E_n",
+      "span": "main 2245:79; clone, math island 5, operand 3",
+      "printed": "E_0, \\ldots, E_n",
       "expected": "(.vertexSet .gateLast)"
     },
     {
       "id": "C.clone:5.4",
-      "span": "main 2245–2248; clone, math island 5, operand 4",
-      "printed": "E_0,\\ldots,E_n",
+      "span": "main 2245:79; clone, math island 5, operand 4",
+      "printed": "E_0, \\ldots, E_n",
       "expected": ".nat"
     },
     {
       "id": "C.clone:6.1",
-      "span": "main 2245–2248; clone, math island 6, operand 1",
+      "span": "main 2245:101; clone, math island 6, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.clone:7.1",
-      "span": "main 2245–2248; clone, math island 7, operand 1",
+      "span": "main 2245:136; clone, math island 7, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.clone:8.1",
-      "span": "main 2245–2248; clone, math island 8, operand 1",
+      "span": "main 2245:161; clone, math island 8, operand 1",
       "printed": "E_0",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.clone:9.1",
-      "span": "main 2245–2248; clone, math island 9, operand 1",
+      "span": "main 2245:208; clone, math island 9, operand 1",
       "printed": "E",
       "expected": "(.vertexSet .gate)"
     },
     {
       "id": "C.clone:10.1",
-      "span": "main 2245–2248; clone, math island 10, operand 1",
+      "span": "main 2245:235; clone, math island 10, operand 1",
       "printed": "E_n",
       "expected": "(.vertexSet .gateLast)"
     },
     {
       "id": "C.clone:10.2",
-      "span": "main 2245–2248; clone, math island 10, operand 2",
+      "span": "main 2245:235; clone, math island 10, operand 2",
       "printed": "E_n",
       "expected": ".nat"
     },
     {
       "id": "C.clone:11.1",
-      "span": "main 2245–2248; clone, math island 11, operand 1",
+      "span": "main 2245:304; clone, math island 11, operand 1",
       "printed": "E_k",
       "expected": "(.vertexSet .gateK)"
     },
     {
       "id": "C.clone:11.2",
-      "span": "main 2245–2248; clone, math island 11, operand 2",
+      "span": "main 2245:304; clone, math island 11, operand 2",
       "printed": "E_k",
       "expected": ".nat"
     },
     {
       "id": "C.clone:12.1",
-      "span": "main 2245–2248; clone, math island 12, operand 1",
-      "printed": "k<n",
+      "span": "main 2245:315; clone, math island 12, operand 1",
+      "printed": "k < n",
       "expected": ".nat"
     },
     {
       "id": "C.clone:12.2",
-      "span": "main 2245–2248; clone, math island 12, operand 2",
-      "printed": "k<n",
+      "span": "main 2245:315; clone, math island 12, operand 2",
+      "printed": "k < n",
       "expected": ".nat"
     },
     {
       "id": "C.clone:13.1",
-      "span": "main 2245–2248; clone, math island 13, operand 1",
+      "span": "main 2245:338; clone, math island 13, operand 1",
       "printed": "E_{k+1}",
       "expected": "(.vertexSet .gateNext)"
     },
     {
       "id": "C.clone:13.2",
-      "span": "main 2245–2248; clone, math island 13, operand 2",
+      "span": "main 2245:338; clone, math island 13, operand 2",
       "printed": "E_{k+1}",
       "expected": ".nat"
     },
     {
       "id": "C.clone:13.3",
-      "span": "main 2245–2248; clone, math island 13, operand 3",
+      "span": "main 2245:338; clone, math island 13, operand 3",
       "printed": "E_{k+1}",
       "expected": ".nat"
     },
     {
       "id": "C.clone:14.1",
-      "span": "main 2245–2248; clone, math island 14, operand 1",
+      "span": "main 2247:8; clone, math island 14, operand 1",
       "printed": "A_n",
       "expected": "(.digraph .graphClone)"
     },
     {
       "id": "C.clone:14.2",
-      "span": "main 2245–2248; clone, math island 14, operand 2",
+      "span": "main 2247:8; clone, math island 14, operand 2",
       "printed": "A_n",
       "expected": ".nat"
     },
     {
       "id": "C.clone:15.1",
-      "span": "main 2245–2248; clone, math island 15, operand 1",
-      "printed": "A_0=A",
+      "span": "main 2247:48; clone, math island 15, operand 1",
+      "printed": "A_0 = A",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.clone:15.2",
-      "span": "main 2245–2248; clone, math island 15, operand 2",
-      "printed": "A_0=A",
+      "span": "main 2247:48; clone, math island 15, operand 2",
+      "printed": "A_0 = A",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.clone:16.1",
-      "span": "main 2245–2248; clone, math island 16, operand 1",
+      "span": "main 2247:67; clone, math island 16, operand 1",
       "printed": "V_n",
       "expected": "(.vertexSet .graphClone)"
     },
     {
       "id": "C.clone:16.2",
-      "span": "main 2245–2248; clone, math island 16, operand 2",
+      "span": "main 2247:67; clone, math island 16, operand 2",
       "printed": "V_n",
       "expected": ".nat"
     },
     {
       "id": "C.clone:17.1",
-      "span": "main 2245–2248; clone, math island 17, operand 1",
+      "span": "main 2247:94; clone, math island 17, operand 1",
       "printed": "A_n",
       "expected": "(.digraph .graphClone)"
     },
     {
       "id": "C.clone:17.2",
-      "span": "main 2245–2248; clone, math island 17, operand 2",
+      "span": "main 2247:94; clone, math island 17, operand 2",
       "printed": "A_n",
       "expected": ".nat"
     },
     {
       "id": "C.perron:1.1",
-      "span": "main 2249–2253; perron, math island 1, operand 1",
-      "printed": "T:\\mathbb{R}^V\\to\\mathbb{R}^V",
+      "span": "main 2249:5; perron, math island 1, operand 1",
+      "printed": "T\\from \\R^{V} \\to \\R^{V}",
       "expected": "(.columnOperator .graphBase .graphBase)"
     },
     {
       "id": "C.perron:1.2",
-      "span": "main 2249–2253; perron, math island 1, operand 2",
-      "printed": "T:\\mathbb{R}^V\\to\\mathbb{R}^V",
+      "span": "main 2249:5; perron, math island 1, operand 2",
+      "printed": "T\\from \\R^{V} \\to \\R^{V}",
       "expected": "(.vectorSpace .graphBase)"
     },
     {
       "id": "C.perron:1.3",
-      "span": "main 2249–2253; perron, math island 1, operand 3",
-      "printed": "T:\\mathbb{R}^V\\to\\mathbb{R}^V",
+      "span": "main 2249:5; perron, math island 1, operand 3",
+      "printed": "T\\from \\R^{V} \\to \\R^{V}",
       "expected": "(.vertexSet .graphBase)"
     },
     {
       "id": "C.perron:1.4",
-      "span": "main 2249–2253; perron, math island 1, operand 4",
-      "printed": "T:\\mathbb{R}^V\\to\\mathbb{R}^V",
+      "span": "main 2249:5; perron, math island 1, operand 4",
+      "printed": "T\\from \\R^{V} \\to \\R^{V}",
       "expected": "(.vectorSpace .graphBase)"
     },
     {
       "id": "C.perron:1.5",
-      "span": "main 2249–2253; perron, math island 1, operand 5",
-      "printed": "T:\\mathbb{R}^V\\to\\mathbb{R}^V",
+      "span": "main 2249:5; perron, math island 1, operand 5",
+      "printed": "T\\from \\R^{V} \\to \\R^{V}",
       "expected": "(.vertexSet .graphBase)"
     },
     {
       "id": "C.perron:2.1",
-      "span": "main 2249–2253; perron, math island 2, operand 1",
+      "span": "main 2249:62; perron, math island 2, operand 1",
       "printed": "A",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.perron:3.1",
-      "span": "main 2249–2253; perron, math island 3, operand 1",
+      "span": "main 2250:5; perron, math island 3, operand 1",
       "printed": "T_n",
       "expected": "(.columnOperator .graphClone .graphClone)"
     },
     {
       "id": "C.perron:3.2",
-      "span": "main 2249–2253; perron, math island 3, operand 2",
+      "span": "main 2250:5; perron, math island 3, operand 2",
       "printed": "T_n",
       "expected": ".nat"
     },
     {
       "id": "C.perron:4.1",
-      "span": "main 2249–2253; perron, math island 4, operand 1",
+      "span": "main 2250:29; perron, math island 4, operand 1",
       "printed": "A_n",
       "expected": "(.digraph .graphClone)"
     },
     {
       "id": "C.perron:4.2",
-      "span": "main 2249–2253; perron, math island 4, operand 2",
+      "span": "main 2250:29; perron, math island 4, operand 2",
       "printed": "A_n",
       "expected": ".nat"
     },
     {
       "id": "C.perron:5.1",
-      "span": "main 2249–2253; perron, math island 5, operand 1",
+      "span": "main 2251:14; perron, math island 5, operand 1",
       "printed": "A",
       "expected": "(.digraph .graphBase)"
     },
     {
       "id": "C.perron:6.1",
-      "span": "main 2249–2253; perron, math island 6, operand 1",
-      "printed": "T_0=T",
+      "span": "main 2251:37; perron, math island 6, operand 1",
+      "printed": "T_0 = T",
       "expected": "(.columnOperator .graphBase .graphBase)"
     },
     {
       "id": "C.perron:6.2",
-      "span": "main 2249–2253; perron, math island 6, operand 2",
-      "printed": "T_0=T",
+      "span": "main 2251:37; perron, math island 6, operand 2",
+      "printed": "T_0 = T",
       "expected": "(.columnOperator .graphBase .graphBase)"
     },
     {
       "id": "C.perron:7.1",
-      "span": "main 2249–2253; perron, math island 7, operand 1",
+      "span": "main 2251:86; perron, math island 7, operand 1",
       "printed": "T_n",
       "expected": "(.columnOperator .graphClone .graphClone)"
     },
     {
       "id": "C.perron:7.2",
-      "span": "main 2249–2253; perron, math island 7, operand 2",
+      "span": "main 2251:86; perron, math island 7, operand 2",
       "printed": "T_n",
       "expected": ".nat"
     },
     {
       "id": "C.perron:8.1",
-      "span": "main 2249–2253; perron, math island 8, operand 1",
-      "printed": "n\\in\\mathbb N",
+      "span": "main 2251:109; perron, math island 8, operand 1",
+      "printed": "n \\in \\N",
       "expected": ".nat"
     },
     {
       "id": "C.perron:9.1",
-      "span": "main 2249–2253; perron, math island 9, operand 1",
+      "span": "main 2252:5; perron, math island 9, operand 1",
       "printed": "\\lambda_n",
       "expected": ".scalar"
     },
     {
       "id": "C.perron:9.2",
-      "span": "main 2249–2253; perron, math island 9, operand 2",
+      "span": "main 2252:5; perron, math island 9, operand 2",
       "printed": "\\lambda_n",
       "expected": ".nat"
     },
     {
       "id": "C.perron:10.1",
-      "span": "main 2249–2253; perron, math island 10, operand 1",
+      "span": "main 2252:21; perron, math island 10, operand 1",
       "printed": "v_n",
       "expected": "(.eigenweight .graphClone)"
     },
     {
       "id": "C.perron:10.2",
-      "span": "main 2249–2253; perron, math island 10, operand 2",
+      "span": "main 2252:21; perron, math island 10, operand 2",
       "printed": "v_n",
       "expected": ".nat"
     },
     {
       "id": "C.perron:11.1",
-      "span": "main 2249–2253; perron, math island 11, operand 1",
+      "span": "main 2252:87; perron, math island 11, operand 1",
       "printed": "T_n",
       "expected": "(.columnOperator .graphClone .graphClone)"
     },
     {
       "id": "C.perron:11.2",
-      "span": "main 2249–2253; perron, math island 11, operand 2",
+      "span": "main 2252:87; perron, math island 11, operand 2",
       "printed": "T_n",
       "expected": ".nat"
     },
     {
       "id": "C.perron:12.1",
-      "span": "main 2249–2253; perron, math island 12, operand 1",
-      "printed": "v_n\\in\\mathbb R^{V_n}",
+      "span": "main 2253:4; perron, math island 12, operand 1",
+      "printed": "v_n \\in \\R^{V_n}",
       "expected": "(.eigenweight .graphClone)"
     },
     {
       "id": "C.perron:12.2",
-      "span": "main 2249–2253; perron, math island 12, operand 2",
-      "printed": "v_n\\in\\mathbb R^{V_n}",
+      "span": "main 2253:4; perron, math island 12, operand 2",
+      "printed": "v_n \\in \\R^{V_n}",
       "expected": ".nat"
     },
     {
       "id": "C.perron:12.3",
-      "span": "main 2249–2253; perron, math island 12, operand 3",
-      "printed": "v_n\\in\\mathbb R^{V_n}",
+      "span": "main 2253:4; perron, math island 12, operand 3",
+      "printed": "v_n \\in \\R^{V_n}",
       "expected": "(.vectorSpace .graphClone)"
     },
     {
       "id": "C.perron:12.4",
-      "span": "main 2249–2253; perron, math island 12, operand 4",
-      "printed": "v_n\\in\\mathbb R^{V_n}",
+      "span": "main 2253:4; perron, math island 12, operand 4",
+      "printed": "v_n \\in \\R^{V_n}",
       "expected": "(.vertexSet .graphClone)"
     },
     {
       "id": "C.perron:12.5",
-      "span": "main 2249–2253; perron, math island 12, operand 5",
-      "printed": "v_n\\in\\mathbb R^{V_n}",
+      "span": "main 2253:4; perron, math island 12, operand 5",
+      "printed": "v_n \\in \\R^{V_n}",
       "expected": ".nat"
     },
     {
       "id": "C.chain:1.1",
-      "span": "main 2254; chain, math island 1, operand 1",
-      "printed": "x\\in E_0",
+      "span": "main 2254:23; chain, math island 1, operand 1",
+      "printed": "x \\in E_0",
       "expected": "(.graphVertex .gate0)"
     },
     {
       "id": "C.chain:1.2",
-      "span": "main 2254; chain, math island 1, operand 2",
-      "printed": "x\\in E_0",
+      "span": "main 2254:23; chain, math island 1, operand 2",
+      "printed": "x \\in E_0",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.chain:2.1",
-      "span": "main 2254; chain, math island 2, operand 1",
+      "span": "main 2254:40; chain, math island 2, operand 1",
       "printed": "y",
       "expected": "(.graphVertex .gateK)"
     },
     {
       "id": "C.chain:3.1",
-      "span": "main 2254; chain, math island 3, operand 1",
+      "span": "main 2254:60; chain, math island 3, operand 1",
       "printed": "x",
       "expected": "(.graphVertex .gate0)"
     },
     {
       "id": "C.chain:4.1",
-      "span": "main 2254; chain, math island 4, operand 1",
+      "span": "main 2254:67; chain, math island 4, operand 1",
       "printed": "E_k",
       "expected": "(.vertexSet .gateK)"
     },
     {
       "id": "C.chain:4.2",
-      "span": "main 2254; chain, math island 4, operand 2",
+      "span": "main 2254:67; chain, math island 4, operand 2",
       "printed": "E_k",
       "expected": ".nat"
     },
     {
       "id": "C.chain:5.1",
-      "span": "main 2254; chain, math island 5, operand 1",
-      "printed": "0\\leq k\\leq n",
+      "span": "main 2254:78; chain, math island 5, operand 1",
+      "printed": "0 \\le k \\le n",
       "expected": ".nat"
     },
     {
       "id": "C.chain:5.2",
-      "span": "main 2254; chain, math island 5, operand 2",
-      "printed": "0\\leq k\\leq n",
+      "span": "main 2254:78; chain, math island 5, operand 2",
+      "printed": "0 \\le k \\le n",
       "expected": ".nat"
     },
     {
       "id": "C.chain:6.1",
-      "span": "main 2254; chain, math island 6, operand 1",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 1",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".scalar"
     },
     {
       "id": "C.chain:6.2",
-      "span": "main 2254; chain, math island 6, operand 2",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 2",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": "(.eigenweight .graphClone)"
     },
     {
       "id": "C.chain:6.3",
-      "span": "main 2254; chain, math island 6, operand 3",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 3",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".nat"
     },
     {
       "id": "C.chain:6.4",
-      "span": "main 2254; chain, math island 6, operand 4",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 4",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": "(.graphVertex .gateK)"
     },
     {
       "id": "C.chain:6.5",
-      "span": "main 2254; chain, math island 6, operand 5",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 5",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".scalar"
     },
     {
       "id": "C.chain:6.6",
-      "span": "main 2254; chain, math island 6, operand 6",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 6",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".scalar"
     },
     {
       "id": "C.chain:6.7",
-      "span": "main 2254; chain, math island 6, operand 7",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 7",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".nat"
     },
     {
       "id": "C.chain:6.8",
-      "span": "main 2254; chain, math island 6, operand 8",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 8",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".scalar"
     },
     {
       "id": "C.chain:6.9",
-      "span": "main 2254; chain, math island 6, operand 9",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 9",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".scalar"
     },
     {
       "id": "C.chain:6.10",
-      "span": "main 2254; chain, math island 6, operand 10",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 10",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": "(.eigenweight .graphClone)"
     },
     {
       "id": "C.chain:6.11",
-      "span": "main 2254; chain, math island 6, operand 11",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 11",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": ".nat"
     },
     {
       "id": "C.chain:6.12",
-      "span": "main 2254; chain, math island 6, operand 12",
-      "printed": "v_n(y)=\\lambda^k v_n(y)",
+      "span": "main 2254:101; chain, math island 6, operand 12",
+      "printed": "v_n(y) = \\lambda^k v_n(y)",
       "expected": "(.graphVertex .gateK)"
     },
     {
       "id": "C.start_layer:1.1",
-      "span": "main 2255–2256; start_layer, math island 1, operand 1",
-      "printed": "n>N",
+      "span": "main 2255:28; start_layer, math island 1, operand 1",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.start_layer:1.2",
-      "span": "main 2255–2256; start_layer, math island 1, operand 2",
-      "printed": "n>N",
+      "span": "main 2255:28; start_layer, math island 1, operand 2",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.start_layer:2.1",
-      "span": "main 2255–2256; start_layer, math island 2, operand 1",
+      "span": "main 2255:67; start_layer, math island 2, operand 1",
       "printed": "n",
       "expected": ".nat"
     },
     {
       "id": "C.start_layer:3.1",
-      "span": "main 2255–2256; start_layer, math island 3, operand 1",
+      "span": "main 2255:74; start_layer, math island 3, operand 1",
       "printed": "A_n",
       "expected": "(.digraph .graphClone)"
     },
     {
       "id": "C.start_layer:3.2",
-      "span": "main 2255–2256; start_layer, math island 3, operand 2",
+      "span": "main 2255:74; start_layer, math island 3, operand 2",
       "printed": "A_n",
       "expected": ".nat"
     },
     {
       "id": "C.start_layer:4.1",
-      "span": "main 2255–2256; start_layer, math island 4, operand 1",
+      "span": "main 2255:112; start_layer, math island 4, operand 1",
       "printed": "E_0",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.start_layer:5.1",
-      "span": "main 2255–2256; start_layer, math island 5, operand 1",
+      "span": "main 2255:137; start_layer, math island 5, operand 1",
       "printed": "E_k",
       "expected": "(.vertexSet .gateK)"
     },
     {
       "id": "C.start_layer:5.2",
-      "span": "main 2255–2256; start_layer, math island 5, operand 2",
+      "span": "main 2255:137; start_layer, math island 5, operand 2",
       "printed": "E_k",
       "expected": ".nat"
     },
     {
       "id": "C.start_layer:6.1",
-      "span": "main 2255–2256; start_layer, math island 6, operand 1",
-      "printed": "0\\leq k\\leq N",
+      "span": "main 2255:149; start_layer, math island 6, operand 1",
+      "printed": "0 \\le k \\le N",
       "expected": ".nat"
     },
     {
       "id": "C.start_layer:6.2",
-      "span": "main 2255–2256; start_layer, math island 6, operand 2",
-      "printed": "0\\leq k\\leq N",
+      "span": "main 2255:149; start_layer, math island 6, operand 2",
+      "printed": "0 \\le k \\le N",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:1.1",
-      "span": "main 2257–2262; reduced, math island 1, operand 1",
+      "span": "main 2257:5; reduced, math island 1, operand 1",
       "printed": "\\hat A_n",
       "expected": "(.digraph .gate0)"
     },
     {
       "id": "C.reduced:1.2",
-      "span": "main 2257–2262; reduced, math island 1, operand 2",
+      "span": "main 2257:5; reduced, math island 1, operand 2",
       "printed": "\\hat A_n",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:2.1",
-      "span": "main 2257–2262; reduced, math island 2, operand 1",
-      "printed": "E_0\\subset A_n",
+      "span": "main 2257:50; reduced, math island 2, operand 1",
+      "printed": "E_0 \\subset A_n",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.reduced:2.2",
-      "span": "main 2257–2262; reduced, math island 2, operand 2",
-      "printed": "E_0\\subset A_n",
+      "span": "main 2257:50; reduced, math island 2, operand 2",
+      "printed": "E_0 \\subset A_n",
       "expected": "(.digraph .graphClone)"
     },
     {
       "id": "C.reduced:2.3",
-      "span": "main 2257–2262; reduced, math island 2, operand 3",
-      "printed": "E_0\\subset A_n",
+      "span": "main 2257:50; reduced, math island 2, operand 3",
+      "printed": "E_0 \\subset A_n",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:3.1",
-      "span": "main 2257–2262; reduced, math island 3, operand 1",
+      "span": "main 2257:99; reduced, math island 3, operand 1",
       "printed": "n",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:4.1",
-      "span": "main 2257–2262; reduced, math island 4, operand 1",
-      "printed": "x\\in E_k",
+      "span": "main 2257:108; reduced, math island 4, operand 1",
+      "printed": "x \\in E_k",
       "expected": "(.graphVertex .gateK)"
     },
     {
       "id": "C.reduced:4.2",
-      "span": "main 2257–2262; reduced, math island 4, operand 2",
-      "printed": "x\\in E_k",
+      "span": "main 2257:108; reduced, math island 4, operand 2",
+      "printed": "x \\in E_k",
       "expected": "(.vertexSet .gateK)"
     },
     {
       "id": "C.reduced:4.3",
-      "span": "main 2257–2262; reduced, math island 4, operand 3",
-      "printed": "x\\in E_k",
+      "span": "main 2257:108; reduced, math island 4, operand 3",
+      "printed": "x \\in E_k",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:5.1",
-      "span": "main 2257–2262; reduced, math island 5, operand 1",
-      "printed": "y\\in E_0",
+      "span": "main 2257:123; reduced, math island 5, operand 1",
+      "printed": "y \\in E_0",
       "expected": "(.graphVertex .gate0)"
     },
     {
       "id": "C.reduced:5.2",
-      "span": "main 2257–2262; reduced, math island 5, operand 2",
-      "printed": "y\\in E_0",
+      "span": "main 2257:123; reduced, math island 5, operand 2",
+      "printed": "y \\in E_0",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.reduced:6.1",
-      "span": "main 2257–2262; reduced, math island 6, operand 1",
+      "span": "main 2257:138; reduced, math island 6, operand 1",
       "printed": "A_n",
       "expected": "(.digraph .graphClone)"
     },
     {
       "id": "C.reduced:6.2",
-      "span": "main 2257–2262; reduced, math island 6, operand 2",
+      "span": "main 2257:138; reduced, math island 6, operand 2",
       "printed": "A_n",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:7.1",
-      "span": "main 2257–2262; reduced, math island 7, operand 1",
+      "span": "main 2257:165; reduced, math island 7, operand 1",
       "printed": "x'",
       "expected": "(.graphVertex .gate0)"
     },
     {
       "id": "C.reduced:8.1",
-      "span": "main 2257–2262; reduced, math island 8, operand 1",
+      "span": "main 2257:174; reduced, math island 8, operand 1",
       "printed": "y",
       "expected": "(.graphVertex .gate0)"
     },
     {
       "id": "C.reduced:9.1",
-      "span": "main 2257–2262; reduced, math island 9, operand 1",
+      "span": "main 2257:185; reduced, math island 9, operand 1",
       "printed": "x",
       "expected": "(.graphVertex .gateK)"
     },
     {
       "id": "C.reduced:10.1",
-      "span": "main 2257–2262; reduced, math island 10, operand 1",
-      "printed": "x'\\in E_0",
+      "span": "main 2257:205; reduced, math island 10, operand 1",
+      "printed": "x' \\in E_0",
       "expected": "(.graphVertex .gate0)"
     },
     {
       "id": "C.reduced:10.2",
-      "span": "main 2257–2262; reduced, math island 10, operand 2",
-      "printed": "x'\\in E_0",
+      "span": "main 2257:205; reduced, math island 10, operand 2",
+      "printed": "x' \\in E_0",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.reduced:11.1",
-      "span": "main 2257–2262; reduced, math island 11, operand 1",
+      "span": "main 2257:246; reduced, math island 11, operand 1",
       "printed": "k",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:12.1",
-      "span": "main 2257–2262; reduced, math island 12, operand 1",
+      "span": "main 2257:254; reduced, math island 12, operand 1",
       "printed": "\\hat A_n",
       "expected": "(.digraph .gate0)"
     },
     {
       "id": "C.reduced:12.2",
-      "span": "main 2257–2262; reduced, math island 12, operand 2",
+      "span": "main 2257:254; reduced, math island 12, operand 2",
       "printed": "\\hat A_n",
       "expected": ".nat"
     },
     {
       "id": "C.reduced:13.1",
-      "span": "main 2257–2262; reduced, math island 13, operand 1",
+      "span": "main 2257:319; reduced, math island 13, operand 1",
       "printed": "E_0",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.stable:1.1",
-      "span": "main 2262–2264; stable, math island 1, operand 1",
+      "span": "main 2260:11; stable, math island 1, operand 1",
       "printed": "\\hat A_n",
       "expected": "(.digraph .gate0)"
     },
     {
       "id": "C.stable:1.2",
-      "span": "main 2262–2264; stable, math island 1, operand 2",
+      "span": "main 2260:11; stable, math island 1, operand 2",
       "printed": "\\hat A_n",
       "expected": ".nat"
     },
     {
       "id": "C.stable:2.1",
-      "span": "main 2262–2264; stable, math island 2, operand 1",
+      "span": "main 2260:40; stable, math island 2, operand 1",
       "printed": "n",
       "expected": ".nat"
     },
     {
       "id": "C.stable:3.1",
-      "span": "main 2262–2264; stable, math island 3, operand 1",
-      "printed": "n>N",
+      "span": "main 2260:49; stable, math island 3, operand 1",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.stable:3.2",
-      "span": "main 2262–2264; stable, math island 3, operand 2",
-      "printed": "n>N",
+      "span": "main 2260:49; stable, math island 3, operand 2",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.stable:4.1",
-      "span": "main 2262–2264; stable, math island 4, operand 1",
-      "printed": "E_0\\subset A_n",
+      "span": "main 2260:88; stable, math island 4, operand 1",
+      "printed": "E_0 \\subset A_n",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.stable:4.2",
-      "span": "main 2262–2264; stable, math island 4, operand 2",
-      "printed": "E_0\\subset A_n",
+      "span": "main 2260:88; stable, math island 4, operand 2",
+      "printed": "E_0 \\subset A_n",
       "expected": "(.digraph .graphClone)"
     },
     {
       "id": "C.stable:4.3",
-      "span": "main 2262–2264; stable, math island 4, operand 3",
-      "printed": "E_0\\subset A_n",
+      "span": "main 2260:88; stable, math island 4, operand 3",
+      "printed": "E_0 \\subset A_n",
       "expected": ".nat"
     },
     {
       "id": "C.stable:5.1",
-      "span": "main 2262–2264; stable, math island 5, operand 1",
-      "printed": "\\hat A=\\hat A_n",
+      "span": "main 2260:122; stable, math island 5, operand 1",
+      "printed": "\\hat A = \\hat A_n",
       "expected": "(.digraph .gate0)"
     },
     {
       "id": "C.stable:5.2",
-      "span": "main 2262–2264; stable, math island 5, operand 2",
-      "printed": "\\hat A=\\hat A_n",
+      "span": "main 2260:122; stable, math island 5, operand 2",
+      "printed": "\\hat A = \\hat A_n",
       "expected": "(.digraph .gate0)"
     },
     {
       "id": "C.stable:5.3",
-      "span": "main 2262–2264; stable, math island 5, operand 3",
-      "printed": "\\hat A=\\hat A_n",
+      "span": "main 2260:122; stable, math island 5, operand 3",
+      "printed": "\\hat A = \\hat A_n",
       "expected": ".nat"
     },
     {
       "id": "C.stable:6.1",
-      "span": "main 2262–2264; stable, math island 6, operand 1",
-      "printed": "n>N",
+      "span": "main 2260:150; stable, math island 6, operand 1",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.stable:6.2",
-      "span": "main 2262–2264; stable, math island 6, operand 2",
-      "printed": "n>N",
+      "span": "main 2260:150; stable, math island 6, operand 2",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.positive_weight:1.1",
-      "span": "main 2262–2264; positive_weight, math island 1, operand 1",
+      "span": "main 2262:5; positive_weight, math island 1, operand 1",
       "printed": "\\lambda>0",
       "expected": ".scalar"
     },
     {
       "id": "C.positive_weight:2.1",
-      "span": "main 2262–2264; positive_weight, math island 2, operand 1",
+      "span": "main 2262:25; positive_weight, math island 2, operand 1",
       "printed": "\\hat T_\\lambda",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.positive_weight:2.2",
-      "span": "main 2262–2264; positive_weight, math island 2, operand 2",
+      "span": "main 2262:25; positive_weight, math island 2, operand 2",
       "printed": "\\hat T_\\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.positive_weight:3.1",
-      "span": "main 2262–2264; positive_weight, math island 3, operand 1",
+      "span": "main 2262:71; positive_weight, math island 3, operand 1",
       "printed": "\\hat A",
       "expected": "(.digraph .gate0)"
     },
     {
       "id": "C.positive_weight:4.1",
-      "span": "main 2262–2264; positive_weight, math island 4, operand 1",
+      "span": "main 2262:101; positive_weight, math island 4, operand 1",
       "printed": "\\lambda^k",
       "expected": ".scalar"
     },
     {
       "id": "C.positive_weight:4.2",
-      "span": "main 2262–2264; positive_weight, math island 4, operand 2",
+      "span": "main 2262:101; positive_weight, math island 4, operand 2",
       "printed": "\\lambda^k",
       "expected": ".scalar"
     },
     {
       "id": "C.positive_weight:4.3",
-      "span": "main 2262–2264; positive_weight, math island 4, operand 3",
+      "span": "main 2262:101; positive_weight, math island 4, operand 3",
       "printed": "\\lambda^k",
       "expected": ".nat"
     },
     {
       "id": "C.positive_weight:5.1",
-      "span": "main 2262–2264; positive_weight, math island 5, operand 1",
+      "span": "main 2262:159; positive_weight, math island 5, operand 1",
       "printed": "k",
       "expected": ".nat"
     },
     {
       "id": "C.positive_weight:6.1",
-      "span": "main 2262–2264; positive_weight, math island 6, operand 1",
+      "span": "main 2264:1; positive_weight, math island 6, operand 1",
       "printed": "v_n|_{E_0}",
       "expected": "(.eigenweight .gate0)"
     },
     {
       "id": "C.positive_weight:6.2",
-      "span": "main 2262–2264; positive_weight, math island 6, operand 2",
+      "span": "main 2264:1; positive_weight, math island 6, operand 2",
       "printed": "v_n|_{E_0}",
       "expected": "(.eigenweight .graphClone)"
     },
     {
       "id": "C.positive_weight:6.3",
-      "span": "main 2262–2264; positive_weight, math island 6, operand 3",
+      "span": "main 2264:1; positive_weight, math island 6, operand 3",
       "printed": "v_n|_{E_0}",
       "expected": ".nat"
     },
     {
       "id": "C.positive_weight:6.4",
-      "span": "main 2262–2264; positive_weight, math island 6, operand 4",
+      "span": "main 2264:1; positive_weight, math island 6, operand 4",
       "printed": "v_n|_{E_0}",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.positive_weight:7.1",
-      "span": "main 2262–2264; positive_weight, math island 7, operand 1",
+      "span": "main 2264:35; positive_weight, math island 7, operand 1",
       "printed": "\\hat T_{\\lambda_n}",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.positive_weight:7.2",
-      "span": "main 2262–2264; positive_weight, math island 7, operand 2",
+      "span": "main 2264:35; positive_weight, math island 7, operand 2",
       "printed": "\\hat T_{\\lambda_n}",
       "expected": ".scalar"
     },
     {
       "id": "C.positive_weight:7.3",
-      "span": "main 2262–2264; positive_weight, math island 7, operand 3",
+      "span": "main 2264:35; positive_weight, math island 7, operand 3",
       "printed": "\\hat T_{\\lambda_n}",
       "expected": ".nat"
     },
     {
       "id": "C.positive_weight:8.1",
-      "span": "main 2262–2264; positive_weight, math island 8, operand 1",
+      "span": "main 2264:72; positive_weight, math island 8, operand 1",
       "printed": "\\lambda_n^n",
       "expected": ".scalar"
     },
     {
       "id": "C.positive_weight:8.2",
-      "span": "main 2262–2264; positive_weight, math island 8, operand 2",
+      "span": "main 2264:72; positive_weight, math island 8, operand 2",
       "printed": "\\lambda_n^n",
       "expected": ".scalar"
     },
     {
       "id": "C.positive_weight:8.3",
-      "span": "main 2262–2264; positive_weight, math island 8, operand 3",
+      "span": "main 2264:72; positive_weight, math island 8, operand 3",
       "printed": "\\lambda_n^n",
       "expected": ".nat"
     },
     {
       "id": "C.positive_weight:8.4",
-      "span": "main 2262–2264; positive_weight, math island 8, operand 4",
+      "span": "main 2264:72; positive_weight, math island 8, operand 4",
       "printed": "\\lambda_n^n",
       "expected": ".nat"
     },
     {
       "id": "C.reduced_perron:1.1",
-      "span": "main 2265–2268; reduced_perron, math island 1, operand 1",
-      "printed": "\\lambda>0",
+      "span": "main 2266:5; reduced_perron, math island 1, operand 1",
+      "printed": "\\lambda >0",
       "expected": ".scalar"
     },
     {
       "id": "C.reduced_perron:2.1",
-      "span": "main 2265–2268; reduced_perron, math island 2, operand 1",
+      "span": "main 2266:30; reduced_perron, math island 2, operand 1",
       "printed": "\\hat T_\\lambda",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.reduced_perron:2.2",
-      "span": "main 2265–2268; reduced_perron, math island 2, operand 2",
+      "span": "main 2266:30; reduced_perron, math island 2, operand 2",
       "printed": "\\hat T_\\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.reduced_perron:3.1",
-      "span": "main 2265–2268; reduced_perron, math island 3, operand 1",
+      "span": "main 2267:13; reduced_perron, math island 3, operand 1",
       "printed": "h(\\lambda)",
       "expected": ".scalar"
     },
     {
       "id": "C.reduced_perron:3.2",
-      "span": "main 2265–2268; reduced_perron, math island 3, operand 2",
+      "span": "main 2267:13; reduced_perron, math island 3, operand 2",
       "printed": "h(\\lambda)",
       "expected": ".realFunction"
     },
     {
       "id": "C.reduced_perron:3.3",
-      "span": "main 2265–2268; reduced_perron, math island 3, operand 3",
+      "span": "main 2267:13; reduced_perron, math island 3, operand 3",
       "printed": "h(\\lambda)",
       "expected": ".scalar"
     },
     {
       "id": "C.reduced_perron:4.1",
-      "span": "main 2265–2268; reduced_perron, math island 4, operand 1",
+      "span": "main 2267:55; reduced_perron, math island 4, operand 1",
       "printed": "\\hat T_\\lambda",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.reduced_perron:4.2",
-      "span": "main 2265–2268; reduced_perron, math island 4, operand 2",
+      "span": "main 2267:55; reduced_perron, math island 4, operand 2",
       "printed": "\\hat T_\\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.reduced_perron:5.1",
-      "span": "main 2265–2268; reduced_perron, math island 5, operand 1",
+      "span": "main 2267:77; reduced_perron, math island 5, operand 1",
       "printed": "\\hat v_\\lambda",
       "expected": ".eigenweightFamily"
     },
     {
       "id": "C.reduced_perron:5.2",
-      "span": "main 2265–2268; reduced_perron, math island 5, operand 2",
+      "span": "main 2267:77; reduced_perron, math island 5, operand 2",
       "printed": "\\hat v_\\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:1.1",
-      "span": "main 2270–2277; statement, math island 1, operand 1",
+      "span": "main 2271:5; statement, math island 1, operand 1",
       "printed": "n",
       "expected": ".nat"
     },
     {
       "id": "C.statement:2.1",
-      "span": "main 2270–2277; statement, math island 2, operand 1",
+      "span": "main 2272:1; statement, math island 2, operand 1",
       "printed": "\\lambda_n",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:2.2",
-      "span": "main 2270–2277; statement, math island 2, operand 2",
+      "span": "main 2272:1; statement, math island 2, operand 2",
       "printed": "\\lambda_n",
       "expected": ".nat"
     },
     {
       "id": "C.statement:3.1",
-      "span": "main 2270–2277; statement, math island 3, operand 1",
-      "printed": "\\lambda\\in\\mathbb R_+",
+      "span": "main 2272:40; statement, math island 3, operand 1",
+      "printed": "\\lambda \\in \\R^+",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:4.1",
-      "span": "main 2270–2277; statement, math island 4, operand 1",
-      "printed": "h(\\lambda)=\\lambda^n",
+      "span": "main 2273:1; statement, math island 4, operand 1",
+      "printed": "h(\\lambda) = \\lambda^n,",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:4.2",
-      "span": "main 2270–2277; statement, math island 4, operand 2",
-      "printed": "h(\\lambda)=\\lambda^n",
+      "span": "main 2273:1; statement, math island 4, operand 2",
+      "printed": "h(\\lambda) = \\lambda^n,",
       "expected": ".realFunction"
     },
     {
       "id": "C.statement:4.3",
-      "span": "main 2270–2277; statement, math island 4, operand 3",
-      "printed": "h(\\lambda)=\\lambda^n",
+      "span": "main 2273:1; statement, math island 4, operand 3",
+      "printed": "h(\\lambda) = \\lambda^n,",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:4.4",
-      "span": "main 2270–2277; statement, math island 4, operand 4",
-      "printed": "h(\\lambda)=\\lambda^n",
+      "span": "main 2273:1; statement, math island 4, operand 4",
+      "printed": "h(\\lambda) = \\lambda^n,",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:4.5",
-      "span": "main 2270–2277; statement, math island 4, operand 5",
-      "printed": "h(\\lambda)=\\lambda^n",
+      "span": "main 2273:1; statement, math island 4, operand 5",
+      "printed": "h(\\lambda) = \\lambda^n,",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:4.6",
-      "span": "main 2270–2277; statement, math island 4, operand 6",
-      "printed": "h(\\lambda)=\\lambda^n",
+      "span": "main 2273:1; statement, math island 4, operand 6",
+      "printed": "h(\\lambda) = \\lambda^n,",
       "expected": ".nat"
     },
     {
       "id": "C.statement:5.1",
-      "span": "main 2270–2277; statement, math island 5, operand 1",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 1",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": "(.eigenweight .gate0)"
     },
     {
       "id": "C.statement:5.2",
-      "span": "main 2270–2277; statement, math island 5, operand 2",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 2",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": "(.eigenweight .graphClone)"
     },
     {
       "id": "C.statement:5.3",
-      "span": "main 2270–2277; statement, math island 5, operand 3",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 3",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": ".nat"
     },
     {
       "id": "C.statement:5.4",
-      "span": "main 2270–2277; statement, math island 5, operand 4",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 4",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.statement:5.5",
-      "span": "main 2270–2277; statement, math island 5, operand 5",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 5",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": "(.eigenweight .gate0)"
     },
     {
       "id": "C.statement:5.6",
-      "span": "main 2270–2277; statement, math island 5, operand 6",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 6",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": ".eigenweightFamily"
     },
     {
       "id": "C.statement:5.7",
-      "span": "main 2270–2277; statement, math island 5, operand 7",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 7",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:5.8",
-      "span": "main 2270–2277; statement, math island 5, operand 8",
-      "printed": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+      "span": "main 2276:5; statement, math island 5, operand 8",
+      "printed": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
       "expected": ".nat"
     },
     {
       "id": "C.statement:6.1",
-      "span": "main 2270–2277; statement, math island 6, operand 1",
-      "printed": "\\lambda_n\\to1",
+      "span": "main 2277:11; statement, math island 6, operand 1",
+      "printed": "\\lambda_n \\to 1",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:6.2",
-      "span": "main 2270–2277; statement, math island 6, operand 2",
-      "printed": "\\lambda_n\\to1",
+      "span": "main 2277:11; statement, math island 6, operand 2",
+      "printed": "\\lambda_n \\to 1",
       "expected": ".nat"
     },
     {
       "id": "C.statement:7.1",
-      "span": "main 2270–2277; statement, math island 7, operand 1",
-      "printed": "\\lambda_n^n\\to h(1)",
+      "span": "main 2277:33; statement, math island 7, operand 1",
+      "printed": "\\lambda_n^n \\to h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:7.2",
-      "span": "main 2270–2277; statement, math island 7, operand 2",
-      "printed": "\\lambda_n^n\\to h(1)",
+      "span": "main 2277:33; statement, math island 7, operand 2",
+      "printed": "\\lambda_n^n \\to h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:7.3",
-      "span": "main 2270–2277; statement, math island 7, operand 3",
-      "printed": "\\lambda_n^n\\to h(1)",
+      "span": "main 2277:33; statement, math island 7, operand 3",
+      "printed": "\\lambda_n^n \\to h(1)",
       "expected": ".nat"
     },
     {
       "id": "C.statement:7.4",
-      "span": "main 2270–2277; statement, math island 7, operand 4",
-      "printed": "\\lambda_n^n\\to h(1)",
+      "span": "main 2277:33; statement, math island 7, operand 4",
+      "printed": "\\lambda_n^n \\to h(1)",
       "expected": ".nat"
     },
     {
       "id": "C.statement:7.5",
-      "span": "main 2270–2277; statement, math island 7, operand 5",
-      "printed": "\\lambda_n^n\\to h(1)",
+      "span": "main 2277:33; statement, math island 7, operand 5",
+      "printed": "\\lambda_n^n \\to h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.statement:7.6",
-      "span": "main 2270–2277; statement, math island 7, operand 6",
-      "printed": "\\lambda_n^n\\to h(1)",
+      "span": "main 2277:33; statement, math island 7, operand 6",
+      "printed": "\\lambda_n^n \\to h(1)",
       "expected": ".realFunction"
     },
     {
       "id": "C.statement:8.1",
-      "span": "main 2270–2277; statement, math island 8, operand 1",
-      "printed": "n\\to\\infty",
+      "span": "main 2277:59; statement, math island 8, operand 1",
+      "printed": "n\\to \\infty",
       "expected": ".nat"
     },
     {
       "id": "C.statement:9.1",
-      "span": "main 2270–2277; statement, math island 9, operand 1",
-      "printed": "v_n|_{E_0}\\to\\hat v_1",
+      "span": "main 2277:83; statement, math island 9, operand 1",
+      "printed": "v_n|_{E_0} \\to \\hat v_1",
       "expected": "(.eigenweight .gate0)"
     },
     {
       "id": "C.statement:9.2",
-      "span": "main 2270–2277; statement, math island 9, operand 2",
-      "printed": "v_n|_{E_0}\\to\\hat v_1",
+      "span": "main 2277:83; statement, math island 9, operand 2",
+      "printed": "v_n|_{E_0} \\to \\hat v_1",
       "expected": "(.eigenweight .graphClone)"
     },
     {
       "id": "C.statement:9.3",
-      "span": "main 2270–2277; statement, math island 9, operand 3",
-      "printed": "v_n|_{E_0}\\to\\hat v_1",
+      "span": "main 2277:83; statement, math island 9, operand 3",
+      "printed": "v_n|_{E_0} \\to \\hat v_1",
       "expected": ".nat"
     },
     {
       "id": "C.statement:9.4",
-      "span": "main 2270–2277; statement, math island 9, operand 4",
-      "printed": "v_n|_{E_0}\\to\\hat v_1",
+      "span": "main 2277:83; statement, math island 9, operand 4",
+      "printed": "v_n|_{E_0} \\to \\hat v_1",
       "expected": "(.vertexSet .gate0)"
     },
     {
       "id": "C.statement:9.5",
-      "span": "main 2270–2277; statement, math island 9, operand 5",
-      "printed": "v_n|_{E_0}\\to\\hat v_1",
+      "span": "main 2277:83; statement, math island 9, operand 5",
+      "printed": "v_n|_{E_0} \\to \\hat v_1",
       "expected": "(.eigenweight .gate0)"
     },
     {
       "id": "C.statement:9.6",
-      "span": "main 2270–2277; statement, math island 9, operand 6",
-      "printed": "v_n|_{E_0}\\to\\hat v_1",
+      "span": "main 2277:83; statement, math island 9, operand 6",
+      "printed": "v_n|_{E_0} \\to \\hat v_1",
       "expected": ".eigenweightFamily"
     },
     {
       "id": "C.bounds:1.1",
-      "span": "main 2278–2293; bounds, math island 1, operand 1",
-      "printed": "\\hat T_\\lambda\\leq\\lambda^N\\hat T_1",
+      "span": "main 2282:1; bounds, math island 1, operand 1",
+      "printed": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.bounds:1.2",
-      "span": "main 2278–2293; bounds, math island 1, operand 2",
-      "printed": "\\hat T_\\lambda\\leq\\lambda^N\\hat T_1",
+      "span": "main 2282:1; bounds, math island 1, operand 2",
+      "printed": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:1.3",
-      "span": "main 2278–2293; bounds, math island 1, operand 3",
-      "printed": "\\hat T_\\lambda\\leq\\lambda^N\\hat T_1",
+      "span": "main 2282:1; bounds, math island 1, operand 3",
+      "printed": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:1.4",
-      "span": "main 2278–2293; bounds, math island 1, operand 4",
-      "printed": "\\hat T_\\lambda\\leq\\lambda^N\\hat T_1",
+      "span": "main 2282:1; bounds, math island 1, operand 4",
+      "printed": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:1.5",
-      "span": "main 2278–2293; bounds, math island 1, operand 5",
-      "printed": "\\hat T_\\lambda\\leq\\lambda^N\\hat T_1",
+      "span": "main 2282:1; bounds, math island 1, operand 5",
+      "printed": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
       "expected": ".nat"
     },
     {
       "id": "C.bounds:1.6",
-      "span": "main 2278–2293; bounds, math island 1, operand 6",
-      "printed": "\\hat T_\\lambda\\leq\\lambda^N\\hat T_1",
+      "span": "main 2282:1; bounds, math island 1, operand 6",
+      "printed": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.bounds:2.1",
-      "span": "main 2278–2293; bounds, math island 2, operand 1",
-      "printed": "\\lambda\\geq1",
+      "span": "main 2282:1; bounds, math island 1, operand 7",
+      "printed": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:3.1",
-      "span": "main 2278–2293; bounds, math island 3, operand 1",
-      "printed": "\\hat T_\\lambda\\geq\\lambda^N\\hat T_1",
+      "span": "main 2286:1; bounds, math island 2, operand 1",
+      "printed": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.bounds:3.2",
-      "span": "main 2278–2293; bounds, math island 3, operand 2",
-      "printed": "\\hat T_\\lambda\\geq\\lambda^N\\hat T_1",
+      "span": "main 2286:1; bounds, math island 2, operand 2",
+      "printed": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:3.3",
-      "span": "main 2278–2293; bounds, math island 3, operand 3",
-      "printed": "\\hat T_\\lambda\\geq\\lambda^N\\hat T_1",
+      "span": "main 2286:1; bounds, math island 2, operand 3",
+      "printed": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:3.4",
-      "span": "main 2278–2293; bounds, math island 3, operand 4",
-      "printed": "\\hat T_\\lambda\\geq\\lambda^N\\hat T_1",
+      "span": "main 2286:1; bounds, math island 2, operand 4",
+      "printed": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:3.5",
-      "span": "main 2278–2293; bounds, math island 3, operand 5",
-      "printed": "\\hat T_\\lambda\\geq\\lambda^N\\hat T_1",
+      "span": "main 2286:1; bounds, math island 2, operand 5",
+      "printed": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
       "expected": ".nat"
     },
     {
       "id": "C.bounds:3.6",
-      "span": "main 2278–2293; bounds, math island 3, operand 6",
-      "printed": "\\hat T_\\lambda\\geq\\lambda^N\\hat T_1",
+      "span": "main 2286:1; bounds, math island 2, operand 6",
+      "printed": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.bounds:4.1",
-      "span": "main 2278–2293; bounds, math island 4, operand 1",
-      "printed": "\\lambda\\leq1",
+      "span": "main 2286:1; bounds, math island 2, operand 7",
+      "printed": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:5.1",
-      "span": "main 2278–2293; bounds, math island 5, operand 1",
-      "printed": "h(1)>1",
+      "span": "main 2290:1; bounds, math island 3, operand 1",
+      "printed": "h(1) > 1",
       "expected": ".scalar"
     },
     {
       "id": "C.bounds:5.2",
-      "span": "main 2278–2293; bounds, math island 5, operand 2",
-      "printed": "h(1)>1",
+      "span": "main 2290:1; bounds, math island 3, operand 2",
+      "printed": "h(1) > 1",
       "expected": ".realFunction"
     },
     {
       "id": "C.bounds:6.1",
-      "span": "main 2278–2293; bounds, math island 6, operand 1",
+      "span": "main 2293:9; bounds, math island 4, operand 1",
       "printed": "\\hat T_1",
       "expected": "(.columnOperator .gate0 .gate0)"
     },
     {
       "id": "C.exclusion:1.1",
-      "span": "main 2294–2297; exclusion, math island 1, operand 1",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 1",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:1.2",
-      "span": "main 2294–2297; exclusion, math island 1, operand 2",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 2",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".realFunction"
     },
     {
       "id": "C.exclusion:1.3",
-      "span": "main 2294–2297; exclusion, math island 1, operand 3",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 3",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:1.4",
-      "span": "main 2294–2297; exclusion, math island 1, operand 4",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 4",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:1.5",
-      "span": "main 2294–2297; exclusion, math island 1, operand 5",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 5",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:1.6",
-      "span": "main 2294–2297; exclusion, math island 1, operand 6",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 6",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".nat"
     },
     {
       "id": "C.exclusion:1.7",
-      "span": "main 2294–2297; exclusion, math island 1, operand 7",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 7",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:1.8",
-      "span": "main 2294–2297; exclusion, math island 1, operand 8",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 8",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:1.9",
-      "span": "main 2294–2297; exclusion, math island 1, operand 9",
-      "printed": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+      "span": "main 2295:1; exclusion, math island 1, operand 9",
+      "printed": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
       "expected": ".nat"
     },
     {
       "id": "C.exclusion:2.1",
-      "span": "main 2294–2297; exclusion, math island 2, operand 1",
-      "printed": "\\lambda\\in(0,1]",
+      "span": "main 2295:45; exclusion, math island 2, operand 1",
+      "printed": "\\lambda \\in (0, 1]",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:3.1",
-      "span": "main 2294–2297; exclusion, math island 3, operand 1",
-      "printed": "n>N",
+      "span": "main 2295:70; exclusion, math island 3, operand 1",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.exclusion:3.2",
-      "span": "main 2294–2297; exclusion, math island 3, operand 2",
-      "printed": "n>N",
+      "span": "main 2295:70; exclusion, math island 3, operand 2",
+      "printed": "n > N",
       "expected": ".nat"
     },
     {
       "id": "C.exclusion:4.1",
-      "span": "main 2294–2297; exclusion, math island 4, operand 1",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 1",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.2",
-      "span": "main 2294–2297; exclusion, math island 4, operand 2",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 2",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".realFunction"
     },
     {
       "id": "C.exclusion:4.3",
-      "span": "main 2294–2297; exclusion, math island 4, operand 3",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 3",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.4",
-      "span": "main 2294–2297; exclusion, math island 4, operand 4",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 4",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.5",
-      "span": "main 2294–2297; exclusion, math island 4, operand 5",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 5",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.6",
-      "span": "main 2294–2297; exclusion, math island 4, operand 6",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 6",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".realFunction"
     },
     {
       "id": "C.exclusion:4.7",
-      "span": "main 2294–2297; exclusion, math island 4, operand 7",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 7",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.8",
-      "span": "main 2294–2297; exclusion, math island 4, operand 8",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 8",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.9",
-      "span": "main 2294–2297; exclusion, math island 4, operand 9",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 9",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".nat"
     },
     {
       "id": "C.exclusion:4.10",
-      "span": "main 2294–2297; exclusion, math island 4, operand 10",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 10",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.11",
-      "span": "main 2294–2297; exclusion, math island 4, operand 11",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 11",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:4.12",
-      "span": "main 2294–2297; exclusion, math island 4, operand 12",
-      "printed": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+      "span": "main 2297:1; exclusion, math island 4, operand 12",
+      "printed": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
       "expected": ".nat"
     },
     {
       "id": "C.exclusion:5.1",
-      "span": "main 2294–2297; exclusion, math island 5, operand 1",
-      "printed": "\\lambda\\in[2,\\infty)",
+      "span": "main 2297:50; exclusion, math island 5, operand 1",
+      "printed": "\\lambda \\in [2, \\infty)",
       "expected": ".scalar"
     },
     {
       "id": "C.exclusion:6.1",
-      "span": "main 2294–2297; exclusion, math island 6, operand 1",
+      "span": "main 2297:80; exclusion, math island 6, operand 1",
       "printed": "n",
       "expected": ".nat"
     },
     {
       "id": "C.unique:1.1",
-      "span": "main 2298–2303; unique, math island 1, operand 1",
+      "span": "main 2299:6; unique, math island 1, operand 1",
       "printed": "n",
       "expected": ".nat"
     },
     {
       "id": "C.unique:2.1",
-      "span": "main 2298–2303; unique, math island 2, operand 1",
+      "span": "main 2300:1; unique, math island 2, operand 1",
       "printed": "\\frac{d}{d\\lambda}\\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.unique:2.2",
-      "span": "main 2298–2303; unique, math island 2, operand 2",
+      "span": "main 2300:1; unique, math island 2, operand 2",
       "printed": "\\frac{d}{d\\lambda}\\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.unique:2.3",
-      "span": "main 2298–2303; unique, math island 2, operand 3",
+      "span": "main 2300:1; unique, math island 2, operand 3",
       "printed": "\\frac{d}{d\\lambda}\\lambda^n",
       "expected": ".scalar"
     },
     {
       "id": "C.unique:2.4",
-      "span": "main 2298–2303; unique, math island 2, operand 4",
+      "span": "main 2300:1; unique, math island 2, operand 4",
       "printed": "\\frac{d}{d\\lambda}\\lambda^n",
       "expected": ".nat"
     },
     {
       "id": "C.unique:3.1",
-      "span": "main 2298–2303; unique, math island 3, operand 1",
-      "printed": "[1,2]",
+      "span": "main 2300:68; unique, math island 3, operand 1",
+      "printed": "[1, 2]",
       "expected": ".scalar"
     },
     {
       "id": "C.unique:4.1",
-      "span": "main 2298–2303; unique, math island 4, operand 1",
+      "span": "main 2300:84; unique, math island 4, operand 1",
       "printed": "h'(\\lambda)",
       "expected": ".scalar"
     },
     {
       "id": "C.unique:4.2",
-      "span": "main 2298–2303; unique, math island 4, operand 2",
+      "span": "main 2300:84; unique, math island 4, operand 2",
       "printed": "h'(\\lambda)",
       "expected": ".realFunction"
     },
     {
       "id": "C.unique:4.3",
-      "span": "main 2298–2303; unique, math island 4, operand 3",
+      "span": "main 2300:84; unique, math island 4, operand 3",
       "printed": "h'(\\lambda)",
       "expected": ".scalar"
     },
     {
       "id": "C.unique:5.1",
-      "span": "main 2298–2303; unique, math island 5, operand 1",
-      "printed": "\\mathbb R_+",
+      "span": "main 2301:71; unique, math island 5, operand 1",
+      "printed": "\\R^+",
       "expected": ".scalar"
     },
     {
       "id": "C.unique:6.1",
-      "span": "main 2298–2303; unique, math island 6, operand 1",
-      "printed": "(1,2)",
+      "span": "main 2301:99; unique, math island 6, operand 1",
+      "printed": "(1, 2)",
       "expected": ".scalar"
     },
     {
       "id": "C.log:1.1",
-      "span": "main 2305–2307; log, math island 1, operand 1",
-      "printed": "\\alpha=1/n",
+      "span": "main 2304:9; log, math island 1, operand 1",
+      "printed": "\\alpha = 1/n",
       "expected": ".scalar"
     },
     {
       "id": "C.log:1.2",
-      "span": "main 2305–2307; log, math island 1, operand 2",
-      "printed": "\\alpha=1/n",
+      "span": "main 2304:9; log, math island 1, operand 2",
+      "printed": "\\alpha = 1/n",
       "expected": ".nat"
     },
     {
       "id": "C.log:2.1",
-      "span": "main 2305–2307; log, math island 2, operand 1",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 1",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".scalar"
     },
     {
       "id": "C.log:2.2",
-      "span": "main 2305–2307; log, math island 2, operand 2",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 2",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".scalar"
     },
     {
       "id": "C.log:2.3",
-      "span": "main 2305–2307; log, math island 2, operand 3",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 3",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".scalar"
     },
     {
       "id": "C.log:2.4",
-      "span": "main 2305–2307; log, math island 2, operand 4",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 4",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".scalar"
     },
     {
       "id": "C.log:2.5",
-      "span": "main 2305–2307; log, math island 2, operand 5",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 5",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".realFunction"
     },
     {
       "id": "C.log:2.6",
-      "span": "main 2305–2307; log, math island 2, operand 6",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 6",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".scalar"
     },
     {
       "id": "C.log:2.7",
-      "span": "main 2305–2307; log, math island 2, operand 7",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 7",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".scalar"
     },
     {
       "id": "C.log:2.8",
-      "span": "main 2305–2307; log, math island 2, operand 8",
-      "printed": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+      "span": "main 2306:1; log, math island 2, operand 8",
+      "printed": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:1.1",
-      "span": "main 2309–2313; ift, math island 1, operand 1",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 1",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".realPairFunction"
     },
     {
       "id": "C.ift:1.2",
-      "span": "main 2309–2313; ift, math island 1, operand 2",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 2",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:1.3",
-      "span": "main 2309–2313; ift, math island 1, operand 3",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 3",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:1.4",
-      "span": "main 2309–2313; ift, math island 1, operand 4",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 4",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:1.5",
-      "span": "main 2309–2313; ift, math island 1, operand 5",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 5",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:1.6",
-      "span": "main 2309–2313; ift, math island 1, operand 6",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 6",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".realFunction"
     },
     {
       "id": "C.ift:1.7",
-      "span": "main 2309–2313; ift, math island 1, operand 7",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 7",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:1.8",
-      "span": "main 2309–2313; ift, math island 1, operand 8",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 8",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:1.9",
-      "span": "main 2309–2313; ift, math island 1, operand 9",
-      "printed": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+      "span": "main 2309:9; ift, math island 1, operand 9",
+      "printed": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:2.1",
-      "span": "main 2309–2313; ift, math island 2, operand 1",
-      "printed": "g(0,1)=0",
+      "span": "main 2309:82; ift, math island 2, operand 1",
+      "printed": "g(0, 1) = 0",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:2.2",
-      "span": "main 2309–2313; ift, math island 2, operand 2",
-      "printed": "g(0,1)=0",
+      "span": "main 2309:82; ift, math island 2, operand 2",
+      "printed": "g(0, 1) = 0",
       "expected": ".realPairFunction"
     },
     {
       "id": "C.ift:3.1",
-      "span": "main 2309–2313; ift, math island 3, operand 1",
-      "printed": "\\partial_\\alpha g(0,1)=\\log h(1)",
+      "span": "main 2309:101; ift, math island 3, operand 1",
+      "printed": "\\dd_\\alpha g(0, 1) = \\log h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:3.2",
-      "span": "main 2309–2313; ift, math island 3, operand 2",
-      "printed": "\\partial_\\alpha g(0,1)=\\log h(1)",
+      "span": "main 2309:101; ift, math island 3, operand 2",
+      "printed": "\\dd_\\alpha g(0, 1) = \\log h(1)",
       "expected": ".realPairFunction"
     },
     {
       "id": "C.ift:3.3",
-      "span": "main 2309–2313; ift, math island 3, operand 3",
-      "printed": "\\partial_\\alpha g(0,1)=\\log h(1)",
+      "span": "main 2309:101; ift, math island 3, operand 3",
+      "printed": "\\dd_\\alpha g(0, 1) = \\log h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:3.4",
-      "span": "main 2309–2313; ift, math island 3, operand 4",
-      "printed": "\\partial_\\alpha g(0,1)=\\log h(1)",
+      "span": "main 2309:101; ift, math island 3, operand 4",
+      "printed": "\\dd_\\alpha g(0, 1) = \\log h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:3.5",
-      "span": "main 2309–2313; ift, math island 3, operand 5",
-      "printed": "\\partial_\\alpha g(0,1)=\\log h(1)",
+      "span": "main 2309:101; ift, math island 3, operand 5",
+      "printed": "\\dd_\\alpha g(0, 1) = \\log h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:3.6",
-      "span": "main 2309–2313; ift, math island 3, operand 6",
-      "printed": "\\partial_\\alpha g(0,1)=\\log h(1)",
+      "span": "main 2309:101; ift, math island 3, operand 6",
+      "printed": "\\dd_\\alpha g(0, 1) = \\log h(1)",
       "expected": ".realFunction"
     },
     {
       "id": "C.ift:4.1",
-      "span": "main 2309–2313; ift, math island 4, operand 1",
-      "printed": "\\partial_\\lambda g(0,1)=-1",
+      "span": "main 2309:138; ift, math island 4, operand 1",
+      "printed": "\\dd_\\lambda g(0, 1) = -1",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:4.2",
-      "span": "main 2309–2313; ift, math island 4, operand 2",
-      "printed": "\\partial_\\lambda g(0,1)=-1",
+      "span": "main 2309:138; ift, math island 4, operand 2",
+      "printed": "\\dd_\\lambda g(0, 1) = -1",
       "expected": ".realPairFunction"
     },
     {
       "id": "C.ift:4.3",
-      "span": "main 2309–2313; ift, math island 4, operand 3",
-      "printed": "\\partial_\\lambda g(0,1)=-1",
+      "span": "main 2309:138; ift, math island 4, operand 3",
+      "printed": "\\dd_\\lambda g(0, 1) = -1",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:5.1",
-      "span": "main 2309–2313; ift, math island 5, operand 1",
-      "printed": "\\lambda\\equiv\\lambda(\\alpha)",
+      "span": "main 2312:37; ift, math island 5, operand 1",
+      "printed": "\\lambda \\equiv\\lambda(\\alpha)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:5.2",
-      "span": "main 2309–2313; ift, math island 5, operand 2",
-      "printed": "\\lambda\\equiv\\lambda(\\alpha)",
+      "span": "main 2312:37; ift, math island 5, operand 2",
+      "printed": "\\lambda \\equiv\\lambda(\\alpha)",
       "expected": ".realFunction"
     },
     {
       "id": "C.ift:5.3",
-      "span": "main 2309–2313; ift, math island 5, operand 3",
-      "printed": "\\lambda\\equiv\\lambda(\\alpha)",
+      "span": "main 2312:37; ift, math island 5, operand 3",
+      "printed": "\\lambda \\equiv\\lambda(\\alpha)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:6.1",
-      "span": "main 2309–2313; ift, math island 6, operand 1",
+      "span": "main 2312:77; ift, math island 6, operand 1",
       "printed": "\\alpha",
       "expected": ".scalar"
     },
     {
-      "id": "C.ift:7.1",
-      "span": "main 2309–2313; ift, math island 7, operand 1",
-      "printed": "0",
-      "expected": ".scalar"
-    },
-    {
       "id": "C.ift:8.1",
-      "span": "main 2309–2313; ift, math island 8, operand 1",
-      "printed": "\\lambda(0)=1",
+      "span": "main 2313:6; ift, math island 7, operand 1",
+      "printed": "\\lambda(0) = 1",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:8.2",
-      "span": "main 2309–2313; ift, math island 8, operand 2",
-      "printed": "\\lambda(0)=1",
+      "span": "main 2313:6; ift, math island 7, operand 2",
+      "printed": "\\lambda(0) = 1",
       "expected": ".realFunction"
     },
     {
       "id": "C.ift:9.1",
-      "span": "main 2309–2313; ift, math island 9, operand 1",
-      "printed": "\\lambda'(0)=\\log h(1)",
+      "span": "main 2313:27; ift, math island 8, operand 1",
+      "printed": "\\lambda'(0) = \\log h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:9.2",
-      "span": "main 2309–2313; ift, math island 9, operand 2",
-      "printed": "\\lambda'(0)=\\log h(1)",
+      "span": "main 2313:27; ift, math island 8, operand 2",
+      "printed": "\\lambda'(0) = \\log h(1)",
       "expected": ".realFunction"
     },
     {
       "id": "C.ift:9.3",
-      "span": "main 2309–2313; ift, math island 9, operand 3",
-      "printed": "\\lambda'(0)=\\log h(1)",
+      "span": "main 2313:27; ift, math island 8, operand 3",
+      "printed": "\\lambda'(0) = \\log h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:9.4",
-      "span": "main 2309–2313; ift, math island 9, operand 4",
-      "printed": "\\lambda'(0)=\\log h(1)",
+      "span": "main 2313:27; ift, math island 8, operand 4",
+      "printed": "\\lambda'(0) = \\log h(1)",
       "expected": ".scalar"
     },
     {
       "id": "C.ift:9.5",
-      "span": "main 2309–2313; ift, math island 9, operand 5",
-      "printed": "\\lambda'(0)=\\log h(1)",
+      "span": "main 2313:27; ift, math island 8, operand 5",
+      "printed": "\\lambda'(0) = \\log h(1)",
       "expected": ".realFunction"
     },
     {
       "id": "C.conclusion:1.1",
-      "span": "main 2314–2318; conclusion, math island 1, operand 1",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 1",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".scalar"
     },
     {
       "id": "C.conclusion:1.2",
-      "span": "main 2314–2318; conclusion, math island 1, operand 2",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 2",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".scalar"
     },
     {
       "id": "C.conclusion:1.3",
-      "span": "main 2314–2318; conclusion, math island 1, operand 3",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 3",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".nat"
     },
     {
       "id": "C.conclusion:1.4",
-      "span": "main 2314–2318; conclusion, math island 1, operand 4",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 4",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".scalar"
     },
     {
       "id": "C.conclusion:1.5",
-      "span": "main 2314–2318; conclusion, math island 1, operand 5",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 5",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".scalar"
     },
     {
       "id": "C.conclusion:1.6",
-      "span": "main 2314–2318; conclusion, math island 1, operand 6",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 6",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".scalar"
     },
     {
       "id": "C.conclusion:1.7",
-      "span": "main 2314–2318; conclusion, math island 1, operand 7",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 7",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".realFunction"
     },
     {
       "id": "C.conclusion:1.8",
-      "span": "main 2314–2318; conclusion, math island 1, operand 8",
-      "printed": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+      "span": "main 2315:1; conclusion, math island 1, operand 8",
+      "printed": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
       "expected": ".nat"
     },
     {
@@ -10205,10 +10199,6 @@
       "actual": "alpha"
     },
     {
-      "id": "C.ift:7.1",
-      "actual": "alpha"
-    },
-    {
       "id": "C.ift:8.1",
       "actual": "lambdaBranchZero"
     },
@@ -11320,7 +11310,7 @@
           ]
         },
         {
-          "formula": "E\\subset V",
+          "formula": "E \\subset V",
           "bindings": [
             {
               "site": "C.cross:3.1",
@@ -11355,7 +11345,7 @@
           ]
         },
         {
-          "formula": "N\\in\\mathbb{N}",
+          "formula": "N \\in \\N",
           "bindings": [
             {
               "site": "C.cross:6.1",
@@ -11410,7 +11400,7 @@
           ]
         },
         {
-          "formula": "(A,E,N)",
+          "formula": "(A, E, N)",
           "bindings": [
             {
               "site": "C.cross:11.1",
@@ -11487,7 +11477,7 @@
           ]
         },
         {
-          "formula": "E_0,\\ldots,E_n",
+          "formula": "E_0, \\ldots, E_n",
           "bindings": [
             {
               "site": "C.clone:5.1",
@@ -11582,7 +11572,7 @@
           ]
         },
         {
-          "formula": "k<n",
+          "formula": "k < n",
           "bindings": [
             {
               "site": "C.clone:12.1",
@@ -11632,7 +11622,7 @@
           ]
         },
         {
-          "formula": "A_0=A",
+          "formula": "A_0 = A",
           "bindings": [
             {
               "site": "C.clone:15.1",
@@ -11689,7 +11679,7 @@
       "atoms": [],
       "math": [
         {
-          "formula": "T:\\mathbb{R}^V\\to\\mathbb{R}^V",
+          "formula": "T\\from \\R^{V} \\to \\R^{V}",
           "bindings": [
             {
               "site": "C.perron:1.1",
@@ -11769,7 +11759,7 @@
           ]
         },
         {
-          "formula": "T_0=T",
+          "formula": "T_0 = T",
           "bindings": [
             {
               "site": "C.perron:6.1",
@@ -11799,7 +11789,7 @@
           ]
         },
         {
-          "formula": "n\\in\\mathbb N",
+          "formula": "n \\in \\N",
           "bindings": [
             {
               "site": "C.perron:8.1",
@@ -11854,7 +11844,7 @@
           ]
         },
         {
-          "formula": "v_n\\in\\mathbb R^{V_n}",
+          "formula": "v_n \\in \\R^{V_n}",
           "bindings": [
             {
               "site": "C.perron:12.1",
@@ -11896,7 +11886,7 @@
       "atoms": [],
       "math": [
         {
-          "formula": "x\\in E_0",
+          "formula": "x \\in E_0",
           "bindings": [
             {
               "site": "C.chain:1.1",
@@ -11946,7 +11936,7 @@
           ]
         },
         {
-          "formula": "0\\leq k\\leq n",
+          "formula": "0 \\le k \\le n",
           "bindings": [
             {
               "site": "C.chain:5.1",
@@ -11961,7 +11951,7 @@
           ]
         },
         {
-          "formula": "v_n(y)=\\lambda^k v_n(y)",
+          "formula": "v_n(y) = \\lambda^k v_n(y)",
           "bindings": [
             {
               "site": "C.chain:6.1",
@@ -12038,7 +12028,7 @@
       "atoms": [],
       "math": [
         {
-          "formula": "n>N",
+          "formula": "n > N",
           "bindings": [
             {
               "site": "C.start_layer:1.1",
@@ -12103,7 +12093,7 @@
           ]
         },
         {
-          "formula": "0\\leq k\\leq N",
+          "formula": "0 \\le k \\le N",
           "bindings": [
             {
               "site": "C.start_layer:6.1",
@@ -12145,7 +12135,7 @@
           ]
         },
         {
-          "formula": "E_0\\subset A_n",
+          "formula": "E_0 \\subset A_n",
           "bindings": [
             {
               "site": "C.reduced:2.1",
@@ -12175,7 +12165,7 @@
           ]
         },
         {
-          "formula": "x\\in E_k",
+          "formula": "x \\in E_k",
           "bindings": [
             {
               "site": "C.reduced:4.1",
@@ -12195,7 +12185,7 @@
           ]
         },
         {
-          "formula": "y\\in E_0",
+          "formula": "y \\in E_0",
           "bindings": [
             {
               "site": "C.reduced:5.1",
@@ -12255,7 +12245,7 @@
           ]
         },
         {
-          "formula": "x'\\in E_0",
+          "formula": "x' \\in E_0",
           "bindings": [
             {
               "site": "C.reduced:10.1",
@@ -12342,7 +12332,7 @@
           ]
         },
         {
-          "formula": "n>N",
+          "formula": "n > N",
           "bindings": [
             {
               "site": "C.stable:3.1",
@@ -12357,7 +12347,7 @@
           ]
         },
         {
-          "formula": "E_0\\subset A_n",
+          "formula": "E_0 \\subset A_n",
           "bindings": [
             {
               "site": "C.stable:4.1",
@@ -12377,7 +12367,7 @@
           ]
         },
         {
-          "formula": "\\hat A=\\hat A_n",
+          "formula": "\\hat A = \\hat A_n",
           "bindings": [
             {
               "site": "C.stable:5.1",
@@ -12397,7 +12387,7 @@
           ]
         },
         {
-          "formula": "n>N",
+          "formula": "n > N",
           "bindings": [
             {
               "site": "C.stable:6.1",
@@ -12571,7 +12561,7 @@
       "atoms": [],
       "math": [
         {
-          "formula": "\\lambda>0",
+          "formula": "\\lambda >0",
           "bindings": [
             {
               "site": "C.reduced_perron:1.1",
@@ -12683,7 +12673,7 @@
           ]
         },
         {
-          "formula": "\\lambda\\in\\mathbb R_+",
+          "formula": "\\lambda \\in \\R^+",
           "bindings": [
             {
               "site": "C.statement:3.1",
@@ -12693,7 +12683,7 @@
           ]
         },
         {
-          "formula": "h(\\lambda)=\\lambda^n",
+          "formula": "h(\\lambda) = \\lambda^n,",
           "bindings": [
             {
               "site": "C.statement:4.1",
@@ -12728,7 +12718,7 @@
           ]
         },
         {
-          "formula": "v_n|_{E_0}=\\hat v_{\\lambda_n}",
+          "formula": "v_n|_{E_0} = \\hat v_{\\lambda_n}",
           "bindings": [
             {
               "site": "C.statement:5.1",
@@ -12773,7 +12763,7 @@
           ]
         },
         {
-          "formula": "\\lambda_n\\to1",
+          "formula": "\\lambda_n \\to 1",
           "bindings": [
             {
               "site": "C.statement:6.1",
@@ -12788,7 +12778,7 @@
           ]
         },
         {
-          "formula": "\\lambda_n^n\\to h(1)",
+          "formula": "\\lambda_n^n \\to h(1)",
           "bindings": [
             {
               "site": "C.statement:7.1",
@@ -12823,7 +12813,7 @@
           ]
         },
         {
-          "formula": "n\\to\\infty",
+          "formula": "n\\to \\infty",
           "bindings": [
             {
               "site": "C.statement:8.1",
@@ -12833,7 +12823,7 @@
           ]
         },
         {
-          "formula": "v_n|_{E_0}\\to\\hat v_1",
+          "formula": "v_n|_{E_0} \\to \\hat v_1",
           "bindings": [
             {
               "site": "C.statement:9.1",
@@ -12872,15 +12862,15 @@
     {
       "name": "bounds",
       "range": "2278–2293",
-      "events": 20,
-      "sha256": "9c32d91c731baf22fa6fb909ae3dfb07c3f67f975dbb926dd7149148055f7f42",
+      "events": 16,
+      "sha256": "3b940198e3a4fb4d20af220efb5c023d9a94e4fc8b5471e37b4c3e497dab59ef",
       "prose": [
         "C.bounds"
       ],
       "atoms": [],
       "math": [
         {
-          "formula": "\\hat T_\\lambda\\leq\\lambda^N\\hat T_1",
+          "formula": "\\hat T_\\lambda \\le \\lambda^N \\hat T_1 \\text{ for $\\lambda \\ge 1$}",
           "bindings": [
             {
               "site": "C.bounds:1.1",
@@ -12911,12 +12901,7 @@
               "site": "C.bounds:1.6",
               "actual": "hatTOne",
               "ty": "(.columnOperator .gate0 .gate0)"
-            }
-          ]
-        },
-        {
-          "formula": "\\lambda\\geq1",
-          "bindings": [
+            },
             {
               "site": "C.bounds:2.1",
               "actual": "lambda",
@@ -12925,7 +12910,7 @@
           ]
         },
         {
-          "formula": "\\hat T_\\lambda\\geq\\lambda^N\\hat T_1",
+          "formula": "\\hat T_\\lambda \\ge \\lambda^N \\hat T_1 \\text{ for $\\lambda \\le 1$}.",
           "bindings": [
             {
               "site": "C.bounds:3.1",
@@ -12956,12 +12941,7 @@
               "site": "C.bounds:3.6",
               "actual": "hatTOne",
               "ty": "(.columnOperator .gate0 .gate0)"
-            }
-          ]
-        },
-        {
-          "formula": "\\lambda\\leq1",
-          "bindings": [
+            },
             {
               "site": "C.bounds:4.1",
               "actual": "lambda",
@@ -12970,7 +12950,7 @@
           ]
         },
         {
-          "formula": "h(1)>1",
+          "formula": "h(1) > 1",
           "bindings": [
             {
               "site": "C.bounds:5.1",
@@ -13011,7 +12991,7 @@
       ],
       "math": [
         {
-          "formula": "h(\\lambda)>\\lambda^N\\geq\\lambda^n",
+          "formula": "h(\\lambda) > \\lambda^N \\ge \\lambda^n",
           "bindings": [
             {
               "site": "C.exclusion:1.1",
@@ -13061,7 +13041,7 @@
           ]
         },
         {
-          "formula": "\\lambda\\in(0,1]",
+          "formula": "\\lambda \\in (0, 1]",
           "bindings": [
             {
               "site": "C.exclusion:2.1",
@@ -13071,7 +13051,7 @@
           ]
         },
         {
-          "formula": "n>N",
+          "formula": "n > N",
           "bindings": [
             {
               "site": "C.exclusion:3.1",
@@ -13086,7 +13066,7 @@
           ]
         },
         {
-          "formula": "h(\\lambda)\\leq h(1)\\lambda^N<\\lambda^n",
+          "formula": "h(\\lambda) \\le h(1) \\lambda^N < \\lambda^n",
           "bindings": [
             {
               "site": "C.exclusion:4.1",
@@ -13151,7 +13131,7 @@
           ]
         },
         {
-          "formula": "\\lambda\\in[2,\\infty)",
+          "formula": "\\lambda \\in [2, \\infty)",
           "bindings": [
             {
               "site": "C.exclusion:5.1",
@@ -13220,7 +13200,7 @@
           ]
         },
         {
-          "formula": "[1,2]",
+          "formula": "[1, 2]",
           "bindings": [
             {
               "site": "C.unique:3.1",
@@ -13250,7 +13230,7 @@
           ]
         },
         {
-          "formula": "\\mathbb R_+",
+          "formula": "\\R^+",
           "bindings": [
             {
               "site": "C.unique:5.1",
@@ -13260,7 +13240,7 @@
           ]
         },
         {
-          "formula": "(1,2)",
+          "formula": "(1, 2)",
           "bindings": [
             {
               "site": "C.unique:6.1",
@@ -13284,7 +13264,7 @@
       ],
       "math": [
         {
-          "formula": "\\alpha=1/n",
+          "formula": "\\alpha = 1/n",
           "bindings": [
             {
               "site": "C.log:1.1",
@@ -13299,7 +13279,7 @@
           ]
         },
         {
-          "formula": "\\alpha\\log h(\\lambda)=\\log\\lambda",
+          "formula": "\\alpha \\log h(\\lambda) = \\log \\lambda.",
           "bindings": [
             {
               "site": "C.log:2.1",
@@ -13349,7 +13329,7 @@
       "name": "ift",
       "range": "2309–2313",
       "events": 31,
-      "sha256": "a9d6c06ce216527aed05f3153b4a1eb25021905b3646e2d369d3db5eea4c903b",
+      "sha256": "10650c27638d06f50bb3afd8aeb2a245f8b4aa16564f022b8a7694755e6ac0a0",
       "prose": [
         "C.ift"
       ],
@@ -13358,7 +13338,7 @@
       ],
       "math": [
         {
-          "formula": "g(\\alpha,\\lambda)=\\alpha\\log h(\\lambda)-\\log\\lambda",
+          "formula": "g(\\alpha, \\lambda) = \\alpha \\log h(\\lambda) -\\log \\lambda",
           "bindings": [
             {
               "site": "C.ift:1.1",
@@ -13408,7 +13388,7 @@
           ]
         },
         {
-          "formula": "g(0,1)=0",
+          "formula": "g(0, 1) = 0",
           "bindings": [
             {
               "site": "C.ift:2.1",
@@ -13423,7 +13403,7 @@
           ]
         },
         {
-          "formula": "\\partial_\\alpha g(0,1)=\\log h(1)",
+          "formula": "\\dd_\\alpha g(0, 1) = \\log h(1)",
           "bindings": [
             {
               "site": "C.ift:3.1",
@@ -13458,7 +13438,7 @@
           ]
         },
         {
-          "formula": "\\partial_\\lambda g(0,1)=-1",
+          "formula": "\\dd_\\lambda g(0, 1) = -1",
           "bindings": [
             {
               "site": "C.ift:4.1",
@@ -13478,7 +13458,7 @@
           ]
         },
         {
-          "formula": "\\lambda\\equiv\\lambda(\\alpha)",
+          "formula": "\\lambda \\equiv\\lambda(\\alpha)",
           "bindings": [
             {
               "site": "C.ift:5.1",
@@ -13508,17 +13488,7 @@
           ]
         },
         {
-          "formula": "0",
-          "bindings": [
-            {
-              "site": "C.ift:7.1",
-              "actual": "alpha",
-              "ty": ".scalar"
-            }
-          ]
-        },
-        {
-          "formula": "\\lambda(0)=1",
+          "formula": "\\lambda(0) = 1",
           "bindings": [
             {
               "site": "C.ift:8.1",
@@ -13533,7 +13503,7 @@
           ]
         },
         {
-          "formula": "\\lambda'(0)=\\log h(1)",
+          "formula": "\\lambda'(0) = \\log h(1)",
           "bindings": [
             {
               "site": "C.ift:9.1",
@@ -13575,7 +13545,7 @@
       "atoms": [],
       "math": [
         {
-          "formula": "\\lambda_n-1\\sim\\frac{\\log h(1)}{n}",
+          "formula": "\\lambda_n - 1 \\sim \\frac{\\log h(1)}n",
           "bindings": [
             {
               "site": "C.conclusion:1.1",

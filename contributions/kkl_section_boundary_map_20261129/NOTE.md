@@ -109,7 +109,7 @@ working local checkout or Lean executable is available in this environment.
 The new independently authored Appendix C package uses the actual six locked
 reference occurrences at lines 2294, 2296, 2301, 2305 and 2312 and an ordered
 lexical transcript of the versioned source (Appendix C, pp. 66–68, arXiv:2606.27272v1).
-Its 115 binder records, 29 call records, 16 prose demand anchors, and 539
+Its 115 binder records, 29 call records, 16 prose demand anchors, and 538
 scoped symbol/implicit operand sites are checked against the same Package
 interface as D. The explicit graph/vertex carriers, tagged gate copies,
 row-source matrices and target-row/source-column pushforward matrices are
@@ -140,7 +140,7 @@ operator's type/sign substitutions.
 `assemble_with_cloning_and_wanderers` specializes the existing assembly to
 the two concrete section inventories. The new fail-closed
 `verify_locked_cloning.py` compares the full ordered Appendix C source
-event stream and checks the Lean projection. The source comparison and
+event stream and checks the Lean projection. The rendered transcript was reconciled with the SHA-locked TeX: the two displayed bounds contain their own nested conditions, and the near-zero condition is a prose numeral, not a separate variable. This leaves 120 printed math islands in 556 events. The source comparison and
 kernel build must succeed before counting this new candidate as a
 completed section; this draft does not claim a new CI pass in advance.
 
