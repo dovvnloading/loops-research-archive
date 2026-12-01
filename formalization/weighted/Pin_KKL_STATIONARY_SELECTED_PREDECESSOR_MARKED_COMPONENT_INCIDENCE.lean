@@ -153,5 +153,14 @@ def IsRotationOne (g : ℂ → ℂ) (A : Set ℂ) (q : ℕ) : Prop :=
       (∀ j < q, RayLandsAt (filledJulia g A) h (a j) (alphaFixedPoint g A)) ∧
       ∀ j < q, limb g A j ⊆ closedSector h (a j) (a (j + 1))
 
+/-- All three conditions of KKL's parabolic b-boundedness in the
+rotation-1/q category. Signed limb indices are read modulo q. -/
+def IsParabolicallyBounded (g : ℂ → ℂ) (A R : Set ℂ) (P b q : ℕ) : Prop :=
+  1 ≤ b ∧ IsRotationOne g A q ∧
+  (∀ j < q, ({i : ℕ | i < P ∧ smallJulia g R P i ⊆ limb g A j}).ncard ≤ b) ∧
+  ∀ i < P, smallJulia g R P i ⊆ limb g A 0 →
+    g '' smallJulia g R P i ⊆
+      ⋃ j ∈ {j : ℕ | j < q ∧ (j ≤ b ∨ q - j ≤ b)}, limb g A j
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
