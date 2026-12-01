@@ -210,10 +210,114 @@ structure Package where
   symbols : List SymbolSite
   symbolBindings : List SymbolBinding
 
-/-- Use the original equality-based finite uniqueness check: unlike the
-    runtime string-order sorting implementation, it reduces in the kernel. -/
+/-! The fast branch is a certificate of distinct numeric fingerprints.
+    A collision or an incompletely sorted list falls back to the exact
+    equality check. The specification below proves that no duplicate can
+    pass either branch. All recursion for the fast sort is on explicit
+    natural-number fuel; there is no runtime-only string comparison. -/
+private def keyCode (s : String) : Nat :=
+  s.toByteArray.data.toList.foldl (fun n b => 257 * n + b.toNat + 1) 1
+
+private def mergeCodes : Nat → List Nat → List Nat → List Nat
+  | 0, xs, ys => xs ++ ys
+  | _ + 1, [], ys => ys
+  | _ + 1, xs, [] => xs
+  | fuel + 1, x :: xs, y :: ys =>
+    if x ≤ y then x :: mergeCodes fuel xs (y :: ys)
+    else y :: mergeCodes fuel (x :: xs) ys
+
+private theorem mergeCodes_perm (fuel : Nat) (xs ys : List Nat) :
+    (mergeCodes fuel xs ys).Perm (xs ++ ys) := by
+  induction fuel generalizing xs ys with
+  | zero => exact List.Perm.refl _
+  | succ fuel ih =>
+    cases xs with
+    | nil => exact List.Perm.refl _
+    | cons x xs =>
+      cases ys with
+      | nil => simpa [mergeCodes] using (List.Perm.refl (x :: xs))
+      | cons y ys =>
+        simp only [mergeCodes]
+        split
+        · exact List.Perm.cons x (ih xs (y :: ys))
+        · exact (List.Perm.cons y (ih (x :: xs) ys)).trans
+            (List.perm_middle (a := y) (l₁ := x :: xs) (l₂ := ys)).symm
+
+private def sortCodes : Nat → List Nat → List Nat
+  | 0, xs => xs
+  | fuel + 1, xs =>
+    if xs.length ≤ 1 then xs else
+      let k := xs.length / 2
+      mergeCodes xs.length (sortCodes fuel (xs.take k)) (sortCodes fuel (xs.drop k))
+
+private theorem sortCodes_perm (fuel : Nat) (xs : List Nat) :
+    (sortCodes fuel xs).Perm xs := by
+  induction fuel generalizing xs with
+  | zero => exact List.Perm.refl _
+  | succ fuel ih =>
+    simp only [sortCodes]
+    split
+    · exact List.Perm.refl _
+    · let k := xs.length / 2
+      have hp := (mergeCodes_perm xs.length
+          (sortCodes fuel (xs.take k)) (sortCodes fuel (xs.drop k))).trans
+        ((ih (xs.take k)).append (ih (xs.drop k)))
+      simpa [k] using hp
+
+private def strictCodes : List Nat → Bool
+  | [] => true
+  | [_] => true
+  | x :: y :: rest => decide (x < y) && strictCodes (y :: rest)
+
+private theorem strictCodes_pairwise (xs : List Nat)
+    (h : strictCodes xs = true) : xs.Pairwise (· < ·) := by
+  induction xs with
+  | nil => exact List.Pairwise.nil
+  | cons x xs ih =>
+    cases xs with
+    | nil => simp
+    | cons y ys =>
+      have hh : x < y ∧ strictCodes (y :: ys) = true := by
+        simpa [strictCodes] using h
+      have ht := ih hh.2
+      refine List.pairwise_cons.mpr ⟨?_, ht⟩
+      intro z hz
+      rcases List.mem_cons.mp hz with rfl | hz
+      · exact hh.1
+      · exact Nat.lt_trans hh.1 ((List.pairwise_cons.mp ht).1 z hz)
+
+private def exactUnique {α : Type} [BEq α] : List α → Bool
+  | [] => true
+  | x :: xs => !xs.contains x && exactUnique xs
+
+private theorem exactUnique_spec {α : Type} [BEq α] [LawfulBEq α]
+    (xs : List α) : exactUnique xs = true ↔ xs.Nodup := by
+  induction xs with
+  | nil => simp [exactUnique]
+  | cons x xs ih => simp [exactUnique, List.nodup_cons, ih]
+
 def unique (xs : List String) : Bool :=
-  xs.eraseDups.length == xs.length
+  strictCodes (sortCodes xs.length (xs.map keyCode)) || exactUnique xs
+
+private theorem unique_spec (xs : List String) : unique xs = true ↔ xs.Nodup := by
+  rw [unique, Bool.or_eq_true_iff]
+  constructor
+  · intro h
+    rcases h with hc | he
+    · have hp : (sortCodes xs.length (xs.map keyCode)).Nodup :=
+        (strictCodes_pairwise _ hc).imp (fun hlt => Nat.ne_of_lt hlt)
+      have hm : (xs.map keyCode).Nodup := (sortCodes_perm _ _).nodup hp
+      exact List.Pairwise.of_map keyCode
+        (fun a b hn hab => hn (congrArg keyCode hab)) hm
+    · exact (exactUnique_spec _).mp he
+  · intro h
+    exact Or.inr ((exactUnique_spec _).mpr h)
+
+example : keyCode "z" = 380 := by decide +kernel
+example : strictCodes (sortCodes 3 (["z", "a", "b"].map keyCode)) = true := by
+  decide +kernel
+example : strictCodes (sortCodes 3 (["z", "a", "z"].map keyCode)) = false := by
+  decide +kernel
 
 example : unique ["z", "a", "z"] = false := by decide +kernel
 example : unique ["z", "a", "b"] = true := by decide +kernel
