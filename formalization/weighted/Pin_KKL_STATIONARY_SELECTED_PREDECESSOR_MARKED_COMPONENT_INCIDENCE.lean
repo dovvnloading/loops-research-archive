@@ -124,5 +124,9 @@ def angleDirection (t : ℝ) : ℂ :=
 def externalRay (h : ℂ → ℂ) (t : ℝ) : Set ℂ :=
   h '' {z : ℂ | ∃ r : ℝ, 1 < r ∧ z = (r : ℂ) * angleDirection t}
 
+/-- The ray has exactly the indicated point in its boundary accumulation set. -/
+def RayLandsAt (K : Set ℂ) (h : ℂ → ℂ) (t : ℝ) (x : ℂ) : Prop :=
+  closure (externalRay h t) ∩ K = {x}
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
