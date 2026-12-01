@@ -239,8 +239,9 @@ def math_islands(s):
         i = e.end()
     return out
 
-def source_events(active, atomic):
+def source_events(active, atomic, prose_aliases=None):
     """All nonstructural words, math islands and atomic refs in source order."""
+    prose_aliases = {} if prose_aliases is None else prose_aliases
     chars = list(active)
     events = []
     for a in atomic:
@@ -258,7 +259,14 @@ def source_events(active, atomic):
     while (m := COMMAND.search(s,i)) is not None:
         command = m.group()[1:]
         end = m.end()
-        if command in STRUCTURAL_GROUPS:
+        if command in prose_aliases:
+            # A fixed prose macro expands to separately indexed word events.
+            words = prose_aliases[command]
+            require(0 < len(words) <= end-m.start(), "invalid prose alias")
+            for j, word in enumerate(words):
+                require(WORD.fullmatch(word) is not None, "nonword prose alias")
+                events.append((m.start()+j, m.start()+j+1 if j+1<len(words) else end, word.lower(), None))
+        elif command in STRUCTURAL_GROUPS:
             if end < len(s) and s[end] == "*":
                 end += 1
             end = ws(s,end)

@@ -3506,7 +3506,7 @@ def cloneSymbolBindings : List SymbolBinding := [
   ⟨"C.call:archived_correction:30", "qLimit"⟩
 ]
 
-def cloningProseInventory : List String × String := [
+def cloningProseInventory : List (String × String) := [
   ("C.cross", "2238–2244"),
   ("C.clone", "2245–2248"),
   ("C.perron", "2249–2253"),
@@ -3545,7 +3545,7 @@ def lockedCloningTranscript : List RawSourceClause := [
   ⟨"conclusion", 6, "b19ec0c4617d5a07bca9c1881fd11ae0aa6e049c7e5ca27fc65d4d38ab3ab0ee", ["C.conclusion"], [], [⟨"\\lambda_n-1\\sim\\frac{\\log h(1)}{n}", [⟨"C.conclusion:1.1", "actualRootMinus1", .scalar⟩, ⟨"C.conclusion:1.2", "lambdaN", .scalar⟩, ⟨"C.conclusion:1.3", "n", .nat⟩, ⟨"C.conclusion:1.4", "asymptoticRhs", .scalar⟩, ⟨"C.conclusion:1.5", "logH1", .scalar⟩, ⟨"C.conclusion:1.6", "hAtOne", .scalar⟩, ⟨"C.conclusion:1.7", "hPlus", .realFunction⟩, ⟨"C.conclusion:1.8", "n", .nat⟩]⟩]⟩
 ]
 
-def cloneLedgerLinks : List String × String := [
+def cloneLedgerLinks : List (String × String) := [
   ("KKL_PRINTED_CLONE_EQUATION_NO_GO", "kkl_transfer_orientation_audit.md#61-literal-finite-graph-counterexample-to-the-displayed-clone-equation"),
   ("KKL_CLONE_EIGEN", "corrected_clone_theorem_derivation.md#1-status-and-result")
 ]
