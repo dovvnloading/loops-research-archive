@@ -6175,5 +6175,19 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "stationary-depth-h-complement-20261130": {
+    "guide": "contributions/stationary_depth_h_complement_20261130/NOTE.md#stationary-depth-h-complement-20261130",
+    "theorems": {
+      "formalization/weighted/StationaryDepthHComplement.lean": [
+        "depth_H_complement_from_three",
+        "depth_H_cutpoint_only_selection",
+        "depth_H_disconnected_root_only_selection",
+        "depth_H_complement_from_missed"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
+    ]
   }
 }
