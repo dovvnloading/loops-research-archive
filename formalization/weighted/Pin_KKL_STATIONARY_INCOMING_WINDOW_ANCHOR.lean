@@ -45,14 +45,19 @@ structure OccurrenceData {X V : Type*} [TopologicalSpace X] [TopologicalSpace V]
   embed : X → Z
   embedContinuous : Continuous embed
   embedInjective : Injective embed
-  base step : Set Z
+  base : Set Z
+  step : Set Z
   pulled : ℕ → Set Z
-  baseBoundary stepBoundary : Set Z
+  baseBoundary : Set Z
+  stepBoundary : Set Z
   pulledBoundary : ℕ → Set Z
   BL0 : Set Z
-  iota f : Z → Z
-  I P : ℕ → Z → Z
-  mixed coord : ℕ → ℕ → Z → Z
+  iota : Z → Z
+  f : Z → Z
+  I : ℕ → Z → Z
+  P : ℕ → Z → Z
+  mixed : ℕ → ℕ → Z → Z
+  coord : ℕ → ℕ → Z → Z
   IMaps : ∀ h ≤ S.b+2, MapsTo (I h) (pulled h) base
   PMaps : ∀ h ≤ S.b+2, MapsTo (P h) (pulled h) base
   mixedRoot : ∀ h ≤ S.b+2, mixed h 0 = I h
@@ -65,11 +70,13 @@ structure OccurrenceData {X V : Type*} [TopologicalSpace X] [TopologicalSpace V]
     ∀ z ∈ pulled h, I h z = iota (coord h 1 z)
   Pcoord : ∀ h, 0 < h → h ≤ S.b+2 →
     ∀ z ∈ pulled h, P h z = f (coord h h z)
-  A output : ℕ → Set (OpenPath Z)
+  A : ℕ → Set (OpenPath Z)
+  output : ℕ → Set (OpenPath Z)
   Wave : ℕ → Set (OpenPath Z) → Prop
   sourceWave : ∀ h ≤ S.b+2, Wave 0 (A h)
   outputWave : ∀ h ≤ S.b+2, Wave h (output h)
-  blEnd otherEnd : OpenPath Z → Z
+  blEnd : OpenPath Z → Z
+  otherEnd : OpenPath Z → Z
   leafProper : ∀ h ≤ S.b+2, ∀ path ∈ A h,
     ProperEnds base baseBoundary path (blEnd path) (otherEnd path)
   leafBL0 : ∀ h ≤ S.b+2, ∀ path ∈ A h, blEnd path ∈ BL0
@@ -78,10 +85,13 @@ structure OccurrenceData {X V : Type*} [TopologicalSpace X] [TopologicalSpace V]
   contactAt : ℕ → OpenPath Z → ℝ → Z → Prop
   markedLift : ℕ → Z → Z → Prop
   canonicalHost : ℕ → OpenPath Z → ℝ → Z → Set Z → Prop
-  fineIntervals coarseIntervals : Set (Set Z)
+  fineIntervals : Set (Set Z)
+  coarseIntervals : Set (Set Z)
   fineMarked : OpenPath Z → Prop
   subordinate : OpenPath Z → Set Z → Prop
-  parentOf sheetOf attachmentOf : ℕ → Set Z → Set Z → Prop
+  parentOf : ℕ → Set Z → Set Z → Prop
+  sheetOf : ℕ → Set Z → Set Z → Prop
+  attachmentOf : ℕ → Set Z → Set Z → Prop
 
 /-- The entire connected inverse-trace host, with a component-maximal
 embedded representative and its incoming canonical window. -/
