@@ -76,5 +76,9 @@ def IsRenormalizationReturn (g : ℂ → ℂ) (A B R S : Set ℂ) (P : ℕ) : Pr
   IsConnected (filledJulia (g^[P]) R) ∧
   criticalPoint g A ∈ filledJulia (g^[P]) R
 
+/-- The i-th small filled Julia set of the actual critical return. -/
+def smallJulia (g : ℂ → ℂ) (R : Set ℂ) (P i : ℕ) : Set ℂ :=
+  (g^[i]) '' filledJulia (g^[P]) R
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
