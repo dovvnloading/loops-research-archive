@@ -6175,5 +6175,19 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "kkl-stationary-typed-bounded-degree-20261130": {
+    "guide": "contributions/kkl_stationary_typed_bounded_degree_20261130/NOTE.md#kkl-stationary-typed-bounded-degree-20261130",
+    "theorems": {
+      "formalization/weighted/Pin_KKL_STATIONARY_FINAL_FIXED_COMPONENT_EXIT.lean": [
+        "statement_def"
+      ],
+      "formalization/weighted/Pin_KKL_STATIONARY_TYPED_BOUNDED_DEGREE_PUSHFORWARD.lean": [
+        "statement_def"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_TYPED_BOUNDED_DEGREE_PUSHFORWARD"
+    ]
   }
 }

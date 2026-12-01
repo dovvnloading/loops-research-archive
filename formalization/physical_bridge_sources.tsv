@@ -276,6 +276,8 @@ formalization/weighted/Period27RealMarkov.lean	REAL-MARKOV MARKOV-SPECTRUM
 formalization/weighted/Period27RealUniqueness.lean	CENTER
 formalization/weighted/PhysicalCentralCarrier.lean	CONTOUR-ESCAPE
 formalization/weighted/PhysicalCylinderEscape.lean	CONTOUR-ESCAPE
+formalization/weighted/Pin_KKL_STATIONARY_FINAL_FIXED_COMPONENT_EXIT.lean	METADATA
+formalization/weighted/Pin_KKL_STATIONARY_TYPED_BOUNDED_DEGREE_PUSHFORWARD.lean	METADATA
 formalization/weighted/PrimeEndImpressionDecomposition.lean	METADATA
 formalization/weighted/PrimeEndSectorFilters.lean	METADATA
 formalization/weighted/PrimeEndSectorImpressions.lean	METADATA

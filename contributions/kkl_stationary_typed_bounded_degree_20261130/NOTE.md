@@ -5,6 +5,8 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="kkl-stationary-typed-bounded-degree-20261130"></a>
+
 # Stationary typed bounded-degree pushforward
 
 ## Claim
