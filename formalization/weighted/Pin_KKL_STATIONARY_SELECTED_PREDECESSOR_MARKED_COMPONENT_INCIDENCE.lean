@@ -63,5 +63,9 @@ def IsPsiQuadraticLike (f iota g : ℂ → ℂ) (U V A B : Set ℂ) : Prop :=
     U ∩ f ⁻¹' filledJulia g A ⊆ W ∧ BijOn iota W A ∧
     ∀ x ∈ W, g (iota x) = f x
 
+/-- The unique critical point of the embedded quadratic-like restriction. -/
+def criticalPoint (g : ℂ → ℂ) (A : Set ℂ) : ℂ :=
+  if h : ∃ c ∈ A, deriv g c = 0 then Classical.choose h else 0
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
