@@ -219,5 +219,16 @@ def Statement : Prop :=
     (selectedPredecessor g A R P b ∩ HubbardCarrierCandidate g A R P).Nonempty →
     ∃ i : Fin P, (smallJulia g R P i.val ∩ selectedPredecessor g A R P b).Nonempty
 
+/-- Definitional unfolding only; no incidence theorem is proved. -/
+theorem statement_def : Statement ↔
+  ∀ (f iota g : ℂ → ℂ) (U V A B R S : Set ℂ) (P b q : ℕ),
+    IsPsiQuadraticLike f iota g U V A B →
+    IsPrimePrimitiveReturn g A B R S P →
+    PeriodicallyRepelling g A →
+    IsParabolicallyBounded g A R P b q →
+    b < q →
+    (selectedPredecessor g A R P b ∩ HubbardCarrierCandidate g A R P).Nonempty →
+    ∃ i : Fin P, (smallJulia g R P i.val ∩ selectedPredecessor g A R P b).Nonempty := Iff.rfl
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
