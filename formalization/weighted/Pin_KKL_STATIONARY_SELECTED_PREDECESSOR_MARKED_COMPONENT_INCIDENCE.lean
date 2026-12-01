@@ -193,12 +193,10 @@ The source identification of this latter construction with KKL's
 particular lifted Hubbard continuum is NOT established (see NOTE). -/
 def HubbardCarrierCandidate (g : ℂ → ℂ) (A R : Set ℂ) (P : ℕ) : Set ℂ :=
   let K := filledJulia g A
-  let C := primitiveCycle g R P
   if LocallyConnectedSpace K then
-    ⋂₀ {T : Set ℂ | IsConnected T ∧ C ⊆ T ∧ T ⊆ K}
+    ⋂₀ {T : Set ℂ | IsConnected T ∧ primitiveCycle g R P ⊆ T ∧ T ⊆ K}
   else
-    ⋂₀ {T : Set ℂ | IsCompact T ∧ IsConnected T ∧ C ⊆ T ∧ T ⊆ K ∧
-      ∀ x ∈ T, ∀ y ∈ K, ¬ RayCutSeparates g K x y → y ∈ T}
+    {z ∈ K | ∃ y ∈ leastPhysicalCarrier g A R P, ¬ RayCutSeparates g K z y}
 
 /-- Q_0 is the critical return set. Each next Q is its entire inverse
 in the critical limb, which is the source's univalent inverse branch. -/
