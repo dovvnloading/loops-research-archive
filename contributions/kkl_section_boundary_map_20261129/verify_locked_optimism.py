@@ -118,8 +118,9 @@ def locked():
         start,end=gen.line_span_offsets(s.text,s.line_starts,T["firstLine"],T["lastLine"])
         occ=[o for o in M["occurrences"] if o["source_file"]==s.file and start<=o["char_offset"]<end]
         atomic=[(o["char_offset"]-start,o["char_end_offset_exclusive"]-start,o["id"]) for o in occ]
-        v.ENV_NAMES.add("prop")
-        aliases={"PF":["Perron","Frobenius"],"pql":["psi","ql"]}
+        v.ENV_NAMES.update(("prop","proposition","thmD"))
+        # Literal S event records the TeX section-sign command, not a variable.
+        aliases={"PF":["Perron","Frobenius"],"pql":["psi","ql"],"S":["S"]}
         unresolved=[]
         # The extra aliases are only used for diagnostics: a nonempty list
         # always fails, even when every other event matches.

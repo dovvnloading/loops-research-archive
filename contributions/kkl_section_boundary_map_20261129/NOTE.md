@@ -205,6 +205,6 @@ was reported abandoned by the user; its draft was inspected but left
 untouched. No obstruction is being presented again as a solution.
 
 
-### Section 3.2: parabolic optimism (candidate, locked transcript pending)
+### Section 3.2: parabolic optimism
 
-The 24 exact source occurrences in lines 688–749 have distinct typed call records (36 total, including 12 prose origins) and 73 scoped binders. The controlling amplification orientation, printed reversal, fixed-b HTND convention, exceptional-type enlargement, and three branch substitutions at N are separate demands. The trichotomy and tame theorem use only their archived imported statements; the wave-amplification entry remains open. The transcript has not yet passed locked-source reconciliation; no optimism section witness is supplied by the assembly theorem until that check and kernel verification succeed.
+The 24 exact source occurrences in lines 688–749 have distinct typed call records (36 total, including 12 prose origins) and 73 scoped binders. The controlling amplification orientation, printed reversal, fixed-b HTND convention, exceptional-type enlargement, and three branch substitutions at N are separate demands. The trichotomy and tame theorem use only their archived imported statements; the wave-amplification entry remains open. The transcript is reconciled to 484 source events and 84 printed math islands. The explicit theorem assemble_with_optimism_value_cloning_wanderers supplies this fourth witness in the five-case residual assembly. Verification requires the locked-source checker and Lean kernel build on this head to pass.
