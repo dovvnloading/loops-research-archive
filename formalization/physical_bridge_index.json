@@ -6202,6 +6202,9 @@
       ],
       "formalization/weighted/Pin_KKL_STATIONARY_SELECTED_CORRIDOR_CONFINEMENT.lean": [
         "KKL_STATIONARY_SELECTED_CORRIDOR_CONFINEMENT.statement_def"
+      ],
+      "formalization/weighted/Pin_KKL_STATIONARY_SELECTED_COLLAR_DECK_NONCOLLISION.lean": [
+        "KKL_STATIONARY_SELECTED_COLLAR_DECK_NONCOLLISION.statement_def"
       ]
     },
     "obligations": [
