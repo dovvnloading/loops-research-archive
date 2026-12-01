@@ -9,7 +9,7 @@ abbrev UnitClosed := Set.Icc (0 : ℝ) 1
 abbrev OpenPath (Z : Type*) := UnitOpen → Z
 def startParam : UnitClosed := ⟨0, by norm_num⟩
 def finishParam : UnitClosed := ⟨1, by norm_num⟩
-def midParam : UnitOpen := ⟨1/2, by norm_num⟩
+noncomputable def midParam : UnitOpen := ⟨1/2, by norm_num⟩
 def closedParam (t : UnitOpen) : UnitClosed :=
   ⟨t.val, le_of_lt t.property.1, le_of_lt t.property.2⟩
 
