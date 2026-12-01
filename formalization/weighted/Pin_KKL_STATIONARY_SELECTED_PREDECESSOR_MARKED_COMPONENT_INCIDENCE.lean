@@ -84,5 +84,13 @@ def smallJulia (g : ℂ → ℂ) (R : Set ℂ) (P i : ℕ) : Set ℂ :=
 def primitiveCycle (g : ℂ → ℂ) (R : Set ℂ) (P : ℕ) : Set ℂ :=
   ⋃ i : Fin P, smallJulia g R P i.val
 
+/-- Primeness excludes every shorter quadratic-like renormalization;
+primitivity is disjointness of all P physical phase continua. -/
+def IsPrimePrimitiveReturn (g : ℂ → ℂ) (A B R S : Set ℂ) (P : ℕ) : Prop :=
+  IsRenormalizationReturn g A B R S P ∧
+  (∀ m : ℕ, 1 < m → m < P →
+    ¬ ∃ R' S' : Set ℂ, IsRenormalizationReturn g A B R' S' m) ∧
+  ∀ i j : Fin P, i ≠ j → Disjoint (smallJulia g R P i.val) (smallJulia g R P j.val)
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
