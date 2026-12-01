@@ -320,6 +320,7 @@ formalization/weighted/SpectralDominance.lean	CLONE EDGE
 formalization/weighted/StationaryCanonicalLift.lean	VARIABLE-EXIT
 formalization/weighted/StationaryCompactContact.lean	METADATA
 formalization/weighted/StationaryDeckSeparator.lean	VARIABLE-EXIT
+formalization/weighted/StationaryDepthHComplement.lean	METADATA
 formalization/weighted/StationaryDepthHSelection.lean	METADATA
 formalization/weighted/StationaryDisconnectedRootOnly.lean	METADATA
 formalization/weighted/StationaryEndpointCover.lean	VARIABLE-EXIT
