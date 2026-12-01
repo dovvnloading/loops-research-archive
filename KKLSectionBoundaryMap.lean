@@ -210,8 +210,18 @@ structure Package where
   symbols : List SymbolSite
   symbolBindings : List SymbolBinding
 
+/-- A sorted list has a repeated key exactly when two adjacent keys coincide.
+    Sorting is a permutation, and the comparison is the total string order. -/
+private def adjacentUnique : List String → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: rest => a != b && adjacentUnique (b :: rest)
+
 def unique (xs : List String) : Bool :=
-  xs.eraseDups.length == xs.length
+  adjacentUnique (xs.mergeSort (fun a b => decide (a ≤ b)))
+
+example : unique ["z", "a", "z"] = false := by decide +kernel
+example : unique ["z", "a", "b"] = true := by decide +kernel
 
 def binderType (p : Package) (key : String) : Option Ty :=
   (p.binders.find? (fun b => b.key == key)).map (·.ty)
@@ -296,14 +306,20 @@ def validCalleeTable (p : Package) : Bool :=
     p.signatures.all (fun s => p.callees.any (fun c => c.key == s.key)) &&
     p.callees.all (validCallee p)
 
+/-- The original table requires identical ordered site-ID lists and unique
+    IDs. Thus the binding of a site is precisely the corresponding entry,
+    and a lockstep traversal avoids a fresh linear search at every site. -/
+private def validSymbolPairs (p : Package) :
+    List SymbolSite → List SymbolBinding → Bool
+  | [], [] => true
+  | s :: ss, b :: bs =>
+    s.id == b.id && binderType p b.actual == some s.expected &&
+    validSymbolPairs p ss bs
+  | _, _ => false
+
 def validSymbolTable (p : Package) : Bool :=
   unique (p.symbols.map (·.id)) &&
-    unique (p.symbolBindings.map (·.id)) &&
-    (p.symbols.map (·.id) == p.symbolBindings.map (·.id)) &&
-    p.symbols.all (fun s =>
-      match p.symbolBindings.find? (fun b => b.id == s.id) with
-      | none => false
-      | some b => binderType p b.actual == some s.expected)
+  validSymbolPairs p p.symbols p.symbolBindings
 
 def validPackage (p : Package) : Bool :=
   validDerivationGraph p && validCalleeTable p && validSymbolTable p &&
@@ -1915,13 +1931,28 @@ def validRawMathBinding (p : Package) (b : RawMathBinding) : Bool :=
   p.symbolBindings.any (fun s => s.id == b.site && s.actual == b.actual) &&
   binderType p b.actual == some b.ty
 
+/-- Some packages enumerate printed sites first, followed by implicit call
+    operands. In that case all three raw binding tests can be checked in a
+    single traversal of the actual prefix. The older lookup test remains
+    available for transcripts that reuse a previously bound site. -/
+private def validRawMathPrefix (p : Package) :
+    List RawMathBinding → List SymbolSite → List SymbolBinding → Bool
+  | [], _, _ => true
+  | b :: bs, s :: ss, t :: ts =>
+    b.site == s.id && b.ty == s.expected &&
+    b.site == t.id && b.actual == t.actual &&
+    binderType p b.actual == some b.ty && validRawMathPrefix p bs ss ts
+  | _, _, _ => false
+
 def validLockedTranscript (p : Package) (cs : List RawSourceClause) : Bool :=
   unique (cs.map (·.name)) &&
   (cs.flatMap (·.prose) == p.prose.map (·.origin)) &&
   (cs.flatMap (·.atoms) == p.atoms.map (·.id)) &&
   cs.all (fun c => decide (0 < c.events) && c.digest.length == 64 &&
-    c.mathUses.all (fun m => !m.formula.isEmpty && !m.bindings.isEmpty &&
-      m.bindings.all (validRawMathBinding p)))
+    c.mathUses.all (fun m => !m.formula.isEmpty && !m.bindings.isEmpty)) &&
+  (validRawMathPrefix p (cs.flatMap (fun c => c.mathUses.flatMap (·.bindings)))
+      p.symbols p.symbolBindings ||
+    cs.all (fun c => c.mathUses.all (fun m => m.bindings.all (validRawMathBinding p))))
 
 theorem locked_wanderers_transcript_typed :
     validLockedTranscript wandererPackage lockedWanderersTranscript = true := by

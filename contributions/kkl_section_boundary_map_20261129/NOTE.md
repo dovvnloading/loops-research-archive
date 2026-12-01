@@ -142,7 +142,13 @@ the two concrete section inventories. The new fail-closed
 `verify_locked_cloning.py` compares the full ordered Appendix C source
 event stream and checks the Lean projection. The rendered transcript was reconciled with the SHA-locked TeX: the two displayed bounds contain their own nested conditions, and the near-zero condition is a prose numeral, not a separate variable. This leaves 120 printed math islands in 556 events. The source comparison and
 kernel build must succeed before counting this new candidate as a
-completed section; this draft does not claim a new CI pass in advance.
+completed section. The source comparison and contribution intake passed on
+c78d9a7 (run 46559722269), but its root kernel job was cancelled by the
+runner (exit 143) before this module reported a result. The checker now
+sorts keys for duplicate detection and traverses the symbol/binding lists
+in lockstep; the printed-site prefix traversal checks each of the same
+site, actual and type equalities, falling back to the original lookup
+for reused sites. No coverage or typing condition has been dropped.
 
 ## Dependencies
 
