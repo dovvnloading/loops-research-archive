@@ -210,15 +210,10 @@ structure Package where
   symbols : List SymbolSite
   symbolBindings : List SymbolBinding
 
-/-- A sorted list has a repeated key exactly when two adjacent keys coincide.
-    Sorting is a permutation, and the comparison is the total string order. -/
-private def adjacentUnique : List String → Bool
-  | [] => true
-  | [_] => true
-  | a :: b :: rest => a != b && adjacentUnique (b :: rest)
-
+/-- Use the original equality-based finite uniqueness check: unlike the
+    runtime string-order sorting implementation, it reduces in the kernel. -/
 def unique (xs : List String) : Bool :=
-  adjacentUnique (xs.mergeSort (fun a b => decide (a ≤ b)))
+  xs.eraseDups.length == xs.length
 
 example : unique ["z", "a", "z"] = false := by decide +kernel
 example : unique ["z", "a", "b"] = true := by decide +kernel
