@@ -6,13 +6,22 @@ namespace StationaryPin
 /-- All full stage paths and their provenance, before any later
 truncation. The data alone do not assert survival or properness. -/
 structure Stage (Z : Type*) where
-  gamma beta : OpenPath Z
+  gamma : OpenPath Z
+  beta : OpenPath Z
   window : UnitOpen → UnitOpen
-  a c : ℝ
+  a : ℝ
+  c : ℝ
   forward : Bool
-  component sheet parent attachment : Set Z
-  startEnd finishEnd outStart outFinish : Z
-  startInterval finishInterval : Set Z
+  component : Set Z
+  sheet : Set Z
+  parent : Set Z
+  attachment : Set Z
+  startEnd : Z
+  finishEnd : Z
+  outStart : Z
+  outFinish : Z
+  startInterval : Set Z
+  finishInterval : Set Z
 
 def StageValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] {S : Setting X V}
     (D : OccurrenceData S Z) (r : ℕ) (previous : OpenPath Z)
@@ -35,10 +44,12 @@ def StageValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [Metric
 /-- The full segmented tower with all cumulative windows and actual
 prefix traces. Prefix coordinates can be strict truncations. -/
 structure Tower (Z : Type*) where
-  beta prefix : ℕ → OpenPath Z
+  beta : ℕ → OpenPath Z
+  prefix : ℕ → OpenPath Z
   stage : ℕ → Stage Z
   cumulative : ℕ → ℕ → UnitOpen → UnitOpen
-  fullStart fullFinish : Z
+  fullStart : Z
+  fullFinish : Z
 
 def TowerValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] {S : Setting X V}
     (D : OccurrenceData S Z) (h : ℕ) (alpha : OpenPath Z)
