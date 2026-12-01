@@ -188,11 +188,24 @@ ALIASES = {
     r"\lVert":r"\|", r"\rVert":r"\|", r"\Vert":r"\|",
     r"\Deck":"Deck", r"\rt":"rt",
 }
+# These locked-source shorthands are confirmed by the printed v1 formulae
+# and CI's source-token diagnostics. Use a parsed preamble definition if
+# present; otherwise apply only the explicit, notation-preserving expansion.
+LOCKED_NOTATION = {
+    r"\AA": (0, r"\mathcal{A}"),
+    r"\BB": (0, r"\mathcal{B}"),
+    r"\FF": (0, r"\mathcal{F}"),
+    r"\WW": (0, r"\mathcal{W}"),
+    r"\gc": (0, r"\breve"),
+    r"\sm": (0, r"\setminus"),
+    r"\wcan": (0, r"W_{\operatorname{can}}"),
+    r"\norm": (1, r"\lVert #1\rVert"),
+}
 MTOKEN = re.compile(r"\\[A-Za-z@]+|\\.|[^\s{}~]")
 def math_tokens(s, macros):
     # Keep operator/variable order, normalize ordinary LaTeX layout and braces.
     # The source hash is independently checked; this is not a symbolic equality test.
-    s = expand(s, macros).strip()
+    s = expand(s, {**LOCKED_NOTATION, **macros}).strip()
     s = re.sub(r"\\(?:label|tag|index)\s*\{[^{}]*\}", "", s)
     s = re.sub(r"\\(?:begin|end)\s*\{(?:aligned|split|array|gathered)\}", "", s)
     s = s.replace("||", r"\|")
@@ -302,7 +315,10 @@ def check_transcript(events, clauses, macros, locate):
         origins.extend(c["prose"])
         atoms.extend(actual_atoms)
     require(cursor==len(events), f"unassigned source events from {locate(events[cursor][0]) if cursor<len(events) else 'EOF'}")
-    require(not formula_errors, "\n".join(formula_errors))
+    # Intake shows only the tail of failing script output. Summarize every
+    # unmatched command as well as the first and last source locations.
+    if formula_errors:
+        require(False, "\n".join(formula_errors[:5] + (["..."] if len(formula_errors)>10 else []) + formula_errors[max(5,len(formula_errors)-5):]) + f"\n{len(formula_errors)} mismatched formulae")
     return origins,atoms,math_count
 
 def validate_lean_projection():
@@ -352,6 +368,12 @@ def self_test():
     # other operators, domain and codomain tokens, and the independent digest.
     require(math_tokens(r"g\from X\to Y",{})==math_tokens(r"g\colon X\to Y",{}),"locked map notation fixture")
     require(math_tokens(r"g\from Y\to X",{})!=math_tokens(r"g\colon X\to Y",{}),"map carrier swap rejected")
+    require(math_tokens(r"2d\norm{\wcan(Y\sm\bigcup\BB)}",{})==
+            math_tokens(r"2d\lVert W_{\operatorname{can}}(Y\setminus\bigcup\mathcal B)\rVert",{}),"locked width notation fixture")
+    require(math_tokens(r"\gc\FF=h^{-1}\hat\FF",{})==
+            math_tokens(r"\breve{\mathcal F}=h^{-1}\hat{\mathcal F}",{}),"locked refinement notation fixture")
+    require(math_tokens(r"\norm{\wcan(X\sm\bigcup\AA)}",{})!=
+            math_tokens(r"\norm{\wcan(Y\sm\bigcup\BB)}",{}),"width carrier substitution rejected")
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
