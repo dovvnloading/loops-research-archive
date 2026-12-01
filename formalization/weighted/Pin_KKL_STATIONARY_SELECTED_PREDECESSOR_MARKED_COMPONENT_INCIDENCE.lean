@@ -116,5 +116,9 @@ def IsExteriorChart (K : Set ℂ) (h : ℂ → ℂ) : Prop :=
   (∀ z : ℂ, 1 < ‖z‖ → deriv h z ≠ 0) ∧
   ∀ r : ℝ, ∃ s : ℝ, ∀ z : ℂ, s < ‖z‖ → r < ‖h z‖
 
+/-- Unit direction parametrized in turns. -/
+def angleDirection (t : ℝ) : ℂ :=
+  Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Complex.I)
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
