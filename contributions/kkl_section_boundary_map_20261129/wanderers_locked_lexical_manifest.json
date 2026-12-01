@@ -116,7 +116,7 @@
           ]
         },
         {
-          "formula": "g^{-1}(\\bigcup\\mathcal{B})",
+          "formula": "g\\invp\\bigcup\\mathcal{B}",
           "bindings": [
             {
               "site": "D1.compacts:07",
@@ -479,7 +479,7 @@
           ]
         },
         {
-          "formula": "\\operatorname{rt}(C_{1})=\\operatorname{rt}(C_{2})",
+          "formula": "\\operatorname{rt} C_{1}=\\operatorname{rt} C_{2}",
           "bindings": [
             {
               "site": "D3.routes:01",
@@ -504,7 +504,7 @@
           ]
         },
         {
-          "formula": "|\\operatorname{rt}(C)|=|\\operatorname{rt}(C_{1})|",
+          "formula": "|\\operatorname{rt} C|=|\\operatorname{rt} C_{1}|",
           "bindings": [
             {
               "site": "D3.routes:05",
@@ -569,7 +569,7 @@
           ]
         },
         {
-          "formula": "\\operatorname{rt}(C)=\\operatorname{rt}(C_{1})",
+          "formula": "\\operatorname{rt} C=\\operatorname{rt} C_{1}",
           "bindings": [
             {
               "site": "D3.routes:05",
