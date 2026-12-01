@@ -6182,7 +6182,15 @@
         "every_section_strict",
         "assemble_native_source_boundary_map",
         "locked_wanderers_transcript_typed",
-        "wanderers_source_section_with_transcript"
+        "wanderers_source_section_with_transcript",
+        "cloning_atomic_total",
+        "cloning_table_typed",
+        "cloning_distinct_operators",
+        "cloning_refutation_and_correction",
+        "cloning_transcript_typed",
+        "cloning_checked_section",
+        "cloning_source_section",
+        "assemble_with_cloning_and_wanderers"
       ]
     },
     "obligations": [

@@ -103,6 +103,47 @@ The additional lexical certificate partitions the active Appendix D event stream
 Compilation and contribution checks are run in repository CI because no
 working local checkout or Lean executable is available in this environment.
 
+
+### Appendix C continuation
+
+The new independently authored Appendix C package uses the actual six locked
+reference occurrences at lines 2294, 2296, 2301, 2305 and 2312 and an ordered
+lexical transcript of the versioned source (Appendix C, pp. 66–68, arXiv:2606.27272v1).
+Its 115 binder records, 29 call records, 16 prose demand anchors, and 539
+scoped symbol/implicit operand sites are checked against the same Package
+interface as D. The explicit graph/vertex carriers, tagged gate copies,
+row-source matrices and target-row/source-column pushforward matrices are
+different sorts. A fixed graph is not a family of varying graphs. The source
+line 2254 repeats the terminal vertex on both sides of the recurrence and
+leaves lambda unindexed; this is recorded literally, not silently fixed.
+The printed positive-power reduced matrix is a valid definition but the
+finite-delay eigenvector/root identification is a refuted demand.
+The two C.2 calls bind different local trial parameters and C.6 binds the
+independent real implicit-function parameter. The abstract plus-equation
+root is not the actual clone Perron root.
+
+The correction references the existing proved ledger entries
+`KKL_PRINTED_CLONE_EQUATION_NO_GO` (orientation audit §6.1) and
+`KKL_CLONE_EIGEN` (corrected clone theorem §§3,5), whose status and
+evidence locators the checker verifies. No new proof of those results is
+claimed. The archived `research/independent_audits/clone_spectral_referee_note.md`
+addendum refutes reduced primitivity even when every clone is primitive;
+irreducibility and strict return entropy are separately typed. The
+negative-weight return matrix, its transpose, and the two gate-normalized
+vectors have their own binders and hypotheses, not the printed plus
+operator's type/sign substitutions.
+
+`cloning_atomic_total`, `cloning_table_typed`,
+`cloning_distinct_operators`, `cloning_refutation_and_correction`,
+`cloning_transcript_typed`, `cloning_checked_section` and
+`cloning_source_section` are the finite certificates;
+`assemble_with_cloning_and_wanderers` specializes the existing assembly to
+the two concrete section inventories. The new fail-closed
+`verify_locked_cloning.py` compares the full ordered Appendix C source
+event stream and checks the Lean projection. The source comparison and
+kernel build must succeed before counting this new candidate as a
+completed section; this draft does not claim a new CI pass in advance.
+
 ## Dependencies
 
 The target's four closed prerequisites are
@@ -116,7 +157,7 @@ No open analytic ledger obligation is used as a proved premise.
 
 ## Boundary
 
-Do not promote the parent to proved. The proposed finite-map decomposition has exactly eight named open parts: `ValueSectionMap`, `OptimismSectionMap`, `DichotomySectionMap`, `TameSectionMap`, `WaveSectionMap`, `MarkingsSectionMap`, `TranslationSectionMap`, and `CloningSectionMap`. `wanderers_source_section` proves the ninth case outright, and `assemble_native_source_boundary_map` supplies the finite global source-boundary map from those eight parts. `every_section_strict` checks that each named section has fewer actual archived occurrences than the whole. Each remaining section must provide independently source-audited prose and symbol-use inventories and a checked package over its exact occurrences; an empty or self-generated inventory is not a semantic source audit. The checked finite table is a
+Do not promote the parent to proved. Before validation of the new C package, the finite-map decomposition has eight named open parts: `ValueSectionMap`, `OptimismSectionMap`, `DichotomySectionMap`, `TameSectionMap`, `WaveSectionMap`, `MarkingsSectionMap`, `TranslationSectionMap`, and `CloningSectionMap`. `wanderers_source_section` proves the ninth case outright, and `assemble_native_source_boundary_map` supplies the finite global source-boundary map from those eight parts. `every_section_strict` checks that each named section has fewer actual archived occurrences than the whole. Each remaining section must provide independently source-audited prose and symbol-use inventories and a checked package over its exact occurrences; an empty or self-generated inventory is not a semantic source audit. The checked finite table is a
 strict nonempty subset of the actual source occurrences and is reusable
 in the full source-map construction. The new fail-closed checker is intended to certify lexical source coverage and the links of each printed math island and prose clause to the finite table. Its source comparison must succeed in CI before asserting that the transcript matches the locked TeX. It does not prove semantic correctness of the authored finite grammar, infer unstated analytic arguments, elaborate geometric predicate strings into propositions, or establish cross-section binding compatibility. The source was unavailable to the local shell, so the full source comparison is not claimed to have run locally. In particular US-05 is
 the separate localized Wanderers call in §5 at not-all-good2.tex:498,
