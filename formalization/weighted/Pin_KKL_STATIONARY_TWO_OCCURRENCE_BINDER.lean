@@ -24,7 +24,7 @@ structure Stage (Z : Type*) where
   finishInterval : Set Z
 
 def StageValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] {S : Setting X V}
-    (D : OccurrenceData S Z) (r : ℕ) (previous : OpenPath Z)
+    (D : OccurrenceData S Z) (r : Nat) (previous : OpenPath Z)
     (E : Stage Z) : Prop :=
   ProperEnds D.step D.stepBoundary E.gamma E.startEnd E.finishEnd ∧
   range E.gamma ⊆ E.component ∧
@@ -44,15 +44,15 @@ def StageValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [Metric
 /-- The full segmented tower with all cumulative windows and actual
 prefix traces. Prefix coordinates can be strict truncations. -/
 structure Tower (Z : Type*) where
-  beta : ℕ → OpenPath Z
-  prefix : ℕ → OpenPath Z
-  stage : ℕ → Stage Z
-  cumulative : ℕ → ℕ → UnitOpen → UnitOpen
+  beta : Nat → OpenPath Z
+  pre : Nat → OpenPath Z
+  stage : Nat → Stage Z
+  cumulative : Nat → Nat → UnitOpen → UnitOpen
   fullStart : Z
   fullFinish : Z
 
 def TowerValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] {S : Setting X V}
-    (D : OccurrenceData S Z) (h : ℕ) (alpha : OpenPath Z)
+    (D : OccurrenceData S Z) (h : Nat) (alpha : OpenPath Z)
     (T : Tower Z) : Prop :=
   T.beta 0 = alpha ∧
   (∀ r, 0 < r → r ≤ h →
@@ -61,18 +61,18 @@ def TowerValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [Metric
   (∀ r m, r ≤ m → m < h →
     T.cumulative r (m+1) = T.cumulative r m ∘ (T.stage (m+1)).window) ∧
   (∀ m, 0 < m → m ≤ h →
-    Continuous (T.prefix m) ∧ range (T.prefix m) ⊆ D.pulled m ∧
-    (∀ t, D.I m (T.prefix m t) = alpha (T.cumulative 0 m t)) ∧
-    (∀ t, D.P m (T.prefix m t) = T.beta m t) ∧
+    Continuous (T.pre m) ∧ range (T.pre m) ⊆ D.pulled m ∧
+    (∀ t, D.I m (T.pre m t) = alpha (T.cumulative 0 m t)) ∧
+    (∀ t, D.P m (T.pre m t) = T.beta m t) ∧
     (∀ r, 0 < r → r ≤ m → ∀ t,
-      D.coord m r (T.prefix m t) = (T.stage r).gamma (T.cumulative r m t))) ∧
-  ProperEnds (D.pulled h) (D.pulledBoundary h) (T.prefix h) T.fullStart T.fullFinish ∧
+      D.coord m r (T.pre m t) = (T.stage r).gamma (T.cumulative r m t))) ∧
+  ProperEnds (D.pulled h) (D.pulledBoundary h) (T.pre h) T.fullStart T.fullFinish ∧
   T.beta h ∈ D.output h ∧ D.Wave h (D.output h)
 
 /-- The two portions use the same marked contact occurrence, with
 the induced orientation from BL0 to the non-BL0 end. -/
 def RouteEnds {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] {S : Setting X V}
-    (D : OccurrenceData S Z) (h : ℕ) (alpha : OpenPath Z)
+    (D : OccurrenceData S Z) (h : Nat) (alpha : OpenPath Z)
     (u : ℝ) (deep : Z) (incoming : Bool) (T : Tower Z) : Prop :=
   if incoming then
     Window (T.cumulative 0 h) 0 u true ∧ T.fullFinish = deep ∧
@@ -85,7 +85,7 @@ def RouteEnds {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricS
 distinctness; no equality or inequality of untagged terminal images
 is imposed by this definition. -/
 def BoundPair {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] {S : Setting X V}
-    (D : OccurrenceData S Z) (h : ℕ) (alpha : OpenPath Z)
+    (D : OccurrenceData S Z) (h : Nat) (alpha : OpenPath Z)
     (u : ℝ) (deep : Z) (minus plus : Tower Z) : Prop :=
   0 < u ∧ u < 1 ∧ D.contactAt h alpha u deep ∧
   TowerValid D h alpha minus ∧ TowerValid D h alpha plus ∧

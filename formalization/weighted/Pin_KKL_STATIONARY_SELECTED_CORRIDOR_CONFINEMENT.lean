@@ -88,16 +88,16 @@ def CorridorValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [Met
   ProperEnds (sourceAnnulus S D n G) (C.primeEnds G.Vn)
     R.lambda R.startEnd R.finishEnd ∧
   EmbeddedPath R.lambda ∧ EmbeddedPath R.lifted ∧
-  (∀ t, R.lifted t = T.prefix (n+1) (R.window t) ∧
+  (∀ t, R.lifted t = T.pre (n+1) (R.window t) ∧
     R.lifted t = G.graph (R.lambda t)) ∧
   ProperEnds (targetAnnulus S D G) (C.primeEnds G.W1)
     (degreeMap C n ∘ R.lambda) R.targetStart R.targetFinish ∧
   EmbeddedPath (degreeMap C n ∘ R.lambda) ∧
   (∃ e : range R.lambda ≃ₜ range (degreeMap C n ∘ R.lambda),
     ∀ z, (e z : Z) = degreeMap C n z) ∧
-  {t : UnitOpen | D.P (n+1) (T.prefix (n+1) t) ∈ targetAnnulus S D G} =
+  {t : UnitOpen | D.P (n+1) (T.pre (n+1) t) ∈ targetAnnulus S D G} =
     range R.window ∧
-  D.P (n+1) '' range (T.prefix (n+1)) ∩ targetAnnulus S D G =
+  D.P (n+1) '' range (T.pre (n+1)) ∩ targetAnnulus S D G =
     D.P (n+1) '' range R.lifted ∧
   D.P (n+1) '' range R.lifted = degreeMap C n '' range R.lambda
 
