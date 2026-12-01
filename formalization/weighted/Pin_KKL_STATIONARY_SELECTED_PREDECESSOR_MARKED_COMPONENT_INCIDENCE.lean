@@ -162,5 +162,9 @@ def IsParabolicallyBounded (g : ℂ → ℂ) (A R : Set ℂ) (P b q : ℕ) : Pro
     g '' smallJulia g R P i ⊆
       ⋃ j ∈ {j : ℕ | j < q ∧ (j ≤ b ∨ q - j ≤ b)}, limb g A j
 
+/-- A periodic or preperiodic point of the induced physical dynamics. -/
+def HasFiniteOrbit (g : ℂ → ℂ) (z : ℂ) : Prop :=
+  ∃ m n : ℕ, m < n ∧ (g^[m]) z = (g^[n]) z
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
