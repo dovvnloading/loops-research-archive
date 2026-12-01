@@ -16,10 +16,14 @@ The component certificate is the one used by central_parent_induction in
 StationaryProperParentSelection. -/
 structure Chain (X : Type*) [TopologicalSpace X] (b P : ℕ) where
   F : X → X
-  T D : Set X
+  T : Set X
+  D : Set X
   K : Fin P → Set X
-  Q L Omega : ℕ → Set X
-  alpha mark : ℕ → X
+  Q : ℕ → Set X
+  L : ℕ → Set X
+  Omega : ℕ → Set X
+  alpha : ℕ → X
+  mark : ℕ → X
   critical : X
   criticalIndex : Fin P
   continuousF : Continuous F
@@ -68,7 +72,9 @@ def Chain.address {X : Type*} [TopologicalSpace X] {b P : ℕ}
 natural projection; the open optional full identification package is not
 a field. Its native identity is a source-level input, not a theorem here. -/
 structure Setting (X V : Type*) [TopologicalSpace X] [TopologicalSpace V] where
-  b q P : ℕ
+  b : ℕ
+  q : ℕ
+  P : ℕ
   rotationDenominator : 2 ≤ q
   highType : b < q
   periodBound : q ≤ P
