@@ -6181,6 +6181,9 @@
     "theorems": {
       "formalization/weighted/Pin_KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT.lean": [
         "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT.statement_def"
+      ],
+      "formalization/weighted/Pin_KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE.lean": [
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE.statement_def"
       ]
     },
     "obligations": [
