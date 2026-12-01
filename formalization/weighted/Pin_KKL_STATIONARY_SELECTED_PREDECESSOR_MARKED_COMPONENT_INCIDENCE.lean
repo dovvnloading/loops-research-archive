@@ -206,5 +206,18 @@ def selectedPredecessor (g : ℂ → ℂ) (A R : Set ℂ) (P : ℕ) : ℕ → Se
       connectedComponentIn
         (filledJulia g A ∩ g ⁻¹' selectedPredecessor g A R P n) x
 
+/-- The depth-b physical contact implication. No LC, model-lift or
+full-preimage hypothesis. The non-LC carrier definition still needs the
+source identification disclosed in the contribution note. -/
+def Statement : Prop :=
+  ∀ (f iota g : ℂ → ℂ) (U V A B R S : Set ℂ) (P b q : ℕ),
+    IsPsiQuadraticLike f iota g U V A B →
+    IsPrimePrimitiveReturn g A B R S P →
+    PeriodicallyRepelling g A →
+    IsParabolicallyBounded g A R P b q →
+    b < q →
+    (selectedPredecessor g A R P b ∩ HubbardCarrierCandidate g A R P).Nonempty →
+    ∃ i : Fin P, (smallJulia g R P i.val ∩ selectedPredecessor g A R P b).Nonempty
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
