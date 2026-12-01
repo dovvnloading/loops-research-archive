@@ -254,6 +254,84 @@ available hypothesis. A proof of that remaining binding, or an
 actual wrong-sheet path satisfying the *full* declared itinerary,
 is still needed before this row can be recorded proved or false.
 
+
+### 5. Continuation: the actual wrong-sheet mark test, not just its terminal image
+
+The first proposed falsification test is the exact depth-one witness of
+#316/#160 in section 4. In that same ordinary polynomial-like
+representative, put \(s=-c_*\). The certified bracket gives
+\(1.79<s<1.80\). Hence, using squared rational bounds,
+\[
+ -1.35<v=-\sqrt{s}<-1.30,\qquad
+ -1<a=(1-\sqrt{1+4s})/2<-0.9 .
+\]
+Together with \(x_4<-1.7\) this gives \(x_4<v<a\), strictly. The
+old carrier is the real interval \([c_*,x_2]\) and the pulled carrier
+is \([c_*,-c_*]\). Thus both physical accesses of \(v\) occur in
+the old, noncentral portion of the slit, not at an attachment or a
+marked cut of the central small Julia continuum. The other preimage
+\(-v\) of zero is in the interior of \(Q_1=[x_5,x_2]\), since the
+actual critical inverse maps \(Q_0\) homeomorphically to \(Q_1\).
+For the source covering marking the two inverse-side occurrences
+over zero therefore belong to distinct covering lifts.
+
+Now test the *immersion* marking too, rather than just this covering
+calculation. The genuine inclusion on the interval complements is
+unchanged on both local sides of \(v\). There is exactly one new
+carrier component, \((x_2,-c_*]\), attached at \(x_2\) (in \(Q_1\)).
+The geometric interval rule of the imported
+KKL_IDEAL_PULLBACK_NATIVE (Proposition 6.5) includes the old
+central side over \(Q_1\) and the complete new attached-component
+boundary there. Consequently the physical support of that
+immersion-pulled central mark is contained in \([x_5,-c_*]\);
+this is disjoint from both access landings at \(v\). This assertion
+also holds for the closure of that mark. It is immaterial which
+bank of the negative slit the semicircle uses. This proves that
+the proposed explicit witness, despite \(P_1(v)=0\in Q_0\),
+does not carry the central geometric \(Q_1\) immersion mark.
+It does not exclude arbitrary other native restrictions or prove
+emptiness of the residual.
+
+The distinction between literal and geometric ideal pullbacks
+cannot be suppressed to manufacture a counterexample. In
+[the archived maximal-component slit analysis](../../research/independent_audits/immersion_mark_resolution_20261124/NOTE.md)
+and [native marking audit](../../research/independent_audits/native_mark_attack_20261124/NOTE.md),
+the geometric slit pullback is determined by the contour collapse,
+with the actual proper-path convention tracked separately.
+[The canonical-localization uniqueness audit](../../research/independent_audits/issue40_canonical_localization_uniqueness_failure_20261124.md)
+also gives a distinct, genuine psi-ql example in which the raw
+maximal-subset operation in Appendix A.3.2 has overlapping labels.
+Those raw labels are not the connected open interval marking of
+Propositions 6.5--6.6. In particular, assigning an overlapping raw
+label to a wrong sheet there is not verification of the full
+central marking hypothesis here. That audit is not a counterexample
+to the repaired geometric marking, and its example is not
+the ordinary polynomial-like representative tested above.
+
+The precise unresolved step is still a source-defined map from
+the declaration in the ledger to the actual specified endpoint:
+neither the phrase in the original selected-predecessor note
+(section 7), nor the referee's accepted partition in #316, nor
+the later #328/#337 partitions defines the domain of admissible
+declarations in a way that identifies the same-end membership in
+the selected covering interval. Importing a hypothetical successful
+marked-access realization, or defining the declaration to be this
+membership, would assume the missing bridge. Likewise one cannot
+count an allegedly nonempty successful subclass of missed contacts:
+the existing implication from ProperParentSelection contradicts
+MissedContact on the exact native chain.
+
+This continuation does not change the mathematical claim or
+propose any ledger update. The numerical and marking test above
+uses the already established real carrier and the imported
+geometric interval rule, rather than presenting arithmetic on
+a model slit as a Lean counterexample. The reported CI elaboration
+errors in the pre-existing critical_orbit_unique proof have been
+addressed by explicit iterate rewrite arguments in commit
+bc39c02aad237f1aadfa28e69343411121337be5; the source-level
+correction is subject to exact-head CI.
+
+
 ## Dependencies
 
 KKL_STATIONARY_SELECTED_PREDECESSOR_CHAIN,
@@ -261,6 +339,7 @@ KKL_STATIONARY_SELECTED_SMALL_JULIA_PREDECESSOR_CHAIN,
 KKL_STATIONARY_CRITICAL_LIMB_INVERSE_BRANCH,
 PQL_ITERATE_FILLED_GRAPH_NATURALITY,
 KKL_NATIVE_TERMINAL_HUBBARD_CARRIER_FULLNESS,
+KKL_IDEAL_PULLBACK_NATIVE (geometric marking test only),
 the proved physical-root theorem from #316, the singleton-impression
 theorem from #328, native root connectedness from #337, and the
 closed monotone preimage theorem already in StationaryMonotoneGeometry.
