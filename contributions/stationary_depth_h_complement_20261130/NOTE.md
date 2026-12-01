@@ -51,7 +51,7 @@ P_H of a cofinal tail lies eventually inside each defining shadow of
 that very base prime end. This is the hcofinal input, not an assumption
 about its landing or the desired selection. The ordinary null
 crosscut chain, full carrier and ambient quotient data of
-[merged #328](../stationary_complement_singleton_20261129/NOTE.md#native-source-substitution)
+[merged #328](../stationary_complement_singleton_20261129/NOTE.md#stationary-complement-singleton-20261129)
 are properties of this base end and the ambient filled continuum.
 Neither requires a further covering step nor an n<H inequality.
 The source transport in #328 is unchanged: use the same-filled
@@ -86,7 +86,7 @@ J_H intersect Q_0 empty. Use the already archived
 for every physical subcontinuum U, its nonempty intersection with
 a whole punctured limb is connected. Do not re-prove the bridge.
 The source substitution in
-[merged #337](../stationary_disconnected_root_only_20261129/NOTE.md#2-supply-those-hypotheses-for-the-very-objects-of-this-row)
+[merged #337](../stationary_disconnected_root_only_20261129/NOTE.md#stationary-disconnected-root-only-20261129)
 applies to the actual native T, without any saturated-carrier
 hypothesis. The auxiliary Kiwi quotient is a dendrite, hence locally
 path connected; the singleton fiber of a transports D as an entire
