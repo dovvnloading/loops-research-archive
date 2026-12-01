@@ -128,5 +128,10 @@ def externalRay (h : ℂ → ℂ) (t : ℝ) : Set ℂ :=
 def RayLandsAt (K : Set ℂ) (h : ℂ → ℂ) (t : ℝ) (x : ℂ) : Prop :=
   closure (externalRay h t) ∩ K = {x}
 
+/-- The closure of the physical exterior sector between two ordered rays. -/
+def closedSector (h : ℂ → ℂ) (a b : ℝ) : Set ℂ :=
+  closure (h '' {z : ℂ | ∃ r t : ℝ,
+    1 < r ∧ a < t ∧ t < b ∧ z = (r : ℂ) * angleDirection t})
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
