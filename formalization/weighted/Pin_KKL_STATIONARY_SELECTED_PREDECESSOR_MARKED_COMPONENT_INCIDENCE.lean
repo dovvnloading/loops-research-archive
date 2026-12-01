@@ -36,5 +36,10 @@ def IsDoubleBranchedCover (f : ℂ → ℂ) (U V : Set ℂ) : Prop :=
     ∀ y ∈ V, y ≠ f c →
       ∃ x₁ x₂ : ℂ, x₁ ≠ x₂ ∧ U ∩ f ⁻¹' {y} = {x₁, x₂}
 
+/-- An actual quadratic-like map on relatively compact Jordan disks. -/
+def IsQuadraticLike (f : ℂ → ℂ) (U V : Set ℂ) : Prop :=
+  IsJordanDisk U ∧ IsJordanDisk V ∧ IsCompact (closure U) ∧
+  closure U ⊆ V ∧ IsDoubleBranchedCover f U V
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
