@@ -11,6 +11,7 @@ structure CollarGeometry (Z : Type*) where
   W1 : Set Z
   graph : Z → Z
   tau : Z → Z
+  centralTau : Z → Z
 
 def targetMark {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] (S : Setting X V) (D : OccurrenceData S Z) : Set Z :=
   D.embed '' (S.physical.F '' S.physical.Q 0)
@@ -27,6 +28,10 @@ def degreeMap {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricS
     (C : CollarData D) (n : ℕ) : Z → Z :=
   C.ambientF^[n+1]
 
+def centralAnnulus {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z]
+    (S : Setting X V) (D : OccurrenceData S Z) (W : AccessWord X Z) : Set Z :=
+  (W.separator 0).U \ (D.embed '' S.physical.Q 0)
+
 /-- Source §5.1 and the graph identities (7.2a); the fiber description
 specifies exactly two sheets, independently of any marked route. -/
 def GeometryValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [MetricSpace Z] {S : Setting X V} {D : OccurrenceData S Z}
@@ -38,6 +43,14 @@ def GeometryValid {X V Z : Type*} [TopologicalSpace X] [TopologicalSpace V] [Met
   (∀ z ∈ G.Vn, D.I (n+1) (G.graph z) = z ∧
     D.P (n+1) (G.graph z) = degreeMap C n z) ∧
   ContinuousOn G.graph G.Vn ∧
+  C.conformal G.Vn (W.separator 0).U (C.ambientF^[n]) ∧
+  (C.ambientF^[n]) '' sourceAnnulus S D n G = centralAnnulus S D W ∧
+  MapsTo G.centralTau (centralAnnulus S D W) (centralAnnulus S D W) ∧
+  ContinuousOn G.centralTau (centralAnnulus S D W) ∧
+  (∀ z ∈ centralAnnulus S D W, G.centralTau z ≠ z ∧
+    G.centralTau (G.centralTau z) = z ∧ C.ambientF (G.centralTau z) = C.ambientF z) ∧
+  (∀ z ∈ sourceAnnulus S D n G,
+    (C.ambientF^[n]) (G.tau z) = G.centralTau ((C.ambientF^[n]) z)) ∧
   MapsTo (degreeMap C n) (sourceAnnulus S D n G) (targetAnnulus S D G) ∧
   degreeMap C n '' sourceAnnulus S D n G = targetAnnulus S D G ∧
   IsConnected (sourceAnnulus S D n G) ∧ IsConnected (targetAnnulus S D G) ∧
