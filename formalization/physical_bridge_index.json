@@ -6183,7 +6183,8 @@
         "statement_def"
       ],
       "formalization/weighted/Pin_KKL_STATIONARY_TYPED_BOUNDED_DEGREE_PUSHFORWARD.lean": [
-        "statement_def"
+        "statement_def",
+        "decomposition"
       ]
     },
     "obligations": [

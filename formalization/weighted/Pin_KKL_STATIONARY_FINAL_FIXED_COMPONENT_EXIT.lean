@@ -10,7 +10,7 @@ are the native analytic objects (not proofs that eligible exits exist).
 See the packet for the interpretation and its formalization boundary.
 -/
 
-open Set
+open Set Function
 
 namespace KKLStationaryFinal
 
@@ -20,6 +20,18 @@ def DegreeAtMost {I J : Type} (p : I → J) (E : Set I) (d : ℕ) : Prop :=
 def CertifiedTwo {I J : Type} (p : I → J) (E : Set I) : Prop :=
   E.Nonempty ∧ ∀ y ∈ p '' E,
     Nonempty ({x : I // x ∈ E ∧ p x = y} ≃ Fin 2)
+
+/-- The composition of the actual one-step ideal-boundary covering maps. -/
+def endProject (Z : ℕ → Type) (p : (n : ℕ) → Z (n + 1) → Z n) :
+    (n : ℕ) → Z n → Z 0
+  | 0, z => z
+  | n + 1, z => endProject Z p n (p n z)
+
+/-- Binary labels of the actual consecutive covering fibers. -/
+def sheetCode (Z : ℕ → Type) (p : (n : ℕ) → Z (n + 1) → Z n)
+    (label : (n : ℕ) → Z (n + 1) → Fin 2) : (n : ℕ) → Z n → ℕ
+  | 0, _ => 0
+  | n + 1, z => 2 * sheetCode Z p label n (p n z) + (label n z).val
 
 /-- Shared source interface; no particular exit or target comparison is supplied. -/
 structure Setting (X P L C I J : Type) [TopologicalSpace X]
@@ -53,6 +65,9 @@ structure Setting (X P L C I J : Type) [TopologicalSpace X]
   canonicalImages : ∀ r : ℕ, (r = b ∨ r = b + 1) →
     f '' (graph '' LoopsStationaryPhysicalItinerary.limbItinerary F D Q0 r) =
       (F^[b + 2 - r]) '' Q0
+  continuumDegree : Set X → ℕ
+  canonicalContinuumDegreeTwo : ∀ r : ℕ, (r = b ∨ r = b + 1) →
+    continuumDegree (graph '' LoopsStationaryPhysicalItinerary.limbItinerary F D Q0 r) = 2
   A : ℕ → Set P
   stationaryBorel : ∀ n ≤ b + 2, MeasurableSet (A n)
   stationaryNested : ∀ n < b + 2, A (n + 1) ⊆ A n
@@ -73,17 +88,30 @@ structure Setting (X P L C I J : Type) [TopologicalSpace X]
   sourceSubordinate : L → Set I → Prop
   targetMinimal : C → Prop
   iotaRetained : P → Set L
+  /- Each one-step covering has at most two sheets. Label each fiber,
+     without assuming a sharp degree or the total bound on a marked end. -/
+  endAt : ℕ → Type
+  endStep : (n : ℕ) → endAt (n + 1) → endAt n
+  endSheet : (n : ℕ) → endAt (n + 1) → Fin 2
+  endStep_inj : ∀ n < b + 2,
+    Function.Injective (fun x : endAt (n + 1) => (endStep n x, endSheet n x))
+  sourceEndId : I ≃ endAt (b + 2)
+  targetEndId : J ≃ endAt 0
   fIdeal : I → J
+  fIdeal_comp : ∀ x : I, targetEndId (fIdeal x) =
+    endProject endAt endStep (b + 2) (sourceEndId x)
   coverPush : Set L → Set C
   coverPushTrace : ∀ B : Set L, ∀ γ ∈ coverPush B,
-    ∃ β ∈ B, targetTrace γ = f '' sourceTrace β
+    ∃ β ∈ B, targetTrace γ = f '' sourceTrace β ∧
+      ((targetStart γ = fIdeal (sourceStart β) ∧
+        targetFinish γ = fIdeal (sourceFinish β)) ∨
+       (targetFinish γ = fIdeal (sourceStart β) ∧
+        targetStart γ = fIdeal (sourceFinish β)))
   WParent : Set P → ℝ
   WSource : Set L → ℝ
   WTarget : Set C → ℝ
   WRF : ℝ
   WRF_nonneg : 0 ≤ WRF
-  /- The total covering bound, not a certificate of local degree two. -/
-  totalCover : DegreeAtMost fIdeal Set.univ (2 ^ (b + 2))
   /- KKL general covering pushforward bound, master 2075--2078. -/
   importedPushforward : ∀ (B : Set L) (E : Set I) (d : ℕ),
     MeasurableSet B →
@@ -105,7 +133,7 @@ structure ExitData (s : Setting X P L C I J) where
   Q : Set X
   B : Set L
   E : Set I
-  choose : {x : P // x ∈ s.A (s.b + 2)} → L
+  select : {x : P // x ∈ s.A (s.b + 2)} → L
 
 /-- Actual terminal exit clauses; the selection resolves repeated incidences
 by taking one occurrence per parent, not by counting a geometric path twice. -/
@@ -114,13 +142,13 @@ def ExitConditions (s : Setting X P L C I J) (e : ExitData s) : Prop :=
     (∃ x ∈ e.Q, e.Q = connectedComponentIn (s.f ⁻¹' s.Kcal) x) ∧
     e.E.Nonempty ∧ (∃ k : ℕ, e.E ∈ s.fineMulti k) ∧
     (∀ x ∈ e.E, s.sourceComponent x = some e.Q) ∧
-    MeasurableSet e.B ∧ Measurable e.choose ∧ Function.Injective e.choose ∧
-    e.B = Set.range e.choose ∧
+    MeasurableSet e.B ∧ Measurable e.select ∧ Function.Injective e.select ∧
+    e.B = Set.range e.select ∧
     (∀ β ∈ e.B, s.sourceProper β) ∧
     (∀ β ∈ e.B, ∀ γ ∈ e.B, β ≠ γ →
       Disjoint (s.sourceTrace β) (s.sourceTrace γ)) ∧
     (∀ α : {x : P // x ∈ s.A (s.b + 2)},
-      let β := e.choose α
+      let β := e.select α
       β ∈ s.iotaRetained α.1 ∧
       (∃ x ∈ s.sourceTrace β, s.sourceTrace β =
         connectedComponentIn ((s.f ⁻¹' s.Kcal)ᶜ ∩ s.iota ⁻¹' s.parentTrace α.1) x) ∧
@@ -153,13 +181,13 @@ theorem statement_def (s : Setting X P L C I J) :
     (∃ x ∈ e.Q, e.Q = connectedComponentIn (s.f ⁻¹' s.Kcal) x) ∧
     e.E.Nonempty ∧ (∃ k : ℕ, e.E ∈ s.fineMulti k) ∧
     (∀ x ∈ e.E, s.sourceComponent x = some e.Q) ∧
-    MeasurableSet e.B ∧ Measurable e.choose ∧ Function.Injective e.choose ∧
-    e.B = Set.range e.choose ∧
+    MeasurableSet e.B ∧ Measurable e.select ∧ Function.Injective e.select ∧
+    e.B = Set.range e.select ∧
     (∀ β ∈ e.B, s.sourceProper β) ∧
     (∀ β ∈ e.B, ∀ γ ∈ e.B, β ≠ γ →
       Disjoint (s.sourceTrace β) (s.sourceTrace γ)) ∧
     (∀ α : {x : P // x ∈ s.A (s.b + 2)},
-      let β := e.choose α
+      let β := e.select α
       β ∈ s.iotaRetained α.1 ∧
       (∃ x ∈ s.sourceTrace β, s.sourceTrace β =
         connectedComponentIn ((s.f ⁻¹' s.Kcal)ᶜ ∩ s.iota ⁻¹' s.parentTrace α.1) x) ∧
