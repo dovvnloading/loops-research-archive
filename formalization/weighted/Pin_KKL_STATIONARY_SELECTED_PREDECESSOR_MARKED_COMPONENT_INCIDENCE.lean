@@ -1,0 +1,25 @@
+import Mathlib
+
+/-!
+# Native physical stationary marked-component incidence
+
+Statement pin only. The analytic data live in the complex plane.
+See the contribution note for the exact source correspondence and the
+remaining non-LC carrier identification boundary.
+-/
+
+namespace KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
+
+open Set Function Filter Topology
+open Classical
+noncomputable section
+
+/-- A conformal disk in the plane, by a biholomorphic disk coordinate. -/
+def IsConformalDisk (U : Set ℂ) : Prop :=
+  IsOpen U ∧ ∃ h : ℂ → ℂ,
+    BijOn h (Metric.ball (0 : ℂ) 1) U ∧
+    DifferentiableOn ℂ h (Metric.ball (0 : ℂ) 1) ∧
+    ∀ z ∈ Metric.ball (0 : ℂ) 1, deriv h z ≠ 0
+
+end
+end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
