@@ -2,6 +2,7 @@
 """Independently compare Value's authored demand package with locked source."""
 import importlib.util
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -116,7 +117,25 @@ def locked():
         start,end=gen.line_span_offsets(s.text,s.line_starts,T["firstLine"],T["lastLine"])
         occ=[o for o in M["occurrences"] if o["source_file"]==s.file and start<=o["char_offset"]<end]
         atomic=[(o["char_offset"]-start,o["char_end_offset_exclusive"]-start,o["id"]) for o in occ]
-        events=v.source_events(s.active_text[start:end],atomic,{"PF":["Perron","Frobenius"]})
+        aliases={"PF":["Perron","Frobenius"],"pql":["psi","ql"]}
+        unresolved=[]
+        # The extra aliases are only used for diagnostics: a nonempty list
+        # always fails, even when every other event matches.
+        while True:
+            try:
+                events=v.source_events(s.active_text[start:end],atomic,aliases)
+                break
+            except AssertionError as exc:
+                unknown=re.fullmatch(r"unclassified prose TeX command \\([A-Za-z@]+) at section offset (\d+)",str(exc))
+                if unknown is None:
+                    print("VALUE_UNKNOWN_PROSE "+json.dumps(unresolved),flush=True)
+                    raise
+                command=unknown.group(1)
+                require(command not in aliases,"repeated unknown prose command")
+                unresolved.append([command,int(unknown.group(2))])
+                aliases[command]=[command]
+        if unresolved:
+            print("VALUE_UNKNOWN_PROSE "+json.dumps(unresolved),flush=True)
         main=next(z for z in gen.load_sources() if z.file=="waves-with-Misha.tex")
         macros=v.macro_definitions(main.active_text[:gen.line_span_offsets(main.text,main.line_starts,1,687)[1]])
         locate=lambda offset:gen.position(s.line_starts,start+offset)
@@ -136,7 +155,7 @@ def locked():
             require(actual_atoms==c["atoms"],"atom range mismatch "+c["name"])
             maths=[e for e in part if e[2]=="@"]
             digest=v.sha("\x1f".join(e[2] for e in part).encode("ascii"))
-            same=(len(maths)==len(c["math"]) and all(v.math_tokens(e[3],macros)==v.math_tokens(m["formula"],macros) for e,m in zip(maths,c["math"])))
+            same=(c["events"]>0 and len(maths)==len(c["math"]) and all(v.math_tokens(e[3],macros)==v.math_tokens(m["formula"],macros) for e,m in zip(maths,c["math"])))
             if (len(part),digest)!=(c["events"],c["sha256"]) or not same:
                 errors.append(c["name"])
                 diagnostics.append([c["name"],len(part),digest,[[locate(e[0]),e[3]] for e in maths]])
@@ -146,6 +165,7 @@ def locked():
             for j in range(0,len(diagnostics),3):
                 print("VALUE_LOCKED_DIAGNOSTIC "+json.dumps(diagnostics[j:j+3],ensure_ascii=True,separators=(",",":")),flush=True)
             raise SystemExit("Value locked transcript mismatch: "+", ".join(errors))
+        require(not unresolved,"unclassified prose commands: "+repr(unresolved))
         origins,atoms,count=v.check_transcript(events,T["clauses"],macros,locate)
         require(origins==[p["origin"] for p in T["proseRows"]] and atoms==[p["id"] for p in T["atomicRows"]],"transcript join mismatch")
         print(f"RESULT: PASS locked Value: {count} printed math islands and {len(events)} ordered events, all typed links match Lean")
