@@ -25,5 +25,16 @@ def IsConformalDisk (U : Set ℂ) : Prop :=
 def IsJordanDisk (U : Set ℂ) : Prop :=
   ∃ h : ℂ ≃ₜ ℂ, h '' Metric.ball (0 : ℂ) 1 = U
 
+/-- Holomorphic proper degree two, with the single branch point.
+Compact preimages are relative to the source disk. -/
+def IsDoubleBranchedCover (f : ℂ → ℂ) (U V : Set ℂ) : Prop :=
+  DifferentiableOn ℂ f U ∧ MapsTo f U V ∧
+  (∀ C : Set ℂ, IsCompact C → C ⊆ V → IsCompact (U ∩ f ⁻¹' C)) ∧
+  ∃ c ∈ U, deriv f c = 0 ∧
+    (∀ x ∈ U, deriv f x = 0 ↔ x = c) ∧
+    (U ∩ f ⁻¹' {f c} = {c}) ∧
+    ∀ y ∈ V, y ≠ f c →
+      ∃ x₁ x₂ : ℂ, x₁ ≠ x₂ ∧ U ∩ f ⁻¹' {y} = {x₁, x₂}
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
