@@ -203,14 +203,14 @@ theorem critical_orbit_unique (F : X → X) (D : Set X)
     have hxD : (F^[n]) x ∈ D ∩ F ⁻¹' D := by
       refine ⟨hx n (by omega), ?_⟩
       change F ((F^[n]) x) ∈ D
-      rw [← Function.iterate_succ_apply']
+      rw [← Function.iterate_succ_apply' F n x]
       exact hx (n+1) (by omega)
     have hyD : (F^[n]) y ∈ D ∩ F ⁻¹' D := by
       refine ⟨hy n (by omega), ?_⟩
       change F ((F^[n]) y) ∈ D
-      rw [← Function.iterate_succ_apply']
+      rw [← Function.iterate_succ_apply' F n y]
       exact hy (n+1) (by omega)
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply'] at he
+    rw [Function.iterate_succ_apply' F n x, Function.iterate_succ_apply' F n y] at he
     exact ih (fun k hk => hx k (by omega))
       (fun k hk => hy k (by omega)) (hinj hxD hyD he)
 
