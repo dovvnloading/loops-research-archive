@@ -6184,6 +6184,9 @@
       ],
       "formalization/weighted/Pin_KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE.lean": [
         "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE.statement_def"
+      ],
+      "formalization/weighted/Pin_KKL_STATIONARY_INCOMING_WINDOW_ANCHOR.lean": [
+        "KKL_STATIONARY_INCOMING_WINDOW_ANCHOR.statement_def"
       ]
     },
     "obligations": [
