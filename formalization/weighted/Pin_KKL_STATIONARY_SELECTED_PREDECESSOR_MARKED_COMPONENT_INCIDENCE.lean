@@ -45,6 +45,11 @@ def IsQuadraticLike (f : ℂ → ℂ) (U V : Set ℂ) : Prop :=
 def filledJulia (f : ℂ → ℂ) (U : Set ℂ) : Set ℂ :=
   {z | ∀ n : ℕ, (f^[n]) z ∈ U}
 
+/-- The actual embedded map f ∘ iota⁻¹ on the restriction image.
+The inverse is chosen only on W where iota is a bijection. -/
+def inducedMap (f iota : ℂ → ℂ) (W : Set ℂ) (z : ℂ) : ℂ :=
+  if h : ∃ x ∈ W, iota x = z then f (Classical.choose h) else 0
+
 /-- The actual pair (f, iota) between conformal disks, with an embedded
 same-filled quadratic-like restriction g on A ⊂ B. K is defined by
 nonescape for that restriction, not supplied as independent data. -/
