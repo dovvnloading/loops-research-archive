@@ -215,8 +215,9 @@ def selectedPredecessor (g : ℂ → ℂ) (A R : Set ℂ) (P : ℕ) : ℕ → Se
 full-preimage hypothesis. The non-LC carrier definition still needs the
 source identification disclosed in the contribution note. -/
 def Statement : Prop :=
-  ∀ (f iota g : ℂ → ℂ) (U V A B R S : Set ℂ) (P b q : ℕ),
-    IsPsiQuadraticLike f iota g U V A B →
+  ∀ (f iota : ℂ → ℂ) (U V W A B R S : Set ℂ) (P b q : ℕ),
+    let g := inducedMap f iota W
+    IsPsiQuadraticLike f iota U V W A B →
     IsPrimePrimitiveReturn g A B R S P →
     PeriodicallyRepelling g A →
     IsParabolicallyBounded g A R P b q →
@@ -226,8 +227,9 @@ def Statement : Prop :=
 
 /-- Definitional unfolding only; no incidence theorem is proved. -/
 theorem statement_def : Statement ↔
-  ∀ (f iota g : ℂ → ℂ) (U V A B R S : Set ℂ) (P b q : ℕ),
-    IsPsiQuadraticLike f iota g U V A B →
+  ∀ (f iota : ℂ → ℂ) (U V W A B R S : Set ℂ) (P b q : ℕ),
+    let g := inducedMap f iota W
+    IsPsiQuadraticLike f iota U V W A B →
     IsPrimePrimitiveReturn g A B R S P →
     PeriodicallyRepelling g A →
     IsParabolicallyBounded g A R P b q →
