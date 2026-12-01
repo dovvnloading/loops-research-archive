@@ -133,5 +133,25 @@ def closedSector (h : ℂ → ℂ) (a b : ℝ) : Set ℂ :=
   closure (h '' {z : ℂ | ∃ r t : ℝ,
     1 < r ∧ a < t ∧ t < b ∧ z = (r : ℂ) * angleDirection t})
 
+/-- The q actual limbs are in positive circular order, starting at the
+critical limb. The noncritical limbs are advanced by one. The rays
+at alpha witness circular order, rather than labelling an arbitrary cycle. -/
+def IsRotationOne (g : ℂ → ℂ) (A : Set ℂ) (q : ℕ) : Prop :=
+  2 ≤ q ∧
+  alphaFixedPoint g A ∈ filledJulia g A ∧
+  g (alphaFixedPoint g A) = alphaFixedPoint g A ∧
+  ¬ IsConnected (filledJulia g A \ {alphaFixedPoint g A}) ∧
+  (∀ j < q, (limb g A j).Nonempty) ∧
+  (∀ i j : Fin q, i ≠ j → Disjoint (limb g A i.val) (limb g A j.val)) ∧
+  (⋃ j : Fin q, limb g A j.val) = filledJulia g A \ {alphaFixedPoint g A} ∧
+  g '' limb g A 0 = filledJulia g A ∧
+  (∀ j : ℕ, 0 < j → j < q →
+    BijOn g (limb g A j) (limb g A ((j + 1) % q))) ∧
+  ∃ h : ℂ → ℂ, IsExteriorChart (filledJulia g A) h ∧
+    ∃ a : ℕ → ℝ, a q = a 0 + 1 ∧
+      (∀ j < q, a j < a (j + 1)) ∧
+      (∀ j < q, RayLandsAt (filledJulia g A) h (a j) (alphaFixedPoint g A)) ∧
+      ∀ j < q, limb g A j ⊆ closedSector h (a j) (a (j + 1))
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
