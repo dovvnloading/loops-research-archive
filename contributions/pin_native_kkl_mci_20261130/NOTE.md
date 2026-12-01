@@ -79,7 +79,7 @@ Inspected the stationary carrier/model and actual-quadratic files, including `Le
 
 ### Verification
 
-Local environment has Python but no Lean, Lake, or gh and cannot resolve github.com for git clone. The GitHub connector was used to commit one definition at a time. The existing `cmd_lean_add` algorithm in code/contribute.py L747–825 was read; because a local checkout is unavailable the three registration edits are applied through the connector with that algorithm (route METADATA). This is not a claim that the Python command was executed locally. Kernel and intake CI are the compilation/check authority. No local RESULT: PASS is asserted.
+Local environment has Python but no Lean, Lake, or gh and cannot resolve github.com for git clone. The GitHub connector was used to commit one definition at a time. The existing `cmd_lean_add` algorithm in code/contribute.py L747–825 was read; because a local checkout is unavailable the three registration edits are applied through the connector with that algorithm (route METADATA). This is not a claim that the Python command was executed locally. The included `check_registration.py` is an intake diagnostic: it invokes the actual `python code/contribute.py lean-add` command from the checkout and requires byte-for-byte idempotence of the three registered files and NOTE.md. It restores any unexpected changes and fails rather than accepting a different registration. Kernel and intake CI are the compilation/check authority. No local RESULT: PASS is asserted.
 
 ## Dependencies
 
