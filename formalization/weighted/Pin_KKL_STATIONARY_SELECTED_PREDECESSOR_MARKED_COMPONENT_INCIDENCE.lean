@@ -92,5 +92,10 @@ def IsPrimePrimitiveReturn (g : ℂ → ℂ) (A B R S : Set ℂ) (P : ℕ) : Pro
     ¬ ∃ R' S' : Set ℂ, IsRenormalizationReturn g A B R' S' m) ∧
   ∀ i j : Fin P, i ≠ j → Disjoint (smallJulia g R P i.val) (smallJulia g R P j.val)
 
+/-- Every periodic point in the actual filled set has repelling multiplier. -/
+def PeriodicallyRepelling (g : ℂ → ℂ) (A : Set ℂ) : Prop :=
+  ∀ z ∈ filledJulia g A, ∀ n : ℕ, 0 < n → (g^[n]) z = z →
+    1 < ‖deriv (g^[n]) z‖
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
