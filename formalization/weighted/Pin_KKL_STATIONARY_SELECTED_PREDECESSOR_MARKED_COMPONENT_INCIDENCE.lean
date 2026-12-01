@@ -53,10 +53,12 @@ def inducedMap (f iota : ℂ → ℂ) (W : Set ℂ) (z : ℂ) : ℂ :=
 /-- The actual pair (f, iota) between conformal disks, with an embedded
 same-filled quadratic-like restriction g on A ⊂ B. K is defined by
 nonescape for that restriction, not supplied as independent data. -/
-def IsPsiQuadraticLike (f iota g : ℂ → ℂ) (U V A B : Set ℂ) : Prop :=
+def IsPsiQuadraticLike (f iota : ℂ → ℂ) (U V W A B : Set ℂ) : Prop :=
+  let g := inducedMap f iota W
   IsConformalDisk U ∧ IsConformalDisk V ∧ IsDoubleBranchedCover f U V ∧
   MapsTo iota U V ∧ DifferentiableOn ℂ iota U ∧
   (∀ x ∈ U, deriv iota x ≠ 0) ∧
+  IsOpen W ∧ W ⊆ U ∧ BijOn iota W A ∧
   IsQuadraticLike g A B ∧ B ⊆ V ∧
   IsCompact (filledJulia g A) ∧ IsConnected (filledJulia g A) ∧
   IsConnected (filledJulia g A)ᶜ ∧
@@ -64,9 +66,7 @@ def IsPsiQuadraticLike (f iota g : ℂ → ℂ) (U V A B : Set ℂ) : Prop :=
   IsConnected (U ∩ f ⁻¹' filledJulia g A) ∧
   IsConnected (U ∩ f ⁻¹' filledJulia g A)ᶜ ∧
   U ∩ iota ⁻¹' filledJulia g A = U ∩ f ⁻¹' filledJulia g A ∧
-  ∃ W : Set ℂ, IsOpen W ∧ W ⊆ U ∧
-    U ∩ f ⁻¹' filledJulia g A ⊆ W ∧ BijOn iota W A ∧
-    ∀ x ∈ W, g (iota x) = f x
+  U ∩ f ⁻¹' filledJulia g A ⊆ W
 
 /-- The unique critical point of the embedded quadratic-like restriction. -/
 def criticalPoint (g : ℂ → ℂ) (A : Set ℂ) : ℂ :=
