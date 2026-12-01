@@ -103,5 +103,10 @@ def alphaFixedPoint (g : ℂ → ℂ) (A : Set ℂ) : ℂ :=
     ¬ IsConnected (filledJulia g A \ {z})
   then Classical.choose h else 0
 
+/-- Actual punctured-filled-set component containing the j-th critical orbit point.
+Under rotation 1/q these are precisely the source's labelled limbs, j < q. -/
+def limb (g : ℂ → ℂ) (A : Set ℂ) (j : ℕ) : Set ℂ :=
+  connectedComponentIn (filledJulia g A \ {alphaFixedPoint g A}) ((g^[j]) (criticalPoint g A))
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
