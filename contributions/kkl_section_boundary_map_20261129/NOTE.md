@@ -213,3 +213,44 @@ The 24 exact source occurrences in lines 688–749 have distinct typed call reco
 ### Section 4: occupancy trichotomy
 
 The 28 exact source occurrences in lines 750–912 are covered by 57 typed call records, including 29 authored prose origins, 191 binders and 1202 operand sites. The transcript contains 206 printed math islands and 1041 ordered word/math/reference events. The literal source macro `\\per` is the full period throughout (not the independent crossing threshold `n`), so the earlier draft's supposed index ambiguity is corrected; the actual `J_k=\\partial^C K_j` index mismatch and `O(1)` versus `O(\\per)` remainder discrepancy remain separate demands. The actual limb sets, lifted vertices, ideal boundary intervals, hull edges, and geometric inverse-trace families are distinct. The full native occupancy theorem is imported only at its archived scope. The explicit theorem `assemble_with_dichotomy_optimism_value_cloning_wanderers` now supplies five section witnesses with four named complementary cases. Source and kernel verification on the exact head are required before claiming completion.
+
+
+### Four-part locked-transcript decomposition
+
+The five finite certificates already passed at `46a44ec`. The new theorem
+`locked_native_boundary_map_decomposition` proves a biconditional for
+`FullLockedNativeBoundaryMap`: the four named residual parts are
+`LockedTameSectionMap` (§5, 131 occurrences), `LockedWaveSectionMap`
+(§6, 152), `LockedMarkingsSectionMap` (Appendix A, 23), and
+`LockedTranslationSectionMap` (Appendix B, 6). Each requires its own
+independently supplied symbol/prose inventory, complete typed package and
+a transcript-to-binding join. The five completed sections use the actual
+existing packages AND their actual locked transcript certificates, rather
+than merely existential packages without transcript checks. The converse
+extracts each residual witness from the full checked finite map.
+`locked_map_to_native_map` recovers the earlier assembly conclusion.
+`locked_decomposition_counts` checks 84 completed and 312 residual
+atomic occurrences; `all_lift_restriction_types_distinct` gives
+constructor disjointness uniformly across carriers.
+
+**Ledger clause audit.** The section predicate checks scoped symbol and
+binder/constructor typing, source-occurrence identity and per-call origins,
+independent prose inventories, and total formal and hypothesis-operand
+substitutions in the finite table. The transcript joins printed math
+islands and reference/prose inventories to these tables. The separate
+lift and restriction constructors remain distinct. The prior lexical
+manifest is an input and no D/W/T display buckets are used as selectors;
+the two PR #287 obstructions remain unaffected. This is a decomposition
+of the finite checked source-map obligation, not a proof that the authored
+inventories exhaust all universal geometric demands or that their strings
+have the correct mathematical meaning. The independent source comparison,
+cross-section signature compatibility, and all unresolved semantic
+substitutions must still be audited for the strong ledger wording.
+In particular this is not a proof of the eight unresolved substitutions
+US-01--US-08 or of the analytic propositions named in the demands.
+
+The locked TeX is not in the Git tree and was not available to the local
+shell; the local environment has no Lean executable. No new section
+inventory is asserted on the basis of lexical references alone.
+CI must verify this head before the decomposition can be counted as
+kernel-checked. The parent remains open. No ledger/status record changes.

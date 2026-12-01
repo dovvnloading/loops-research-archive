@@ -10888,4 +10888,151 @@ theorem assemble_with_dichotomy_optimism_value_cloning_wanderers
   exact assemble_with_optimism_value_cloning_wanderers (withDichotomyInventory audit)
     dichotomy_source_section ht hw hm htr
 
+/-! The source-complete ledger is stronger than mere occurrence coverage.
+The finite decomposition below retains the independently audited inventory
+AND the locked lexical transcript in every section, with the five existing
+concrete witnesses supplied. No statement here asserts geometric truth or
+that an authored inventory exhausts the mathematical semantics of TeX. -/
+
+/-- Complete finite section data, including the transcript-to-binding join.
+Source comparison against the locked TeX is the separate Python gate. -/
+def LockedSectionBoundary (s : Section) (audit : SourceInventory)
+    (p : Package) (cs : List RawSourceClause) : Prop :=
+  CompleteSourceSection s audit p ∧ validLockedTranscript p cs = true
+
+def LockedTameSectionMap (audit : SourceInventory) : Prop :=
+  ∃ p cs, LockedSectionBoundary .tame audit p cs
+
+def LockedWaveSectionMap (audit : SourceInventory) : Prop :=
+  ∃ p cs, LockedSectionBoundary .wave audit p cs
+
+def LockedMarkingsSectionMap (audit : SourceInventory) : Prop :=
+  ∃ p cs, LockedSectionBoundary .markings audit p cs
+
+def LockedTranslationSectionMap (audit : SourceInventory) : Prop :=
+  ∃ p cs, LockedSectionBoundary .translation audit p cs
+
+def fixedCompletedInventory (audit : Section → SourceInventory) :
+    Section → SourceInventory
+  | .value => valueInventory
+  | .optimism => optimismInventory
+  | .dichotomy => dichotomyInventory
+  | .cloning => cloningInventory
+  | .wanderers => wanderersInventory
+  | .tame => audit .tame
+  | .wave => audit .wave
+  | .markings => audit .markings
+  | .translation => audit .translation
+
+/-- All actual atomic occurrences, all supplied independent prose and symbol
+inventories, all checked signature substitutions, and every section's
+transcript join. The five audited inventories are fixed, not existentially
+chosen to agree with an arbitrary package. -/
+def FullLockedNativeBoundaryMap (audit : Section → SourceInventory) : Prop :=
+  ∃ (p : Section → Package) (cs : Section → List RawSourceClause),
+    FullAtomicMap p ∧
+      ∀ s, LockedSectionBoundary s (fixedCompletedInventory audit s) (p s) (cs s)
+
+theorem value_locked_section :
+    LockedSectionBoundary .value valueInventory valuePackage lockedValueTranscript :=
+  ⟨⟨value_checked_section, value_table_typed.2.1, rfl⟩, value_transcript_typed⟩
+
+theorem optimism_locked_section :
+    LockedSectionBoundary .optimism optimismInventory optimismPackage lockedOptimismTranscript :=
+  ⟨⟨optimism_checked_section, optimism_table_typed.2.1, rfl⟩, optimism_transcript_typed⟩
+
+theorem dichotomy_locked_section :
+    LockedSectionBoundary .dichotomy dichotomyInventory dichotomyPackage lockedDichotomyTranscript :=
+  ⟨⟨dichotomy_checked_section, dichotomy_table_typed.2.1, rfl⟩, dichotomy_transcript_typed⟩
+
+theorem cloning_locked_section :
+    LockedSectionBoundary .cloning cloningInventory clonePackage lockedCloningTranscript :=
+  ⟨⟨cloning_checked_section, cloning_table_typed.2.1, rfl⟩, cloning_transcript_typed⟩
+
+theorem wanderers_locked_section :
+    LockedSectionBoundary .wanderers wanderersInventory wandererPackage lockedWanderersTranscript :=
+  ⟨⟨wanderers_checked_section, wanderer_prose_total.1, rfl⟩, locked_wanderers_transcript_typed⟩
+
+/-- The exact remaining finite section problem. Both directions retain the
+transcript-to-binding join. In particular the forward direction cannot
+replace a missing section by an inventory inferred from the other cases. -/
+theorem locked_native_boundary_map_decomposition (audit : Section → SourceInventory) :
+    FullLockedNativeBoundaryMap audit ↔
+      LockedTameSectionMap (audit .tame) ∧
+      LockedWaveSectionMap (audit .wave) ∧
+      LockedMarkingsSectionMap (audit .markings) ∧
+      LockedTranslationSectionMap (audit .translation) := by
+  constructor
+  · rintro ⟨p, cs, _, h⟩
+    exact ⟨⟨p .tame, cs .tame, h .tame⟩,
+      ⟨p .wave, cs .wave, h .wave⟩,
+      ⟨p .markings, cs .markings, h .markings⟩,
+      ⟨p .translation, cs .translation, h .translation⟩⟩
+  · rintro ⟨⟨pt, ct, ht⟩, ⟨pw, cw, hw⟩, ⟨pm, cm, hm⟩, ⟨pr, cr, hr⟩⟩
+    let p : Section → Package := fun s => match s with
+      | .value => valuePackage
+      | .optimism => optimismPackage
+      | .dichotomy => dichotomyPackage
+      | .tame => pt
+      | .wave => pw
+      | .markings => pm
+      | .translation => pr
+      | .cloning => clonePackage
+      | .wanderers => wandererPackage
+    let cs : Section → List RawSourceClause := fun s => match s with
+      | .value => lockedValueTranscript
+      | .optimism => lockedOptimismTranscript
+      | .dichotomy => lockedDichotomyTranscript
+      | .tame => ct
+      | .wave => cw
+      | .markings => cm
+      | .translation => cr
+      | .cloning => lockedCloningTranscript
+      | .wanderers => lockedWanderersTranscript
+    have h : ∀ s, LockedSectionBoundary s (fixedCompletedInventory audit s) (p s) (cs s) := by
+      intro s
+      cases s with
+      | value => exact value_locked_section
+      | optimism => exact optimism_locked_section
+      | dichotomy => exact dichotomy_locked_section
+      | tame => exact ht
+      | wave => exact hw
+      | markings => exact hm
+      | translation => exact hr
+      | cloning => exact cloning_locked_section
+      | wanderers => exact wanderers_locked_section
+    refine ⟨p, cs, ?_, h⟩
+    intro o ho
+    obtain ⟨s, hs⟩ := section_owner o ho
+    have hin : o ∈ sectionOccurrences s := by
+      apply List.mem_filter.mpr
+      exact ⟨ho, by simp [hs]⟩
+    exact ⟨s, hs, (h s).1.1.1 o hin⟩
+
+/-- Forgetting transcript certificates recovers the earlier native map;
+the new decomposition is not a replacement by display-row coverage. -/
+theorem locked_map_to_native_map (audit : Section → SourceInventory)
+    (h : FullLockedNativeBoundaryMap audit) :
+    NativeSourceBoundaryMap (fixedCompletedInventory audit) := by
+  obtain ⟨p, cs, ha, hs⟩ := h
+  refine ⟨p, ha, ?_⟩
+  intro s
+  cases s <;> exact (hs _).1
+
+/-- The two type constructors are disjoint for every source/target choice,
+not just the particular Appendix D instance. -/
+theorem all_lift_restriction_types_distinct (a b c d : Carrier) :
+    Ty.parameterizedLift a b ≠ Ty.geometricRestriction c d := by
+  intro h
+  cases h
+
+/-- Exact sizes of completed and remaining atomic classes, in source order.
+Counts are not evidence of completeness of prose or geometric semantics. -/
+theorem locked_decomposition_counts :
+    ([Section.value, .optimism, .dichotomy, .cloning, .wanderers].map
+      (fun s => (sectionOccurrences s).length)).sum = 84 ∧
+    ([Section.tame, .wave, .markings, .translation].map
+      (fun s => (sectionOccurrences s).length)).sum = 312 := by
+  decide +kernel
+
 end KKLSectionBoundaryMap
