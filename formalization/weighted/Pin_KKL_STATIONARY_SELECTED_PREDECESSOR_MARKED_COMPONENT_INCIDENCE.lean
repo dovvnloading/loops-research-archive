@@ -181,6 +181,12 @@ def RayCutSeparates (g : ℂ → ℂ) (K : Set ℂ) (x y : ℂ) : Prop :=
     let cut := externalRay h a ∪ externalRay h b ∪ {p}
     x ∉ cut ∧ y ∉ cut ∧ y ∉ connectedComponentIn cutᶜ x
 
+/-- The least physical compact carrier S of the actual small Julia cycle.
+See the 2026-11-26 predecessor-lift audit, Lemma 2.2. -/
+def leastPhysicalCarrier (g : ℂ → ℂ) (A R : Set ℂ) (P : ℕ) : Set ℂ :=
+  ⋂₀ {T : Set ℂ | IsCompact T ∧ IsConnected T ∧
+    primitiveCycle g R P ⊆ T ∧ T ⊆ filledJulia g A}
+
 /-- The least connected physical hull in the LC case. In the non-LC
 case use an intrinsic saturated-hull construction from actual ray cuts.
 The source identification of this latter construction with KKL's
