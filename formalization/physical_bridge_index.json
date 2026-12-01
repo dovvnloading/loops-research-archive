@@ -6194,7 +6194,11 @@
         "value_atomic_total",
         "value_table_typed",
         "value_distinct_pullbacks_and_orientation",
-        "value_checked_section"
+        "value_checked_section",
+        "value_transcript_typed",
+        "value_literal_repairs_distinct",
+        "value_source_section",
+        "assemble_with_value_cloning_wanderers"
       ]
     },
     "obligations": [
