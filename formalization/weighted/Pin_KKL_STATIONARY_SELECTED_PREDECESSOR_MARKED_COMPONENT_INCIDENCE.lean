@@ -80,5 +80,9 @@ def IsRenormalizationReturn (g : ℂ → ℂ) (A B R S : Set ℂ) (P : ℕ) : Pr
 def smallJulia (g : ℂ → ℂ) (R : Set ℂ) (P i : ℕ) : Set ℂ :=
   (g^[i]) '' filledJulia (g^[P]) R
 
+/-- Union of the P actual small filled Julia sets. -/
+def primitiveCycle (g : ℂ → ℂ) (R : Set ℂ) (P : ℕ) : Set ℂ :=
+  ⋃ i : Fin P, smallJulia g R P i.val
+
 end
 end KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE
