@@ -6196,6 +6196,9 @@
       ],
       "formalization/weighted/Pin_KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION.lean": [
         "KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION.statement_def"
+      ],
+      "formalization/weighted/Pin_KKL_STATIONARY_MARKED_ACCESS_ITINERARY.lean": [
+        "KKL_STATIONARY_MARKED_ACCESS_ITINERARY.statement_def"
       ]
     },
     "obligations": [
