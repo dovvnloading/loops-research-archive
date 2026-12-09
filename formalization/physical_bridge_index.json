@@ -6187,7 +6187,23 @@
         "side_impression_eq_iInter",
         "side_impression_covariance",
         "quadratic_full_impression_of_two_seed_sides",
-        "quadratic_full_impression_pullback"
+        "quadratic_full_impression_pullback",
+        "sideWedge_subset_wedge",
+        "sideWedge_nonempty",
+        "sideWedge_preconnected",
+        "centered_wedge_preconnected",
+        "compact_radius_cluster",
+        "side_impression_continuum",
+        "full_impression_continuum",
+        "quadratic_full_pullback_without_landing",
+        "side_seed_from_cylinders",
+        "permittedSide_mono",
+        "interval_permits_side",
+        "persistent_permitted_side",
+        "singleton_side_from_nested_sectors",
+        "quadratic_real_angle_iterate",
+        "quadratic_centered_angle_law",
+        "quadratic_preperiodic_angle_impression"
       ]
     },
     "obligations": [
