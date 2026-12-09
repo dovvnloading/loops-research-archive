@@ -150,6 +150,20 @@ The other branch needs only its full degree-two bound.
 
 A bounded end degree, two distinct occurrences, or noncollision of individual endpoint pairs does not establish \(D_\pm\ge\epsilon w_\pm\). Conversely exact coefficient-one transfer does not require a single geometric rectangle, provided its extremal density is sheet-disjoint a.e. Equations (5) and (7) give specific analytic tests that can be attacked in the actual stationary construction. To iterate (7), effective degrees must be calculated for the relevant retained occurrence families at each actual stage, not assigned from an abstract interval itinerary.
 
+### 7.1 Follow-up: extract a single marked Wave by pooling the exact occurrences
+
+The companion [JOINT_WAVE_EXTRACTION.md](JOINT_WAVE_EXTRACTION.md) proves a stronger geometric result for actual finite annular covers, with no common-crest assumption. Normalize the target circumference to one. For a Borel family of genuine simple inner-to-inner marked source paths of width \(w\), each ending in a single connected source interval \(J\) of angular length at most an integer \(k\), and every \(0<r<1/4\), it constructs an actual marked target Wave on one injective covering chart of width at least
+\[
+ \frac{(1-2r)w-k/r-2}{\min(d,k+1)}.
+\]
+A local excursion metric costs at most \(k/r+2\), the minimizing-density sliding-cut average costs at most \(2rw\), and at most \(k+1\) lifted open strips meet the whole connected \(J\). The marking is preserved by homotopy lifting. In particular this is a genuine Wave extraction, not a bound for an intersecting pushforward.
+
+For the two exact disjoint occurrence families on the same source annulus in Definition 4.1 of the survivor analysis, the disjoint untrimmed immersion images force disjoint source interior supports, so their joint width is \(w_-+w_+\ge4s\) by exact Parallel and Series. If both end in the same connected interval \(J\) of whole-interval angular degree at most two, choosing \(r=1/32\) yields one actual target Wave \(D\) with
+\[
+ \boxed{\mathcal W(D)\ge\tfrac54 s-22.}
+\]
+This holds even when each branch separately suffers maximal degree-two collision; it does not invoke the false coefficient-one Wave lemma. The full proof, Borel and marking checks, and precise native common-ending-interval predicate \(\mathsf{CE}_2(h)\) are in the companion note. The common interval/degree predicate, the native paired realization and uniform output controllability (unless a bounded endpoint bank is supplied) are not discharged by this theorem. The finite-stage physical continuum degree alone does not certify the whole prime-end interval degree. No ambient assembly or MLC claim follows.
+
 ### 8. Verification and adversarial checks
 
 The proof is a written argument; the only analytic tools are smooth conformal change of variables, line-integral invariance under local conformal changes of coordinates, completeness of \(L^2\), and Cauchy--Schwarz/Fubini. The minimum-norm argument was included explicitly to avoid importing a theorem about existence of an everywhere-admissible extremal metric. In particular:
@@ -160,7 +174,7 @@ The proof is a written argument; the only analytic tools are smooth conformal ch
 - for exactly repeated rectangles the loss is linear in repeated width, so the old false universal logarithmic claim is not recovered;
 - the stationary gain is conditional on the exact Series hypothesis and actual admissible Wave containment; a pushforward with crossing paths does not magically become a Wave.
 
-No Lean toolchain or authenticated command-line checkout was available in this session (GitHub access was through its connector). No Lean kernel check or local full contribution-intake run is claimed. The proof does not rely on numerical experiments.
+No Lean toolchain or authenticated command-line checkout was available in this session (GitHub access was through its connector). The initial written-proof commit passed GitHub Contribution intake (run 48337342833); that is not mathematical review. No Lean kernel check or local full contribution-intake run is claimed. The proof does not rely on numerical experiments.
 
 ## Dependencies
 
