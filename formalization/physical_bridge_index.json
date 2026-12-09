@@ -6188,6 +6188,40 @@
         "compact_impression_union",
         "compact_partition_contact",
         "angular_contact_chain"
+      ],
+      "formalization/weighted/PrimeEndSignedTransport.lean": [
+        "side_wedge_union",
+        "side_wedge_subset",
+        "side_wedge_mono",
+        "radial_mem_side_wedge",
+        "side_wedge_positive",
+        "side_wedge_preconnected",
+        "side_impression_eq_iInter",
+        "side_trace_compact",
+        "side_impression_connected",
+        "full_impression_side_union",
+        "common_radial_cluster",
+        "affine_side_wedge_image",
+        "quadratic_affine_side_image",
+        "quadratic_side_impression_covariance",
+        "side_singleton_iff_affine",
+        "quadratic_lift_iterate",
+        "side_singleton_grand_orbit_iff",
+        "full_impression_of_grand_orbit_seeds",
+        "side_seed_of_singleton_trace",
+        "endpoint_full_eq_singleton_trace_of_other_seed",
+        "singleton_sides_shrink_full_wedge",
+        "quadratic_side_inverse_power_bound"
+      ],
+      "formalization/weighted/QuadraticConnectedInverseDiameter.lean": [
+        "preconnected_equidistant",
+        "quadratic_distance_factor",
+        "quadratic_connected_inverse_witness",
+        "quadratic_iterate_connected_inverse_witness",
+        "quadratic_iterate_connected_inverse_bound",
+        "quadratic_connected_zero_diameter",
+        "chebyshev_interval_forward",
+        "chebyshev_sharp_normalization"
       ]
     },
     "obligations": [

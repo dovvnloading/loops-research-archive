@@ -155,8 +155,7 @@ theorem chebyshev_interval_forward (n : ℕ) (x : ℝ)
     refine ⟨y^2-2,⟨by nlinarith [sq_nonneg y],by linarith⟩,?_⟩
     change (QuadraticEscape.orbit (-2:ℂ) n (x:ℂ))^2+(-2) = ((y^2-2:ℝ):ℂ)
     rw [heq]
-    push_cast
-    ring
+    push_cast <;> ring
 
 /-- Sharpness at every clock: the actual c=-2 interval has source
 diameter 4 and every image pair has distance at most 4. Together with
@@ -175,12 +174,15 @@ theorem chebyshev_sharp_normalization (n : ℕ) :
   · rintro a ⟨x,hx,rfl⟩ b ⟨y,hy,rfl⟩
     obtain ⟨u,hu,heu⟩ := chebyshev_interval_forward n x hx
     obtain ⟨v,hv,hev⟩ := chebyshev_interval_forward n y hy
-    rw [heu,hev,dist_eq_norm,← Complex.ofReal_sub,Complex.norm_real]
+    rw [heu,hev,dist_eq_norm,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
     apply abs_le.mpr
     exact ⟨by linarith [hu.1,hv.2],by linarith [hu.2,hv.1]⟩
   · have hd : dist (-2:ℂ) (2:ℂ) = 4 := by
-      rw [dist_eq_norm]
-      norm_num
+      calc
+        dist (-2:ℂ) (2:ℂ) = dist ((-2:ℝ):ℂ) ((2:ℝ):ℂ) := by norm_num
+        _ = 4 := by
+          rw [dist_eq_norm,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
+          norm_num
     rw [hd]
     norm_num
 

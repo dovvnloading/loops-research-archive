@@ -1,4 +1,5 @@
 import PrimeEndImpressionDecomposition
+import QuadraticConnectedInverseDiameter
 
 /-!
 # Signed impression transport on the lifted Böttcher cylinder
@@ -413,5 +414,107 @@ theorem side_seed_of_singleton_trace (ψ : ℝ × ℝ → ℂ) (s : Bool) (θ : 
   intro v hv
   rw [mem_singleton_iff.mp hv,← heq]
   exact hw
+
+
+/-- Direct endpoint interface: retain one side of a singleton physical
+end and find one opposite-side seed anywhere in its angular grand
+orbit. The full impression is that physical point. -/
+theorem endpoint_full_eq_singleton_trace_of_other_seed (c : ℂ)
+    (ψ : ℝ × ℝ → ℂ) (r : ℕ → ℝ)
+    (hp : ∀ i, 0 < r i) (hm : Antitone r)
+    (hsmall : ∀ ε > 0, ∃ i, r i < ε)
+    (hc : ∀ θ, IsCompact (closure (ψ '' wedge θ (r 0))))
+    (hψ : ContinuousOn ψ {p : ℝ × ℝ | 0 < p.2})
+    (hstep : ∀ p : ℝ × ℝ, 0 < p.2 →
+      QuadraticEscape.orbit c 1 (ψ p) = ψ (2*p.1,2*p.2))
+    (hperiod : ∀ p : ℝ × ℝ, 0 < p.2 → ∀ k : ℤ,
+      ψ (p.1+(k:ℝ),p.2) = ψ p)
+    (s : Bool) (θ : ℝ) (A : ℕ → Set ℝ) (H : ℕ → ℝ) (z : ℂ)
+    (hretain : ∀ i, ∃ ε > 0, sideWedge s θ ε ⊆ trace (A i) (H i))
+    (hend : (⋂ i, closure (ψ '' trace (A i) (H i))) = {z})
+    (hother : ∃ (η : ℝ) (m n : ℕ) (k : ℤ),
+      (2:ℝ)^m*θ = (2:ℝ)^n*η+(k:ℝ) ∧
+      ∃ w, sideImpression ψ (!s) η = {w}) :
+    fullImpression ψ θ = {z} := by
+  have hne := (side_impression_connected ψ s θ r hp hm hsmall (hc θ) hψ).1
+  have hlocal := side_seed_of_singleton_trace ψ s θ A H z hne hretain hend
+  have hseed (t : Bool) : ∃ (η : ℝ) (m n : ℕ) (k : ℤ),
+      (2:ℝ)^m*θ = (2:ℝ)^n*η+(k:ℝ) ∧
+      ∃ w, sideImpression ψ t η = {w} := by
+    by_cases he : t = s
+    · subst t
+      exact ⟨θ,0,0,0,by simp,⟨z,hlocal⟩⟩
+    · have ht : t = !s := by cases s <;> cases t <;> simp_all
+      rw [ht]
+      exact hother
+  obtain ⟨w,hw,hws⟩ := full_impression_of_grand_orbit_seeds c ψ r hp hm hsmall
+    hc hψ hstep hperiod θ hseed
+  have hz : z ∈ sideImpression ψ s θ := by rw [hlocal]; exact mem_singleton _
+  rw [hws s] at hz
+  rw [mem_singleton_iff.mp hz]
+  exact hw
+
+/-- Pointness of both sides implies actual uniform smallness of the
+positive-height full wedges. In particular this supplies radial
+landing instead of assuming it. -/
+theorem singleton_sides_shrink_full_wedge (ψ : ℝ × ℝ → ℂ) (θ : ℝ) (z : ℂ)
+    (r : ℕ → ℝ) (hp : ∀ i, 0 < r i) (hm : Antitone r)
+    (hsmall : ∀ ε > 0, ∃ i, r i < ε)
+    (hc : IsCompact (closure (ψ '' wedge θ (r 0))))
+    (hs : ∀ s, sideImpression ψ s θ = {z}) (ε : ℝ) (he : 0 < ε) :
+    ∃ i, ψ '' wedge θ (r i) ⊆ ball z ε := by
+  have hside (s : Bool) : ∃ i, ψ '' sideWedge s θ (r i) ⊆ ball z ε := by
+    let K : ℕ → Set ℂ := fun i => closure (ψ '' sideWedge s θ (r i))
+    have hKm : Antitone K := fun _ _ hij =>
+      closure_mono (image_mono (side_wedge_mono s θ (hm hij)))
+    have hI : (⋂ i, K i) ⊆ ball z ε := by
+      change (⋂ i, closure (ψ '' sideWedge s θ (r i))) ⊆ ball z ε
+      rw [← side_impression_eq_iInter ψ s θ r hp hsmall,hs s]
+      intro w hw
+      rw [mem_singleton_iff.mp hw]
+      exact mem_ball_self he
+    obtain ⟨i,hi⟩ := compact_footprint_eventually_inside K
+      (side_trace_compact ψ s θ r hm hc) hKm (ball z ε) isOpen_ball hI
+    exact ⟨i,subset_closure.trans hi⟩
+  obtain ⟨i,hi⟩ := hside false
+  obtain ⟨j,hj⟩ := hside true
+  refine ⟨max i j,?_⟩
+  rw [← side_wedge_union,image_union]
+  intro w hw
+  rcases hw with hw | hw
+  · exact hi (image_mono (side_wedge_mono false θ (hm (le_max_left i j))) hw)
+  · exact hj (image_mono (side_wedge_mono true θ (hm (le_max_right i j))) hw)
+
+/-- Quantitative endpoint transport in the exact power form. The
+target side may have small positive diameter rather than be a point. -/
+theorem quadratic_side_inverse_power_bound (c : ℂ) (n : ℕ)
+    (ψ : ℝ × ℝ → ℂ) (s : Bool) (θ : ℝ) (k : ℤ)
+    (r : ℕ → ℝ) (hp : ∀ i, 0 < r i) (hm : Antitone r)
+    (hsmall : ∀ ε > 0, ∃ i, r i < ε)
+    (hc : IsCompact (closure (ψ '' wedge θ (r 0))))
+    (hψ : ContinuousOn ψ {p : ℝ × ℝ | 0 < p.2})
+    (hstep : ∀ p : ℝ × ℝ, 0 < p.2 →
+      QuadraticEscape.orbit c 1 (ψ p) = ψ (2*p.1,2*p.2))
+    (hperiod : ∀ p : ℝ × ℝ, 0 < p.2 → ∀ k : ℤ,
+      ψ (p.1+(k:ℝ),p.2) = ψ p)
+    (δ : ℝ) (htarget :
+      ∀ u ∈ sideImpression ψ s ((2:ℝ)^n*θ+(k:ℝ)),
+      ∀ v ∈ sideImpression ψ s ((2:ℝ)^n*θ+(k:ℝ)), dist u v ≤ δ)
+    (x y : ℂ) (hx : x ∈ sideImpression ψ s θ) (hy : y ∈ sideImpression ψ s θ) :
+    (dist x y / 4)^(2^n) ≤ δ / 4 := by
+  have hpre := (side_impression_connected ψ s θ r hp hm hsmall hc hψ).2
+  have hcov := quadratic_side_impression_covariance c n ψ s θ ((2:ℝ)^n) (k:ℝ)
+    (by positivity) r hp hm hsmall hc
+    (fun p h => quadratic_lift_iterate c ψ hstep hperiod n k p h)
+  apply QuadraticConnectedInverseDiameter.quadratic_iterate_connected_inverse_bound
+    c (sideImpression ψ s θ) hpre n δ _ x y hx hy
+  intro a ha b hb
+  have ha' : QuadraticEscape.orbit c n a ∈ sideImpression ψ s ((2:ℝ)^n*θ+(k:ℝ)) := by
+    rw [← hcov]
+    exact ⟨a,ha,rfl⟩
+  have hb' : QuadraticEscape.orbit c n b ∈ sideImpression ψ s ((2:ℝ)^n*θ+(k:ℝ)) := by
+    rw [← hcov]
+    exact ⟨b,hb,rfl⟩
+  exact htarget _ ha' _ hb'
 
 end PrimeEndSignedTransport
