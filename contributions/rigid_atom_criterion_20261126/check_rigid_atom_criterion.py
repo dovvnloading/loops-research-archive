@@ -28,7 +28,7 @@ Run from the repository root:
 """
 from __future__ import annotations
 
-import itertools
+from math import comb
 import sys
 import time
 
@@ -291,10 +291,14 @@ def check_named_examples() -> None:
     assert sy.tau == [0, 1, 2, 1]
     assert sy.rigid_cycle_atoms() == {0: 1, 1: 1}
     assert sy.periodic_states() == {0 * 4 + 0, 1 * 4 + 0, 0 * 4 + 1}   # x+, x-, and (x+ x-)
-    # A system with an insertion at a marked point: the closed-up interval grows although
-    # both atoms are rigid, so endpoint insertions are not seen by open intervals.
+    # Insertion at p_0: both singleton atoms remain fixed. The two length-two
+    # punctured circles have the same atom set but different missing endpoints.
+    # Omitting p_0 excludes its insertion; having p_0 in the interior saturates.
     sy = System(2, (1, 1), (2, 0), 0)
-    assert sy.rigid_cycle_atoms() and 0 * 2 + 0 in sy.periodic_states()
+    assert sy.rigid_cycle_atoms() == {0: 1, 1: 1}
+    assert sy.lam == [1, 2, 1, 4]
+    assert sy.phi == [0, 1, 2, FULL]
+    assert sy.periodic_states() == {0, 1, 2}
 
 
 def check_arithmetic(max_b: int) -> None:
@@ -322,7 +326,11 @@ def main() -> int:
             chain = M <= 4
             for a, c, t0 in systems(M, d):
                 check_system(System(M, a, c, t0), counters, chain)
-            per_size.append(f"d={d} M={M}: {counters['systems'] - before}")
+            count = counters["systems"] - before
+            # Nonnegative extras in 2M slots summing to (d-1)M, and M rotations.
+            assert count == M * comb((d + 1) * M - 1, 2 * M - 1)
+            per_size.append(f"d={d} M={M}: {count}")
+    assert counters["systems"] == 112_997
     cases = check_count_lemma(10)
     check_named_examples()
     check_arithmetic(1000)

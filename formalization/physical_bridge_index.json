@@ -1879,5 +1879,4392 @@
         "normalized_entrance_deriv_ne_zero"
       ]
     }
+  },
+  "chebyshev-fibers": {
+    "guide": "research/frontier/kernel_chebyshev_fibers_20261126/NOTE.md#chebyshev-fibers",
+    "theorems": {
+      "formalization/weighted/ChebyshevFibers.lean": [
+        "pair_step",
+        "pair_iterate",
+        "joukowski_step",
+        "joukowski_iterate",
+        "reciprocal_pair_exists",
+        "reciprocal_eq_inv",
+        "joukowski_surjective",
+        "joukowski_fiber",
+        "unit_nonzero",
+        "unit_inv",
+        "unit_square",
+        "exterior_lower_bound",
+        "exterior_unbounded",
+        "unit_bounded",
+        "bounded_iff_unit_image",
+        "unit_inv_eq_conj",
+        "unit_image_realSegment",
+        "realSegment_invariant",
+        "bounded_iff_realSegment",
+        "no_equivariant_unit_section",
+        "doubling_iterate",
+        "planar_return_iff",
+        "primitive_swap",
+        "every_period_swap",
+        "swapping_doubles_period",
+        "lift_period_dichotomy",
+        "every_period_doubling",
+        "no_retimed_equivariant_unit_section",
+        "exterior_image_iff",
+        "exterior_joukowski_injective",
+        "exterior_joukowski_bijOn",
+        "joukowski_hasDerivAt",
+        "exterior_derivative_ne_zero",
+        "joukowski_normalization_error",
+        "radial_address_continuous",
+        "radial_address_value",
+        "radial_address_exterior",
+        "inverse_fixed_iff_endpoint",
+        "interior_exact_fiber",
+        "every_return_forces_two_addresses"
+      ]
+    },
+    "obligations": [
+      "H1_MARKED_CONSTRUCTION",
+      "H4_RIGIDITY"
+    ]
+  },
+  "quadratic-extremal-multiplier": {
+    "guide": "research/frontier/kernel_extremal_multiplier_20261126/NOTE.md#quadratic-extremal-multiplier",
+    "theorems": {
+      "formalization/weighted/QuadraticExtremalMultiplier.lean": [
+        "norm_step_lower",
+        "escape_pos_of_large",
+        "parameter_norm_le_two",
+        "bounded_point_norm_le_two",
+        "bounded_orbit_norm_le_two",
+        "bounded_orbit_norm_sq",
+        "orbit_hasDerivAt",
+        "multiplier_eq_deriv",
+        "multiplier_norm_bound",
+        "deriv_norm_bound",
+        "successor_defect_sq",
+        "successor_radial_deficit",
+        "parameter_defect_sq",
+        "bounded_orbit_parameter_defect",
+        "multiplier_sq_uniform_gap",
+        "deriv_sq_uniform_gap",
+        "extremal_deriv_parameter",
+        "chebyshev_fixed_orbit",
+        "chebyshev_fixed_escape_zero",
+        "chebyshev_parameter_escape_zero",
+        "chebyshev_fixed_multiplier",
+        "chebyshev_fixed_deriv_norm",
+        "orbit_difference_step",
+        "orbit_perturbation_bound",
+        "escape_perturbation_scale",
+        "parameter_gap_base",
+        "parameter_escape_at_growth_scale",
+        "parameter_escape_improved_scale",
+        "parameter_escape_base_four",
+        "parameter_escape_half_holder_sq"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "h3-planar-fill-limit-20261126": {
+    "guide": "contributions/h3_planar_fill_limit_20261126/NOTE.md#h3-planar-fill-limit-20261126",
+    "theorems": {
+      "formalization/weighted/PlanarFillLimit.lean": [
+        "connectedComponentIn_iUnion_monotone_open",
+        "planarFill_iInter_antitone_compact",
+        "planarFill_iInter_fixed",
+        "planarFill_eventually_subset_open",
+        "planarFill_upper_semicontinuous",
+        "planarFill_of_proper_subset_unitSphere",
+        "planarFill_unitSphere",
+        "full_connected_approx_nonfull_unitSphere"
+      ]
+    },
+    "obligations": [
+      "H3_COERCIVITY"
+    ]
+  },
+  "saturated-telescope-20261126": {
+    "guide": "contributions/saturated_telescope_20261126/NOTE.md#saturated-telescope-20261126",
+    "theorems": {
+      "formalization/weighted/SaturatedTelescope.lean": [
+        "component_pullback_comp",
+        "routeMap_anchor",
+        "saturated_route_component",
+        "routeMap_image",
+        "quadratic_orbit_continuous",
+        "quadratic_orbit_add",
+        "routeMap_quadratic",
+        "quadratic_segment_saturation",
+        "quadratic_eq_iff",
+        "quadratic_critical_component_symmetric",
+        "quadratic_return_fiber_pair",
+        "quadratic_segment_fiber_pair",
+        "quadratic_return_critical_value",
+        "quadratic_return_noncritical_fiber"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
+  },
+  "quadratic-critical-window-20261126": {
+    "guide": "contributions/quadratic_critical_window_20261126/NOTE.md#quadratic-critical-window-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticCriticalWindow.lean": [
+        "shiftedOrbit_eval",
+        "criticalCount_eq_zero_iff",
+        "criticalCount_eq_one_of_unique",
+        "localUnit_eval_zero_ne",
+        "shiftedOrbit_factor",
+        "shiftedOrbit_exact_order",
+        "shiftedOrbit_exact_quadratic_order",
+        "local_factorization",
+        "orbit_add",
+        "positive_iterate_even",
+        "open_contains_reflected_pair",
+        "reached_projection_collision",
+        "reached_residual_identity",
+        "reached_address_injective",
+        "reached_projection_identity",
+        "reached_fiber_bijOn",
+        "central_window_no_univalent_cylinder",
+        "central_window_reached_critical_point"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "monotone-geometric-predecessor-20261126": {
+    "guide": "contributions/monotone_geometric_predecessor_20261126/NOTE.md#monotone-geometric-predecessor-20261126",
+    "theorems": {
+      "formalization/weighted/StationaryMonotoneGeometry.lean": [
+        "preconnected_preimage_closed_fibers",
+        "component_preimage_closed_fibers",
+        "punctured_component_full_lift",
+        "disjoint_bridges_impossible",
+        "invariant_marks_disjoint_image",
+        "selected_predecessor_full_lift",
+        "least_carrier_terminal_incidence",
+        "selected_predecessor_contains_mark",
+        "least_compact_connected_carrier_exists",
+        "least_carrier_image_eq",
+        "preconnected_inter_preimage_path_connected",
+        "compact_subset_full_of_full_empty_interior"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
+  },
+  "h1-least-saturated-carrier-20261126": {
+    "guide": "contributions/h1_least_saturated_carrier_20261126/NOTE.md#h1-least-saturated-carrier-20261126",
+    "theorems": {
+      "formalization/weighted/LeastSaturatedCarrier.lean": [
+        "directed_carrier_preconnected",
+        "connected_obstacle_forced",
+        "least_admissible_carrier",
+        "directed_image_intersection",
+        "directed_component_intersection",
+        "quadratic_directed_stage_limit",
+        "finite_obstacle_split_iff",
+        "least_carrier_obstruction_criterion",
+        "hereditary_carrier_intersection",
+        "quadratic_critical_arbitrary_intersection",
+        "quadratic_image_loss_iff_conflicting_signs",
+        "quadratic_image_intersection_iff_pairwise",
+        "quadratic_reflection_component",
+        "quadratic_nondirected_noncritical_counterexample"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
+  },
+  "stationary-separator-no-bypass-20261126": {
+    "guide": "contributions/stationary_separator_no_bypass_20261126/NOTE.md#stationary-separator-no-bypass-20261126",
+    "theorems": {
+      "formalization/weighted/StationarySeparatorTransport.lean": [
+        "terminalRetract_continuous",
+        "terminalRetract_fixed",
+        "terminalRetract_mapsTo",
+        "component_inter_terminalSheet",
+        "component_eq_local_of_attachment_missing",
+        "separator_iff_local",
+        "separator_transport",
+        "attachment_component_union",
+        "quadratic_image_preimage_symmetric",
+        "quadratic_injOn_of_continuous_section",
+        "quadratic_injOn_over_simplyConnected",
+        "reflected_points_separated",
+        "quadratic_image_diff_symmetric",
+        "quadratic_reflected_base_separator",
+        "log_lift_homotopy",
+        "log_on_compact_avoiding_unbounded_cut",
+        "quadratic_injOn_avoiding_unbounded_cut",
+        "quadratic_reflected_separator_of_unbounded_cut",
+        "quadratic_base_separator_of_exterior_ray",
+        "proper_restriction_compact_preimage",
+        "proper_restriction_is_component",
+        "quadratic_positive_iterate_even",
+        "even_preimage_component_symmetric",
+        "quadratic_return_filled_symmetric",
+        "connected_successor_avoids_component",
+        "terminal_successor_component_confined"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION"
+    ]
+  },
+  "prime-end-sector-filters-20261126": {
+    "guide": "contributions/prime_end_sector_filters_20261126/NOTE.md#prime-end-sector-filters-20261126",
+    "theorems": {
+      "formalization/weighted/PrimeEndSectorFilters.lean": [
+        "compact_footprint_eventually_inside",
+        "angular_cluster_iff",
+        "forward_forces_unique_angle",
+        "reverse_stage_iff",
+        "whole_trace_cofinal_iff",
+        "two_angles_obstruct",
+        "interval_interior_iff",
+        "interval_endpoint_obstruct",
+        "connected_two_point_set",
+        "quadratic_iterate_connected_fiber",
+        "endpoint_impressions_singleton"
+      ],
+      "formalization/weighted/PrimeEndSectorImpressions.lean": [
+        "finite_sector_capacity",
+        "compact_address_uniform_shrinking",
+        "prefix_cylinder_open",
+        "finite_prefix_uniform_shrinking",
+        "right_endpoint_filter",
+        "image_closure_eq_compact",
+        "nested_impression_connected",
+        "quadratic_cofinal_impression_covariance",
+        "endpoint_impression_from_cofinal_wedges",
+        "wedge_eq_punctured_ball",
+        "cofinal_iff_nhdsWithin",
+        "whole_trace_nhdsWithin_iff"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
+  },
+  "stationary-geometric-fiber-saturation-20261126": {
+    "guide": "contributions/stationary_geometric_fiber_saturation_20261126/NOTE.md#stationary-geometric-fiber-saturation-20261126",
+    "theorems": {
+      "formalization/weighted/StationaryGeometricFibers.lean": [
+        "preconnected_finite_subsingleton",
+        "singleton_fiber_of_iterate",
+        "quadratic_fiber_finite",
+        "quadratic_restricted_fiber_finite",
+        "relative_preimage_preconnected",
+        "relative_component_lift",
+        "closed_carrier_saturated_of_frontier_singletons",
+        "marked_continuum_image_of_dense_anchors",
+        "selected_mark_from_single_overlap",
+        "critical_preimage_preconnected",
+        "quadratic_restricted_critical_preimage",
+        "quadratic_least_carrier_forward_invariant",
+        "selected_carrier_contact_image"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
+  },
+  "cylinder-fiber-exhaustion-20261126": {
+    "guide": "contributions/cylinder_fiber_exhaustion_20261126/NOTE.md#cylinder-fiber-exhaustion-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticCylinderCensus.lean": [
+        "open_component_relative_closed",
+        "localized_component_image",
+        "proper_localization_relative_closed",
+        "quadratic_open",
+        "quadratic_proper",
+        "quadratic_iterate_open",
+        "quadratic_iterate_proper",
+        "one_fiber_component_exhaustion",
+        "quadratic_localized_census",
+        "iteratePolynomial_eval",
+        "iteratePolynomial_degree",
+        "quadratic_fiber_card_bound",
+        "quadratic_full_degree_census",
+        "mem_localFiber",
+        "localFiber_card_bound",
+        "quadratic_localized_count_census",
+        "no_new_component_of_same_fiber",
+        "proper_localization_component_global",
+        "proper_localization_eq_of_same_fiber"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "stationary-multi-interface-separator-20261126": {
+    "guide": "contributions/stationary_multi_interface_separator_20261126/NOTE.md#stationary-multi-interface-separator-20261126",
+    "theorems": {
+      "formalization/weighted/StationaryMultiInterface.lean": [
+        "preconnected_inter_of_absorbed_interface",
+        "component_inter_of_single_interface_component",
+        "no_bypass_iff_single_interface_component",
+        "exterior_bridge_obstructs_separator",
+        "patchedCarrier_insert",
+        "patchedCarrier_closed",
+        "component_inter_finite_patches",
+        "finite_patches_no_bypass_iff",
+        "compact_clopen_separator_of_component_disjoint",
+        "compact_closed_cover_no_bypass_iff"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION"
+    ]
+  },
+  "critical-fiber-census-20261126": {
+    "guide": "contributions/critical_fiber_census_20261126/NOTE.md#critical-fiber-census-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticCriticalFiberCensus.lean": [
+        "quadratic_surjective",
+        "fiberRoot_spec",
+        "fiberRoot_injective",
+        "mem_globalFiber",
+        "globalFiber_zero",
+        "globalFiber_succ",
+        "inverse_branches_disjoint",
+        "globalFiber_card_step",
+        "globalFiber_card_exact",
+        "criticalFiberDefect_zero_iff",
+        "globalFiber_full_card_iff",
+        "globalFiber_census",
+        "quadratic_critical_component_census",
+        "localFiber_eq_filter_global",
+        "localFiber_signed_recursion",
+        "localFiber_signed_count",
+        "zero_parameter_zero_fiber_card",
+        "chebyshev_fixed_endpoint_fiber_card"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "stationary-fiber-dynamics-20261126": {
+    "guide": "contributions/stationary_fiber_dynamics_20261126/NOTE.md#stationary-fiber-dynamics-20261126",
+    "theorems": {
+      "formalization/weighted/StationaryFiberDynamics.lean": [
+        "fiber_image_eq_of_finite_model_fibers",
+        "iterate_fiber_image_eq",
+        "singleton_fiber_forward",
+        "quadratic_restriction_open",
+        "quadratic_restriction_fiber_image",
+        "quadratic_model_critical_preimage",
+        "quadratic_two_model_predecessors_injective",
+        "selected_pullback_chain_full_lift",
+        "invariant_trapping_mark_saturated",
+        "invariant_trapping_mark_saturation_iff",
+        "preperiodic_frontier_trapping_correspondence",
+        "quadratic_return_preperiodic_frontier",
+        "singleton_cut_set_full_lift",
+        "quotient_fiber_refinement_of_cut_separation",
+        "quotient_dynamical_homeomorphism_of_equal_fibers",
+        "quotient_dynamical_homeomorphism_of_common_cuts",
+        "quadratic_filled_iff_bounded",
+        "quadratic_filled_compact",
+        "quadratic_filled_complete_invariant",
+        "quadratic_filled_fiber_image"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
+  },
+  "h1-compact-remainder-20261126": {
+    "guide": "contributions/h1_compact_remainder_20261126/NOTE.md#h1-compact-remainder-20261126",
+    "theorems": {
+      "formalization/weighted/CompactObstacleRemainder.lean": [
+        "remainder_iff_closure_disjoint",
+        "remainder_iff_compact_difference",
+        "connected_inventory_obstacle_absorbed",
+        "canonical_remainder_forward",
+        "directed_remainder_iff_stabilizes",
+        "quadratic_canonical_remainder_forward",
+        "closure_remainder_forward",
+        "least_compact_remainder",
+        "chebyshev_inventory_compact",
+        "chebyshev_stage_admissible",
+        "chebyshev_carrier_intersection",
+        "chebyshev_limit_remainder_failure",
+        "chebyshev_no_least_separated_carrier"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
+  },
+  "decoration-critical-cycle-exclusion-20261126": {
+    "guide": "contributions/decoration_critical_cycle_exclusion_20261126/NOTE.md#decoration-critical-cycle-exclusion-20261126",
+    "theorems": {
+      "formalization/weighted/DecorationCriticalCycle.lean": [
+        "quadratic_phase_return_noninjective",
+        "quadratic_noninjective_persists",
+        "preconnected_avoids_frontier",
+        "quadratic_cycle_phase_exclusion",
+        "quadratic_exterior_image",
+        "nested_angular_bijOn",
+        "nested_angular_obstruction_transfer",
+        "quadratic_angular_branch_bijOn",
+        "quadratic_nested_angular_bijOn"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
+  },
+  "h4-arithmetic-multiplier-rigidity-20261126": {
+    "guide": "contributions/h4_arithmetic_multiplier_rigidity_20261126/NOTE.md#h4-arithmetic-multiplier-rigidity-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticMultiplierArithmetic.lean": [
+        "returnOrbit_integral",
+        "orbitProduct_integral",
+        "returnMultiplier_factor",
+        "returnMultiplier_normSq_factor",
+        "rational_normSq_integral",
+        "returnMultiplier_rational_normSq",
+        "returnMultiplier_rational_normSq_gap",
+        "returnMultiplier_not_neutral",
+        "collision_return_deriv_not_neutral",
+        "collision_return_deriv_rational_gap",
+        "spatialPoly_monic_degree",
+        "spatialPoly_eval₂",
+        "integral_of_spatial_collision",
+        "preperiodic_deriv_not_neutral",
+        "periodic_deriv_not_neutral",
+        "collision_parameter_all_cycles_nonneutral",
+        "preperiodic_deriv_rational_normSq",
+        "zero_parameter_fixed_one_sharp"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "h1-monotone-cut-rigidity-20261126": {
+    "guide": "contributions/h1_monotone_cut_rigidity_20261126/NOTE.md#h1-monotone-cut-rigidity-20261126",
+    "theorems": {
+      "formalization/weighted/ChebyshevQuotientRigidity.lean": [
+        "retimed_angular_interval_covers",
+        "retimed_connected_subset_covers",
+        "retimed_collapsed_fiber_forces_constant",
+        "bounded_orbit_monotone_factor_injective",
+        "angular_cover_threshold_sharp",
+        "finite_horizon_fiber_preservation_forces_constant",
+        "retimed_angular_fiber_collision"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
+  },
+  "terminal-nonlc-fiber-exclusion-20261126": {
+    "guide": "contributions/terminal_nonlc_fiber_exclusion_20261126/NOTE.md#terminal-nonlc-fiber-exclusion-20261126",
+    "theorems": {
+      "formalization/weighted/TerminalFiberExclusion.lean": [
+        "fixed_fiber_avoids_cycle",
+        "finite_marks_compact_bridge",
+        "model_puncture_path_connected",
+        "least_carrier_fiber_exclusion_iff",
+        "terminal_cycle_least_carrier_proper",
+        "quadratic_terminal_least_carrier_proper",
+        "compact_connected_envelope",
+        "least_carrier_avoidance_iff_component",
+        "model_puncture_connected",
+        "terminal_cycle_least_carrier_proper_lc",
+        "quadratic_terminal_least_carrier_proper_lc",
+        "minimal_compact_carrier_is_least",
+        "quadratic_filled_neg_mem",
+        "quadratic_filled_map_surjective",
+        "quadratic_exists_proper_invariant_least_carrier"
+      ]
+    },
+    "obligations": [
+      "TERMINAL_NONLC_HUBBARD_CARRIER_PROPER"
+    ]
+  },
+  "quadratic-cylinder-ramification-20261126": {
+    "guide": "contributions/quadratic_cylinder_ramification_20261126/NOTE.md#quadratic-cylinder-ramification-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticCylinderRamification.lean": [
+        "quadratic_global_component_image",
+        "open_restriction_homeomorph",
+        "quadratic_iterate_univalent_component",
+        "quadratic_critical_hit_noninjective",
+        "quadratic_iterate_surjective",
+        "quadratic_postcritical_component_obstruction",
+        "quadratic_all_components_univalent_iff",
+        "quadratic_component_anchor_bound",
+        "quadratic_postcritical_target_merges_regular_fiber",
+        "quadratic_enlargement_component_surjective",
+        "quadratic_enlargement_merger_iff",
+        "quadratic_prefix_component_image",
+        "quadratic_component_univalent_from_regular_fiber",
+        "quadratic_component_single_regular_fiber_iff",
+        "quadratic_localized_single_regular_fiber_iff"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "stationary-model-degree-20261126": {
+    "guide": "contributions/stationary_model_degree_20261126/NOTE.md#stationary-model-degree-20261126",
+    "theorems": {
+      "formalization/weighted/StationaryLightModel.lean": [
+        "component_image_univ",
+        "fiber_image_eq_of_light_model",
+        "quadratic_filled_light_fiber_image",
+        "quadratic_filled_model_fiber_pair",
+        "quadratic_filled_light_model_finite",
+        "model_open_of_fiber_transport",
+        "three_predecessors_collide_of_dense_singleton_targets",
+        "finite_of_no_three_predecessors",
+        "quadratic_filled_no_three_predecessors",
+        "dense_singleton_targets_of_dense_backward_orbit",
+        "quadratic_filled_open_model_transport_of_anchor",
+        "quadratic_filled_light_iff_finite",
+        "model_iterate_preimage_projection",
+        "model_anchor_iterate_preimage_projection",
+        "model_anchor_iterate_preimage_injective",
+        "quadratic_filled_iterate_mem_iff",
+        "quadratic_filled_model_census_of_projection",
+        "quadratic_filled_light_model_ramification_bound",
+        "quadratic_filled_singleton_anchor_ramification_exact",
+        "quadratic_filled_singleton_anchor_full_degree",
+        "model_involution_of_fiber_transport",
+        "involution_local_two_sheets",
+        "quadratic_filled_light_model_involution",
+        "involution_singleton_fiber_iff",
+        "image_preimage_eq_of_fiber_transport",
+        "physical_two_sheet_bijOn",
+        "quadratic_filled_light_lifted_two_sheets"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
+  },
+  "prime-end-sector-rank-20261126": {
+    "guide": "contributions/prime_end_sector_rank_20261126/NOTE.md#prime-end-sector-rank-20261126",
+    "theorems": {
+      "formalization/weighted/PrimeEndSectorRank.lean": [
+        "live_iff_all_contacts",
+        "live_census_stabilizes",
+        "limiting_footprint_finite",
+        "sectors_eventually_separate",
+        "live_sector_equiv",
+        "exact_finite_lookahead_rank",
+        "two_surviving_sectors_obstruct",
+        "ancestor_sector_subset",
+        "contact_iff_ancestor_range",
+        "live_eq_ancestor_survivors",
+        "exact_ancestor_rank"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
+  },
+  "telescope-ramification-order-20261126": {
+    "guide": "contributions/telescope_ramification_order_20261126/NOTE.md#telescope-ramification-order-20261126",
+    "theorems": {
+      "formalization/weighted/TelescopeRamification.lean": [
+        "orbit_eq_returnOrbit",
+        "orbit_map_eq_iterate",
+        "criticalVisits_succ",
+        "orbit_analytic",
+        "orbit_ramification_factor",
+        "orbit_analytic_order",
+        "criticalVisits_add",
+        "criticalVisits_zero_iff",
+        "orbit_injOn_no_critical_visits",
+        "orbit_unramified_order",
+        "return_order_one_step",
+        "selected_return_fiber_order",
+        "mem_localFiber_orbit",
+        "selected_return_weighted_degree"
+      ],
+      "formalization/weighted/TelescopeCollarRecognition.lean": [
+        "orbit_proper",
+        "orbit_open",
+        "orbit_component_image",
+        "orbit_component_compact_preimage",
+        "orbit_component_proper",
+        "selected_saturated_return_full_degree",
+        "proper_component_compact",
+        "proper_component_eventually_subset",
+        "proper_component_upper_semicontinuous"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
+  },
+  "quadratic-component-fiber-degree-20261126": {
+    "guide": "contributions/quadratic_component_fiber_degree_20261126/NOTE.md#quadratic-component-fiber-degree-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticComponentFiberDegree.lean": [
+        "even_component_reflection_of_pair",
+        "quadratic_eq_or_neg",
+        "quadratic_component_nonsymmetric_inj",
+        "quadratic_component_fiber_image",
+        "quadratic_component_nonsymmetric_count",
+        "quadratic_component_symmetric_count",
+        "componentReflectionRank_le",
+        "quadratic_component_fiber_card_exact",
+        "componentFiberDefect_zero_of_regular",
+        "quadratic_component_regular_degree",
+        "quadratic_component_rank_zero_inj",
+        "quadratic_component_univalent_iff_regular_card_one",
+        "quadratic_localized_univalent_iff_regular_card_one",
+        "componentReflectionRank_mono",
+        "quadratic_enlargement_no_merger_iff_fiber_eq",
+        "quadratic_enlargement_rank_eq_iff_no_merger"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "stationary-compact-contact-separator-20261126": {
+    "guide": "contributions/stationary_compact_contact_separator_20261126/NOTE.md#stationary-compact-contact-separator-20261126",
+    "theorems": {
+      "formalization/weighted/StationaryCompactContact.lean": [
+        "preconnected_union_of_closure_contact",
+        "quadratic_image_unbounded",
+        "quadratic_compact_contact_log",
+        "quadratic_compact_contact_injOn",
+        "quadratic_bypass_forces_critical_contact",
+        "quadratic_reflected_component_forces_critical_contact",
+        "quadratic_compact_contact_section",
+        "quadratic_equal_roots_sign",
+        "quadratic_branch_extension_iff",
+        "quadratic_section_restriction_extension_iff",
+        "quadratic_section_finite_of_finite_components",
+        "compatible_finite_system",
+        "quadratic_global_section_of_finite_component_exhaustion",
+        "quadratic_global_contact_section",
+        "quadratic_no_bypass_of_finite_component_exhaustion",
+        "quadratic_reflected_separator_finite_component_exhaustion",
+        "compact_emptyInterior_exterior_data",
+        "quadratic_full_emptyInterior_bypass_accumulates_zero",
+        "quadratic_full_emptyInterior_separator_critical_clearance",
+        "quadratic_filled_separator_critical_clearance",
+        "compact_uniform_entire_locus_full",
+        "quadratic_orbit_entire",
+        "quadratic_filled_full",
+        "quadratic_filled_bypass_accumulates_zero",
+        "quadratic_filled_separator_of_emptyInterior_clearance",
+        "quadratic_repelling_point_exterior_contact",
+        "quadratic_filled_exterior_unbounded",
+        "quadratic_filled_compact_injOn_of_repelling_contact",
+        "quadratic_filled_separator_of_repelling_contact_exhaustion",
+        "compact_pair_envelope_of_monotone_model",
+        "quadratic_filled_no_bypass_of_saturated_model",
+        "quadratic_filled_separator_of_saturated_model",
+        "quadratic_filled_separator_of_frontier_singletons"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION"
+    ]
+  },
+  "prime-end-impression-decomposition-20261126": {
+    "guide": "contributions/prime_end_impression_decomposition_20261126/NOTE.md#prime-end-impression-decomposition-20261126",
+    "theorems": {
+      "formalization/weighted/PrimeEndImpressionDecomposition.lean": [
+        "exterior_impression_decomposition",
+        "restricted_impression_subset_full",
+        "restricted_impression_eq_full_of_interior",
+        "restricted_impression_nonempty",
+        "finite_landing_footprint_subsingleton",
+        "physical_end_common_impression",
+        "quadratic_exterior_closure_of_regular_closed",
+        "quadratic_end_exact_decomposition",
+        "quadratic_end_common_impression_of_sector_cover",
+        "restricted_impression_closed",
+        "finite_footprint_partition_contact",
+        "finite_footprint_overlap_chain"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
+  },
+  "stationary-physical-itinerary-20261126": {
+    "guide": "contributions/stationary_physical_itinerary_20261126/NOTE.md#stationary-physical-itinerary-20261126",
+    "theorems": {
+      "formalization/weighted/StationaryPhysicalItinerary.lean": [
+        "quadratic_critical_limb_injective",
+        "limb_inverse_preconnected",
+        "limb_inverse_image",
+        "limb_inverse_component",
+        "mem_limbItinerary",
+        "limbItinerary_subset",
+        "limbItinerary_component",
+        "quadratic_filled_continuous_open",
+        "quadratic_selected_itinerary_component",
+        "quadratic_restriction_itinerary_contained",
+        "limbItinerary_image",
+        "limbItinerary_injective",
+        "quadratic_critical_limb_unique_inverse",
+        "quadratic_mark_itinerary_component",
+        "limbItinerary_add",
+        "limbItinerary_prefix_image",
+        "quadratic_marked_restriction_selection",
+        "quadratic_model_carrier_itinerary_component",
+        "degree_two_limb_injective",
+        "limbItinerary_continuous_inverse",
+        "degree_two_independent_inverse_agreement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION"
+    ]
+  },
+  "univalent-telescope-collars-20261126": {
+    "guide": "contributions/univalent_telescope_collars_20261126/NOTE.md#univalent-telescope-collars-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticUnivalentNeighborhood.lean": [
+        "quadratic_step_univalent_neighborhood",
+        "quadratic_compact_univalent_neighborhood",
+        "quadratic_compact_univalent_neighborhood_within"
+      ],
+      "formalization/weighted/TelescopeUnivalentCollars.lean": [
+        "compact_univalent_neighborhood_iff",
+        "selected_univalent_collar_margin",
+        "connected_open_target_neighborhood",
+        "selected_univalent_open_collar",
+        "selected_inverse_exact_core",
+        "selected_univalent_analytic_collar"
+      ],
+      "formalization/weighted/TelescopeConformalInverse.lean": [
+        "orbit_deriv_ne_zero_iff",
+        "orbit_conformal_of_open_injective",
+        "orbit_conformal_inverse",
+        "orbit_inverse_restriction_agreement",
+        "orbit_inverse_concatenation"
+      ],
+      "formalization/weighted/TelescopeCompactReturn.lean": [
+        "compact_one_critical_return_collar",
+        "compactly_contained_one_critical_return"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
+  },
+  "quadratic-enlargement-degree-conservation-20261126": {
+    "guide": "contributions/quadratic_enlargement_degree_conservation_20261126/NOTE.md#quadratic-enlargement-degree-conservation-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticEnlargementDegree.lean": [
+        "mem_mergerCensus",
+        "mergerCensus_independent",
+        "mergerCensus_fiber_partition",
+        "mergerCensus_positive_mass",
+        "mergerCensus_complete_iff_mass",
+        "mergerCensus_degree_conservation",
+        "mergerCensus_uniform_rank_count",
+        "mergerCensus_complete_iff_degree",
+        "aggregate_defect_debt_eq_degree",
+        "component_actual_deficit_accounting",
+        "mergerCensus_defect_conservation",
+        "proper_piece_mem_mergerCensus",
+        "proper_piece_family_eq_census",
+        "mergerCensus_unique_connected_image"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "quadratic-filled-fullness-20261126": {
+    "guide": "contributions/quadratic_filled_fullness_20261126/NOTE.md#quadratic-filled-fullness-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticEscapeFullness.lean": [
+        "orbit_pair_differentiable",
+        "escape_pair_frontier_bound",
+        "frontier_complement_component_subset",
+        "escape_pair_sublevel_full",
+        "quadratic_escape_sublevel_full",
+        "quadratic_parameter_sublevel_full",
+        "quadratic_filled_full",
+        "quadratic_filled_connected_complement",
+        "quadratic_filled_compact_subcarrier_full",
+        "escape_outer_zero",
+        "escape_outer_succ",
+        "escape_outer_antitone",
+        "escape_outer_contains_sublevel",
+        "escape_outer_iInter",
+        "quadratic_critical_preimage_preconnected",
+        "escape_outer_compact",
+        "escape_outer_preconnected",
+        "quadratic_escape_sublevel_compact",
+        "quadratic_escape_sublevel_connected_of_critical",
+        "quadratic_filled_connected_of_critical",
+        "compact_connected_complement_log",
+        "symmetric_full_continuum_contains_zero",
+        "quadratic_escape_reflection",
+        "quadratic_escape_sublevel_connected_iff",
+        "quadratic_filled_connected_iff",
+        "quadratic_model_reflection_fixed_iff",
+        "quadratic_filled_light_model_exact_critical_branch",
+        "model_pair_inverse_step",
+        "model_critical_defect_zero_iff",
+        "model_pair_iterate_census",
+        "quadratic_filled_light_model_all_target_census"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
+  },
+  "sharp-escape-exponents-20261126": {
+    "guide": "contributions/sharp_escape_exponents_20261126/NOTE.md#sharp-escape-exponents-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticEscapeHolder.lean": [
+        "growth_exponent_pos",
+        "growth_exponent_gt_half",
+        "growth_exponent_le_one",
+        "parameter_escape_holder_of_growth",
+        "parameter_escape_holder",
+        "parameter_escape_exponent_gt_half"
+      ],
+      "formalization/weighted/QuadraticEscapeSharpness.lean": [
+        "chebyshevApproach_distance",
+        "negative_real_escape_sq_lower",
+        "chebyshevApproach_escape_lower",
+        "chebyshevApproach_escape_sq_lower",
+        "parameter_escape_no_holder_above_half"
+      ],
+      "formalization/weighted/QuadraticEscapeRegularity.lean": [
+        "separated_exponent_gt_half",
+        "parameter_escape_holder_uniform",
+        "parameter_escape_sqrt_ratio_bound",
+        "parameter_escape_uniform_sqrt_decay",
+        "parameter_escape_sqrt_ratio_tendsto_zero",
+        "parameter_escape_isLittleO_sqrt",
+        "parameter_escape_not_isLittleO_sqrt_tip",
+        "parameter_escape_isLittleO_sqrt_iff"
+      ],
+      "formalization/weighted/QuadraticEscapeEndpoint.lean": [
+        "parameter_escape_improves_half_iff",
+        "negative_real_escape_two_sided"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "quadratic-escape-component-tree-20261126": {
+    "guide": "contributions/quadratic_escape_component_tree_20261126/NOTE.md#quadratic-escape-component-tree-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticEscapeBranches.lean": [
+        "sublevel_split"
+      ],
+      "formalization/weighted/FiniteComponentTree.lean": [
+        "component_eq_label_fiber",
+        "component_eq_range",
+        "component_isClopen",
+        "component_isCompact",
+        "componentEquiv_mk",
+        "component_count"
+      ],
+      "formalization/weighted/QuadraticEscapeComponents.lean": [
+        "sublevel_iterated_split",
+        "sublevel_component_census",
+        "sublevel_component_iterate_homeomorph",
+        "positive_sublevel_exact_components",
+        "critical_dyadic_component_count",
+        "sublevel_component_counts_unbounded",
+        "sublevel_component_parent_census",
+        "sublevel_component_parent_homeomorph",
+        "sublevel_nonempty",
+        "sublevel_zero_eq_filled",
+        "escaping_filled_components_infinite"
+      ],
+      "formalization/weighted/ComponentDoubling.lean": [
+        "product_component_eq_fiber",
+        "productComponentHomeomorph_apply",
+        "productComponentEquiv_mk",
+        "component_product_card",
+        "self_double_components_infinite"
+      ],
+      "formalization/weighted/CompactBinaryCoding.lean": [
+        "step_continuous",
+        "address_continuous",
+        "address_zero",
+        "address_succ",
+        "address_semiconj",
+        "prefixCylinder_closed",
+        "prefixCylinder_antitone",
+        "prefixCylinder_nonempty",
+        "address_surjective",
+        "componentAddress_continuous",
+        "componentAddress_mk",
+        "componentAddress_surjective",
+        "componentAddress_section",
+        "component_uncountable",
+        "componentAddress_semiconj"
+      ],
+      "formalization/weighted/QuadraticEscapeCoding.lean": [
+        "filled_two_sheet",
+        "filled_binary_coding",
+        "filled_component_cardinality",
+        "filled_component_uncountable"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
+  },
+  "quadratic-local-ramification-20261126": {
+    "guide": "contributions/quadratic_local_ramification_20261126/NOTE.md#quadratic-local-ramification-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticLocalRamification.lean": [
+        "localMultiplicity_pos",
+        "returnOrbit_shift",
+        "criticalCount_shift",
+        "localMultiplicity_step",
+        "localMultiplicity_exact_order",
+        "localMultiplicity_eq_one_iff",
+        "fiberRoot_eq_zero_iff",
+        "quadratic_nonsymmetric_component_omits_zero",
+        "quadratic_component_nonsymmetric_weighted",
+        "quadratic_component_symmetric_fiber",
+        "quadratic_component_symmetric_weighted",
+        "quadratic_component_weighted_fiber_degree",
+        "quadratic_component_defect_eq_ramification_sum",
+        "criticalCount_add",
+        "localMultiplicity_add",
+        "quadratic_split_component",
+        "quadratic_component_intermediate_weighted_degree",
+        "componentReflectionRank_add",
+        "mergerCensus_weighted_partition",
+        "mergerCensus_complete_iff_weighted_degree"
+      ],
+      "formalization/weighted/QuadraticRamificationCensus.lean": [
+        "mem_criticalPoints",
+        "mem_criticalPoints_iff_multiplicity",
+        "quadratic_iterate_deriv_ne_zero_iff",
+        "mem_criticalPoints_iff_deriv",
+        "mem_postcriticalTargets",
+        "iterate_after_critical",
+        "criticalPoints_eq_postcritical_filter",
+        "criticalPoints_ramification_sum",
+        "quadratic_component_critical_budget",
+        "quadratic_component_critical_count_bound",
+        "componentReflectionRank_univ",
+        "componentReflectionDebt_univ",
+        "quadratic_global_ramification_budget"
+      ],
+      "formalization/weighted/QuadraticCriticalPortrait.lean": [
+        "mem_signedPreimage",
+        "signedPreimage_card",
+        "criticalPoints_succ",
+        "critical_value_mem_criticalPoints_iff",
+        "criticalPoints_card_succ",
+        "criticalPoints_card_of_no_return",
+        "criticalPoints_card_after_first_return",
+        "criticalPoints_card_at_horizon",
+        "criticalPoints_zero_parameter_card",
+        "criticalPoints_neg_one_card",
+        "criticalPoints_neg_two_card"
+      ]
+    },
+    "obligations": [
+      "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION"
+    ]
+  },
+  "parameter-stable-telescope-20261126": {
+    "guide": "contributions/parameter_stable_telescope_20261126/NOTE.md#parameter-stable-telescope-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticParameterUnivalence.lean": [
+        "orbit_sub_eq_mul_dividedDifference",
+        "orbitDividedDifference_diagonal_ne_zero",
+        "orbitDividedDifference_ne_zero",
+        "orbitDividedDifference_continuous",
+        "quadratic_parameter_univalent_neighborhood",
+        "quadratic_parameter_univalent_neighborhood_within"
+      ],
+      "formalization/weighted/QuadraticParameterDistortion.lean": [
+        "orbitRadius_nonneg",
+        "parameterSensitivity_nonneg",
+        "orbit_norm_le_radius",
+        "orbit_parameter_distortion",
+        "orbit_inverse_joint_bound",
+        "quadratic_compact_inverse_uniform_bound"
+      ],
+      "formalization/weighted/QuadraticParameterInverse.lean": [
+        "quadratic_skew_analytic",
+        "quadratic_skew_locally_invertible",
+        "quadratic_skew_univalent_inverse",
+        "quadratic_compact_parameter_inverse_family",
+        "quadratic_inverse_compact_component",
+        "quadratic_inverse_family_compact_component"
+      ],
+      "formalization/weighted/QuadraticParameterMotion.lean": [
+        "quadratic_compact_finite_time_motion",
+        "quadratic_compact_motion_component"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
+  },
+  "quadratic-component-conjugacy-20261126": {
+    "guide": "contributions/quadratic_component_conjugacy_20261126/NOTE.md#quadratic-component-conjugacy-20261126",
+    "theorems": {
+      "formalization/weighted/BinaryShiftPeriodic.lean": [
+        "shift_iterate_apply",
+        "shift_periodic_iff",
+        "repeatWord_periodic",
+        "repeatWord_prefix",
+        "shift_periodic_card",
+        "periodic_extension",
+        "shift_has_exact_period",
+        "shift_periodic_dense"
+      ],
+      "formalization/weighted/ConnectedBinaryCoding.lean": [
+        "cylinder_antitone",
+        "cylinder_compact",
+        "cylinder_preconnected",
+        "cylinder_limit_preconnected",
+        "cylinder_mem_iff",
+        "address_fiber_image",
+        "address_fiber_preconnected",
+        "address_fiber_connected",
+        "component_eq_address_fiber",
+        "component_conjugacy"
+      ],
+      "formalization/weighted/QuadraticComponentConjugacy.lean": [
+        "filledIntoCriticalSublevel_continuous",
+        "filledIntoCriticalSublevel_injective",
+        "filled_coherent_branch_system",
+        "quadraticFilledMap_continuous",
+        "quadraticComponentMap_mk",
+        "filled_component_image",
+        "filled_binary_component_model",
+        "filled_component_conjugacy"
+      ],
+      "formalization/weighted/QuadraticComponentDynamics.lean": [
+        "quadratic_component_periodic_card",
+        "quadratic_component_has_exact_period",
+        "quadratic_periodic_components_dense",
+        "quadratic_component_open_eventually_onto",
+        "quadratic_component_eventual_intersection"
+      ],
+      "formalization/weighted/BinaryShiftExactness.lean": [
+        "shift_open_eventually_onto",
+        "conjugate_open_eventually_onto",
+        "conjugate_eventual_intersection"
+      ]
+    },
+    "obligations": [
+      "H1_CELL_TREE_EXTRACTION"
+    ]
+  },
+  "quadratic-periodic-motion-20261126": {
+    "guide": "contributions/quadratic_periodic_motion_20261126/NOTE.md#quadratic-periodic-motion-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticPeriodicMotion.lean": [
+        "returnOrbit_contDiff",
+        "periodic_point_motion",
+        "integral_parameter_periodic_point_motion",
+        "collision_parameter_periodic_point_motion"
+      ],
+      "formalization/weighted/QuadraticCriticalCoordinates.lean": [
+        "criticalOrbit_analyticAt",
+        "center_parameter_coordinate",
+        "first_collision_parameter_coordinate"
+      ],
+      "formalization/weighted/QuadraticPeriodicStability.lean": [
+        "returnMultiplier_contDiff",
+        "periodic_point_exact_period_stability",
+        "integral_parameter_periodic_point_stability"
+      ],
+      "formalization/weighted/QuadraticCollisionFactorization.lean": [
+        "returnOrbit_sub_secant",
+        "returnSecant_diagonal",
+        "returnSecant_contDiff",
+        "motion_collision_factorization",
+        "first_collision_analytic_factorization"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "parameter-stable-critical-return-20261126": {
+    "guide": "contributions/parameter_stable_critical_return_20261126/NOTE.md#parameter-stable-critical-return-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticInverseOpen.lean": [
+        "quadratic_compact_component_image",
+        "connected_precompact_target_neighborhood",
+        "quadratic_inverse_open_component"
+      ],
+      "formalization/weighted/QuadraticCriticalTrapping.lean": [
+        "quadratic_critical_component_eq_preimage",
+        "quadratic_full_preimage_parameter_neighborhood",
+        "quadratic_full_preimage_parameter_collar"
+      ],
+      "formalization/weighted/TelescopeParameterReturn.lean": [
+        "quadratic_parameter_one_critical_return",
+        "quadratic_parameter_compactly_contained_return"
+      ],
+      "formalization/weighted/TelescopeDeckInvolution.lean": [
+        "quadratic_return_analytic_involution"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
+  },
+  "quadratic-quantitative-coding-20261126": {
+    "guide": "contributions/quadratic_quantitative_coding_20261126/NOTE.md#quadratic-quantitative-coding-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticCantorGeometry.lean": [
+        "filled_forward",
+        "filled_backward",
+        "filled_step_iff",
+        "escape_reflection",
+        "filled_reflection",
+        "exists_square_root",
+        "exists_center",
+        "norm_step_lower",
+        "norm_bound_sub_one",
+        "norm_bound",
+        "center_norm_sq",
+        "center_ne_zero",
+        "center_norm_ge_two",
+        "branch_distance_product",
+        "filled_disk_cover",
+        "branchDisk_reflection",
+        "branchDisks_disjoint",
+        "quadratic_fiber_iff",
+        "same_disk_expansion"
+      ],
+      "formalization/weighted/ExpandingBinaryCoding.lean": [
+        "prefix_expansion",
+        "prefix_dist_bound",
+        "expanding_address_injective",
+        "expanding_binary_conjugacy",
+        "prefix_intersection_singleton"
+      ],
+      "formalization/weighted/QuadraticCantorSplitting.lean": [
+        "filled_closed",
+        "filled_compact",
+        "filled_nonempty",
+        "filledMap_continuous",
+        "diskLabel_continuous",
+        "diskLabel_expansion",
+        "positive_disk_preimage",
+        "expanding_two_sheet"
+      ],
+      "formalization/weighted/BinaryShiftCensus.lean": [
+        "shift_iterate_apply",
+        "repeatWord_fixed",
+        "repeatWord_prefix",
+        "fixed_point_card",
+        "periodic_extension",
+        "periodic_approximants_tendsto",
+        "periodic_points_dense",
+        "exact_period_exists"
+      ],
+      "formalization/weighted/QuadraticCantorExpansion.lean": [
+        "filled_iterate",
+        "branchDisk_norm_lower",
+        "filled_norm_lower",
+        "filled_norm_ge_one",
+        "filled_norm_sq_lower",
+        "filled_norm_ge_two",
+        "orbit_hasDerivAt",
+        "orbit_deriv_eq",
+        "orbitMultiplier_norm_lower",
+        "deriv_norm_lower_center",
+        "deriv_norm_sq_lower",
+        "deriv_norm_lower",
+        "orbitMultiplier_norm_sq_lower",
+        "deriv_norm_sq_lower_double_parameter",
+        "deriv_norm_lower_four",
+        "deriv_norm_gt_one",
+        "periodic_mem_filled",
+        "periodic_repelling",
+        "critical_escape_pos",
+        "parameter_escape_pos"
+      ],
+      "formalization/weighted/QuadraticCantorCoding.lean": [
+        "filled_iff_bounded_orbit",
+        "filledMap_iterate",
+        "filledMap_periodic_iff",
+        "filled_dist_bound",
+        "filled_conjugacy_exists",
+        "coding_semiconj",
+        "coding_prefix_bound",
+        "unique_point_of_address",
+        "physical_cylinder_intersection",
+        "filled_totally_disconnected",
+        "coding_fixed_iff",
+        "filled_periodic_point_count",
+        "complex_periodic_point_count",
+        "filled_exact_period_exists",
+        "complex_exact_period_repelling",
+        "periodic_approximation",
+        "filled_periodic_points_dense"
+      ],
+      "formalization/weighted/QuadraticCantorBoundary.lean": [
+        "filled_no_isolated",
+        "filled_perfect",
+        "filled_interior_empty",
+        "filled_frontier",
+        "positive_escape_dense"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
+  },
+  "local-degree-saturation-20261126": {
+    "guide": "contributions/local_degree_saturation_20261126/NOTE.md#local-degree-saturation-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticLocalNormalForm.lean": [
+        "quadratic_regular_local_injective",
+        "quadratic_simple_critical_local_normal_form",
+        "quadratic_simple_critical_local_pair"
+      ],
+      "formalization/weighted/LocalDegreeExhaustion.lean": [
+        "quadratic_conjugacy_regular_local_containment",
+        "quadratic_conjugacy_critical_local_containment",
+        "quadratic_conjugacy_local_exhaustion",
+        "quadratic_conjugacy_preimage_clopen",
+        "quadratic_conjugacy_component"
+      ],
+      "formalization/weighted/QuadraticPowerNormalForm.lean": [
+        "analytic_factor_power_chart",
+        "quadratic_power_normal_form",
+        "quadratic_power_disk_chart"
+      ],
+      "formalization/weighted/IteratedCarrierIsolation.lean": [
+        "isolationWindow_contains",
+        "isolationWindow_succ_subset",
+        "isolationWindow_antitone",
+        "isolationWindow_exact",
+        "isolationWindow_horizon_exact",
+        "isolationWindow_isOpen",
+        "finite_horizon_isolation",
+        "connectedComponent_eq_of_open_isolation",
+        "iterated_preimage_component"
+      ],
+      "formalization/weighted/QuadraticCarrierSaturation.lean": [
+        "quadratic_compact_return_invariant_subset_filled",
+        "quadratic_return_conjugacy_subset_filled",
+        "quadratic_return_conjugacy_isolation",
+        "quadratic_primitive_conjugacy_component",
+        "quadratic_primitive_conjugacy_all_returns"
+      ],
+      "formalization/weighted/QuadraticLocalFiberCensus.lean": [
+        "complex_nthRootsFinset_card",
+        "power_root_mem_ball",
+        "quadratic_chart_localFiber",
+        "quadratic_local_fiber_census"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
+  },
+  "center-multiplier-coordinate-20261126": {
+    "guide": "contributions/center_multiplier_coordinate_20261126/NOTE.md#center-multiplier-coordinate-20261126",
+    "theorems": {
+      "formalization/weighted/QuadraticCenterMultiplier.lean": [
+        "returnOrbit_step_start",
+        "returnMultiplier_initial_factor",
+        "returnMultiplier_zero_start",
+        "returnMultiplier_ne_zero_of_orbit_ne_zero",
+        "center_tail_multiplier_ne_zero",
+        "moving_center_multiplier_hasDerivAt",
+        "moving_center_hasDerivAt",
+        "center_multiplier_derivative_ne_zero"
+      ],
+      "formalization/weighted/QuadraticMultiplierIteration.lean": [
+        "returnOrbit_add_steps",
+        "returnMultiplier_add_steps",
+        "periodic_returnOrbit_mul",
+        "periodic_returnMultiplier_mul",
+        "periodic_motion_returnMultiplier_mul",
+        "repeated_returnMultiplier_hasDerivAt_zero",
+        "repeated_returnMultiplier_no_differentiable_left_inverse",
+        "periodic_motion_returnMultiplier_order"
+      ],
+      "formalization/weighted/QuadraticMultiplierCoordinate.lean": [
+        "center_multiplier_motion",
+        "center_multiplier_parameter_coordinate"
+      ],
+      "formalization/weighted/QuadraticMultiplierDisk.lean": [
+        "center_multiplier_disk"
+      ],
+      "formalization/weighted/QuadraticCenterTrapping.lean": [
+        "returnOrbit_critical_secant",
+        "center_uniform_return_trapping"
+      ],
+      "formalization/weighted/QuadraticTrappingEscape.lean": [
+        "escapeOrbit_eq_returnOrbit",
+        "escape_zero_of_bounded_return_subsequence",
+        "escape_zero_of_return_disk",
+        "parameterEscape_zero_of_return_disk"
+      ],
+      "formalization/weighted/QuadraticCenterParameterLocus.lean": [
+        "center_uniform_zero_escape_disk",
+        "center_parameter_escape_zero",
+        "center_mem_interior_zero_escape"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "analytic-deck-rigidity-20261126": {
+    "guide": "contributions/analytic_deck_rigidity_20261126/NOTE.md#analytic-deck-rigidity-20261126",
+    "theorems": {
+      "formalization/weighted/TelescopeDeckRigidity.lean": [
+        "quadratic_return_deck_classification",
+        "quadratic_return_deck_marked_unique",
+        "quadratic_return_pairing_unique",
+        "quadratic_return_pairing_conjugacy"
+      ],
+      "formalization/weighted/TelescopeUnbranchedCover.lean": [
+        "quadratic_return_offcritical_deriv",
+        "orbit_restriction_cover_of_regular",
+        "quadratic_return_two_sheet_cover",
+        "quadratic_return_unique_path_lift"
+      ],
+      "formalization/weighted/TelescopeMovingDeck.lean": [
+        "quadratic_parameter_return_deck_family"
+      ],
+      "formalization/weighted/TelescopePathPairing.lean": [
+        "quadratic_return_deck_paired_paths"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
+  },
+  "depth-three-grid-20261126": {
+    "guide": "contributions/depth_three_grid_20261126/NOTE.md#depth-three-grid-20261126",
+    "theorems": {
+      "DepthThreeCert.lean": [
+        "rootCertificate_ordered"
+      ],
+      "formalization/weighted/DepthThreeReal.lean": [
+        "realEnclosed_iff",
+        "real_mul_enclosed",
+        "real_square_enclosed",
+        "real_add_enclosed",
+        "real_double_enclosed",
+        "joint_iter_enclosed",
+        "orbit_enclosed",
+        "derivative_enclosed",
+        "collision_hasDerivAt",
+        "collision_continuous",
+        "collision_enclosed",
+        "collision_derivative_enclosed",
+        "certified_collision_injective",
+        "certified_unique_real_root",
+        "polynomial_succ",
+        "row_next_enclosed",
+        "row_trace_enclosed",
+        "trace_enclosed"
+      ],
+      "DepthThreeWidth.lean": [
+        "certified_rational_width_bounds"
+      ],
+      "DepthThreeWidthGrid.lean": [
+        "width333_certified",
+        "width334_certified",
+        "width335_certified",
+        "width343_certified",
+        "width344_certified",
+        "width345_certified",
+        "width353_certified",
+        "width354_certified",
+        "width355_certified",
+        "width433_certified",
+        "width434_certified",
+        "width435_certified",
+        "width443_certified",
+        "width444_certified",
+        "width445_certified",
+        "width453_certified",
+        "width454_certified",
+        "width455_certified",
+        "width533_certified",
+        "width534_certified",
+        "width535_certified",
+        "width543_certified",
+        "width544_certified",
+        "width545_certified",
+        "width553_certified",
+        "width554_certified",
+        "width555_certified",
+        "width_packets_are_complete",
+        "all_width_certificates",
+        "every_grid_packet_has_width_certificate"
+      ],
+      "DepthThreeGrid.lean": [
+        "root333",
+        "geometry333",
+        "root334",
+        "geometry334",
+        "root335",
+        "geometry335",
+        "root343",
+        "geometry343",
+        "root344",
+        "geometry344",
+        "root345",
+        "geometry345",
+        "root353",
+        "geometry353",
+        "root354",
+        "geometry354",
+        "root355",
+        "geometry355",
+        "root433",
+        "geometry433",
+        "root434",
+        "geometry434",
+        "root435",
+        "geometry435",
+        "root443",
+        "geometry443",
+        "root444",
+        "geometry444",
+        "root445",
+        "geometry445",
+        "root453",
+        "geometry453",
+        "root454",
+        "geometry454",
+        "root455",
+        "geometry455",
+        "root533",
+        "geometry533",
+        "root534",
+        "geometry534",
+        "root535",
+        "geometry535",
+        "root543",
+        "geometry543",
+        "root544",
+        "geometry544",
+        "root545",
+        "geometry545",
+        "root553",
+        "geometry553",
+        "root554",
+        "geometry554",
+        "root555",
+        "geometry555",
+        "allGridCertificates",
+        "gridComplete",
+        "gridScale_positive",
+        "gridCount",
+        "parameterChartsSeparated",
+        "remaining_subset_grid",
+        "remainingCount",
+        "remainingWordsNodup",
+        "remainingComplete"
+      ],
+      "formalization/weighted/DepthThreeRemainder.lean": [
+        "critical_orbit_cast",
+        "remainder_one",
+        "remainder_recurrence",
+        "remainder_step_norm",
+        "abs_enclosed",
+        "upperProduct_sound",
+        "radius_squared_sound",
+        "errorStep_sound",
+        "errorTail_sound",
+        "errors_sound",
+        "absLo_enclosed",
+        "positive_margin_quadratic_comparison",
+        "positive_margin_boundary_escape"
+      ],
+      "formalization/weighted/DepthThreeClosure.lean": [
+        "remaining_twenty_six_closed",
+        "complete_depth_three_grid",
+        "grid_packet_disk_remainder",
+        "grid_packet_boundary_comparison"
+      ]
+    },
+    "obligations": [],
+    "checks": [
+      "contributions/depth_three_grid_20261126/verify_grid.py",
+      "contributions/depth_three_grid_20261126/check_rejections.py"
+    ],
+    "research_updates": [
+      "NOV26_OPEN_26_TRIPLES"
+    ]
+  },
+  "limiting-crest-gate-20261126": {
+    "guide": "contributions/limiting_crest_gate_20261126/NOTE.md#limiting-crest-gate-20261126",
+    "theorems": {
+      "formalization/weighted/LimitingCrestParameter.lean": [
+        "criticalOrbit_eq_iterate",
+        "criticalOrbit_hasDerivAt",
+        "relation_hasDerivAt",
+        "parameter_orbit_bounds",
+        "relation_slope_gt_six",
+        "relation_endpoint_signs",
+        "relation_strictMonoOn",
+        "exists_unique_limiting_parameter",
+        "limiting_parameter_geometry"
+      ],
+      "formalization/weighted/LimitingCrestPerturbation.lean": [
+        "quadratic_critical_orbit_unit",
+        "quadratic_disk_lipschitz",
+        "iterate_perturbation_up_to_four",
+        "quadratic_fourth_cut_error",
+        "fourth_cut_real_upper"
+      ],
+      "formalization/weighted/LimitingCrestGeometry.lean": [
+        "crossing_endpoint_margins",
+        "crossing_growth",
+        "crossing_strictMono",
+        "crossing_root_unique",
+        "circle_image",
+        "circle_radius",
+        "crossing_height_pos",
+        "crossing_height_sq_bounds",
+        "terminal_bounds",
+        "fourth_critical_upper",
+        "complexMap_real",
+        "complexMap_imaginary",
+        "third_image",
+        "uniform_model_corridor"
+      ],
+      "formalization/weighted/LimitingCrestCoefficient.lean": [
+        "crossingCos_spec",
+        "crossingCos_continuousOn",
+        "small_crossing_angle_bound",
+        "selected_integrand_continuousOn",
+        "selectedCoefficient_gt_quarter",
+        "exists_certified_limiting_model"
+      ],
+      "formalization/weighted/LimitingCrestEndpoint.lean": [
+        "radial_ordinate_pos",
+        "radial_circle_identity",
+        "crestTerminal_strictAnti",
+        "crestTerminal_endpoint_signs",
+        "crestTerminal_continuous",
+        "radial_model_realization",
+        "crestTerminal_upper_gate",
+        "unique_model_endpoint"
+      ],
+      "formalization/weighted/LimitingCrestPersistence.lean": [
+        "perturbed_crossing_exists",
+        "perturbed_terminal_bounds",
+        "uniform_perturbed_corridor"
+      ],
+      "formalization/weighted/LimitingCrestArcGates.lean": [
+        "realOrbit_eq_iterate",
+        "monic_conjugacy",
+        "monic_iterate_conjugacy",
+        "monic_relation_equivalence",
+        "endpoint_orbit_bounds",
+        "positive_fixed_point",
+        "positive_fixed_point_bracket",
+        "complete_endpoint_gates",
+        "central_selector_bounds",
+        "whole_support_bounds",
+        "complexMap_injOn_half_planes",
+        "complete_support_injectivity",
+        "selected_side_fourfold_injective"
+      ],
+      "formalization/weighted/LimitingCrestModelGates.lean": [
+        "crossing_global_growth",
+        "crossing_global_strictMono",
+        "crossing_global_unique",
+        "radialPoint_eq_circlePoint",
+        "realMap_negative_strictMono",
+        "fourth_critical_pos",
+        "fourth_image_target_gate"
+      ],
+      "formalization/weighted/LimitingCrestLimit.lean": [
+        "crossingCos_radial_coordinate",
+        "full_crossingCos_bounds",
+        "full_integrand_continuousOn",
+        "selected_coefficient_le_full",
+        "exists_positive_full_model_coefficient"
+      ],
+      "formalization/weighted/LimitingCrestQuadraticReturn.lean": [
+        "complete_remainder_bound",
+        "normalized_return_error",
+        "actual_quadratic_return_corridor",
+        "normalized_iterate_scale",
+        "unscaled_quadratic_corridor"
+      ],
+      "formalization/weighted/LimitingCrestSharpCoefficient.lean": [
+        "full_crossingCos_root",
+        "sharp_crossingCos_lower",
+        "sharp_crossing_angle_bound",
+        "sharp_inner_integral_lower",
+        "fullModelCoefficient_gt_third",
+        "exists_full_model_coefficient_gt_third"
+      ]
+    },
+    "obligations": []
+  },
+  "actual-crest-foliation-20261126": {
+    "guide": "contributions/actual_crest_foliation_20261126/NOTE.md#actual-crest-foliation-20261126",
+    "theorems": {
+      "formalization/weighted/NearTwoInverse.lean": [
+        "back_zero",
+        "back_succ",
+        "B_nonneg",
+        "B_sq",
+        "B_bounds",
+        "back_bounds",
+        "back_lower",
+        "continuous_back",
+        "continuous_back_parameter",
+        "back_mono_initial",
+        "back_antitone_parameter",
+        "back_parameter_lipschitz",
+        "chebyshev_deficit_barrier",
+        "chebyshev_deficit_upper"
+      ],
+      "formalization/weighted/QuadraticCrestDividedDifference.lean": [
+        "iterate_difference",
+        "evenSecant_error",
+        "normalized_difference",
+        "normalizedSecant_error",
+        "normalizedSecant_error_small",
+        "normalized_remainder_difference",
+        "normalizedSecant_norm_bounds",
+        "normalized_return_collision_iff",
+        "normalized_return_norm_sub_le",
+        "normalized_return_coercive"
+      ],
+      "formalization/weighted/NearTwoProduct.lean": [
+        "first_inverse_lower_bounds",
+        "inverse_tail_lower",
+        "inverse_tail_deficit_account",
+        "normalized_inverse_product_lower",
+        "coefficient_product_lower"
+      ],
+      "formalization/weighted/NearTwoShooting.lean": [
+        "scale_pos",
+        "scale_succ",
+        "scale_small",
+        "horizon_scale_small",
+        "parameter_band",
+        "terminal_band",
+        "continuous_shooting",
+        "shooting_strictAnti",
+        "shooting_left_pos",
+        "shooting_right_neg",
+        "unique_shooting_parameter",
+        "criticalValue_step",
+        "criticalValue_two",
+        "shooting_critical_itinerary",
+        "shooting_terminal_value",
+        "shooting_sandwich",
+        "forward_orbit_shooting",
+        "exists_real_chart",
+        "coefficient_product",
+        "shooting_coefficient_product",
+        "chart_coefficient_lower",
+        "continuous_criticalValue",
+        "continuous_quadraticCoefficient",
+        "continuous_kappa",
+        "exists_sharp_chart",
+        "SharpChart.critical_orbit_bound"
+      ],
+      "formalization/weighted/CriticalReturnRelationStability.lean": [
+        "iterate_perturbation_up_to_six",
+        "actual_signed_relation_error",
+        "actual_signed_relation_scale",
+        "narrow_model_endpoint_margins",
+        "actual_relation_negative",
+        "actual_relation_positive",
+        "actual_third_return_negative"
+      ],
+      "formalization/weighted/QuadraticCrestCrossing.lean": [
+        "circlePoint_angle_bound",
+        "circlePoint_radius_distance",
+        "circlePoint_disk",
+        "circlePoint_square_angle_bound",
+        "actual_crossing_growth",
+        "actual_crossing_unique",
+        "exists_lipschitz_actual_angle",
+        "exists_lipschitz_actual_curve",
+        "circlePoint_full_disk",
+        "actual_crossing_localization",
+        "actual_crossing_global_unique",
+        "existsUnique_actual_full_crossing"
+      ],
+      "formalization/weighted/NearTwoTip.lean": [
+        "model_parameter_error_bound",
+        "exists_actual_tip",
+        "actual_tip_coefficient_error",
+        "exists_actual_tips_with_coefficient_limit",
+        "exists_actual_tip_corridor"
+      ],
+      "formalization/weighted/ActualCrestLimit.lean": [
+        "actual_tip_limit_map_error",
+        "actual_tip_angle_error",
+        "actual_tip_point_error",
+        "exists_actual_crest_families_converging",
+        "exists_uniformly_converging_actual_crests"
+      ],
+      "formalization/weighted/ActualCrestTransport.lean": [
+        "exists_actual_unscaled_crest_curve"
+      ]
+    },
+    "obligations": []
+  },
+  "uniform-three-return-collar-20261127": {
+    "guide": "contributions/uniform_three_return_collar_20261127/NOTE.md#uniform-three-return-collar-20261127",
+    "theorems": {
+      "formalization/weighted/ThreeReturnAnnulus.lean": [
+        "admissible_ae_differentiable",
+        "capacity_le_energy",
+        "collarPotential_lipschitz",
+        "collarPotential_zero",
+        "collarPotential_one",
+        "collarPotential_admissible",
+        "collarPotential_fderiv_zero_inner",
+        "collarPotential_energy_le",
+        "physical_capacity_lt_sixty",
+        "physical_variationalModulus_gt"
+      ],
+      "formalization/weighted/ThreeReturnEstimates.lean": [
+        "perturbed_phase_bounds",
+        "perturbed_annular_barrier",
+        "perturbed_critical_value_bound",
+        "actual_phase_bounds",
+        "actual_annular_barrier",
+        "actual_critical_value_bound"
+      ],
+      "formalization/weighted/ThreeReturnDomain.lean": [
+        "component_closure_inside_barrier",
+        "component_proper",
+        "normalized_return_proper",
+        "normalized_return_open",
+        "threeReturn_proper",
+        "threeReturn_open",
+        "source_image",
+        "normalized_return_even",
+        "threeReturn_even",
+        "source_symmetric"
+      ],
+      "formalization/weighted/ThreeReturnDegree.lean": [
+        "three_return_collision_iff",
+        "normalized_three_return_collision_iff",
+        "iterate_hasDerivAt",
+        "normalized_return_hasDerivAt",
+        "normalized_three_return_deriv_eq_zero_iff",
+        "actual_phase_signs",
+        "actual_three_return_collision_iff",
+        "actual_three_return_deriv_eq_zero_iff",
+        "symmetric_fiber_pair",
+        "critical_fiber_singleton",
+        "noncritical_fiber_pair",
+        "fiber_ncard"
+      ],
+      "FiniteThreeReturnCertificates.lean": [
+        "finite_certificates_valid"
+      ],
+      "formalization/weighted/ThreeReturnCovering.lean": [
+        "signed_restriction_local_homeomorph",
+        "signed_two_sheet_cover",
+        "actual_two_sheet_cover"
+      ],
+      "formalization/weighted/ThreeReturnCollar.lean": [
+        "source_zero",
+        "source_open",
+        "source_connected",
+        "sourceMap_proper",
+        "physical_pullback_image",
+        "physicalSource_eq_component",
+        "physicalSource_closure",
+        "canonical_collar_of_bounds",
+        "actual_canonical_collar",
+        "exists_actual_canonical_collar"
+      ],
+      "formalization/weighted/ThreeReturnPhysical.lean": [
+        "physical_zero",
+        "collar_critical_value",
+        "physical_return_image",
+        "physical_source_open",
+        "physical_source_connected",
+        "physical_compact_closure",
+        "physical_gap",
+        "physical_collision_iff",
+        "physical_source_symmetric",
+        "physical_fiber_ncard",
+        "separated_phase_images",
+        "actual_phase_domains_disjoint"
+      ],
+      "FiniteFirstReturnCertificates.lean": [
+        "finite_first_return_certificates_valid",
+        "finite_parent_scale_certificates_valid"
+      ],
+      "formalization/weighted/FiniteThreeReturnCollars.lean": [
+        "finite_certificates",
+        "exists_finite_parameter",
+        "finite_critical_signs",
+        "finite_critical_value_bound",
+        "finite_annular_barrier",
+        "finite_three_return_collision_iff",
+        "finite_phase_bounds",
+        "finite_phase_control"
+      ],
+      "formalization/weighted/ThreeReturnContraction.lean": [
+        "contractible_of_punctured_cover",
+        "source_two_sheet_cover_of_bounds",
+        "source_contractible_of_bounds",
+        "actual_source_contractible",
+        "actual_source_simplyConnected"
+      ],
+      "formalization/weighted/ThreeReturnFullness.lean": [
+        "entire_closed_disk_component_full",
+        "closed_component_inside_barrier",
+        "mem_closure_of_open_signed_fibers",
+        "closed_component_eq_closure",
+        "full_bounded_complement_connected",
+        "source_closure_full_of_bounds",
+        "actual_source_closure_full",
+        "actual_source_exterior_connected",
+        "physical_exterior_connected_of_normalized",
+        "actual_physical_exterior_connected",
+        "collar_connected_of_exterior_connected",
+        "actual_physical_collar_connected",
+        "collar_complement_component",
+        "actual_physical_complement_component",
+        "physical_collar_topology_of_bounds",
+        "physical_ring_domain_of_components",
+        "physical_ring_domain_of_bounds",
+        "actual_physical_ring_domain"
+      ],
+      "formalization/weighted/ThreeReturnParent.lean": [
+        "quadratic_iterate_zero",
+        "normalized_return_zero",
+        "parent_source_symmetric",
+        "parent_restriction_of_bounds",
+        "actual_parent_barrier",
+        "actual_parent_restriction",
+        "physical_parent_subset_archived",
+        "actual_parent_scale_bound",
+        "actual_phases_subset_archived"
+      ],
+      "formalization/weighted/FiniteFirstReturnBounds.lean": [
+        "finite_first_return_certificate",
+        "finite_first_return_sphere_barrier",
+        "finite_first_return_collision_iff",
+        "finite_parent_scale_bound",
+        "finite_parent_phase_control"
+      ],
+      "formalization/weighted/UniformThreeReturn.lean": [
+        "exists_selected_parameter",
+        "selected_critical_data",
+        "selected_critical_value_bound",
+        "selected_annular_barrier",
+        "selected_boundary_barrier",
+        "selected_collision_iff",
+        "selected_canonical_collar",
+        "selected_phase_domains_disjoint",
+        "selected_source_contractible",
+        "selected_source_simplyConnected",
+        "selected_two_sheet_cover",
+        "selected_physical_collar_topology",
+        "selected_physical_ring_domain",
+        "selected_uniform_collar",
+        "exists_uniform_physical_collar"
+      ],
+      "formalization/weighted/ThreeReturnParentTopology.lean": [
+        "parent_contractible_of_bounds",
+        "physical_parent_contractible_of_bounds",
+        "actual_parent_contractible",
+        "actual_parent_simplyConnected",
+        "actual_physical_parent_contractible"
+      ],
+      "formalization/weighted/ThreeReturnRealization.lean": [
+        "physicalMap_proper",
+        "physical_return_differentiable",
+        "physical_source_contractible",
+        "physical_phase_image",
+        "physical_phases_disjoint",
+        "critical_signed_orbit",
+        "canonical_source_exhaustion",
+        "critical_orbit_trapped",
+        "physical_critical_orbit_trapped"
+      ],
+      "formalization/weighted/UniformThreeReturnRenormalization.lean": [
+        "selected_parent_collision",
+        "selected_parent_restriction",
+        "selected_parent_scale_bound",
+        "physical_target_closure_subset_parent",
+        "selected_physical_renormalization",
+        "exists_uniform_three_return"
+      ]
+    },
+    "obligations": []
+  },
+  "actual-maximal-crest-20261127": {
+    "guide": "contributions/actual_maximal_crest_20261127/NOTE.md#actual-maximal-crest-20261127",
+    "theorems": {
+      "formalization/weighted/CrestFirstExit.lean": [
+        "exists_first_exit",
+        "first_exit_prefix_iff",
+        "first_exit_unique",
+        "first_exit_component",
+        "uniform_sign_margins",
+        "eventually_uniform_sign_margins",
+        "eventually_uniform_level_gap",
+        "uniform_root_tendsto",
+        "exists_first_exits_converging"
+      ],
+      "formalization/weighted/CrestIterateLimit.lean": [
+        "eventually_in_disk",
+        "compose_uniformly",
+        "finite_iterates_uniformly"
+      ],
+      "formalization/weighted/ActualCrestCrossingWindow.lean": [
+        "normalizedReturn_continuous",
+        "normalizedReturn_real",
+        "normalizedReturn_imaginary",
+        "circlePoint_full_disk",
+        "circlePoint_disk",
+        "crossing_endpoint_margins",
+        "crossingCos_spec",
+        "radialPoint_eq_circlePoint",
+        "actual_crossing_exists",
+        "actual_crossing_growth",
+        "actual_crossing_unique",
+        "actual_full_crossing_small",
+        "actual_full_crossing_unique",
+        "actual_first_image_positive",
+        "exists_family",
+        "actual_tip_angle_error",
+        "actual_tip_point_error",
+        "Family.point_lipschitz",
+        "Family.point_continuous",
+        "Family.point_radius",
+        "Family.point_injective",
+        "Family.point_disk",
+        "Family.point_error",
+        "Family.second_real",
+        "Family.third_real"
+      ],
+      "formalization/weighted/CrestIntegralLimit.lean": [
+        "primitives_tendstoUniformlyOn",
+        "integral_tendsto_of_moving_endpoint",
+        "radialIntegrand_continuousOn",
+        "radialIntegrand_tendstoUniformlyOn",
+        "parent_normalization_tendsto",
+        "radialCoefficient_tendsto_fullModel",
+        "radialCoefficient_eventually_gt_third"
+      ],
+      "formalization/weighted/ActualCrestEndpoint.lean": [
+        "radiusProjection_eq",
+        "realAngle_continuous",
+        "terminal_continuous",
+        "scale_tendsto_zero",
+        "actual_maps_tendsto",
+        "actual_points_tendsto",
+        "actual_angles_tendsto",
+        "actual_images_tendsto",
+        "actual_terminal_tendsto",
+        "actual_initial_collars_converge",
+        "endpoint_complex_equality",
+        "unscaled_endpoint"
+      ],
+      "formalization/weighted/ActualCrestIntegral.lean": [
+        "actual_initial_coefficients_converge",
+        "exists_actual_initial_collars_and_positive_limit"
+      ],
+      "formalization/weighted/ActualCrestSupport.lean": [
+        "actual_support_iterates_tendsto",
+        "actual_support_bounds",
+        "actual_complete_support_injective",
+        "actual_selected_side_fourfold_injective",
+        "eventually_all_actual_tips_support"
+      ],
+      "formalization/weighted/ActualCrestRadialOrder.lean": [
+        "actual_terminal_injective",
+        "actual_terminal_strictAnti",
+        "actual_unique_terminal_collars"
+      ],
+      "formalization/weighted/ActualCrestUpperGate.lean": [
+        "actual_fourth_cut_error",
+        "actual_fourth_cut_tendsto",
+        "actual_upper_gate_with_margin",
+        "actual_upper_gate"
+      ],
+      "formalization/weighted/ActualCrestTheorem.lean": [
+        "complete_terminal_component",
+        "exists_actual_complete_collars_and_limit"
+      ],
+      "formalization/weighted/ActualCrestProperReturn.lean": [
+        "actual_parent_exhaustion",
+        "actual_initialDisk_bounds",
+        "initialDisk_subset_parent",
+        "physical_initialDisk_subset_parent",
+        "physical_initialDisk_subset_archived"
+      ]
+    },
+    "obligations": []
+  },
+  "three-return-finite-capacity-20261127": {
+    "guide": "contributions/three_return_finite_capacity_20261127/NOTE.md#three-return-finite-capacity-20261127",
+    "theorems": {
+      "formalization/weighted/ThreeReturnInradius.lean": [
+        "finite_three_return_inner_bound",
+        "actual_three_return_inner_bound",
+        "selected_three_return_inner_bound",
+        "selected_closedBall_subset_source",
+        "selected_physical_closedBall_subset",
+        "selected_physical_inner_image_margin",
+        "selected_physical_disk_sandwich",
+        "exists_physical_renormalization_with_inradius"
+      ],
+      "formalization/weighted/CollarCapacityLower.lean": [
+        "horizontal_lipschitz",
+        "horizontal_hasDerivAt",
+        "horizontal_energy_integrable",
+        "horizontal_energy_lower",
+        "horizontal_measurePreserving",
+        "horizontal_ae_differentiable",
+        "energy_measurable",
+        "fderiv_zero_outside_disk",
+        "full_energy_eq_disk",
+        "admissible_energy_lower",
+        "capacity_lower",
+        "capacity_pos",
+        "variationalModulus_lt_top",
+        "variationalModulus_le"
+      ],
+      "formalization/weighted/CollarExtremalLength.lean": [
+        "variation_parameter_image",
+        "arcParameter_mem_image",
+        "arcParameter_unit_speed",
+        "arcParameter_lipschitz",
+        "arcParameter_image",
+        "curveModulus_le_area",
+        "diskMetric_measurable",
+        "diskMetric_area",
+        "curveLength_ge_gap",
+        "diskMetric_length",
+        "diskMetric_admissible",
+        "curveModulus_le_disk_ratio",
+        "extremalLength_ge_disk_ratio",
+        "physical_curveModulus_le",
+        "physical_extremalLength_ge"
+      ],
+      "formalization/weighted/CollarMetricEnergy.lean": [
+        "reciprocal_mass_le_square_integral",
+        "horizontal_square_integral_lower",
+        "planar_square_integral_lower_ae",
+        "planar_square_integral_lower"
+      ],
+      "formalization/weighted/CollarStraightLength.lean": [
+        "straightCurve_apply",
+        "straight_variation",
+        "straightCurve_length",
+        "straightCurve_arcParameter",
+        "metricLength_straightCurve"
+      ],
+      "formalization/weighted/CollarHorizontalFamily.lean": [
+        "horizontal_norm_sq",
+        "horizontal_circle_exit",
+        "exists_horizontal_joining",
+        "admissible_horizontal_slice",
+        "curveModulus_lower",
+        "extremalLength_le_of_disk_subset"
+      ],
+      "formalization/weighted/ThreeReturnExtremalLength.lean": [
+        "selected_inner_plate_disk",
+        "selected_inner_plate_inside_target",
+        "selected_capacity_lower",
+        "selected_capacity_bounds",
+        "selected_variationalModulus_upper",
+        "selected_variationalModulus_bounds",
+        "selected_curveModulus_lower",
+        "selected_curveModulus_upper",
+        "selected_curveModulus_bounds",
+        "selected_extremalLength_upper",
+        "selected_extremalLength_lower",
+        "selected_extremalLength_bounds",
+        "selected_extremalLength_gt_one_sixty",
+        "selected_extremalLength_strict_bounds",
+        "selected_extremalLength_pos_finite",
+        "exists_physical_renormalization_with_extremal_bounds"
+      ],
+      "formalization/weighted/CollarShellMetric.lean": [
+        "shellMetric_measurable",
+        "exists_final_shell_interval",
+        "shellMetric_admissible",
+        "shellMetric_area",
+        "curveModulus_le_shell_ratio",
+        "physical_curveModulus_le_19pi",
+        "physical_curveModulus_lt_sixty",
+        "physical_extremalLength_gt_one_sixty"
+      ]
+    },
+    "obligations": []
+  },
+  "global-crest-classification-20261127": {
+    "guide": "contributions/global_crest_classification_20261127/NOTE.md#global-crest-classification-20261127",
+    "theorems": {
+      "formalization/weighted/GlobalCrestEstimates.lean": [
+        "normalized_return_large_error",
+        "normalizedSecant_large_error",
+        "actual_return_error",
+        "actual_secant_error",
+        "actual_return_error_small",
+        "actual_secant_re_neg",
+        "actual_return_collision_iff",
+        "actual_return_real_strictAnti"
+      ],
+      "formalization/weighted/GlobalCrestCrossing.lean": [
+        "circlePoint_angle_bound",
+        "normalizedReturn_continuous",
+        "normalizedReturn_real",
+        "normalizedReturn_imaginary",
+        "circlePoint_full_disk",
+        "circlePoint_disk",
+        "crossing_endpoint_margins",
+        "crossingCos_spec",
+        "radialPoint_eq_circlePoint",
+        "actual_crossing_exists",
+        "actual_crossing_growth",
+        "actual_crossing_unique",
+        "actual_full_crossing_small",
+        "actual_full_crossing_unique",
+        "existsUnique_actual_full_crossing",
+        "actual_first_image_positive",
+        "exists_family",
+        "actual_tip_angle_error",
+        "actual_tip_point_error",
+        "Family.point_lipschitz",
+        "Family.point_continuous",
+        "Family.point_radius",
+        "Family.point_injective",
+        "Family.point_disk",
+        "Family.point_error",
+        "Family.second_real",
+        "Family.third_real",
+        "Family.point_parent_disk",
+        "radiusProjection_eq",
+        "realAngle_continuous",
+        "terminal_continuous"
+      ],
+      "formalization/weighted/GlobalCrestOrder.lean": [
+        "family_point_negative",
+        "first_image_small",
+        "second_image_bounds",
+        "actual_terminal_injective"
+      ],
+      "formalization/weighted/GlobalCrestSourceGates.lean": [
+        "actualOrbit_cast",
+        "actualOrbit_physical",
+        "actual_positive_fixed_cut",
+        "actual_fourth_critical_bounds",
+        "actual_endpoint_gates",
+        "actual_complete_endpoint_gates"
+      ],
+      "formalization/weighted/GlobalCrestEndpointValues.lean": [
+        "actual_coefficient_terminal_error",
+        "actual_endpoint_signs",
+        "actual_initial_upper_gate"
+      ],
+      "formalization/weighted/GlobalCrestClassification.lean": [
+        "actual_terminal_strictAnti",
+        "actual_upper_gate",
+        "actual_full_gate_classification",
+        "parentOuter_bounds",
+        "actual_complete_parent_classification"
+      ],
+      "formalization/weighted/GlobalCrestPhysical.lean": [
+        "fullParentDisk_subset_parent",
+        "physical_fullParentDisk_subset",
+        "restricted_terminal_eq",
+        "restricted_realAngle_eq",
+        "global_endpoint_is_initial",
+        "actual_physical_endpoint",
+        "exists_actual_complete_parent"
+      ],
+      "formalization/weighted/GlobalCrestLimit.lean": [
+        "restricted_coefficient_eq",
+        "actual_global_coefficients_converge",
+        "exists_complete_parents_and_positive_limit"
+      ],
+      "formalization/weighted/GlobalCrestCoefficient.lean": [
+        "actual_angle_small",
+        "actual_integrand_continuousOn",
+        "actual_inner_integral_lower",
+        "parent_log_bounds",
+        "actual_radialCoefficient_gt_third"
+      ],
+      "formalization/weighted/GlobalCrestFinalCut.lean": [
+        "actual_fourth_terminal_gate",
+        "actual_complete_cut_classification"
+      ]
+    },
+    "obligations": []
+  },
+  "marked-wave-supremum-limit-20261127": {
+    "guide": "contributions/marked_wave_supremum_limit_20261127/NOTE.md#marked-wave-supremum-limit-20261127",
+    "theorems": {
+      "formalization/weighted/SlitWaveModulus.lean": [
+        "modulus_le_area",
+        "modulus_mono",
+        "lineLength_mono",
+        "lineLength_const_mul",
+        "modulus_union_le",
+        "lineLength_image_le",
+        "volume_image_le",
+        "area_comp_symm_le",
+        "transportFamily_symm",
+        "admissible_transport",
+        "area_transport_le",
+        "modulus_transport_le",
+        "modulus_le_mul_transport"
+      ],
+      "formalization/weighted/SlitWaveEscape.lean": [
+        "measurableSet_shell",
+        "mem_shell",
+        "radial_interval_subset",
+        "hausdorff_shell_lower",
+        "hausdorff_shell_lower_of_isPreconnected",
+        "shellDensity_measurable",
+        "shellDensity_length",
+        "shellDensity_length_of_isPreconnected",
+        "volume_shell",
+        "shellDensity_area",
+        "dyadicRadius_pos",
+        "dyadicRadius_succ",
+        "dyadicRadius_mono",
+        "dyadic_shells_disjoint",
+        "escapeDensity_measurable",
+        "escapeDensity_length",
+        "escapeDensity_area",
+        "exists_escape_density"
+      ],
+      "formalization/weighted/MarkedSlitTransport.lean": [
+        "interiorTrace_subset_trace",
+        "trace_isCompact",
+        "trace_isPreconnected",
+        "parameterInterior_isOpen",
+        "ParentLeaf.mono",
+        "support_eq_evaluation_image",
+        "measurableSet_support_of_borel_family",
+        "ParentWave.measurableSet_support",
+        "horizontal_re",
+        "horizontal_im",
+        "horizontal_symm",
+        "horizontal_mem_slit_iff",
+        "horizontal_ends_iff",
+        "mapCurve_apply",
+        "trace_mapCurve",
+        "interiorTrace_mapCurve",
+        "support_mapCurve",
+        "traces_mapCurve",
+        "Simple.map",
+        "LowerBank.map",
+        "UpperBank.map",
+        "LeftReference.map",
+        "RelSlitHomotopy.map",
+        "LeftClass.map",
+        "ParentLeaf.map",
+        "ParentWave.map",
+        "boundedCurves_isClosed",
+        "mem_boundedCurves_iff_trace",
+        "ParentWave.restrict_of_borel_support",
+        "ParentWave.mono",
+        "hat_nonneg",
+        "hat_le_one",
+        "hat_center",
+        "hat_eq_zero",
+        "hat_difference",
+        "cutError_nonneg",
+        "cutDisplacement_bound",
+        "cutDisplacement_difference",
+        "cutDisplacement_lipschitz",
+        "cutMap_continuous",
+        "cutMap_strictMono",
+        "cutMap_surjective",
+        "cutOrderIso_apply",
+        "cutMap_marks",
+        "cutOrderIso_marks",
+        "cutHorizontal_displacement",
+        "cutHorizontal_difference",
+        "cutHorizontal_lipschitz",
+        "cutHorizontal_lower",
+        "cutHorizontal_inverse_lipschitz",
+        "exists_horizontal_cut_transport"
+      ],
+      "formalization/weighted/MarkedSlitCompression.lean": [
+        "softTail_nonneg",
+        "softTail_lt_one",
+        "softTail_strictMonoOn",
+        "compressCoord_continuous",
+        "compressCoord_of_le",
+        "compressCoord_of_mem",
+        "compressCoord_of_ge",
+        "compressCoord_fixed",
+        "compressCoord_strictMono",
+        "compressCoord_abs_lt",
+        "CoordinateEmbedding.plane_re",
+        "CoordinateEmbedding.plane_im",
+        "CoordinateEmbedding.plane_injective",
+        "CoordinateEmbedding.plane_mem_slit_iff",
+        "CoordinateEmbedding.plane_ends_iff",
+        "coordinateCurve_apply",
+        "coordinateCurve_injective",
+        "interiorTrace_coordinateCurve",
+        "support_coordinateCurve",
+        "Simple.coordinateMap",
+        "LeftReference.coordinateMap",
+        "RelSlitHomotopy.coordinateMap",
+        "ParentLeaf.coordinateMap",
+        "ParentWave.coordinateMap",
+        "compression_plane_fixed",
+        "compression_plane_bound",
+        "compression_marking_fixed",
+        "exists_compressed_wave"
+      ],
+      "formalization/weighted/ActualParentMarks.lean": [
+        "normalizedCut_eq_re",
+        "normalizedCut_error",
+        "normalizedCut_error_uniform",
+        "actualCuts_error",
+        "actualCuts_error_lt",
+        "limit_cut_boxes",
+        "limitCuts_gap",
+        "limitCuts_strictMono",
+        "limitCuts_separated",
+        "actualCuts_gap",
+        "actualCuts_strictMono",
+        "actualCuts_separated",
+        "actualCuts_tendsto",
+        "targetRadius_lower",
+        "targetRadius_tendsto",
+        "exists_converging_actual_parent_marks"
+      ],
+      "formalization/weighted/MarkedSlitDiskHomotopy.lean": [
+        "softTail_le_self",
+        "compressCoord_abs_le",
+        "compression_plane_norm_le",
+        "straightCompression_eq_plane",
+        "straightCompression_norm_le",
+        "interpolation_marking_fixed",
+        "straightCompression_avoids",
+        "Marking.norm_le_of_ends",
+        "RelSlitHomotopyIn.forget",
+        "LeftClassIn.forget",
+        "RelSlitHomotopyIn.coordinateMap",
+        "LeftClassIn.coordinateMap",
+        "ParentLeaf.leftClassIn_ball"
+      ],
+      "formalization/weighted/SlitWaveFinite.lean": [
+        "clearance_pos",
+        "endBound_pos",
+        "parentLeaf_exists_exterior_real",
+        "parentLeaf_first_norm_le",
+        "parentLeaf_exists_distant_point",
+        "hausdorff_bounded_length",
+        "parentDensity_measurable",
+        "parentDensity_length",
+        "parentDensity_admissible",
+        "parentDensity_area_ne_top",
+        "parentWave_modulus_le"
+      ],
+      "formalization/weighted/SlitWaveLimit.lean": [
+        "modulus_le_width",
+        "width_mono",
+        "traces_map",
+        "width_le_mul_width",
+        "trace_preconnected",
+        "endpointRadius_pos",
+        "first_end_norm_le",
+        "discarded_modulus_le",
+        "traces_decompose",
+        "lamination_cutoff",
+        "width_cutoff",
+        "tendsto_of_uniform_cutoff",
+        "marking_map_eq",
+        "marking_map_symm",
+        "width_small_marks_upper",
+        "width_small_marks_lower",
+        "width_tendsto_of_mark_convergence"
+      ],
+      "formalization/weighted/SlitWaveScaling.lean": [
+        "dilation_apply",
+        "dilation_symm_apply",
+        "scalar_plane",
+        "scalar_marking",
+        "modulus_dilation",
+        "trace_scalarCurve",
+        "traces_scalarCurve",
+        "width_le_dilation",
+        "scalar_marking_inverse",
+        "width_dilation",
+        "dilation_image_ball",
+        "width_dilation_ball"
+      ],
+      "formalization/weighted/ActualParentSupremum.lean": [
+        "markCoords_markingOfCuts",
+        "actual_parent_optimum_converges",
+        "exists_actual_parent_optima_converging",
+        "marked_width_ne_top",
+        "actualParentWidth_ne_top",
+        "limitingParentWidth_ne_top",
+        "actual_parent_optimum_real_converges",
+        "exists_finite_actual_parent_optima_converging",
+        "physicalCuts_scale",
+        "physicalCuts_strictMono",
+        "actualMarking_scale",
+        "physicalParentWidth_eq_actual",
+        "physicalParentWidth_ne_top",
+        "physical_parent_optimum_real_converges",
+        "exists_physical_parent_optima_converging"
+      ],
+      "formalization/weighted/ActualParentRate.lean": [
+        "markError_nonneg",
+        "markError_le",
+        "scale_error_small",
+        "markError_small",
+        "markCoords_limitMarking",
+        "markCoords_actualMarking",
+        "limitMarking_separated",
+        "limit_endpointRadius_lt",
+        "physical_parent_comparison",
+        "actual_shell_margin",
+        "physical_parent_period_comparison",
+        "distortion_real_bounds",
+        "physical_parent_real_error",
+        "actual_parent_disk_class",
+        "physical_parent_disk_class",
+        "physical_parent_disk_supremum"
+      ]
+    },
+    "obligations": []
+  },
+  "two-level-physical-gates-20261127": {
+    "guide": "contributions/two_level_physical_gates_20261127/NOTE.md#two-level-physical-gates-20261127",
+    "theorems": {
+      "formalization/weighted/TwoLevelOuterChart.lean": [
+        "exists_outer_chart",
+        "continuous_monicParameter",
+        "coefficient_negative",
+        "outerMap_error",
+        "OuterChart.outerMap_error",
+        "outerMap_collision_iff",
+        "outerMap_real",
+        "outerMap_zero",
+        "outerMap_imaginary",
+        "outerMap_iterate",
+        "outerMap_continuous",
+        "outerMap_differentiable",
+        "OuterChart.outerMap_continuous_parameter",
+        "OuterChart.outer_iterate_continuous_parameter"
+      ],
+      "formalization/weighted/TwoLevelReference.lean": [
+        "critical_orbit_bound",
+        "coefficient_bound",
+        "quadratic_iterate_ofReal",
+        "critical_complex_orbit_bound",
+        "power_mul_scale",
+        "chart_return_lower",
+        "chart_return_bounds",
+        "chart_parameter_band",
+        "chart_global_orbit_bound",
+        "chart_intermediate_lower",
+        "chart_phase_abs",
+        "chart_left_relation_margin",
+        "chart_right_relation_margin",
+        "chart_normalized_third"
+      ],
+      "formalization/weighted/TwoLevelPerturbation.lean": [
+        "quadratic_disk_lipschitz",
+        "iterate_stability_sum",
+        "iterate_stability",
+        "critical_orbit_bound",
+        "coefficient_bound",
+        "orbit_displacement",
+        "quadratic_orbit_disk",
+        "scale_mul_power",
+        "reference_disk_orbit",
+        "quadratic_iterate_lipschitz",
+        "complex_criticalValue",
+        "critical_iterate_stability",
+        "critical_return_scale_error",
+        "signed_relation_stability",
+        "reference_disk_displacement",
+        "perturbed_phase_displacement",
+        "separated_period_error",
+        "return_scale_times_five",
+        "normalized_return_stability"
+      ],
+      "formalization/weighted/TwoLevelConjugacy.lean": [
+        "iterate_real",
+        "iterate_zero",
+        "outerMap_continuous",
+        "outerMap_real",
+        "outerMap_iterate_scale",
+        "outerMap_iterate_zero",
+        "secondScale_eq_re",
+        "secondScale_positive_iff",
+        "second_normalization_eq",
+        "signed_relation_scale",
+        "normalizedReturn_continuous",
+        "normalizedReturn_real",
+        "normalizedReturn_imaginary"
+      ],
+      "formalization/weighted/TwoLevelGateDomain.lean": [
+        "approximation_barrier",
+        "gateDisk_estimate",
+        "central_gate_of_estimates"
+      ],
+      "formalization/weighted/TwoLevelSelection.lean": [
+        "error_nonneg",
+        "error_budget",
+        "small_error_budget",
+        "chart_critical_error",
+        "chart_scale_bounds",
+        "chart_scaled_input",
+        "chart_phase_disk",
+        "chart_collision",
+        "chart_noncentral_phase",
+        "chart_normalized_error",
+        "continuous_shootingRelation",
+        "chart_relation_error",
+        "exists_selected"
+      ],
+      "formalization/weighted/TwoLevelCollisions.lean": [
+        "iterate_signed_collision"
+      ],
+      "formalization/weighted/TwoLevelOuterDomain.lean": [
+        "targetRadius_pos",
+        "targetRadius_sq",
+        "source_zero",
+        "outer_barrier",
+        "outer_collision_iff",
+        "outer_first_return_exclusion",
+        "source_closure",
+        "source_open",
+        "source_connected",
+        "sourceMap_proper",
+        "source_image",
+        "source_symmetric",
+        "source_fiber_ncard",
+        "source_contains_small_disk",
+        "monic_disk_in_source",
+        "source_capacity_lt_sixty",
+        "source_variationalModulus_gt"
+      ],
+      "formalization/weighted/TwoLevelPhysicalGate.lean": [
+        "physical_scale_identity",
+        "physical_pullback_image",
+        "physical_source_eq_component",
+        "physical_zero",
+        "physical_return_image",
+        "physical_source_open",
+        "physical_source_connected",
+        "physical_closure_inside",
+        "physical_quantitative_closure",
+        "physical_gap",
+        "physical_compact_closure",
+        "physicalMap_proper",
+        "physical_gate_image",
+        "complete_physical_gate",
+        "physical_fiber_card",
+        "physical_gate_of_central"
+      ],
+      "formalization/weighted/TwoLevelPhysicalGates.lean": [
+        "selected_central_gate",
+        "selected_phase_identity",
+        "selected_phases_nested",
+        "selected_inner_first_return",
+        "selected_physical_corridor",
+        "exists_physical_two_level_gate"
+      ]
+    },
+    "obligations": []
+  },
+  "actual-crest-path-width-20261127": {
+    "guide": "contributions/actual_crest_path_width_20261127/NOTE.md#actual-crest-path-width-20261127",
+    "theorems": {
+      "formalization/weighted/CircularCrestEnergy.lean": [
+        "point_continuous",
+        "angular_energy_lower",
+        "polar_energy_le_area",
+        "radial_integral_le_area",
+        "radial_integral_le_modulus",
+        "ribbon_measurable",
+        "extremalDensity_measurable",
+        "point_coordinates",
+        "extremalDensity_point",
+        "extremalDensity_leafLength",
+        "extremalDensity_admissible",
+        "extremalDensity_area",
+        "modulus_eq_radial_integral"
+      ],
+      "formalization/weighted/CrestConformalModulus.lean": [
+        "modulus_le_area",
+        "modulus_mono",
+        "area_indicator",
+        "ofInjectiveOpenMap_source",
+        "ofInjectiveOpenMap_target",
+        "ofInjectiveOpenMap_apply",
+        "factor_ne_zero",
+        "factor_ne_top",
+        "factor_continuous",
+        "pullDensity_measurable",
+        "pushDensity_measurable",
+        "complex_derivative_det",
+        "integral_image",
+        "lineLength_pull",
+        "lineLength_push",
+        "area_pull",
+        "area_push",
+        "admissible_pull",
+        "admissible_push",
+        "modulus_transport"
+      ],
+      "formalization/weighted/ActualCrestPaths.lean": [
+        "normalizedReturn_conj",
+        "normalizedReturn_im",
+        "actual_im_sign",
+        "actual_im_pos_of_neg_pos",
+        "actual_im_neg_of_pos_pos",
+        "actual_im_pos_of_pos_neg",
+        "circlePoint_initialDisk",
+        "circlePoint_re_neg",
+        "circlePoint_im_pos",
+        "actual_first_arc_im_pos",
+        "realAngle_mem",
+        "realAngle_crossing",
+        "circlePoint_cos",
+        "cos_mem_closed_q_side",
+        "cos_mem_open_q_side",
+        "actual_q_side_re_pos",
+        "actual_w_side_re_neg",
+        "actual_first_re_zero_iff",
+        "circlePoint_injective",
+        "first_arc_endpoint_sum_neg",
+        "first_arc_im_zero_iff",
+        "first_arc_no_opposites",
+        "actual_strict_support",
+        "eventually_all_strict_support",
+        "support_in_parent",
+        "full_arc_iterate_injective",
+        "full_arc_real_contacts",
+        "crossing_second_re_gt_one",
+        "actual_second_critical_bounds",
+        "sourceSlit_mapsTo_target",
+        "targetSlit_subset_sourceSlit",
+        "sourceSlit_iterate_mem",
+        "sourceSlit_positive_iterate_target",
+        "full_arc_endpoint_slits",
+        "crossing_third_below_target",
+        "full_arc_target_membership",
+        "full_arc_source_membership",
+        "q_side_fourfold_signs",
+        "qArc_continuous",
+        "qArc_zero",
+        "qArc_one",
+        "qArc_parameter_mem",
+        "qArc_parameter_mem_closed",
+        "closed_q_side_first_sum_pos",
+        "qArc_closed_support",
+        "qArc_fourth_im_pos",
+        "qArc_fourth_endpoints",
+        "physical_support_in_archived_parent",
+        "physical_qArc_fourth_im_pos",
+        "eventually_actual_fourfold_survival"
+      ],
+      "formalization/weighted/ActualCrestConformalChart.lean": [
+        "chartSource_isOpen",
+        "actual_fourfold_injective",
+        "returnDerivative_continuous",
+        "fourfoldDerivative_continuous",
+        "fourfold_hasDerivAt",
+        "fourfoldDerivative_ne_zero",
+        "chart_source",
+        "chart_apply",
+        "circlePoint_mem_chartSource",
+        "qArc_mem_chartSource",
+        "fourth_image_radius_eq"
+      ],
+      "formalization/weighted/CircularCrestModulus.lean": [
+        "postScale_source",
+        "postScale_apply",
+        "postScale_derivative",
+        "point_hasDerivAt",
+        "circleArc_apply",
+        "circleArc_duration",
+        "circleArc_speed",
+        "lineLength_circleArc",
+        "circleArc_mem_circleFamily",
+        "admissible_iff",
+        "modulus_eq_circularEnergy",
+        "modulus_eq_radial_integral",
+        "transport_modulus_eq_radial_integral",
+        "radialIntegrand_integrableOn",
+        "modulus_ne_top",
+        "toReal_modulus_eq_integral",
+        "toReal_transport_modulus_eq_integral"
+      ],
+      "formalization/weighted/CircularParentEnergy.lean": [
+        "angular_energy_lower",
+        "radial_integral_le_area",
+        "extremalDensity_measurable",
+        "extremalDensity_point",
+        "extremalDensity_leafLength",
+        "extremalDensity_admissible",
+        "extremalDensity_area",
+        "modulus_eq_radial_integral",
+        "modulus_Ioo_eq_ofReal_log",
+        "modulus_Ioo_toReal"
+      ],
+      "formalization/weighted/ActualCrestWidth.lean": [
+        "angle_bounds",
+        "angle_continuous",
+        "angular_point_eq_circlePoint",
+        "physicalChart_apply",
+        "circular_leaf_in_chart",
+        "baseFamily_in_chart",
+        "every_radius_occurs",
+        "descendants_modulus",
+        "parentWidth_eq_modulus",
+        "parentWidth_eq",
+        "parentWidth_pos",
+        "physical_parent_circle_mem",
+        "descendants_width_eq_integral",
+        "widthRatio_eq_radialCoefficient",
+        "actual_widthRatio_gt_third",
+        "eventually_all_actual_widthRatio_gt_third",
+        "actual_widthRatios_converge",
+        "exists_actual_positive_width_limit"
+      ],
+      "formalization/weighted/CircularParentModulus.lean": [
+        "point_periodic",
+        "lintegral_full_period",
+        "leafLength_eq_parentEnergy",
+        "fullCircle_zero",
+        "fullCircle_finish",
+        "fullCircle_lineLength",
+        "admissible_iff",
+        "modulus_eq_parentEnergy",
+        "modulus_Ioo_eq_ofReal_log",
+        "modulus_Ioo_ne_top",
+        "modulus_Ioo_toReal"
+      ],
+      "formalization/weighted/ActualCrestParentPaths.lean": [
+        "actual_second_critical_sharp",
+        "parent_endpoint_order",
+        "q_mem_parentCircle",
+        "w_mem_parentCircle",
+        "parentCircle_real_contacts",
+        "parentCircle_inter_targetSlit",
+        "parentCircle_inter_sourceSlit",
+        "parentCircle_in_full_disk",
+        "parentCircle_in_target_disk",
+        "parentPath_continuous",
+        "parentPath_mem_circle",
+        "parentPath_zero",
+        "parentPath_two_pi",
+        "parentPath_open_ne_q",
+        "parentPath_open_mem_target",
+        "parentPath_mem_parent",
+        "parentPath_injOn",
+        "scaled_parentPath_eq",
+        "physical_parentPath_open_mem_target",
+        "parentPath_endpoint_targetSlit",
+        "physical_parentPath_endpoint_targetSlit",
+        "physicalTargetSlit_eq",
+        "physicalSlitTarget_subset_literal",
+        "physicalSourceSlit_eq",
+        "physicalSlitSource_subset_literal"
+      ],
+      "formalization/weighted/ActualCrestProperFamilies.lean": [
+        "retained_radius_gate",
+        "descendant_radius",
+        "descendants_proper",
+        "descendant_full_ancestry",
+        "proper_descendants_and_width",
+        "eventually_all_proper_descendants"
+      ],
+      "formalization/weighted/ActualCrestComponents.lean": [
+        "fourth_survivors_eq_punctured",
+        "fourth_survivors_eq_two_intervals",
+        "fourth_q_component",
+        "fourth_q_midpoint_component",
+        "third_q_component_image",
+        "eventually_all_fourth_q_components"
+      ],
+      "formalization/weighted/ActualCrestTransportLimit.lean": [
+        "parentFamily_proper",
+        "realize_collar",
+        "eventually_every_actual_tip_realizes_collar",
+        "exists_proper_physical_transport_limit"
+      ]
+    },
+    "obligations": []
+  },
+  "three-level-physical-gates-20261127": {
+    "guide": "contributions/three_level_physical_gates_20261127/NOTE.md#three-level-physical-gates-20261127",
+    "theorems": {
+      "formalization/weighted/ThreeLevelReference.lean": [
+        "chart_parameter_band",
+        "chart_critical_bound",
+        "coefficient_scale_bounds",
+        "terminal_scale_negative",
+        "terminal_scale_lower",
+        "terminal_scale_upper",
+        "left_relation_margin",
+        "right_relation_margin",
+        "phase_identity",
+        "small_disk_displacement",
+        "small_disk_orbit",
+        "chart_input_bound",
+        "coarse_phase_displacement",
+        "coarse_phase_disk",
+        "physical_block_input",
+        "physical_block_orbit",
+        "physical_orbit_disk",
+        "outer_phase_abs",
+        "pair_norm_lower",
+        "outer_small_disk_phase_pair_lower",
+        "coarse_phase_pair_lower",
+        "physical_coarse_phase_lower",
+        "physical_phase_pair_lower",
+        "perturbed_complete_collision",
+        "chart_normalized_error_tight"
+      ],
+      "formalization/weighted/ThreeLevelPerturbation.lean": [
+        "moving_scale_control",
+        "moving_scale_negative",
+        "moving_scale_input",
+        "normalized_iterate_stability",
+        "normalized_critical_return_stability",
+        "iterate_signed_collision",
+        "separated_three_period_error",
+        "separated_three_period_product_error"
+      ],
+      "formalization/weighted/ThreeLevelDomains.lean": [
+        "restriction_of_estimates",
+        "scaledReturn_physical",
+        "restriction_of_scaled_estimates",
+        "disk_in_source",
+        "scaled_disk_in_source",
+        "phases_in_source"
+      ],
+      "formalization/weighted/ThreeLevelFirstReturn.lean": [
+        "middleRadius_lt_outerRadius",
+        "terminalRadius_lt_middleRadius",
+        "terminalTarget_subset_middleTarget",
+        "middleTarget_subset_outerTarget",
+        "chart_outer_first_return",
+        "chart_middle_first_return_all",
+        "chart_terminal_first_return_all",
+        "exists_first_return_three_level_gate"
+      ],
+      "formalization/weighted/ThreeLevelMiddle.lean": [
+        "radius_pos",
+        "radius_sq",
+        "radius_small",
+        "scale_inside_radius",
+        "half_radius_scale",
+        "reference_half_disk",
+        "perturbed_half_disk",
+        "reference_barrier_margin",
+        "middle_barrier",
+        "middle_critical_norm",
+        "middle_phase_displacement",
+        "middle_collision",
+        "middle_noncentral_phase",
+        "middle_small_disk_image",
+        "middle_monic_disk_image",
+        "terminal_block_bound",
+        "terminal_noncentral_phase"
+      ],
+      "formalization/weighted/ThreeLevelPhysical.lean": [
+        "middle_scaled_identity",
+        "chart_middle_budget",
+        "chart_middle_restriction",
+        "chart_middle_small_disk",
+        "chart_middle_phases_nested",
+        "chart_terminal_phase_identity",
+        "chart_terminal_phases_nested",
+        "chart_terminal_outer_phases",
+        "chart_middle_first_return",
+        "chart_terminal_scale_upper",
+        "chart_terminal_first_return",
+        "chart_outer_restriction",
+        "chart_physical_three_level_gate",
+        "exists_physical_three_level_gate"
+      ],
+      "formalization/weighted/ThreeLevelSelection.lean": [
+        "error_nonneg",
+        "product_scale_pos",
+        "error_budget",
+        "small_error_budget",
+        "chart_critical_error",
+        "chart_scale_error",
+        "chart_scale_absolute_error",
+        "chart_scale_relative",
+        "chart_scale_negative",
+        "physical_scale_positive",
+        "continuous_shootingRelation",
+        "chart_relation_error",
+        "exists_three_level_parameter"
+      ],
+      "formalization/weighted/ThreeLevelTerminal.lean": [
+        "chart_reference_output",
+        "chart_moving_model",
+        "chart_normalized_error",
+        "chart_collision",
+        "chart_phase_disk",
+        "chart_central_gate"
+      ],
+      "formalization/weighted/DepthGateChart.lean": [
+        "radius_lower",
+        "radius_upper",
+        "budget_pos",
+        "prefixMargin_pos"
+      ],
+      "formalization/weighted/DepthGateBase.lean": [
+        "exists_initial_chart",
+        "TerminalChart.exists_admissible_prefix"
+      ],
+      "formalization/weighted/DepthGateRealization.lean": [
+        "TerminalChart.scale_ne",
+        "TerminalChart.collision",
+        "TerminalChart.centralGate",
+        "TerminalChart.physicalGate",
+        "TerminalChart.firstReturn",
+        "TerminalChart.select_parameter",
+        "Ancestors.restriction",
+        "Ancestors.core_subset_source",
+        "Ancestors.firstReturn",
+        "Ancestors.targets_nested",
+        "Ancestors.phases_nested",
+        "Ancestors.terminal_target_inside",
+        "Ancestors.terminal_phases_nested",
+        "realization_of_chart"
+      ],
+      "formalization/weighted/DepthGatePrefix.lean": [
+        "budget_le_margin",
+        "budget_le_margin_buffer",
+        "budget_le_margin_slack",
+        "budget_le_tenth",
+        "prefix_error_bound",
+        "prefix_margin_le",
+        "prefix_margin_weighted",
+        "prefix_coefficient_large",
+        "prefix_iterate_error",
+        "prefix_iterate_norm",
+        "prefix_coarse_bound",
+        "prefix_coarse_small",
+        "prefix_lifted_orbit",
+        "prefix_residual_lower",
+        "prefix_residual_pair",
+        "prefix_lifted_pair",
+        "reference_scale_ne",
+        "prefix_scale_error",
+        "prefix_scale_budget",
+        "prefix_moving_input",
+        "prefix_moving_model",
+        "prefix_input_identity",
+        "prefix_scale_bounds",
+        "prefix_terminal_orbit",
+        "prefix_terminal_pair",
+        "prefix_lifted_first",
+        "prefix_terminal_first",
+        "reference_output",
+        "prefix_normalized_error",
+        "prefix_relation_error",
+        "prefix_oriented_relation_error",
+        "prefix_relation_left",
+        "prefix_relation_right"
+      ],
+      "formalization/weighted/DepthGateAncestors.lean": [
+        "exists_prefix"
+      ],
+      "formalization/weighted/DepthGateTower.lean": [
+        "exists_tower_chart",
+        "exists_physical_tower"
+      ]
+    },
+    "obligations": []
+  },
+  "uniform-crest-transport-20261128": {
+    "guide": "contributions/uniform_crest_transport_20261128/NOTE.md#uniform-crest-transport-20261128",
+    "theorems": {
+      "formalization/weighted/UniformCrestSupport.lean": [
+        "whole_support_bounds_of_error",
+        "actual_support_quantitative",
+        "actual_strict_support",
+        "actual_support_radius_margin"
+      ],
+      "formalization/weighted/UniformCrestTransport.lean": [
+        "all_period_support_in_archived_parent",
+        "all_period_realize_collar",
+        "every_actual_tip_realizes_collar",
+        "all_period_proper_moduli",
+        "exists_proper_collar_at_every_period",
+        "exists_all_period_proper_physical_transport_limit"
+      ],
+      "formalization/weighted/ActualCrestRemainderOrder.lean": [
+        "realIterate_zero",
+        "realIterate_succ",
+        "realIterate_at_zero",
+        "realIterate_neg_succ",
+        "realIterate_cast",
+        "normalizedReturn_real_eq",
+        "critical_prefix_lower",
+        "physical_prefix_bounds",
+        "realSecant_at_zero",
+        "iterate_difference_zero",
+        "physical_secant_order",
+        "physicalRemainder_eq_secant",
+        "physicalRemainder_neg",
+        "physicalRemainder_step",
+        "physical_remainder_nonneg",
+        "physical_remainder_mono",
+        "realRemainder_eq_physical",
+        "realRemainder_zero",
+        "actual_remainder_order",
+        "actual_remainder_one_pos"
+      ],
+      "formalization/weighted/ActualCrestRemainderScale.lean": [
+        "actual_return_scale_lower",
+        "actual_remainder_one_abs_le",
+        "actual_remainder_one_lower_return",
+        "actual_remainder_one_lower_scale",
+        "actual_remainder_one_scale_bounds"
+      ],
+      "formalization/weighted/ActualCrestSignedDrift.lean": [
+        "actual_signed_relation_deficit",
+        "actual_model_relation_lower",
+        "actual_coefficient_gt_limit",
+        "actual_tip_signed_drift",
+        "exists_actual_tips_with_signed_drift"
+      ],
+      "formalization/weighted/ActualCrestRelationSlope.lean": [
+        "relation_slope_lt_seven"
+      ]
+    },
+    "obligations": []
+  },
+  "global-primitive-window-20261128": {
+    "guide": "contributions/global_primitive_window_20261128/NOTE.md#global-primitive-window-20261128",
+    "theorems": {
+      "formalization/weighted/GlobalPositiveWindow.lean": [
+        "B_bounds",
+        "back_bounds",
+        "back_parameter_lipschitz",
+        "shooting_strictAnti",
+        "shooting_nonneg_parameter_upper",
+        "nonnegative_itinerary_parameter_upper"
+      ],
+      "formalization/weighted/GlobalRestrictiveWindow.lean": [
+        "PositiveRestrictiveReturn.zero_mem",
+        "PositiveRestrictiveReturn.right_mem",
+        "PositiveRestrictiveReturn.critical_prefix",
+        "PositiveRestrictiveReturn.parameter_upper",
+        "PositiveRestrictiveReturn.square_return_lt",
+        "PositiveRestrictiveReturn.return_lt_three_halves",
+        "PositiveRestrictiveReturn.endpoint_return_mem",
+        "PositiveRestrictiveReturn.inverse_endpoint",
+        "PositiveRestrictiveReturn.critical_inverse",
+        "PositiveRestrictiveReturn.return_endpoint_inverse",
+        "PositiveRestrictiveReturn.inverse_displacement"
+      ],
+      "formalization/weighted/GlobalInverseWindow.lean": [
+        "inverse_difference_bound",
+        "coarse_scale_bound",
+        "negative_endpoint_product",
+        "inverse_difference_product",
+        "return_scale_bound"
+      ],
+      "formalization/weighted/GlobalWindowLocalization.lean": [
+        "PositiveRestrictiveReturn.small_parameter_band",
+        "PositiveRestrictiveReturn.inverse_parameter_budget",
+        "PositiveRestrictiveReturn.return_scale",
+        "restrictive_return_localization",
+        "PositiveRestrictiveReturn.shooting_identity",
+        "PositiveRestrictiveReturn.sharp_parameter_bounds",
+        "restrictive_return_sharp_localization"
+      ],
+      "formalization/weighted/GlobalWindowChart.lean": [
+        "back_parameter_three_eighths",
+        "chebyshev_deficit_lower",
+        "inverse_parameter_decrease",
+        "shooting_parameter_bounds"
+      ],
+      "formalization/weighted/GlobalWindowThickness.lean": [
+        "positive_inverse_secant",
+        "shooting_parameter_comparison",
+        "restrictive_parameter_thickness"
+      ],
+      "formalization/weighted/GlobalRestrictiveExistence.lean": [
+        "exists_positive_restrictive_return"
+      ],
+      "formalization/weighted/GlobalActualWindow.lean": [
+        "actual_critical_phase_lower",
+        "actual_tip_restrictive_return"
+      ],
+      "formalization/weighted/GlobalWindowPhases.lean": [
+        "PositiveRestrictiveReturn.initial_phase_gap",
+        "PositiveRestrictiveReturn.first_phase_below",
+        "PositiveRestrictiveReturn.phase_endpoint_bounds",
+        "PositiveRestrictiveReturn.adjacent_phases_separated",
+        "PositiveRestrictiveReturn.positive_phase_above",
+        "PositiveRestrictiveReturn.positive_phases_separated",
+        "PositiveRestrictiveReturn.phase_images_disjoint"
+      ],
+      "formalization/weighted/GlobalShootingParameter.lean": [
+        "unique_shooting_parameter",
+        "selectedParameter_spec",
+        "eq_selectedParameter",
+        "selectedParameter_strictAntiOn",
+        "selectedParameter_comparison",
+        "selectedParameter_lipschitz",
+        "continuousOn_selectedParameter"
+      ],
+      "formalization/weighted/GlobalWindowBoundaryProduct.lean": [
+        "continuous_endpointProduct",
+        "inverse_positive_bounds",
+        "inverse_joint_bound",
+        "product_difference",
+        "endpointProduct_lipschitz",
+        "endpointProduct_bounds",
+        "endpointProduct_identity"
+      ],
+      "formalization/weighted/GlobalRestrictiveConverse.lean": [
+        "restrictive_iff_endpoint"
+      ],
+      "formalization/weighted/GlobalWindowBoundary.lean": [
+        "boundaryMap_bounds",
+        "boundaryMap_contraction",
+        "boundaryMap_continuousOn",
+        "exists_unique_boundary_scale",
+        "boundary_scale_bounds",
+        "endpoint_inequality_iff",
+        "boundary_inequality_iff",
+        "complete_restrictive_window"
+      ],
+      "formalization/weighted/GlobalWindowSignedChart.lean": [
+        "critical_bound",
+        "normalized_return_error",
+        "normalized_real_value",
+        "realReturn_error",
+        "realReturn_mapsTo",
+        "realReturn_zero",
+        "realReturn_iterate_zero",
+        "kappa_lt_two_of_fourth_return_pos",
+        "kappa_pos_of_second_return_neg",
+        "signed_coefficient_chart"
+      ],
+      "formalization/weighted/GlobalSignedModelFactor.lean": [
+        "modelFactor_strictMonoOn",
+        "modelFactor_endpoint_margins",
+        "modelFactor_near_two_implies_narrow"
+      ],
+      "formalization/weighted/GlobalWindowInverseShape.lean": [
+        "parameter_lipschitz",
+        "phaseProduct_bounds",
+        "phaseProduct_lipschitz",
+        "inverseRatio_lipschitz",
+        "inverseRatio_near_one",
+        "scale_power_identity",
+        "kappa_product",
+        "kappa_bounds",
+        "kappa_strong_secant",
+        "return_scale_kappa_lipschitz"
+      ],
+      "formalization/weighted/GlobalSignedRelationStability.lean": [
+        "signed_relation_error_lipschitz",
+        "signed_relation_secant_gt_five"
+      ],
+      "formalization/weighted/GlobalWindowParameterSecant.lean": [
+        "inverse_return_identity",
+        "returnError_identity",
+        "parameter_error_lipschitz",
+        "spatial_error_lipschitz"
+      ],
+      "formalization/weighted/GlobalWindowSecant.lean": [
+        "normalized_secant_error",
+        "realSecant_error",
+        "realReturn_difference"
+      ],
+      "formalization/weighted/GlobalActualSignedUniqueness.lean": [
+        "actual_signed_secant",
+        "signed_relation_identity",
+        "physical_signed_collision_unique",
+        "actual_tip_unique",
+        "exists_unique_actual_tip",
+        "exists_unique_physical_signed_collision"
+      ],
+      "formalization/weighted/GlobalWindowRootFactor.lean": [
+        "returnOrbit_succ",
+        "returnOrbit_eq",
+        "returnOrbit_mem",
+        "actualFactor_eq_two",
+        "actualFactor_model_error",
+        "signed_root_model_error"
+      ],
+      "formalization/weighted/GlobalPrimitiveIntervalRecognition.lean": [
+        "PositiveReturnInterval.zero_mem",
+        "PositiveReturnInterval.critical_return_mem",
+        "PositiveReturnInterval.parameter_band",
+        "PositiveReturnInterval.return_order",
+        "PositiveReturnInterval.endpoint_lower",
+        "recognize_canonical_return"
+      ],
+      "formalization/weighted/GlobalWindowRootLocalization.lean": [
+        "signed_root_coarse_interval"
+      ],
+      "formalization/weighted/GlobalPrimitiveTipUniqueness.lean": [
+        "PhysicalSignedTip.canonical_interval",
+        "PhysicalSignedTip.coefficient_interval",
+        "physical_signed_tip_unique",
+        "actual_tip_physical",
+        "exists_unique_physical_signed_tip",
+        "physical_signed_tip_iff_actual_tip"
+      ]
+    },
+    "obligations": []
+  },
+  "quadratic-fiber-criterion-20261128": {
+    "guide": "contributions/quadratic_fiber_criterion_20261128/NOTE.md#quadratic-fiber-criterion-20261128",
+    "theorems": {
+      "formalization/weighted/QuadraticMixedSusceptibility.lean": [
+        "product_ne_zero",
+        "partialSum_eq_sum",
+        "orbit_difference_eq",
+        "normalized_difference_eq",
+        "reciprocal_tendsto_zero",
+        "limit_eq_zero_of_mem_mandelbrot",
+        "factor_continuous",
+        "product_continuous",
+        "partialSum_continuousAt",
+        "isolated_of_uniform_limit",
+        "connected_set_eq_singleton"
+      ],
+      "formalization/weighted/QuadraticMonotoneFiberTopology.lean": [
+        "preconnected_preimage_closed_fibers",
+        "connected_open_basis_of_singleton_fiber"
+      ],
+      "formalization/weighted/QuadraticMixedSusceptibilityMLC.lean": [
+        "mandelbrot_eq_zero_escape",
+        "mandelbrot_isClosed",
+        "mandelbrot_norm_le_three",
+        "mandelbrot_isCompact",
+        "monotone_fiber_eq_singleton_of_mixed_susceptibility",
+        "locallyConnectedAt_of_mixed_susceptibility"
+      ]
+    },
+    "obligations": [
+      "UNIVERSAL_PROTECTED_TOWER_CLOSURE"
+    ]
+  },
+  "physical-cylinder-expansion-20261128": {
+    "guide": "contributions/physical_cylinder_expansion_20261128/NOTE.md#physical-cylinder-expansion-20261128",
+    "theorems": {
+      "formalization/weighted/ActualThreeReturnExpansion.lean": [
+        "real_difference",
+        "realSecant_bounds",
+        "third_critical_bounds",
+        "first_image_bounds",
+        "second_image_bounds",
+        "third_difference",
+        "thirdSecant_bounds",
+        "third_quadratic_expansion"
+      ],
+      "formalization/weighted/AngularCylinderExpansion.lean": [
+        "angleDistance_nonneg",
+        "angleDistance_comm",
+        "angleDistance_neg_neg",
+        "angleDistance_le_pi",
+        "abs_sub_le_angleDistance",
+        "ratio_nonneg",
+        "endpoint_bounds",
+        "positive_branch_mapsTo",
+        "mapsTo",
+        "positive_branch_interior",
+        "neg_deriv_lower",
+        "positive_branch_bound",
+        "branch_bound",
+        "iterate_mem",
+        "itinerary_angle_bound",
+        "cylinder_diameter_le"
+      ],
+      "formalization/weighted/ActualThreeReturnNormalization.lean": [
+        "centralRadius_bounds",
+        "centralRadius_pos",
+        "actualMap_differentiable",
+        "actualOrbit_differentiable",
+        "centralMap_differentiable",
+        "third_even",
+        "centralMap_even",
+        "centralMap_zero",
+        "centralMap_one",
+        "centralMap_square_bounds",
+        "physicalPoint_semiconj"
+      ],
+      "formalization/weighted/ActualThreeReturnCylinders.lean": [
+        "physicalPoint_iterate",
+        "physicalPoint_distance",
+        "physical_sameBranch_iff",
+        "physical_itinerary_iff",
+        "physical_cylinder_pair_bound",
+        "physical_branch_separation",
+        "exists_physical_cylinder_contraction"
+      ],
+      "formalization/weighted/CylinderCriticalHit.lean": [
+        "exists_interior_precritical"
+      ],
+      "formalization/weighted/PhysicalCylinderEscape.lean": [
+        "physical_precritical_mesh",
+        "exists_uniform_physical_precritical_mesh"
+      ],
+      "formalization/weighted/PhysicalCentralCarrier.lean": [
+        "critical_third_eq_negative_scale",
+        "critical_sixth_eq_scale",
+        "physicalPoint_one",
+        "physicalPoint_neg_one",
+        "physicalInterval_eq",
+        "physicalAngle_physicalPoint",
+        "physical_interval_invariant",
+        "physical_angular_expansion"
+      ]
+    },
+    "obligations": [],
+    "research_updates": [
+      "NOV26_OPEN_SUBSECTOR"
+    ]
+  },
+  "signed-crest-endpoint-20261128": {
+    "guide": "contributions/signed_crest_endpoint_20261128/NOTE.md#signed-crest-endpoint-20261128",
+    "theorems": {
+      "formalization/weighted/ActualCrestQuartic.lean": [
+        "quartic_remainder_step",
+        "complete_quartic_remainder_bound",
+        "normalized_quartic_identity",
+        "normalized_quartic_error"
+      ],
+      "formalization/weighted/ActualCrestQuarticScale.lean": [
+        "actual_quartic_coefficient_bounds",
+        "normalized_quartic_scale_bounds"
+      ],
+      "formalization/weighted/CrestEndpointQuantitative.lean": [
+        "actual_limit_large_error",
+        "actual_terminal_limit_error",
+        "model_terminal_growth",
+        "actual_endpoint_error",
+        "terminal_complex_equality",
+        "actual_endpoint_point_error",
+        "model_point_norm_le",
+        "model_endpoint_system",
+        "actual_endpoint_first_error",
+        "actual_endpoint_second_error"
+      ],
+      "formalization/weighted/CrestResponseLinearization.lean": [
+        "radius_nonneg",
+        "value_abs",
+        "base_abs",
+        "linear_bound"
+      ],
+      "formalization/weighted/CrestModelCoordinateBounds.lean": [
+        "limiting_parameter_center",
+        "model_system_center_bounds"
+      ],
+      "formalization/weighted/ActualCrestQuarticRelation.lean": [
+        "scale_small_hundred",
+        "actual_quartic_relation_error",
+        "actual_quartic_parameter_correlation"
+      ],
+      "formalization/weighted/CrestResponseConstants.lean": [
+        "reference_coordinates_positive"
+      ],
+      "formalization/weighted/CrestResponseArithmetic.lean": [
+        "endpoint_response_certificate"
+      ],
+      "formalization/weighted/ActualCrestEndpointResponse.lean": [
+        "scale_small_sixty",
+        "actual_endpoint_equations",
+        "model_endpoint_equations",
+        "model_coordinate_centers",
+        "actual_endpoint_quartic_response"
+      ],
+      "formalization/weighted/ActualCrestEndpointDrift.lean": [
+        "actual_endpoint_signed_bounds",
+        "actual_endpoint_strict_decrease",
+        "exists_strictly_decreasing_physical_endpoints"
+      ],
+      "formalization/weighted/ActualCrestQuarticCrossing.lean": [
+        "actual_return_real_at_model_crossing_lt",
+        "actual_return_negative_at_model_crossing"
+      ],
+      "formalization/weighted/ActualCrestAngularDrift.lean": [
+        "actual_crossing_cos_gt",
+        "actual_arccos_lt",
+        "actual_radialIntegrand_gt"
+      ],
+      "formalization/weighted/ActualCrestWidthDrift.lean": [
+        "actual_integral_signed_gap",
+        "actual_descendant_modulus_signed_gap",
+        "actual_physical_ratio_gt_limit"
+      ]
+    },
+    "obligations": []
+  },
+  "quadratic-outlier-rigidity-20261128": {
+    "guide": "contributions/quadratic_outlier_rigidity_20261128/NOTE.md#quadratic-outlier-rigidity-20261128",
+    "theorems": {
+      "formalization/weighted/QuadraticTwinReal.lean": [
+        "natural_covariance",
+        "integer_covariance",
+        "fixes_rat",
+        "fixes_real"
+      ],
+      "formalization/weighted/QuadraticTwinSemiconjugacy.lean": [
+        "unit_translation",
+        "maps_parameter",
+        "critical_line",
+        "imaginary_square",
+        "parameter_eq_or_conj",
+        "parameter_eq_or_conj_of_continuous"
+      ],
+      "formalization/weighted/QuadraticTwinMLC.lean": [
+        "mandelbrot_eq_zero_escape",
+        "mandelbrot_isClosed",
+        "mandelbrot_norm_le_three",
+        "mandelbrot_isCompact",
+        "parameter_eq_or_conj_of_twin",
+        "twinParameters_self",
+        "twinParameters_conj",
+        "twinParameters_iff",
+        "planeFiber_subset_pair_of_twin",
+        "monotone_fiber_eq_singleton_of_twin",
+        "not_twin_of_nontrivial_fiber",
+        "exists_parameter_without_twin_of_nontrivial_fiber",
+        "locallyConnectedAt_of_twin"
+      ],
+      "formalization/weighted/QuadraticTwinDiscontinuous.lean": [
+        "algebraicSwitch_of_algebraic",
+        "algebraicSwitch_of_not_algebraic",
+        "algebraicSwitch_real",
+        "continuous_real_restriction",
+        "algebraicSwitch_square",
+        "algebraicSwitch_add_one",
+        "algebraicSwitch_twin",
+        "algebraicSwitch_not_continuous",
+        "exists_discontinuous_twin"
+      ]
+    },
+    "obligations": [
+      "MLC"
+    ]
+  },
+  "parent-wave-exhaustion-20261128": {
+    "guide": "contributions/parent_wave_exhaustion_20261128/NOTE.md#parent-wave-exhaustion-20261128",
+    "theorems": {
+      "formalization/weighted/ParentWaveLeftCrossing.lean": [
+        "parentLeaf_exists_left_real"
+      ],
+      "formalization/weighted/ParentWaveReflection.lean": [
+        "conj_eq_of_im_zero",
+        "reflectedCurve_initial",
+        "reflectedCurve_terminal",
+        "reflectedCurve_left",
+        "reflectedCurve_right",
+        "reflectedCurve_middle",
+        "reflectedCurve_below",
+        "reflectedCurve_above",
+        "reflectedCurve_simple",
+        "reflectedCurve_reference",
+        "reflectedCurve_avoids",
+        "reflectedCurve_parentLeaf",
+        "reflectedCurve_trace",
+        "UpperLeaf.trace_end_iff",
+        "UpperLeaf.trace_im_nonneg",
+        "reflectedCurve_interiorTrace",
+        "reflectedFamily_support",
+        "reflectedFamily_parentWave"
+      ],
+      "formalization/weighted/ParentWaveElliptic.lean": [
+        "differential_im_neg",
+        "differential_differentiable",
+        "exists_primitive",
+        "primitive_injective",
+        "exists_injective_primitive"
+      ],
+      "formalization/weighted/ParentWaveHalfPlane.lean": [
+        "fold_re",
+        "fold_im",
+        "fold_of_nonneg",
+        "fold_of_nonpos",
+        "fold_lipschitz",
+        "fold_continuous",
+        "lineLength_image_le_of_lipschitz",
+        "trace_folded",
+        "trace_prefix_subset",
+        "trace_suffix_subset",
+        "prefixParameter_le",
+        "le_suffixParameter",
+        "prefix_suffix_inter_subset",
+        "lineLength_prefix_add_suffix_le",
+        "folded_prefix_leaf",
+        "folded_suffix_leaf",
+        "parentDensity_measurable",
+        "parentDensity_length",
+        "fold_area_le",
+        "parentDensity_area_le",
+        "parentWave_modulus_le_halfPlane_of_seam",
+        "parentWave_modulus_le_halfPlane",
+        "parent_width_le_halfPlane",
+        "leftGap_pos",
+        "halfPlaneDensity_measurable",
+        "halfPlaneDensity_admissible",
+        "halfPlaneDensity_area_ne_top",
+        "halfPlaneWidth_ne_top"
+      ],
+      "formalization/weighted/ParentWaveReflectionModulus.lean": [
+        "upper_measurable",
+        "upper_conj_disjoint",
+        "UpperLeaf.trace_outside_upper_null",
+        "lineLength_conj",
+        "upperDensity_measurable",
+        "upperDensity_length",
+        "upperDensity_area_le",
+        "upperDensity_admissible",
+        "upper_modulus_le_twice_reflected",
+        "half_upper_modulus_le_parent_width",
+        "fold_conj",
+        "lineLength_union_of_null_inter",
+        "UpperLeaf.conj_trace_inter_null",
+        "folded_parentDensity_length",
+        "folded_parentDensity_admissible",
+        "reflected_modulus_le_half_upper",
+        "reflected_modulus_eq_half_upper"
+      ],
+      "formalization/weighted/ParentWaveEllipticBoundary.lean": [
+        "exists_extension_of_derivative_sq",
+        "exists_local_square_root",
+        "exists_vertex_extension",
+        "exists_vertex_limit",
+        "exists_regular_extension",
+        "exists_regular_limit",
+        "exists_finite_boundary_limit",
+        "exists_continuous_closed_quadrant_extension"
+      ],
+      "formalization/weighted/ParentWaveEllipticInfinity.lean": [
+        "fourthQuadrant_open",
+        "fourthQuadrant_convex",
+        "fourthQuadrant_ne_zero",
+        "inv_mem_quadrant",
+        "inv_mem_fourthQuadrant",
+        "differential_sq",
+        "infinityRoot_sq",
+        "invertedDifferential_sq",
+        "hasDerivAt_inverted",
+        "infinityRoot_local_holomorphic",
+        "invertedDifferential_continuous",
+        "primitive_extends_at_infinity",
+        "primitive_uniform_limit_at_infinity"
+      ],
+      "formalization/weighted/ParentWaveEllipticChart.lean": [
+        "upperHalfPlane_open",
+        "sqrt_sub_mem_quadrant",
+        "sqrt_sub_hasDeriv",
+        "upperMap_hasDeriv",
+        "upperMap_injective",
+        "upperDifferential_sq",
+        "upperDifferential_norm_sq",
+        "upperDifferential_nonzero"
+      ],
+      "formalization/weighted/ParentWaveRectangle.lean": [
+        "eventually_bounded_of_image_tendsto",
+        "mem_image_of_mem_closure",
+        "image_eq_of_boundary_and_infinity"
+      ],
+      "formalization/weighted/ParentWaveEllipticSides.lean": [
+        "closure_quadrant",
+        "continuousOn_sqrt_upper",
+        "differential_continuousWithinAt_closed",
+        "boundary_trace_hasDerivAt",
+        "real_trace_hasDerivAt",
+        "imaginary_trace_hasDerivAt",
+        "differential_real_first",
+        "differential_real_middle",
+        "differential_real_last",
+        "differential_imaginary",
+        "first_side",
+        "middle_side",
+        "last_side",
+        "imaginary_side",
+        "side_lengths_pos"
+      ],
+      "formalization/weighted/ParentWaveBoundaryInverse.lean": [
+        "uniformLimitAtInfinity_closure",
+        "continuousOn_invFunOn_of_uniformLimit",
+        "continuousOn_invFunOn_closure"
+      ],
+      "formalization/weighted/ParentWaveTraceLength.lean": [
+        "edist_le_hausdorff_of_isPreconnected",
+        "eVariationOn_le_hausdorff",
+        "boundedVariationOn_of_hausdorff_ne_top",
+        "hausdorff_le_eVariationOn",
+        "hausdorff_eq_eVariationOn",
+        "hausdorff_restrict_image_le_map",
+        "hausdorff_restrict_eq_arcParameter_map",
+        "lineLength_eq_metricLength",
+        "realCurve_continuous",
+        "realCurve_apply",
+        "realCurve_image",
+        "realCurve_injOn",
+        "canonical_lineLength_eq_metricLength"
+      ],
+      "formalization/weighted/ParentWaveRectangleModulus.lean": [
+        "horizontal_isometry",
+        "lineLength_horizontal",
+        "rectangleCurve_initial",
+        "rectangleCurve_terminal",
+        "rectangleCurve_trace",
+        "rectangleCurve_injective",
+        "rectangle_measurable",
+        "rectangleCurve_mem",
+        "rectangleFamily_support",
+        "rectangle_volume",
+        "rectangle_admissible_area_lower",
+        "rectangleDensity_measurable",
+        "rectangleDensity_length",
+        "rectangleDensity_admissible",
+        "rectangleDensity_area",
+        "rectangle_modulus",
+        "closedRectangle_measurable",
+        "closedRectangle_volume",
+        "real_interval_subset_trace",
+        "rectangleCrossing_length_lower",
+        "crossingDensity_admissible",
+        "crossingDensity_area",
+        "rectangleFamily_subset_crossings",
+        "rectangleCrossings_modulus"
+      ],
+      "formalization/weighted/ParentWaveRectangleFoliation.lean": [
+        "chartCurve_initial",
+        "chartCurve_terminal",
+        "chartCurve_trace",
+        "chartCurve_injective",
+        "chartFamily_support",
+        "chartFamily_disjoint",
+        "chartCurve_upperLeaf",
+        "chartFamily_upperWave"
+      ],
+      "formalization/weighted/ParentWaveLocalLength.lean": [
+        "hausdorff_image_le_integral_of_cover",
+        "hausdorff_image_le_integral_of_local",
+        "lineLength_image_le_of_local",
+        "local_bound_of_hasDeriv",
+        "lineLength_image_le_of_hasDeriv",
+        "hausdorff_image_le_integral_of_localOn",
+        "lineLength_image_le_of_localOn",
+        "lineLength_image_le_of_hasDerivOn"
+      ],
+      "formalization/weighted/ParentWaveEllipticImage.lean": [
+        "extension_hasDerivAt",
+        "real_axis_tendsto",
+        "imaginary_axis_tendsto",
+        "infinity_corner",
+        "vertical_re_strictMono",
+        "horizontal_im_strictAnti",
+        "real_boundary_re_lower",
+        "imaginary_boundary_im_upper",
+        "mapsTo_rectangle",
+        "finite_boundary_not_mem_rectangle",
+        "primitive_open_image",
+        "rectangle_convex",
+        "image_eq_rectangle"
+      ],
+      "formalization/weighted/ParentWaveUpperBoundary.lean": [
+        "exists_local_extension",
+        "upperMap_exists_local_extension"
+      ],
+      "formalization/weighted/ParentWaveTraceEndpoints.lean": [
+        "lineLength_eq_of_finite_diff",
+        "trace_diff_interiorTrace_subset",
+        "lineLength_trace_eq_interiorTrace",
+        "lineLength_image_trace_eq_interiorTrace",
+        "admissible_trace_iff_interiorTrace",
+        "modulus_trace_eq_interiorTrace"
+      ],
+      "formalization/weighted/ParentWaveConformal.lean": [
+        "lineLength_pull_eq",
+        "lineLength_push_eq",
+        "modulus_image_eq"
+      ],
+      "formalization/weighted/ParentWaveEllipticIntegrals.lean": [
+        "horizontal_integrand_continuous",
+        "vertical_integrand_continuous",
+        "horizontal_side_eq_integral",
+        "vertical_side_eq_integral"
+      ],
+      "formalization/weighted/ParentWaveEllipticK.lean": [
+        "horizontalIntegral_eq_K",
+        "verticalIntegral_eq_horizontal",
+        "verticalIntegral_eq_K",
+        "ratio_eq_K"
+      ],
+      "formalization/weighted/ParentWaveUpperLength.lean": [
+        "measurable_upperDensity",
+        "local_bound_closed_upper",
+        "hausdorff_image_le_upperLength",
+        "canonical_endpoint_distance_le_upperLength",
+        "upperMap_endpoint_distance_le_upperLength"
+      ],
+      "formalization/weighted/ParentWaveUpperModulus.lean": [
+        "closure_upperHalfPlane",
+        "volume_real_axis",
+        "closure_upperHalfPlane_ae_eq",
+        "density_measurable",
+        "density_admissible",
+        "openRectangle_volume",
+        "density_area",
+        "halfPlaneWidth_le_rectangleRatio"
+      ],
+      "formalization/weighted/ParentWaveEllipticClosed.lean": [
+        "real_boundary_injective",
+        "real_boundary_re_upper",
+        "extension_injective_closed",
+        "closed_rectangle_covered"
+      ],
+      "formalization/weighted/ParentWaveEllipticExistence.lean": [
+        "exists_closed_primitive"
+      ],
+      "formalization/weighted/ParentWavePhysicalChart.lean": [
+        "dimensions_pos",
+        "sqrt_mem_closed_quadrant",
+        "sqrt_square_closed",
+        "square_translate_mem_closed",
+        "sqrt_sub_mem_closed",
+        "sqrt_sub_image_upper",
+        "forward_continuous_closed",
+        "forward_hasDeriv",
+        "forward_injective_closed",
+        "conformalChart_source",
+        "conformalChart_apply",
+        "conformalChart_derivative",
+        "normalized_mem_rectangle_iff",
+        "forward_image_upper",
+        "conformalChart_target",
+        "forward_ending_atom",
+        "imaginary_boundary_im_lower",
+        "forward_left_ray"
+      ],
+      "formalization/weighted/ParentWavePhysicalBoundary.lean": [
+        "quadrant_zero_side_preimage",
+        "quadrant_width_side_preimage",
+        "forward_zero_side_preimage",
+        "forward_width_side_preimage"
+      ],
+      "formalization/weighted/ParentWaveRectangleTransport.lean": [
+        "rectangleInterior_open",
+        "rectangleCurve_interior_subset",
+        "rectangleCurve_interior_measurable",
+        "chartCurve_interiorTrace",
+        "chartFamily_interiorTraces",
+        "chartFamily_interiorTraces_of_eqOn",
+        "chartFamily_modulus",
+        "exists_parentWave_of_chart",
+        "parent_width_lower_of_chart"
+      ],
+      "formalization/weighted/ParentWavePhysicalInverse.lean": [
+        "shifted_strip_mem_closed_rectangle",
+        "quadrantInverse_mem",
+        "quadrantInverse_apply",
+        "quadrantInverse_continuous",
+        "physicalInverse_continuous",
+        "physicalInverse_mem_closed",
+        "forward_physicalInverse",
+        "physicalInverse_injective",
+        "openRectangle_subset_strip",
+        "physicalInverse_eq_chart_inverse",
+        "physicalInverse_upper",
+        "inverse_chart_source",
+        "physicalInverse_ending_atom",
+        "physicalInverse_left_ray"
+      ],
+      "formalization/weighted/ParentWaveCanonicalFoliation.lean": [
+        "exists_elliptic_extension",
+        "exists_parentWave_of_elliptic",
+        "parent_width_lower_of_elliptic"
+      ],
+      "formalization/weighted/ParentWaveExact.lean": [
+        "parent_width_upper_of_elliptic",
+        "period_ratio_eq_coefficient",
+        "parent_width_eq_coefficient",
+        "exists_parentWave_attaining_width",
+        "coefficient_pos",
+        "parent_width_toReal",
+        "coefficient_eq_K",
+        "parent_width_eq_K"
+      ],
+      "formalization/weighted/ActualParentSelection.lean": [
+        "quadraticCoefficient_eq_orbit_product",
+        "tau_eq_neg_kappa",
+        "restrictive_of_shooting_kappa_lt_two",
+        "actual_tip_mem_signedKneadingChart",
+        "SignedKneadingChart.restrictive",
+        "SignedKneadingChart.physical_signed_tip",
+        "signed_chart_root_iff_actual_tip",
+        "exists_unique_signed_chart_root",
+        "canonicalParameter_physical",
+        "canonicalParameter_actual",
+        "canonicalParameter_chart",
+        "physical_tip_eq_canonical",
+        "signed_chart_root_eq_canonical",
+        "canonicalSequence_actual",
+        "physical_sequence_eq_canonical",
+        "canonical_physical_parent_optimum_real_converges"
+      ],
+      "formalization/weighted/ActualParentExact.lean": [
+        "limitingParentWidth_eq_coefficient",
+        "limitCoefficient_pos",
+        "limitingParentWidth_toReal",
+        "limitingParentWidth_attained",
+        "limitCoefficient_eq_K",
+        "physical_parent_optimum_converges_to_explicit",
+        "canonical_physical_parent_optimum_converges_to_explicit",
+        "exists_canonical_attained_explicit_parent_limit",
+        "exists_attained_explicit_physical_parent_limit"
+      ],
+      "formalization/weighted/ParentWaveBoundedFoliation.lean": [
+        "reflectedFamily_parentWave_ball",
+        "exists_parentWave_of_chart_ball",
+        "parent_width_lower_of_chart_ball"
+      ],
+      "formalization/weighted/ParentWaveEllipticTail.lean": [
+        "primitive_inverse_tail",
+        "uniformLimit_of_inverse_tail",
+        "inverse_tail_closure",
+        "closed_primitive_inverse_tail",
+        "physical_forward_tail",
+        "physicalInverse_mem_ball_of_row"
+      ],
+      "formalization/weighted/ParentWaveExhaustionRate.lean": [
+        "exists_parentWave_of_tail",
+        "canonical_parent_inverse_sqrt_exhaustion",
+        "canonical_parent_inverse_sqrt_exhaustion_ennreal",
+        "canonical_parent_closedDisk_inverse_sqrt_exhaustion"
+      ],
+      "formalization/weighted/ActualParentExponential.lean": [
+        "physical_comparison_of_radius",
+        "physical_error_of_radius",
+        "exponential_radius_fits",
+        "inverse_sqrt_radius",
+        "exponential_ratio_bounds",
+        "physical_parent_exponential_error",
+        "canonical_parent_exponential_error"
+      ],
+      "formalization/weighted/ParentWaveProperArc.lean": [
+        "ends_mem_slit",
+        "preimage_surface_eq",
+        "interiorCurve_isProperMap",
+        "interiorCurve_injective",
+        "interiorCurve_isClosedEmbedding",
+        "interiorCurve_trace"
+      ],
+      "formalization/weighted/ParentWaveHomotopyBanks.lean": [
+        "uniform_near_endpoint",
+        "im_ne_zero_near_end",
+        "uniform_lower_bank",
+        "uniform_upper_bank"
+      ],
+      "formalization/weighted/ParentWaveIdealBanks.lean": [
+        "radicand_continuous",
+        "radicand_nonneg",
+        "radicand_real",
+        "radicand_real_outside",
+        "radicand_zero_of_real_off_slit",
+        "radicand_pos_on_ending_atom",
+        "height_sq",
+        "graph_mem_completion",
+        "completion_closed",
+        "height_unique_off_slit",
+        "height_continuousOn",
+        "graph_continuousOn",
+        "slit_closed",
+        "curveHeight_continuous",
+        "project_liftCurve",
+        "liftCurve_idealArc",
+        "im_neg_of_lower_coordinate",
+        "im_pos_of_upper_coordinate",
+        "IdealArc.project_lower",
+        "IdealArc.project_upper",
+        "IdealArc.project_simple",
+        "IdealArc.project_parentLeaf_iff",
+        "projectCurve_trace",
+        "projectCurve_interiorTrace"
+      ],
+      "formalization/weighted/ParentWaveIdealProperArc.lean": [
+        "preimage_surface_eq",
+        "interiorCurve_isProperMap",
+        "interiorCurve_injective",
+        "interiorCurve_isClosedEmbedding",
+        "interiorCurve_trace",
+        "interiorCurve_projected_trace"
+      ],
+      "formalization/weighted/ParentWaveIdealHomotopy.lean": [
+        "lower_coordinate",
+        "upper_coordinate",
+        "idealArc_coordinate",
+        "homotopyHeight_continuous",
+        "idealRelHomotopy_iff",
+        "relSlitHomotopy_trans",
+        "leftClass_of_rel"
+      ],
+      "formalization/weighted/ParentWaveIdealHomotopyIn.lean": [
+        "IdealRelHomotopyIn.forget",
+        "IdealRelHomotopyIn.mono",
+        "idealRelHomotopyIn_iff"
+      ],
+      "formalization/weighted/ParentWaveThinReference.lean": [
+        "reference_initial",
+        "reference_terminal",
+        "reference_middle",
+        "realCoordinate_of_le",
+        "realCoordinate_of_ge",
+        "reference_below",
+        "reference_above",
+        "reference_simple",
+        "reference_leftReference",
+        "affine_lt",
+        "leftReference_relSlitHomotopy",
+        "reference_joint_continuous",
+        "leftReference_avoids",
+        "reference_parentLeaf"
+      ],
+      "formalization/weighted/ParentWaveThinCollar.lean": [
+        "nativeHeight_continuous",
+        "nativeReference_project",
+        "nativeReference_initial",
+        "nativeReference_terminal",
+        "nativeJoint_on_surface",
+        "nativeReference_idealArc",
+        "nativeReference_zero_mem_base",
+        "exists_nativeReference_in_neighborhood",
+        "exists_idealArc_in_neighborhood"
+      ],
+      "formalization/weighted/ParentWaveCutRay.lean": [
+        "leftReference_avoids_right_ray",
+        "exists_right_square_root",
+        "square_root_endpoint_signs",
+        "leftClass_of_avoids_right_ray"
+      ],
+      "formalization/weighted/ParentWaveNativeClass.lean": [
+        "everyCollarSubordinate_of_leftClass",
+        "leftClass_of_everyCollarSubordinate",
+        "everyCollarSubordinate_iff",
+        "parentLeaf_iff_everyCollarSubordinate"
+      ],
+      "formalization/weighted/ParentWaveNativeWave.lean": [
+        "projectFamily_support",
+        "projectFamily_traces",
+        "idealArc_eq_of_project_eq",
+        "NativeWave.projection_injective_on_support",
+        "NativeWave.project_borel",
+        "projectFamily_liftFamily",
+        "liftFamily_support",
+        "liftFamily_nativeWave",
+        "NativeWave.project_parentWave",
+        "parentWave_iff_exists_nativeWave",
+        "nativeTraces_eq",
+        "nativeWidth_eq_parent_width"
+      ],
+      "formalization/weighted/ParentWaveNativeClassIn.lean": [
+        "idealArc_mono",
+        "EveryCollarSubordinateIn.forget",
+        "relSlitHomotopyIn_trans",
+        "leftReference_relSlitHomotopyIn",
+        "everyCollarSubordinateIn_of_leftClassIn",
+        "leftBase_project_mem_ball",
+        "parentLeaf_iff_everyCollarSubordinateIn_ball",
+        "everyCollarSubordinateIn_ball_iff_leftClassIn"
+      ],
+      "formalization/weighted/ParentWaveNativeWaveIn.lean": [
+        "NativeWaveIn.forget",
+        "NativeWaveIn.project_parentWave",
+        "exists_nativeWaveIn_ball",
+        "parentWave_ball_iff_exists_nativeWaveIn",
+        "nativeWidthIn_ball_eq_parent_width",
+        "exists_nativeWaveIn",
+        "nativeWidthIn_eq_parent_width"
+      ],
+      "formalization/weighted/ParentWaveSlitCompletion.lean": [
+        "boundary_ellipse",
+        "marking_gap_pos",
+        "circleCoordinates_mem",
+        "physicalCoordinates_mem",
+        "physical_circle_inverse",
+        "circle_physical_inverse"
+      ],
+      "formalization/weighted/ActualParentNative.lean": [
+        "physical_leftBase_in_disk",
+        "physical_parentWave_iff_exists_nativeWave",
+        "physicalNativeWidth_eq_physical",
+        "limiting_nativeWidth_eq_coefficient",
+        "limiting_nativeWidth_attained",
+        "physical_native_optimum_converges",
+        "canonical_physical_native_optimum_converges",
+        "physical_native_exponential_error",
+        "canonical_native_exponential_error"
+      ]
+    },
+    "obligations": []
+  },
+  "native-prime-end-rank-20261128": {
+    "guide": "contributions/native_prime_end_rank_20261128/NOTE.md#native-prime-end-rank-20261128",
+    "theorems": {
+      "formalization/weighted/NativePrimeEndPeriodicRank.lean": [
+        "power_succ_left",
+        "mem_imageLabels",
+        "imageLabels_succ_subset",
+        "imageLabels_succ_image",
+        "imageLabels_stable",
+        "imageLabels_bound",
+        "stationary_ancestor_eq",
+        "range_power_bound",
+        "stationary_live_exact",
+        "stationary_rank_exact",
+        "pulledSector_transport",
+        "stationary_parent_transport",
+        "quadratic_periodic_native_rank",
+        "stable_label_maps",
+        "angular_return_surj_limit",
+        "periodic_root_sector_conjugacy",
+        "periodic_trace_preimage",
+        "fixed_angle_interior_all",
+        "periodic_single_angle_cofinal_iff",
+        "periodic_rank_cofinal_iff",
+        "quadratic_periodic_native_conjugacy",
+        "connected_sector_parent",
+        "canonical_parent_unique",
+        "periodic_fixed_in_first_iff_limit",
+        "periodic_rank_fixed_cofinal_iff",
+        "angular_fixed_iff_root_unity",
+        "quadratic_periodic_native_finite_cofinality"
+      ],
+      "formalization/weighted/NativePrimeEndTailRank.lean": [
+        "angular_rank_le_iff_late_blocks",
+        "shifted_sector_transport",
+        "tail_parent_transport",
+        "quadratic_native_tail_rank",
+        "embedding_fin_one_iff",
+        "ordinary_cofinality_iff_late_resets"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
+  },
+  "kkl-occurrence-cover-obstruction-20261128": {
+    "guide": "contributions/kkl_occurrence_cover_obstruction_20261128/NOTE.md#kkl-occurrence-cover-obstruction-20261128",
+    "theorems": {
+      "KKLSourceOccurrenceCover.lean": [
+        "occurrence_census",
+        "source_cover_census",
+        "endpoint_boundary_census",
+        "label_group_census",
+        "uncovered_witness",
+        "no_total_endpoint_boundary_selector",
+        "hammer_uses",
+        "no_label_factored_source_selector"
+      ]
+    },
+    "obligations": [
+      "KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP"
+    ]
+  },
+  "h4-thurston-even-forgetting-20261128": {
+    "guide": "contributions/h4_thurston_even_forgetting_20261128/NOTE.md#h4-thurston-even-forgetting-20261128",
+    "theorems": {
+      "formalization/weighted/ThurstonEvenForgetting.lean": [
+        "two_ratios_recover_marks",
+        "two_covers_recover_scale",
+        "two_step_recovers_first_even",
+        "no_two_step_even_factor",
+        "rescaling_obstructs_descent",
+        "actual_center_fixed",
+        "no_local_even_descent",
+        "sameEven_iff_retained_eq",
+        "rescaledMarks_continuous",
+        "rescaledMarks_one",
+        "eventually_all_lt",
+        "rescaled_valid_eventually",
+        "no_factor_on_open_marked_chart"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "h4-thurston-lossless-factor-20261128": {
+    "guide": "contributions/h4_thurston_lossless_factor_20261128/NOTE.md#h4-thurston-lossless-factor-20261128",
+    "theorems": {
+      "formalization/weighted/ThurstonLosslessFactor.lean": [
+        "mark_nonzero",
+        "coefficient_nonzero",
+        "absolute_even_of_scale",
+        "coefficient_from_two_squares",
+        "lifted_square_eq",
+        "intermediate_scale_eq",
+        "recover_two_labels_later",
+        "even_word_recovers_full_marking",
+        "retained_word_recovers_full_marking",
+        "equal_factor_states_force_same_marking"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "telescope-obstacle-synchronization-20261128": {
+    "guide": "contributions/telescope_obstacle_synchronization_20261128/NOTE.md#telescope-obstacle-synchronization-20261128",
+    "theorems": {
+      "formalization/weighted/TelescopeObstacleSynchronization.lean": [
+        "return_even",
+        "opposite_components_distinct",
+        "finite_packet_has_excess",
+        "no_finite_synchronized_packet",
+        "covered_packet_card_drop",
+        "cyclic_packet_has_excess"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
+  },
+  "h4-thurston-stride-rigidity-20261128": {
+    "guide": "contributions/h4_thurston_stride_rigidity_20261128/NOTE.md#h4-thurston-stride-rigidity-20261128",
+    "theorems": {
+      "formalization/weighted/ThurstonStrideAlgebra.lean": [
+        "blockPoly_degree",
+        "blockPoly_eval_scale",
+        "scaled_shell",
+        "blockPoly_scaled_rigidity",
+        "blockPoly_congr"
+      ],
+      "formalization/weighted/ThurstonStrideFactor.lean": [
+        "mark_ne_zero",
+        "coeff_ne_zero",
+        "closing_distinct",
+        "block_eval",
+        "stride_squares_injective",
+        "scale_nonzero",
+        "readout_scale",
+        "stride_polynomial_identity",
+        "stride_recovers_coefficients",
+        "first_block_eq",
+        "stride_word_recovers_marking",
+        "stride_factor_lossless",
+        "actual_center_cycle"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "stationary-proof-used-parent-induction-20261129": {
+    "guide": "contributions/stationary_proof_used_parent_induction_20261129/NOTE.md#stationary-proof-used-parent-induction-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryProperParentSelection.lean": [
+        "proper_tail_covariance",
+        "proper_path_tail_data",
+        "central_parent_induction",
+        "physical_root_case_selection",
+        "direct_Q_parent_case",
+        "actual_parent_word",
+        "parent_selection_partition",
+        "native_selection_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_PHYSICAL_ROOT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H"
+    ]
+  },
+  "stationary-depth-h-20261129": {
+    "guide": "contributions/stationary_depth_h_20261129/NOTE.md#stationary-depth-h-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDepthHSelection.lean": [
+        "depth_H_physical_root_selection",
+        "depth_H_actual_word",
+        "depth_H_from_complement"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_PHYSICAL_ROOT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT"
+    ]
+  },
+  "stationary-complement-singleton-20261129": {
+    "guide": "contributions/stationary_complement_singleton_20261129/NOTE.md#stationary-complement-singleton-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryRelativeCutpoint.lean": [
+        "singleton_fiber_small_carrier_neighborhood",
+        "native_small_carrier_neighborhoods",
+        "impression_from_singleton_fiber",
+        "common_ambient_cap",
+        "relative_cuts_shrink_at_ambient_singleton",
+        "small_crosscut_confines_shadow",
+        "relative_impression_singleton",
+        "ambient_singletons_from_fiber_theorem",
+        "native_relative_impression_from_kiwi",
+        "native_terminal_hsingle",
+        "native_terminal_hsingle_from_kiwi",
+        "native_cutpoint_only_empty",
+        "strict_prefix_complement_from_remaining",
+        "strict_prefix_complement_from_kiwi"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_CUTPOINT_ONLY",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT",
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+    ]
+  },
+  "stationary-disconnected-root-only-20261129": {
+    "guide": "contributions/stationary_disconnected_root_only_20261129/NOTE.md#stationary-disconnected-root-only-20261129",
+    "theorems": {
+      "formalization/weighted/StationaryDisconnectedRootOnly.lean": [
+        "native_root_connected",
+        "native_disconnected_root_only_empty",
+        "native_disconnected_root_only_selection"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
+    ]
+  },
+  "decoration-two-sided-impressions-20261209": {
+    "guide": "contributions/decoration_two_sided_impressions_20261209/NOTE.md#decoration-two-sided-impressions-20261209",
+    "theorems": {
+      "formalization/weighted/DecorationTwoSidedImpressions.lean": [
+        "sideWedge_mono",
+        "sideWedges_union",
+        "dilation_image_sideWedge",
+        "full_impression_eq_two_sides",
+        "side_impression_eq_iInter",
+        "side_impression_covariance",
+        "quadratic_full_impression_of_two_seed_sides",
+        "quadratic_full_impression_pullback",
+        "sideWedge_subset_wedge",
+        "sideWedge_nonempty",
+        "sideWedge_preconnected",
+        "centered_wedge_preconnected",
+        "compact_radius_cluster",
+        "side_impression_continuum",
+        "full_impression_continuum",
+        "quadratic_full_pullback_without_landing",
+        "side_seed_from_cylinders",
+        "permittedSide_mono",
+        "interval_permits_side",
+        "persistent_permitted_side",
+        "singleton_side_from_nested_sectors",
+        "quadratic_real_angle_iterate",
+        "quadratic_centered_angle_law",
+        "quadratic_preperiodic_angle_impression",
+        "quadratic_portrait_two_seed_sides",
+        "full_impression_eventually_inside",
+        "quadratic_preperiodic_angle_lands"
+      ],
+      "formalization/weighted/DecorationBoundaryAnchor.lean": [
+        "inverse_escape_weight",
+        "orbit_filled_iff",
+        "orbit_open",
+        "inverse_preserves_julia_anchor",
+        "inverse_limit_maps_filled",
+        "analytic_filled_boundary_anchor_constant",
+        "actual_inverse_limit_constant",
+        "normal_inverse_family_uniform_shrinking"
+      ],
+      "formalization/weighted/DecorationInteriorReturns.lean": [
+        "radial_contact_yields_vertex",
+        "right_clock_cylinder_interior",
+        "late_right_compact_returns",
+        "interior_return_collapse",
+        "normal_interior_return_collapse",
+        "eventually_outside_repelling_ball",
+        "punctured_end_compact_core",
+        "repelling_exceptional_end_singleton",
+        "interior_julia_anchor_of_inside_outside",
+        "finite_vertex_common_clock",
+        "repelling_derivative_local",
+        "compact_repelling_backward_local",
+        "quadratic_repelling_backward_local"
+      ],
+      "formalization/weighted/DecorationNeutralReturns.lean": [
+        "stride_fixed",
+        "actual_prefix_inverse_at_return",
+        "off_anchor_interior",
+        "compact_orbit_pair_core",
+        "exceptional_fixed_or_converges",
+        "fixed_off_anchor_subsingleton",
+        "exceptional_singleton_of_no_nonfixed_convergence",
+        "fatou_interior_saturated_in_end",
+        "critical_open_basin_disjoint_end",
+        "parabolic_exceptional_end_singleton"
+      ],
+      "formalization/weighted/DecorationNativePuzzleGate.lean": [
+        "closed_cut_component_frontier",
+        "closed_cut_piece_fatou_frontier",
+        "iterate_maps_filled_interior",
+        "closed_pullback_frontier_maps_frontier",
+        "closed_pullback_fatou_frontier",
+        "closed_cut_piece_saturates_fatou",
+        "orbit_closed_jordan_branch_bijOn",
+        "invariant_basin_phase_contains_critical",
+        "invariant_critical_basin_no_decoration_escape",
+        "degree_two_central_critical_fiber_singleton",
+        "central_satellite_no_two_full_sheets",
+        "central_rank_one_tail_univalent",
+        "central_rank_one_punctured_cover",
+        "offcritical_fatou_mark_obstruction",
+        "retained_critical_basin_mark_forces_value"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }

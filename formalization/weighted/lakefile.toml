@@ -1,6 +1,6 @@
 name = "loops_weighted"
 version = "0.1.0"
-defaultTargets = ["WeightedReturn", "GraphWeightedBridge", "CloneBounds", "CloneRoot", "FullCloneEigen", "FullCloneMatrix", "SpectralDominance", "FullCloneSpectralMax", "Period27RealCenter", "Period27RealUniqueness", "Period27RealExactPeriod", "NativeWaveGate", "LimbInsertionHolonomy", "AtomCutDefect", "PhaseMemoryCardinality", "FullClonePolynomial", "FullCloneStrictGap", "FullCloneEigenline", "CloneRootRate", "LocalizationSheetKernel", "ProtectedCarrierLogic", "AttachmentDefectLedger", "MarkedWaveSuprema", "ParabolicArchiveBrackets", "ParabolicBranches", "ParabolicCenterBranch", "ParabolicChannel", "ParabolicComplexComponent", "ParabolicComplexPullback", "ParabolicDisjoint", "ParabolicPhaseBands", "ParabolicRealSheet", "ParabolicSegment", "ParabolicShooting", "ParabolicTipFamily", "ParabolicTipPeriod", "ParabolicTipRate", "ParabolicTipShooting", "ParabolicTipWindow", "PlanarFullification", "Period27RealKneading", "Period27RealMarkov", "FullCloneRenewal", "FiniteMarkovFibers", "Period27FiniteFibers", "FiniteMarkovCorrelation", "FullCloneCorrelation", "StationaryEndpointCover", "StationaryPrefixCharge", "StationaryEndpointVisits", "StationaryCanonicalLift", "StationaryDeckSeparator", "StationaryPacketGain", "ClonePolynomialRoots", "FullCloneCharpoly", "FullCloneGapCollapse", "QuadraticEscape", "QuadraticCriticalTransversality"]
+defaultTargets = ["WeightedReturn", "GraphWeightedBridge", "CloneBounds", "CloneRoot", "FullCloneEigen", "FullCloneMatrix", "SpectralDominance", "FullCloneSpectralMax", "Period27RealCenter", "Period27RealUniqueness", "Period27RealExactPeriod", "NativeWaveGate", "LimbInsertionHolonomy", "AtomCutDefect", "PhaseMemoryCardinality", "FullClonePolynomial", "FullCloneStrictGap", "FullCloneEigenline", "CloneRootRate", "LocalizationSheetKernel", "ProtectedCarrierLogic", "AttachmentDefectLedger", "MarkedWaveSuprema", "ParabolicArchiveBrackets", "ParabolicBranches", "ParabolicCenterBranch", "ParabolicChannel", "ParabolicComplexComponent", "ParabolicComplexPullback", "ParabolicDisjoint", "ParabolicPhaseBands", "ParabolicRealSheet", "ParabolicSegment", "ParabolicShooting", "ParabolicTipFamily", "ParabolicTipPeriod", "ParabolicTipRate", "ParabolicTipShooting", "ParabolicTipWindow", "PlanarFullification", "Period27RealKneading", "Period27RealMarkov", "FullCloneRenewal", "FiniteMarkovFibers", "Period27FiniteFibers", "FiniteMarkovCorrelation", "FullCloneCorrelation", "StationaryEndpointCover", "StationaryPrefixCharge", "StationaryEndpointVisits", "StationaryCanonicalLift", "StationaryDeckSeparator", "StationaryPacketGain", "ClonePolynomialRoots", "FullCloneCharpoly", "FullCloneGapCollapse", "QuadraticEscape", "QuadraticCriticalTransversality", "ChebyshevFibers", "QuadraticExtremalMultiplier", "PlanarFillLimit", "SaturatedTelescope", "QuadraticCriticalWindow", "StationaryMonotoneGeometry", "LeastSaturatedCarrier", "StationarySeparatorTransport", "PrimeEndSectorFilters", "PrimeEndSectorImpressions", "StationaryGeometricFibers", "QuadraticCylinderCensus", "StationaryMultiInterface", "QuadraticCriticalFiberCensus", "StationaryFiberDynamics", "CompactObstacleRemainder", "DecorationCriticalCycle", "QuadraticMultiplierArithmetic", "ChebyshevQuotientRigidity", "TerminalFiberExclusion", "QuadraticCylinderRamification", "StationaryLightModel", "PrimeEndSectorRank", "TelescopeRamification", "TelescopeCollarRecognition", "QuadraticComponentFiberDegree", "StationaryCompactContact", "PrimeEndImpressionDecomposition", "StationaryPhysicalItinerary", "QuadraticEnlargementDegree", "QuadraticEscapeFullness", "QuadraticUnivalentNeighborhood", "TelescopeUnivalentCollars", "TelescopeConformalInverse", "TelescopeCompactReturn", "QuadraticEscapeHolder", "QuadraticEscapeSharpness", "QuadraticEscapeRegularity", "QuadraticEscapeEndpoint", "QuadraticEscapeBranches", "FiniteComponentTree", "QuadraticEscapeComponents", "ComponentDoubling", "CompactBinaryCoding", "QuadraticEscapeCoding", "QuadraticLocalRamification", "QuadraticRamificationCensus", "QuadraticCriticalPortrait", "QuadraticParameterUnivalence", "QuadraticParameterDistortion", "QuadraticParameterInverse", "QuadraticParameterMotion", "BinaryShiftPeriodic", "ConnectedBinaryCoding", "QuadraticComponentConjugacy", "QuadraticComponentDynamics", "BinaryShiftExactness", "QuadraticPeriodicMotion", "QuadraticCriticalCoordinates", "QuadraticPeriodicStability", "QuadraticCollisionFactorization", "QuadraticInverseOpen", "QuadraticCriticalTrapping", "TelescopeParameterReturn", "TelescopeDeckInvolution", "QuadraticCantorGeometry", "ExpandingBinaryCoding", "QuadraticCantorSplitting", "BinaryShiftCensus", "QuadraticCantorExpansion", "QuadraticCantorCoding", "QuadraticCantorBoundary", "QuadraticLocalNormalForm", "LocalDegreeExhaustion", "QuadraticPowerNormalForm", "IteratedCarrierIsolation", "QuadraticCarrierSaturation", "QuadraticLocalFiberCensus", "QuadraticCenterMultiplier", "QuadraticMultiplierIteration", "QuadraticMultiplierCoordinate", "QuadraticMultiplierDisk", "QuadraticCenterTrapping", "QuadraticTrappingEscape", "QuadraticCenterParameterLocus", "TelescopeDeckRigidity", "TelescopeUnbranchedCover", "TelescopeMovingDeck", "TelescopePathPairing", "DepthThreeReal", "DepthThreeRemainder", "DepthThreeClosure", "LimitingCrestParameter", "LimitingCrestPerturbation", "LimitingCrestGeometry", "LimitingCrestCoefficient", "LimitingCrestEndpoint", "LimitingCrestPersistence", "LimitingCrestArcGates", "LimitingCrestModelGates", "LimitingCrestLimit", "LimitingCrestQuadraticReturn", "LimitingCrestSharpCoefficient", "NearTwoInverse", "QuadraticCrestDividedDifference", "NearTwoProduct", "NearTwoShooting", "CriticalReturnRelationStability", "QuadraticCrestCrossing", "NearTwoTip", "ActualCrestLimit", "ActualCrestTransport", "ThreeReturnAnnulus", "ThreeReturnEstimates", "ThreeReturnDomain", "ThreeReturnDegree", "ThreeReturnCovering", "ThreeReturnCollar", "ThreeReturnPhysical", "FiniteThreeReturnCollars", "ThreeReturnContraction", "ThreeReturnFullness", "ThreeReturnParent", "FiniteFirstReturnBounds", "UniformThreeReturn", "ThreeReturnParentTopology", "ThreeReturnRealization", "UniformThreeReturnRenormalization", "CrestFirstExit", "CrestIterateLimit", "ActualCrestCrossingWindow", "CrestIntegralLimit", "ActualCrestEndpoint", "ActualCrestIntegral", "ActualCrestSupport", "ActualCrestRadialOrder", "ActualCrestUpperGate", "ActualCrestTheorem", "ActualCrestProperReturn", "ThreeReturnInradius", "CollarCapacityLower", "CollarExtremalLength", "CollarMetricEnergy", "CollarStraightLength", "CollarHorizontalFamily", "ThreeReturnExtremalLength", "CollarShellMetric", "GlobalCrestEstimates", "GlobalCrestCrossing", "GlobalCrestOrder", "GlobalCrestSourceGates", "GlobalCrestEndpointValues", "GlobalCrestClassification", "GlobalCrestPhysical", "GlobalCrestLimit", "GlobalCrestCoefficient", "GlobalCrestFinalCut", "SlitWaveModulus", "SlitWaveEscape", "MarkedSlitTransport", "MarkedSlitCompression", "ActualParentMarks", "MarkedSlitDiskHomotopy", "SlitWaveFinite", "SlitWaveLimit", "SlitWaveScaling", "ActualParentSupremum", "ActualParentRate", "TwoLevelOuterChart", "TwoLevelReference", "TwoLevelPerturbation", "TwoLevelConjugacy", "TwoLevelGateDomain", "TwoLevelSelection", "TwoLevelCollisions", "TwoLevelOuterDomain", "TwoLevelPhysicalGate", "TwoLevelPhysicalGates", "CircularCrestEnergy", "CrestConformalModulus", "ActualCrestPaths", "ActualCrestConformalChart", "CircularCrestModulus", "CircularParentEnergy", "ActualCrestWidth", "CircularParentModulus", "ActualCrestParentPaths", "ActualCrestProperFamilies", "ActualCrestComponents", "ActualCrestTransportLimit", "ThreeLevelReference", "ThreeLevelPerturbation", "ThreeLevelDomains", "ThreeLevelFirstReturn", "ThreeLevelMiddle", "ThreeLevelPhysical", "ThreeLevelSelection", "ThreeLevelTerminal", "DepthGateChart", "DepthGateBase", "DepthGateRealization", "DepthGatePrefix", "DepthGateAncestors", "DepthGateTower", "UniformCrestSupport", "UniformCrestTransport", "ActualCrestRemainderOrder", "ActualCrestRemainderScale", "ActualCrestSignedDrift", "ActualCrestRelationSlope", "GlobalPositiveWindow", "GlobalRestrictiveWindow", "GlobalInverseWindow", "GlobalWindowLocalization", "GlobalWindowChart", "GlobalWindowThickness", "GlobalRestrictiveExistence", "GlobalActualWindow", "GlobalWindowPhases", "GlobalShootingParameter", "GlobalWindowBoundaryProduct", "GlobalRestrictiveConverse", "GlobalWindowBoundary", "GlobalWindowSignedChart", "GlobalSignedModelFactor", "GlobalWindowInverseShape", "GlobalSignedRelationStability", "GlobalWindowParameterSecant", "GlobalWindowSecant", "GlobalActualSignedUniqueness", "GlobalWindowRootFactor", "GlobalPrimitiveIntervalRecognition", "GlobalWindowRootLocalization", "GlobalPrimitiveTipUniqueness", "QuadraticMixedSusceptibility", "QuadraticMonotoneFiberTopology", "QuadraticMixedSusceptibilityMLC", "ActualThreeReturnExpansion", "AngularCylinderExpansion", "ActualThreeReturnNormalization", "ActualThreeReturnCylinders", "CylinderCriticalHit", "PhysicalCylinderEscape", "PhysicalCentralCarrier", "ActualCrestQuartic", "ActualCrestQuarticScale", "CrestEndpointQuantitative", "CrestResponseLinearization", "CrestModelCoordinateBounds", "ActualCrestQuarticRelation", "CrestResponseConstants", "CrestResponseArithmetic", "ActualCrestEndpointResponse", "ActualCrestEndpointDrift", "ActualCrestQuarticCrossing", "ActualCrestAngularDrift", "ActualCrestWidthDrift", "QuadraticTwinReal", "QuadraticTwinSemiconjugacy", "QuadraticTwinMLC", "QuadraticTwinDiscontinuous", "ParentWaveLeftCrossing", "ParentWaveReflection", "ParentWaveElliptic", "ParentWaveHalfPlane", "ParentWaveReflectionModulus", "ParentWaveEllipticBoundary", "ParentWaveEllipticInfinity", "ParentWaveEllipticChart", "ParentWaveRectangle", "ParentWaveEllipticSides", "ParentWaveBoundaryInverse", "ParentWaveTraceLength", "ParentWaveRectangleModulus", "ParentWaveRectangleFoliation", "ParentWaveLocalLength", "ParentWaveEllipticImage", "ParentWaveUpperBoundary", "ParentWaveTraceEndpoints", "ParentWaveConformal", "ParentWaveEllipticIntegrals", "ParentWaveEllipticK", "ParentWaveUpperLength", "ParentWaveUpperModulus", "ParentWaveEllipticClosed", "ParentWaveEllipticExistence", "ParentWavePhysicalChart", "ParentWavePhysicalBoundary", "ParentWaveRectangleTransport", "ParentWavePhysicalInverse", "ParentWaveCanonicalFoliation", "ParentWaveExact", "ActualParentSelection", "ActualParentExact", "ParentWaveBoundedFoliation", "ParentWaveEllipticTail", "ParentWaveExhaustionRate", "ActualParentExponential", "ParentWaveProperArc", "ParentWaveHomotopyBanks", "ParentWaveIdealBanks", "ParentWaveIdealProperArc", "ParentWaveIdealHomotopy", "ParentWaveIdealHomotopyIn", "ParentWaveThinReference", "ParentWaveThinCollar", "ParentWaveCutRay", "ParentWaveNativeClass", "ParentWaveNativeWave", "ParentWaveNativeClassIn", "ParentWaveNativeWaveIn", "ParentWaveSlitCompletion", "ActualParentNative", "NativePrimeEndPeriodicRank", "NativePrimeEndTailRank", "ThurstonEvenForgetting", "ThurstonLosslessFactor", "TelescopeObstacleSynchronization", "ThurstonStrideAlgebra", "ThurstonStrideFactor", "StationaryProperParentSelection", "StationaryDepthHSelection", "StationaryRelativeCutpoint", "StationaryDisconnectedRootOnly", "DecorationTwoSidedImpressions", "DecorationBoundaryAnchor", "DecorationInteriorReturns", "DecorationNeutralReturns", "DecorationNativePuzzleGate"]
 
 [[require]]
 name = "mathlib"
@@ -252,3 +252,1014 @@ name = "QuadraticEscape"
 
 [[lean_lib]]
 name = "QuadraticCriticalTransversality"
+
+[[lean_lib]]
+name = "ChebyshevFibers"
+
+[[lean_lib]]
+name = "QuadraticExtremalMultiplier"
+
+[[lean_lib]]
+name = "PlanarFillLimit"
+
+[[lean_lib]]
+name = "SaturatedTelescope"
+
+[[lean_lib]]
+name = "QuadraticCriticalWindow"
+
+[[lean_lib]]
+name = "StationaryMonotoneGeometry"
+
+[[lean_lib]]
+name = "LeastSaturatedCarrier"
+
+[[lean_lib]]
+name = "StationarySeparatorTransport"
+
+[[lean_lib]]
+name = "PrimeEndSectorFilters"
+
+[[lean_lib]]
+name = "PrimeEndSectorImpressions"
+
+[[lean_lib]]
+name = "StationaryGeometricFibers"
+
+[[lean_lib]]
+name = "QuadraticCylinderCensus"
+
+[[lean_lib]]
+name = "StationaryMultiInterface"
+
+[[lean_lib]]
+name = "QuadraticCriticalFiberCensus"
+
+[[lean_lib]]
+name = "StationaryFiberDynamics"
+
+[[lean_lib]]
+name = "CompactObstacleRemainder"
+
+[[lean_lib]]
+name = "DecorationCriticalCycle"
+
+[[lean_lib]]
+name = "QuadraticMultiplierArithmetic"
+
+[[lean_lib]]
+name = "ChebyshevQuotientRigidity"
+
+[[lean_lib]]
+name = "TerminalFiberExclusion"
+
+[[lean_lib]]
+name = "QuadraticCylinderRamification"
+
+[[lean_lib]]
+name = "StationaryLightModel"
+
+[[lean_lib]]
+name = "PrimeEndSectorRank"
+
+[[lean_lib]]
+name = "TelescopeRamification"
+
+[[lean_lib]]
+name = "TelescopeCollarRecognition"
+
+[[lean_lib]]
+name = "QuadraticComponentFiberDegree"
+
+[[lean_lib]]
+name = "StationaryCompactContact"
+
+[[lean_lib]]
+name = "PrimeEndImpressionDecomposition"
+
+[[lean_lib]]
+name = "StationaryPhysicalItinerary"
+
+[[lean_lib]]
+name = "QuadraticEnlargementDegree"
+
+[[lean_lib]]
+name = "QuadraticEscapeFullness"
+
+[[lean_lib]]
+name = "QuadraticUnivalentNeighborhood"
+
+[[lean_lib]]
+name = "TelescopeUnivalentCollars"
+
+[[lean_lib]]
+name = "TelescopeConformalInverse"
+
+[[lean_lib]]
+name = "TelescopeCompactReturn"
+
+[[lean_lib]]
+name = "QuadraticEscapeHolder"
+
+[[lean_lib]]
+name = "QuadraticEscapeSharpness"
+
+[[lean_lib]]
+name = "QuadraticEscapeRegularity"
+
+[[lean_lib]]
+name = "QuadraticEscapeEndpoint"
+
+[[lean_lib]]
+name = "QuadraticEscapeBranches"
+
+[[lean_lib]]
+name = "FiniteComponentTree"
+
+[[lean_lib]]
+name = "QuadraticEscapeComponents"
+
+[[lean_lib]]
+name = "ComponentDoubling"
+
+[[lean_lib]]
+name = "CompactBinaryCoding"
+
+[[lean_lib]]
+name = "QuadraticEscapeCoding"
+
+[[lean_lib]]
+name = "QuadraticLocalRamification"
+
+[[lean_lib]]
+name = "QuadraticRamificationCensus"
+
+[[lean_lib]]
+name = "QuadraticCriticalPortrait"
+
+[[lean_lib]]
+name = "QuadraticParameterUnivalence"
+
+[[lean_lib]]
+name = "QuadraticParameterDistortion"
+
+[[lean_lib]]
+name = "QuadraticParameterInverse"
+
+[[lean_lib]]
+name = "QuadraticParameterMotion"
+
+[[lean_lib]]
+name = "BinaryShiftPeriodic"
+
+[[lean_lib]]
+name = "ConnectedBinaryCoding"
+
+[[lean_lib]]
+name = "QuadraticComponentConjugacy"
+
+[[lean_lib]]
+name = "QuadraticComponentDynamics"
+
+[[lean_lib]]
+name = "BinaryShiftExactness"
+
+[[lean_lib]]
+name = "QuadraticPeriodicMotion"
+
+[[lean_lib]]
+name = "QuadraticCriticalCoordinates"
+
+[[lean_lib]]
+name = "QuadraticPeriodicStability"
+
+[[lean_lib]]
+name = "QuadraticCollisionFactorization"
+
+[[lean_lib]]
+name = "QuadraticInverseOpen"
+
+[[lean_lib]]
+name = "QuadraticCriticalTrapping"
+
+[[lean_lib]]
+name = "TelescopeParameterReturn"
+
+[[lean_lib]]
+name = "TelescopeDeckInvolution"
+
+[[lean_lib]]
+name = "QuadraticCantorGeometry"
+
+[[lean_lib]]
+name = "ExpandingBinaryCoding"
+
+[[lean_lib]]
+name = "QuadraticCantorSplitting"
+
+[[lean_lib]]
+name = "BinaryShiftCensus"
+
+[[lean_lib]]
+name = "QuadraticCantorExpansion"
+
+[[lean_lib]]
+name = "QuadraticCantorCoding"
+
+[[lean_lib]]
+name = "QuadraticCantorBoundary"
+
+[[lean_lib]]
+name = "QuadraticLocalNormalForm"
+
+[[lean_lib]]
+name = "LocalDegreeExhaustion"
+
+[[lean_lib]]
+name = "QuadraticPowerNormalForm"
+
+[[lean_lib]]
+name = "IteratedCarrierIsolation"
+
+[[lean_lib]]
+name = "QuadraticCarrierSaturation"
+
+[[lean_lib]]
+name = "QuadraticLocalFiberCensus"
+
+[[lean_lib]]
+name = "QuadraticCenterMultiplier"
+
+[[lean_lib]]
+name = "QuadraticMultiplierIteration"
+
+[[lean_lib]]
+name = "QuadraticMultiplierCoordinate"
+
+[[lean_lib]]
+name = "QuadraticMultiplierDisk"
+
+[[lean_lib]]
+name = "QuadraticCenterTrapping"
+
+[[lean_lib]]
+name = "QuadraticTrappingEscape"
+
+[[lean_lib]]
+name = "QuadraticCenterParameterLocus"
+
+[[lean_lib]]
+name = "TelescopeDeckRigidity"
+
+[[lean_lib]]
+name = "TelescopeUnbranchedCover"
+
+[[lean_lib]]
+name = "TelescopeMovingDeck"
+
+[[lean_lib]]
+name = "TelescopePathPairing"
+
+[[lean_lib]]
+name = "DepthThreeReal"
+
+[[lean_lib]]
+name = "DepthThreeCert"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "FiniteThreeReturnCertificates"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "FiniteFirstReturnCertificates"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "DepthThreeRemainder"
+
+[[lean_lib]]
+name = "DepthThreeClosure"
+
+[[lean_lib]]
+name = "DepthThreeGrid"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "DepthThreeWidth"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "DepthThreeWidthGrid"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "LimitingCrestParameter"
+
+[[lean_lib]]
+name = "LimitingCrestPerturbation"
+
+[[lean_lib]]
+name = "LimitingCrestGeometry"
+
+[[lean_lib]]
+name = "LimitingCrestCoefficient"
+
+[[lean_lib]]
+name = "LimitingCrestEndpoint"
+
+[[lean_lib]]
+name = "LimitingCrestPersistence"
+
+[[lean_lib]]
+name = "LimitingCrestArcGates"
+
+[[lean_lib]]
+name = "LimitingCrestModelGates"
+
+[[lean_lib]]
+name = "LimitingCrestLimit"
+
+[[lean_lib]]
+name = "LimitingCrestQuadraticReturn"
+
+[[lean_lib]]
+name = "LimitingCrestSharpCoefficient"
+
+[[lean_lib]]
+name = "NearTwoInverse"
+
+[[lean_lib]]
+name = "QuadraticCrestDividedDifference"
+
+[[lean_lib]]
+name = "NearTwoProduct"
+
+[[lean_lib]]
+name = "NearTwoShooting"
+
+[[lean_lib]]
+name = "CriticalReturnRelationStability"
+
+[[lean_lib]]
+name = "QuadraticCrestCrossing"
+
+[[lean_lib]]
+name = "NearTwoTip"
+
+[[lean_lib]]
+name = "ActualCrestLimit"
+
+[[lean_lib]]
+name = "ActualCrestTransport"
+
+[[lean_lib]]
+name = "ThreeReturnAnnulus"
+
+[[lean_lib]]
+name = "ThreeReturnEstimates"
+
+[[lean_lib]]
+name = "ThreeReturnDomain"
+
+[[lean_lib]]
+name = "ThreeReturnDegree"
+
+[[lean_lib]]
+name = "ThreeReturnCovering"
+
+[[lean_lib]]
+name = "ThreeReturnCollar"
+
+[[lean_lib]]
+name = "ThreeReturnPhysical"
+
+[[lean_lib]]
+name = "FiniteThreeReturnCollars"
+
+[[lean_lib]]
+name = "ThreeReturnContraction"
+
+[[lean_lib]]
+name = "ThreeReturnFullness"
+
+[[lean_lib]]
+name = "ThreeReturnParent"
+
+[[lean_lib]]
+name = "FiniteFirstReturnBounds"
+
+[[lean_lib]]
+name = "UniformThreeReturn"
+
+[[lean_lib]]
+name = "ThreeReturnParentTopology"
+
+[[lean_lib]]
+name = "ThreeReturnRealization"
+
+[[lean_lib]]
+name = "UniformThreeReturnRenormalization"
+
+[[lean_lib]]
+name = "CrestFirstExit"
+
+[[lean_lib]]
+name = "CrestIterateLimit"
+
+[[lean_lib]]
+name = "ActualCrestCrossingWindow"
+
+[[lean_lib]]
+name = "CrestIntegralLimit"
+
+[[lean_lib]]
+name = "ActualCrestEndpoint"
+
+[[lean_lib]]
+name = "ActualCrestIntegral"
+
+[[lean_lib]]
+name = "ActualCrestSupport"
+
+[[lean_lib]]
+name = "ActualCrestRadialOrder"
+
+[[lean_lib]]
+name = "ActualCrestUpperGate"
+
+[[lean_lib]]
+name = "ActualCrestTheorem"
+
+[[lean_lib]]
+name = "ActualCrestProperReturn"
+
+[[lean_lib]]
+name = "ThreeReturnInradius"
+
+[[lean_lib]]
+name = "CollarCapacityLower"
+
+[[lean_lib]]
+name = "CollarExtremalLength"
+
+[[lean_lib]]
+name = "CollarMetricEnergy"
+
+[[lean_lib]]
+name = "CollarStraightLength"
+
+[[lean_lib]]
+name = "CollarHorizontalFamily"
+
+[[lean_lib]]
+name = "ThreeReturnExtremalLength"
+
+[[lean_lib]]
+name = "CollarShellMetric"
+
+[[lean_lib]]
+name = "GlobalCrestEstimates"
+
+[[lean_lib]]
+name = "GlobalCrestCrossing"
+
+[[lean_lib]]
+name = "GlobalCrestOrder"
+
+[[lean_lib]]
+name = "GlobalCrestSourceGates"
+
+[[lean_lib]]
+name = "GlobalCrestEndpointValues"
+
+[[lean_lib]]
+name = "GlobalCrestClassification"
+
+[[lean_lib]]
+name = "GlobalCrestPhysical"
+
+[[lean_lib]]
+name = "GlobalCrestLimit"
+
+[[lean_lib]]
+name = "GlobalCrestCoefficient"
+
+[[lean_lib]]
+name = "GlobalCrestFinalCut"
+
+[[lean_lib]]
+name = "SlitWaveModulus"
+
+[[lean_lib]]
+name = "SlitWaveEscape"
+
+[[lean_lib]]
+name = "MarkedSlitTransport"
+
+[[lean_lib]]
+name = "MarkedSlitCompression"
+
+[[lean_lib]]
+name = "ActualParentMarks"
+
+[[lean_lib]]
+name = "MarkedSlitDiskHomotopy"
+
+[[lean_lib]]
+name = "SlitWaveFinite"
+
+[[lean_lib]]
+name = "SlitWaveLimit"
+
+[[lean_lib]]
+name = "SlitWaveScaling"
+
+[[lean_lib]]
+name = "ActualParentSupremum"
+
+[[lean_lib]]
+name = "ActualParentRate"
+
+[[lean_lib]]
+name = "TwoLevelOuterChart"
+
+[[lean_lib]]
+name = "TwoLevelReference"
+
+[[lean_lib]]
+name = "TwoLevelPerturbation"
+
+[[lean_lib]]
+name = "TwoLevelConjugacy"
+
+[[lean_lib]]
+name = "TwoLevelGateDomain"
+
+[[lean_lib]]
+name = "TwoLevelSelection"
+
+[[lean_lib]]
+name = "TwoLevelCollisions"
+
+[[lean_lib]]
+name = "TwoLevelOuterDomain"
+
+[[lean_lib]]
+name = "TwoLevelPhysicalGate"
+
+[[lean_lib]]
+name = "TwoLevelPhysicalGates"
+
+[[lean_lib]]
+name = "CircularCrestEnergy"
+
+[[lean_lib]]
+name = "CrestConformalModulus"
+
+[[lean_lib]]
+name = "ActualCrestPaths"
+
+[[lean_lib]]
+name = "ActualCrestConformalChart"
+
+[[lean_lib]]
+name = "CircularCrestModulus"
+
+[[lean_lib]]
+name = "CircularParentEnergy"
+
+[[lean_lib]]
+name = "ActualCrestWidth"
+
+[[lean_lib]]
+name = "CircularParentModulus"
+
+[[lean_lib]]
+name = "ActualCrestParentPaths"
+
+[[lean_lib]]
+name = "ActualCrestProperFamilies"
+
+[[lean_lib]]
+name = "ActualCrestComponents"
+
+[[lean_lib]]
+name = "ActualCrestTransportLimit"
+
+[[lean_lib]]
+name = "ThreeLevelReference"
+
+[[lean_lib]]
+name = "ThreeLevelPerturbation"
+
+[[lean_lib]]
+name = "ThreeLevelDomains"
+
+[[lean_lib]]
+name = "ThreeLevelFirstReturn"
+
+[[lean_lib]]
+name = "ThreeLevelMiddle"
+
+[[lean_lib]]
+name = "ThreeLevelPhysical"
+
+[[lean_lib]]
+name = "ThreeLevelSelection"
+
+[[lean_lib]]
+name = "ThreeLevelTerminal"
+
+[[lean_lib]]
+name = "DepthGateChart"
+
+[[lean_lib]]
+name = "DepthGateBase"
+
+[[lean_lib]]
+name = "DepthGateRealization"
+
+[[lean_lib]]
+name = "DepthGatePrefix"
+
+[[lean_lib]]
+name = "DepthGateAncestors"
+
+[[lean_lib]]
+name = "DepthGateTower"
+
+[[lean_lib]]
+name = "UniformCrestSupport"
+
+[[lean_lib]]
+name = "UniformCrestTransport"
+
+[[lean_lib]]
+name = "ActualCrestRemainderOrder"
+
+[[lean_lib]]
+name = "ActualCrestRemainderScale"
+
+[[lean_lib]]
+name = "ActualCrestSignedDrift"
+
+[[lean_lib]]
+name = "ActualCrestRelationSlope"
+
+[[lean_lib]]
+name = "GlobalPositiveWindow"
+
+[[lean_lib]]
+name = "GlobalRestrictiveWindow"
+
+[[lean_lib]]
+name = "GlobalInverseWindow"
+
+[[lean_lib]]
+name = "GlobalWindowLocalization"
+
+[[lean_lib]]
+name = "GlobalWindowChart"
+
+[[lean_lib]]
+name = "GlobalWindowThickness"
+
+[[lean_lib]]
+name = "GlobalRestrictiveExistence"
+
+[[lean_lib]]
+name = "GlobalActualWindow"
+
+[[lean_lib]]
+name = "GlobalWindowPhases"
+
+[[lean_lib]]
+name = "GlobalShootingParameter"
+
+[[lean_lib]]
+name = "GlobalWindowBoundaryProduct"
+
+[[lean_lib]]
+name = "GlobalRestrictiveConverse"
+
+[[lean_lib]]
+name = "GlobalWindowBoundary"
+
+[[lean_lib]]
+name = "GlobalWindowSignedChart"
+
+[[lean_lib]]
+name = "GlobalSignedModelFactor"
+
+[[lean_lib]]
+name = "GlobalWindowInverseShape"
+
+[[lean_lib]]
+name = "GlobalSignedRelationStability"
+
+[[lean_lib]]
+name = "GlobalWindowParameterSecant"
+
+[[lean_lib]]
+name = "GlobalWindowSecant"
+
+[[lean_lib]]
+name = "GlobalActualSignedUniqueness"
+
+[[lean_lib]]
+name = "GlobalWindowRootFactor"
+
+[[lean_lib]]
+name = "GlobalPrimitiveIntervalRecognition"
+
+[[lean_lib]]
+name = "GlobalWindowRootLocalization"
+
+[[lean_lib]]
+name = "GlobalPrimitiveTipUniqueness"
+
+[[lean_lib]]
+name = "QuadraticMixedSusceptibility"
+
+[[lean_lib]]
+name = "QuadraticMonotoneFiberTopology"
+
+[[lean_lib]]
+name = "QuadraticMixedSusceptibilityMLC"
+
+[[lean_lib]]
+name = "ActualThreeReturnExpansion"
+
+[[lean_lib]]
+name = "AngularCylinderExpansion"
+
+[[lean_lib]]
+name = "ActualThreeReturnNormalization"
+
+[[lean_lib]]
+name = "ActualThreeReturnCylinders"
+
+[[lean_lib]]
+name = "CylinderCriticalHit"
+
+[[lean_lib]]
+name = "PhysicalCylinderEscape"
+
+[[lean_lib]]
+name = "PhysicalCentralCarrier"
+
+[[lean_lib]]
+name = "ActualCrestQuartic"
+
+[[lean_lib]]
+name = "ActualCrestQuarticScale"
+
+[[lean_lib]]
+name = "CrestEndpointQuantitative"
+
+[[lean_lib]]
+name = "CrestResponseLinearization"
+
+[[lean_lib]]
+name = "CrestModelCoordinateBounds"
+
+[[lean_lib]]
+name = "ActualCrestQuarticRelation"
+
+[[lean_lib]]
+name = "CrestResponseConstants"
+
+[[lean_lib]]
+name = "CrestResponseArithmetic"
+
+[[lean_lib]]
+name = "ActualCrestEndpointResponse"
+
+[[lean_lib]]
+name = "ActualCrestEndpointDrift"
+
+[[lean_lib]]
+name = "ActualCrestQuarticCrossing"
+
+[[lean_lib]]
+name = "ActualCrestAngularDrift"
+
+[[lean_lib]]
+name = "ActualCrestWidthDrift"
+
+[[lean_lib]]
+name = "QuadraticTwinReal"
+
+[[lean_lib]]
+name = "QuadraticTwinSemiconjugacy"
+
+[[lean_lib]]
+name = "QuadraticTwinMLC"
+
+[[lean_lib]]
+name = "QuadraticTwinDiscontinuous"
+
+[[lean_lib]]
+name = "ParentWaveLeftCrossing"
+
+[[lean_lib]]
+name = "ParentWaveReflection"
+
+[[lean_lib]]
+name = "ParentWaveElliptic"
+
+[[lean_lib]]
+name = "ParentWaveHalfPlane"
+
+[[lean_lib]]
+name = "ParentWaveReflectionModulus"
+
+[[lean_lib]]
+name = "ParentWaveEllipticBoundary"
+
+[[lean_lib]]
+name = "ParentWaveEllipticInfinity"
+
+[[lean_lib]]
+name = "ParentWaveEllipticChart"
+
+[[lean_lib]]
+name = "ParentWaveRectangle"
+
+[[lean_lib]]
+name = "ParentWaveEllipticSides"
+
+[[lean_lib]]
+name = "ParentWaveBoundaryInverse"
+
+[[lean_lib]]
+name = "ParentWaveTraceLength"
+
+[[lean_lib]]
+name = "ParentWaveRectangleModulus"
+
+[[lean_lib]]
+name = "ParentWaveRectangleFoliation"
+
+[[lean_lib]]
+name = "ParentWaveLocalLength"
+
+[[lean_lib]]
+name = "ParentWaveEllipticImage"
+
+[[lean_lib]]
+name = "ParentWaveUpperBoundary"
+
+[[lean_lib]]
+name = "ParentWaveTraceEndpoints"
+
+[[lean_lib]]
+name = "ParentWaveConformal"
+
+[[lean_lib]]
+name = "ParentWaveEllipticIntegrals"
+
+[[lean_lib]]
+name = "ParentWaveEllipticK"
+
+[[lean_lib]]
+name = "ParentWaveUpperLength"
+
+[[lean_lib]]
+name = "ParentWaveUpperModulus"
+
+[[lean_lib]]
+name = "ParentWaveEllipticClosed"
+
+[[lean_lib]]
+name = "ParentWaveEllipticExistence"
+
+[[lean_lib]]
+name = "ParentWavePhysicalChart"
+
+[[lean_lib]]
+name = "ParentWavePhysicalBoundary"
+
+[[lean_lib]]
+name = "ParentWaveRectangleTransport"
+
+[[lean_lib]]
+name = "ParentWavePhysicalInverse"
+
+[[lean_lib]]
+name = "ParentWaveCanonicalFoliation"
+
+[[lean_lib]]
+name = "ParentWaveExact"
+
+[[lean_lib]]
+name = "ActualParentSelection"
+
+[[lean_lib]]
+name = "ActualParentExact"
+
+[[lean_lib]]
+name = "ParentWaveBoundedFoliation"
+
+[[lean_lib]]
+name = "ParentWaveEllipticTail"
+
+[[lean_lib]]
+name = "ParentWaveExhaustionRate"
+
+[[lean_lib]]
+name = "ActualParentExponential"
+
+[[lean_lib]]
+name = "ParentWaveProperArc"
+
+[[lean_lib]]
+name = "ParentWaveHomotopyBanks"
+
+[[lean_lib]]
+name = "ParentWaveIdealBanks"
+
+[[lean_lib]]
+name = "ParentWaveIdealProperArc"
+
+[[lean_lib]]
+name = "ParentWaveIdealHomotopy"
+
+[[lean_lib]]
+name = "ParentWaveIdealHomotopyIn"
+
+[[lean_lib]]
+name = "ParentWaveThinReference"
+
+[[lean_lib]]
+name = "ParentWaveThinCollar"
+
+[[lean_lib]]
+name = "ParentWaveCutRay"
+
+[[lean_lib]]
+name = "ParentWaveNativeClass"
+
+[[lean_lib]]
+name = "ParentWaveNativeWave"
+
+[[lean_lib]]
+name = "ParentWaveNativeClassIn"
+
+[[lean_lib]]
+name = "ParentWaveNativeWaveIn"
+
+[[lean_lib]]
+name = "ParentWaveSlitCompletion"
+
+[[lean_lib]]
+name = "ActualParentNative"
+
+[[lean_lib]]
+name = "NativePrimeEndPeriodicRank"
+
+[[lean_lib]]
+name = "NativePrimeEndTailRank"
+
+[[lean_lib]]
+name = "ThurstonEvenForgetting"
+
+[[lean_lib]]
+name = "ThurstonLosslessFactor"
+
+[[lean_lib]]
+name = "TelescopeObstacleSynchronization"
+
+[[lean_lib]]
+name = "ThurstonStrideAlgebra"
+
+[[lean_lib]]
+name = "ThurstonStrideFactor"
+
+[[lean_lib]]
+name = "StationaryProperParentSelection"
+
+[[lean_lib]]
+name = "StationaryDepthHSelection"
+
+[[lean_lib]]
+name = "StationaryRelativeCutpoint"
+
+[[lean_lib]]
+name = "StationaryDisconnectedRootOnly"
+
+[[lean_lib]]
+name = "DecorationTwoSidedImpressions"
+
+[[lean_lib]]
+name = "DecorationBoundaryAnchor"
+
+[[lean_lib]]
+name = "DecorationInteriorReturns"
+
+[[lean_lib]]
+name = "DecorationNeutralReturns"
+
+[[lean_lib]]
+name = "DecorationNativePuzzleGate"

@@ -1,7 +1,7 @@
 ---
 ledger: KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR
 result: partial
-ai: Claude Code (Anthropic), model Claude Fable 5.2 (claude-fable-5-2); proof search, checker code and exposition
+ai: Claude Code (Anthropic), model Claude Fable 5.2 (claude-fable-5-2); proof search, checker code and exposition; OpenAI ChatGPT GPT-6.2, mathematical review and certificate-scope correction
 human_review: none
 ---
 
@@ -246,11 +246,16 @@ Neither is proved here.
 
 Standard library only, integer arithmetic, about 20 seconds. It enumerates **all** 112,997
 systems with degree 1 and `M <= 7`, degree 2 and `M <= 6`, degree 3 and `M <= 4`, simulates `Phi`
-directly on every proper state, and asserts on each system: Lemma 1 and inclusion-monotonicity;
-Theorem 1, including equality of the set of periodic proper states with the predicted set;
-Theorem 2 and the sharpness of `h` in Corollary 3(a); the bound of Corollary 3(b) for every limb
-length `r` and every orbit stretch; Corollary 5 by a longest-path computation in the chain graph
-(`M <= 4`). It also checks Lemma 4 for every set `R` with `M <= 10`, the three named examples
+directly on every proper state. It checks length nondecrease (Lemma 1) and Theorem 1,
+including equality of the set of periodic proper states with the predicted set, on every system;
+inclusion-monotonicity is checked on all state pairs for `M <= 5`. On systems without a rigid
+cycle it checks the constant-length normal form and nonrepetition (Theorem 2), sharpness of
+`h` in Corollary 3(a), and Corollary 3(b) on maximal plateaus for every limb length `r`.
+Limb starts are normalized to zero; cyclic relabeling is covered by the enumeration of all
+systems. On the no-cycle systems with `M <= 4`, Corollary 5 is checked by a longest-path
+computation in the chain graph. The script asserts the per-size census against the
+stars-and-bars formula and the total against 112,997. It also checks Lemma 4 for every set
+`R` with `M <= 10`, the three named examples
 (audit negative control, the matrix example of Proposition 6, an end-point insertion), and the
 arithmetic identities of step 7 for `1 <= b <= 1000`. The script compares the theorems with data
 it computes independently of them; it certifies those finite instances, and the statements for
@@ -304,4 +309,6 @@ formulation, the chain argument and the three-atom negative control are from the
 `research/mlc_unified/direct_decoration_wave_proof_use_ledger.md`. This contribution adds the
 explicit model with marked-point insertions, the rigid-atom equivalence, the constant-length
 normal form, Lemma 4 and its `k`-independent counts, and Proposition 6 with its example. The
-arguments are elementary; no novelty beyond this archive is claimed.
+arguments are elementary; no novelty beyond this archive is claimed. GPT-6.2 reviewed the
+model proof, narrowed the description of the computational coverage to match the code, and
+strengthened the census and endpoint-insertion regressions. No independent human review is claimed.

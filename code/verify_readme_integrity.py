@@ -27,7 +27,7 @@ EXPECTED_SVGS = (
     "two-scale-return.svg",
     "complex-return-disks.svg",
 )
-EXPECTED_COUNTS = {"imported": 34, "proved": 316, "open": 115}
+EXPECTED_COUNTS = {"imported": 45, "proved": 323, "open": 116}
 EXPECTED_SOURCE_LOCK = "2026-07-27"
 
 LINK = re.compile(r"!?\[[^\]]+\]\((\./[^)#]+)(?:#[^)]+)?\)")
@@ -45,14 +45,15 @@ def heading_slug(title: str) -> str:
 def check() -> None:
     text = README.read_text(encoding="utf-8")
     assert "# A Marked-Width Reduction of Mandelbrot Local Connectivity" in text
-    assert "MLC remains open" in text
+    # The status callout under the title is the one place the README states this.
+    assert "conjecture (MLC) remains open" in text
     assert "Paper 2's hypothesis H3" in text or "Paper 2's H3" in text
     assert EXPECTED_SOURCE_LOCK in text
 
     obligations = json.loads((ROOT / "ledger.json").read_text(encoding="utf-8"))
     rows = obligations["obligations"]
     counts = dict(Counter(row["status"] for row in rows))
-    assert len(rows) == 465, "The source-locked ledger changed; review the README"
+    assert len(rows) == 484, "The source-locked ledger changed; review the README"
     assert counts == EXPECTED_COUNTS, (
         "The source-locked ledger counts must be updated with provenance", counts
     )
