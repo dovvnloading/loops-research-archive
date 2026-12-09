@@ -43,9 +43,9 @@ theorem inverse_filled_iff (c w z : ℂ) (n : ℕ)
   · intro h
     rw [h,mul_zero]
 
+set_option maxHeartbeats 1000000 in
 /-- A pointwise limit of longer and longer actual inverse branches
 has zero escape rate. No holomorphy or boundary assumption is needed. -/
-set_option maxHeartbeats 1000000 in
 theorem inverse_limit_mem_filled (c z w : ℂ) (N : ℕ → ℕ)
     (v : ℕ → ℂ) (hN : Tendsto N atTop atTop)
     (hv : Tendsto v atTop (𝓝 w))

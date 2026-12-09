@@ -313,7 +313,7 @@ theorem parabolic_inverse_reciprocal_bound (x : ℕ → ℝ)
   | succ n ih =>
     have h := parabolic_reciprocal_step (x n) (x (n+1)) (hp _) (hrec n)
     have h1 : 0 < 1+x (n+1) := by linarith [hp (n+1)]
-    have h2 : 1/(1+x (n+1)) ≤ 1 := (div_le_iff₀ h1).2 (by linarith)
+    have h2 : 1/(1+x (n+1)) ≤ 1 := (div_le_iff₀ h1).2 (by linarith [hp (n+1)])
     rw [Nat.cast_succ]
     linarith
 

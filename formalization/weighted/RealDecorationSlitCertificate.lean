@@ -128,17 +128,17 @@ theorem third_order (c x y : ℝ) (hc : -17866/10000 ≤ c ∧ c ≤ -17865/1000
     (hx : |x| ≤ 1/5) (hy : |y| ≤ 1/5) (hxy : x^2 ≤ y^2) :
     iter c 3 y ≤ iter c 3 x := by
   have bx := phase_bands c x hc hx
-  have by' := phase_bands c y hc hy
+  have bybounds := phase_bands c y hc hy
   have h1 : iter c 1 x ≤ iter c 1 y := by
     change x^2+c ≤ y^2+c
     linarith
   have hsq1 : (iter c 1 y)^2 ≤ (iter c 1 x)^2 :=
     (square_neg_interval (iter c 1 y) (iter c 1 x) (iter c 1 y)
-      (by linarith [by'.1.2]) h1 le_rfl).2
+      (by linarith [bybounds.1.2]) h1 le_rfl).2
   have h2 : iter c 2 y ≤ iter c 2 x := by
     change (iter c 1 y)^2+c ≤ (iter c 1 x)^2+c
     linarith
-  have hsq2 := pow_le_pow_left₀ (show 0 ≤ iter c 2 y by linarith [by'.2.1]) h2 2
+  have hsq2 := pow_le_pow_left₀ (show 0 ≤ iter c 2 y by linarith [bybounds.2.1]) h2 2
   change (iter c 2 y)^2+c ≤ (iter c 2 x)^2+c
   linarith
 
@@ -157,7 +157,7 @@ theorem third_return_trap (c : ℝ) (hc : -17866/10000 ≤ c ∧ c ≤ -17865/10
   have hlo := third_order c x (iter c 3 0) hc hxabs huabs (square_abs_bound _ _ hxu)
   have hup := third_order c 0 x hc (by norm_num) hxabs (by simpa using sq_nonneg x)
   have he : iter c 6 0 = iter c 3 (iter c 3 0) := iter_add c 3 3 0
-  exact ⟨he.trans_le hlo,hup⟩
+  exact ⟨by rw [he]; exact hlo,hup⟩
 
 /-- All actual real critical iterates, not only the checked prefix,
 remain in the three disjoint bounded bands. -/
@@ -218,7 +218,7 @@ theorem abs_step_mul (x y B D : ℝ) (hx : |x| ≤ B) (hy : |y| ≤ D) :
     |2*x*y| ≤ 2*B*D := by
   have hm := mul_le_mul hx hy (abs_nonneg y) ((abs_nonneg x).trans hx)
   rw [abs_mul,abs_mul,abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
-  linarith
+  nlinarith only [hm]
 
 /-- Three negative real iterates after an initial negative point
 cannot coexist with the stated horizontal and vertical bounds.
