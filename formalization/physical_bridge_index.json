@@ -6393,6 +6393,25 @@
         "inverse_preserves_carrier_avoidance",
         "real_inverse_factor_lower",
         "exact_marked_constants"
+      ],
+      "formalization/weighted/InnerDecorationSlitSheets.lean": [
+        "positive_root_enclosure",
+        "six_root_slit_bounds",
+        "inner_derivative_slab_one",
+        "inner_derivative_slab_two",
+        "inner_derivative_slab_three",
+        "inner_derivative_slab_four",
+        "inner_real_derivative_denominator",
+        "inner_real_inverse_rate",
+        "three_root_inverse",
+        "six_root_inverse",
+        "complex_orbit_deviation_step",
+        "inner_complex_phase_disks",
+        "inner_phase_real_signs",
+        "selected_inverse_avoids_inner_carrier",
+        "inner_carrier_forward",
+        "full_nine_phase_avoidance",
+        "inner_dimension_comparison"
       ]
     },
     "obligations": [
