@@ -6175,5 +6175,23 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "decoration-two-sided-impressions-20261209": {
+    "guide": "contributions/decoration_two_sided_impressions_20261209/NOTE.md#decoration-two-sided-impressions-20261209",
+    "theorems": {
+      "formalization/weighted/DecorationTwoSidedImpressions.lean": [
+        "sideWedge_mono",
+        "sideWedges_union",
+        "dilation_image_sideWedge",
+        "full_impression_eq_two_sides",
+        "side_impression_eq_iInter",
+        "side_impression_covariance",
+        "quadratic_full_impression_of_two_seed_sides",
+        "quadratic_full_impression_pullback"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }
