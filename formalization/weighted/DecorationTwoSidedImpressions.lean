@@ -153,7 +153,7 @@ theorem side_impression_covariance {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     refine ⟨⟨min (ε / s) R, lt_min (div_pos he hs) hR, min_le_right _ _⟩, ?_⟩
     change s * min (ε / s) R ≤ ε
     have h := mul_le_mul_of_nonneg_left (min_le_left (ε / s) R) hs.le
-    have heq : s * (ε / s) = ε := by field_simp [ne_of_gt hs]
+    have heq : s * (ε / s) = ε := by field_simp [ne_of_gt hs] <;> ring
     rw [heq] at h
     exact h
   have himage (i : I) :
@@ -521,7 +521,7 @@ theorem quadratic_real_angle_iterate (c : ℂ) (ψ : ℝ × ℝ → ℂ)
   | zero => simp [QuadraticEscape.orbit]
   | succ n ih =>
     change (QuadraticEscape.orbit c n (ψ (t,h)))^2+c = _
-    rw [ih, hstep _ _ (mul_pos (by positivity) hh)]
+    rw [ih, hstep (((2 : ℝ)^n)*t) (((2 : ℝ)^n)*h) (mul_pos (by positivity) hh)]
     have ht : 2 * (((2 : ℝ)^n)*t) = ((2 : ℝ)^(n+1))*t := by
       rw [pow_succ]
       ring
@@ -566,6 +566,118 @@ theorem quadratic_preperiodic_angle_impression
     (centeredChart ψ θ) (centeredChart ψ η) R hR hcont hc _ htarget
   intro p hp
   exact quadratic_centered_angle_law c ψ hstep hper n θ η k ha p hp.2.1
+
+
+
+/-- The two opposite signs at the fixed-point portrait may have
+different seed rays and clocks. The integer congruences are the exact
+reachability certificates; no abstract finite vertex is substituted
+for the actual exterior angle. -/
+theorem quadratic_portrait_two_seed_sides
+    (c α : ℂ) (ψ : ℝ × ℝ → ℂ) (seed : Bool → ℝ) (θ : ℝ)
+    (R : Bool → ℝ) (hR : ∀ b, 0 < R b)
+    (hfix : α^2+c = α)
+    (hstep : ∀ t h : ℝ, 0 < h → (ψ (t,h))^2+c = ψ (2*t,2*h))
+    (hper : ∀ (t h : ℝ) (k : ℤ), 0 < h → ψ (t+(k:ℝ),h) = ψ (t,h))
+    (hc : ∀ b, IsCompact (closure (centeredChart ψ (seed b) '' sideWedge b (R b))))
+    (hseed : ∀ b, sideImpression (centeredChart ψ (seed b)) b = {α})
+    (hreach : ∀ b, ∃ n : ℕ, ∃ k : ℤ, ((2:ℝ)^n)*seed b = θ+(k:ℝ)) :
+    fullImpression (centeredChart ψ θ) (0 : ℝ) = {α} := by
+  classical
+  choose n k hk using hreach
+  have hf : ∀ m : ℕ, QuadraticEscape.orbit c m α = α := by
+    intro m
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+      change (QuadraticEscape.orbit c m α)^2+c = α
+      rw [ih, hfix]
+  refine quadratic_full_impression_of_two_seed_sides c α
+    (centeredChart ψ θ) (fun b => centeredChart ψ (seed b))
+    n R (fun _ => α) hR hc ?_ hseed (fun b => hf (n b))
+  intro b p hp
+  exact quadratic_centered_angle_law c ψ hstep hper (n b) (seed b) θ (k b)
+    (hk b) p hp.2.1
+
+/-- A singleton full impression is not just a uniqueness-of-cluster
+statement: compactness forces the entire positive-height image of a
+small wedge into every open neighborhood of its impression point. -/
+theorem full_impression_eventually_inside {Y : Type*} [MetricSpace Y]
+    (ψ : ℝ × ℝ → Y) (R : ℝ) (hR : 0 < R)
+    (hc : IsCompact (closure (ψ '' wedge (0 : ℝ) R)))
+    (z : Y) (hsing : fullImpression ψ (0 : ℝ) = {z})
+    (V : Set Y) (hV : IsOpen V) (hzV : z ∈ V) :
+    ∃ r > 0, ψ '' wedge (0 : ℝ) r ⊆ V := by
+  have hm {a b : ℝ} (h : a ≤ b) :
+      wedge (0 : ℝ) a ⊆ wedge (0 : ℝ) b := by
+    intro p hp
+    exact ⟨Metric.mem_ball.mpr ((Metric.mem_ball.mp hp.1).trans_le h),
+      hp.2.1, hp.2.2.trans_le h⟩
+  let I := {r : ℝ // 0 < r ∧ r ≤ R}
+  letI : Nonempty I := ⟨⟨R, hR, le_rfl⟩⟩
+  let J := closure (ψ '' wedge (0 : ℝ) R)
+  let K : I → Set Y := fun i => closure (ψ '' wedge (0 : ℝ) i.val)
+  have hsub (i : I) : K i ⊆ J :=
+    closure_mono (image_mono (hm i.property.2))
+  have hd : Directed (· ⊇ ·) K := by
+    intro i j
+    let k : I := ⟨min i.val j.val, lt_min i.property.1 j.property.1,
+      (min_le_left _ _).trans i.property.2⟩
+    exact ⟨k, closure_mono (image_mono (hm (min_le_left _ _))),
+      closure_mono (image_mono (hm (min_le_right _ _)))⟩
+  have hlim : (⋂ i, K i) = {z} := by
+    rw [← hsing]
+    ext u
+    constructor
+    · intro hu r hr
+      let i : I := ⟨min r R, lt_min hr hR, min_le_right _ _⟩
+      exact closure_mono (image_mono (hm (min_le_left r R))) (mem_iInter.mp hu i)
+    · intro hu
+      exact mem_iInter.mpr (fun i => hu i.val i.property.1)
+  have hb : IsCompact (J ∩ Vᶜ) := hc.inter_right hV.isClosed_compl
+  have hempty : (J ∩ Vᶜ) ∩ (⋂ i, K i) = ∅ := by
+    rw [hlim]
+    apply Set.eq_empty_iff_forall_notMem.mpr
+    intro u hu
+    have he : u = z := mem_singleton_iff.mp hu.2
+    exact hu.1.2 (he.symm ▸ hzV)
+  obtain ⟨i, hi⟩ := hb.elim_directed_family_closed K
+    (fun _ => isClosed_closure) hempty hd
+  refine ⟨i.val, i.property.1, ?_⟩
+  intro x hx
+  by_contra hnot
+  have hxK : x ∈ K i := subset_closure hx
+  have hbad : x ∈ (J ∩ Vᶜ) ∩ K i := ⟨⟨hsub i hxK, hnot⟩, hxK⟩
+  rw [hi] at hbad
+  exact hbad
+
+/-- The stronger preperiodic theorem produces the radial landing
+limit, rather than requiring it as a separate hypothesis. -/
+theorem quadratic_preperiodic_angle_lands
+    (c w : ℂ) (ψ : ℝ × ℝ → ℂ) (θ η R : ℝ) (n : ℕ) (k : ℤ)
+    (hR : 0 < R)
+    (hstep : ∀ t h : ℝ, 0 < h → (ψ (t,h))^2+c = ψ (2*t,2*h))
+    (hper : ∀ (t h : ℝ) (j : ℤ), 0 < h → ψ (t+(j:ℝ),h) = ψ (t,h))
+    (ha : ((2:ℝ)^n)*θ = η+(k:ℝ))
+    (hcont : ContinuousOn (centeredChart ψ θ) {p | 0 < p.2})
+    (hc : IsCompact (closure (centeredChart ψ θ '' wedge (0 : ℝ) R)))
+    (htarget : fullImpression (centeredChart ψ η) (0 : ℝ) = {w}) :
+    ∃ z, QuadraticEscape.orbit c n z = w ∧
+      fullImpression (centeredChart ψ θ) (0 : ℝ) = {z} ∧
+      ∀ ε > 0, ∃ δ > 0, ∀ h : ℝ, 0 < h → h < δ → dist (ψ (θ,h)) z < ε := by
+  obtain ⟨z, hz, hsing⟩ := quadratic_preperiodic_angle_impression c w ψ θ η R n k
+    hR hstep hper ha hcont hc htarget
+  refine ⟨z, hz, hsing, ?_⟩
+  intro ε he
+  obtain ⟨δ, hδ, hsub⟩ := full_impression_eventually_inside (centeredChart ψ θ)
+    R hR hc z hsing (ball z ε) isOpen_ball (by simpa [Metric.mem_ball] using he)
+  refine ⟨δ, hδ, ?_⟩
+  intro h hh hlt
+  have hp : ((0 : ℝ),h) ∈ wedge (0 : ℝ) δ :=
+    ⟨by simpa [Metric.mem_ball] using hδ, hh, hlt⟩
+  have hm : centeredChart ψ θ (0,h) ∈ ball z ε :=
+    hsub ⟨(0,h), hp, rfl⟩
+  simpa [centeredChart, Metric.mem_ball] using hm
 
 
 end DecorationTwoSidedImpressions

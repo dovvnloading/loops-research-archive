@@ -6203,7 +6203,10 @@
         "singleton_side_from_nested_sectors",
         "quadratic_real_angle_iterate",
         "quadratic_centered_angle_law",
-        "quadratic_preperiodic_angle_impression"
+        "quadratic_preperiodic_angle_impression",
+        "quadratic_portrait_two_seed_sides",
+        "full_impression_eventually_inside",
+        "quadratic_preperiodic_angle_lands"
       ]
     },
     "obligations": [
