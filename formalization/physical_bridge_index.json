@@ -6222,6 +6222,18 @@
         "quadratic_connected_zero_diameter",
         "chebyshev_interval_forward",
         "chebyshev_sharp_normalization"
+      ],
+      "formalization/weighted/PrimeEndReflectionSeeds.lean": [
+        "reflect_side_mem",
+        "reflected_side_image",
+        "conjugate_side_impression",
+        "self_reflecting_full_of_one_seed",
+        "some_retained_side_of_interval",
+        "persistent_side_of_nondegenerate_sectors",
+        "self_reflection_rational_certificate",
+        "thirds_dyadic_reflection",
+        "endpoint_full_of_self_reflecting_sectors",
+        "endpoint_full_of_dyadic_thirds"
       ]
     },
     "obligations": [

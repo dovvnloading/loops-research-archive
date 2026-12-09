@@ -278,6 +278,7 @@ formalization/weighted/Period27RealUniqueness.lean	CENTER
 formalization/weighted/PhysicalCentralCarrier.lean	CONTOUR-ESCAPE
 formalization/weighted/PhysicalCylinderEscape.lean	CONTOUR-ESCAPE
 formalization/weighted/PrimeEndImpressionDecomposition.lean	METADATA
+formalization/weighted/PrimeEndReflectionSeeds.lean	METADATA
 formalization/weighted/PrimeEndSectorFilters.lean	METADATA
 formalization/weighted/PrimeEndSectorImpressions.lean	METADATA
 formalization/weighted/PrimeEndSectorRank.lean	METADATA
