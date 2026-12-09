@@ -6266,6 +6266,13 @@
         "parabolic_quadratic_normal_form",
         "parabolic_reciprocal_step",
         "parabolic_inverse_reciprocal_bound"
+      ],
+      "formalization/weighted/DecorationHullCollar.lean": [
+        "hull_buffer_stable",
+        "hull_point_robust",
+        "hull_buffer_eventually_iff",
+        "uniform_hull_buffer_of_finite_atlas",
+        "distance_alone_not_uniform_hull_buffer"
       ]
     },
     "obligations": [

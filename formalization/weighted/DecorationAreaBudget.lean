@@ -66,12 +66,12 @@ theorem diameter_area_from_gap_disk (P D d m M τ : ℝ)
       simpa [mul_comm] using harea)
 
 /-- Sum all depth-n descendants, retaining the binary word genealogy. -/
-def treeMass (A : List Bool → ℝ) : ℕ → List Bool → ℝ
+noncomputable def treeMass (A : List Bool → ℝ) : ℕ → List Bool → ℝ
   | 0,w => A w
   | n+1,w => treeMass A n (w ++ [false]) + treeMass A n (w ++ [true])
 
 /-- Ordered product of the survival coefficients, starting at depth j. -/
-def survivalProduct (b : ℕ → ℝ) : ℕ → ℕ → ℝ
+noncomputable def survivalProduct (b : ℕ → ℝ) : ℕ → ℕ → ℝ
   | 0,_ => 1
   | n+1,j => b j * survivalProduct b n (j+1)
 
