@@ -6383,6 +6383,16 @@
         "negative_itinerary_barrier",
         "actual_negative_itinerary_barrier",
         "exact_slit_constants"
+      ],
+      "formalization/weighted/RealDecorationMarkedCollar.lean": [
+        "wide_negative_itinerary_barrier",
+        "actual_wide_negative_itinerary_barrier",
+        "complex_phase_disks",
+        "selected_inverse_avoids_three_phase_carrier",
+        "three_phase_carrier_forward",
+        "inverse_preserves_carrier_avoidance",
+        "real_inverse_factor_lower",
+        "exact_marked_constants"
       ]
     },
     "obligations": [
