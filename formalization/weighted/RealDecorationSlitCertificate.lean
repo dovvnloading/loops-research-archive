@@ -36,7 +36,7 @@ theorem iter_complex_cast (c x : ℝ) (n : ℕ) :
     change (QuadraticEscape.orbit (c:ℂ) n (x:ℂ))^2+(c:ℂ) =
       ((iter c n x)^2+c:ℝ)
     rw [ih]
-    push_cast
+    push_cast <;> rfl
 
 theorem square_pos_interval (x l u : ℝ) (hl0 : 0 ≤ l)
     (hl : l ≤ x) (hu : x ≤ u) : l^2 ≤ x^2 ∧ x^2 ≤ u^2 :=
@@ -187,7 +187,10 @@ theorem all_critical_bands (c : ℝ) (hc : -17866/10000 ≤ c ∧ c ≤ -17865/1
   have hcases : j=0 ∨ j=1 ∨ j=2 := by omega
   rcases hcases with h|h|h
   · rw [h]
-    exact Or.inr (Or.inl (abs_le.mp habs))
+    right
+    left
+    change (-1/5:ℝ) ≤ iter c (3*k) 0 ∧ iter c (3*k) 0 ≤ 1/5
+    exact ⟨by linarith [(abs_le.mp habs).1], (abs_le.mp habs).2⟩
   · rw [h]
     exact Or.inl phases.1
   · rw [h]
@@ -203,7 +206,8 @@ theorem critical_avoids_depth_two_bands (c : ℝ)
   rcases all_critical_bands c hc n with h|h|h
   · have := (abs_le.mp hu).1
     linarith [h.2]
-  · have ha : |iter c n 0| ≤ 1/5 := abs_le.mpr h
+  · have ha : |iter c n 0| ≤ 1/5 :=
+      abs_le.mpr ⟨by linarith [h.1], h.2⟩
     linarith
   · have := (abs_le.mp hu).2
     linarith [h.1]
@@ -237,7 +241,7 @@ theorem negative_itinerary_barrier (c x0 x1 x2 x3 y0 y1 y2 : ℝ)
   have hx0a : |x0| ≤ 27/20 :=
     abs_bound_of_square _ _ (by norm_num) (by linarith [h1,hx1,hy0sq,hc.1])
   have hx1l : -487/1000 ≤ x1 := by linarith [h1,hx0sq,hy0sq,hc.1]
-  have hx1a : |x1| ≤ 487/1000 := abs_le.mpr ⟨hx1l,by linarith⟩
+  have hx1a : |x1| ≤ 487/1000 := abs_le.mpr ⟨by linarith [hx1l],by linarith⟩
   have hy1a : |y1| ≤ 405/1000 := by
     rw [hi1]
     have h := abs_step_mul x0 y0 _ _ hx0a hy0
