@@ -105,6 +105,91 @@ For any word w of length m≥r, split w into k=floor((m−r)/L) consecutive leng
 
 **Validation repair.** Prior exact-head CI on 59b7f8d compiled `CompactPrimeEndCorrespondence` successfully. The weighted build stopped at `QuadraticConnectedInverseDiameter.lean:43:28`: projection `he.symm` on a disequality was invalid. Replace with `Ne.symm he`. Dependent signed/reflection modules had not built; the whole-package audit was skipped. This is a compiler-guided syntax repair, not a claimed successful full build. The new module is registered with the weighted package and metadata index; exact-head CI remains the compiler of record.
 
+### Fifth pass: finite-template area loss, parameter-uniform normalized contraction, and a dimension drop
+
+**Scope and prior work.** The archive already has an explicit fixed-parameter rate, derivative calibration and separation theorem in [the November 26 quantitative shrinking audit](../../research/independent_audits/decoration_exponential_shrinking_20261126/NOTE.md) (merged PR #157), based on hyperbolic expansion from an omitted critical-cycle predecessor. The fourth pass above removes K=J from the shrinking/limit argument; it does not claim priority for exponential shrinking. The present independent argument replaces the global hyperbolic distance to an omitted point by a finite-template discarded-area certificate. It supplies an explicit *family-uniform* rate **conditional on quantitative geometry**, a state-normalized inverse block without comparing sizes of different templates, a cumulative nonuniform budget, and a Hausdorff dimension strictly below two. All geometry below is physical, not the canonical immersed KL pseudo-piece. No general uniform a priori bound is claimed.
+
+**1. Shorter burn-in and actual templates.** Let g=f^q, let r be the terminal primitive cycle period, and put b=ceil(r/q) (q≥2). The previous depth-r exclusion works already for every |v|=b: each phase return f^r has a collision, and q b≥r, so f^(qb) cannot be injective on any whole phase. Frontier avoidance and connectedness again exclude the whole postcritical carrier C from Q_v. This uses the archive's actual phase exclusion and collision-persistence lemmas, not a period count for arbitrary virtual objects. Use the actual inverse h_{u,v} on a simply connected critical-value-free V_v containing Q_v, as in the fourth pass and PR #157 §4; it agrees on Q_v and maps Q_{va} exactly to Q_{uva}. The template inventory has 2^b elements, but the constants below do not depend on that cardinality.
+
+Choose a conformal chart χ_v:D→V_v based at a point of Q_v. Write S_v=χ_v^(-1)(Q_v), S_{va}=χ_v^(-1)(Q_{va}). Suppose all templates in the parameter family satisfy:
+
+(C1) S_v⊆closedBall(0,s) for a common 0<s<1 (uniform chart collar).
+(C2) S_v minus its two child sets contains an open Euclidean disk of radius at least τ diam(S_v) with a common τ>0 (relative discarded gap).
+
+These are finite-depth geometric inputs for each parameter, not properties of the whole infinite tree or its unknown limits. In particular they do not require a uniform number of access labels. The disks are genuinely discarded physical points in the same chart; no double counting of image areas is permitted. It suffices that all charts and gaps actually exist with the stated common constants. The proof works for K with Fatou interior too.
+
+**2. Exact Koebe constants and the area-loss theorem.** For a univalent holomorphic F on D set a=|F'(0)|. On |z|≤s the standard Koebe derivative bounds are
+
+ m=(1-s)/(1+s)^3, M=(1+s)/(1-s)^3,
+ m a≤|F'(z)|≤M a.
+
+Put R=M/m=((1+s)/(1-s))^4. Integrating on straight segments gives the upper two-point bound M a |x-y|. A lower two-point bound is l a |x-y| with
+
+ l=m(1-s²)/(4(1+s²)), K=M/l.
+
+Indeed, precompose by a disk automorphism taking 0 to x; the preimage of y has modulus t=|x-y|/|1-conj(x)y|≥|x-y|/(1+s²). Koebe lower growth gives |F(y)-F(x)|≥|F'(x)|(1-|x|²)t/(1+t)^2≥l a |x-y|. This is the same classical distortion mechanism used for separation in PR #157, made quantitative for every pair.
+
+Use F=h_{u,v}∘χ_v on S_v and its children. Define η=τ²/R². Since the template gap contains a disk of radius τ diam(S_v), its area is at least π τ² diam(S_v)^2. Since S_v lies in a disk of radius diam(S_v) about any one of its points, its total area is at most π diam(S_v)^2. Injective holomorphic change of variables has real Jacobian |F'|², so the gap image area is at least π m² a² τ² diam(S_v)^2 and the parent image area at most π M² a² diam(S_v)^2. The children are disjoint compact measurable subsets of that parent, and the gap is exactly their complement relative to the parent. Therefore for every |w|≥b,
+
+ A_(w0)+A_(w1) ≤ (1-η) A_w,       η D_w² ≤ A_w/π ≤ D_w²,
+
+where A_w=area(Q_w), D_w=diam(Q_w). The second lower estimate follows from D_w≤M a diam(S_v) and the same image-gap lower bound; the upper estimate follows by containing the parent in a disk of radius D_w. Both estimates use the whole closed cylinder, not a Julia trace, and the common derivative scale cancels. Since a disk inside a compact set has diameter at most that set's diameter, τ≤1/2, hence 0<η<1. The two inputs thus control both shrinkage and shape.
+
+In particular, for every prefix w with |w|≥b and every extension t of length k,
+
+ D_(wt) / D_w ≤ η^(-1/2) (1-η)^(k/2).
+
+The same bound applies uniformly to the maximum mesh on all such descendants. Summing over all depth-b ancestors (disjoint subsets of P) shows total area at depth b+k ≤ (1-η)^k area(P); no factor 2^b is introduced. If b itself is uniformly bounded, this yields a family-uniform root-normalized rate from a common finite horizon. Without such a bound the rate applies after the actual certified burn-in, not at an arbitrary shallow level.
+
+**3. The actual parameter-uniform inverse block, in state-normalized metrics.** For a word u of length k≥b and template v, let v' be the initial b letters of uv. The image Q_{uv}=h_{u,v}(Q_v) is a descendant of Q_{v'} at relative depth k, not necessarily a descendant of Q_v. This distinction is crucial when template sizes differ. Both χ_v and F are univalent disk maps; their two-point bounds give, for x,y∈Q_v and a0=|F'(0)|/|χ_v'(0)|,
+
+ (a0/K)|x-y| ≤ |h_{u,v}(x)-h_{u,v}(y)| ≤ K a0 |x-y|.
+
+Taking a diameter-realizing source pair in the compact template gives a0≤K D_{uv}/D_v. Define the dimensionless metrics d_v(x,y)=|x-y|/D_v. The exact physical inverse sheet from state v to v' therefore satisfies
+
+ Lip(h_{u,v}: (Q_v,d_v)→(Q_{v'},d_{v'}))
+ ≤ K² D_{uv}/D_{v'} ≤ K² η^(-1/2)(1-η)^(k/2).
+
+Choose an integer block length L≥b with (1-η)^L≤η/(4 K^4). Then all length-L branches are 1/2-Lipschitz in these state-normalized metrics. A common bound on b gives a common L over a family. More precisely the inequality already applies whenever the source/destination states are defined at depth b and k≥b; the numerical contraction threshold itself is independent of b. If b varies without bound, one can also use the same state formula for 0≤k<b (take the prefix b letters of uv, which always exists): Q_{uv} is a k-depth descendant of Q_{v'}, and the same proof uses h_{u,v} on the depth-b source template. Thus the block threshold from η,K alone works even if b varies, once the states at their respective burn-in depths are supplied. An **unnormalized Euclidean** inverse-block estimate across different template states additionally needs a bound on D_{v'}/D_v; it is not silently inferred here. This is the necessary scale distinction for later renormalized transport.
+
+There is a fully rational sufficient clock rule: choose N with Nη≥1, and k with η·2^k≥4K^4. The elementary inequality (1-η)^n(1+nη)≤1 (induction; the lost term is (n+1)η²) gives (1-η)^N≤1/2, and hence 4K^4(1-η)^(Nk)≤η. Set L=Nk (or increase L if a separate horizon is needed). For rational s and τ all these constants and comparisons are exact rational/integer arithmetic. The logarithmic bound ceil(log(4K^4/η)/(-log(1-η))) is sharper; the rational clock rule avoids evaluating logs or forming enormous rational powers. These worst-case Koebe constants can be very conservative; sharper certified distortion data can be substituted without changing the accounting.
+
+**4. The native exterior band supplies a quantitative gap.** This reduces the independent inputs further. Suppose the exact native exterior trace is given by the Böttcher height h_v=H/(2^q)^b and a nondegenerate lifted angular arc of length ℓ_v (turns). Both children have height at most h_v/d with d=2^q. The open strip h_v/d<h<h_v over the interior of the selected arc is therefore inside Q_v and outside both children, without assuming exterior density of the filled part of the cylinder. Write h_*=(h_v+h_v/d)/2, choose the midpoint θ_* of that arc, and put
+
+ ε_v=min((h_v-h_v/d)/4, π ℓ_v/2, π/2)>0.
+
+The log-coordinate disk of radius ε_v about h_*+2π i θ_* is in that gap; exponentiation is one-to-one on it, and the inverse Böttcher map ψ_ext(w), |w|>1, is univalent. Koebe quarter gives an actual Euclidean physical gap disk of radius at least ε_v e^(h_*) |ψ_ext'(e^(h_*+2π i θ_*))|/4.
+
+One does not need to estimate that derivative numerically to get a universal (weak) lower bound at positive height. For any z0∈K, the function g(z)=1/(ψ_ext(1/z)-z0) extends to a normalized univalent disk function with g(0)=0,g'(0)=1. Put t=e^(-h_*). Its derivative satisfies |ψ_ext'(1/z)|=|g'(z)||z|²/|g(z)|². Koebe upper growth |g(z)|≤t/(1-t)^2 and lower derivative |g'(z)|≥(1-t)/(1+t)^3 give
+
+ |ψ_ext'(e^(h_*+2π i θ_*))| ≥ (1-t)^5/(1+t)^3.
+
+Thus the gap has an explicit lower radius from just height and arc width. For instance if |c|≤2, H≤log E with E≥1, h_v≥h_min>0, ℓ_v≥ℓ_min>0, then ε_v≥ε_min=min(3h_min/16,ℓ_min,1) since d≥4. Using 1-e^(-h_*)≥h_*/(1+h_*)≥h_min/(2+h_min), (1+t)^3≤8 and e^(h_*)≥1 gives radius≥ε_min (h_min/(2+h_min))^5/32. The archive's escape_error at n=0 gives G_c(z)≥log max(1,|z|)-log(1+|c|). The height-H root disk is contained in |z|≤(1+|c|)e^H≤3E. Hence a physical gap disk has radius at least τ_phys D_v with the explicit rational lower bound
+
+ τ_phys = ε_min (h_min/(2+h_min))^5 / (192 E).
+
+All estimates concern actual external coordinate images. For bounded native clocks and a fixed positive lower root height and root sector width, the exact sector scaling in the November 26 source yields positive h_min,ℓ_min. These bounds may collapse with unbounded escape/return combinatorics; no universal claim over those parameters.
+
+Convert the physical gap disk into the chart-relative (C2) certificate using only (C1). Let s'=(1+s)/2, M'= (1+s')/(1-s')^3. If z is the inverse-chart center of the physical gap disk, the disk about z of radius τ_chart diam(S_v), with
+
+ τ_chart=min((s'-s)/(2s), τ_phys l/M'),
+
+lies in |ζ|<s' and maps into the physical gap. Indeed diam(S_v)≤2s, and χ_v is M'|χ_v'(0)|-Lipschitz on the smaller disk; its physical parent diameter is ≥l|χ_v'(0)| diam(S_v). This verifies (C2) using an explicitly certified physical gap, not an unrelated model disk.
+
+A sufficient quantitative condition for (C1) itself is an actual simply connected inverse extension V_v with dist(Q_v, C\V_v)≥ρ D_v for common ρ>0. Here C in this distance denotes the complex plane, not the postcritical carrier. To see this, set a=D_vρ/4. Choose a maximal a-separated net of Q_v. The open a/2-disks are disjoint and lie in a disk of radius D_v+a/2; hence at most (1+8/ρ)^2 centers. The relative 2a-balls cover connected Q_v, so their adjacency graph is connected. A shortest chain of centers and the endpoint links yield a polygonal path with at most N+1 segments of lengths ≤ρ D_v, all within ρ D_v/2 of Q_v. Hyperbolic density in V_v is ≤4/(ρ D_v) on that path by disk comparison. Thus d_V_v(x,y)≤4(N+1) and a chart based at x satisfies s≤tanh(2(N+1)), where N=ceil((1+8/ρ)^2). This bound is coarse but independent of the shape complexity. Crucially, a uniform distance to the postcritical set alone is **not** asserted to produce such a simply connected collar; narrow winding channels can obstruct filling a metric thickening. The remaining geometric gate is the *actual* uniform extension collar, or a directly certified bound s on the finite templates.
+
+**5. Cumulative budget and Hausdorff dimension.** More generally on a coherent nested physical binary tree, let the area loss at depth j be η_j≥0 and diameter calibration at depth m be D_w²≤C_m A_w. Then total area from any ancestor after k steps is at most its area times the product of (1-η_j) over those steps, and every descendant satisfies the same upper bound times C_m for its squared diameter. Thus uniform shrinking follows if sum_j[-log(1-η_j)]-log C_m tends to +∞. A uniform one-step factor is not required; this is the precise budget for nonuniform loss and deteriorating calibration. This statement does not automatically apply to distinct renormalized planes; their geometric transport and comparability must first produce a coherent physical tree.
+
+For the uniform certificate above, at level b+k there are at most 2^(b+k) cylinders, whose mesh tends to zero and whose sum of squared diameters is at most area(P)(1-η)^k/(πη). For 0<p<2, Hölder gives sum D_w^p≤(2^(b+k))^(1-p/2) (sum D_w²)^(p/2). This tends to zero if 2^(1-p/2)(1-η)^(p/2)<1. The end Cantor set E consequently satisfies the quantitative dimension bound
+
+ dim_H E ≤ 2 log 2 / (log 2 - log(1-η)) < 2.
+
+In particular its planar area is zero. The dimension bound is for the retained decoration end set, not the entire Julia set or the parameter locus. It is obtained directly from area loss, unlike the possibly trivial upper dimension bound in PR #157 §5. For variable coefficients, a positive asymptotic average of -log(1-η_j) minus the log-calibration growth rate gives the analogous dimension drop by the same finite-cover calculation.
+
+**6. Necessary multiplier obstruction.** The all-left fixed dividing point α belongs to the stationary template v=L^b. The actual inverse branch of g^L at α has derivative 1/(g'(α))^L, by the inverse equation. As α is a nonisolated point of the Jordan cylinder and the inverse extends across it, a half-Lipschitz estimate on that cylinder forces |g'(α)|^L≥2 (take a sequence in the cylinder approaching α and difference quotients). Here source and destination are the *same* template, so no scale normalization can evade this obstruction. If admissible parameters approach a neutral multiplier, a uniform block length is therefore impossible without excluding that degeneration. No such sequence in the precise native primitive class is asserted. As a separate actual quadratic warning, c=1/4 has fixed point 1/2 and local real form x↦x+x². Its positive real inverse iterates x_j obey x_j=x_(j+1)+x_(j+1)^2, so 1/x_(j+1)-1/x_j=1/(1+x_(j+1))≤1. Consequently x_j≥1/(1/x_0+j), incompatible with any exponential shrinking. This parabolic example is not an admissible native two-child decoration with a postcritical-free collar; it demonstrates why bounded parameter alone is not a uniform expansion input.
+
+**Lean interface and validation.** New candidate `formalization/weighted/DecorationAreaBudget.lean` formalizes actual finite-measure gap accounting (`measure_gap_step`, `physical_area_tree_decay`), area-ratio and diameter calibration from explicit distortion inequalities, variable survival products and descendant budgets, normalization of actual pairwise distances by a diameter-realizing pair, half-block recognition and rational block clocks, and the actual parabolic reciprocal recurrence. The complex-analytic Koebe, area-change-of-variables, Böttcher gap construction, and dimension covering proof are written classical arguments, not kernel-formalized in this pass. Classical inputs and their normalization are those of the previous quantitative shrinking audit, in particular Koebe growth/distortion and the curvature -1 hyperbolic disk density; the area identity is the usual real change of variables for an injective conformal map (Jacobian |F'|²). Uses Mathlib's real-valued finite measure union/difference API. All new theorems require exact-head compilation and axiom review. No global MLC, H1-H4, virtual realization or canonical collar promotion is requested. Work is stacked on the preceding draft branch to preserve its ongoing kernel check; local Lean remains unavailable.
+
 ## Dependencies
 
 DIRECT_DECORATION_PULLBACK_COMPACTIFICATION; PrimeEndImpressionDecomposition.lean (exterior_impression_decomposition and restricted_impression_nonempty); PrimeEndSectorFilters.lean (trace, wedge, quadratic_iterate_connected_fiber); PrimeEndSectorImpressions.lean (nested_impression_connected, quadratic_cofinal_impression_covariance); PrimeEndSignedTransport.lean (signed wedge transport and grand-orbit seeds); SaturatedTelescope.lean (quadratic_orbit_continuous, quadratic_orbit_add); Mathlib metric closure, compact products, continuous projections and preconnected closed-cover characterization. Earlier native source work: research/independent_audits/decoration_end_cofinality_20261126/NOTE.md and contributions/prime_end_impression_decomposition_20261126/NOTE.md.

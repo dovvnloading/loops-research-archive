@@ -6245,6 +6245,27 @@
         "exterior_anchor_rules_out_large_limit",
         "singleton_end_exterior_limit",
         "singleton_physical_end_to_chart"
+      ],
+      "formalization/weighted/DecorationAreaBudget.lean": [
+        "measure_gap_step",
+        "transported_gap_ratio",
+        "diameter_area_from_gap_disk",
+        "treeMass_nonneg",
+        "survivalProduct_nonneg",
+        "constant_survival_product",
+        "tree_mass_decay",
+        "descendant_mass_le_level",
+        "variable_calibrated_mesh",
+        "relative_mesh_from_area",
+        "physical_area_tree_decay",
+        "normalized_pair_bound",
+        "normalized_half_block",
+        "survival_bernoulli",
+        "survival_half",
+        "dyadic_block_budget",
+        "parabolic_quadratic_normal_form",
+        "parabolic_reciprocal_step",
+        "parabolic_inverse_reciprocal_bound"
       ]
     },
     "obligations": [
