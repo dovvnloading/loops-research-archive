@@ -6226,7 +6226,12 @@
         "normal_interior_return_collapse",
         "eventually_outside_repelling_ball",
         "punctured_end_compact_core",
-        "repelling_exceptional_end_singleton"
+        "repelling_exceptional_end_singleton",
+        "interior_julia_anchor_of_inside_outside",
+        "finite_vertex_common_clock",
+        "repelling_derivative_local",
+        "compact_repelling_backward_local",
+        "quadratic_repelling_backward_local"
       ]
     },
     "obligations": [

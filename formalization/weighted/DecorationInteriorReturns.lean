@@ -13,6 +13,8 @@ No exclusion of all critical values from the original target is assumed.
 
 namespace DecorationInteriorReturns
 
+set_option maxHeartbeats 1000000
+
 open Set Metric Function QuadraticEscape DecorationBoundaryAnchor
 
 /-- If a closed cylinder touches the root boundary along a landed lateral
@@ -198,7 +200,9 @@ theorem punctured_end_compact_core (P E : Set ℂ) (α : ℂ) (r : ℝ)
   by_contra hnot
   have hb : z ∈ frontier P := ⟨subset_closure (hsub hz.1), hnot⟩
   have he : z = α := mem_singleton_iff.mp (hfront ⟨hz.1, hb⟩)
-  exact hz.2 (he.symm ▸ mem_ball_self hr)
+  apply hz.2
+  rw [he]
+  exact mem_ball_self hr
 
 /-- The all-left exceptional end is forced to be a point: any two
 nonfixed points eventually return simultaneously to the punctured
@@ -227,6 +231,8 @@ theorem repelling_exceptional_end_singleton
     obtain ⟨N, hN⟩ := eventually_outside_repelling_ball
       (fun n => orbit c (q*n) z) α r ρ hρ (by simpa [orbit] using hne) (by
         intro n hn
+        change dist (orbit c (q*(n+1)) z) α < r at hn
+        change ρ * dist (orbit c (q*n) z) α ≤ dist (orbit c (q*(n+1)) z) α
         rw [Nat.mul_succ, LoopsSaturatedTelescope.quadratic_orbit_add] at hn ⊢
         exact hrep _ (hforward n hz) hn)
     refine ⟨N, ?_⟩
@@ -261,5 +267,123 @@ theorem repelling_exceptional_end_singleton
   · intro z hz
     rw [mem_singleton_iff.mp hz]
     exact hα
+
+
+/-- A connected open target containing filled and exterior points
+has an actual Julia-boundary anchor. -/
+theorem interior_julia_anchor_of_inside_outside (c : ℂ) (U : Set ℂ)
+    (hp : IsPreconnected U)
+    (hi : (U ∩ LoopsStationaryFiberDynamics.quadraticFilled c).Nonempty)
+    (ho : (U ∩ (LoopsStationaryFiberDynamics.quadraticFilled c)ᶜ).Nonempty) :
+    ∃ a ∈ U, a ∈ frontier (LoopsStationaryFiberDynamics.quadraticFilled c) := by
+  let K := LoopsStationaryFiberDynamics.quadraticFilled c
+  have hc : IsClosed K := (LoopsStationaryFiberDynamics.quadratic_filled_compact c).isClosed
+  by_contra hn
+  push Not at hn
+  have hcov : U ⊆ interior K ∪ Kᶜ := by
+    intro x hx
+    by_cases hk : x ∈ K
+    · left
+      by_contra hnot
+      exact hn x hx ⟨subset_closure hk, hnot⟩
+    · exact Or.inr hk
+  have hd : Disjoint (interior K) Kᶜ := by
+    exact Set.disjoint_left.mpr (fun _ hx hy => hy (interior_subset hx))
+  rcases IsPreconnected.subset_or_subset isOpen_interior hc.isOpen_compl hd hcov hp with h | h
+  · obtain ⟨x, hx, hxK⟩ := ho
+    exact hxK (interior_subset (h hx))
+  · obtain ⟨x, hx, hxK⟩ := hi
+    exact h hx hxK
+
+/-- Finitely many actual root vertices with pre-fixed orbits have one
+common g-clock; the individual clocks need not be multiples of q. -/
+theorem finite_vertex_common_clock (c α : ℂ) (B : Set ℂ) (q : ℕ)
+    (hq : 0 < q) (hB : B.Finite) (hfix : α^2+c = α)
+    (hvertex : ∀ b ∈ B, ∃ m : ℕ, orbit c m b = α) :
+    ∃ d : ℕ, ∀ b ∈ B, orbit c (q*d) b = α := by
+  classical
+  letI : Fintype ↥B := hB.fintype
+  have he : ∀ b : ↥B, ∃ m : ℕ, orbit c m b.val = α :=
+    fun b => hvertex b.val b.property
+  choose m hm using he
+  let d := Finset.univ.sup m
+  have hf : ∀ n : ℕ, orbit c n α = α := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      change (orbit c n α)^2+c = α
+      rw [ih, hfix]
+  refine ⟨d, ?_⟩
+  intro b hb
+  let v : ↥B := ⟨b,hb⟩
+  have hmd : m v ≤ d := Finset.le_sup (Finset.mem_univ v)
+  have hdq : d ≤ q*d := by
+    calc
+      d = 1*d := by simp
+      _ ≤ q*d := Nat.mul_le_mul_right d (by omega)
+  obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (hmd.trans hdq)
+  rw [hk, LoopsSaturatedTelescope.quadratic_orbit_add]
+  change orbit c k (orbit c (m v) v.val) = α
+  rw [hm v, hf k]
+
+/-- Repulsion follows from the actual derivative, not an assumed
+metric contraction of the full puzzle map. -/
+theorem repelling_derivative_local (F : ℂ → ℂ) (α λ : ℂ)
+    (hfix : F α = α) (hder : HasDerivAt F λ α) (hλ : 1 < ‖λ‖) :
+    ∃ r ρ : ℝ, 0 < r ∧ 1 < ρ ∧
+      ∀ z : ℂ, dist z α < r → ρ * dist z α ≤ dist (F z) α := by
+  let ε := (‖λ‖-1)/2
+  have hε : 0 < ε := by dsimp [ε]; linarith
+  have herr := hder.isLittleO.def hε
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp herr
+  refine ⟨r, ‖λ‖-ε, hr, by dsimp [ε]; linarith, ?_⟩
+  intro z hz
+  have he := hball (show z ∈ ball α r from mem_ball.mpr hz)
+  change ‖F z - F α - (z-α) • λ‖ ≤ ε * ‖z-α‖ at he
+  have ht := norm_sub_le (F z - F α) (F z - F α - (z-α) • λ)
+  rw [sub_sub_cancel, norm_smul, hfix] at ht
+  rw [hfix] at he
+  rw [dist_eq_norm, dist_eq_norm]
+  nlinarith only [he, ht]
+
+/-- Compactness and injectivity on the actual invariant end upgrade
+the derivative-local estimate to the backward-local one. No inverse
+regularity across the entire puzzle boundary is required. -/
+theorem compact_repelling_backward_local (F : ℂ → ℂ) (α : ℂ)
+    (E : Set ℂ) (hc : IsCompact E) (hα : α ∈ E)
+    (hF : Continuous F) (hfix : F α = α) (hinj : InjOn F E)
+    (r₀ ρ : ℝ) (hr₀ : 0 < r₀)
+    (hlocal : ∀ z ∈ E, dist z α < r₀ → ρ * dist z α ≤ dist (F z) α) :
+    ∃ r > 0, ∀ z ∈ E, dist (F z) α < r → ρ * dist z α ≤ dist (F z) α := by
+  let B := E ∩ (ball α r₀)ᶜ
+  have hB : IsCompact B := hc.inter_right isOpen_ball.isClosed_compl
+  have ha : α ∉ F '' B := by
+    rintro ⟨z, hz, he⟩
+    have hz' : z = α := hinj hz.1 hα (he.trans hfix.symm)
+    exact hz.2 (by rw [hz']; exact mem_ball_self hr₀)
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp (hB.image hF).isClosed.isOpen_compl α ha
+  refine ⟨r, hr, ?_⟩
+  intro z hz hnear
+  apply hlocal z hz
+  by_contra hnot
+  have hzB : z ∈ B := ⟨hz, fun h => hnot (mem_ball.mp h)⟩
+  exact (hball (mem_ball.mpr hnear)) ⟨z, hzB, rfl⟩
+
+/-- In the actual quadratic setting a repelling derivative at the
+fixed anchor supplies exactly the neighborhood estimate consumed by
+the exceptional-end theorem. -/
+theorem quadratic_repelling_backward_local (c α λ : ℂ) (q : ℕ)
+    (E : Set ℂ) (hc : IsCompact E) (hα : α ∈ E)
+    (hfix : orbit c q α = α) (hder : HasDerivAt (orbit c q) λ α)
+    (hλ : 1 < ‖λ‖) (hinj : InjOn (orbit c q) E) :
+    ∃ r ρ : ℝ, 0 < r ∧ 1 < ρ ∧
+      ∀ z ∈ E, dist (orbit c q z) α < r →
+        ρ * dist z α ≤ dist (orbit c q z) α := by
+  obtain ⟨r₀, ρ, hr₀, hρ, hl⟩ := repelling_derivative_local (orbit c q) α λ hfix hder hλ
+  obtain ⟨r, hr, h⟩ := compact_repelling_backward_local (orbit c q) α E hc hα
+    (LoopsSaturatedTelescope.quadratic_orbit_continuous c q) hfix hinj r₀ ρ hr₀
+    (fun z _ hz => hl z hz)
+  exact ⟨r, ρ, hr, hρ, h⟩
 
 end DecorationInteriorReturns
