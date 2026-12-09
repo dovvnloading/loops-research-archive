@@ -6273,6 +6273,25 @@
         "hull_buffer_eventually_iff",
         "uniform_hull_buffer_of_finite_atlas",
         "distance_alone_not_uniform_hull_buffer"
+      ],
+      "formalization/weighted/RealDecorationSlitCertificate.lean": [
+        "iter_add",
+        "iter_complex_cast",
+        "square_pos_interval",
+        "square_neg_interval",
+        "square_abs_bound",
+        "abs_bound_of_square",
+        "first_six",
+        "phase_bands",
+        "third_order",
+        "third_return_trap",
+        "all_critical_bands",
+        "critical_avoids_depth_two_bands",
+        "real_imag_step",
+        "abs_step_mul",
+        "negative_itinerary_barrier",
+        "actual_negative_itinerary_barrier",
+        "exact_slit_constants"
       ]
     },
     "obligations": [
