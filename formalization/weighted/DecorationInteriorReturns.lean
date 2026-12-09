@@ -329,19 +329,19 @@ theorem finite_vertex_common_clock (c α : ℂ) (B : Set ℂ) (q : ℕ)
 
 /-- Repulsion follows from the actual derivative, not an assumed
 metric contraction of the full puzzle map. -/
-theorem repelling_derivative_local (F : ℂ → ℂ) (α λ : ℂ)
-    (hfix : F α = α) (hder : HasDerivAt F λ α) (hλ : 1 < ‖λ‖) :
+theorem repelling_derivative_local (F : ℂ → ℂ) (α mu : ℂ)
+    (hfix : F α = α) (hder : HasDerivAt F mu α) (hmu : 1 < ‖mu‖) :
     ∃ r ρ : ℝ, 0 < r ∧ 1 < ρ ∧
       ∀ z : ℂ, dist z α < r → ρ * dist z α ≤ dist (F z) α := by
-  let ε := (‖λ‖-1)/2
+  let ε := (‖mu‖-1)/2
   have hε : 0 < ε := by dsimp [ε]; linarith
   have herr := hder.isLittleO.def hε
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp herr
-  refine ⟨r, ‖λ‖-ε, hr, by dsimp [ε]; linarith, ?_⟩
+  refine ⟨r, ‖mu‖-ε, hr, by dsimp [ε]; linarith, ?_⟩
   intro z hz
   have he := hball (show z ∈ ball α r from mem_ball.mpr hz)
-  change ‖F z - F α - (z-α) • λ‖ ≤ ε * ‖z-α‖ at he
-  have ht := norm_sub_le (F z - F α) (F z - F α - (z-α) • λ)
+  change ‖F z - F α - (z-α) • mu‖ ≤ ε * ‖z-α‖ at he
+  have ht := norm_sub_le (F z - F α) (F z - F α - (z-α) • mu)
   rw [sub_sub_cancel, norm_smul, hfix] at ht
   rw [hfix] at he
   rw [dist_eq_norm, dist_eq_norm]
@@ -373,14 +373,14 @@ theorem compact_repelling_backward_local (F : ℂ → ℂ) (α : ℂ)
 /-- In the actual quadratic setting a repelling derivative at the
 fixed anchor supplies exactly the neighborhood estimate consumed by
 the exceptional-end theorem. -/
-theorem quadratic_repelling_backward_local (c α λ : ℂ) (q : ℕ)
+theorem quadratic_repelling_backward_local (c α mu : ℂ) (q : ℕ)
     (E : Set ℂ) (hc : IsCompact E) (hα : α ∈ E)
-    (hfix : orbit c q α = α) (hder : HasDerivAt (orbit c q) λ α)
-    (hλ : 1 < ‖λ‖) (hinj : InjOn (orbit c q) E) :
+    (hfix : orbit c q α = α) (hder : HasDerivAt (orbit c q) mu α)
+    (hmu : 1 < ‖mu‖) (hinj : InjOn (orbit c q) E) :
     ∃ r ρ : ℝ, 0 < r ∧ 1 < ρ ∧
       ∀ z ∈ E, dist (orbit c q z) α < r →
         ρ * dist z α ≤ dist (orbit c q z) α := by
-  obtain ⟨r₀, ρ, hr₀, hρ, hl⟩ := repelling_derivative_local (orbit c q) α λ hfix hder hλ
+  obtain ⟨r₀, ρ, hr₀, hρ, hl⟩ := repelling_derivative_local (orbit c q) α mu hfix hder hmu
   obtain ⟨r, hr, h⟩ := compact_repelling_backward_local (orbit c q) α E hc hα
     (LoopsSaturatedTelescope.quadratic_orbit_continuous c q) hfix hinj r₀ ρ hr₀
     (fun z _ hz => hl z hz)

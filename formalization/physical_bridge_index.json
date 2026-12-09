@@ -6232,6 +6232,18 @@
         "repelling_derivative_local",
         "compact_repelling_backward_local",
         "quadratic_repelling_backward_local"
+      ],
+      "formalization/weighted/DecorationNeutralReturns.lean": [
+        "stride_fixed",
+        "actual_prefix_inverse_at_return",
+        "off_anchor_interior",
+        "compact_orbit_pair_core",
+        "exceptional_fixed_or_converges",
+        "fixed_off_anchor_subsingleton",
+        "exceptional_singleton_of_no_nonfixed_convergence",
+        "fatou_interior_saturated_in_end",
+        "critical_open_basin_disjoint_end",
+        "parabolic_exceptional_end_singleton"
       ]
     },
     "obligations": [
