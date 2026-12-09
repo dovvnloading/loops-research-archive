@@ -6266,5 +6266,127 @@
     "obligations": [
       "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
     ]
+  },
+  "compact-prime-end-correspondence-20261209": {
+    "guide": "contributions/compact_prime_end_correspondence_20261209/NOTE.md#compact-prime-end-correspondence-20261209",
+    "theorems": {
+      "formalization/weighted/CompactPrimeEndCorrespondence.lean": [
+        "joint_graph_closed",
+        "joint_graph_iff",
+        "joint_graph_subset",
+        "joint_graph_compact",
+        "joint_graph_projections",
+        "compact_impression_union",
+        "compact_partition_contact",
+        "angular_contact_chain"
+      ],
+      "formalization/weighted/PrimeEndSignedTransport.lean": [
+        "side_wedge_union",
+        "side_wedge_subset",
+        "side_wedge_mono",
+        "radial_mem_side_wedge",
+        "side_wedge_positive",
+        "side_wedge_preconnected",
+        "side_impression_eq_iInter",
+        "side_trace_compact",
+        "side_impression_connected",
+        "full_impression_side_union",
+        "common_radial_cluster",
+        "affine_side_wedge_image",
+        "quadratic_affine_side_image",
+        "quadratic_side_impression_covariance",
+        "side_singleton_iff_affine",
+        "quadratic_lift_iterate",
+        "side_singleton_grand_orbit_iff",
+        "full_impression_of_grand_orbit_seeds",
+        "side_seed_of_singleton_trace",
+        "endpoint_full_eq_singleton_trace_of_other_seed",
+        "singleton_sides_shrink_full_wedge",
+        "quadratic_side_inverse_power_bound"
+      ],
+      "formalization/weighted/QuadraticConnectedInverseDiameter.lean": [
+        "preconnected_equidistant",
+        "quadratic_distance_factor",
+        "quadratic_connected_inverse_witness",
+        "quadratic_iterate_connected_inverse_witness",
+        "quadratic_iterate_connected_inverse_bound",
+        "quadratic_connected_zero_diameter",
+        "chebyshev_interval_forward",
+        "chebyshev_sharp_normalization"
+      ],
+      "formalization/weighted/PrimeEndReflectionSeeds.lean": [
+        "reflect_side_mem",
+        "reflected_side_image",
+        "conjugate_side_impression",
+        "self_reflecting_full_of_one_seed",
+        "some_retained_side_of_interval",
+        "persistent_side_of_nondegenerate_sectors",
+        "self_reflection_rational_certificate",
+        "thirds_dyadic_reflection",
+        "endpoint_full_of_self_reflecting_sectors",
+        "endpoint_full_of_dyadic_thirds"
+      ],
+      "formalization/weighted/DecorationInverseLimitShrinking.lean": [
+        "inverse_escape_scale",
+        "inverse_filled_iff",
+        "inverse_limit_mem_filled",
+        "inverse_exterior_limit_not_interior",
+        "exterior_anchored_inverse_limit_constant",
+        "exterior_anchored_inverse_limit_shrinks",
+        "exterior_anchor_rules_out_large_limit",
+        "singleton_end_exterior_limit",
+        "singleton_physical_end_to_chart"
+      ],
+      "formalization/weighted/DecorationAreaBudget.lean": [
+        "measure_gap_step",
+        "transported_gap_ratio",
+        "diameter_area_from_gap_disk",
+        "treeMass_nonneg",
+        "survivalProduct_nonneg",
+        "constant_survival_product",
+        "tree_mass_decay",
+        "descendant_mass_le_level",
+        "variable_calibrated_mesh",
+        "relative_mesh_from_area",
+        "physical_area_tree_decay",
+        "normalized_pair_bound",
+        "normalized_half_block",
+        "survival_bernoulli",
+        "survival_half",
+        "dyadic_block_budget",
+        "parabolic_quadratic_normal_form",
+        "parabolic_reciprocal_step",
+        "parabolic_inverse_reciprocal_bound"
+      ],
+      "formalization/weighted/DecorationHullCollar.lean": [
+        "hull_buffer_stable",
+        "hull_point_robust",
+        "hull_buffer_eventually_iff",
+        "uniform_hull_buffer_of_finite_atlas",
+        "distance_alone_not_uniform_hull_buffer"
+      ],
+      "formalization/weighted/RealDecorationSlitCertificate.lean": [
+        "iter_add",
+        "iter_complex_cast",
+        "square_pos_interval",
+        "square_neg_interval",
+        "square_abs_bound",
+        "abs_bound_of_square",
+        "first_six",
+        "phase_bands",
+        "third_order",
+        "third_return_trap",
+        "all_critical_bands",
+        "critical_avoids_depth_two_bands",
+        "real_imag_step",
+        "abs_step_mul",
+        "negative_itinerary_barrier",
+        "actual_negative_itinerary_barrier",
+        "exact_slit_constants"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }

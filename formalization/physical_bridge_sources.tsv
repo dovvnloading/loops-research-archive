@@ -111,6 +111,7 @@ formalization/weighted/CollarMetricEnergy.lean	METADATA
 formalization/weighted/CollarShellMetric.lean	METADATA
 formalization/weighted/CollarStraightLength.lean	METADATA
 formalization/weighted/CompactObstacleRemainder.lean	METADATA
+formalization/weighted/CompactPrimeEndCorrespondence.lean	METADATA
 formalization/weighted/ConnectedBinaryCoding.lean	METADATA
 formalization/weighted/CrestConformalModulus.lean	METADATA
 formalization/weighted/CrestEndpointQuantitative.lean	ALL-PATHS
@@ -123,8 +124,11 @@ formalization/weighted/CrestResponseConstants.lean	ALL-PATHS
 formalization/weighted/CrestResponseLinearization.lean	ALL-PATHS
 formalization/weighted/CriticalReturnRelationStability.lean	METADATA
 formalization/weighted/CylinderCriticalHit.lean	METADATA
+formalization/weighted/DecorationAreaBudget.lean	METADATA
 formalization/weighted/DecorationBoundaryAnchor.lean	METADATA
+formalization/weighted/DecorationHullCollar.lean	METADATA
 formalization/weighted/DecorationInteriorReturns.lean	METADATA
+formalization/weighted/DecorationInverseLimitShrinking.lean	METADATA
 formalization/weighted/DecorationNativePuzzleGate.lean	METADATA
 formalization/weighted/DecorationNeutralReturns.lean	METADATA
 formalization/weighted/DecorationTwoSidedImpressions.lean	METADATA
@@ -282,14 +286,17 @@ formalization/weighted/Period27RealUniqueness.lean	CENTER
 formalization/weighted/PhysicalCentralCarrier.lean	CONTOUR-ESCAPE
 formalization/weighted/PhysicalCylinderEscape.lean	CONTOUR-ESCAPE
 formalization/weighted/PrimeEndImpressionDecomposition.lean	METADATA
+formalization/weighted/PrimeEndReflectionSeeds.lean	METADATA
 formalization/weighted/PrimeEndSectorFilters.lean	METADATA
 formalization/weighted/PrimeEndSectorImpressions.lean	METADATA
 formalization/weighted/PrimeEndSectorRank.lean	METADATA
+formalization/weighted/PrimeEndSignedTransport.lean	METADATA
 formalization/weighted/QuadraticCenterMultiplier.lean	METADATA
 formalization/weighted/QuadraticCenterParameterLocus.lean	METADATA
 formalization/weighted/QuadraticCenterTrapping.lean	METADATA
 formalization/weighted/QuadraticComponentConjugacy.lean	METADATA
 formalization/weighted/QuadraticComponentDynamics.lean	METADATA
+formalization/weighted/QuadraticConnectedInverseDiameter.lean	METADATA
 formalization/weighted/QuadraticCrestCrossing.lean	METADATA
 formalization/weighted/QuadraticCrestDividedDifference.lean	METADATA
 formalization/weighted/QuadraticCriticalFiberCensus.lean	METADATA
@@ -315,6 +322,7 @@ formalization/weighted/QuadraticParameterMotion.lean	CONSTRUCT
 formalization/weighted/QuadraticParameterUnivalence.lean	CONSTRUCT
 formalization/weighted/QuadraticTrappingEscape.lean	METADATA
 formalization/weighted/QuadraticUnivalentNeighborhood.lean	CONSTRUCT
+formalization/weighted/RealDecorationSlitCertificate.lean	METADATA
 formalization/weighted/SaturatedTelescope.lean	METADATA
 formalization/weighted/SlitWaveEscape.lean	METADATA
 formalization/weighted/SlitWaveFinite.lean	ALL-PATHS
