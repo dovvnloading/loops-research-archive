@@ -6175,5 +6175,96 @@
     "obligations": [
       "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY"
     ]
+  },
+  "decoration-two-sided-impressions-20261209": {
+    "guide": "contributions/decoration_two_sided_impressions_20261209/NOTE.md#decoration-two-sided-impressions-20261209",
+    "theorems": {
+      "formalization/weighted/DecorationTwoSidedImpressions.lean": [
+        "sideWedge_mono",
+        "sideWedges_union",
+        "dilation_image_sideWedge",
+        "full_impression_eq_two_sides",
+        "side_impression_eq_iInter",
+        "side_impression_covariance",
+        "quadratic_full_impression_of_two_seed_sides",
+        "quadratic_full_impression_pullback",
+        "sideWedge_subset_wedge",
+        "sideWedge_nonempty",
+        "sideWedge_preconnected",
+        "centered_wedge_preconnected",
+        "compact_radius_cluster",
+        "side_impression_continuum",
+        "full_impression_continuum",
+        "quadratic_full_pullback_without_landing",
+        "side_seed_from_cylinders",
+        "permittedSide_mono",
+        "interval_permits_side",
+        "persistent_permitted_side",
+        "singleton_side_from_nested_sectors",
+        "quadratic_real_angle_iterate",
+        "quadratic_centered_angle_law",
+        "quadratic_preperiodic_angle_impression",
+        "quadratic_portrait_two_seed_sides",
+        "full_impression_eventually_inside",
+        "quadratic_preperiodic_angle_lands"
+      ],
+      "formalization/weighted/DecorationBoundaryAnchor.lean": [
+        "inverse_escape_weight",
+        "orbit_filled_iff",
+        "orbit_open",
+        "inverse_preserves_julia_anchor",
+        "inverse_limit_maps_filled",
+        "analytic_filled_boundary_anchor_constant",
+        "actual_inverse_limit_constant",
+        "normal_inverse_family_uniform_shrinking"
+      ],
+      "formalization/weighted/DecorationInteriorReturns.lean": [
+        "radial_contact_yields_vertex",
+        "right_clock_cylinder_interior",
+        "late_right_compact_returns",
+        "interior_return_collapse",
+        "normal_interior_return_collapse",
+        "eventually_outside_repelling_ball",
+        "punctured_end_compact_core",
+        "repelling_exceptional_end_singleton",
+        "interior_julia_anchor_of_inside_outside",
+        "finite_vertex_common_clock",
+        "repelling_derivative_local",
+        "compact_repelling_backward_local",
+        "quadratic_repelling_backward_local"
+      ],
+      "formalization/weighted/DecorationNeutralReturns.lean": [
+        "stride_fixed",
+        "actual_prefix_inverse_at_return",
+        "off_anchor_interior",
+        "compact_orbit_pair_core",
+        "exceptional_fixed_or_converges",
+        "fixed_off_anchor_subsingleton",
+        "exceptional_singleton_of_no_nonfixed_convergence",
+        "fatou_interior_saturated_in_end",
+        "critical_open_basin_disjoint_end",
+        "parabolic_exceptional_end_singleton"
+      ],
+      "formalization/weighted/DecorationNativePuzzleGate.lean": [
+        "closed_cut_component_frontier",
+        "closed_cut_piece_fatou_frontier",
+        "iterate_maps_filled_interior",
+        "closed_pullback_frontier_maps_frontier",
+        "closed_pullback_fatou_frontier",
+        "closed_cut_piece_saturates_fatou",
+        "orbit_closed_jordan_branch_bijOn",
+        "invariant_basin_phase_contains_critical",
+        "invariant_critical_basin_no_decoration_escape",
+        "degree_two_central_critical_fiber_singleton",
+        "central_satellite_no_two_full_sheets",
+        "central_rank_one_tail_univalent",
+        "central_rank_one_punctured_cover",
+        "offcritical_fatou_mark_obstruction",
+        "retained_critical_basin_mark_forces_value"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
+    ]
   }
 }
