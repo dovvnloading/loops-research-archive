@@ -6207,6 +6207,16 @@
         "quadratic_portrait_two_seed_sides",
         "full_impression_eventually_inside",
         "quadratic_preperiodic_angle_lands"
+      ],
+      "formalization/weighted/DecorationBoundaryAnchor.lean": [
+        "inverse_escape_weight",
+        "orbit_filled_iff",
+        "orbit_open",
+        "inverse_preserves_julia_anchor",
+        "inverse_limit_maps_filled",
+        "analytic_filled_boundary_anchor_constant",
+        "actual_inverse_limit_constant",
+        "normal_inverse_family_uniform_shrinking"
       ]
     },
     "obligations": [
