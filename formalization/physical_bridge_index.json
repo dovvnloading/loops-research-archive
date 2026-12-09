@@ -6256,7 +6256,11 @@
         "invariant_basin_phase_contains_critical",
         "invariant_critical_basin_no_decoration_escape",
         "degree_two_central_critical_fiber_singleton",
-        "central_satellite_no_two_full_sheets"
+        "central_satellite_no_two_full_sheets",
+        "central_rank_one_tail_univalent",
+        "central_rank_one_punctured_cover",
+        "offcritical_fatou_mark_obstruction",
+        "retained_critical_basin_mark_forces_value"
       ]
     },
     "obligations": [

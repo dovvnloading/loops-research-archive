@@ -1,5 +1,6 @@
 import DecorationNeutralReturns
 import QuadraticLocalRamification
+import TelescopeUnbranchedCover
 
 /-!
 # Native puzzle realization: closure, Fatou saturation, and satellite obstruction
@@ -18,6 +19,7 @@ open Set Metric Function QuadraticEscape LoopsStationaryFiberDynamics
 open DecorationBoundaryAnchor
 open LoopsQuadraticCylinderCensus LoopsQuadraticLocalRamification
 open LoopsQuadraticComponentFiberDegree LoopsStationarySeparatorTransport
+open LoopsQuadraticCylinderRamification
 open scoped BigOperators
 
 set_option maxHeartbeats 2000000
@@ -82,8 +84,10 @@ theorem closed_pullback_frontier_maps_frontier (c : ℂ) (n : ℕ)
     closure_minimal hCV (isClosed_closure.preimage hf)
   refine ⟨hcl hzcl, ?_⟩
   intro h
-  exact Set.disjoint_left.mp (closed_cut_component_frontier S hS a) hz
-    (interior_subset h)
+  have hzS : z ∈ S := by
+    change F z ∈ V
+    exact interior_subset h
+  exact Set.disjoint_left.mp (closed_cut_component_frontier S hS a) hz hzS
 
 /-- Fatou-frontier avoidance is inherited by every actual closed
 pullback component, including branched satellite pullbacks. -/
@@ -153,7 +157,7 @@ theorem orbit_closed_jordan_branch_bijOn (c : ℂ) (n : ℕ)
       rw [← heq, e.symm_apply_apply]
       exact hv
     have hkb (t : ℂ) (ht : t ∈ D) : k (b t) = t := by
-      change e.symm (F (g (e t))) = t
+      change e.symm (orbit c n (g (e t))) = t
       rw [hright (hbV ht), e.symm_apply_apply]
     have hbk (t : ℂ) (ht : t ∈ U) : b (k t) = t := by
       change g (e (e.symm (F t))) = t
@@ -181,13 +185,13 @@ theorem orbit_closed_jordan_branch_bijOn (c : ℂ) (n : ℕ)
     have hmem (w : ℂ) (hw : w ∈ closure U) (hkw : k w = y) : w ∈ ⋂ r, C r := by
       apply mem_iInter.mpr
       intro r
-      apply mem_closure_iff.mpr
+      apply _root_.mem_closure_iff.mpr
       intro O hO hwO
       have hN : IsOpen (O ∩ k ⁻¹' ball y r.val) :=
         hO.inter (isOpen_ball.preimage hk)
       have hwN : w ∈ O ∩ k ⁻¹' ball y r.val :=
         ⟨hwO, by change k w ∈ ball y r.val; rw [hkw]; exact mem_ball_self r.property⟩
-      obtain ⟨t, htN, htU⟩ := mem_closure_iff.mp hw _ hN hwN
+      obtain ⟨t, htN, htU⟩ := _root_.mem_closure_iff.mp hw _ hN hwN
       exact ⟨t, htN.1, ⟨k t, ⟨hkD htU, htN.2⟩, hbk t htU⟩⟩
     have hconst (w : ℂ) (hw : w ∈ ⋂ r, C r) : F w = F x := by
       apply e.symm.injective
@@ -205,7 +209,7 @@ theorem orbit_closed_jordan_branch_bijOn (c : ℂ) (n : ℕ)
       linarith [dist_pos.mpr hn]
     exact PrimeEndSectorFilters.quadratic_iterate_connected_fiber c n
       (⋂ r, C r) hpre (F x) hconst (hmem x hx rfl)
-      (hmem z hz (by change e.symm (F z) = e.symm (F x); rw [he]))
+      (hmem z hz (congrArg (fun u : ℂ => e.symm u) he.symm))
   · intro y hy
     rw [← him] at hy
     exact hy
@@ -340,5 +344,107 @@ theorem central_satellite_no_two_full_sheets (c : ℂ) (q : ℕ)
   rw [h] at huF hvF
   have he : u = v := (Finset.mem_singleton.mp huF).trans (Finset.mem_singleton.mp hvF).symm
   exact Set.disjoint_left.mp hdis hu (he.symm ▸ hv)
+
+
+/-- The central degree-two budget has already been spent at the
+first quadratic step through zero. Consequently the entire actual
+remaining component has rank zero and its tail iterate is univalent. -/
+theorem central_rank_one_tail_univalent (c : ℂ) (n : ℕ)
+    (V : Set ℂ) (hVo : IsOpen V)
+    (hy : (quad c)^[n+1] (0 : ℂ) ∈ V)
+    (hrank : componentReflectionRank c V (n+1) (0 : ℂ) = 1) :
+    InjOn ((quad c)^[n]) (connectedComponentIn ((quad c)^[n] ⁻¹' V) c) := by
+  classical
+  have h0 : (0 : ℂ) ∈ connectedComponentIn ((quad c)^[n+1] ⁻¹' V) (0 : ℂ) :=
+    mem_connectedComponentIn hy
+  have hs := even_component_reflection_of_pair ((quad c)^[n+1]) V
+    (quadratic_positive_iterate_even c (n+1) (by omega)) 0 0 h0 (by simpa using h0)
+  have hc : quad c 0 = c := by simp [quad]
+  have hr := hrank
+  simp only [componentReflectionRank, if_pos hs, hc] at hr
+  have hy' : (quad c)^[n] c ∈ V := by
+    simpa only [Function.iterate_succ_apply, hc] using hy
+  exact quadratic_component_rank_zero_inj c V hVo n c hy' (by omega)
+
+/-- An actual localized central rank-one component is a genuine
+two-sheet covering off its own critical value, even if other global
+components contain additional critical values. No tail-univalence
+hypothesis is imposed: it follows from the exact component rank. -/
+theorem central_rank_one_punctured_cover (c : ℂ) (n : ℕ)
+    (V : Set ℂ) (hVo : IsOpen V) (hVc : IsPreconnected V)
+    (hy : (quad c)^[n+1] (0 : ℂ) ∈ V)
+    (hrank : componentReflectionRank c V (n+1) (0 : ℂ) = 1) :
+    let C := connectedComponentIn (orbit c (n+1) ⁻¹' V) (0 : ℂ)
+    ∃ hm : MapsTo (orbit c (n+1)) C V,
+      IsProperMap (MapsTo.restrict (orbit c (n+1)) C V hm) ∧
+      IsCoveringMapOn (MapsTo.restrict (orbit c (n+1)) C V hm)
+        {v : V | (v : ℂ) ≠ orbit c n c} ∧
+      (∀ v : V, (v : ℂ) ≠ orbit c n c →
+        IsEvenlyCovered (MapsTo.restrict (orbit c (n+1)) C V hm) v (Fin 2)) := by
+  let C := connectedComponentIn (orbit c (n+1) ⁻¹' V) (0 : ℂ)
+  let D := connectedComponentIn (orbit c n ⁻¹' V) c
+  have hc : quad c 0 = c := by simp [quad]
+  have hy' : orbit c n c ∈ V := by
+    rw [LoopsTelescopeRamification.orbit_map_eq_iterate]
+    simpa only [Function.iterate_succ_apply, hc] using hy
+  have h0 : (0 : ℂ) ∈ C := by
+    apply mem_connectedComponentIn
+    rw [mem_preimage, LoopsTelescopeRamification.orbit_map_eq_iterate]
+    exact hy
+  have htail : InjOn (orbit c n) D := by
+    dsimp only [D]
+    rw [LoopsTelescopeRamification.orbit_map_eq_iterate]
+    exact central_rank_one_tail_univalent c n V hVo hy hrank
+  have hB : C = connectedComponentIn ((fun w : ℂ => w^2+c) ⁻¹' D) 0 := by
+    simpa only [C, D, LoopsTelescopeRamification.orbit_map_eq_iterate,
+      Function.iterate_one, hc] using quadratic_split_component c n 1 V hVo 0 hy
+  have hA : C = connectedComponentIn (orbit c 0 ⁻¹' C) 0 := by
+    change C = connectedComponentIn C 0
+    exact Subset.antisymm
+      (isPreconnected_connectedComponentIn.subset_connectedComponentIn h0 subset_rfl)
+      (connectedComponentIn_subset C 0)
+  have hpinj : InjOn (orbit c 0) C := by
+    intro x hx y hy hxy
+    exact hxy
+  have h := LoopsTelescopeUnbranchedCover.quadratic_return_two_sheet_cover c 0 n
+    C C D V 0 rfl hVo hVc hy' rfl hB hA hpinj htail
+  have hclock : 0+1+n = n+1 := by omega
+  rw [hclock] at h
+  obtain ⟨hm, hp, hcover, heven, _⟩ := h
+  exact ⟨hm, hp, hcover, heven⟩
+
+/-- Critical-value avoidance and retention of the same connected
+Fatou mark are incompatible under exterior-cut frontier saturation.
+In particular, a critical value inside an immediate basin cannot
+be removed by a saturated refinement that still meets that basin. -/
+theorem offcritical_fatou_mark_obstruction (c : ℂ) (P B : Set ℂ)
+    (y : ℂ) (hyB : y ∈ B)
+    (hP : IsClosed P)
+    (hfront : Disjoint (interior (quadraticFilled c)) (frontier P))
+    (hp : IsPreconnected B) (hB : B ⊆ interior (quadraticFilled c))
+    (hoff : y ∉ P) :
+    Disjoint P B := by
+  apply Set.disjoint_left.mpr
+  intro x hxP hxB
+  have hdis : Disjoint B (frontier P) :=
+    Set.disjoint_left.mpr (fun _ hz hb => Set.disjoint_left.mp hfront (hB hz) hb)
+  have hsub := LoopsDecorationCriticalCycle.preconnected_avoids_frontier
+    P B hP hp hdis ⟨x, hxP, hxB⟩
+  exact hoff (interior_subset (hsub hyB))
+
+/-- A target that retains a connected Fatou component containing the
+actual critical value necessarily retains that critical value. The
+statement does not require the mark itself to be the critical value. -/
+theorem retained_critical_basin_mark_forces_value (c : ℂ) (q : ℕ)
+    (P B : Set ℂ) (a : ℂ) (haP : a ∈ P) (haB : a ∈ B)
+    (hyB : orbit c q 0 ∈ B) (hP : IsClosed P)
+    (hfront : Disjoint (interior (quadraticFilled c)) (frontier P))
+    (hp : IsPreconnected B) (hB : B ⊆ interior (quadraticFilled c)) :
+    orbit c q 0 ∈ P := by
+  by_contra hoff
+  exact Set.disjoint_left.mp
+    (offcritical_fatou_mark_obstruction c P B (orbit c q 0) hyB hP hfront hp hB hoff)
+    haP haB
+
 
 end DecorationNativePuzzleGate
