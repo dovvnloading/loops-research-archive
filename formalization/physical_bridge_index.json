@@ -6234,6 +6234,17 @@
         "thirds_dyadic_reflection",
         "endpoint_full_of_self_reflecting_sectors",
         "endpoint_full_of_dyadic_thirds"
+      ],
+      "formalization/weighted/DecorationInverseLimitShrinking.lean": [
+        "inverse_escape_scale",
+        "inverse_filled_iff",
+        "inverse_limit_mem_filled",
+        "inverse_exterior_limit_not_interior",
+        "exterior_anchored_inverse_limit_constant",
+        "exterior_anchored_inverse_limit_shrinks",
+        "exterior_anchor_rules_out_large_limit",
+        "singleton_end_exterior_limit",
+        "singleton_physical_end_to_chart"
       ]
     },
     "obligations": [

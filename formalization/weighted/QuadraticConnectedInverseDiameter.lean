@@ -40,7 +40,7 @@ theorem preconnected_equidistant {X : Type*} [MetricSpace X]
     have hyV : y ∈ V := by
       change dist y y < dist y x
       rw [dist_self]
-      exact dist_pos.mpr he.symm
+      exact dist_pos.mpr (Ne.symm he)
     obtain ⟨z,_,hzU,hzV⟩ := hS U V hU hV hcover
       ⟨x,hx,hxU⟩ ⟨y,hy,hyV⟩
     change dist z x < dist z y at hzU
