@@ -6244,6 +6244,19 @@
         "fatou_interior_saturated_in_end",
         "critical_open_basin_disjoint_end",
         "parabolic_exceptional_end_singleton"
+      ],
+      "formalization/weighted/DecorationNativePuzzleGate.lean": [
+        "closed_cut_component_frontier",
+        "closed_cut_piece_fatou_frontier",
+        "iterate_maps_filled_interior",
+        "closed_pullback_frontier_maps_frontier",
+        "closed_pullback_fatou_frontier",
+        "closed_cut_piece_saturates_fatou",
+        "orbit_closed_jordan_branch_bijOn",
+        "invariant_basin_phase_contains_critical",
+        "invariant_critical_basin_no_decoration_escape",
+        "degree_two_central_critical_fiber_singleton",
+        "central_satellite_no_two_full_sheets"
       ]
     },
     "obligations": [

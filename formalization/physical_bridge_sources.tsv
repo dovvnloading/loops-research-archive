@@ -125,6 +125,7 @@ formalization/weighted/CriticalReturnRelationStability.lean	METADATA
 formalization/weighted/CylinderCriticalHit.lean	METADATA
 formalization/weighted/DecorationBoundaryAnchor.lean	METADATA
 formalization/weighted/DecorationInteriorReturns.lean	METADATA
+formalization/weighted/DecorationNativePuzzleGate.lean	METADATA
 formalization/weighted/DecorationNeutralReturns.lean	METADATA
 formalization/weighted/DecorationTwoSidedImpressions.lean	METADATA
 formalization/weighted/DepthGateAncestors.lean	DEPTH
