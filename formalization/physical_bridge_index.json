@@ -6217,6 +6217,16 @@
         "analytic_filled_boundary_anchor_constant",
         "actual_inverse_limit_constant",
         "normal_inverse_family_uniform_shrinking"
+      ],
+      "formalization/weighted/DecorationInteriorReturns.lean": [
+        "radial_contact_yields_vertex",
+        "right_clock_cylinder_interior",
+        "late_right_compact_returns",
+        "interior_return_collapse",
+        "normal_interior_return_collapse",
+        "eventually_outside_repelling_ball",
+        "punctured_end_compact_core",
+        "repelling_exceptional_end_singleton"
       ]
     },
     "obligations": [

@@ -13,6 +13,8 @@ extraction interface is explicit; the escape and rigidity steps are proved.
 
 namespace DecorationBoundaryAnchor
 
+set_option maxHeartbeats 2000000
+
 open Set Filter Topology QuadraticEscape LoopsStationaryFiberDynamics
 
 /-- Exact potential of an actual finite inverse, not a model branch. -/
@@ -67,7 +69,10 @@ theorem inverse_limit_maps_filled (c : ℂ) (U : Set ℂ)
     (hconv : ∀ x ∈ U, Tendsto (fun j => φ j x) atTop (𝓝 (g x))) :
     MapsTo g U (quadraticFilled c) := by
   have hcont : Continuous (fun z : ℂ => escape c z) := by
-    exact escape_continuous.comp (continuous_const.prodMk continuous_id)
+    have hpair : Continuous (fun z : ℂ => (c, z)) :=
+      continuous_const.prodMk continuous_id
+    change Continuous ((fun x : ℂ × ℂ => escape x.1 x.2) ∘ (fun z : ℂ => (c, z)))
+    exact escape_continuous.comp hpair
   intro x hx
   have ht : Tendsto (fun j => escape c (φ j x)) atTop (𝓝 (escape c (g x))) :=
     (hcont.tendsto (g x)).comp (hconv x hx)

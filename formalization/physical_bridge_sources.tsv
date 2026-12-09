@@ -124,6 +124,7 @@ formalization/weighted/CrestResponseLinearization.lean	ALL-PATHS
 formalization/weighted/CriticalReturnRelationStability.lean	METADATA
 formalization/weighted/CylinderCriticalHit.lean	METADATA
 formalization/weighted/DecorationBoundaryAnchor.lean	METADATA
+formalization/weighted/DecorationInteriorReturns.lean	METADATA
 formalization/weighted/DecorationTwoSidedImpressions.lean	METADATA
 formalization/weighted/DepthGateAncestors.lean	DEPTH
 formalization/weighted/DepthGateBase.lean	DEPTH
