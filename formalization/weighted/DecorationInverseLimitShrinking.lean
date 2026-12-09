@@ -45,13 +45,17 @@ theorem inverse_filled_iff (c w z : ℂ) (n : ℕ)
 
 /-- A pointwise limit of longer and longer actual inverse branches
 has zero escape rate. No holomorphy or boundary assumption is needed. -/
+set_option maxHeartbeats 1000000 in
 theorem inverse_limit_mem_filled (c z w : ℂ) (N : ℕ → ℕ)
     (v : ℕ → ℂ) (hN : Tendsto N atTop atTop)
     (hv : Tendsto v atTop (𝓝 w))
     (hinv : ∀ i, orbit c (N i) (v i) = z) :
     w ∈ filledLocus c := by
-  have hcont : Continuous (escape c) :=
-    escape_continuous.comp (continuous_const.prodMk continuous_id)
+  have hpair : Continuous (fun x : ℂ => (c,x)) :=
+    (continuous_const : Continuous (fun _ : ℂ => c)).prodMk continuous_id
+  have hcont : Continuous (escape c) := by
+    have hc := escape_continuous.comp hpair
+    exact hc
   have hlim : Tendsto (fun i => escape c (v i)) atTop (𝓝 (escape c w)) :=
     hcont.continuousAt.tendsto.comp hv
   have hzero : Tendsto (fun i => escape c (v i)) atTop (𝓝 0) := by

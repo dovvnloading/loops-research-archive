@@ -293,8 +293,7 @@ theorem parabolic_quadratic_normal_form (x : ℝ) :
     QuadraticEscape.orbit (1/4:ℂ) 1 ((1/2+x:ℝ):ℂ) =
       ((1/2+x+x^2:ℝ):ℂ) := by
   change (((1/2+x:ℝ):ℂ)^2 + (1/4:ℂ)) = ((1/2+x+x^2:ℝ):ℂ)
-  push_cast
-  ring
+  push_cast <;> ring
 
 theorem parabolic_reciprocal_step (x y : ℝ) (hy : 0 < y)
     (h : x = y+y^2) : 1/y-1/x = 1/(1+y) := by

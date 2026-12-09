@@ -190,21 +190,21 @@ theorem affine_side_wedge_image (s : Bool) (θ ε d t : ℝ) (hd : 0 < d) :
   have hlt (x y : ℝ) : d*x+t < d*y+t ↔ x < y := by
     constructor
     · intro h
-      exact (mul_lt_mul_left hd).mp (by linarith)
+      exact (mul_lt_mul_iff_right₀ hd).mp (by linarith)
     · intro h
       have hh := mul_lt_mul_of_pos_left h hd
       linarith
   have hle (x y : ℝ) : d*x+t ≤ d*y+t ↔ x ≤ y := by
     constructor
     · intro h
-      exact (mul_le_mul_left hd).mp (by linarith)
+      exact (mul_le_mul_iff_right₀ hd).mp (by linarith)
     · intro h
       have hh := mul_le_mul_of_nonneg_left h hd.le
       linarith
   have hpos (x : ℝ) : 0 < d*x ↔ 0 < x := by
     calc
       0 < d*x ↔ d*0 < d*x := by rw [mul_zero]
-      _ ↔ 0 < x := mul_lt_mul_left hd
+      _ ↔ 0 < x := mul_lt_mul_iff_right₀ hd
   have hmem (p : ℝ × ℝ) :
       (d*p.1+t,d*p.2) ∈ sideWedge s (d*θ+t) (d*ε) ↔
         p ∈ sideWedge s θ ε := by
@@ -212,11 +212,11 @@ theorem affine_side_wedge_image (s : Bool) (θ ε d t : ℝ) (hd : 0 < d) :
     · change ((d*θ+t-d*ε < d*p.1+t ∧ d*p.1+t ≤ d*θ+t) ∧
         0 < d*p.2 ∧ d*p.2 < d*ε) ↔ ((θ-ε < p.1 ∧ p.1 ≤ θ) ∧
         0 < p.2 ∧ p.2 < ε)
-      rw [show d*θ+t-d*ε = d*(θ-ε)+t by ring, hlt, hle, hpos, mul_lt_mul_left hd]
+      rw [show d*θ+t-d*ε = d*(θ-ε)+t by ring, hlt, hle, hpos, mul_lt_mul_iff_right₀ hd]
     · change ((d*θ+t ≤ d*p.1+t ∧ d*p.1+t < d*θ+t+d*ε) ∧
         0 < d*p.2 ∧ d*p.2 < d*ε) ↔ ((θ ≤ p.1 ∧ p.1 < θ+ε) ∧
         0 < p.2 ∧ p.2 < ε)
-      rw [show d*θ+t+d*ε = d*(θ+ε)+t by ring, hle, hlt, hpos, mul_lt_mul_left hd]
+      rw [show d*θ+t+d*ε = d*(θ+ε)+t by ring, hle, hlt, hpos, mul_lt_mul_iff_right₀ hd]
   ext p
   constructor
   · rintro ⟨q,hq,rfl⟩
