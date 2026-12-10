@@ -6414,6 +6414,24 @@
         "weight_factor",
         "carry_bounds",
         "carry_strict"
+      ],
+      "formalization/weighted/QuadraticCriticalDigitCoefficients.lean": [
+        "good_zero",
+        "good_add",
+        "good_sub",
+        "power_dvd_power",
+        "good_mul",
+        "good_double",
+        "good_two_monomial",
+        "template_invariants",
+        "model_double_good",
+        "model_defect_good",
+        "orbit_error_good",
+        "template_coeff",
+        "model_coeff",
+        "critical_coeff_oddScale",
+        "oddScale_mul",
+        "oddScale_dvd"
       ]
     },
     "obligations": [
