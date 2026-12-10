@@ -180,3 +180,102 @@ subtransport and per-pair defect reward as a proof object, retaining
 fine occurrence identity and charging unmatched mass rather than
 postulating a global faithful quotient. Literature priority and
 exhaustive archive novelty are not established. Human review: none.
+
+
+## Continuation: projective circular relays and a cumulative forgetting theorem
+
+The next step uses projective likelihood-ratio control, not a lower bound
+on the absolute survival probability. Cohen and Fausti's *Hyperbolic
+contractivity and the Hilbert metric on probability measures* (2023,
+arXiv:2309.02413, sharp total-variation comparison) supplies the classical
+context; the elementary split-mass proof here is self-contained.
+
+### A. The four-mass bound
+
+For nonnegative a,b,c,d with positive totals a+b and c+d, suppose
+L c <= a <= U c and L d <= b <= U d, with U <= s^2 L and s>=1.
+Then
+
+    |a/(a+b) - c/(c+d)| <= (s-1)/(s+1).
+
+Put x=a/(a+b), y=c/(c+d). The sandwich implies both normalized cross
+inequalities x(1-y)<=s^2 y(1-x) and y(1-x)<=s^2 x(1-y).
+For d0=x-y>=0, 4y(1-x)<=(1-d0)^2 by a square.
+The first inequality therefore implies
+4d0 <= (s^2-1)(1-d0)^2. Factoring the difference yields
+[(s-1)-(s+1)d0][(s+1)-(s-1)d0]>=0. The second factor is strictly
+positive, proving the upper bound; reverse the roles for the lower.
+Equality is attained for x=s/(s+1), y=1/(s+1). The normalized finite
+edge-law version applies this to the event a_i>=b_i to obtain
+sum min(a_i,b_i)>=2/(s+1).
+
+### B. A genuine continuum circular-gate estimate
+
+For z in the unit disk and |ζ|=1, the classical disk Poisson kernel
+relative to normalized arclength is K_z(ζ)=(1-|z|^2)/|ζ-z|^2.
+The triangle inequality gives the two pointwise bounds
+(1-r)/(1+r)<=K_z<=(1+r)/(1-r), r=|z|.
+
+Let μ be a nonnegative measure supported on the unit circle, with the
+integrability and positive-total assumptions stated in the Lean theorem.
+It may incorporate any common nonnegative future weight, including a
+weight supported on a tiny surviving arc. For every measurable f in [0,1]
+under these assumptions, define normalized Poisson expectations at z and
+the center using μ. Then
+
+    | ∫K_z f dμ / ∫K_z dμ - ∫f dμ / ∫1 dμ | <= |z|.
+
+This is a continuum integral theorem, not an angular discretization.
+Proof: split both integrals by f and 1-f, integrate the same likelihood
+bounds on each split, and apply A with s=(1+r)/(1-r), L=1/s, U=s.
+The ratio (s-1)/(s+1) simplifies to r. The classical Poisson
+representation identifies the reference normalized arclength with the
+center's harmonic measure; this interpretation is an explicitly imported
+classical result (e.g. Axler, Bourdon and Ramey, *Harmonic Function Theory*,
+2nd ed., Chapter 1). Lean proves the actual kernel inequality and Bochner
+integral comparison; it does not establish the Brownian stopping or
+native KKL identification.
+
+A conformal disk chart centered at one entrance therefore yields a
+survival-uniform contraction for scalar observations of its common exit
+boundary. The size of the survival mass cancels completely. To use this
+as a relay in a physical marked tower one must prove that the two
+entrances have a common genuine disk gate, that the same downstream
+weight applies to the same marked exit occurrences, and that no omitted
+paths are silently assigned to that gate. This is the new geometric
+obligation. A disk chart in an abstract model does not supply it.
+
+### C. A quantitative cumulative clock, not just a persistent-floor test
+
+Assume nonnegative D,c,E and D_(k+1)+c_k D_k<=D_k+E_k.
+For every finite window starting at zero let B_n=sum_(k<n)E_k and
+C_n=sum_(k<n)c_k. Then
+
+    D_n <= B_n + D_0/(1+C_n).
+
+Indeed D_n-B_n<=D_k for every k<n, since the prefix-error-corrected
+range is nonincreasing. Hence C_n(D_n-B_n)<=sum c_k D_k.
+The finite debt identity gives D_n+sum c_k D_k<=D_0+B_n.
+Combining proves (1+C_n)(D_n-B_n)<=D_0. The same estimate applies
+to every shifted window.
+
+Consequently if gains have divergent partial sums from every starting
+index and error tails vanish uniformly over finite windows (in
+particular if nonnegative errors are summable), then D_n -> 0.
+The Lean theorem cumulative_forgetting proves the explicit epsilon
+statement for all sufficiently late indices, not merely a liminf.
+No lower bound on a single c_k is required.
+
+The continuum disk estimate and the cumulative clock are stronger than
+the initial finite packet, but still do not identify the native physical
+marked-width gauge or prove a global Mandelbrot theorem. In particular
+an oscillation estimate cannot detect a constant-mode width defect.
+
+### D. Verification status of the continuation
+
+The first weighted CI run reported two missing noncomputability
+annotations and a simplification goal in the rare-port lemma; the
+following commit repairs those exact diagnostics. New theorems are
+submitted with kernel proof scripts, pending the weighted CI and
+transitive-dependency audit. No proof status is promoted until those
+checks pass.

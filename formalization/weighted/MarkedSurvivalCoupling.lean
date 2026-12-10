@@ -279,3 +279,398 @@ theorem no_raw_overlap_floor (ε : ℝ) (he : 0 < ε) :
   nlinarith [mul_pos he he]
 
 end MarkedSurvivalCoupling
+
+
+namespace MarkedSurvivalCoupling
+
+open scoped BigOperators
+open MeasureTheory
+
+/-- Two-event projective cross-ratio control. The proof needs no positivity
+of the individual event masses, so zero-mass events are allowed. -/
+theorem binary_cross_ratio (x y s : ℝ)
+    (hx : 0 ≤ x ∧ x ≤ 1) (hy : 0 ≤ y ∧ y ≤ 1) (hs : 1 ≤ s)
+    (h : x * (1 - y) ≤ s^2 * y * (1 - x)) :
+    (s + 1) * (x - y) ≤ s - 1 := by
+  by_contra! hn
+  have hle : x - y ≤ 1 := by linarith [hx.2, hy.1]
+  have hquad : 4 * y * (1 - x) ≤ (1 - (x - y))^2 := by
+    nlinarith [sq_nonneg (y - (1 - x))]
+  have hs0 : 0 ≤ s^2 - 1 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hs) (show 0 ≤ s + 1 by linarith)]
+  have hb := mul_le_mul_of_nonneg_left hquad hs0
+  have hc : 4 * (x - y) ≤ (s^2 - 1) * (1 - (x - y))^2 := by
+    nlinarith only [h, hb]
+  have hp : 0 < (s + 1) - (s - 1) * (x - y) := by
+    have hh := mul_le_mul_of_nonneg_left hle (sub_nonneg.mpr hs)
+    linarith
+  have hneg := mul_neg_of_neg_of_pos
+    (show (s - 1) - (s + 1) * (x - y) < 0 by linarith) hp
+  nlinarith only [hc, hneg]
+
+theorem binary_cross_ratio_abs (x y s : ℝ)
+    (hx : 0 ≤ x ∧ x ≤ 1) (hy : 0 ≤ y ∧ y ≤ 1) (hs : 1 ≤ s)
+    (hxy : x * (1 - y) ≤ s^2 * y * (1 - x))
+    (hyx : y * (1 - x) ≤ s^2 * x * (1 - y)) :
+    |x - y| ≤ (s - 1) / (s + 1) := by
+  have hspos : 0 < s + 1 := by linarith
+  have h1 : x - y ≤ (s - 1) / (s + 1) := by
+    apply (le_div_iff₀ hspos).2
+    simpa [mul_comm] using binary_cross_ratio x y s hx hy hs hxy
+  have h2 : y - x ≤ (s - 1) / (s + 1) := by
+    apply (le_div_iff₀ hspos).2
+    simpa [mul_comm] using binary_cross_ratio y x s hy hx hs hyx
+  exact abs_le.mpr ⟨by linarith, h1⟩
+
+/-- Sharp projective comparison of two normalized split masses. -/
+theorem four_mass_cross_ratio (a b c d s : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (hab : 0 < a + b) (hcd : 0 < c + d) (hs : 1 ≤ s)
+    (h1 : a * d ≤ s^2 * c * b) (h2 : c * b ≤ s^2 * a * d) :
+    |a / (a + b) - c / (c + d)| ≤ (s - 1) / (s + 1) := by
+  let x := a / (a + b)
+  let y := c / (c + d)
+  have hx : 0 ≤ x ∧ x ≤ 1 := ⟨div_nonneg ha hab.le,
+    (div_le_one hab).2 (by linarith)⟩
+  have hy : 0 ≤ y ∧ y ≤ 1 := ⟨div_nonneg hc hcd.le,
+    (div_le_one hcd).2 (by linarith)⟩
+  have hx' : 1 - x = b / (a + b) := by
+    dsimp [x]
+    field_simp [ne_of_gt hab] <;> ring
+  have hy' : 1 - y = d / (c + d) := by
+    dsimp [y]
+    field_simp [ne_of_gt hcd] <;> ring
+  have hn : 0 ≤ (a+b)⁻¹ * (c+d)⁻¹ := by positivity
+  have hxy : x * (1-y) ≤ s^2 * y * (1-x) := by
+    rw [hx', hy']
+    dsimp [x, y]
+    calc
+      _ = (a*d) * ((a+b)⁻¹ * (c+d)⁻¹) := by
+        simp only [div_eq_mul_inv]; ring
+      _ ≤ (s^2*c*b) * ((a+b)⁻¹ * (c+d)⁻¹) :=
+        mul_le_mul_of_nonneg_right h1 hn
+      _ = _ := by simp only [div_eq_mul_inv]; ring
+  have hyx : y * (1-x) ≤ s^2 * x * (1-y) := by
+    rw [hx', hy']
+    dsimp [x, y]
+    calc
+      _ = (c*b) * ((a+b)⁻¹ * (c+d)⁻¹) := by
+        simp only [div_eq_mul_inv]; ring
+      _ ≤ (s^2*a*d) * ((a+b)⁻¹ * (c+d)⁻¹) :=
+        mul_le_mul_of_nonneg_right h2 hn
+      _ = _ := by simp only [div_eq_mul_inv]; ring
+  exact binary_cross_ratio_abs x y s hx hy hs hxy hyx
+
+/-- A common likelihood-ratio interval controls normalized masses; its
+absolute scale is immaterial. L and U can include future survival factors. -/
+theorem four_mass_ratio (a b c d L U s : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (hab : 0 < a + b) (hcd : 0 < c + d) (hs : 1 ≤ s)
+    (hLU : U ≤ s^2 * L)
+    (hal : L*c ≤ a) (hau : a ≤ U*c)
+    (hbl : L*d ≤ b) (hbu : b ≤ U*d) :
+    |a / (a + b) - c / (c + d)| ≤ (s - 1) / (s + 1) := by
+  apply four_mass_cross_ratio a b c d s ha hb hc hd hab hcd hs
+  · calc
+      a*d ≤ U*c*d := mul_le_mul_of_nonneg_right hau hd
+      _ ≤ (s^2*L)*c*d := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hLU hc) hd
+      _ = (s^2*c)*(L*d) := by ring
+      _ ≤ _ := by
+        simpa [mul_assoc] using mul_le_mul_of_nonneg_left hbl
+          (show 0 ≤ s^2*c by positivity)
+  · calc
+      c*b ≤ c*(U*d) := mul_le_mul_of_nonneg_left hbu hc
+      _ ≤ c*((s^2*L)*d) := mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_right hLU hd) hc
+      _ = (s^2*d)*(L*c) := by ring
+      _ ≤ (s^2*d)*a := mul_le_mul_of_nonneg_left hal (by positivity)
+      _ = _ := by ring
+
+/-- The two-port extremizer attains the projective bound. -/
+theorem binary_cross_ratio_sharp (s : ℝ) (hs : 1 ≤ s) :
+    let x := s / (s+1)
+    let y := 1 / (s+1)
+    x*(1-y) = s^2*y*(1-x) ∧ |x-y| = (s-1)/(s+1) := by
+  dsimp
+  have h : s+1 ≠ 0 := by linarith
+  have hxy : 0 ≤ s/(s+1) - 1/(s+1) := by
+    have hle := div_le_div_of_nonneg_right hs (show 0 ≤ s+1 by linarith)
+    linarith
+  rw [abs_of_nonneg hxy]
+  constructor <;> field_simp [h] <;> ring
+
+/-- The sharp common mass lower bound for two normalized finite edge laws.
+The proof uses the event where the first law exceeds the second. -/
+theorem normalized_overlap_lower {E : Type*} [Fintype E]
+    (a b : E → ℝ) (L U s : ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)
+    (hat : (∑ i, a i) = 1) (hbt : (∑ i, b i) = 1)
+    (hs : 1 ≤ s) (hLU : U ≤ s^2*L)
+    (hl : ∀ i, L*b i ≤ a i) (hu : ∀ i, a i ≤ U*b i) :
+    2/(s+1) ≤ ∑ i, min (a i) (b i) := by
+  classical
+  let f : E → ℝ := fun i => if b i ≤ a i then 1 else 0
+  have hf : ∀ i, 0 ≤ f i ∧ f i ≤ 1 := by
+    intro i
+    by_cases h : b i ≤ a i <;> simp [f, h]
+  let a1 := ∑ i, a i * f i
+  let a2 := ∑ i, a i * (1-f i)
+  let b1 := ∑ i, b i * f i
+  let b2 := ∑ i, b i * (1-f i)
+  have ha1 : 0 ≤ a1 := Finset.sum_nonneg fun i _ => mul_nonneg (ha i) (hf i).1
+  have ha2 : 0 ≤ a2 := Finset.sum_nonneg fun i _ =>
+    mul_nonneg (ha i) (sub_nonneg.mpr (hf i).2)
+  have hb1 : 0 ≤ b1 := Finset.sum_nonneg fun i _ => mul_nonneg (hb i) (hf i).1
+  have hb2 : 0 ≤ b2 := Finset.sum_nonneg fun i _ =>
+    mul_nonneg (hb i) (sub_nonneg.mpr (hf i).2)
+  have hA : a1+a2 = 1 := by
+    dsimp [a1, a2]
+    rw [← Finset.sum_add_distrib, ← hat]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have hB : b1+b2 = 1 := by
+    dsimp [b1, b2]
+    rw [← Finset.sum_add_distrib, ← hbt]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have hl1 : L*b1 ≤ a1 := by
+    dsimp [a1,b1]
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => by
+      simpa [mul_assoc] using mul_le_mul_of_nonneg_right (hl i) (hf i).1
+  have hu1 : a1 ≤ U*b1 := by
+    dsimp [a1,b1]
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => by
+      simpa [mul_assoc] using mul_le_mul_of_nonneg_right (hu i) (hf i).1
+  have hl2 : L*b2 ≤ a2 := by
+    dsimp [a2,b2]
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => by
+      simpa [mul_assoc] using mul_le_mul_of_nonneg_right (hl i)
+        (sub_nonneg.mpr (hf i).2)
+  have hu2 : a2 ≤ U*b2 := by
+    dsimp [a2,b2]
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => by
+      simpa [mul_assoc] using mul_le_mul_of_nonneg_right (hu i)
+        (sub_nonneg.mpr (hf i).2)
+  have hh := four_mass_ratio a1 a2 b1 b2 L U s ha1 ha2 hb1 hb2
+    (by rw [hA]; norm_num) (by rw [hB]; norm_num) hs hLU hl1 hu1 hl2 hu2
+  rw [hA, hB, div_one, div_one] at hh
+  have heq : (∑ i, min (a i) (b i)) + (a1-b1) = 1 := by
+    dsimp [a1,b1]
+    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, ← hat]
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases h : b i ≤ a i
+    · simp [f, h, min_eq_right h] <;> ring
+    · simp [f, h, min_eq_left (le_of_not_ge h)]
+  have hfrac : 1 - (s-1)/(s+1) = 2/(s+1) := by
+    field_simp [show s+1 ≠ 0 by linarith] <;> ring
+  linarith [le_abs_self (a1-b1)]
+
+/-- Integrating a nonnegative likelihood-ratio sandwich preserves it,
+including for arbitrary common survival measures. -/
+theorem integral_ratio_mass {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) (a b : Ω → ℝ) (L U : ℝ)
+    (ha : Integrable a μ) (hb : Integrable b μ) (hL : 0 ≤ L)
+    (h : ∀ᵐ i ∂μ, 0 ≤ b i ∧ L*b i ≤ a i ∧ a i ≤ U*b i) :
+    0 ≤ (∫ i, a i ∂μ) ∧ 0 ≤ (∫ i, b i ∂μ) ∧
+      L*(∫ i, b i ∂μ) ≤ (∫ i, a i ∂μ) ∧
+      (∫ i, a i ∂μ) ≤ U*(∫ i, b i ∂μ) := by
+  have hb0 : ∀ᵐ i ∂μ, 0 ≤ b i := h.mono fun i hi => hi.1
+  have ha0 : ∀ᵐ i ∂μ, 0 ≤ a i :=
+    h.mono fun i hi => (mul_nonneg hL hi.1).trans hi.2.1
+  have hl : (∫ i, L*b i ∂μ) ≤ ∫ i, a i ∂μ :=
+    integral_mono_ae (hb.const_mul L) ha (h.mono fun i hi => hi.2.1)
+  have hu : (∫ i, a i ∂μ) ≤ ∫ i, U*b i ∂μ :=
+    integral_mono_ae ha (hb.const_mul U) (h.mono fun i hi => hi.2.2)
+  rw [integral_const_mul] at hl hu
+  exact ⟨integral_nonneg_of_ae ha0, integral_nonneg_of_ae hb0, hl, hu⟩
+
+/-- The normalized Poisson density on the unit circle (relative to
+normalized arclength), at z in the open disk. -/
+noncomputable def diskKernel (z ζ : ℂ) : ℝ :=
+  (1-‖z‖^2) / ‖ζ-z‖^2
+
+/-- Exact geometric likelihood-ratio bounds, without an angular mesh. -/
+theorem disk_kernel_bounds (z ζ : ℂ) (hζ : ‖ζ‖ = 1) (hz : ‖z‖ < 1) :
+    (1-‖z‖)/(1+‖z‖) ≤ diskKernel z ζ ∧
+    diskKernel z ζ ≤ (1+‖z‖)/(1-‖z‖) := by
+  let r : ℝ := ‖z‖
+  let d : ℝ := ‖ζ-z‖
+  have hr : 0 ≤ r := norm_nonneg _
+  have hr1 : r < 1 := hz
+  have hlo : 1-r ≤ d := by
+    have h : ‖ζ‖ ≤ ‖ζ-z‖ + ‖z‖ := by
+      calc
+        ‖ζ‖ = ‖ζ-z+z‖ := by rw [sub_add_cancel]
+        _ ≤ _ := norm_add_le _ _
+    rw [hζ] at h
+    dsimp [d,r]
+    linarith
+  have hhi : d ≤ 1+r := by
+    dsimp [d,r]
+    simpa [hζ] using norm_sub_le ζ z
+  have hd : 0 < d := by linarith
+  have hd2 : 0 < d^2 := by positivity
+  have hlsq : (1-r)^2 ≤ d^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hlo) (show 0 ≤ d+(1-r) by linarith)]
+  have hhsq : d^2 ≤ (1+r)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hhi) (show 0 ≤ 1+r+d by linarith)]
+  change (1-r)/(1+r) ≤ (1-r^2)/d^2 ∧ (1-r^2)/d^2 ≤ (1+r)/(1-r)
+  constructor
+  · apply (div_le_div_iff₀ (show 0 < 1+r by linarith) hd2).2
+    nlinarith only [mul_le_mul_of_nonneg_left hhsq (show 0 ≤ 1-r by linarith)]
+  · apply (div_le_div_iff₀ hd2 (show 0 < 1-r by linarith)).2
+    nlinarith only [mul_le_mul_of_nonneg_left hlsq (show 0 ≤ 1+r by linarith)]
+
+/-- Actual continuum gate estimate at the level of Poisson integrals.
+The measure may already include an arbitrary common future survival weight.
+Integrability and positive total masses are explicit hypotheses. -/
+theorem disk_conditioned_expectation (z : ℂ) (hz : ‖z‖ < 1)
+    (μ : Measure ℂ) (hsupp : ∀ᵐ ζ ∂μ, ‖ζ‖ = 1) (f : ℂ → ℝ)
+    (hf : ∀ᵐ ζ ∂μ, 0 ≤ f ζ ∧ f ζ ≤ 1)
+    (ha : Integrable (fun ζ => diskKernel z ζ * f ζ) μ)
+    (hb : Integrable (fun ζ => diskKernel z ζ * (1-f ζ)) μ)
+    (hc : Integrable f μ) (hd : Integrable (fun ζ => 1-f ζ) μ)
+    (hK : 0 < ∫ ζ, diskKernel z ζ ∂μ)
+    (hM : 0 < ∫ _ : ℂ, (1:ℝ) ∂μ) :
+    |(∫ ζ, diskKernel z ζ * f ζ ∂μ)/(∫ ζ, diskKernel z ζ ∂μ) -
+      (∫ ζ, f ζ ∂μ)/(∫ _ : ℂ, (1:ℝ) ∂μ)| ≤ ‖z‖ := by
+  let r := ‖z‖
+  let L := (1-r)/(1+r)
+  let U := (1+r)/(1-r)
+  have hr : 0 ≤ r := norm_nonneg _
+  have hr1 : r < 1 := hz
+  have hL : 0 ≤ L := div_nonneg (by linarith) (by linarith)
+  have hU : 1 ≤ U := by
+    dsimp [U]
+    apply (le_div_iff₀ (show 0 < 1-r by linarith)).2
+    linarith
+  have hLU : U ≤ U^2 * L := by
+    dsimp [U,L]
+    have h1 : 1-r ≠ 0 := by linarith
+    have h2 : 1+r ≠ 0 := by linarith
+    apply le_of_eq
+    field_simp [h1,h2] <;> ring
+  have h1 : ∀ᵐ ζ ∂μ, 0 ≤ f ζ ∧ L*f ζ ≤ diskKernel z ζ*f ζ ∧
+      diskKernel z ζ*f ζ ≤ U*f ζ := by
+    filter_upwards [hsupp,hf] with ζ hζ hfi
+    have h := disk_kernel_bounds z ζ hζ hz
+    exact ⟨hfi.1, mul_le_mul_of_nonneg_right h.1 hfi.1,
+      mul_le_mul_of_nonneg_right h.2 hfi.1⟩
+  have h2 : ∀ᵐ ζ ∂μ, 0 ≤ 1-f ζ ∧
+      L*(1-f ζ) ≤ diskKernel z ζ*(1-f ζ) ∧
+      diskKernel z ζ*(1-f ζ) ≤ U*(1-f ζ) := by
+    filter_upwards [hsupp,hf] with ζ hζ hfi
+    have h := disk_kernel_bounds z ζ hζ hz
+    have hn := sub_nonneg.mpr hfi.2
+    exact ⟨hn, mul_le_mul_of_nonneg_right h.1 hn,
+      mul_le_mul_of_nonneg_right h.2 hn⟩
+  obtain ⟨ha0,hc0,hal,hau⟩ := integral_ratio_mass μ _ _ L U ha hc hL h1
+  obtain ⟨hb0,hd0,hbl,hbu⟩ := integral_ratio_mass μ _ _ L U hb hd hL h2
+  have hsumK : (∫ ζ, diskKernel z ζ*f ζ ∂μ) +
+      (∫ ζ, diskKernel z ζ*(1-f ζ) ∂μ) = ∫ ζ, diskKernel z ζ ∂μ := by
+    rw [← integral_add ha hb]
+    apply integral_congr_ae
+    exact Filter.Eventually.of_forall fun ζ => by ring
+  have hsumM : (∫ ζ, f ζ ∂μ) + (∫ ζ, 1-f ζ ∂μ) = ∫ _ : ℂ, (1:ℝ) ∂μ := by
+    rw [← integral_add hc hd]
+    apply integral_congr_ae
+    exact Filter.Eventually.of_forall fun ζ => by ring
+  have hh := four_mass_ratio
+    (∫ ζ, diskKernel z ζ*f ζ ∂μ) (∫ ζ, diskKernel z ζ*(1-f ζ) ∂μ)
+    (∫ ζ, f ζ ∂μ) (∫ ζ, 1-f ζ ∂μ) L U U
+    ha0 hb0 hc0 hd0 (hsumK.symm ▸ hK) (hsumM.symm ▸ hM)
+    hU hLU hal hau hbl hbu
+  rw [hsumK,hsumM] at hh
+  have hfrac : (U-1)/(U+1) = r := by
+    have h1 : 1-r ≠ 0 := by linarith
+    have h2 : U+1 ≠ 0 := by linarith
+    apply (div_eq_iff h2).2
+    dsimp [U]
+    field_simp [h1] <;> ring
+  rw [hfrac] at hh
+  exact hh
+
+/-- Prefix-corrected oscillation is nonincreasing when gains are
+nonnegative. This includes intervening blocks with zero gain. -/
+theorem prefix_corrected_antitone (D c E : ℕ → ℝ)
+    (hD : ∀ n, 0 ≤ D n) (hc : ∀ n, 0 ≤ c n)
+    (h : ∀ n, D (n+1) + c n * D n ≤ D n + E n) :
+    Antitone (fun n => D n - ∑ k ∈ Finset.range n, E k) := by
+  apply antitone_nat_of_succ_le
+  intro n
+  rw [Finset.sum_range_succ]
+  linarith [h n, mul_nonneg (hc n) (hD n)]
+
+/-- Product-free finite clock estimate. The full error budget enters
+additively, while the initial range is divided by accumulated gain. -/
+theorem accumulated_gain_rate (D c E : ℕ → ℝ)
+    (hD : ∀ n, 0 ≤ D n) (hc : ∀ n, 0 ≤ c n) (hE : ∀ n, 0 ≤ E n)
+    (h : ∀ n, D (n+1) + c n * D n ≤ D n + E n) (n : ℕ) :
+    D n ≤ (∑ k ∈ Finset.range n, E k) +
+      D 0 / (1 + ∑ k ∈ Finset.range n, c k) := by
+  let B := ∑ k ∈ Finset.range n, E k
+  let C := ∑ k ∈ Finset.range n, c k
+  have hC : 0 ≤ C := Finset.sum_nonneg fun k _ => hc k
+  have hpos : 0 < 1+C := by linarith
+  have hanti := prefix_corrected_antitone D c E hD hc h
+  have hfloor : ∀ k < n, D n-B ≤ D k := by
+    intro k hk
+    have hh := hanti (Nat.le_of_lt hk)
+    have hB : 0 ≤ ∑ j ∈ Finset.range k, E j := Finset.sum_nonneg fun j _ => hE j
+    dsimp [B] at *
+    linarith
+  have hs : C*(D n-B) ≤ ∑ k ∈ Finset.range n, c k * D k := by
+    dsimp [C]
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum fun k hk =>
+      mul_le_mul_of_nonneg_left (hfloor k (Finset.mem_range.mp hk)) (hc k)
+  have hd := clock_debt D (fun k => c k * D k) E h n
+  change D n + (∑ k ∈ Finset.range n, c k * D k) ≤ D 0+B at hd
+  change D n ≤ B + D 0/(1+C)
+  have hh : D n-B ≤ D 0/(1+C) := by
+    apply (le_div_iff₀ hpos).2
+    nlinarith only [hs, hd]
+  linarith
+
+/-- Every sufficiently late index is small, not just a subsequence,
+under divergent gains and vanishing tail error budgets. -/
+theorem cumulative_forgetting (D c E : ℕ → ℝ)
+    (hD : ∀ n, 0 ≤ D n) (hc : ∀ n, 0 ≤ c n) (hE : ∀ n, 0 ≤ E n)
+    (h : ∀ n, D (n+1) + c n * D n ≤ D n + E n)
+    (hgain : ∀ m : ℕ, ∀ A : ℝ, ∃ n : ℕ, A < ∑ k ∈ Finset.range n, c (m+k))
+    (htail : ∀ ε : ℝ, 0 < ε → ∃ m : ℕ, ∀ n : ℕ,
+      (∑ k ∈ Finset.range n, E (m+k)) < ε) :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, D n < ε := by
+  intro ε he
+  obtain ⟨m, hm⟩ := htail (ε/2) (by positivity)
+  obtain ⟨N, hN⟩ := hgain m (2*D m/ε)
+  refine ⟨m+N, ?_⟩
+  intro n hn
+  let j := n-m
+  have hj : N ≤ j := by dsimp [j]; omega
+  have hj' : m+j = n := by dsimp [j]; omega
+  have hmono : Monotone (fun i : ℕ => ∑ k ∈ Finset.range i, c (m+k)) := by
+    apply monotone_nat_of_le_succ
+    intro i
+    rw [Finset.sum_range_succ]
+    linarith [hc (m+i)]
+  have hgainj := lt_of_lt_of_le hN (hmono hj)
+  have hshift : ∀ k, D (m+(k+1)) + c (m+k)*D (m+k) ≤ D (m+k)+E (m+k) := by
+    intro k
+    simpa [Nat.add_assoc] using h (m+k)
+  have hr := accumulated_gain_rate (fun k => D (m+k)) (fun k => c (m+k))
+    (fun k => E (m+k)) (fun k => hD _) (fun k => hc _) (fun k => hE _) hshift j
+  simp only [Nat.add_zero] at hr
+  rw [hj'] at hr
+  have hC0 : 0 ≤ ∑ k ∈ Finset.range j, c (m+k) := Finset.sum_nonneg fun k _ => hc _
+  have hfrac : D m / (1 + ∑ k ∈ Finset.range j, c (m+k)) < ε/2 := by
+    apply (div_lt_iff₀ (show 0 < 1 + ∑ k ∈ Finset.range j, c (m+k) by linarith)).2
+    have hh := (div_lt_iff₀ he).1 hgainj
+    nlinarith only [hh, he]
+  linarith [hm j]
+
+end MarkedSurvivalCoupling
