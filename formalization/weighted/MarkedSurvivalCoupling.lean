@@ -20,9 +20,9 @@ def colMass (w : I → J → ℝ) (j : J) : ℝ := ∑ i, w i j
 def mass (w : I → J → ℝ) : ℝ := ∑ i, ∑ j, w i j
 def expectation (p u : I → ℝ) : ℝ := ∑ i, p i * u i
 def survival (p h : I → ℝ) : ℝ := ∑ i, p i * h i
-def tilt (p h : I → ℝ) (a : ℝ) (i : I) : ℝ := p i * h i / a
+noncomputable def tilt (p h : I → ℝ) (a : ℝ) (i : I) : ℝ := p i * h i / a
 
-def matchedTilt (w : I → J → ℝ) (h : I → ℝ) (k : J → ℝ)
+noncomputable def matchedTilt (w : I → J → ℝ) (h : I → ℝ) (k : J → ℝ)
     (a b : ℝ) (i : I) (j : J) : ℝ :=
   w i j * min (h i / a) (k j / b)
 
@@ -270,7 +270,7 @@ theorem rare_shared_port_overlap (t : ℝ) (ht : 0 < t) :
   have h0 : 0 ≤ 1 / (t + 1) := by positivity
   constructor
   · norm_num [min_def]
-  · simp [min_eq_right h0, min_eq_left h0]
+  · rw [min_self, min_eq_right h0, min_eq_left h0, add_zero, add_zero]
 
 theorem no_raw_overlap_floor (ε : ℝ) (he : 0 < ε) :
     ∃ t : ℝ, 0 < t ∧ t / (t + 1) < ε := by
