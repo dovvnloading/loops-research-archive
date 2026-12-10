@@ -98,7 +98,9 @@ theorem suffix_later_target_avoids_critical (c : ℂ) {n j : ℕ}
   rw [← suffix_step_image c hjn ho hv] at hc
   obtain ⟨z,hz,he⟩ := hc
   have he' : z^2+c=c := he
-  have hsq : z*z=0 := by simpa [pow_two] using (add_right_cancel he' : z^2=0)
+  have hsq' : z^2 = 0 := add_right_cancel (show z^2 + c = 0 + c by
+    simpa only [zero_add] using he')
+  have hsq : z*z=0 := by simpa only [pow_two] using hsq'
   have hz0 : z=0 := (mul_eq_zero.mp hsq).elim id id
   have hi := suffix_injective_of_signed c hj hjn.le ho hv hsign
   have hcrit := orbit_injOn_no_critical_visits c (n-j) _
@@ -154,7 +156,7 @@ theorem cyclic_jordan_geometry (J : QuadraticJordanBaseChange)
   rcases h with ⟨hn,hr,hR,hv,hclose,hsign⟩
   have hjordan (j k : ℕ) (hj : j ≤ n) :
       JordanDisk (suffixCore c n (ball 0 (cyclicRadius n r δ k)) j) := by
-    have hlow := cyclic_radius_lower n k hδ.le
+    have hlow := cyclic_radius_lower n k (r := r) hδ.le
     have hup := (cyclic_radius_upper n k hδ.le).trans_lt hbudget
     have he := suffix_small_jordan J c (hr.trans_le hlow) hup
       (ball_subset_ball hlow hv) hsign (n-j) (Nat.sub_le _ _)

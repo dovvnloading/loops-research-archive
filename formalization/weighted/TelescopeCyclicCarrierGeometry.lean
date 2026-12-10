@@ -194,7 +194,7 @@ theorem deep_cyclic_geometry (J : QuadraticJordanBaseChange)
       orbit c 1 '' deepA c n r δ k j = deepB c n r δ k (j+1) := by
   have hn := h.1.1
   have hrR := h.1.2.2.1
-  have hlow (j : ℕ) := cyclic_radius_lower n j hδ.le
+  have hlow (j : ℕ) := cyclic_radius_lower n j (r := r) hδ.le
   have hup (j : ℕ) : cyclicRadius n r δ j < R :=
     (cyclic_radius_upper n j hδ.le).trans_lt hbudget
   have hv (j : ℕ) : orbit c n 0 ∈ returnDisk c n (cyclicRadius n r δ j) k := by
