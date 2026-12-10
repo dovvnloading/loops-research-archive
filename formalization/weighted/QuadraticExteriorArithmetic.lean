@@ -229,7 +229,7 @@ theorem limitCoeff_norm_bound (n k : ℕ) (hk : k < gap n) :
   calc
     padicNorm 2 ((coeff k (logJet n) : ℤ) : ℚ) / (1/2:ℚ)^n ≤ 1 / (1/2:ℚ)^n :=
       div_le_div_of_nonneg_right (padicNorm.of_int (p := 2) (coeff k (logJet n))) (by positivity)
-    _ = (2:ℚ)^n := by rw [one_div, inv_pow]; norm_num
+    _ = (2:ℚ)^n := by rw [one_div, ← inv_pow]; norm_num
 
 theorem limitCoeff_norm_peak (n : ℕ) :
     padicNorm 2 (limitCoeff (gap n)) = (2:ℚ)^(n+1) := by
@@ -240,7 +240,7 @@ theorem limitCoeff_norm_peak (n : ℕ) :
   have hnorm : padicNorm 2 ((2*a+1 : ℤ) : ℚ) = 1 :=
     (padicNorm.int_eq_one_iff (p := 2) _).2 hodd
   rw [ha, padicNorm.div, hnorm, padicNorm_two_pow]
-  rw [one_div, inv_pow]
+  rw [one_div, ← inv_pow]
   norm_num
 
 /-- Every positive coefficient lies in one of the consecutive sharp bands. -/

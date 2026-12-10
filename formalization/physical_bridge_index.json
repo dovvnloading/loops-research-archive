@@ -6398,6 +6398,22 @@
         "gap_band",
         "limitCoeff_norm_linear",
         "weighted_peak"
+      ],
+      "formalization/weighted/QuadraticExteriorBinaryWeights.lean": [
+        "weight_zero",
+        "weight_even",
+        "weight_odd",
+        "weight_pow",
+        "parity_split",
+        "weight_pos",
+        "weight_succ_le",
+        "weight_add_le",
+        "weight_top",
+        "weight_complement",
+        "weight_bound",
+        "weight_factor",
+        "carry_bounds",
+        "carry_strict"
       ]
     },
     "obligations": [
