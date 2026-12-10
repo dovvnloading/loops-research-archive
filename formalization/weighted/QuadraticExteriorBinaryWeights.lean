@@ -75,7 +75,7 @@ theorem weight_top (m k : ℕ) (hk : k < 2^m) :
   | zero =>
     have h : k=0 := by simpa using hk
     subst k
-    simp
+    simp [weight]
   | succ m ih =>
     rw [pow_succ] at hk ⊢
     obtain ⟨u, rfl | rfl⟩ := parity_split k
@@ -121,7 +121,6 @@ theorem weight_factor (k : ℕ) (hk : 0 < k) :
         omega
     · refine ⟨0,a,by simp,?_⟩
       rw [show 2*a+1-1=2*a by omega, weight_even, weight_odd]
-      omega
 
 /-- A carry bound with a one-unit shift. Proving the two variants together
 avoids explicit bit strings or a count of carry locations. -/
@@ -140,7 +139,6 @@ theorem carry_bounds (m : ℕ) :
       simp [ha,hb]
     · intro a b h
       norm_num at h
-      omega
   | succ m ih =>
     constructor
     · intro a b h
