@@ -6604,7 +6604,10 @@
         "Taylor_rawJet",
         "normalizedJet_coeff",
         "iteratedDeriv_locallyUniform",
-        "Taylor_limit"
+        "Taylor_limit",
+        "Taylor_pow",
+        "Taylor_sum",
+        "analytic_no_relation_of_limit"
       ]
     },
     "obligations": [

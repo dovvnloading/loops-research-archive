@@ -108,7 +108,9 @@ theorem Taylor_polynomial (p : Polynomial ℂ) :
     rw [Taylor_add (polynomial_analytic p) (polynomial_analytic q),hp,hq]
   | monomial m a =>
     simp only [Polynomial.eval_monomial,Polynomial.coe_monomial]
-    rw [Taylor_scale,Taylor_pow_id,PowerSeries.C_mul_X_pow_eq_monomial]
+    rw [Taylor_scale,Taylor_pow_id]
+    ext n
+    simp [PowerSeries.coeff_C_mul,PowerSeries.coeff_X_pow,PowerSeries.coeff_monomial]
 
 def reverseFun (m : ℕ) (z : ℂ) : ℂ :=
   ((reversePoly m).map (Int.castRingHom ℂ)).eval z
@@ -134,8 +136,10 @@ theorem Taylor_reverse (m : ℕ) : Taylor (reverseFun m) = zEmbed (rev m) := by
 
 theorem reverseFun_zero (m : ℕ) : reverseFun m 0 = 1 := by
   have h := congrArg (coeff (R := ℂ) 0) (Taylor_reverse m)
-  simpa [Taylor_coeff,iteratedDeriv_zero,zEmbed,coeff_zero_eq_constantCoeff_apply,
-    rev_const] using h
+  change coeff 0 (Taylor (reverseFun m)) = coeff 0 (zEmbed (rev m)) at h
+  rw [Taylor_coeff,iteratedDeriv_zero,zEmbed,PowerSeries.coeff_map,
+    coeff_zero_eq_constantCoeff_apply,rev_const] at h
+  simpa using h
 
 theorem zEmbed_derivative (f : ZSeries) :
     zEmbed (PowerSeries.derivative ℤ f) = PowerSeries.derivative ℂ (zEmbed f) := by
@@ -144,7 +148,9 @@ theorem zEmbed_derivative (f : ZSeries) :
 
 theorem zEmbed_euler (f : ZSeries) :
     zEmbed (euler f) = X*PowerSeries.derivative ℂ (zEmbed f) := by
-  simp [zEmbed,euler,← zEmbed_derivative]
+  calc
+    _ = X*zEmbed (PowerSeries.derivative ℤ f) := by simp [zEmbed,euler]
+    _ = _ := by rw [zEmbed_derivative]
 
 def rawJetFun (m : ℕ) (z : ℂ) : ℂ := z*deriv (reverseFun m) z/reverseFun m z
 
@@ -162,9 +168,8 @@ theorem Taylor_rawJet (m : ℕ) : Taylor (rawJetFun m)=zEmbed (logJet m) := by
     filter_upwards [hn] with z hz
     unfold rawJetFun
     field_simp
-    ring
   have ht := Taylor_congr he
-  rw [Taylor_mul hrev (rawJetFun_analytic m),Taylor_mul analyticAt_id hrev.deriv,
+  rw [Taylor_mul hrev (rawJetFun_analytic m),Taylor_mul (show AnalyticAt ℂ (fun z:ℂ => z) 0 from analyticAt_id) hrev.deriv,
     Taylor_deriv,Taylor_reverse] at ht
   have hx : Taylor (fun z:ℂ => z) = X := by
     simpa using Taylor_pow_id 1
@@ -174,9 +179,10 @@ theorem Taylor_rawJet (m : ℕ) : Taylor (rawJetFun m)=zEmbed (logJet m) := by
     rw [← map_mul,rev_mul_logJet]
   have hr : zEmbed (rev m) ≠ 0 := by
     intro hz
-    have h := congrArg (constantCoeff (R := ℂ)) hz
-    simpa [zEmbed,← coeff_zero_eq_constantCoeff_apply,rev_const,
-      coeff_zero_eq_constantCoeff_apply] using h
+    have h := congrArg (coeff (R := ℂ) 0) hz
+    change coeff 0 (zEmbed (rev m)) = coeff 0 (0:CSeries) at h
+    rw [zEmbed,PowerSeries.coeff_map,coeff_zero_eq_constantCoeff_apply,rev_const,map_zero] at h
+    norm_num at h
   exact mul_left_cancel₀ hr (ht.trans hp.symm)
 
 def normalizedJet (m : ℕ) (z : ℂ) : ℂ := rawJetFun m z/(2:ℂ)^m
@@ -235,6 +241,47 @@ theorem Taylor_limit {U : Set ℂ} (hU : IsOpen U) (h0 : (0:ℂ) ∈ U)
       (𝓝 (limitCoeff n:ℂ)) := tendsto_const_nhds.congr' (he.mono fun _ hh => hh.symm)
   have hEq := tendsto_nhds_unique ht hc
   simpa [complexExterior,embed,exterior] using hEq
+
+
+theorem Taylor_pow {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (n : ℕ) :
+    Taylor (fun z => f z^n) = Taylor f^n := by
+  induction n with
+  | zero => simpa [pow_zero] using Taylor_const 1
+  | succ n ih =>
+    simp only [pow_succ]
+    rw [Taylor_mul (hf.pow n) hf,ih]
+
+theorem Taylor_sum {ι : Type*} (s : Finset ι) (f : ι → ℂ → ℂ)
+    (hf : ∀ i ∈ s, AnalyticAt ℂ (f i) 0) :
+    Taylor (fun z => ∑ i ∈ s, f i z) = ∑ i ∈ s, Taylor (f i) := by
+  ext n
+  rw [Taylor_coeff,iteratedDeriv_fun_sum (fun i hi => (hf i hi).contDiffAt),
+    map_sum,Finset.sum_div]
+  simp only [Taylor_coeff]
+
+/-- The actual analytic germ (when given the specified locally uniform
+limit of the genuine normalized jets) has no nonzero complex polynomial
+relation in any neighborhood of zero. -/
+theorem analytic_no_relation_of_limit {U : Set ℂ} (hU : IsOpen U) (h0 : (0:ℂ) ∈ U)
+    {F : ℂ → ℂ} (hd : ∀ m, DifferentiableOn ℂ (normalizedJet m) U)
+    (hlim : TendstoLocallyUniformlyOn normalizedJet F atTop U)
+    (b : ℕ → Polynomial ℂ) (N : ℕ) (hb : b (N+1) ≠ 0) :
+    ¬ ((fun z => ∑ j ∈ Finset.range (N+2), (b j).eval z*F z^j) =ᶠ[𝓝 0]
+      (fun _ => (0:ℂ))) := by
+  intro hz
+  have hf : AnalyticAt ℂ F 0 :=
+    (hlim.differentiableOn (Filter.Eventually.of_forall hd) hU).analyticAt
+      (hU.mem_nhds h0)
+  have ht := Taylor_congr hz
+  rw [Taylor_sum _ _ (fun j _ => (polynomial_analytic (b j)).mul (hf.pow j)),
+    Taylor_const,map_zero] at ht
+  have he : ∀ j, Taylor (fun z => (b j).eval z*F z^j) =
+      (b j:CSeries)*complexExterior^j := by
+    intro j
+    rw [Taylor_mul (polynomial_analytic (b j)) (hf.pow j),
+      Taylor_polynomial,Taylor_pow hf,Taylor_limit hU h0 hd hlim]
+  simp only [he] at ht
+  exact no_complex_polynomial_relation b N hb ht
 
 end
 end QuadraticExteriorAnalytic
