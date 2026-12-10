@@ -60,7 +60,11 @@ theorem mean_succ (c : ℂ) (n : ℕ) (w : ℂ) :
     average c (fun z => z) (n+1) w = 0 := by
   induction n generalizing w with
   | zero => simp [average]
-  | succ n ih => simp [average, ih]
+  | succ n ih =>
+    change (average c (fun z => z) (n+1) (root c w) +
+      average c (fun z => z) (n+1) (-root c w))/2 = 0
+    rw [ih, ih]
+    ring
 
 theorem one_second (c w : ℂ) :
     average c (fun z => z^2) 1 w = w-c := by
@@ -289,7 +293,8 @@ theorem intensity_scaled (c a : ℂ) (ha : a ≠ 0) :
       field_simp [ha,hc] <;> ring
     have h6 : (a^6*(3*c^2-c^3))/(a^2*(-c))^3 = 1-3*c⁻¹ := by
       field_simp [ha,hc] <;> ring
-    simp [intensity, parameterIntensity, hc, radial, h4, h6]
+    unfold intensity parameterIntensity radial
+    rw [if_neg hc, h4, h6]
 
 theorem intensity_cloud (c a b : ℂ) (ha : a ≠ 0) (n : ℕ) (w : ℂ) :
     intensity (centered c a b (n+3) w 2) (centered c a b (n+3) w 4)
@@ -396,7 +401,8 @@ theorem cross_defect_lipschitz (c d p q t s : ℂ) (k L e : ℝ)
     positivity
   · have hpos : 0 < ‖c‖+‖d‖ :=
       lt_of_le_of_ne (add_nonneg (norm_nonneg _) (norm_nonneg _)) (Ne.symm hz)
-    exact (mul_le_mul_right₀ hpos).mp hsum
+    by_contra! hn
+    exact (not_lt_of_ge hsum) (mul_lt_mul_of_pos_right hn hpos)
 
 /-- Arbitrarily different seeds, depths and chart translations are allowed.
 Only scale noncollapse, upper scale control and two observable errors enter. -/
