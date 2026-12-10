@@ -24,6 +24,10 @@ Lean source: [KKLMarkedContourGrowth.lean](../../formalization/weighted/KKLMarke
 
 5. The endpoint-aware proper-run type proves containment rigidity, including distinct length-M punctures. The arithmetic gate-count lemma finds a birth candidate at the critical degree-two step or a noncritical increase from one gate to two. If a proper zero-weight orbit advances cyclically and a specified phase certifies birth, its zero-weight proper segment ends within one cycle: choose the residue of the difference between the birth phase and the initial phase, then take the next step. Combining this with expanding mass gives nonperiodicity without assuming eventual escape separately. Identification of the candidate gate event with actual edge birth is still geometric input.
 
+6. **Complete-word certificate (new extension).** Under nonempty ordered atom substitutions, iterates preserve concatenation and cannot decrease word length. If a nonempty word returns after q steps, its first atom must have a one-letter q-step image (otherwise the remaining letters cannot shrink enough to compensate); equality of the word then forces the first atom itself to return. Thus excluding singleton periodicity excludes all proper word periodicity. For a finite alphabet of m atoms, absence of singleton cycles is equivalent to every singleton having image length at least two at time m: if it stays a singleton through m steps, m+1 letters lie in an m-element alphabet, and a repeated letter gives a positive period. Conversely, a singleton cycle returns at arbitrarily large multiples of its period and contradicts growth. This is a finite test, not a spectral-radius assertion.
+7. **Quantitative strengthening.** If the finite certificate succeeds, every word of length k grows to length at least 2^q k after qm iterations, by additivity of ordered substitution and induction. A proper contour orbit with the complete ordered-word trace identity and maximal proper length M must saturate whenever 2^q k>M. This includes the punctured-circle length M as proper. The result gives a new model-level saturation criterion independent of a separately chosen edge-weight vector. It is conditional on complete occurrence-preserving substitution and is not claimed for arbitrary selected or compressed native contours.
+8. The proper-run containment theorem now derives monotonicity and plateau equality from one-step length nondecrease, actual positive-time proper-image containment, and injective marked run identification, rather than requiring plateau equality as an independent premise.
+
 The registered declarations are:
 - meets_mem_starts
 - mem_starts_meets
@@ -54,6 +58,21 @@ The registered declarations are:
 - gate_birth_event
 - zero_escape_from_phase_event
 - no_period_with_gate_event
+- wordStep_append
+- wordOrbit_append
+- wordOrbit_cons
+- wordStep_length_ge
+- wordOrbit_length_ge
+- singleton_of_length_one
+- periodic_word_forces_singleton
+- singleton_growth_by_card
+- singleton_cycle_free_iff_card_growth
+- wordOrbit_length_mul
+- wordOrbit_length_doubling
+- proper_trace_orbit
+- no_period_from_word_certificate
+- saturation_from_word_certificate
+- properRun_chain_bound
 
 The argument is all-parameter, not an enumeration. Lean 4.32 and Mathlib are not installed in this execution environment, and outbound git access is unavailable. The registered module is submitted for compilation and the repository's transitive proof audit; no local kernel or full contribution-check pass is asserted.
 
@@ -63,7 +82,7 @@ Ledger: KKL_WAVE_ATOMIC_SOURCE_OCCURRENCE_MANIFEST (source audit prerequisite). 
 
 ## Boundary
 
-This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The finite arithmetic and phase-clock parts of the zero-weight escape mechanism are formalized. Its geometric attachment/preimage-to-edge birth implication and realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. No claim about H1–H4, UPTCR or MLC is made.
+This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The finite arithmetic and phase-clock parts of the zero-weight escape mechanism are formalized. Its geometric attachment/preimage-to-edge birth implication and realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. In the complete-word alternative the native boundary must furnish nonempty ordered atom images, one-step compatibility of the entire proper trace (with all multiplicities) and a finite cardinality-time growth certificate. The mathematical advance is the equivalence of that finite test to atom nonperiodicity and the quantitative saturation bound, not a claim that the actual KKL boundary satisfies the word identity. No claim about H1–H4, UPTCR or MLC is made.
 
 ## Attribution
 

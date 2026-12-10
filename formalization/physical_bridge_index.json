@@ -6299,7 +6299,22 @@
         "distinct_punctures_not_contained",
         "gate_birth_event",
         "zero_escape_from_phase_event",
-        "no_period_with_gate_event"
+        "no_period_with_gate_event",
+        "wordStep_append",
+        "wordOrbit_append",
+        "wordOrbit_cons",
+        "wordStep_length_ge",
+        "wordOrbit_length_ge",
+        "singleton_of_length_one",
+        "periodic_word_forces_singleton",
+        "singleton_growth_by_card",
+        "singleton_cycle_free_iff_card_growth",
+        "wordOrbit_length_mul",
+        "wordOrbit_length_doubling",
+        "proper_trace_orbit",
+        "no_period_from_word_certificate",
+        "saturation_from_word_certificate",
+        "properRun_chain_bound"
       ]
     },
     "obligations": [

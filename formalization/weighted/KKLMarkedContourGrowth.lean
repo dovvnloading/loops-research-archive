@@ -548,4 +548,284 @@ theorem no_period_with_gate_event {α : Type*} {p : ℕ} (hp : 0 < p)
     exact ⟨n, hn⟩
   exact no_proper_period f P μ growth hgrowth hμ hback hstep hzero x hx q hq
 
+
+/-! ## Complete word substitution: a stronger finite certificate
+
+In a complete positively oriented contour substitution, every atom has a
+nonempty ordered image word. When a target interval is proper its trace is
+the concatenation of all those words, with multiplicity. This condition
+must be established geometrically before applying the results below.
+-/
+
+/-- Simultaneous ordered substitution, retaining every occurrence. -/
+def wordStep {A : Type*} (σ : A → List A) (w : List A) : List A :=
+  w.flatMap σ
+
+theorem wordStep_append {A : Type*} (σ : A → List A) (u v : List A) :
+    wordStep σ (u ++ v) = wordStep σ u ++ wordStep σ v := by
+  induction u with
+  | nil => simp [wordStep]
+  | cons a u ih =>
+    change σ a ++ wordStep σ (u ++ v) = (σ a ++ wordStep σ u) ++ wordStep σ v
+    rw [ih, List.append_assoc]
+
+theorem wordOrbit_append {A : Type*} (σ : A → List A) (n : ℕ) (u v : List A) :
+    orbit (wordStep σ) n (u ++ v) =
+      orbit (wordStep σ) n u ++ orbit (wordStep σ) n v := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change wordStep σ (orbit (wordStep σ) n (u ++ v)) =
+      wordStep σ (orbit (wordStep σ) n u) ++ wordStep σ (orbit (wordStep σ) n v)
+    rw [ih, wordStep_append]
+
+theorem wordOrbit_cons {A : Type*} (σ : A → List A) (n : ℕ) (a : A) (w : List A) :
+    orbit (wordStep σ) n (a :: w) =
+      orbit (wordStep σ) n [a] ++ orbit (wordStep σ) n w :=
+  wordOrbit_append σ n [a] w
+
+theorem wordStep_length_ge {A : Type*} (σ : A → List A)
+    (hne : ∀ a, 0 < (σ a).length) (w : List A) :
+    w.length ≤ (wordStep σ w).length := by
+  induction w with
+  | nil => exact Nat.zero_le _
+  | cons a w ih =>
+    change (a :: w).length ≤ (σ a ++ wordStep σ w).length
+    simp only [List.length_cons, List.length_append]
+    have ha := hne a
+    omega
+
+theorem wordOrbit_length_ge {A : Type*} (σ : A → List A)
+    (hne : ∀ a, 0 < (σ a).length) (n : ℕ) (w : List A) :
+    w.length ≤ (orbit (wordStep σ) n w).length := by
+  induction n with
+  | zero => exact le_rfl
+  | succ n ih =>
+    exact ih.trans (wordStep_length_ge σ hne (orbit (wordStep σ) n w))
+
+theorem singleton_of_length_one {A : Type*} (w : List A) (h : w.length = 1) :
+    ∃ a, w = [a] := by
+  cases w with
+  | nil => simp at h
+  | cons a w =>
+    cases w with
+    | nil => exact ⟨a, rfl⟩
+    | cons b w => simp at h
+
+/-- No positive-word cancellation is possible: a periodic nonempty word
+    forces a periodic singleton, of the same (not necessarily least) period. -/
+theorem periodic_word_forces_singleton {A : Type*} (σ : A → List A)
+    (hne : ∀ a, 0 < (σ a).length) (w : List A) (hw : 0 < w.length) (q : ℕ)
+    (hper : orbit (wordStep σ) q w = w) :
+    ∃ a, orbit (wordStep σ) q [a] = [a] := by
+  cases w with
+  | nil => simp at hw
+  | cons a w =>
+    have hlen := congrArg List.length hper
+    rw [wordOrbit_cons, List.length_append, List.length_cons] at hlen
+    have htail := wordOrbit_length_ge σ hne q w
+    have hhead := wordOrbit_length_ge σ hne q [a]
+    change 1 ≤ (orbit (wordStep σ) q [a]).length at hhead
+    have hone : (orbit (wordStep σ) q [a]).length = 1 := by omega
+    obtain ⟨b, hb⟩ := singleton_of_length_one _ hone
+    rw [wordOrbit_cons, hb] at hper
+    change b :: orbit (wordStep σ) q w = a :: w at hper
+    have hba : b = a := (List.cons.inj hper).1
+    exact ⟨a, hb.trans (congrArg (fun c => [c]) hba)⟩
+
+/-- A finite alphabet with no periodic singleton must grow every singleton
+    within one alphabet cardinality, not merely eventually. -/
+theorem singleton_growth_by_card {A : Type*} [Fintype A] (σ : A → List A)
+    (hne : ∀ a, 0 < (σ a).length)
+    (haper : ∀ a : A, ∀ q : ℕ, 0 < q → orbit (wordStep σ) q [a] ≠ [a])
+    (a : A) : 2 ≤ (orbit (wordStep σ) (Fintype.card A) [a]).length := by
+  classical
+  let N := Fintype.card A
+  change 2 ≤ (orbit (wordStep σ) N [a]).length
+  by_contra hnot
+  have hlen : ∀ i ≤ N, (orbit (wordStep σ) i [a]).length = 1 := by
+    intro i hi
+    have hlo := wordOrbit_length_ge σ hne i [a]
+    change 1 ≤ (orbit (wordStep σ) i [a]).length at hlo
+    have hhi := wordOrbit_length_ge σ hne (N - i) (orbit (wordStep σ) i [a])
+    rw [← orbit_add, show i + (N - i) = N by omega] at hhi
+    omega
+  let pick : ℕ → A := fun i => (orbit (wordStep σ) i [a]).headD a
+  have hsingle : ∀ i < N + 1, orbit (wordStep σ) i [a] = [pick i] := by
+    intro i hi
+    obtain ⟨b, hb⟩ := singleton_of_length_one _ (hlen i (by omega))
+    simp [pick, hb]
+  have hstrict : ∀ i j, i < j → j < N + 1 → pick i ≠ pick j := by
+    intro i j hij hj he
+    have hi : i < N + 1 := by omega
+    apply haper (pick i) (j - i) (by omega)
+    calc
+      orbit (wordStep σ) (j - i) [pick i] =
+          orbit (wordStep σ) (i + (j - i)) [a] := by
+            rw [orbit_add, hsingle i hi]
+      _ = [pick i] := by
+        rw [show i + (j - i) = j by omega, hsingle j hj, he]
+  have hinj : ∀ i < N + 1, ∀ j < N + 1, pick i = pick j → i = j := by
+    intro i hi j hj he
+    by_contra hne'
+    rcases lt_or_gt_of_ne hne' with hlt | hlt
+    · exact hstrict i j hlt hj he
+    · exact hstrict j i hlt hi he.symm
+  have hm : ∀ i < N + 1, pick i ∈ (Finset.univ : Finset A) :=
+    fun _ _ => Finset.mem_univ _
+  have hc := Finset.le_card_of_inj_on_range pick hm hinj
+  rw [Finset.card_univ] at hc
+  change N + 1 ≤ N at hc
+  omega
+
+/-- Conversely the cardinality-time growth test excludes every positive
+    singleton period. Thus the test is finite and both necessary and sufficient. -/
+theorem singleton_cycle_free_iff_card_growth {A : Type*} [Fintype A]
+    (σ : A → List A) (hne : ∀ a, 0 < (σ a).length) :
+    (∀ a : A, ∀ q : ℕ, 0 < q → orbit (wordStep σ) q [a] ≠ [a]) ↔
+      (∀ a : A, 2 ≤ (orbit (wordStep σ) (Fintype.card A) [a]).length) := by
+  constructor
+  · intro h a
+    exact singleton_growth_by_card σ hne h a
+  · intro h a q hq hper
+    let N := Fintype.card A
+    let t := (N + 1) * q
+    have hNt : N ≤ t := by
+      dsimp [t]
+      calc
+        N ≤ N + 1 := by omega
+        _ = (N + 1) * 1 := by simp
+        _ ≤ (N + 1) * q := Nat.mul_le_mul_left _ (by omega)
+    have he : orbit (wordStep σ) t [a] = [a] :=
+      period_multiple (wordStep σ) hper (N + 1)
+    have hm := wordOrbit_length_ge σ hne (t - N) (orbit (wordStep σ) N [a])
+    rw [← orbit_add, show N + (t - N) = t by omega, he] at hm
+    have hg := h a
+    change 2 ≤ (orbit (wordStep σ) N [a]).length at hg
+    change (orbit (wordStep σ) N [a]).length ≤ 1 at hm
+    omega
+
+/-- A uniform lower bound for singleton image lengths adds across any word;
+    it does not collapse repeated letters to a set. -/
+theorem wordOrbit_length_mul {A : Type*} (σ : A → List A) (n C : ℕ)
+    (h : ∀ a, C ≤ (orbit (wordStep σ) n [a]).length) (w : List A) :
+    C * w.length ≤ (orbit (wordStep σ) n w).length := by
+  induction w with
+  | nil => simp
+  | cons a w ih =>
+    rw [wordOrbit_cons, List.length_append, List.length_cons, Nat.mul_succ]
+    have ha := h a
+    omega
+
+theorem wordOrbit_length_doubling {A : Type*} (σ : A → List A) (n : ℕ)
+    (h : ∀ a, 2 ≤ (orbit (wordStep σ) n [a]).length) (q : ℕ) (w : List A) :
+    2^q * w.length ≤ (orbit (wordStep σ) (q * n) w).length := by
+  induction q with
+  | zero => simp [orbit]
+  | succ q ih =>
+    rw [Nat.succ_mul, orbit_add, pow_succ]
+    calc
+      (2^q * 2) * w.length = 2 * (2^q * w.length) := by ac_rfl
+      _ ≤ 2 * (orbit (wordStep σ) (q * n) w).length := Nat.mul_le_mul_left _ ih
+      _ ≤ (orbit (wordStep σ) n (orbit (wordStep σ) (q * n) w)).length :=
+        wordOrbit_length_mul σ n 2 h _
+
+/-- A proper contour orbit has the complete word substitution trace, provided
+    the one-step geometric identification holds on every proper image. -/
+theorem proper_trace_orbit {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → trace (f x) = wordStep σ (trace x))
+    (n : ℕ) (x : S) (hp : P (orbit f n x)) :
+    trace (orbit f n x) = orbit (wordStep σ) n (trace x) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change P (f (orbit f n x)) at hp
+    change trace (f (orbit f n x)) = wordStep σ (orbit (wordStep σ) n (trace x))
+    rw [htrace _ hp, ih (hback _ hp)]
+
+/-- An atom-level finite certificate suffices for proper-contour nonperiodicity.
+    No separate Perron--Frobenius mass on arbitrary intervals is needed. -/
+theorem no_period_from_word_certificate {S A : Type*} [Fintype A]
+    (f : S → S) (P : S → Prop) (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → trace (f x) = wordStep σ (trace x))
+    (hpositive : ∀ x, P x → 0 < (trace x).length)
+    (hne : ∀ a, 0 < (σ a).length)
+    (hcard : ∀ a, 2 ≤ (orbit (wordStep σ) (Fintype.card A) [a]).length)
+    (x : S) (hx : P x) (q : ℕ) (hq : 0 < q) :
+    orbit f q x ≠ x := by
+  intro he
+  have hp : P (orbit f q x) := by rw [he]; exact hx
+  have ht := proper_trace_orbit f P trace σ hback htrace q x hp
+  rw [he] at ht
+  obtain ⟨a, ha⟩ := periodic_word_forces_singleton σ hne (trace x)
+    (hpositive x hx) q ht.symm
+  exact (singleton_cycle_free_iff_card_growth σ hne).mpr hcard a q hq ha
+
+/-- Quantitative saturation: once the exponential lower bound exceeds the
+    maximal proper trace length, the orbit cannot remain proper. -/
+theorem saturation_from_word_certificate {S A : Type*} [Fintype A]
+    (f : S → S) (P : S → Prop) (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → trace (f x) = wordStep σ (trace x))
+    (M : ℕ) (hbound : ∀ x, P x → (trace x).length ≤ M)
+    (hcard : ∀ a, 2 ≤ (orbit (wordStep σ) (Fintype.card A) [a]).length)
+    (x : S) (q : ℕ) (hexcess : M < 2^q * (trace x).length) :
+    ¬ P (orbit f (q * Fintype.card A) x) := by
+  intro hp
+  have ht := proper_trace_orbit f P trace σ hback htrace (q * Fintype.card A) x hp
+  have hg := wordOrbit_length_doubling σ (Fintype.card A) hcard q (trace x)
+  rw [← ht] at hg
+  exact (not_lt_of_ge (hg.trans (hbound _ hp))) hexcess
+
+/-- The containment formulation of the visit chain does not have to assume
+    plateau equality: nondecrease and equality follow from the actual
+    proper-image containment witnesses. -/
+theorem properRun_chain_bound {S : Type*} {M : ℕ}
+    (f : S → S) (P : S → Prop) (run : S → ProperRun M)
+    (hback : ∀ x, P (f x) → P x)
+    (hstep : ∀ x, P (f x) → (run x).length ≤ (run (f x)).length)
+    (haper : ∀ x, P x → ∀ q, 0 < q → orbit f q x ≠ x)
+    (hinjective : ∀ a b, P a → P b → run a = run b → a = b)
+    (x : ℕ → S) (d : ℕ → ℕ) (n r K : ℕ)
+    (hp : ∀ i < n, P (x i))
+    (hlen : ∀ i < n, (run (x i)).length ≤ K)
+    (hmeet : ∀ i < n, Meets (run (x i)).start (run (x i)).length r)
+    (hpos : ∀ i, i + 1 < n → 0 < d i)
+    (hcontain : ∀ i, i + 1 < n →
+      P (orbit f (d i) (x i)) ∧
+      Contained (run (orbit f (d i) (x i))) (run (x (i + 1)))) :
+    n ≤ slotCount r K := by
+  let len : S → ℕ := fun y => (run y).length
+  have hlocal : ∀ i, i + 1 < n → len (x i) ≤ len (x (i + 1)) := by
+    intro i hi
+    obtain ⟨hproper, hc⟩ := hcontain i hi
+    exact (orbit_length_mono f P len hback hstep (d i) (x i) hproper).trans
+      (contained_length hc)
+  have hmono : ∀ i j, i ≤ j → j < n → len (x i) ≤ len (x j) := by
+    intro i j hij hj
+    induction j with
+    | zero =>
+      have he : i = 0 := by omega
+      rw [he]
+    | succ j ih =>
+      by_cases he : i = j + 1
+      · rw [he]
+      · have hle : i ≤ j := by omega
+        exact (ih hle (by omega)).trans (hlocal j hj)
+  have heq : ∀ i, i + 1 < n → len (x i) = len (x (i + 1)) →
+      orbit f (d i) (x i) = x (i + 1) := by
+    intro i hi he
+    obtain ⟨hproper, hc⟩ := hcontain i hi
+    have hlo := orbit_length_mono f P len hback hstep (d i) (x i) hproper
+    have hhi : len (orbit f (d i) (x i)) ≤ len (x (i + 1)) := contained_length hc
+    have hlenEq : len (orbit f (d i) (x i)) = len (x (i + 1)) := by omega
+    exact hinjective _ _ hproper (hp _ hi) (contained_same_length hc hlenEq)
+  exact critical_chain_bound f P len (fun y => (run y).start) haper
+    (fun a b ha hb hl hs => hinjective a b ha hb (properRun_eq hs hl))
+    x d n r K hp (fun i hi => ⟨(run (x i)).positive, hlen i hi⟩)
+    hmeet hmono hpos heq
+
 end KKLMarkedContourGrowth
