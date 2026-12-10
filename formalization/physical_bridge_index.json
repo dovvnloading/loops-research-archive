@@ -6586,6 +6586,16 @@
         "padicNorm_prime_pow",
         "firstCoeff_norm",
         "firstCoeff_nonpower_obstruction"
+      ],
+      "formalization/weighted/MultibrotResidueFrobenius.lean": [
+        "sum_frobenius_fixed",
+        "pow_add_period",
+        "pow_add_multiple_period",
+        "pow_eq_reduced",
+        "positive_pow_eq_of_shifted_residue",
+        "digit_unit_product",
+        "boxMonomial_period",
+        "box_sum_periodic"
       ]
     },
     "obligations": [

@@ -207,6 +207,7 @@ formalization/weighted/MarkedSlitDiskHomotopy.lean	SLIT-CLASSES
 formalization/weighted/MarkedSlitTransport.lean	SLIT-CLASSES
 formalization/weighted/MarkedWaveSuprema.lean	GAIN
 formalization/weighted/MultibrotDigitArithmetic.lean	METADATA
+formalization/weighted/MultibrotResidueFrobenius.lean	METADATA
 formalization/weighted/NativeWaveGate.lean	CUTS CREST
 formalization/weighted/NearTwoInverse.lean	METADATA
 formalization/weighted/NearTwoProduct.lean	METADATA
