@@ -181,7 +181,7 @@ theorem advance_sound (a b : ℤ) (ε : ℕ) (B : Ball) (c z : ℂ)
   calc
     _ ≤ ((2*N+E)*E)/SR^2+(ε:ℝ)/SR+2/SR := htotal
     _ ≤ (((k/S:ℕ):ℝ)+1)/SR+(ε:ℝ)/SR+2/SR :=
-      add_le_add_right (add_le_add_right hq _) _
+      add_le_add (add_le_add hq le_rfl) le_rfl
     _ = _ := by ring
 
 theorem zero_encloses : Encloses zero 0 := by
@@ -213,7 +213,7 @@ theorem escaped_sound (B : Ball) (z : ℂ) (hz : Encloses B z)
     rwa [show z-(z-point B.u B.v)=point B.u B.v by abel] at hx
   have hh'' : 5+(B.e:ℝ)/SR < (loNorm B.u B.v:ℝ)/SR := by
     calc
-      _ = (5*SR+(B.e:ℝ))/SR := by field_simp [SR_pos.ne']; ring
+      _ = (5*SR+(B.e:ℝ))/SR := by field_simp [SR_pos.ne'] <;> ring
       _ < _ := div_lt_div_of_pos_right hh' SR_pos
   unfold Encloses at hz
   linarith

@@ -171,3 +171,7 @@ The independently executed byte-identical Python certificate (blob 98e348cabec3c
 Lean source: DyadicOrbitBalls.lean (outward arithmetic and universal orbit semantics), BasilicaFiniteBarrier.lean (adaptive wall soundness, finite certificate and trapping, actual parameter obstruction). The new certificate is written using kernel reduction rather than external native proof trust; the latest build must confirm its elaboration and runtime feasibility. The Python certificate is an independent exact check of the arithmetic, not a claim that Lean compilation has already succeeded.
 
 Run: python contributions/persistent_parameter_joins_20261210/check_basilica_barrier.py
+
+### Explicit all-later graph obstruction
+
+The finite wall yields, for every `54 ≤ n ≤ m`, failure of `GridTest rationalGrid (15/256) (29/512) n m`, despite `29/512 + mesh n + mesh m ≤ 15/256`. Hence there is a genuine graph cut, not merely an endpoint outside the window, and a squared bad-distance witness below `(29/512)^2`. The proof uses the wall at carrier 54, the rational-grid covering property, triangle inequalities and monotonicity; it does not enumerate those late graphs. This is a fixed-radius upper bound and does not settle all-scale positivity. The latest theorem source remains subject to Lean CI verification.

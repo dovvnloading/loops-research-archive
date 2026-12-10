@@ -127,8 +127,14 @@ theorem horizontal_gap (e t : ℝ) (he : 0 < e) (he8 : e ≤ 1/8)
     dsimp [d]
     linarith
   have heq : rightPoint e t-leftPoint e t = (d:ℂ) := by
-    apply Complex.ext <;> simp [rightPoint,leftPoint,d,alpha,beta,Complex.sub_re,
-      Complex.sub_im] <;> ring
+    apply Complex.ext
+    · rw [Complex.sub_re, Complex.ofReal_re]
+      change (-3/4+(alpha e+1/4)*t^2-(alpha e)^2/4*t^4)-(-3/4-beta e*t^2) = d
+      dsimp [d,alpha,beta]
+      ring
+    · rw [Complex.sub_im, Complex.ofReal_im]
+      change (t-alpha e/2*t^3)-(t-alpha e/2*t^3) = 0
+      ring
   rw [dist_eq_norm,heq,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hd]
   dsimp [d]
   exact sub_le_self _ (by positivity)

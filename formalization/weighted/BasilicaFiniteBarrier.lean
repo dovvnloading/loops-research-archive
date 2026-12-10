@@ -12,7 +12,7 @@ namespace LoopsBasilicaFiniteBarrier
 
 open Set Metric
 open LoopsDyadicOrbitBalls LoopsPersistentParameterJoins
-open LoopsRationalParameterGrid LoopsPersistenceDefects
+open LoopsRationalParameterGrid LoopsPersistenceDefects LoopsPersistentDiskGraph
 open LoopsQuadraticTrappingEscape LoopsQuadraticTransversality
 
 def wallRe : ℤ := -13835058055282163712
@@ -322,5 +322,69 @@ theorem actual_parameter_obstruction (δ : ℝ) (hd : 7/128 < δ) :
   have hm := hz.1
   rw [← stage_limit] at hm
   exact ⟨mem_iInter.mp hm 54,hz.2⟩
+
+/-- The finite wall persists through all later continuous carrier clocks. -/
+theorem stage_failure_all_later_clocks (n m : ℕ) (hn : 54 ≤ n)
+    (δ : ℝ) (hd : 7/128 < δ) : ¬ StageTest stage (1/16) δ n m := by
+  intro h
+  exact stage54_failure_all_endpoint_clocks m δ hd
+    (stageTest_mono stage stage_antitone le_rfl le_rfl hn le_rfl h)
+
+/-- A finite physical wall gives an explicit finite-graph bound, not
+merely a nonconstructive sufficiently-late carrier clock. -/
+theorem wall_forces_grid_failure (n m : ℕ) (hn : 54 ≤ n)
+    (r δ : ℝ) (hr : r+mesh n+mesh m ≤ 1/16)
+    (hd : 7/128+2*mesh m < δ) : ¬ GridTest rationalGrid r δ n m := by
+  intro h
+  have ha_m := interior_subset (rationalGrid_padding m a_mem_parameter)
+  have hb_m := interior_subset (rationalGrid_padding m b_mem_parameter)
+  have ha_n := interior_subset (rationalGrid_padding n a_mem_parameter)
+  have hb_n := interior_subset (rationalGrid_padding n b_mem_parameter)
+  obtain ⟨x,hx,hax⟩ := (mem_carrier_iff rationalGrid m a).mp ha_m
+  obtain ⟨y,hy,hby⟩ := (mem_carrier_iff rationalGrid m b).mp hb_m
+  obtain ⟨u,hu,hau⟩ := (mem_carrier_iff rationalGrid n a).mp ha_n
+  obtain ⟨v,hv,hbv⟩ := (mem_carrier_iff rationalGrid n b).mp hb_n
+  have h1 : dist a x ≤ mesh m := hax
+  have h2 : dist b y ≤ mesh m := hby
+  have hxy : dist x y < δ := by
+    have ht := dist_triangle x a y
+    rw [dist_comm x a] at ht
+    linarith [dist_triangle a b y,pair_gap]
+  have hreach := h x hx y hy hxy u hu v hv ⟨a,hau,hax⟩ ⟨b,hbv,hby⟩
+  have hj := localReach_join rationalGrid n x r hreach hau hbv
+  apply stage54_obstruction
+  apply connectedComponentIn_mono a ?_ hj
+  intro z hz
+  have hs := localCarrier_subset rationalGrid n x r hz
+  refine ⟨stage_antitone hn (rationalGrid_upper n hs.1),?_⟩
+  have hzx : dist z x ≤ r+mesh n := hs.2
+  change dist z a ≤ 1/16
+  linarith [dist_triangle_right z a x]
+
+theorem late_mesh_bound (n : ℕ) (hn : 54 ≤ n) : mesh n ≤ 1/2048 := by
+  have h := mesh_error n 2 (by omega)
+  norm_num at h
+  linarith
+
+/-- Every sufficiently deep clock pair starting at 54 fails at these
+explicit rational radii. At the same time the endpoint tolerance plus
+both meshes fits inside the carrier radius: no clipping explanation. -/
+theorem explicit_graph_failure (n m : ℕ) (hn : 54 ≤ n) (hm : n ≤ m) :
+    ¬ GridTest rationalGrid (15/256) (29/512) n m ∧
+      (29/512:ℝ)+mesh n+mesh m ≤ 15/256 := by
+  have h₁ := late_mesh_bound n hn
+  have h₂ := late_mesh_bound m (hn.trans hm)
+  exact ⟨wall_forces_grid_failure n m hn _ _ (by linarith) (by linarith),
+    by linarith⟩
+
+/-- An exact threshold witness exists below the explicit squared bound
+for every such pair of clocks, without enumerating the enormous graph. -/
+theorem explicit_squared_defect (n m : ℕ) (hn : 54 ≤ n) (hm : n ≤ m) :
+    ∃ s ∈ badSquared rationalGrid n m (15/256), s < (29/512:ℝ)^2 := by
+  by_contra h
+  push_neg at h
+  exact (explicit_graph_failure n m hn hm).1
+    ((gridTest_iff_squared_spectrum rationalGrid n m (15/256) (29/512)
+      (by norm_num)).mpr h)
 
 end LoopsBasilicaFiniteBarrier

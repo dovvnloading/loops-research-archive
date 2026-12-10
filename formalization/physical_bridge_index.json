@@ -6505,7 +6505,12 @@
         "pair_gap",
         "stage54_obstruction",
         "stage54_failure_all_endpoint_clocks",
-        "actual_parameter_obstruction"
+        "actual_parameter_obstruction",
+        "stage_failure_all_later_clocks",
+        "wall_forces_grid_failure",
+        "late_mesh_bound",
+        "explicit_graph_failure",
+        "explicit_squared_defect"
       ]
     },
     "obligations": [
