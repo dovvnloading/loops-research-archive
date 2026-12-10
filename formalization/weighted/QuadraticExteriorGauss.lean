@@ -124,12 +124,15 @@ theorem peak_mul (r : ℚ) (hr : 0 < r) (f g : QSeries) (B C : ℚ)
         push_neg at h
         exact hne (Prod.ext h.1 h.2)
       have hlt : a < i ∨ b < j := by omega
-      apply (mul_lt_mul_right₀ (pow_pos hr (i+j))).mp
-      change padicNorm 2 (coeff a f*coeff b g)*r^(i+j) <
-        padicNorm 2 (coeff i f*coeff j g)*r^(i+j)
-      rw [weighted_pair r f g a b (i+j) hs, weighted_pair r f g i j (i+j) rfl,
-        hf.2.1,hg.2.1]
-      exact pair_strict r hr f g B C hB hC i j hf hg a b hlt
+      have hw : padicNorm 2 (coeff a f*coeff b g)*r^(i+j) <
+          padicNorm 2 (coeff i f*coeff j g)*r^(i+j) := by
+        rw [weighted_pair r f g a b (i+j) hs, weighted_pair r f g i j (i+j) rfl,
+          hf.2.1,hg.2.1]
+        exact pair_strict r hr f g B C hB hC i j hf hg a b hlt
+      change padicNorm 2 (coeff a f*coeff b g) <
+        padicNorm 2 (coeff i f*coeff j g)
+      by_contra! hn
+      exact (not_lt_of_ge (mul_le_mul_of_nonneg_right hn (pow_pos hr (i+j)).le)) hw
     change padicNorm 2 (∑ p ∈ s,z p)*r^(i+j) = B*C
     rw [IsNonarchimedean.apply_sum_eq_of_lt
       (f := padicNorm 2) (fun _ _ => padicNorm.nonarchimedean)
@@ -226,7 +229,10 @@ theorem exterior_peak_unbounded (T : ℚ) :
     have h3 : n < (2:ℕ)^(n+1) := by omega
     exact hn.trans (by exact_mod_cast h3)
   let D : ℚ := (gap m:ℚ)+1
-  have hD : 1 ≤ D := by dsimp [D]; positivity
+  have hD : 1 ≤ D := by
+    have h0 : 0 ≤ (gap m:ℚ) := by positivity
+    dsimp [D]
+    linarith
   let δ : ℚ := 1/(2*D)
   have hδ : 0 < δ := by dsimp [δ]; positivity
   have hδ1 : δ ≤ 1/2 := by
@@ -275,8 +281,9 @@ theorem poly_bound (r : ℚ) (hr : 0 ≤ r) (hr1 : r ≤ 1) (p : Polynomial ℚ)
   · calc
       _ ≤ padicNorm 2 (p.coeff k) :=
         mul_le_of_le_one_right (padicNorm.nonneg _) (pow_le_one₀ hr hr1)
-      _ ≤ _ := Finset.single_le_sum (fun _ _ => padicNorm.nonneg _)
-        (Finset.mem_range.mpr (by omega))
+      _ ≤ _ := Finset.single_le_sum
+        (s:=Finset.range (p.natDegree+1)) (f:=fun j => padicNorm 2 (p.coeff j))
+        (fun _ _ => padicNorm.nonneg _) (Finset.mem_range.mpr (by omega))
   · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega),padicNorm.zero,zero_mul]
     exact polyBudget_nonneg p
 
@@ -380,7 +387,7 @@ theorem no_polynomial_relation (b : ℕ → Polynomial ℚ) (N : ℕ)
   have he : (p:QSeries)*exterior^(N+1) =
       -(∑ j ∈ Finset.range (N+1),(b j:QSeries)*exterior^j) := by
     change (b (N+1):QSeries)*exterior^(N+1) = _
-    exact eq_neg_of_add_eq_zero_left hz
+    exact eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact hz)
   have h := htop.2.1
   rw [he,W_neg] at h
   have hh := hlow (l+u)
