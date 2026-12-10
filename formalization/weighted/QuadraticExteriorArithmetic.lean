@@ -14,6 +14,7 @@ namespace QuadraticExteriorArithmetic
 
 noncomputable section
 open PowerSeries
+set_option maxHeartbeats 800000
 
 abbrev ZSeries := PowerSeries ℤ
 
@@ -161,11 +162,12 @@ theorem jet_coeff_first (n : ℕ) :
     Nat.sub_self, coeff_zero_eq_constantCoeff_apply, stepFactor_const] at h
   omega
 
-def normCoeff (n k : ℕ) : ℚ := (coeff k (logJet n) : ℚ) / (2:ℚ)^n
+def normCoeff (n k : ℕ) : ℚ := ((coeff k (logJet n) : ℤ) : ℚ) / (2:ℚ)^n
 
 theorem normCoeff_step (n k : ℕ) (hk : k < gap n) :
     normCoeff (n+1) k = normCoeff n k := by
-  simp only [normCoeff, jet_coeff_below n k hk, Int.cast_mul, Int.cast_ofNat, pow_succ]
+  unfold normCoeff
+  rw [jet_coeff_below n k hk, Int.cast_mul, Int.cast_ofNat, pow_succ]
   field_simp <;> ring
 
 theorem stable_add (n r k : ℕ) (hk : k < gap n) :
@@ -225,9 +227,9 @@ theorem limitCoeff_norm_bound (n k : ℕ) (hk : k < gap n) :
     padicNorm 2 (limitCoeff k) ≤ (2:ℚ)^n := by
   rw [limitCoeff_eq n k hk, normCoeff, padicNorm.div, padicNorm_two_pow]
   calc
-    _ ≤ 1 / (1/2:ℚ)^n :=
-      div_le_div_of_nonneg_right (padicNorm.of_int (p := 2) _) (by positivity)
-    _ = _ := by simp [one_div, inv_pow]
+    padicNorm 2 ((coeff k (logJet n) : ℤ) : ℚ) / (1/2:ℚ)^n ≤ 1 / (1/2:ℚ)^n :=
+      div_le_div_of_nonneg_right (padicNorm.of_int (p := 2) (coeff k (logJet n))) (by positivity)
+    _ = (2:ℚ)^n := by rw [one_div, inv_pow]; norm_num
 
 theorem limitCoeff_norm_peak (n : ℕ) :
     padicNorm 2 (limitCoeff (gap n)) = (2:ℚ)^(n+1) := by
@@ -238,7 +240,8 @@ theorem limitCoeff_norm_peak (n : ℕ) :
   have hnorm : padicNorm 2 ((2*a+1 : ℤ) : ℚ) = 1 :=
     (padicNorm.int_eq_one_iff (p := 2) _).2 hodd
   rw [ha, padicNorm.div, hnorm, padicNorm_two_pow]
-  simp [one_div, inv_pow]
+  rw [one_div, inv_pow]
+  norm_num
 
 /-- Every positive coefficient lies in one of the consecutive sharp bands. -/
 theorem gap_band (k : ℕ) (hk : 0 < k) :
@@ -252,8 +255,10 @@ theorem gap_band (k : ℕ) (hk : 0 < k) :
     · obtain ⟨n, hl, hu⟩ := ih (Nat.pos_of_ne_zero hz)
       by_cases hh : k+1 < gap (n+1)
       · exact ⟨n, by omega, hh⟩
-      · have hs := gap_strict (Nat.lt_succ_self (n+1))
-        exact ⟨n+1, by omega, by omega⟩
+      · have hEq : k+1 = gap (n+1) := by omega
+        refine ⟨n+1, hEq.ge, ?_⟩
+        rw [hEq]
+        exact gap_strict (show n+1 < n+1+1 by omega)
 
 /-- Subexponential upper envelope, with exact spikes given above. -/
 theorem limitCoeff_norm_linear (k : ℕ) (hk : 0 < k) :
