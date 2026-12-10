@@ -6366,5 +6366,42 @@
     "obligations": [
       "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
     ]
+  },
+  "adic-exterior-rigidity-20261210": {
+    "guide": "contributions/adic_exterior_rigidity_20261210/NOTE.md#adic-exterior-rigidity-20261210",
+    "theorems": {
+      "formalization/weighted/QuadraticExteriorArithmetic.lean": [
+        "gap_add_one",
+        "gap_pos",
+        "gap_strict",
+        "index_lt_gap",
+        "rev_eq_coe",
+        "reverse_eval",
+        "rev_const",
+        "rev_inv",
+        "invRev_const",
+        "euler_add",
+        "euler_sq",
+        "euler_Xpow",
+        "jet_step",
+        "stepFactor_const",
+        "jet_coeff_below",
+        "jet_coeff_first",
+        "normCoeff_step",
+        "stable_add",
+        "limitCoeff_eq",
+        "gap_odd",
+        "limitCoeff_odd_numerator",
+        "padicNorm_two_pow",
+        "limitCoeff_norm_bound",
+        "limitCoeff_norm_peak",
+        "gap_band",
+        "limitCoeff_norm_linear",
+        "weighted_peak"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
