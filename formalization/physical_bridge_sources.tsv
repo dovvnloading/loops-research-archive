@@ -93,6 +93,7 @@ formalization/weighted/ActualThreeReturnNormalization.lean	CONTOUR-ESCAPE
 formalization/weighted/AngularCylinderExpansion.lean	METADATA
 formalization/weighted/AtomCutDefect.lean	CUTS CREST
 formalization/weighted/AttachmentDefectLedger.lean	DEFECT
+formalization/weighted/BasilicaDefect.lean	METADATA
 formalization/weighted/BinaryShiftExactness.lean	METADATA
 formalization/weighted/BinaryShiftPeriodic.lean	METADATA
 formalization/weighted/ChebyshevQuotientRigidity.lean	METADATA

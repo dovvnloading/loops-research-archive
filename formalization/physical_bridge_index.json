@@ -6454,6 +6454,16 @@
         "not_reach_iff_cut",
         "contacts_inside_window",
         "bad_contact_cut"
+      ],
+      "formalization/weighted/BasilicaDefect.lean": [
+        "cardioid_formula",
+        "multiplier_inside",
+        "bulb_inside",
+        "horizontal_gap",
+        "height_lower",
+        "root_cut_failure",
+        "asymptotic_quadratic_ceiling",
+        "basilica_forces_graph_tail"
       ]
     },
     "obligations": [
