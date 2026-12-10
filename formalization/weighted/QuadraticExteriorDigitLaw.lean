@@ -30,10 +30,11 @@ theorem reversePoly_reflect (m : ℕ) :
       simpa only [hs,pow_two] using
         (Polynomial.reflect_mul (orbitPoly (m+1)) (orbitPoly (m+1)) hd hd)
     have hrev : Polynomial.revAt (2^(m+1)) 1 = gap m := by
-      rw [Polynomial.revAt_le (by positivity : 1 ≤ (2:ℕ)^(m+1))]
+      have hpos : 0 < (2:ℕ)^(m+1) := by positivity
+      rw [Polynomial.revAt_le (by omega : 1 ≤ (2:ℕ)^(m+1))]
       have hh := gap_add_one m
       omega
-    have hx : (Polynomial.X : ℤ[X]).reflect (2^(m+1)) =
+    have hx : (Polynomial.X : Polynomial ℤ).reflect (2^(m+1)) =
         Polynomial.X^gap m := by
       simpa only [pow_one,hrev] using
         (Polynomial.reflect_monomial (R := ℤ) (2^(m+1)) 1)
@@ -42,21 +43,21 @@ theorem reversePoly_reflect (m : ℕ) :
       (orbitPoly (m+1)^2+Polynomial.X).reflect (2^(m+1))
     rw [Polynomial.reflect_add,hp,hx]
 
-theorem predecessor_weight_bound (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
+theorem predecessor_weight_bound (m k : ℕ) (hk : 0 < k) (hl : k < 2^m) :
     weight (k-1)+1 ≤ m := by
   have hc := weight_complement m (k-1) (by omega)
   have he : 2^m-1-(k-1)=2^m-k := by omega
   rw [he] at hc
-  have hh := weight_pos (show 0<2^m-k by omega)
+  have hh := weight_pos (show 0 < 2^m-k by omega)
   omega
 
-theorem rev_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
+theorem rev_coeff_oddScale (m k : ℕ) (hk : 0 < k) (hl : k < 2^m) :
     OddScale (m-1-weight (k-1)) (coeff k (rev m)) := by
-  rw [rev_eq_coe,PowerSeries.coeff_coe,reversePoly_reflect,
+  rw [rev_eq_coe,Polynomial.coeff_coe,reversePoly_reflect,
     Polynomial.coeff_reflect,Polynomial.revAt_le hl.le]
   have hc := weight_complement m (k-1) (by omega)
   rw [show 2^m-1-(k-1)=2^m-k by omega] at hc
-  have hpos : 0<2^m-k := by omega
+  have hpos : 0 < 2^m-k := by omega
   have hp := weight_pos hpos
   have he : weight (2^m-k)-1=m-1-weight (k-1) := by omega
   rw [← he]
@@ -80,7 +81,7 @@ theorem rev_mul_logJet (m : ℕ) : rev m * logJet m = euler (rev m) := by
     _ = euler (rev m) * (rev m * invRev m) := by ring
     _ = _ := by rw [rev_inv,mul_one]
 
-theorem euler_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
+theorem euler_coeff_oddScale (m k : ℕ) (hk : 0 < k) (hl : k < 2^m) :
     OddScale (m-weight k) (coeff k (euler (rev m))) := by
   obtain ⟨v,u,hv,hw⟩ := weight_factor k hk
   have hK : OddScale v (k:ℤ) := by
@@ -94,7 +95,7 @@ theorem euler_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
 
 /-- Exact integer Newton-sum parity, at every positive index below the
 degree of the actual forward critical polynomial. -/
-theorem jet_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
+theorem jet_coeff_oddScale (m k : ℕ) (hk : 0 < k) (hl : k < 2^m) :
     OddScale (m-weight k) (coeff k (logJet m)) := by
   classical
   induction k using Nat.strong_induction_on with
@@ -108,16 +109,16 @@ theorem jet_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
       rintro ⟨i,j⟩ hp
       have hm := Finset.mem_erase.mp hp
       have hsum : i+j=k := Finset.HasAntidiagonal.mem_antidiagonal.mp hm.2
-      have hi : 0<i := by
+      have hi : 0 < i := by
         by_contra h
         have hi0 : i=0 := by omega
         have hjk : j=k := by omega
         exact hm.1 (by simp [hi0,hjk])
       by_cases hj : j=0
       · simp [f,hj,jet_coeff_zero]
-      · have hjp : 0<j := Nat.pos_of_ne_zero hj
-        have hil : i<2^m := by omega
-        have hjl : j<2^m := by omega
+      · have hjp : 0 < j := Nat.pos_of_ne_zero hj
+        have hil : i < 2^m := by omega
+        have hjl : j < 2^m := by omega
         have hcarry := carry_strict m (i-1) j (by omega)
         rw [show i-1+j+1=k by omega] at hcarry
         have hiw := predecessor_weight_bound m i hi hil
@@ -149,18 +150,17 @@ theorem jet_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
 
 /-- The reduced denominator is exactly the power of two indexed by binary
 digit weight, not just by the logarithmic band. -/
-theorem limitCoeff_digit_fraction (k : ℕ) (hk : 0<k) :
+theorem limitCoeff_digit_fraction (k : ℕ) (hk : 0 < k) :
     ∃ u : ℤ, limitCoeff k = ((2*u+1 : ℤ):ℚ)/(2:ℚ)^weight k := by
   let m := k+1
-  have hm : k<2^m := by
+  have hm : k < 2^m := by
     have h := index_lt_gap k
     have h' := gap_add_one k
     dsimp [m]
     omega
-  have hs : k<gap m := by
-    have h := index_lt_gap m
-    dsimp [m] at h
-    omega
+  have hs : k < gap m := by
+    change k < gap (k+1)
+    exact lt_trans (Nat.lt_succ_self k) (index_lt_gap (k+1))
   obtain ⟨u,hu⟩ := jet_coeff_oddScale m k hk hm
   refine ⟨u,?_⟩
   rw [limitCoeff_eq m k hs,normCoeff,hu,Int.cast_mul,Int.cast_pow,Int.cast_ofNat]
@@ -172,7 +172,7 @@ theorem limitCoeff_digit_fraction (k : ℕ) (hk : 0<k) :
 
 local instance : Fact (Nat.Prime 2) := ⟨by decide⟩
 
-theorem limitCoeff_digit_law (k : ℕ) (hk : 0<k) :
+theorem limitCoeff_digit_law (k : ℕ) (hk : 0 < k) :
     padicNorm 2 (limitCoeff k) = (2:ℚ)^weight k := by
   obtain ⟨u,hu⟩ := limitCoeff_digit_fraction k hk
   have ho : ¬(2:ℤ) ∣ 2*u+1 := by
@@ -183,7 +183,7 @@ theorem limitCoeff_digit_law (k : ℕ) (hk : 0<k) :
   rw [hu,padicNorm.div,hn,padicNorm_two_pow,one_div,← inv_pow]
   norm_num
 
-theorem limitCoeff_ne_zero (k : ℕ) (hk : 0<k) : limitCoeff k ≠ 0 := by
+theorem limitCoeff_ne_zero (k : ℕ) (hk : 0 < k) : limitCoeff k ≠ 0 := by
   intro hz
   have h := limitCoeff_digit_law k hk
   rw [hz,padicNorm.zero] at h
