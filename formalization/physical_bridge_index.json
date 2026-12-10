@@ -6405,7 +6405,8 @@
         "cloud_lipschitz",
         "eq_of_approxClouds",
         "singleton_fiber_of_intensity",
-        "connected_basis_of_intensity"
+        "connected_basis_of_intensity",
+        "connected_basis_of_approxClouds"
       ]
     },
     "obligations": [

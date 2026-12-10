@@ -192,8 +192,7 @@ theorem two_step_similarity (c a w : ℂ) (g : ℂ → ℂ) :
     _ = average c (fun z => g (a*z)) 2 w := by
       dsimp only [d]
       rw [show -(a^2*root c w) = a^2*(-root c w) by ring,
-          one_step_similarity, one_step_similarity]
-      rfl
+          one_step_similarity, one_step_similarity] <;> rfl
 
 theorem two_step_any_nonzero_parameters (c d w : ℂ) (hc : c ≠ 0) (hd : d ≠ 0) :
     ∃ a w' : ℂ, a ≠ 0 ∧
@@ -324,7 +323,7 @@ theorem parameterIntensity_conj (c : ℂ) :
   · simp [hc]
   · have hnc : (starRingEnd ℂ) c ≠ 0 := by
       simpa using hc
-    simp only [parameterIntensity, hc, hnc, if_false, map_inv₀]
+    simp only [parameterIntensity, hc, hnc, if_false, ← map_inv₀]
     exact radial_conj c⁻¹
 
 /-- Actual quartic defect in the affine chart, not a free auxiliary coordinate. -/
@@ -498,6 +497,30 @@ theorem connected_basis_of_intensity
       V ⊆ U ∧ IsOpen V ∧ c ∈ V ∧ IsConnected V :=
   LoopsQuadraticMonotoneFiberTopology.connected_open_basis_of_singleton_fiber
     q hq hsurj hf c (singleton_fiber_of_intensity q hf c hobs)
+
+/-- The proposed comparison may use either orientation for each parameter.
+This uses no canonical-fiber identification and does not establish that
+marked towers actually supply the comparison. -/
+theorem connected_basis_of_approxClouds
+    {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyConnectedSpace Y]
+    (q : QuadraticMixedSusceptibility.mandelbrot → Y) (hq : Continuous q)
+    (hsurj : Function.Surjective q) (hf : ∀ y, IsPreconnected (q ⁻¹' {y}))
+    (c : QuadraticMixedSusceptibility.mandelbrot) (k L : ℝ)
+    (hk : 0 < k) (hL : 0 ≤ L)
+    (hobs : ∀ d : QuadraticMixedSusceptibility.mandelbrot, q d = q c →
+      ApproxClouds (c : ℂ) (d : ℂ) k L ∨
+        ApproxClouds (c : ℂ) ((starRingEnd ℂ) (d : ℂ)) k L) :
+    ∀ U ∈ 𝓝 c, ∃ V : Set QuadraticMixedSusceptibility.mandelbrot,
+      V ⊆ U ∧ IsOpen V ∧ c ∈ V ∧ IsConnected V := by
+  apply connected_basis_of_intensity q hq hsurj hf c
+  intro d hd
+  rcases hobs d hd with h | h
+  · exact congrArg parameterIntensity (eq_of_approxClouds (c : ℂ) (d : ℂ) k L hk hL h)
+  · calc
+      _ = parameterIntensity ((starRingEnd ℂ) (d : ℂ)) :=
+        congrArg parameterIntensity (eq_of_approxClouds (c : ℂ)
+          ((starRingEnd ℂ) (d : ℂ)) k L hk hL h)
+      _ = _ := parameterIntensity_conj (d : ℂ)
 
 end
 end BlindInverseCloud

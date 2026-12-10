@@ -1,30 +1,125 @@
 ---
 ledger: H4_RIGIDITY
 result: partial
-ai: OpenAI GPT-6.2 (mathematical development, proof drafting, adversarial review)
+ai: OpenAI GPT-6.2 (mathematical construction, proof drafting, adversarial checks)
 human_review: none
 ---
 
 <a id="blind-inverse-cloud-20261210"></a>
 
-# Blind inverse clouds: sharp three-generation identifiability for actual quadratics
+# Blind inverse clouds: a sharp three-generation parameter fingerprint
 
 ## Claim
 
-For actual quadratic polynomials with arbitrary unknown seed, three balanced inverse generations determine the parameter from similarity-invariant central moments up to reflection. At two generations every pair of nonzero parameters can instead have identical similarity classes of empirical inverse measures.
+For the actual family \(f_c(z)=z^2+c\) over the complex plane, the complete balanced depth-\(n\) inverse cloud of any unknown seed, observed in an unknown nondegenerate similarity chart, determines \(c\) for \(n\ge3\) (up to conjugation if orientation is unknown). Two real, magnitude-only readings suffice for the unoriented version. This threshold is sharp: at depth two every pair of nonzero parameters admits exactly similar clouds after a seed change. A division-free, quantitative two-observable comparison gives a uniform Lipschitz parameter estimate under bounded, noncollapsing chart scales, including at \(c=0\).
+
+This is a finite inverse-data rigidity theorem and a conditional H4 interface, not a proof of H4 or MLC.
 
 ## Evidence
 
-Draft: developing the exact balanced inverse averaging operator, the sharp depth-two aliasing identity, the three-generation readouts, and a conditional application to H4.
+### 1. The actual balanced inverse distribution
+
+For every \(c,w\in\mathbb C\), choose either root \(r_c(w)\) of \(r^2=w-c\). Recursively define
+\[
+A_0(c,w;g)=g(w),\quad
+A_{n+1}(c,w;g)=\tfrac12\{A_n(c,r_c(w);g)+A_n(c,-r_c(w);g)\}.
+\]
+The two signs enumerate every inverse including multiplicity at zero. Any square root differs from the chosen one by sign, so the average is independent of the choice. This is the empirical integral over the \(2^n\) roots of \(f_c^{\circ n}(z)-w\), counted with multiplicity; no assumptions on the Julia set or on the seed are needed.
+
+For \(M_k=A_n(c,w;z\mapsto z^k)\), direct averaging over a pair \(\pm r\) gives odd moments zero and even one-step moments \((w-c)^j\) at order \(2j\). In particular at depth two,
+\[
+M_2=-c,\quad M_4=w-c+c^2,\quad M_6=-3c(w-c)-c^3.
+\]
+Applying one further balanced inverse step cancels the seed terms. Induction on all subsequent depths therefore yields
+\[
+(M_1,M_2,M_4,M_6)=(0,-c,c^2-c,3c^2-c^3)\qquad(n\ge3).
+\]
+Under \(z\mapsto az+b\), the centroid becomes \(b\); the centered moment \(m_k\) becomes \(a^kM_k\). These are *observables* of the unlabeled observed cloud, not attached genealogical labels.
+
+Lean: root_sq, average_one_eq_pair, average_affine, mean_succ, second_at_two, two_fourth, fourth_at_three, two_sixth, sixth_at_three, centroid, centered_scale, observed_moments.
+
+### 2. Sharp blindness at depth two
+
+Let \(c,d\ne0\), choose \(a^2=d/c\), and put \(w'=a^4(w-c)+d\). The polynomial identity
+\[
+f_d^{\circ2}(az)-w'=a^4(f_c^{\circ2}(z)-w)
+\]
+implies identical root multisets under the similarity \(z\mapsto az\), including ramification multiplicities. More strongly, Lean proves equality of empirical integrals for every test function, using the two-sign inverse construction rather than just a polynomial comparison. The result is sharp between depths two and three; it is not an assertion about all possible observation protocols at smaller depths.
+
+Lean: one_step_similarity, two_step_similarity, two_step_any_nonzero_parameters. The depth-two seed freedom is essential: this is not a negative theorem for a prescribed known seed.
+
+### 3. Three-generation reconstruction, with and without phase
+
+At \(n\ge3\), write \(P=m_2=-a^2c\) and \(T=m_2^2-m_4=a^4c\).
+For \(a\ne0\), \(P=0\) exactly when \(c=0\). Otherwise \(c=P^2/T\). Lean's totalized division returns zero also at \(c=0\). No scale or translation is required to compute this ratio. The fourth moment is the first seed-free even moment beyond order two.
+
+If even the relative complex phase of the moments is lost, use the intensities
+\[
+I_4=|m_4/m_2^2|^2,\qquad I_6=|m_6/m_2^3|^2.
+\]
+Use \((0,0)\) when \(m_2=0\). For \(c\ne0\), writing \(u=1/c=x+iy\), they become
+\[
+A=|1-u|^2=1-2x+x^2+y^2,\quad
+B=|1-3u|^2=1-6x+9x^2+9y^2.
+\]
+Hence \(x=(B-9A+8)/12\) and \(|u|^2=(B-3A+2)/6\). Equality of the two intensities implies equality of \(x\) and \(y^2\), so the reciprocal parameters agree or are complex conjugates. The pair \((0,0)\) is impossible for nonzero parameters because it would simultaneously require \(u=1\) and \(u=1/3\). Conjugation leaves both readings invariant. These are genuine magnitude-only readings; in particular they do not require phase synchronization.
+
+Lean: decode_scaled, decode_cloud, radial_expansion, radial_ne_zero, radial_eq_imp, radial_conj, intensity_scaled, intensity_cloud, parameter_eq_or_conj, parameterIntensity_conj.
+
+### 4. Cross-defect estimate: stability even at zero
+
+Take two independent clouds for \(c,d\), with arbitrary seeds, translations and depths at least three, with complex chart scales \(a,b\). Set
+\[
+P=-a^2c,\quad Q=-b^2d,\quad T=a^4c,\quad S=b^4d.
+\]
+Thus \(P^2=cT,\ Q^2=dS\). Assume positive \(\kappa\) and nonnegative \(L\) satisfy \(\kappa\le |a|^4,|b|^4\) and \(|a|^2,|b|^2\le L\). Suppose
+\[
+|P-Q|\le\varepsilon,\qquad |T-S|\le\varepsilon.
+\]
+The exact identity
+\[
+(c-d)T=(P-Q)(P+Q)+d(S-T)
+\]
+implies
+\[
+\kappa |c-d||c|\le\varepsilon(|P|+|Q|+|d|).
+\]
+The symmetric identity gives the corresponding bound with \(c,d\) interchanged. Add both and use \(|P|\le L|c|\), \(|Q|\le L|d|\):
+\[
+\kappa|c-d|(|c|+|d|)\le\varepsilon(2L+1)(|c|+|d|).
+\]
+If both parameters vanish the conclusion is immediate; otherwise cancel their *sum of norms*, not either parameter or any moment:
+\[
+\boxed{\kappa|c-d|\le(2L+1)\varepsilon.}
+\]
+No bound on the parameters themselves is needed. The argument works at zero even though the naive quotient formula is singular there. This estimate controls errors in the centered second moment and quartic defect, not separately in a noisy fourth moment without further bounds.
+
+Lean: defect_cloud, one_sided_cross_defect, cross_defect_lipschitz, cloud_lipschitz, eq_of_approxClouds. The scale lower bound is not cosmetic: when scales tend to zero, both observables vanish for every fixed parameter. The theorem does not assert scale-independent noise conditioning in that regime.
+
+### 5. A conditional H4 replacement interface
+
+For two actual parameters let ApproxClouds(c,d,κ,L) mean that for every positive error there exist complete balanced inverse clouds at possibly different depths at least three, possibly different seeds, and independent similarity charts satisfying exactly the common scale bounds and the two error bounds above. The quantitative theorem forces \(c=d\). This is an explicit comparison of observable data, not a postulated identity of parameters.
+
+For any continuous monotone surjection \(q\) from the actual bounded-critical-orbit Mandelbrot locus onto a locally connected Hausdorff space, if the magnitude-only fingerprint is constant on a fiber, that fiber lies in \(\{c,\bar c\}\). Its connectedness makes it a singleton. The earlier compactness and monotone-quotient theorem then give connected relative open neighborhoods forming a basis at that parameter. Equivalently, the new sufficient comparison interface is: for each \(d\) in the fiber, either ApproxClouds(c,d,κ,L) or ApproxClouds(c,conj(d),κ,L) holds, with positive κ and finite L. The same conclusion follows. No tower or canonical quotient is asserted to satisfy this new premise.
+
+The topological mechanism here is inherited, not a new proof of monotone-model existence. The proposed comparison deliberately discards branch ordering and permits changes of terminal seed. Its physical realization is the exact missing analytic interface.
+
+Lean: singleton_fiber_of_intensity, connected_basis_of_intensity, connected_basis_of_approxClouds.
+
+### 6. Reproducibility and audit
+
+- `formalization/weighted/BlindInverseCloud.lean` contains the actual quadratic inverse-tree averaging proofs and the explicit conditional topological endpoint. Registered in the weighted Lake targets, physical bridge index, and source table (METADATA: no physical tower comparison established).
+- `check_exact.py` uses standard-library Gaussian rational arithmetic and Newton identities on monic iterate polynomials, independent of the Lean tree recurrence. It tests repeated roots, zero, small complex parameters, complex scaling, arbitrary seeds and exact polynomial aliasing, plus the cross-defect identity and the squared stability inequality. Finite regression, not proof. Local run: PASS, 189 affine moment cases, 63 depth-two aliases, 441 stability cases.
+- Lean was not installed in the authoring runtime; the source has been manually scrutinized, but successful kernel compilation and transitive-axiom audit have not yet been observed. The pull request is deliberately a draft. Neither the finite check nor written argument certifies Lean elaboration.
 
 ## Dependencies
 
-H4_RIGIDITY; classical monotone quotient topology, separately identified in the completed packet.
+H4_RIGIDITY is the target, not an assumption used to prove the algebra. No ledger closure requested. The actual Mandelbrot-locus compactness instance is imported from `QuadraticMixedSusceptibilityMLC.lean` solely for the final topology. The singleton-fiber-to-neighborhood-basis implication is imported from `QuadraticMonotoneFiberTopology.lean`. No external complex-dynamical result, rigidity theorem, landing theorem, equilibrium-measure convergence or canonical model theorem is needed for the finite algebra.
 
 ## Boundary
 
-No tower-to-cloud comparison, singleton canonical fiber, or MLC assertion. The analytic interface to the actual marked tower remains open.
+The balanced inverse clouds here consist of **all** inverse leaves of the actual global quadratic, counted with equal multiplicity. These are not selected KKL carriers, locally renormalized polynomial-like germs, arbitrary quasiconformal charts, or a choice of one inverse branch. It would be unjustified to assume that a marked tower supplies comparable clouds, or that a physical normalization bounds both scales. Even though the observable contains little data, constancy on a canonical fiber would require a new estimate and cannot be inferred from combinatorics alone. In particular, no statement about H1–H4 closure, UPTCR closure or MLC follows unconditionally. The finite identities and depth threshold do not imply a shrinking parameter puzzle, and no claim of worldwide mathematical novelty is made.
 
 ## Attribution
 
-Classical balanced inverse averaging and complex moment invariants; exact finite-depth comparison and parameter fingerprint developed here. No claim of worldwide priority.
+Complex moments and their similarity invariants are classical (for background, Abu-Mostafa and Psaltis, *Recognitive Aspects of Moment Invariants*, IEEE TPAMI 6 (1984); Ghorbel et al., *Image reconstruction from a complete set of similarity invariants extracted from complex moments*, Pattern Recognition Letters 27 (2006), doi:10.1016/j.patrec.2006.01.001). Balanced preimage averages and their relation to moments are classical in complex dynamics (Barnsley, Geronimo and Harrington, *Geometry, electrostatic measure and orthogonal polynomials on Julia sets for polynomials*, Ergodic Theory and Dynamical Systems, doi:10.1017/S0143385700002108). The present packet uses direct elementary proofs and combines these ideas into a sharp unknown-seed depth-two alias versus depth-three rigidity comparison, with a division-free Lipschitz error bound and an explicitly conditional H4 interface. No claim that these elementary identities or the general use of moment invariants are new. The prior archive's compactness and quotient topology are separately credited above.
