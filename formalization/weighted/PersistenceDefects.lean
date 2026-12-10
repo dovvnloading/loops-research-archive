@@ -377,8 +377,11 @@ theorem goodAt_mono (K : Set ℂ) {r r' δ δ' : ℝ}
   intro x hx y hy hxy
   have hj := h x hx y hy (hxy.trans_le hδ)
   unfold JoinWithin at hj ⊢
-  exact connectedComponentIn_mono x
-    (Set.inter_subset_inter_left K (closedBall_subset_closedBall hr)) hj
+  -- Enlarge only the ball, keeping the ambient set and intersection order fixed.
+  have hsub : K ∩ closedBall x r ⊆ K ∩ closedBall x r' := by
+    intro z hz
+    exact ⟨hz.1, closedBall_subset_closedBall hr hz.2⟩
+  exact connectedComponentIn_mono x hsub hj
 
 theorem tolerance_candidates_nonempty (K : Set ℂ) (r : ℝ) :
     ({δ : ℝ | 0 ≤ δ ∧ δ ≤ 1 ∧ GoodAt K r δ} : Set ℝ).Nonempty := by
