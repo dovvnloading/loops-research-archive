@@ -95,6 +95,7 @@ formalization/weighted/AtomCutDefect.lean	CUTS CREST
 formalization/weighted/AttachmentDefectLedger.lean	DEFECT
 formalization/weighted/BinaryShiftExactness.lean	METADATA
 formalization/weighted/BinaryShiftPeriodic.lean	METADATA
+formalization/weighted/BlindInverseCloud.lean	METADATA
 formalization/weighted/ChebyshevQuotientRigidity.lean	METADATA
 formalization/weighted/CircularCrestEnergy.lean	METADATA
 formalization/weighted/CircularCrestModulus.lean	METADATA
@@ -123,6 +124,11 @@ formalization/weighted/CrestResponseConstants.lean	ALL-PATHS
 formalization/weighted/CrestResponseLinearization.lean	ALL-PATHS
 formalization/weighted/CriticalReturnRelationStability.lean	METADATA
 formalization/weighted/CylinderCriticalHit.lean	METADATA
+formalization/weighted/DecorationBoundaryAnchor.lean	METADATA
+formalization/weighted/DecorationInteriorReturns.lean	METADATA
+formalization/weighted/DecorationNativePuzzleGate.lean	METADATA
+formalization/weighted/DecorationNeutralReturns.lean	METADATA
+formalization/weighted/DecorationTwoSidedImpressions.lean	METADATA
 formalization/weighted/DepthGateAncestors.lean	DEPTH
 formalization/weighted/DepthGateBase.lean	DEPTH
 formalization/weighted/DepthGateChart.lean	DEPTH
@@ -181,6 +187,7 @@ formalization/weighted/GlobalWindowSecant.lean	METADATA
 formalization/weighted/GlobalWindowSignedChart.lean	METADATA
 formalization/weighted/GlobalWindowThickness.lean	METADATA
 formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
+formalization/weighted/KKLMarkedContourGrowth.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
 formalization/weighted/LimitingCrestArcGates.lean	METADATA

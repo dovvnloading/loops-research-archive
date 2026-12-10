@@ -86,7 +86,7 @@ theorem suffix_prefix_image (c : ℂ) {n j : ℕ} (hj : j ≤ n)
     change orbit c (n-j) (orbit c j z) = orbit c n z
     rw [← quadratic_orbit_add c j (n-j) z, Nat.add_sub_of_le hj]
   have hcomp := component_pullback_comp (orbit c j) (orbit c (n-j))
-    V 0 (quadratic_orbit_continuous c j) (by rwa [he])
+    V 0 (quadratic_orbit_continuous c j) (by rwa [suffix_anchor_image c hj])
   have hroot : suffixCore c n V 0 =
       connectedComponentIn (orbit c j ⁻¹' suffixCore c n V j) 0 := by
     rw [suffix_zero]
@@ -110,7 +110,7 @@ theorem suffix_step (c : ℂ) {n j : ℕ} (hj : j < n)
     (quadratic_orbit_add c j 1 0).symm
   have hcomp := component_pullback_comp (orbit c 1) (orbit c (n-(j+1)))
     V (orbit c j 0) (quadratic_orbit_continuous c 1) (by
-      rw [he, suffix_anchor_image c hj.le]; exact hv)
+      rwa [ha, suffix_anchor_image c (Nat.succ_le_of_lt hj)])
   simpa only [suffixCore, he, ha] using hcomp.symm
 
 /-- Only the initial quadratic step can identify points in a return
@@ -165,7 +165,7 @@ theorem cyclic_radius_strict {n j : ℕ} (hj : j < n) {r δ : ℝ} (hδ : 0 < δ
   unfold cyclicRadius
   have hn : ((n-(j+1) : ℕ) : ℝ) < ((n-j : ℕ) : ℝ) := by
     exact_mod_cast (show n-(j+1) < n-j by omega)
-  exact add_lt_add_left (mul_lt_mul_of_pos_left hn hδ) r
+  linarith only [mul_lt_mul_of_pos_left hn hδ]
 
 /-- Target disks: the initial disk is the closing root target; all
 later targets are actual suffix components. -/
