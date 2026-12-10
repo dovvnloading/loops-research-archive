@@ -67,7 +67,7 @@ theorem clipped_component_limit (A : ℕ → Set X) (ha : Antitone A)
   let C (n : ℕ) := connectedComponentIn (A n ∩ F) x
   have hxA (n : ℕ) : x ∈ A n ∩ F := ⟨mem_iInter.mp hx.1 n, hx.2⟩
   have hcc (n : ℕ) : IsCompact (C n) := by
-    letI : CompactSpace (A n ∩ F) :=
+    letI : CompactSpace {z : X // z ∈ A n ∩ F} :=
       isCompact_iff_compactSpace.mp ((hc n).inter_right hF)
     change IsCompact (connectedComponentIn (A n ∩ F) x)
     rw [connectedComponentIn_eq_image (hxA n)]
@@ -380,10 +380,14 @@ theorem openStage_subset (n : ℕ) : openStage n ⊆ stage n := by
   induction n with
   | zero =>
     intro c hc
-    exact le_of_lt hc
+    change ‖c‖ < 4 at hc
+    change ‖c‖ ≤ 4
+    exact hc.le
   | succ n ih =>
     intro c hc
-    exact ⟨ih hc.1, le_of_lt hc.2⟩
+    refine ⟨ih hc.1, ?_⟩
+    change ‖QuadraticEscape.orbit c (n+1) 0‖ ≤ 5
+    exact le_of_lt (show ‖QuadraticEscape.orbit c (n+1) 0‖ < 5 from hc.2)
 
 theorem parameter_in_openStage (n : ℕ) : parameterSet ⊆ openStage n := by
   intro c hc
@@ -568,7 +572,8 @@ theorem ghost_two_clock_succeeds : PersistentJoin ghostStage := by
     ((convex_Icc (-(dyadic n)/2) (dyadic n/2)).inter
       (convex_closedBall x r)).isPreconnected
   exact hp.subset_connectedComponentIn ⟨hsub hx, mem_closedBall_self hr.le⟩
-    (fun _ hz => ⟨Or.inl hz.1, hz.2⟩)
+    (show I ∩ closedBall x r ⊆ ghostStage n ∩ closedBall x r from
+      fun _ hz => ⟨Or.inl hz.1, hz.2⟩)
     ⟨hsub hy, by change dist y x ≤ r; rw [dist_comm]; exact hxy.le⟩
 
 /-- The one-clock replacement is false even for a singleton limit of
