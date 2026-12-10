@@ -97,6 +97,9 @@ private theorem wallCheck_combine (N f lo hi : ℕ)
 section
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
+-- The proof-producing evaluator has a separate symbolic-step budget (Lean 4.32).
+-- Each closed block is still checked independently; no computation axiom is used.
+set_option cbv.maxSteps 50000000
 private theorem wallBlock_0_0 : wallCheck 54 10 1152921504606846976 1188950301625810944 = true := by cbv
 private theorem wallBlock_0_1 : wallCheck 54 10 1188950301625810944 1224979098644774912 = true := by cbv
 private theorem wallBlock_0_2 : wallCheck 54 10 1224979098644774912 1261007895663738880 = true := by cbv
@@ -296,8 +299,10 @@ theorem wall_certificate :
 theorem wall_escape (y : ℝ) (hl : 1/16 ≤ y) (hh : y ≤ 3/16) :
     ∃ k ≤ 54, 5 < ‖QuadraticEscape.orbit (wallParam y) k 0‖ := by
   apply wallCheck_sound 54 16 (S/16) (3*S/16) y (by decide)
-  · simpa [SR,S] using hl
-  · simpa [SR,S] using hh
+  · have hlo : ((S/16 : ℕ) : ℝ)/SR = 1/16 := by norm_num [SR,S]
+    rwa [hlo]
+  · have hhi : ((3*S/16 : ℕ) : ℝ)/SR = 3/16 := by norm_num [SR,S]
+    rwa [hhi]
   · exact wall_certificate
 
 theorem wall_absent_stage (y : ℝ) (hl : 1/16 ≤ y) (hh : y ≤ 3/16) :
@@ -396,11 +401,13 @@ theorem b_coordinates : b.re = -101/128 ∧ b.im = 1/8 := by
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+set_option cbv.maxSteps 50000000 in
 theorem a_entry_check : hit (trace aRe yIm 0 1312) waRe waIm (S/512) := by
   decide_cbv
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+set_option cbv.maxSteps 50000000 in
 theorem b_entry_check : hit (trace bRe yIm 0 366) wbRe wbIm (S/256) := by
   decide_cbv
 
