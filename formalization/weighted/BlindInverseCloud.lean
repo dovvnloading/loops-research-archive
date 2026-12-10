@@ -1498,12 +1498,14 @@ theorem circleChart_bijective (R : ℝ) (hR : 1 < R) :
     have hp : 1+q ≠ 0 := by dsimp [q]; positivity
     have hm : 1-q ≠ 0 := hminor.ne'
     have hre (w : ℂ) : (circleChart R w).re = (1+q)*w.re := by
-      simp [circleChart,q,Complex.add_re,Complex.mul_re,Complex.ofReal_re,
-        Complex.ofReal_im,Complex.conj_re,Complex.conj_im]
+      change (w+(q : ℂ)*(starRingEnd ℂ) w).re = (1+q)*w.re
+      have hcr : ((starRingEnd ℂ) w).re = w.re := by simp
+      simp only [Complex.add_re,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,hcr]
       ring
     have him (w : ℂ) : (circleChart R w).im = (1-q)*w.im := by
-      simp [circleChart,q,Complex.add_im,Complex.mul_im,Complex.ofReal_re,
-        Complex.ofReal_im,Complex.conj_re,Complex.conj_im]
+      change (w+(q : ℂ)*(starRingEnd ℂ) w).im = (1-q)*w.im
+      have hci : ((starRingEnd ℂ) w).im = -w.im := by simp
+      simp only [Complex.add_im,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,hci]
       ring
     refine ⟨x,?_⟩
     apply Complex.ext
@@ -1540,8 +1542,10 @@ theorem relativeCloudObservation_of_eq_or_conj (c d : ℂ) (hc : ‖c‖ ≤ 3)
       hgap,?_,?_,?_,?_,?_,?_,?_,?_⟩
     · exact leafwise_imp c _ _ (fun z hz => ⟨hz,hz⟩) 3 0 hw
     · exact leafwise_imp c _ _ (fun z hz => ⟨hz,hz⟩) 3 200000 hv
-    · simpa only [one_mul,zero_mul,add_zero,sub_self,norm_zero,realAverage_const]
-    · simpa only [one_mul,zero_mul,add_zero,sub_self,norm_zero,realAverage_const]
+    · simpa only [one_mul,zero_mul,add_zero,sub_self,norm_zero,realAverage_const] using
+        (show (0 : ℝ) ≤ 0 from le_rfl)
+    · simpa only [one_mul,zero_mul,add_zero,sub_self,norm_zero,realAverage_const] using
+        (show (0 : ℝ) ≤ 0 from le_rfl)
     · exact second_at_two c 1 0
     · exact second_at_two c 1 200000
     · exact fourth_at_three c 0 0
@@ -1552,11 +1556,19 @@ theorem relativeCloudObservation_of_eq_or_conj (c d : ℂ) (hc : ‖c‖ ≤ 3)
       hgap,?_,?_,?_,?_,?_,?_,?_,?_⟩
     · exact leafwise_imp c _ _ (fun z hz => ⟨hz,by simpa using hz⟩) 3 0 hw
     · exact leafwise_imp c _ _ (fun z hz => ⟨hz,by simpa using hz⟩) 3 200000 hv
-    · simpa only [one_mul,zero_mul,zero_add,sub_self,norm_zero,realAverage_const]
-    · simpa only [one_mul,zero_mul,zero_add,sub_self,norm_zero,realAverage_const]
-    · rw [← map_pow,average_conj,second_at_two c 1 0,map_neg]
-    · rw [← map_pow,average_conj,second_at_two c 1 200000,map_neg]
-    · rw [← map_pow,average_conj,fourth_at_three c 0 0,map_sub,map_pow]
+    · simpa only [one_mul,zero_mul,zero_add,sub_self,norm_zero,realAverage_const] using
+        (show (0 : ℝ) ≤ 0 from le_rfl)
+    · simpa only [one_mul,zero_mul,zero_add,sub_self,norm_zero,realAverage_const] using
+        (show (0 : ℝ) ≤ 0 from le_rfl)
+    · have hh := conj_scaled_power_average c 1 3 2 0
+      rw [second_at_two c 1 0,map_neg] at hh
+      simpa only [one_mul,one_pow] using hh
+    · have hh := conj_scaled_power_average c 1 3 2 200000
+      rw [second_at_two c 1 200000,map_neg] at hh
+      simpa only [one_mul,one_pow] using hh
+    · have hh := conj_scaled_power_average c 1 3 4 0
+      rw [fourth_at_three c 0 0,map_sub,map_pow] at hh
+      simpa only [one_mul,one_pow] using hh
     · simpa using hτ.le
 
 theorem relativeCloudObservation_eq_iff (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3) :
