@@ -116,7 +116,7 @@ theorem boxMonomial_prod {ι τ : Type*} (p L : ℕ)
 
 /-- The sum of monomials over labelled assignments is the product of
 the single-unit choice sums. All assignments are counted with multiplicity. -/
-theorem assignment_generating {ι τ : Type*} [Fintype ι] [Fintype τ]
+theorem assignment_generating {ι τ : Type*} [Fintype ι] [Fintype τ] [DecidableEq τ]
     (p L : ℕ) (v : ι → ι → ZMod L) (w : τ → ℕ) :
     (∑ a : τ → ι,boxMonomial p L (∑ j,p^(w j) • v (a j))) =
       ∏ j,∑ i, (boxMonomial p L (v i))^(p^(w j)) := by
@@ -132,7 +132,7 @@ theorem assignment_generating {ι τ : Type*} [Fintype ι] [Fintype τ]
 /-- The actual residue coefficient count is transported to a reference
 positive exponent by Frobenius. The following is the polynomial identity,
 before taking the specified residue coefficient. -/
-theorem assignment_reference {ι τ : Type*} [Fintype ι] [Fintype τ]
+theorem assignment_reference {ι τ : Type*} [Fintype ι] [Fintype τ] [DecidableEq τ]
     (p e : ℕ) [Fact p.Prime] (v : ι → ι → ZMod (p^e-1))
     (w : τ → ℕ) (E : ℕ) (hE : 0 < E) (hJ : 0 < ∑ j,p^(w j))
     (hmod : ((∑ j,p^(w j))-1)%(p^e-1)=(E-1)%(p^e-1)) :
@@ -150,6 +150,47 @@ theorem assignment_reference {ι τ : Type*} [Fintype ι] [Fintype τ]
   · rw [hh]
     exact hp
   · exact hmod
+
+
+/-- Exact pinning bijection: an invariant family of labelled assignments
+is the product of the possible distinguished box and the pinned family. -/
+def pinEquiv {G τ : Type*} [AddCommGroup G] (P : (τ → G) → Prop)
+    (j0 : τ) (hP : ∀ f : τ → G, ∀ b : G, P f → P (fun j => f j+b)) :
+    {f : τ → G // P f} ≃ G × {f : τ → G // P f ∧ f j0=0} where
+  toFun f :=
+    (f.val j0, ⟨fun j => f.val j-f.val j0,
+      by simpa only [sub_eq_add_neg] using hP f.val (-f.val j0) f.property,
+      by simp⟩)
+  invFun a := ⟨fun j => a.2.val j+a.1, hP a.2.val a.1 a.2.property.1⟩
+  left_inv f := by
+    apply Subtype.ext
+    funext j
+    simp
+  right_inv a := by
+    rcases a with ⟨b, f⟩
+    have h0 := f.property.2
+    apply Prod.ext
+    · change f.val j0+b=b
+      rw [h0,zero_add]
+    · apply Subtype.ext
+      funext j
+      change f.val j+b-(f.val j0+b)=f.val j
+      rw [h0,zero_add]
+      simp
+
+theorem pin_card {G τ : Type*} [AddCommGroup G] (P : (τ → G) → Prop)
+    (j0 : τ) (hP : ∀ f : τ → G, ∀ b : G, P f → P (fun j => f j+b)) :
+    Nat.card {f : τ → G // P f} =
+      Nat.card G * Nat.card {f : τ → G // P f ∧ f j0=0} := by
+  rw [← Nat.card_prod]
+  exact Nat.card_congr (pinEquiv P j0 hP)
+
+theorem pin_card_zmod {τ : Type*} (p : ℕ) (P : (τ → ZMod p) → Prop)
+    (j0 : τ) (hP : ∀ f : τ → ZMod p, ∀ b : ZMod p,
+      P f → P (fun j => f j+b)) :
+    Nat.card {f : τ → ZMod p // P f} =
+      p * Nat.card {f : τ → ZMod p // P f ∧ f j0=0} := by
+  rw [pin_card P j0 hP,Nat.card_zmod]
 
 end
 end MultibrotResidueFrobenius

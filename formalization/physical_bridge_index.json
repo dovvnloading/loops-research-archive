@@ -6599,7 +6599,9 @@
         "box_sum_periodic",
         "boxMonomial_prod",
         "assignment_generating",
-        "assignment_reference"
+        "assignment_reference",
+        "pin_card",
+        "pin_card_zmod"
       ]
     },
     "obligations": [
