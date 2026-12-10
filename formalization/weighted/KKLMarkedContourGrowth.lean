@@ -919,4 +919,372 @@ theorem no_period_from_subword_certificate {S A : Type*}
     simpa only [one_mul] using (mul_lt_mul_of_pos_right hpow (hpositive x hx))
   exact (not_lt_of_ge hg) hgt
 
+
+/-! ## Multiplicity-only certificates and context-dependent local ranks
+
+For the quantitative growth argument, cyclic order is stronger than
+necessary. Distinct required occurrences must survive, but their order
+can be forgotten in the numerical estimate. A single fixed substitution
+is also stronger than necessary if each one-child transition decreases
+a common bounded rank.
+-/
+
+theorem subperm_length_bound {A : Type*} {u v : List A}
+    (h : List.Subperm u v) : u.length ≤ v.length := by
+  obtain ⟨w, hperm, hsub⟩ := List.subperm_iff.mp h
+  rw [← hperm.length_eq]
+  exact hsub.length_le
+
+theorem wordStep_subperm {A : Type*} (σ : A → List A) {u v : List A}
+    (h : List.Subperm u v) : List.Subperm (wordStep σ u) (wordStep σ v) := by
+  obtain ⟨w, hperm, hsub⟩ := List.subperm_iff.mp h
+  refine List.subperm_iff.mpr ⟨wordStep σ w, ?_, wordStep_sublist σ hsub⟩
+  exact hperm.flatMap_right σ
+
+/-- The exact numerical acceptance test is a count for every atom label,
+    not a set-inclusion test which could reuse an occurrence. -/
+theorem occurrence_domination_iff_counts {A : Type*} [DecidableEq A]
+    (u v : List A) : List.Subperm u v ↔ ∀ a, u.count a ≤ v.count a :=
+  List.subperm_iff_count
+
+/-- Local certificates may use distinct physical occurrence tags, even if
+    several tags have the same atom label. Forgetting tags preserves the
+    multiplicity inequality, without assuming their global cyclic order. -/
+theorem tagged_occurrences_subperm {T A : Type*} (label : T → A)
+    (required actual : List T) (hn : required.Nodup)
+    (hinc : ∀ t ∈ required, t ∈ actual) :
+    List.Subperm (required.map label) (actual.map label) := by
+  have h : List.Subperm required actual := hn.subperm hinc
+  obtain ⟨w, hperm, hsub⟩ := List.subperm_iff.mp h
+  exact List.subperm_iff.mpr ⟨w.map label, hperm.map label, hsub.map label⟩
+
+theorem proper_trace_subperm_orbit {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → List.Subperm (wordStep σ (trace x)) (trace (f x)))
+    (n : ℕ) (x : S) (hp : P (orbit f n x)) :
+    List.Subperm (orbit (wordStep σ) n (trace x)) (trace (orbit f n x)) := by
+  induction n with
+  | zero => exact List.Subperm.refl _
+  | succ n ih =>
+    change P (f (orbit f n x)) at hp
+    change List.Subperm (wordStep σ (orbit (wordStep σ) n (trace x)))
+      (trace (f (orbit f n x)))
+    exact (wordStep_subperm σ (ih (hback _ hp))).trans (htrace _ hp)
+
+theorem saturation_from_multiplicity_certificate {S A : Type*}
+    (f : S → S) (P : S → Prop) (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → List.Subperm (wordStep σ (trace x)) (trace (f x)))
+    (M L : ℕ) (hbound : ∀ x, P x → (trace x).length ≤ M)
+    (hgrowth : ∀ a, 2 ≤ (orbit (wordStep σ) L [a]).length)
+    (x : S) (q : ℕ) (hexcess : M < 2^q * (trace x).length) :
+    ¬ P (orbit f (q * L) x) := by
+  intro hp
+  have hsub := subperm_length_bound (proper_trace_subperm_orbit f P trace σ
+    hback htrace (q * L) x hp)
+  have hg := wordOrbit_length_doubling σ L hgrowth q (trace x)
+  exact (not_lt_of_ge (hg.trans (hsub.trans (hbound _ hp)))) hexcess
+
+theorem no_period_from_multiplicity_certificate {S A : Type*}
+    (f : S → S) (P : S → Prop) (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → List.Subperm (wordStep σ (trace x)) (trace (f x)))
+    (hpositive : ∀ x, P x → 0 < (trace x).length)
+    (L : ℕ) (hgrowth : ∀ a, 2 ≤ (orbit (wordStep σ) L [a]).length)
+    (x : S) (hx : P x) (q : ℕ) (hq : 0 < q) :
+    orbit f q x ≠ x := by
+  intro he
+  have hret : orbit f (q * L) x = x := by
+    rw [Nat.mul_comm]
+    exact period_multiple f he L
+  have hp : P (orbit f (q * L) x) := by rw [hret]; exact hx
+  have hsub := subperm_length_bound (proper_trace_subperm_orbit f P trace σ
+    hback htrace (q * L) x hp)
+  have hg := (wordOrbit_length_doubling σ L hgrowth q (trace x)).trans hsub
+  rw [hret] at hg
+  have hpow : 1 < (2 : ℕ)^q := by
+    cases q with
+    | zero => omega
+    | succ q =>
+      rw [pow_succ]
+      have hpos : 0 < (2 : ℕ)^q := pow_pos (by decide) _
+      omega
+  have hgt : (trace x).length < 2^q * (trace x).length := by
+    simpa only [one_mul] using (mul_lt_mul_of_pos_right hpow (hpositive x hx))
+  exact (not_lt_of_ge hg) hgt
+
+/-- The finite branching-time test supplies a rank, bounded by L, on
+    singleton edges. This rank is the first time the atom branches. -/
+theorem exists_rank_from_growth {A : Type*} (σ : A → List A) (L : ℕ)
+    (hL : ∀ a, 2 ≤ (orbit (wordStep σ) L [a]).length) :
+    ∃ rank : A → ℕ, (∀ a, rank a ≤ L) ∧
+      (∀ a b, σ a = [b] → rank b < rank a) := by
+  classical
+  have hex : ∀ a : A, ∃ n : ℕ, 2 ≤ (orbit (wordStep σ) n [a]).length :=
+    fun a => ⟨L, hL a⟩
+  let rank : A → ℕ := fun a => Nat.find (hex a)
+  have hspec : ∀ a, 2 ≤ (orbit (wordStep σ) (rank a) [a]).length :=
+    fun a => Nat.find_spec (hex a)
+  refine ⟨rank, fun a => Nat.find_min' (hex a) (hL a), ?_⟩
+  intro a b hab
+  have hpos : 0 < rank a := by
+    by_contra hh
+    have hz : rank a = 0 := by omega
+    have hs := hspec a
+    rw [hz] at hs
+    simp [orbit] at hs
+  have hr : 1 + (rank a - 1) = rank a := by omega
+  have hfirst : orbit (wordStep σ) 1 [a] = [b] := by
+    simp [orbit, wordStep, hab]
+  have hs := hspec a
+  rw [← hr, orbit_add, hfirst] at hs
+  have hmin : rank b ≤ rank a - 1 := Nat.find_min' (hex b) hs
+  omega
+
+/-- A uniformly bounded singleton rank is a cheap branching certificate.
+    The word may be evaluated only along its singleton prefix. -/
+theorem singleton_growth_from_rank {A : Type*} (σ : A → List A)
+    (hne : ∀ a, 0 < (σ a).length) (rank : A → ℕ)
+    (hstep : ∀ a b, σ a = [b] → rank b < rank a)
+    (a : A) (R : ℕ) (hr : rank a ≤ R) :
+    2 ≤ (orbit (wordStep σ) (R + 1) [a]).length := by
+  induction R generalizing a with
+  | zero =>
+    change 2 ≤ (wordStep σ [a]).length
+    have he : wordStep σ [a] = σ a := by simp [wordStep]
+    rw [he]
+    by_contra hh
+    have ha := hne a
+    obtain ⟨b, hb⟩ := singleton_of_length_one (σ a) (by omega)
+    have hs := hstep a b hb
+    omega
+  | succ R ih =>
+    by_cases hbranch : 2 ≤ (σ a).length
+    · have hfirst : orbit (wordStep σ) 1 [a] = σ a := by simp [orbit, wordStep]
+      have hm := wordOrbit_length_ge σ hne (R + 1) (σ a)
+      have ht : 1 + (R + 1) = R.succ + 1 := by omega
+      rw [← ht, orbit_add, hfirst]
+      exact hbranch.trans hm
+    · have ha := hne a
+      obtain ⟨b, hb⟩ := singleton_of_length_one (σ a) (by omega)
+      have hs := hstep a b hb
+      have hfirst : orbit (wordStep σ) 1 [a] = [b] := by
+        simp [orbit, wordStep, hb]
+      have ht : 1 + (R + 1) = R.succ + 1 := by omega
+      rw [← ht, orbit_add, hfirst]
+      exact ih b (by omega)
+
+/-- Mass of a letter lies in [R+1,2R+1]. One-child rank descent gives
+    at least one unit of gain, and two children also give at least one. -/
+def rankWeight {A : Type*} (R : ℕ) (rank : A → ℕ) (a : A) : ℕ :=
+  R + 1 + (R - rank a)
+
+def rankMass {A : Type*} (R : ℕ) (rank : A → ℕ) (w : List A) : ℕ :=
+  (w.map (rankWeight R rank)).sum
+
+theorem rankMass_bounds {A : Type*} (R : ℕ) (rank : A → ℕ) (w : List A) :
+    (R + 1) * w.length ≤ rankMass R rank w ∧
+      rankMass R rank w ≤ (2 * R + 1) * w.length := by
+  induction w with
+  | nil => simp [rankMass]
+  | cons a w ih =>
+    obtain ⟨hlo, hhi⟩ := ih
+    have ha : R + 1 ≤ rankWeight R rank a ∧ rankWeight R rank a ≤ 2*R+1 := by
+      unfold rankWeight
+      omega
+    simp only [rankMass, List.map_cons, List.sum_cons] at *
+    simp only [List.length_cons, Nat.mul_succ]
+    omega
+
+theorem rankMass_append {A : Type*} (R : ℕ) (rank : A → ℕ) (u v : List A) :
+    rankMass R rank (u ++ v) = rankMass R rank u + rankMass R rank v := by
+  simp [rankMass]
+
+theorem rankMass_subperm {A : Type*} (R : ℕ) (rank : A → ℕ) {u v : List A}
+    (h : List.Subperm u v) : rankMass R rank u ≤ rankMass R rank v := by
+  obtain ⟨w, hperm, hsub⟩ := List.subperm_iff.mp h
+  obtain ⟨extra, hextra⟩ := hsub.exists_perm_append
+  have he1 : rankMass R rank w = rankMass R rank v :=
+    (hperm.map (rankWeight R rank)).sum_nat
+  have he2 : rankMass R rank w = rankMass R rank (u ++ extra) :=
+    (hextra.map (rankWeight R rank)).sum_nat
+  rw [rankMass_append] at he2
+  omega
+
+/-- A local image block need not come from a fixed substitution. It must
+    contain at least two children, or one child with smaller rank. -/
+def RankedBlock {A : Type*} (rank : A → ℕ) (a : A) (bs : List A) : Prop :=
+  2 ≤ bs.length ∨ ∃ b, bs = [b] ∧ rank b < rank a
+
+theorem ranked_block_gain {A : Type*} (R : ℕ) (rank : A → ℕ)
+    (hr : ∀ a, rank a ≤ R) (a : A) (bs : List A)
+    (h : RankedBlock rank a bs) :
+    rankWeight R rank a + 1 ≤ rankMass R rank bs := by
+  rcases h with hbranch | ⟨b, rfl, hdescent⟩
+  · have hlo := (rankMass_bounds R rank bs).1
+    have hm := Nat.mul_le_mul_left (R + 1) hbranch
+    have ht : (R + 1) * 2 = 2 * R + 2 := by omega
+    rw [ht] at hm
+    unfold rankWeight
+    omega
+  · have ha := hr a
+    have hb := hr b
+    simp [rankMass, rankWeight]
+    omega
+
+/-- Every occurrence of a source atom is charged a separate block. The
+    flattened blocks need only be a sub-permutation of the target trace;
+    extra endpoint births and a rearrangement of occurrences are allowed. -/
+theorem ranked_blocks_gain {A : Type*} (R : ℕ) (rank : A → ℕ)
+    (hr : ∀ a, rank a ≤ R) {src : List A} {blocks : List (List A)}
+    (h : List.Forall₂ (RankedBlock rank) src blocks) :
+    rankMass R rank src + src.length ≤ rankMass R rank blocks.flatten := by
+  induction h with
+  | nil => simp [rankMass]
+  | @cons a bs src blocks hhead htail ih =>
+    have ha := ranked_block_gain R rank hr a bs hhead
+    rw [List.flatten_cons, rankMass_append]
+    simp only [rankMass, List.map_cons, List.sum_cons, List.length_cons] at *
+    omega
+
+theorem ranked_blocks_target_gain {A : Type*} (R : ℕ) (rank : A → ℕ)
+    (hr : ∀ a, rank a ≤ R) {src target : List A} {blocks : List (List A)}
+    (h : List.Forall₂ (RankedBlock rank) src blocks)
+    (hcover : List.Subperm blocks.flatten target) :
+    rankMass R rank src + src.length ≤ rankMass R rank target :=
+  (ranked_blocks_gain R rank hr h).trans (rankMass_subperm R rank hcover)
+
+theorem ranked_blocks_length_ge {A : Type*} (rank : A → ℕ)
+    {src : List A} {blocks : List (List A)}
+    (h : List.Forall₂ (RankedBlock rank) src blocks) :
+    src.length ≤ blocks.flatten.length := by
+  induction h with
+  | nil => simp
+  | @cons a bs src blocks hhead htail ih =>
+    have hn : 0 < bs.length := by
+      rcases hhead with hb | ⟨b, rfl, _⟩
+      · omega
+      · simp
+    simp only [List.length_cons, List.flatten_cons, List.length_append]
+    omega
+
+/-- All context-dependent proper transitions need only admit local ranked
+    blocks, and all blocks must be charged without reuse. -/
+def RankedTransition {A : Type*} (rank : A → ℕ) (src target : List A) : Prop :=
+  ∃ blocks : List (List A),
+    List.Forall₂ (RankedBlock rank) src blocks ∧ List.Subperm blocks.flatten target
+
+theorem ranked_transition_length_ge {A : Type*} (rank : A → ℕ) {src target : List A}
+    (h : RankedTransition rank src target) : src.length ≤ target.length := by
+  obtain ⟨blocks, hb, hc⟩ := h
+  exact (ranked_blocks_length_ge rank hb).trans (subperm_length_bound hc)
+
+/-- This assembles disjoint local occurrence tags into a transition
+    certificate. The tag-to-label map may identify distinct sheets. -/
+theorem ranked_transition_from_tags {T A : Type*} (rank : A → ℕ)
+    (label : T → A) (src : List A) (blocks : List (List T)) (actual : List T)
+    (hb : List.Forall₂ (RankedBlock rank) src (blocks.map (List.map label)))
+    (hd : blocks.flatten.Nodup) (hi : ∀ t ∈ blocks.flatten, t ∈ actual) :
+    RankedTransition rank src (actual.map label) := by
+  refine ⟨blocks.map (List.map label), hb, ?_⟩
+  have he : (blocks.map (List.map label)).flatten = blocks.flatten.map label := by
+    induction blocks with
+    | nil => rfl
+    | cons b bs ih => simp [ih]
+  rw [he]
+  exact tagged_occurrences_subperm label blocks.flatten actual hd hi
+
+theorem ranked_transition_gain {A : Type*} (R : ℕ) (rank : A → ℕ)
+    (hr : ∀ a, rank a ≤ R) {src target : List A}
+    (h : RankedTransition rank src target) :
+    rankMass R rank src + src.length ≤ rankMass R rank target := by
+  obtain ⟨blocks, hb, hc⟩ := h
+  exact ranked_blocks_target_gain R rank hr hb hc
+
+/-- The rank mass increases by at least one per proper time step. This
+    holds for arbitrary context-dependent local witnesses, without a
+    globally deterministic atom-word substitution. -/
+theorem ranked_orbit_gain {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (R : ℕ) (rank : A → ℕ)
+    (hr : ∀ a, rank a ≤ R)
+    (hback : ∀ x, P (f x) → P x)
+    (hpositive : ∀ x, P x → 0 < (trace x).length)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (n : ℕ) (x : S) (hp : P (orbit f n x)) :
+    rankMass R rank (trace x) + n ≤ rankMass R rank (trace (orbit f n x)) := by
+  induction n with
+  | zero => simp [orbit]
+  | succ n ih =>
+    change P (f (orbit f n x)) at hp
+    change rankMass R rank (trace x) + (n + 1) ≤
+      rankMass R rank (trace (f (orbit f n x)))
+    have hprev := hback _ hp
+    have hg := ranked_transition_gain R rank hr (hlocal _ hp)
+    have hn := hpositive _ hprev
+    have hm := ih hprev
+    omega
+
+theorem no_period_from_ranked_transitions {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (R : ℕ) (rank : A → ℕ)
+    (hr : ∀ a, rank a ≤ R)
+    (hback : ∀ x, P (f x) → P x)
+    (hpositive : ∀ x, P x → 0 < (trace x).length)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (x : S) (hx : P x) (q : ℕ) (hq : 0 < q) : orbit f q x ≠ x := by
+  intro he
+  have hp : P (orbit f q x) := by rw [he]; exact hx
+  have hg := ranked_orbit_gain f P trace R rank hr hback hpositive hlocal q x hp
+  rw [he] at hg
+  omega
+
+/-- Explicit finite stopping bound for context-dependent ranked images.
+    The initial rank mass can be subtracted from the capacity. -/
+theorem saturation_from_ranked_transitions {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (R : ℕ) (rank : A → ℕ)
+    (hr : ∀ a, rank a ≤ R)
+    (hback : ∀ x, P (f x) → P x)
+    (hpositive : ∀ x, P x → 0 < (trace x).length)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (M : ℕ) (hbound : ∀ x, P x → (trace x).length ≤ M)
+    (x : S) (n : ℕ) (hexcess : (2 * R + 1) * M < rankMass R rank (trace x) + n) :
+    ¬ P (orbit f n x) := by
+  intro hp
+  have hg := ranked_orbit_gain f P trace R rank hr hback hpositive hlocal n x hp
+  have hcap := (rankMass_bounds R rank (trace (orbit f n x))).2
+  have hm := Nat.mul_le_mul_left (2 * R + 1) (hbound _ hp)
+  exact (not_lt_of_ge (hg.trans (hcap.trans hm))) hexcess
+
+/-- With the native run identity and containment supplied, local ranked
+    blocks discharge both nonperiodicity and monotone length in the
+    variable-time critical visit theorem. -/
+theorem ranked_properRun_chain_bound {S A : Type*} {M : ℕ}
+    (f : S → S) (P : S → Prop) (run : S → ProperRun M) (trace : S → List A)
+    (R : ℕ) (rank : A → ℕ) (hr : ∀ a, rank a ≤ R)
+    (hback : ∀ x, P (f x) → P x)
+    (hlenTrace : ∀ x, P x → (trace x).length = (run x).length)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (hinjective : ∀ a b, P a → P b → run a = run b → a = b)
+    (x : ℕ → S) (d : ℕ → ℕ) (n r K : ℕ)
+    (hp : ∀ i < n, P (x i))
+    (hlen : ∀ i < n, (run (x i)).length ≤ K)
+    (hmeet : ∀ i < n, Meets (run (x i)).start (run (x i)).length r)
+    (hpos : ∀ i, i + 1 < n → 0 < d i)
+    (hcontain : ∀ i, i + 1 < n →
+      P (orbit f (d i) (x i)) ∧
+      Contained (run (orbit f (d i) (x i))) (run (x (i + 1)))) :
+    n ≤ slotCount r K := by
+  have hpositive : ∀ y, P y → 0 < (trace y).length := by
+    intro y hy
+    rw [hlenTrace y hy]
+    exact (run y).positive
+  have hstep : ∀ y, P (f y) → (run y).length ≤ (run (f y)).length := by
+    intro y hy
+    have hh := ranked_transition_length_ge rank (hlocal y hy)
+    rw [hlenTrace y (hback y hy), hlenTrace (f y) hy] at hh
+    exact hh
+  exact properRun_chain_bound f P run hback hstep
+    (no_period_from_ranked_transitions f P trace R rank hr hback hpositive hlocal)
+    hinjective x d n r K hp hlen hmeet hpos hcontain
+
 end KKLMarkedContourGrowth

@@ -30,6 +30,10 @@ Lean source: [KKLMarkedContourGrowth.lean](../../formalization/weighted/KKLMarke
 
 9. **Endpoint-birth tolerant strengthening.** An exact word identity is unnecessary and may be too restrictive when an internal marked endpoint births additional atoms. Replace it by the ordered sublist relation between the mandatory substituted word and the actual complete proper trace. Substitution preserves ordered sublists, so the entire mandatory iterated word embeds in the actual trace at every proper time. Its length is a lower bound even in the presence of additional births. If each atom doubles within L iterations, the contour saturates whenever 2^q k>M after qL steps. Proper periodicity is likewise impossible, since a multiple of a period is also a multiple of L and the positive trace cannot be both repeated and strictly longer. The bound permits an instance-specific L smaller than the alphabet cardinality. For the audit's ten-atom positive substitution, independent exact enumeration gives L=3; its three-atom negative control retains the fixed atom 0. These checks concern the abstract examples only. The sublist hypothesis retains multiplicity and order, and is strictly weaker than equality; it does not assert that the native pullback actually has this property.
 
+10. **Multiplicity-only bridge.** The preceding ordered-sublist requirement is stronger than the numerical conclusions need. A sub-permutation (an ordered sublist after a permutation) is exactly a per-label occurrence-count inequality. If the required physical occurrence tags are pairwise distinct and all appear in the actual target trace, mapping those tags to marking labels gives the sub-permutation even when different sheets share a label. Substitution preserves sub-permutations; consequently the prior doubling, saturation and nonperiodicity theorems survive without proving global order compatibility. One may not replace multiplicity by ordinary set containment on marking labels.
+11. **Rank certificate and context dependence.** A branching-time certificate at time L supplies the rank of an atom as its first branching time, at most L. Any singleton transition decreases that rank; conversely a nonempty substitution with rank at most R doubles every singleton within R+1 steps. More generally, different proper states may admit different local image blocks. For each individual source occurrence, require either two distinct target occurrences, or one child with strictly smaller rank, using a common rank bounded by R. All child blocks must be charged jointly, not independently reusing target occurrences; their flattened list is a sub-permutation of the actual target trace. Give an atom weight R+1+(R-rank(a)), between R+1 and 2R+1. Two children carry weight at least 2R+2; a unary child gains at least one because its rank decreases. Summing over all source occurrences proves that the target mass is at least the source mass plus the number of source occurrences. The proof does not require a fixed image word, a global cyclic-order identification, or a spectral radius estimate on whole intervals. Proper periodicity is impossible. For proper traces of length at most M, saturation occurs as soon as the initial rank mass plus the number of steps exceeds (2R+1)M.
+12. **Native acceptance interface.** The new tagged-block theorem reduces global multiplicity domination to two explicit requirements: local blocks with the rank-or-branching property, and one distinct tag for every required target occurrence belonging to the actual complete target trace. Distinct labels are not required. On a proper image, a chart with no wrapping can potentially furnish these tags; the isolated-star/regular-edge chart results in the [native localization audit](../../research/independent_audits/kkl_native_vertex_preimage_gate_localization_20261106.md) explain where such charts are available and where they are not. We do not infer the tagged occurrence match from an abstract edge incidence or from the number of local sectors alone. The native non-LC small-Julia gate atlas, complete marking identification and rank-or-branching proof are still the geometric obligations. The final chained theorem combines the local rank certificate with actual run identification, shortness and containment and derives the visit bound without separately assuming interval nonperiodicity or one-step length growth.
+
 The registered declarations are:
 - meets_mem_starts
 - mem_starts_meets
@@ -80,8 +84,31 @@ The registered declarations are:
 - proper_trace_length_nondecrease
 - saturation_from_subword_certificate
 - no_period_from_subword_certificate
+- subperm_length_bound
+- wordStep_subperm
+- occurrence_domination_iff_counts
+- tagged_occurrences_subperm
+- proper_trace_subperm_orbit
+- saturation_from_multiplicity_certificate
+- no_period_from_multiplicity_certificate
+- exists_rank_from_growth
+- singleton_growth_from_rank
+- rankMass_bounds
+- rankMass_append
+- rankMass_subperm
+- ranked_block_gain
+- ranked_blocks_gain
+- ranked_blocks_target_gain
+- ranked_blocks_length_ge
+- ranked_transition_length_ge
+- ranked_transition_from_tags
+- ranked_transition_gain
+- ranked_orbit_gain
+- no_period_from_ranked_transitions
+- saturation_from_ranked_transitions
+- ranked_properRun_chain_bound
 
-The argument is all-parameter, not an enumeration. Lean 4.32 and Mathlib are not installed in this execution environment, and outbound git access is unavailable. The registered module is submitted for compilation and the repository's transitive proof audit; no local kernel or full contribution-check pass is asserted.
+The argument is all-parameter, not an enumeration. Lean 4.32 and Mathlib are not installed in this execution environment, and outbound git access is unavailable. The earlier 49-declaration commit 05e753ed625c175f0626ae8b0c8040376ef60ad2 passed all 24 workflow runs, including the Mathlib build and transitive axiom audit ([run 48524726886](https://github.com/dovvnloading/loops-research-archive/actions/runs/48524726886)). The extension in Sections 10–12 is submitted to the same CI; no local kernel pass is asserted.
 
 ## Dependencies
 
@@ -89,7 +116,7 @@ Ledger: KKL_WAVE_ATOMIC_SOURCE_OCCURRENCE_MANIFEST (source audit prerequisite). 
 
 ## Boundary
 
-This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The finite arithmetic and phase-clock parts of the zero-weight escape mechanism are formalized. Its geometric attachment/preimage-to-edge birth implication and realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. In the complete-word alternative the native boundary must furnish nonempty ordered atom images, one-step compatibility of the entire proper trace (with all multiplicities), or the weaker ordered-sublist embedding that tolerates extra births, and a finite cardinality-time growth certificate. The mathematical advance is the equivalence of that finite test to atom nonperiodicity and the quantitative saturation bound, not a claim that the actual KKL boundary satisfies the word identity. No claim about H1–H4, UPTCR or MLC is made.
+This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The finite arithmetic and phase-clock parts of the zero-weight escape mechanism are formalized. Its geometric attachment/preimage-to-edge birth implication and realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. In the complete-word alternative the native boundary must furnish nonempty ordered atom images, one-step compatibility of the entire proper trace (with all multiplicities), or the weaker ordered-sublist embedding that tolerates extra births, and a finite cardinality-time growth certificate. The subsequent multiplicity and rank results further weaken these premises to distinct occurrence tags, a common bounded rank and locally chosen child blocks. This narrows the native task but does not construct the missing physical occurrences, nor establish a rank for every native state. The mathematical advance is the finite growth and stopping theorem with weaker hypotheses, not a claim that actual KKL geometry already provides them. No claim about H1–H4, UPTCR or MLC is made.
 
 ## Attribution
 
