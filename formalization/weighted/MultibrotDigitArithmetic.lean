@@ -47,7 +47,7 @@ theorem digitSum_positive (p : ℕ) (hp : 1 < p) (n : ℕ) (hn : 0 < n) :
         by_cases hz : q=0
         · have hrp : 0 < r := by rw [hz,mul_zero,zero_add] at he; omega
           omega
-        · have hw := ih q hq (by omega)
+        · have hw := ih q hq (Nat.pos_of_ne_zero hz)
           omega
       _ = digitSum p n := by rw [← digitSum_split p q r hp hr,← he]
 
@@ -141,7 +141,9 @@ theorem digitSum_suffix (p e u : ℕ) (hp : 1 < p) :
     have hpos : 0 < p^e := pow_pos (by omega) _
     have hpow : p^(e+1)=p*p^e := by rw [pow_succ]; ring
     have hsum : p*(p^e-1)+p=p*p^e := by
-      rw [← mul_add,Nat.sub_add_cancel (by omega : 1≤p^e)]
+      calc
+        p*(p^e-1)+p = p*(p^e-1)+p*1 := by rw [mul_one]
+        _ = p*p^e := by rw [← mul_add,Nat.sub_add_cancel (by omega : 1≤p^e)]
     have hsub : p*p^e-1=p*(p^e-1)+(p-1) := by omega
     have he : p^(e+1)*u+(p^(e+1)-1)=p*(p^e*u+(p^e-1))+(p-1) := by
       rw [hpow,hsub]
@@ -153,7 +155,9 @@ theorem digitSum_degree_minus_one (p e u : ℕ) (hp : 1 < p) (hu : 0 < u) :
     digitSum p (p^e*u-1)=e*(p-1)+digitSum p (u-1) := by
   have hpos : 0 < p^e := pow_pos (by omega) _
   have hm : p^e*(u-1)+p^e=p^e*u := by
-    rw [← mul_add,Nat.sub_add_cancel (by omega : 1≤u)]
+    calc
+      p^e*(u-1)+p^e = p^e*(u-1)+p^e*1 := by rw [mul_one]
+      _ = p^e*u := by rw [← mul_add,Nat.sub_add_cancel (by omega : 1≤u)]
   have he : p^e*u-1=p^e*(u-1)+(p^e-1) := by omega
   rw [he,digitSum_suffix p e (u-1) hp]
 

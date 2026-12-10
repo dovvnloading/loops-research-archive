@@ -13,7 +13,7 @@ This is an independent arithmetic/complex-analysis direction, not an attempt to 
 
 ## Claim
 
-**Referee review:** [REFEREE.md](REFEREE.md) records a separate proof audit, new exact companion-trace and labelled-assignment tests, classical input checks, remaining formalization obligations and the merge gate. The expanded formal Gauss nonrelation candidate is in `formalization/weighted/QuadraticExteriorGauss.lean`; kernel status must be established independently.
+**Referee review:** [REFEREE.md](REFEREE.md) records a separate proof audit, new exact companion-trace and labelled-assignment tests, classical input checks, remaining formalization obligations and the merge gate. The expanded formal Gauss nonrelation candidate is in `formalization/weighted/QuadraticExteriorGauss.lean`; kernel status must be established independently. The original four quadratic modules passed the complete build and transitive axiom audit at revision d59db0ca88ba3963ec09492ac77909d50b39e50b ([CI](https://github.com/dovvnloading/loops-research-archive/actions/runs/48613706163)); see REFEREE §8.
 
 **Follow-up:** [The full binary digit law and harmonic-measure moment spectrum](DIGIT_LAW.md) strengthens the staircase to an exact valuation at every positive index, with a complete written arithmetic proof, three additional Lean modules, and an executed independent 4,095-index audit. See the follow-up's verification boundary. A further [prime-power Multibrot classification](PRIME_POWER_LAW.md) proves the exact digit valuation and leading residue for every prime-power degree by a separate written finite-field argument; that generalization has not yet been Lean-formalized.
 
@@ -74,7 +74,7 @@ The Lean source formalizes the all-horizon reciprocal orbit-polynomial evaluatio
 - `formalization/weighted/QuadraticExteriorArithmetic.lean`
 - `check_adic_exterior.py`: independent integer recurrence audit through ten stages and degree 1023; four finite rational-radius envelopes. Run from the repository root.
 
-Validation limitation: this chat runtime has no Lean/lake installation and no direct network access for installing it. The source is submitted as a draft for repository CI; it is not described as compiled or accepted. No trust escape or new project premise is introduced. A passing Lean build and transitive dependency audit remain mandatory before promotion.
+Validation: the local chat runtime has no Lean/lake installation, so kernel verification was obtained from repository CI. The four quadratic modules passed the full weighted build and transitive axiom audit at d59db0ca88ba3963ec09492ac77909d50b39e50b. The final integrated packet and the additional formalization candidates have separate verification gates. No trust escape or new project premise is introduced.
 
 ### 6. Why this could matter (and why it may not)
 
@@ -91,7 +91,7 @@ However, a transcendental uniformization can perfectly well have a continuous bo
 
 ## Boundary
 
-The result rules out an exact algebraic exterior-coordinate substitute; it does not rule out approximate algebraic charts, nonalgebraic finite response states, other H4 routes, or MLC itself. It supplies no new MLC case. It is not a proof of H4 or any of H1–H3. The full analytic bridge and transcendence conclusion have written proofs, but are not yet formalized in Lean; only the arithmetic core has Lean proof source and the current kernel status is pending. No ledger status should change.
+The result rules out an exact algebraic exterior-coordinate substitute; it does not rule out approximate algebraic charts, nonalgebraic finite response states, other H4 routes, or MLC itself. It supplies no new MLC case. It is not a proof of H4 or any of H1–H3. The full analytic bridge and complex transcendence conclusion have written proofs but are not yet formalized in Lean. The arithmetic core has passed kernel verification at the recorded revision; the new rational Gauss nonrelation formalization candidate has a separate verification gate. No ledger status should change.
 
 ## Attribution
 

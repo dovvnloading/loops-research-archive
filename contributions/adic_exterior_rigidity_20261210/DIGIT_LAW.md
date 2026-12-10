@@ -1,6 +1,6 @@
 # The binary denominator law and the arithmetic moment spectrum
 
-Follow-up to [NOTE.md](NOTE.md). Date: 2026-12-10. AI: OpenAI ChatGPT GPT-6.2. Human review: none. The new result is an exact all-index written arithmetic proof, with a Lean formalization candidate and an independently executed finite audit. The analytic identification still uses the exterior-uniformization argument in NOTE.md. No MLC case or ledger promotion is asserted.
+Follow-up to [NOTE.md](NOTE.md). Date: 2026-12-10. AI: OpenAI ChatGPT GPT-6.2. Human review: none. The new result is an exact all-index written arithmetic proof, with a kernel-verified Lean arithmetic proof at the recorded revision and an independently executed finite audit. The analytic identification still uses the exterior-uniformization argument in NOTE.md. No MLC case or ledger promotion is asserted.
 
 ## 1. Full digit law
 
@@ -117,7 +117,7 @@ The exact modular audit check_digit_law.py was executed with m=12. It independen
     EXTERIOR_BINARY_DIGIT_LAW_PASS: m=12; 4095 stabilized jets; 8190 forward coefficients; exact binomial histogram and norm sum
     histogram: [(1, 12), (2, 66), (3, 220), (4, 495), (5, 792), (6, 924), (7, 792), (8, 495), (9, 220), (10, 66), (11, 12), (12, 1)]
 
-Lean source modules: QuadraticExteriorBinaryWeights (actual binary weight, complement, strict carries); QuadraticCriticalDigitCoefficients (weighted polynomial congruence and (A)); QuadraticExteriorDigitLaw (Newton dominance, stabilized exact denominator and partition function). Their initial source is a formalization candidate until the kernel and transitive proof-trust audit pass. The first sharp-clock CI failure and subsequent repair history are retained in git. No result is called kernel-checked without a successful run.
+Lean source modules: QuadraticExteriorBinaryWeights (actual binary weight, complement, strict carries); QuadraticCriticalDigitCoefficients (weighted polynomial congruence and (A)); QuadraticExteriorDigitLaw (Newton dominance, stabilized exact denominator and partition function). After repairs, all three modules and QuadraticExteriorArithmetic compiled at revision d59db0ca88ba3963ec09492ac77909d50b39e50b, and the complete transitive proof-trust audit passed ([weighted CI](https://github.com/dovvnloading/loops-research-archive/actions/runs/48613706163); REFEREE §8). The first sharp-clock CI failure and subsequent repair history are retained in git. The analytic identification is not included in this kernel result.
 
 This is not a proof of a connection between the non-Archimedean moment spectrum and local connectivity, nor an obstruction to D-finite differential equations: e.g. the analytic hypergeometric sequence 1/binom(2k,k) has the same digit-sum valuations but need not have exclusively dyadic denominators, so the valuation law alone cannot imply that obstruction. See REFEREE.md. It does not close H4_RIGIDITY. A bridge to uniform complex boundary oscillation is still open.
 
