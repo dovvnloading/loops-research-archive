@@ -1051,10 +1051,10 @@ theorem mean_error_triangle (c : ℂ) (f g h : ℂ → ℂ) (δ e : ℝ)
     intro z hz
     have hid : f z-h z = (f z-g z)+(g z-h z) := by ring
     rw [hid]
-    exact (norm_add_le _ _).trans (add_le_add_right hz _)
+    exact (norm_add_le _ _).trans (by linarith only [hz])
   have hle := realAverage_mono c _ _ n w hp
   rw [realAverage_add,realAverage_const] at hle
-  exact hle.trans (add_le_add_left hgh δ)
+  linarith only [hle,hgh]
 
 theorem root_upper_bound (c w : ℂ) (C U V : ℝ)
     (hc : ‖c‖ ≤ C) (hw : ‖w‖ ≤ U) (hV : 0 ≤ V) (hUV : U+C ≤ V^2) :
@@ -1135,9 +1135,10 @@ theorem reference_cloud_radial_contrast (c : ℂ) (hc : ‖c‖ ≤ 3) :
     Real.norm_eq_abs,abs_of_nonpos (by linarith only [he₁,he₂])]
   linarith only [he₁,he₂]
 
+set_option maxHeartbeats 1000000
+
 /-- Robust oriented decoder from actual second/fourth harmonic readings.
 No division by a possibly vanishing parameter is used. -/
-set_option maxHeartbeats 1000000 in
 theorem oriented_moment_error
     (c d a : ℂ) (s A C B η : ℝ)
     (hs : 0 < s) (hs₁ : s ≤ 1) (hA : 1 ≤ A) (hC : 0 ≤ C)
@@ -1203,7 +1204,6 @@ by paying a mean error in its fit by one noncollapsing real-linear chart.
 The three h-moment hypotheses follow from equality of the two transported
 empirical measures with arbitrary complete depth-at-least-three d-clouds.
 No pointwise closeness or full inverse-tree matching is required. -/
-set_option maxHeartbeats 1000000 in
 theorem nonlinear_chart_radial_rigidity
     (c d a b w v : ℂ) (h : ℂ → ℂ) (n m : ℕ)
     (s A C R B Δ e : ℝ)
