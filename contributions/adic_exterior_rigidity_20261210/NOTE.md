@@ -13,6 +13,8 @@ This is an independent arithmetic/complex-analysis direction, not an attempt to 
 
 ## Claim
 
+**Follow-up:** [The full binary digit law and harmonic-measure moment spectrum](DIGIT_LAW.md) strengthens the staircase to an exact valuation at every positive index, with a complete written arithmetic proof, three additional Lean modules, and an executed independent 4,095-index audit. See the follow-up's verification boundary.
+
 Write P_0(c)=0, P_(n+1)(c)=P_n(c)^2+c and let Phi be the normalized exterior conformal map of the actual Mandelbrot set, with Phi(c)/c tending to 1 at infinity. Put t=1/c, H(t)=t Phi(1/t), and
 
     F(t) = t H'(t)/H(t) = sum_(k>=1) a_k t^k.

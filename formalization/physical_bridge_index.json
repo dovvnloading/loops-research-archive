@@ -6432,6 +6432,21 @@
         "critical_coeff_oddScale",
         "oddScale_mul",
         "oddScale_dvd"
+      ],
+      "formalization/weighted/QuadraticExteriorDigitLaw.lean": [
+        "reversePoly_reflect",
+        "predecessor_weight_bound",
+        "rev_coeff_oddScale",
+        "euler_coeff",
+        "jet_coeff_zero",
+        "rev_mul_logJet",
+        "euler_coeff_oddScale",
+        "jet_coeff_oddScale",
+        "limitCoeff_digit_fraction",
+        "limitCoeff_digit_law",
+        "limitCoeff_ne_zero",
+        "sum_range_pairs",
+        "weight_partition_sum"
       ]
     },
     "obligations": [
