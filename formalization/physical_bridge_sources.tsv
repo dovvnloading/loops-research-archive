@@ -95,6 +95,7 @@ formalization/weighted/AtomCutDefect.lean	CUTS CREST
 formalization/weighted/AttachmentDefectLedger.lean	DEFECT
 formalization/weighted/BinaryShiftExactness.lean	METADATA
 formalization/weighted/BinaryShiftPeriodic.lean	METADATA
+formalization/weighted/BlindInverseCloud.lean	METADATA
 formalization/weighted/ChebyshevQuotientRigidity.lean	METADATA
 formalization/weighted/CircularCrestEnergy.lean	METADATA
 formalization/weighted/CircularCrestModulus.lean	METADATA
@@ -306,6 +307,7 @@ formalization/weighted/QuadraticEscapeFullness.lean	METADATA
 formalization/weighted/QuadraticExteriorArithmetic.lean	METADATA
 formalization/weighted/QuadraticExteriorBinaryWeights.lean	METADATA
 formalization/weighted/QuadraticExteriorDigitLaw.lean	METADATA
+formalization/weighted/QuadraticExteriorGauss.lean	METADATA
 formalization/weighted/QuadraticInverseOpen.lean	CONSTRUCT
 formalization/weighted/QuadraticMixedSusceptibility.lean	METADATA
 formalization/weighted/QuadraticMixedSusceptibilityMLC.lean	METADATA
