@@ -18,7 +18,7 @@ def Meets {M : ℕ} (s : ZMod M) (k r : ℕ) : Prop :=
 
 noncomputable def starts (M k r : ℕ) : Finset (ZMod M) :=
   (Finset.range (r + k - 1)).image
-    (fun t => (t : ZMod M) - ((k - 1 : ℕ) : ZMod M))
+    (fun t : ℕ => (t : ZMod M) - ((k - 1 : ℕ) : ZMod M))
 
 theorem meets_mem_starts {M k r : ℕ} {s : ZMod M}
     (h : Meets s k r) : s ∈ starts M k r := by
@@ -49,8 +49,8 @@ theorem mem_starts_meets {M k r : ℕ} {s : ZMod M}
       simpa only [Nat.cast_add] using
         congrArg (fun a : ℕ => (a : ZMod M)) hh
     rw [← hc]
-    simp only [Nat.cast_zero]
-    ring
+    <;> simp only [Nat.cast_zero]
+    <;> ring
   · refine ⟨0, t - (k - 1), hk, by omega, ?_⟩
     have hh : (k - 1) + (t - (k - 1)) = t := by omega
     have hc : ((k - 1 : ℕ) : ZMod M) +
@@ -118,7 +118,9 @@ theorem orbit_add {α : Type*} (f : α → α) (m n : ℕ) (x : α) :
     orbit f (m + n) x = orbit f n (orbit f m x) := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [Nat.add_succ, orbit, ih]
+  | succ n ih =>
+    change f (orbit f (m + n) x) = f (orbit f n (orbit f m x))
+    exact congrArg f ih
 
 theorem orbit_proper_backward {α : Type*} (f : α → α) (P : α → Prop)
     (hback : ∀ x, P (f x) → P x) (n : ℕ) (x : α) :
@@ -137,33 +139,33 @@ theorem orbit_proper_prefix {α : Type*} (f : α → α) (P : α → Prop)
   exact orbit_proper_backward f P hback (n - i) (orbit f i x) hn
 
 theorem orbit_mass_mono {α : Type*} (f : α → α) (P : α → Prop)
-    (μ : α → ℝ) (λ : ℝ) (hλ : 1 < λ) (hμ : ∀ x, 0 ≤ μ x)
+    (μ : α → ℝ) (growth : ℝ) (hgrowth : 1 < growth) (hμ : ∀ x, 0 ≤ μ x)
     (hback : ∀ x, P (f x) → P x)
-    (hstep : ∀ x, P (f x) → λ * μ x ≤ μ (f x))
+    (hstep : ∀ x, P (f x) → growth * μ x ≤ μ (f x))
     (n : ℕ) (x : α) : P (orbit f n x) → μ x ≤ μ (orbit f n x) := by
   induction n with
   | zero => exact fun _ => le_rfl
   | succ n ih =>
     intro hn
     have hprev := hback (orbit f n x) hn
-    have hle : μ (orbit f n x) ≤ λ * μ (orbit f n x) := by
-      nlinarith [mul_nonneg (sub_nonneg.mpr hλ.le) (hμ (orbit f n x))]
+    have hle : μ (orbit f n x) ≤ growth * μ (orbit f n x) := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hgrowth.le) (hμ (orbit f n x))]
     exact (ih hprev).trans (hle.trans (hstep (orbit f n x) hn))
 
 theorem orbit_mass_strict {α : Type*} (f : α → α) (P : α → Prop)
-    (μ : α → ℝ) (λ : ℝ) (hλ : 1 < λ) (hμ : ∀ x, 0 ≤ μ x)
+    (μ : α → ℝ) (growth : ℝ) (hgrowth : 1 < growth) (hμ : ∀ x, 0 ≤ μ x)
     (hback : ∀ x, P (f x) → P x)
-    (hstep : ∀ x, P (f x) → λ * μ x ≤ μ (f x))
+    (hstep : ∀ x, P (f x) → growth * μ x ≤ μ (f x))
     {n : ℕ} {x : α} (hn : 0 < n) (hx : 0 < μ x)
     (hp : P (orbit f n x)) : μ x < μ (orbit f n x) := by
   cases n with
   | zero => omega
   | succ n =>
-    have hm := orbit_mass_mono f P μ λ hλ hμ hback hstep n x
+    have hm := orbit_mass_mono f P μ growth hgrowth hμ hback hstep n x
       (hback (orbit f n x) hp)
     have hpos := lt_of_lt_of_le hx hm
-    have hs : μ (orbit f n x) < λ * μ (orbit f n x) := by
-      simpa only [one_mul] using mul_lt_mul_of_pos_right hλ hpos
+    have hs : μ (orbit f n x) < growth * μ (orbit f n x) := by
+      simpa only [one_mul] using mul_lt_mul_of_pos_right hgrowth hpos
     exact lt_of_le_of_lt hm (lt_of_lt_of_le hs (hstep (orbit f n x) hp))
 
 theorem period_multiple {α : Type*} (f : α → α) {x : α} {q : ℕ}
@@ -176,16 +178,16 @@ theorem period_multiple {α : Type*} (f : α → α) {x : α} {q : ℕ}
     explicitly required. Properness is backwards invariant (full saturation
     is absorbing). -/
 theorem no_proper_period {α : Type*} (f : α → α) (P : α → Prop)
-    (μ : α → ℝ) (λ : ℝ) (hλ : 1 < λ) (hμ : ∀ x, 0 ≤ μ x)
+    (μ : α → ℝ) (growth : ℝ) (hgrowth : 1 < growth) (hμ : ∀ x, 0 ≤ μ x)
     (hback : ∀ x, P (f x) → P x)
-    (hstep : ∀ x, P (f x) → λ * μ x ≤ μ (f x))
+    (hstep : ∀ x, P (f x) → growth * μ x ≤ μ (f x))
     (hzero : ∀ x, P x → μ x = 0 →
       ∃ n, ¬ P (orbit f n x) ∨ 0 < μ (orbit f n x))
     (x : α) (hx : P x) (q : ℕ) (hq : 0 < q) :
     orbit f q x ≠ x := by
   intro hperiod
   by_cases hpos : 0 < μ x
-  · have hs := orbit_mass_strict f P μ λ hλ hμ hback hstep hq hpos
+  · have hs := orbit_mass_strict f P μ growth hgrowth hμ hback hstep hq hpos
       (show P (orbit f q x) by rw [hperiod]; exact hx)
     rw [hperiod] at hs
     exact (lt_irrefl _ hs)
@@ -206,7 +208,7 @@ theorem no_proper_period {α : Type*} (f : α → α) (P : α → Prop)
     · have hadd : n + (N - n) = N := by omega
       have hjoin : orbit f (N - n) (orbit f n x) = x := by
         rw [← orbit_add, hadd, hpN]
-      have hm := orbit_mass_mono f P μ λ hλ hμ hback hstep
+      have hm := orbit_mass_mono f P μ growth hgrowth hμ hback hstep
         (N - n) (orbit f n x)
         (show P (orbit f (N - n) (orbit f n x)) by rw [hjoin]; exact hx)
       rw [hjoin, hz] at hm
@@ -355,11 +357,11 @@ theorem plateau_orbit {α : Type*} (f : α → α) (x : ℕ → α)
       exact ⟨0, by omega, by simp [orbit]⟩
     | succ a ih =>
       intro hbound hlen
-      have hlo := hmono i (i + a) (by omega) (by omega)
-      have hhi := hmono (i + a) (i + a.succ) (by omega) hbound
-      have he1 : len (x i) = len (x (i + a)) := by omega
-      change len (x (i + a)) ≤ len (x (i + a + 1)) at hhi
+      change i + a + 1 < n at hbound
       change len (x i) = len (x (i + a + 1)) at hlen
+      have hlo := hmono i (i + a) (by omega) (by omega)
+      have hhi := hmono (i + a) (i + a + 1) (by omega) hbound
+      have he1 : len (x i) = len (x (i + a)) := by omega
       have he2 : len (x (i + a)) = len (x (i + a + 1)) := by omega
       obtain ⟨t, _, ht⟩ := ih (by omega) he1
       refine ⟨t + d (i + a), ?_, ?_⟩
@@ -526,11 +528,11 @@ theorem zero_escape_from_phase_event {α : Type*} {p : ℕ} (hp : 0 < p)
 /-- The mass and cyclic-gate mechanisms together discharge the abstract
     nonperiodicity hypothesis; a global spectral radius alone cannot do so. -/
 theorem no_period_with_gate_event {α : Type*} {p : ℕ} (hp : 0 < p)
-    (f : α → α) (P : α → Prop) (μ : α → ℝ) (λ : ℝ)
+    (f : α → α) (P : α → Prop) (μ : α → ℝ) (growth : ℝ)
     (phase : α → ZMod p) (event : ZMod p)
-    (hλ : 1 < λ) (hμ : ∀ x, 0 ≤ μ x)
+    (hgrowth : 1 < growth) (hμ : ∀ x, 0 ≤ μ x)
     (hback : ∀ x, P (f x) → P x)
-    (hstep : ∀ x, P (f x) → λ * μ x ≤ μ (f x))
+    (hstep : ∀ x, P (f x) → growth * μ x ≤ μ (f x))
     (hphase : ∀ x, P x → μ x = 0 → P (f x) → μ (f x) = 0 →
       phase (f x) = phase x + 1)
     (hbirth : ∀ x, P x → μ x = 0 → phase x = event →
@@ -543,6 +545,6 @@ theorem no_period_with_gate_event {α : Type*} {p : ℕ} (hp : 0 < p)
     obtain ⟨n, _, hn⟩ :=
       zero_escape_from_phase_event hp f P μ phase event hμ hphase hbirth y
     exact ⟨n, hn⟩
-  exact no_proper_period f P μ λ hλ hμ hback hstep hzero x hx q hq
+  exact no_proper_period f P μ growth hgrowth hμ hback hstep hzero x hx q hq
 
 end KKLMarkedContourGrowth
