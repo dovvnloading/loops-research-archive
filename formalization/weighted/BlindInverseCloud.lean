@@ -560,6 +560,10 @@ theorem average_conj (c : ℂ) (g : ℂ → ℂ) (n : ℕ) (w : ℂ) :
   | succ n ih =>
     simp only [average, ih]
     simp
+    have htwo : (starRingEnd ℂ) (2 : ℂ) = 2 := by
+      rw [show (2 : ℂ) = 1+1 by norm_num]
+      simp only [map_add,map_one]
+    rw [htwo]
 
 def joukowski (z : ℂ) : ℂ := z+z⁻¹
 
@@ -654,7 +658,7 @@ theorem joukowski_on_shell (R : ℝ) (hR : 0 < R) (z : ℂ) (hzR : ‖z‖ = R) 
       _ = _ := by
         rw [hp]
         push_cast
-        exact inv_mul_cancel₀ hc
+        exact inv_mul_cancel₀ (by exact_mod_cast hR2 : (R : ℂ)^2 ≠ 0)
   have hinv : z⁻¹ = (((R^2)⁻¹ : ℝ) : ℂ)*(starRingEnd ℂ) z := by
     calc
       _ = z⁻¹*(z*((((R^2)⁻¹ : ℝ) : ℂ)*(starRingEnd ℂ) z)) := by rw [hi,mul_one]
