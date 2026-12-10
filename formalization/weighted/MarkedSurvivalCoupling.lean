@@ -426,12 +426,16 @@ theorem normalized_overlap_lower {E : Type*} [Fintype E]
     mul_nonneg (hb i) (sub_nonneg.mpr (hf i).2)
   have hA : a1+a2 = 1 := by
     dsimp [a1, a2]
-    rw [← Finset.sum_add_distrib, ← hat]
-    exact Finset.sum_congr rfl fun i _ => by ring
+    rw [← Finset.sum_add_distrib]
+    calc
+      _ = ∑ i, a i := Finset.sum_congr rfl fun i _ => by ring
+      _ = 1 := hat
   have hB : b1+b2 = 1 := by
     dsimp [b1, b2]
-    rw [← Finset.sum_add_distrib, ← hbt]
-    exact Finset.sum_congr rfl fun i _ => by ring
+    rw [← Finset.sum_add_distrib]
+    calc
+      _ = ∑ i, b i := Finset.sum_congr rfl fun i _ => by ring
+      _ = 1 := hbt
   have hl1 : L*b1 ≤ a1 := by
     dsimp [a1,b1]
     rw [Finset.mul_sum]
@@ -672,5 +676,247 @@ theorem cumulative_forgetting (D c E : ℕ → ℝ)
     have hh := (div_lt_iff₀ he).1 hgainj
     nlinarith only [hh, he]
   linarith [hm j]
+
+end MarkedSurvivalCoupling
+
+
+namespace MarkedSurvivalCoupling
+
+open scoped BigOperators
+
+/-- Partial edge coverage and projective distortion are separate charges.
+A and B are full survival totals; the positive edge totals need not coincide. -/
+theorem partial_edge_overlap {F : Type*} [Fintype F]
+    (a b : F → ℝ) (A B L U s : ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)
+    (ha0 : 0 < ∑ i, a i) (hb0 : 0 < ∑ i, b i)
+    (hA : 0 < A) (hB : 0 < B)
+    (hs : 1 ≤ s) (hLU : U ≤ s^2*L)
+    (hl : ∀ i, L*b i ≤ a i) (hu : ∀ i, a i ≤ U*b i) :
+    min ((∑ i, a i)/A) ((∑ i, b i)/B) * (2/(s+1)) ≤
+      ∑ i, min (a i/A) (b i/B) := by
+  let a0 := ∑ i, a i
+  let b0 := ∑ i, b i
+  let x : F → ℝ := fun i => a i/a0
+  let y : F → ℝ := fun i => b i/b0
+  have hx : ∀ i, 0 ≤ x i := fun i => div_nonneg (ha i) ha0.le
+  have hy : ∀ i, 0 ≤ y i := fun i => div_nonneg (hb i) hb0.le
+  have hxt : (∑ i, x i) = 1 := by
+    dsimp [x]
+    simp only [div_eq_mul_inv, ← Finset.sum_mul]
+    change a0*a0⁻¹ = 1
+    exact mul_inv_cancel₀ (ne_of_gt ha0)
+  have hyt : (∑ i, y i) = 1 := by
+    dsimp [y]
+    simp only [div_eq_mul_inv, ← Finset.sum_mul]
+    change b0*b0⁻¹ = 1
+    exact mul_inv_cancel₀ (ne_of_gt hb0)
+  have hratio : ∀ (t v : ℝ), t*(b0/a0)*(v/b0) = t*v/a0 := by
+    intro t v
+    have h1 : a0 ≠ 0 := ne_of_gt ha0
+    have h2 : b0 ≠ 0 := ne_of_gt hb0
+    field_simp [h1,h2] <;> ring
+  have hxl : ∀ i, (L*(b0/a0))*y i ≤ x i := by
+    intro i
+    dsimp [x,y]
+    rw [hratio]
+    exact div_le_div_of_nonneg_right (hl i) ha0.le
+  have hxu : ∀ i, x i ≤ (U*(b0/a0))*y i := by
+    intro i
+    dsimp [x,y]
+    rw [hratio]
+    exact div_le_div_of_nonneg_right (hu i) ha0.le
+  have hLU' : U*(b0/a0) ≤ s^2*(L*(b0/a0)) := by
+    simpa [mul_assoc] using
+      mul_le_mul_of_nonneg_right hLU (div_nonneg hb0.le ha0.le)
+  have hnorm := normalized_overlap_lower x y (L*(b0/a0)) (U*(b0/a0))
+    s hx hy hxt hyt hs hLU' hxl hxu
+  let m := min (a0/A) (b0/B)
+  have haA : 0 ≤ a0/A := div_nonneg ha0.le hA.le
+  have hbB : 0 ≤ b0/B := div_nonneg hb0.le hB.le
+  have hm : 0 ≤ m := le_min haA hbB
+  have hpoint : ∀ i, m*min (x i) (y i) ≤ min (a i/A) (b i/B) := by
+    intro i
+    apply le_min
+    · calc
+        _ ≤ (a0/A)*min (x i) (y i) :=
+          mul_le_mul_of_nonneg_right (min_le_left _ _) (le_min (hx i) (hy i))
+        _ ≤ (a0/A)*x i := mul_le_mul_of_nonneg_left (min_le_left _ _) haA
+        _ = _ := by
+          dsimp [x]
+          have h1 : a0 ≠ 0 := ne_of_gt ha0
+          have h2 : A ≠ 0 := ne_of_gt hA
+          field_simp [h1,h2] <;> ring
+    · calc
+        _ ≤ (b0/B)*min (x i) (y i) :=
+          mul_le_mul_of_nonneg_right (min_le_right _ _) (le_min (hx i) (hy i))
+        _ ≤ (b0/B)*y i := mul_le_mul_of_nonneg_left (min_le_right _ _) hbB
+        _ = _ := by
+          dsimp [y]
+          have h1 : b0 ≠ 0 := ne_of_gt hb0
+          have h2 : B ≠ 0 := ne_of_gt hB
+          field_simp [h1,h2] <;> ring
+  change m*(2/(s+1)) ≤ _
+  calc
+    _ ≤ m*(∑ i, min (x i) (y i)) := mul_le_mul_of_nonneg_left hnorm hm
+    _ = ∑ i, m*min (x i) (y i) := by rw [Finset.mul_sum]
+    _ ≤ _ := Finset.sum_le_sum fun i _ => hpoint i
+
+theorem matchedTilt_eq_min {I J : Type*} (w : I → J → ℝ)
+    (h : I → ℝ) (k : J → ℝ) (a b : ℝ) (i : I) (j : J) (hw : 0 ≤ w i j) :
+    matchedTilt w h k a b i j = min (w i j*h i/a) (w i j*k j/b) := by
+  have h1 : w i j*h i/a = w i j*(h i/a) := by
+    simp only [div_eq_mul_inv]; ring
+  have h2 : w i j*k j/b = w i j*(k j/b) := by
+    simp only [div_eq_mul_inv]; ring
+  rw [h1,h2]
+  unfold matchedTilt
+  rcases le_total (h i/a) (k j/b) with hle | hle
+  · rw [min_eq_left hle, min_eq_left (mul_le_mul_of_nonneg_left hle hw)]
+  · rw [min_eq_right hle, min_eq_right (mul_le_mul_of_nonneg_left hle hw)]
+
+/-- Realizes the projective coverage certificate in the original
+two-carrier matchedTilt construction, with no quotient of labels. -/
+theorem projective_matched_mass {I J : Type*} [Fintype I] [Fintype J]
+    (w : I → J → ℝ) (h : I → ℝ) (k : J → ℝ) (A B L U s : ℝ)
+    (hA : 0 < A) (hB : 0 < B) (hs : 1 ≤ s) (hLU : U ≤ s^2*L)
+    (hw : ∀ i j, 0 ≤ w i j) (hh : ∀ i, 0 ≤ h i) (hk : ∀ j, 0 ≤ k j)
+    (ha0 : 0 < ∑ e : I×J, w e.1 e.2*h e.1)
+    (hb0 : 0 < ∑ e : I×J, w e.1 e.2*k e.2)
+    (hl : ∀ i j, L*(w i j*k j) ≤ w i j*h i)
+    (hu : ∀ i j, w i j*h i ≤ U*(w i j*k j)) :
+    min ((∑ e : I×J, w e.1 e.2*h e.1)/A)
+      ((∑ e : I×J, w e.1 e.2*k e.2)/B) * (2/(s+1)) ≤
+      mass (matchedTilt w h k A B) := by
+  have hb := partial_edge_overlap
+    (fun e : I×J => w e.1 e.2*h e.1)
+    (fun e : I×J => w e.1 e.2*k e.2) A B L U s
+    (fun e => mul_nonneg (hw e.1 e.2) (hh e.1))
+    (fun e => mul_nonneg (hw e.1 e.2) (hk e.2))
+    ha0 hb0 hA hB hs hLU (fun e => hl e.1 e.2) (fun e => hu e.1 e.2)
+  refine hb.trans_eq ?_
+  rw [Fintype.sum_prod_type]
+  unfold mass
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  exact (matchedTilt_eq_min w h k A B i j (hw i j)).symm
+
+/-- The gain factors into conditional coverage, projective mixing and
+matched observable reward. All actual unmatched mass remains charged. -/
+theorem projective_survival_gain {I J : Type*} [Fintype I] [Fintype J]
+    (p h u : I → ℝ) (q k v : J → ℝ) (w : I → J → ℝ)
+    (lo hi R L U s : ℝ)
+    (ha : 0 < survival p h) (hb : 0 < survival q k)
+    (hs : 1 ≤ s) (hLU : U ≤ s^2*L) (hR : 0 ≤ R)
+    (hw : ∀ i j, 0 ≤ w i j) (hh : ∀ i, 0 ≤ h i) (hk : ∀ j, 0 ≤ k j)
+    (hr : ∀ i, rowMass w i ≤ p i) (hc : ∀ j, colMass w j ≤ q j)
+    (hu : ∀ i, lo ≤ u i ∧ u i ≤ hi)
+    (hv : ∀ j, lo ≤ v j ∧ v j ≤ hi)
+    (hpair : ∀ i j, 0 < w i j → |u i-v j|+R ≤ hi-lo)
+    (ha0 : 0 < ∑ e : I×J, w e.1 e.2*h e.1)
+    (hb0 : 0 < ∑ e : I×J, w e.1 e.2*k e.2)
+    (hl : ∀ i j, L*(w i j*k j) ≤ w i j*h i)
+    (hu' : ∀ i j, w i j*h i ≤ U*(w i j*k j)) :
+    |expectation (tilt p h (survival p h)) u -
+      expectation (tilt q k (survival q k)) v| +
+    (min ((∑ e : I×J, w e.1 e.2*h e.1)/(survival p h))
+      ((∑ e : I×J, w e.1 e.2*k e.2)/(survival q k)) * (2/(s+1))) * R ≤ hi-lo := by
+  have hmass := projective_matched_mass w h k (survival p h) (survival q k)
+    L U s ha hb hs hLU hw hh hk ha0 hb0 hl hu'
+  have hbound := survival_reward_bound p h u q k v w (fun _ _ => R)
+    lo hi ha hb hw hh hk hr hc hu hv hpair
+  have hreward : rewardMass (matchedTilt w h k (survival p h) (survival q k))
+      (fun _ _ => R) = mass (matchedTilt w h k (survival p h) (survival q k))*R := by
+    simp only [rewardMass, mass, Finset.sum_mul]
+  rw [hreward] at hbound
+  linarith only [hbound, mul_le_mul_of_nonneg_right hmass hR]
+
+/-- A relative error budget clips the range at a small stationary floor;
+no summability of the raw errors is needed. -/
+theorem clipped_relative_debt (Dnext D c E δ : ℝ)
+    (hc : 0 ≤ c ∧ c ≤ 1) (h : Dnext+c*D ≤ D+E)
+    (hE : E ≤ c*δ) :
+    max (Dnext-δ) 0 + c*max (D-δ) 0 ≤ max (D-δ) 0 := by
+  have hb : Dnext-δ ≤ (1-c)*(D-δ) := by nlinarith only [h,hE]
+  have hclip : max (Dnext-δ) 0 ≤ (1-c)*max (D-δ) 0 := by
+    apply max_le
+    · exact hb.trans (mul_le_mul_of_nonneg_left (le_max_left _ _) (by linarith [hc.2]))
+    · exact mul_nonneg (by linarith [hc.2]) (le_max_right _ _)
+  nlinarith only [hclip]
+
+/-- Even nonsummable errors are harmless if their eventual ratio to gain
+vanishes. At a zero-gain block the hypothesis requires nonpositive error. -/
+theorem cumulative_relative_forgetting (D c E : ℕ → ℝ)
+    (hc : ∀ n, 0 ≤ c n ∧ c n ≤ 1)
+    (h : ∀ n, D (n+1)+c n*D n ≤ D n+E n)
+    (hgain : ∀ m : ℕ, ∀ A : ℝ, ∃ n : ℕ, A < ∑ k ∈ Finset.range n, c (m+k))
+    (hrel : ∀ δ : ℝ, 0 < δ → ∃ m : ℕ, ∀ n ≥ m, E n ≤ c n*δ) :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, D n < ε := by
+  intro ε he
+  let δ := ε/2
+  have hδ : 0 < δ := by dsimp [δ]; linarith
+  obtain ⟨m,hm⟩ := hrel δ hδ
+  let X : ℕ → ℝ := fun k => max (D (m+k)-δ) 0
+  let C : ℕ → ℝ := fun k => c (m+k)
+  have hX : ∀ k, 0 ≤ X k := fun k => le_max_right _ _
+  have hC : ∀ k, 0 ≤ C k := fun k => (hc _).1
+  have hstep : ∀ k, X (k+1)+C k*X k ≤ X k + (fun _ : ℕ => (0:ℝ)) k := by
+    intro k
+    dsimp [X,C]
+    rw [add_zero, Nat.add_assoc]
+    exact clipped_relative_debt _ _ _ _ δ (hc (m+k)) (h (m+k))
+      (hm (m+k) (by omega))
+  have hgain' : ∀ j : ℕ, ∀ A : ℝ, ∃ n : ℕ, A < ∑ k ∈ Finset.range n, C (j+k) := by
+    intro j A
+    obtain ⟨n,hn⟩ := hgain (m+j) A
+    exact ⟨n, by simpa [C,Nat.add_assoc] using hn⟩
+  have htail : ∀ η : ℝ, 0 < η → ∃ j : ℕ, ∀ n : ℕ,
+      (∑ k ∈ Finset.range n, (fun _ : ℕ => (0:ℝ)) (j+k)) < η := by
+    intro η hη
+    exact ⟨0, fun n => by simpa using hη⟩
+  obtain ⟨N,hN⟩ := cumulative_forgetting X C (fun _ => 0) hX hC
+    (fun _ => le_rfl) hstep hgain' htail δ hδ
+  refine ⟨m+N, ?_⟩
+  intro n hn
+  have hj : N ≤ n-m := by omega
+  have hmn : m+(n-m)=n := by omega
+  have hx := hN (n-m) hj
+  dsimp [X] at hx
+  rw [hmn] at hx
+  have hh := le_max_left (D n-δ) (0:ℝ)
+  dsimp [δ] at *
+  linarith
+
+/-- Normalized transport cannot see a common positive scale. -/
+theorem survival_scale {I : Type*} [Fintype I] (p h : I → ℝ) (λ : ℝ) :
+    survival (fun i => λ*p i) h = λ*survival p h := by
+  unfold survival
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem tilt_scale_invariant {I : Type*} [Fintype I]
+    (p h : I → ℝ) (λ : ℝ) (hλ : 0 < λ) (ha : 0 < survival p h) (i : I) :
+    tilt (fun j => λ*p j) h (survival (fun j => λ*p j) h) i =
+      tilt p h (survival p h) i := by
+  rw [survival_scale]
+  unfold tilt
+  field_simp [ne_of_gt hλ, ne_of_gt ha] <;> ring
+
+/-- A discrete Dirichlet response scales with the edge conductances,
+in contrast to normalized hitting laws. -/
+noncomputable def edgeEnergy {I J : Type*} [Fintype I] [Fintype J]
+    (w : I → J → ℝ) (u : I → ℝ) (v : J → ℝ) : ℝ :=
+  ∑ i, ∑ j, w i j*(u i-v j)^2
+
+theorem edgeEnergy_scale {I J : Type*} [Fintype I] [Fintype J]
+    (w : I → J → ℝ) (u : I → ℝ) (v : J → ℝ) (λ : ℝ) :
+    edgeEnergy (fun i j => λ*w i j) u v = λ*edgeEnergy w u v := by
+  unfold edgeEnergy
+  simp only [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact Finset.sum_congr rfl fun j _ => by ring
 
 end MarkedSurvivalCoupling

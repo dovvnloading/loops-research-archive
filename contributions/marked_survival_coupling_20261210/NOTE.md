@@ -279,3 +279,88 @@ following commit repairs those exact diagnostics. New theorems are
 submitted with kernel proof scripts, pending the weighted CI and
 transitive-dependency audit. No proof status is promoted until those
 checks pass.
+
+
+## Second continuation: incomplete relays, vanishing relative error and scale blindness
+
+### E. Factorized partial relay certificate
+
+On the edge set I×J define a_e=W_ij h_i and b_e=W_ij k_j.
+Let a0=sum a_e, b0=sum b_e be positive, with full survival totals A,B>0.
+Define conditional coverage
+
+    γ=min(a0/A,b0/B).
+
+Assume a common likelihood-ratio interval L b_e<=a_e<=U b_e,
+U<=s^2 L, s>=1. Then
+
+    sum min(a_e/A,b_e/B) >= γ 2/(s+1).                (4)
+
+Indeed normalize the edge measures separately by a0,b0. Their ratio
+bounds are multiplied by the common b0/a0, so the projective ratio does
+not change. The normalized overlap lower bound from A is 2/(s+1).
+Multiplication by γ is dominated separately by both full conditional
+edge laws, proving (4). The left side is exactly the mass of matchedTilt.
+If either edge total is zero, this positive-coverage formulation cannot
+be invoked; the matching has zero common mass.
+
+If every positive W edge has |u_i-v_j|+R<=D with R>=0, the original
+reward theorem now yields the explicit factored estimate
+
+    |E_P u-E_Q v| + γ [2/(s+1)] R <= D.               (5)
+
+For R=(1-η)D this gives c=γ[2/(s+1)](1-η), provided D>=0 and
+0<=η<=1. These are three independently auditable requirements:
+conditional coverage, projective mixing, and observable fidelity.
+Distinct fine labels and unmatched paths are retained; no global
+faithful quotient is assumed. Equation (5) is a genuine composition of
+the new projective comparison with the original marked reward theorem.
+
+For a common circular relay with radius r and identical future weight
+on the matched exits, the projective factor is 1-r. If a separately
+typed future likelihood ratio on the edge set has range ratio <=t^2,
+the combined pointwise interval has range ratio <=(s t)^2; use the
+factor 2/(1+s t) instead. No arbitrary differing survival factors are
+declared compatible.
+
+### F. Forgetting with nonsummable errors
+
+The stronger error alternative is relative to gain, not time. Suppose
+0<=c_n<=1, D_(n+1)+c_n D_n<=D_n+E_n, and partial sums of c_n diverge
+on every tail. Assume that for every δ>0, eventually E_n<=δ c_n.
+This condition permits divergent sum E_n. With X_n=max(D_n-δ,0),
+we have
+
+    X_(n+1)+c_n X_n<=X_n
+
+on that tail, because D_(n+1)-δ<=(1-c_n)(D_n-δ), and taking positive
+parts commutes with multiplication by the nonnegative 1-c_n.
+Apply the zero-error cumulative clock to X_n, then let δ tend to zero.
+The explicit all-late-index epsilon theorem is cumulative_relative_forgetting.
+
+For example c_n=1/(n+2), E_n=c_n/log(n+2) has divergent gain and
+divergent error sums but vanishing error/gain. This example uses the
+classical integral test and is illustrative; the Lean theorem uses
+the explicit tail hypotheses rather than this example.
+
+### G. A scale obstruction and the missing anchor
+
+A normalized transport law is exactly invariant under multiplying its
+raw masses by the same positive λ (tilt_scale_invariant). In a finite
+resistor model the Dirichlet energy sum c_ij(u_i-v_j)^2 instead scales
+by λ when all conductances are multiplied by λ (edgeEnergy_scale).
+For example a single edge with boundary values 0 and 1 has response
+λ and an unchanged one-port normalized exit law. Hence even perfect
+projective forgetting does not bound absolute conductance away from
+zero. The actual physical theorem will need an independent flux/width
+anchor (or a calibrated projective response plus scale coordinate).
+This is a discrete obstruction, not a claim that changing conductivity
+is a conformal self-map of a fixed physical surface.
+
+### H. CI repair
+
+The continuation's first weighted build found only the two finite sum
+goals created by rewriting the total 1 inside each summand. Both have
+been replaced by an explicit pointwise sum calculation followed by
+the normalization equality. The newly added E–G proofs are pending
+the next weighted build and dependency audit.

@@ -6395,7 +6395,16 @@
         "disk_conditioned_expectation",
         "prefix_corrected_antitone",
         "accumulated_gain_rate",
-        "cumulative_forgetting"
+        "cumulative_forgetting",
+        "partial_edge_overlap",
+        "matchedTilt_eq_min",
+        "projective_matched_mass",
+        "projective_survival_gain",
+        "clipped_relative_debt",
+        "cumulative_relative_forgetting",
+        "survival_scale",
+        "tilt_scale_invariant",
+        "edgeEnergy_scale"
       ]
     },
     "obligations": [
