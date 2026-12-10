@@ -84,18 +84,72 @@ theorem boxMonomial_period (p L : ℕ) {ι : Type*} (v : ι → ZMod L) :
   unfold boxMonomial
   rw [AddMonoidAlgebra.single_pow,one_pow,add_nsmul,one_nsmul,hz,zero_add]
 
-/-- The actual residue-box sum is Frobenius fixed whenever its ring has
-characteristic p. The instance can be supplied by the standard scalar
-embedding of ZMod p into the additive monoid algebra. -/
+theorem boxRing_charP (p L : ℕ) (ι : Type*) [Fact p.Prime] :
+    CharP (BoxRing p L ι) p := by
+  apply (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr
+  rw [AddMonoidAlgebra.natCast_def,ZMod.natCast_self]
+  simp
+
+/-- The actual residue-box sum is Frobenius fixed in characteristic p. -/
 theorem box_sum_periodic {ι : Type*} (p e : ℕ) [Fact p.Prime]
-    [CharP (BoxRing p (p^e-1) ι) p]
     (s : Finset ι) (v : ι → ι → ZMod (p^e-1)) :
     (∑ i ∈ s,boxMonomial p (p^e-1) (v i))^(p^e)=
       ∑ i ∈ s,boxMonomial p (p^e-1) (v i) := by
+  letI : CharP (BoxRing p (p^e-1) ι) p := boxRing_charP p (p^e-1) ι
   apply sum_frobenius_fixed
   intro i hi
   have h : 0 < p^e := pow_pos (Fact.out : p.Prime).pos _
-  convert boxMonomial_period p (p^e-1) (v i) using 1 <;> omega
+  have hh := boxMonomial_period p (p^e-1) (v i)
+  rw [Nat.sub_add_cancel (by omega : 1 ≤ p^e)] at hh
+  exact hh
+
+
+theorem boxMonomial_prod {ι τ : Type*} (p L : ℕ)
+    (t : Finset τ) (v : τ → ι → ZMod L) :
+    (∏ j ∈ t,boxMonomial p L (v j)) = boxMonomial p L (∑ j ∈ t,v j) := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp [boxMonomial,AddMonoidAlgebra.one_def]
+  | @insert a t ha ih =>
+    rw [Finset.prod_insert ha,Finset.sum_insert ha,ih]
+    simp [boxMonomial,AddMonoidAlgebra.single_mul_single]
+
+/-- The sum of monomials over labelled assignments is the product of
+the single-unit choice sums. All assignments are counted with multiplicity. -/
+theorem assignment_generating {ι τ : Type*} [Fintype ι] [Fintype τ]
+    (p L : ℕ) (v : ι → ι → ZMod L) (w : τ → ℕ) :
+    (∑ a : τ → ι,boxMonomial p L (∑ j,p^(w j) • v (a j))) =
+      ∏ j,∑ i, (boxMonomial p L (v i))^(p^(w j)) := by
+  classical
+  rw [Fintype.prod_sum]
+  apply Finset.sum_congr rfl
+  intro a ha
+  rw [← boxMonomial_prod p L Finset.univ (fun j => p^(w j) • v (a j))]
+  apply Finset.prod_congr rfl
+  intro j hj
+  simp [boxMonomial,AddMonoidAlgebra.single_pow]
+
+/-- The actual residue coefficient count is transported to a reference
+positive exponent by Frobenius. The following is the polynomial identity,
+before taking the specified residue coefficient. -/
+theorem assignment_reference {ι τ : Type*} [Fintype ι] [Fintype τ]
+    (p e : ℕ) [Fact p.Prime] (v : ι → ι → ZMod (p^e-1))
+    (w : τ → ℕ) (E : ℕ) (hE : 0 < E) (hJ : 0 < ∑ j,p^(w j))
+    (hmod : ((∑ j,p^(w j))-1)%(p^e-1)=(E-1)%(p^e-1)) :
+    (∑ a : τ → ι,boxMonomial p (p^e-1) (∑ j,p^(w j) • v (a j))) =
+      (∑ i,boxMonomial p (p^e-1) (v i))^E := by
+  classical
+  letI : CharP (BoxRing p (p^e-1) ι) p := boxRing_charP p (p^e-1) ι
+  rw [assignment_generating]
+  rw [digit_unit_product p Finset.univ (fun i => boxMonomial p (p^e-1) (v i)) Finset.univ w]
+  have hp := box_sum_periodic p e Finset.univ v
+  have hh : p^e-1+1=p^e := Nat.sub_add_cancel (by
+    have h : 0 < p^e := pow_pos (Fact.out : p.Prime).pos _
+    omega)
+  apply positive_pow_eq_of_shifted_residue _ (p^e-1) _ E hJ hE
+  · rw [hh]
+    exact hp
+  · exact hmod
 
 end
 end MultibrotResidueFrobenius

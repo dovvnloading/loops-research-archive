@@ -6595,7 +6595,11 @@
         "positive_pow_eq_of_shifted_residue",
         "digit_unit_product",
         "boxMonomial_period",
-        "box_sum_periodic"
+        "boxRing_charP",
+        "box_sum_periodic",
+        "boxMonomial_prod",
+        "assignment_generating",
+        "assignment_reference"
       ]
     },
     "obligations": [
