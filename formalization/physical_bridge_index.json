@@ -6468,5 +6468,81 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "mapping-telescope-physical-cycles-20261129": {
+    "guide": "contributions/mapping_telescope_physical_cycles_20261129/NOTE.md#mapping-telescope-physical-cycles-20261129",
+    "theorems": {
+      "formalization/weighted/TelescopeCyclicMargins.lean": [
+        "suffix_anchor_image",
+        "suffix_anchor_mem",
+        "suffix_zero",
+        "suffix_terminal",
+        "suffix_mono",
+        "suffix_open",
+        "suffix_compact",
+        "suffix_closure_subset",
+        "suffix_prefix_image",
+        "suffix_step",
+        "suffix_injective_of_signed",
+        "cyclic_radius_lower",
+        "cyclic_radius_upper",
+        "cyclic_radius_strict",
+        "cyclicB_terminal",
+        "cyclic_planar_margins",
+        "closing_return_of_uniform",
+        "actual_closing_return_exists"
+      ],
+      "formalization/weighted/TelescopeCyclicJordan.lean": [
+        "round_jordan_disk",
+        "suffix_step_image",
+        "suffix_later_target_avoids_critical",
+        "suffix_small_jordan",
+        "cyclic_jordan_geometry",
+        "cyclic_endpoint_degree"
+      ],
+      "formalization/weighted/TelescopePeripheralConstruction.lean": [
+        "peripheral_section_generates",
+        "global_lift_extends_peripheral_section",
+        "peripheral_path_transport",
+        "actual_peripheral_bases"
+      ],
+      "formalization/weighted/TelescopeCyclicExhaustion.lean": [
+        "return_even",
+        "return_component_neg",
+        "returnDisk_mono_radius",
+        "returnDisk_data",
+        "returnDisk_closure_compact",
+        "returnDisk_interlace",
+        "returnDisk_nest",
+        "returnCarrier_independent_radius",
+        "returnCarrier_inside",
+        "returnCarrier_compact_preconnected",
+        "returnDisk_image_closure",
+        "returnCarrier_saturated",
+        "suffix_eventual_margin",
+        "trapped_closing_return_of_uniform",
+        "trapped_closing_return_exists"
+      ],
+      "formalization/weighted/TelescopeCyclicCarrierGeometry.lean": [
+        "phaseCarrier_eq_image",
+        "phaseCarrier_cycle",
+        "returnDisk_radial_closure",
+        "suffix_jordan_of_target",
+        "returnDisk_jordan",
+        "deep_cyclic_geometry",
+        "deep_cyclic_eventually_inside"
+      ],
+      "formalization/weighted/TelescopeCyclicMarkedReturn.lean": [
+        "physicalRoute_eq_endpoint",
+        "deep_endpoint_full_degree",
+        "deep_critical_route",
+        "finiteOrbitPacket_forward",
+        "actual_finite_marking",
+        "uniform_finite_marked_cycle_exists"
+      ]
+    },
+    "obligations": [
+      "MAPPING_TELESCOPE"
+    ]
   }
 }
