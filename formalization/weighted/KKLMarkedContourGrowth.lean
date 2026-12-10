@@ -369,6 +369,7 @@ theorem plateau_orbit {α : Type*} (f : α → α) (x : ℕ → α)
         have hh := hpos (i + a) (by omega)
         omega
       · rw [orbit_add, ht, heqstep (i + a) (by omega) he2]
+        rw [Nat.add_assoc]
   have hidx : i + (j - i) = j := by omega
   obtain ⟨t, ht, hte⟩ := aux (j - i) (by omega) (by rw [hidx]; exact he)
   exact ⟨t, ht (by omega), by rwa [hidx] at hte⟩
