@@ -249,7 +249,8 @@ theorem Taylor_pow {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (n : ℕ) :
   | zero => simpa [pow_zero] using Taylor_const 1
   | succ n ih =>
     simp only [pow_succ]
-    rw [Taylor_mul (hf.pow n) hf,ih]
+    have hp : AnalyticAt ℂ (fun z => f z^n) 0 := hf.pow n
+    rw [Taylor_mul (f:=fun z => f z^n) (g:=f) hp hf,ih]
 
 theorem Taylor_sum {ι : Type*} (s : Finset ι) (f : ι → ℂ → ℂ)
     (hf : ∀ i ∈ s, AnalyticAt ℂ (f i) 0) :
@@ -273,12 +274,16 @@ theorem analytic_no_relation_of_limit {U : Set ℂ} (hU : IsOpen U) (h0 : (0:ℂ
     (hlim.differentiableOn (Filter.Eventually.of_forall hd) hU).analyticAt
       (hU.mem_nhds h0)
   have ht := Taylor_congr hz
-  rw [Taylor_sum _ _ (fun j _ => (polynomial_analytic (b j)).mul (hf.pow j)),
-    Taylor_const,map_zero] at ht
+  have hs := Taylor_sum (Finset.range (N+2))
+    (fun j z => (b j).eval z*F z^j)
+    (fun j _ => (polynomial_analytic (b j)).mul (hf.pow j))
+  rw [hs,Taylor_const,map_zero] at ht
   have he : ∀ j, Taylor (fun z => (b j).eval z*F z^j) =
       (b j:CSeries)*complexExterior^j := by
     intro j
-    rw [Taylor_mul (polynomial_analytic (b j)) (hf.pow j),
+    have hp : AnalyticAt ℂ (fun z => F z^j) 0 := hf.pow j
+    rw [Taylor_mul (f:=fun z => (b j).eval z) (g:=fun z => F z^j)
+      (polynomial_analytic (b j)) hp,
       Taylor_polynomial,Taylor_pow hf,Taylor_limit hU h0 hd hlim]
   simp only [he] at ht
   exact no_complex_polynomial_relation b N hb ht

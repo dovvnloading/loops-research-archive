@@ -100,7 +100,7 @@ This is a direct written physical interpretation, using the classical equilibriu
 
     |integral_M z^k d mu(z)| >= 2^(-s(k)).
 
-The inequality follows from the nonzero odd integer numerator, not from a complex estimate of geometric size. Neither the measure identity nor its Archimedean corollary is claimed Lean-checked here.
+The inequality follows from the nonzero odd integer numerator, not from a complex estimate of geometric size. Neither the measure identity nor its Archimedean corollary is claimed Lean-checked here. The separate QuadraticExteriorAnalytic module is a Taylor transfer from locally uniform limits of the actual normalized jets; it has its own final-head verification gate.
 
 ## 6. Exact arithmetic moment spectrum
 
