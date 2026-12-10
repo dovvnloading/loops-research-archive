@@ -306,6 +306,7 @@ formalization/weighted/QuadraticEscapeEndpoint.lean	QUADRATIC-ESCAPE
 formalization/weighted/QuadraticEscapeFullness.lean	METADATA
 formalization/weighted/QuadraticExteriorArithmetic.lean	METADATA
 formalization/weighted/QuadraticExteriorBinaryWeights.lean	METADATA
+formalization/weighted/QuadraticExteriorComplex.lean	METADATA
 formalization/weighted/QuadraticExteriorDigitLaw.lean	METADATA
 formalization/weighted/QuadraticExteriorGauss.lean	METADATA
 formalization/weighted/QuadraticInverseOpen.lean	CONSTRUCT

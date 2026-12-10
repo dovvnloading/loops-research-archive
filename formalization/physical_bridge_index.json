@@ -6572,6 +6572,16 @@
         "poly_hasPeak",
         "bound_sum",
         "no_polynomial_relation"
+      ],
+      "formalization/weighted/QuadraticExteriorComplex.lean": [
+        "project_coeff",
+        "project_zero",
+        "project_sum",
+        "project_mul_embed",
+        "projectPoly_coeff",
+        "project_poly",
+        "embed_pow",
+        "no_complex_polynomial_relation"
       ]
     },
     "obligations": [
