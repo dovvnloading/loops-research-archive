@@ -192,5 +192,40 @@ theorem pin_card_zmod {τ : Type*} (p : ℕ) (P : (τ → ZMod p) → Prop)
       p * Nat.card {f : τ → ZMod p // P f ∧ f j0=0} := by
   rw [pin_card P j0 hP,Nat.card_zmod]
 
+
+/-- Number of labelled assignments with the specified residue vector. -/
+def residueCount {ι τ : Type*} [Fintype ι] [Fintype τ] [DecidableEq τ]
+    (p L : ℕ) (v : ι → ι → ZMod L) (w : τ → ℕ) (r : ι → ZMod L) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun a : τ → ι =>
+    (∑ j,p^(w j) • v (a j))=r)).card
+
+theorem residueCount_coeff {ι τ : Type*} [Fintype ι] [Fintype τ] [DecidableEq τ]
+    (p L : ℕ) (v : ι → ι → ZMod L) (w : τ → ℕ) (r : ι → ZMod L) :
+    (residueCount p L v w r : ZMod p) =
+      (∑ a : τ → ι,boxMonomial p L (∑ j,p^(w j) • v (a j))).coeff r := by
+  classical
+  calc
+    _ = ∑ a : τ → ι, if (∑ j,p^(w j) • v (a j))=r then (1:ZMod p) else 0 := by
+      unfold residueCount
+      rw [← Finset.sum_filter]
+      simp
+    _ = _ := by
+      rw [AddMonoidAlgebra.coeff_sum,Finsupp.finsetSum_apply]
+      apply Finset.sum_congr rfl
+      intro a ha
+      simp [boxMonomial,AddMonoidAlgebra.coeff_single,Finsupp.single_apply]
+
+/-- The reference identity for actual residue counts modulo p, with
+arbitrary finite labelled units and an explicitly positive reference. -/
+theorem residueCount_reference {ι τ : Type*} [Fintype ι] [Fintype τ] [DecidableEq τ]
+    (p e : ℕ) [Fact p.Prime] (v : ι → ι → ZMod (p^e-1)) (w : τ → ℕ)
+    (r : ι → ZMod (p^e-1)) (E : ℕ)
+    (hE : 0 < E) (hJ : 0 < ∑ j,p^(w j))
+    (hmod : ((∑ j,p^(w j))-1)%(p^e-1)=(E-1)%(p^e-1)) :
+    (residueCount p (p^e-1) v w r : ZMod p) =
+      ((∑ i,boxMonomial p (p^e-1) (v i))^E).coeff r := by
+  rw [residueCount_coeff,assignment_reference p e v w E hE hJ hmod]
+
 end
 end MultibrotResidueFrobenius

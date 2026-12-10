@@ -6601,7 +6601,9 @@
         "assignment_generating",
         "assignment_reference",
         "pin_card",
-        "pin_card_zmod"
+        "pin_card_zmod",
+        "residueCount_coeff",
+        "residueCount_reference"
       ]
     },
     "obligations": [
