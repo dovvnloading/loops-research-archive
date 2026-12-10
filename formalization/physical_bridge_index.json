@@ -6582,6 +6582,29 @@
         "project_poly",
         "embed_pow",
         "no_complex_polynomial_relation"
+      ],
+      "formalization/weighted/QuadraticExteriorAnalytic.lean": [
+        "Taylor_coeff",
+        "Taylor_congr",
+        "Taylor_add",
+        "Taylor_mul",
+        "Taylor_const",
+        "Taylor_pow_id",
+        "Taylor_scale",
+        "Taylor_deriv",
+        "polynomial_analytic",
+        "Taylor_polynomial",
+        "reverseFun_analytic",
+        "reverseFun_actual",
+        "Taylor_reverse",
+        "reverseFun_zero",
+        "zEmbed_derivative",
+        "zEmbed_euler",
+        "rawJetFun_analytic",
+        "Taylor_rawJet",
+        "normalizedJet_coeff",
+        "iteratedDeriv_locallyUniform",
+        "Taylor_limit"
       ]
     },
     "obligations": [
