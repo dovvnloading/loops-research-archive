@@ -6404,6 +6404,18 @@
         "ghostStage_padding",
         "ghost_two_clock_succeeds",
         "ghost_one_clock_fails"
+      ],
+      "formalization/weighted/PersistentDiskGraph.lean": [
+        "reach_component",
+        "preconnected_forces_reach",
+        "finite_cover_component_iff",
+        "mem_carrier_iff",
+        "center_mem_carrier",
+        "localCarrier_subset",
+        "localReach_join",
+        "uniformJoin_of_grid",
+        "grid_of_persistent",
+        "grid_iff_locallyConnected"
       ]
     },
     "obligations": [
