@@ -21,6 +21,7 @@ theorem reach_component {ι : Type*} (D : ι → Set X)
     y ∈ connectedComponentIn (⋃ k, D k) x := by
   have hsub (k : ι) : D k ⊆ ⋃ l, D l := subset_iUnion D k
   have hall : D j ⊆ connectedComponentIn (⋃ k, D k) x := by
+    clear hy
     induction h with
     | refl => exact (hp i).subset_connectedComponentIn hx (hsub i)
     | @tail b c hab hbc ih =>
