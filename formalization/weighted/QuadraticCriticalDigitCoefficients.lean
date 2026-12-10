@@ -41,7 +41,7 @@ theorem good_mul {p q : ℤ[X]} (hp : Good p) (hq : Good q) : Good (p*q) := by
   rw [Polynomial.coeff_mul]
   apply Finset.dvd_sum
   rintro ⟨i,j⟩ hij
-  have hij' : i+j=k := Finset.mem_antidiagonal.mp hij
+  have hij' : i+j=k := Finset.HasAntidiagonal.mem_antidiagonal.mp hij
   have hw : weight k ≤ weight i + weight j := by
     rw [← hij']
     exact weight_add_le i j
@@ -151,7 +151,8 @@ theorem template_coeff (m k : ℕ) :
   induction m generalizing k with
   | zero =>
     have h : ¬(0<k ∧ k<2^0) := by norm_num; omega
-    simp [template,h]
+    rw [if_neg h]
+    simp [template]
   | succ m ih =>
     rw [template,Polynomial.coeff_add,Polynomial.coeff_add,
       Polynomial.coeff_X_pow, mul_assoc,Polynomial.coeff_ofNat_mul,

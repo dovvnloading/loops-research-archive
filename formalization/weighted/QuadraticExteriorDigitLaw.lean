@@ -103,11 +103,11 @@ theorem jet_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
     let f : ℕ×ℕ → ℤ := fun p => coeff p.1 (rev m) * coeff p.2 (logJet m)
     have hwt := weight_bound m k hl
     have hd : (2:ℤ)^(e+1) ∣
-        ∑ p ∈ (Finset.antidiagonal k).erase (0,k), f p := by
+        ∑ p ∈ (Finset.HasAntidiagonal.antidiagonal k).erase (0,k), f p := by
       apply Finset.dvd_sum
       rintro ⟨i,j⟩ hp
       have hm := Finset.mem_erase.mp hp
-      have hsum : i+j=k := Finset.mem_antidiagonal.mp hm.2
+      have hsum : i+j=k := Finset.HasAntidiagonal.mem_antidiagonal.mp hm.2
       have hi : 0<i := by
         by_contra h
         have hi0 : i=0 := by omega
@@ -135,9 +135,9 @@ theorem jet_coeff_oddScale (m k : ℕ) (hk : 0<k) (hl : k<2^m) :
     have hprod := congrArg (fun p : ZSeries => coeff k p) (rev_mul_logJet m)
     change coeff k (rev m * logJet m) = coeff k (euler (rev m)) at hprod
     rw [PowerSeries.coeff_mul] at hprod
-    change ∑ p ∈ Finset.antidiagonal k, f p = coeff k (euler (rev m)) at hprod
-    have hmem : (0,k) ∈ Finset.antidiagonal k := Finset.mem_antidiagonal.mpr (by simp)
-    have hsum := Finset.sum_erase_add (Finset.antidiagonal k) f hmem
+    change ∑ p ∈ Finset.HasAntidiagonal.antidiagonal k, f p = coeff k (euler (rev m)) at hprod
+    have hmem : (0,k) ∈ Finset.HasAntidiagonal.antidiagonal k := Finset.HasAntidiagonal.mem_antidiagonal.mpr (by simp)
+    have hsum := Finset.sum_erase_add (Finset.HasAntidiagonal.antidiagonal k) f hmem
     have hf0 : f (0,k)=coeff k (logJet m) := by simp [f,h0]
     rw [hf0,hprod] at hsum
     obtain ⟨u,hu⟩ := hmain
