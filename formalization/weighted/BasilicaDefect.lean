@@ -72,7 +72,9 @@ theorem bulb_inside (e t : ℝ) (he : 0 < e) (he8 : e ≤ 1/8)
   have hb : 0 ≤ beta e := by unfold beta; linarith
   have hb3 : beta e ≤ 3 := by unfold beta; linarith
   have hb2 : (beta e)^2 ≤ 9 := by
-    simpa using pow_le_pow_left₀ hb hb3 2
+    calc
+      _ ≤ (3:ℝ)^2 := pow_le_pow_left₀ hb hb3 2
+      _ = 9 := by norm_num
   have ht4 : t^4 ≤ e/32*t^2 := by
     calc
       t^4 = t^2*t^2 := by ring
@@ -114,9 +116,10 @@ theorem horizontal_gap (e t : ℝ) (he : 0 < e) (he8 : e ≤ 1/8)
       t^4 = t^2*t^2 := by ring
       _ ≤ 1*t^2 := mul_le_mul_of_nonneg_right ht21 (sq_nonneg t)
       _ = t^2 := one_mul _
-  have hm : (alpha e)^2/4*t^4 ≤ t^4 :=
-    by simpa using mul_le_mul_of_nonneg_right (show (alpha e)^2/4 ≤ 1 by linarith)
-      (by positivity : 0 ≤ t^4)
+  have hm : (alpha e)^2/4*t^4 ≤ t^4 := by
+    calc
+      _ ≤ 1*t^4 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+      _ = t^4 := one_mul _
   let d : ℝ := (11/4+2*e)*t^2-(alpha e)^2/4*t^4
   have hd : 0 ≤ d := by
     have hcoef : 1 ≤ 11/4+2*e := by linarith

@@ -142,7 +142,10 @@ theorem advance_sound (a b : ℤ) (ε : ℕ) (B : Ball) (c z : ℂ)
       rw [show z+w=(z-w)+(w+w) by abel]
       exact norm_add_le _ _
     have ht' := norm_add_le w w
-    linarith
+    calc
+      _ ≤ E/SR+(N/SR+N/SR) := ht.trans (add_le_add hzr
+        (ht'.trans (add_le_add hw hw)))
+      _ = _ := by ring
   have hprod : ‖(z-w)*(z+w)‖ ≤ ((2*N+E)*E)/SR^2 := by
     rw [norm_mul]
     calc
@@ -172,12 +175,18 @@ theorem advance_sound (a b : ℤ) (ε : ℕ) (B : Ball) (c z : ℂ)
     calc
       _ ≤ (((k/S:ℕ):ℝ)*SR+SR)/SR^2 :=
         div_le_div_of_nonneg_right hk (sq_nonneg _)
-      _ = _ := by field_simp [SR_pos.ne']; ring
+      _ = _ := by field_simp [SR_pos.ne'] <;> ring
   change ‖z^2+c-w'‖ ≤ ((k/S+ε+3:ℕ):ℝ)/SR
   push_cast
-  linarith
+  calc
+    _ ≤ ((2*N+E)*E)/SR^2+(ε:ℝ)/SR+2/SR := htotal
+    _ ≤ (((k/S:ℕ):ℝ)+1)/SR+(ε:ℝ)/SR+2/SR :=
+      add_le_add_right (add_le_add_right hq _) _
+    _ = _ := by ring
 
-theorem zero_encloses : Encloses zero 0 := by simp [Encloses,zero,point]
+theorem zero_encloses : Encloses zero 0 := by
+  have hz : point 0 0 = 0 := by apply Complex.ext <;> simp [point]
+  simp [Encloses,zero,hz]
 
 def trace (a b : ℤ) (ε : ℕ) : ℕ → Ball
   | 0 => zero
