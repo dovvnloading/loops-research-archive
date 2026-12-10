@@ -6404,7 +6404,10 @@
         "cumulative_relative_forgetting",
         "survival_scale",
         "tilt_scale_invariant",
-        "edgeEnergy_scale"
+        "edgeEnergy_scale",
+        "diskKernel_eq_mathlib",
+        "harmonic_gate_harnack",
+        "harmonic_port_overlap"
       ]
     },
     "obligations": [

@@ -920,3 +920,123 @@ theorem edgeEnergy_scale {I J : Type*} [Fintype I] [Fintype J]
   exact Finset.sum_congr rfl fun j _ => by ring
 
 end MarkedSurvivalCoupling
+
+
+namespace MarkedSurvivalCoupling
+
+open scoped BigOperators
+open InnerProductSpace
+
+/-- Identification with Mathlib's Poisson kernel on the actual unit circle. -/
+theorem diskKernel_eq_mathlib (z ζ : ℂ) (hζ : ‖ζ‖ = 1) :
+    Complex.poissonKernel 0 z ζ = diskKernel z ζ := by
+  simp [Complex.poissonKernel, diskKernel, hζ]
+
+/-- A direct harmonic-function gate: Harnack control of actual
+nonnegative harmonic exit observables, not an assumed finite kernel.
+Uses the pinned Mathlib harmonic Poisson representation. -/
+theorem harmonic_gate_harnack (f : ℂ → ℝ)
+    (hf : HarmonicContOnCl f (Metric.ball (0:ℂ) 1))
+    (hf0 : ∀ ζ ∈ Metric.sphere (0:ℂ) 1, 0 ≤ f ζ)
+    (z : ℂ) (hz : ‖z‖ < 1) :
+    0 ≤ f 0 ∧ (1-‖z‖)/(1+‖z‖)*f 0 ≤ f z ∧
+      f z ≤ (1+‖z‖)/(1-‖z‖)*f 0 := by
+  let L := (1-‖z‖)/(1+‖z‖)
+  let U := (1+‖z‖)/(1-‖z‖)
+  have hzc : z ∈ Metric.ball (0:ℂ) 1 := by
+    simpa [Metric.mem_ball, dist_zero_right] using hz
+  have hfc : ContinuousOn f (Metric.sphere (0:ℂ) 1) :=
+    hf.continuousOn_ball.mono Metric.sphere_subset_closedBall
+  have hfi : CircleIntegrable f 0 1 :=
+    ContinuousOn.circleIntegrable (by norm_num) hfc
+  have hcontK : ContinuousOn (Complex.poissonKernel 0 z) (Metric.sphere (0:ℂ) 1) := by
+    unfold Complex.poissonKernel
+    apply ContinuousOn.div
+    · fun_prop
+    · fun_prop
+    · intro ζ hζ
+      have hζn : ‖ζ‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hζ
+      have hne : ζ ≠ z := by
+        intro he
+        rw [he] at hζn
+        linarith
+      simpa only [sub_zero] using
+        pow_ne_zero 2 (norm_ne_zero_iff.mpr (sub_ne_zero.mpr hne))
+  have hKi : CircleIntegrable (Complex.poissonKernel 0 z • f) 0 1 :=
+    hfi.smul_of_continuousOn (by simpa using hcontK)
+  have hm : Real.circleAverage f 0 1 = f 0 :=
+    HarmonicContOnCl.circleAverage_eq (R:=1) (by simpa using hf)
+  have hp : Real.circleAverage (Complex.poissonKernel 0 z • f) 0 1 = f z :=
+    hf.circleAverage_poissonKernel_smul hzc
+  have h0 : 0 ≤ Real.circleAverage f 0 1 :=
+    Real.circleAverage_nonneg_of_nonneg (by simpa using hf0)
+  have hlow : Real.circleAverage (L • f) 0 1 ≤
+      Real.circleAverage (Complex.poissonKernel 0 z • f) 0 1 := by
+    apply Real.circleAverage_mono hfi.const_smul hKi
+    intro ζ hζ
+    have hζn : ‖ζ‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hζ
+    have hfn : 0 ≤ f ζ := hf0 ζ (by simpa using hζ)
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [diskKernel_eq_mathlib z ζ hζn]
+    exact mul_le_mul_of_nonneg_right (disk_kernel_bounds z ζ hζn hz).1 hfn
+  have hhigh : Real.circleAverage (Complex.poissonKernel 0 z • f) 0 1 ≤
+      Real.circleAverage (U • f) 0 1 := by
+    apply Real.circleAverage_mono hKi hfi.const_smul
+    intro ζ hζ
+    have hζn : ‖ζ‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hζ
+    have hfn : 0 ≤ f ζ := hf0 ζ (by simpa using hζ)
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [diskKernel_eq_mathlib z ζ hζn]
+    exact mul_le_mul_of_nonneg_right (disk_kernel_bounds z ζ hζn hz).2 hfn
+  rw [hm] at h0
+  rw [Real.circleAverage_smul, hm, hp] at hlow hhigh
+  exact ⟨h0, by simpa only [smul_eq_mul] using hlow,
+    by simpa only [smul_eq_mul] using hhigh⟩
+
+/-- A finite family of genuine harmonic port functions has a
+survival-uniform common mass floor, independent of the number of ports. -/
+theorem harmonic_port_overlap {F : Type*} [Fintype F]
+    (u : F → ℂ → ℝ)
+    (hu : ∀ i, HarmonicContOnCl (u i) (Metric.ball (0:ℂ) 1))
+    (hu0 : ∀ i ζ, ζ ∈ Metric.sphere (0:ℂ) 1 → 0 ≤ u i ζ)
+    (htotal : 0 < ∑ i, u i 0)
+    (z : ℂ) (hz : ‖z‖ < 1) :
+    0 < (∑ i, u i z) ∧
+    1-‖z‖ ≤ ∑ i, min (u i z / (∑ j, u j z)) (u i 0 / (∑ j, u j 0)) := by
+  let r := ‖z‖
+  let L := (1-r)/(1+r)
+  let U := (1+r)/(1-r)
+  have hr : 0 ≤ r := norm_nonneg _
+  have hr1 : r < 1 := hz
+  have hL : 0 < L := div_pos (by linarith) (by linarith)
+  have hU : 1 ≤ U := by
+    dsimp [U]
+    apply (le_div_iff₀ (show 0 < 1-r by linarith)).2
+    linarith
+  have hLU : U ≤ U^2*L := by
+    dsimp [U,L]
+    apply le_of_eq
+    field_simp [show 1-r ≠ 0 by linarith,show 1+r ≠ 0 by linarith] <;> ring
+  let a : F → ℝ := fun i => u i z
+  let b : F → ℝ := fun i => u i 0
+  have hg : ∀ i, 0 ≤ b i ∧ L*b i ≤ a i ∧ a i ≤ U*b i :=
+    fun i => harmonic_gate_harnack (u i) (hu i) (hu0 i) z hz
+  have hb : ∀ i, 0 ≤ b i := fun i => (hg i).1
+  have ha : ∀ i, 0 ≤ a i := fun i =>
+    (mul_nonneg hL.le (hb i)).trans (hg i).2.1
+  have hbt : 0 < ∑ i, b i := htotal
+  have hsum : L*(∑ i, b i) ≤ ∑ i, a i := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => (hg i).2.1
+  have hat : 0 < ∑ i, a i := (mul_pos hL hbt).trans_le hsum
+  have hh := partial_edge_overlap a b (∑ i, a i) (∑ i, b i) L U U
+    ha hb hat hbt hat hbt hU hLU (fun i => (hg i).2.1) (fun i => (hg i).2.2)
+  simp only [div_self (ne_of_gt hat), div_self (ne_of_gt hbt), min_self, one_mul] at hh
+  have hfrac : 2/(U+1) = 1-r := by
+    apply (div_eq_iff (show U+1 ≠ 0 by linarith)).2
+    dsimp [U]
+    field_simp [show 1-r ≠ 0 by linarith] <;> ring
+  rw [hfrac] at hh
+  exact ⟨hat,hh⟩
+
+end MarkedSurvivalCoupling

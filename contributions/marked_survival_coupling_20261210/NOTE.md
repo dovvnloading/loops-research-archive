@@ -307,9 +307,9 @@ be invoked; the matching has zero common mass.
 If every positive W edge has |u_i-v_j|+R<=D with R>=0, the original
 reward theorem now yields the explicit factored estimate
 
-    |E_P u-E_Q v| + γ [2/(s+1)] R <= D.               (5)
+    |E_P u-E_Q v| + γ (2/(s+1)) R <= D.               (5)
 
-For R=(1-η)D this gives c=γ[2/(s+1)](1-η), provided D>=0 and
+For R=(1-η)D this gives c=γ(2/(s+1))(1-η), provided D>=0 and
 0<=η<=1. These are three independently auditable requirements:
 conditional coverage, projective mixing, and observable fidelity.
 Distinct fine labels and unmatched paths are retained; no global
@@ -364,3 +364,49 @@ goals created by rewriting the total 1 inside each summand. Both have
 been replaced by an explicit pointwise sum calculation followed by
 the normalization equality. The newly added E–G proofs are pending
 the next weighted build and dependency audit.
+
+
+## Third continuation: harmonic port functions, not assumed Markov rows
+
+The pinned Mathlib version includes the actual harmonic Poisson integral
+formula and harmonic mean-value theorem. The new Lean declarations
+diskKernel_eq_mathlib, harmonic_gate_harnack and harmonic_port_overlap
+use those results rather than merely invoking an external analytic
+interpretation of the disk kernel.
+
+Let u_i be any finite family of real harmonic functions on the unit disk,
+continuous on its closure and nonnegative on its boundary. Assume
+sum_i u_i(0)>0. For every z in the disk the projective normalized port laws
+are u_i(z)/sum_j u_j(z) and u_i(0)/sum_j u_j(0). Then
+
+    sum_i min(u_i(z)/sum_j u_j(z),u_i(0)/sum_j u_j(0)) >= 1-|z|.
+
+This statement is about actual harmonic functions (including zero ports),
+with no arbitrary finite-state Markov assumption. Proof: identify our
+kernel with Mathlib's; integrate its pointwise bounds against each
+nonnegative continuous boundary function by circle-average monotonicity;
+use harmonic Poisson representation and the mean-value theorem; sum the
+lower bounds to show positive total mass at z; apply the normalized
+edge-law overlap inequality. The number of ports and absolute magnitude
+of the total mass are absent from the bound.
+
+For a physical conformal gate, take u_i to be harmonic extensions of
+nonnegative port-specific continuation weights in that chart. The native
+construction must actually supply these harmonic functions and preserve
+the fine occurrence identities. In particular characteristic boundary
+data that are not continuous on the entire circle are not covered by this
+harmonic-continuous version unless a valid approximation or the separate
+integral formulation applies. No Brownian strong Markov decomposition of
+a KKL immersion is asserted.
+
+The exact regression script check_projective_relay.py was executed locally
+with the stated deterministic seed. It checked 1,500 rational circular
+laws, 100 sharp two-port extremizers, 1,500 incomplete two-carrier
+projective matches, 1,000 gain/error histories across 283,706 subwindows,
+and 1,500 clipped relative-error cases. The initial independent regression
+also checked 2,374 nonzero-survival cases and 100 rare-port controls.
+These are regression tests, not substitutes for the Lean kernel proof.
+
+The coverage verifier initially mistook a bracketed algebraic factor
+followed by parentheses for a Markdown source link. The factor has been
+rewritten with ordinary parentheses, with no mathematical change.
