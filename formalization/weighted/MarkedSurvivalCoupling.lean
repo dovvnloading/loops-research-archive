@@ -865,7 +865,7 @@ theorem cumulative_relative_forgetting (D c E : ℕ → ℝ)
   have hstep : ∀ k, X (k+1)+C k*X k ≤ X k + (fun _ : ℕ => (0:ℝ)) k := by
     intro k
     dsimp [X,C]
-    rw [add_zero, Nat.add_assoc]
+    rw [add_zero, ← Nat.add_assoc]
     exact clipped_relative_debt _ _ _ _ δ (hc (m+k)) (h (m+k))
       (hm (m+k) (by omega))
   have hgain' : ∀ j : ℕ, ∀ A : ℝ, ∃ n : ℕ, A < ∑ k ∈ Finset.range n, C (j+k) := by
@@ -890,19 +890,19 @@ theorem cumulative_relative_forgetting (D c E : ℕ → ℝ)
   linarith
 
 /-- Normalized transport cannot see a common positive scale. -/
-theorem survival_scale {I : Type*} [Fintype I] (p h : I → ℝ) (λ : ℝ) :
-    survival (fun i => λ*p i) h = λ*survival p h := by
+theorem survival_scale {I : Type*} [Fintype I] (p h : I → ℝ) (scale : ℝ) :
+    survival (fun i => scale*p i) h = scale*survival p h := by
   unfold survival
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by ring
 
 theorem tilt_scale_invariant {I : Type*} [Fintype I]
-    (p h : I → ℝ) (λ : ℝ) (hλ : 0 < λ) (ha : 0 < survival p h) (i : I) :
-    tilt (fun j => λ*p j) h (survival (fun j => λ*p j) h) i =
+    (p h : I → ℝ) (scale : ℝ) (hscale : 0 < scale) (ha : 0 < survival p h) (i : I) :
+    tilt (fun j => scale*p j) h (survival (fun j => scale*p j) h) i =
       tilt p h (survival p h) i := by
   rw [survival_scale]
   unfold tilt
-  field_simp [ne_of_gt hλ, ne_of_gt ha] <;> ring
+  field_simp [ne_of_gt hscale, ne_of_gt ha] <;> ring
 
 /-- A discrete Dirichlet response scales with the edge conductances,
 in contrast to normalized hitting laws. -/
@@ -911,8 +911,8 @@ noncomputable def edgeEnergy {I J : Type*} [Fintype I] [Fintype J]
   ∑ i, ∑ j, w i j*(u i-v j)^2
 
 theorem edgeEnergy_scale {I J : Type*} [Fintype I] [Fintype J]
-    (w : I → J → ℝ) (u : I → ℝ) (v : J → ℝ) (λ : ℝ) :
-    edgeEnergy (fun i j => λ*w i j) u v = λ*edgeEnergy w u v := by
+    (w : I → J → ℝ) (u : I → ℝ) (v : J → ℝ) (scale : ℝ) :
+    edgeEnergy (fun i j => scale*w i j) u v = scale*edgeEnergy w u v := by
   unfold edgeEnergy
   simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -929,8 +929,8 @@ open InnerProductSpace
 
 /-- Identification with Mathlib's Poisson kernel on the actual unit circle. -/
 theorem diskKernel_eq_mathlib (z ζ : ℂ) (hζ : ‖ζ‖ = 1) :
-    Complex.poissonKernel 0 z ζ = diskKernel z ζ := by
-  simp [Complex.poissonKernel, diskKernel, hζ]
+    poissonKernel 0 z ζ = diskKernel z ζ := by
+  simp [poissonKernel, diskKernel, hζ]
 
 /-- A direct harmonic-function gate: Harnack control of actual
 nonnegative harmonic exit observables, not an assumed finite kernel.
@@ -949,8 +949,8 @@ theorem harmonic_gate_harnack (f : ℂ → ℝ)
     hf.continuousOn_ball.mono Metric.sphere_subset_closedBall
   have hfi : CircleIntegrable f 0 1 :=
     ContinuousOn.circleIntegrable (by norm_num) hfc
-  have hcontK : ContinuousOn (Complex.poissonKernel 0 z) (Metric.sphere (0:ℂ) 1) := by
-    unfold Complex.poissonKernel
+  have hcontK : ContinuousOn (poissonKernel 0 z) (Metric.sphere (0:ℂ) 1) := by
+    unfold poissonKernel
     apply ContinuousOn.div
     · fun_prop
     · fun_prop
@@ -962,16 +962,16 @@ theorem harmonic_gate_harnack (f : ℂ → ℝ)
         linarith
       simpa only [sub_zero] using
         pow_ne_zero 2 (norm_ne_zero_iff.mpr (sub_ne_zero.mpr hne))
-  have hKi : CircleIntegrable (Complex.poissonKernel 0 z • f) 0 1 :=
+  have hKi : CircleIntegrable (poissonKernel 0 z • f) 0 1 :=
     hfi.smul_of_continuousOn (by simpa using hcontK)
   have hm : Real.circleAverage f 0 1 = f 0 :=
     HarmonicContOnCl.circleAverage_eq (R:=1) (by simpa using hf)
-  have hp : Real.circleAverage (Complex.poissonKernel 0 z • f) 0 1 = f z :=
+  have hp : Real.circleAverage (poissonKernel 0 z • f) 0 1 = f z :=
     hf.circleAverage_poissonKernel_smul hzc
   have h0 : 0 ≤ Real.circleAverage f 0 1 :=
     Real.circleAverage_nonneg_of_nonneg (by simpa using hf0)
   have hlow : Real.circleAverage (L • f) 0 1 ≤
-      Real.circleAverage (Complex.poissonKernel 0 z • f) 0 1 := by
+      Real.circleAverage (poissonKernel 0 z • f) 0 1 := by
     apply Real.circleAverage_mono hfi.const_smul hKi
     intro ζ hζ
     have hζn : ‖ζ‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hζ
@@ -979,7 +979,7 @@ theorem harmonic_gate_harnack (f : ℂ → ℝ)
     simp only [Pi.smul_apply, smul_eq_mul]
     rw [diskKernel_eq_mathlib z ζ hζn]
     exact mul_le_mul_of_nonneg_right (disk_kernel_bounds z ζ hζn hz).1 hfn
-  have hhigh : Real.circleAverage (Complex.poissonKernel 0 z • f) 0 1 ≤
+  have hhigh : Real.circleAverage (poissonKernel 0 z • f) 0 1 ≤
       Real.circleAverage (U • f) 0 1 := by
     apply Real.circleAverage_mono hKi hfi.const_smul
     intro ζ hζ
