@@ -6572,6 +6572,20 @@
         "poly_hasPeak",
         "bound_sum",
         "no_polynomial_relation"
+      ],
+      "formalization/weighted/MultibrotDigitArithmetic.lean": [
+        "digitSum_zero",
+        "digitSum_split",
+        "digitSum_positive",
+        "quotient_lt",
+        "carry_bound_aux",
+        "shifted_carry_bound",
+        "digitSum_suffix",
+        "digitSum_degree_minus_one",
+        "nonpower_digit_excess",
+        "padicNorm_prime_pow",
+        "firstCoeff_norm",
+        "firstCoeff_nonpower_obstruction"
       ]
     },
     "obligations": [
