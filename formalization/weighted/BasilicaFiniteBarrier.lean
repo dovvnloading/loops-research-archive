@@ -84,20 +84,220 @@ theorem wallCheck_sound (N fuel lo hi : ℕ) (y : ℝ) (h : lo ≤ hi)
       · exact ih lo (mid lo hi) hmlo hl hy hp.1
       · exact ih (mid lo hi) hi hmhi (le_of_not_ge hy) hh hp.2
 
-/-- Exact interval certification of a continuous wall, not a set of
-sampled parameters. The recursive checker may split its input interval. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
+/-- Two successful closed subinterval certificates imply success of their union.
+The parent may also succeed on its own; no negative computational test is needed. -/
+private theorem wallCheck_combine (N f lo hi : ℕ)
+    (hl : wallCheck N f lo (mid lo hi) = true)
+    (hr : wallCheck N f (mid lo hi) hi = true) :
+    wallCheck N (f+1) lo hi = true := by
+  simp [wallCheck,hl,hr]
+
+/- Each of the 64 initial subintervals is checked separately by proof-producing
+   call-by-value reduction, rather than one giant kernel normalization. -/
+section
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+private theorem wallBlock_0_0 : wallCheck 54 10 1152921504606846976 1188950301625810944 = true := by cbv
+private theorem wallBlock_0_1 : wallCheck 54 10 1188950301625810944 1224979098644774912 = true := by cbv
+private theorem wallBlock_0_2 : wallCheck 54 10 1224979098644774912 1261007895663738880 = true := by cbv
+private theorem wallBlock_0_3 : wallCheck 54 10 1261007895663738880 1297036692682702848 = true := by cbv
+private theorem wallBlock_0_4 : wallCheck 54 10 1297036692682702848 1333065489701666816 = true := by cbv
+private theorem wallBlock_0_5 : wallCheck 54 10 1333065489701666816 1369094286720630784 = true := by cbv
+private theorem wallBlock_0_6 : wallCheck 54 10 1369094286720630784 1405123083739594752 = true := by cbv
+private theorem wallBlock_0_7 : wallCheck 54 10 1405123083739594752 1441151880758558720 = true := by cbv
+private theorem wallBlock_0_8 : wallCheck 54 10 1441151880758558720 1477180677777522688 = true := by cbv
+private theorem wallBlock_0_9 : wallCheck 54 10 1477180677777522688 1513209474796486656 = true := by cbv
+private theorem wallBlock_0_10 : wallCheck 54 10 1513209474796486656 1549238271815450624 = true := by cbv
+private theorem wallBlock_0_11 : wallCheck 54 10 1549238271815450624 1585267068834414592 = true := by cbv
+private theorem wallBlock_0_12 : wallCheck 54 10 1585267068834414592 1621295865853378560 = true := by cbv
+private theorem wallBlock_0_13 : wallCheck 54 10 1621295865853378560 1657324662872342528 = true := by cbv
+private theorem wallBlock_0_14 : wallCheck 54 10 1657324662872342528 1693353459891306496 = true := by cbv
+private theorem wallBlock_0_15 : wallCheck 54 10 1693353459891306496 1729382256910270464 = true := by cbv
+private theorem wallBlock_0_16 : wallCheck 54 10 1729382256910270464 1765411053929234432 = true := by cbv
+private theorem wallBlock_0_17 : wallCheck 54 10 1765411053929234432 1801439850948198400 = true := by cbv
+private theorem wallBlock_0_18 : wallCheck 54 10 1801439850948198400 1837468647967162368 = true := by cbv
+private theorem wallBlock_0_19 : wallCheck 54 10 1837468647967162368 1873497444986126336 = true := by cbv
+private theorem wallBlock_0_20 : wallCheck 54 10 1873497444986126336 1909526242005090304 = true := by cbv
+private theorem wallBlock_0_21 : wallCheck 54 10 1909526242005090304 1945555039024054272 = true := by cbv
+private theorem wallBlock_0_22 : wallCheck 54 10 1945555039024054272 1981583836043018240 = true := by cbv
+private theorem wallBlock_0_23 : wallCheck 54 10 1981583836043018240 2017612633061982208 = true := by cbv
+private theorem wallBlock_0_24 : wallCheck 54 10 2017612633061982208 2053641430080946176 = true := by cbv
+private theorem wallBlock_0_25 : wallCheck 54 10 2053641430080946176 2089670227099910144 = true := by cbv
+private theorem wallBlock_0_26 : wallCheck 54 10 2089670227099910144 2125699024118874112 = true := by cbv
+private theorem wallBlock_0_27 : wallCheck 54 10 2125699024118874112 2161727821137838080 = true := by cbv
+private theorem wallBlock_0_28 : wallCheck 54 10 2161727821137838080 2197756618156802048 = true := by cbv
+private theorem wallBlock_0_29 : wallCheck 54 10 2197756618156802048 2233785415175766016 = true := by cbv
+private theorem wallBlock_0_30 : wallCheck 54 10 2233785415175766016 2269814212194729984 = true := by cbv
+private theorem wallBlock_0_31 : wallCheck 54 10 2269814212194729984 2305843009213693952 = true := by cbv
+private theorem wallBlock_0_32 : wallCheck 54 10 2305843009213693952 2341871806232657920 = true := by cbv
+private theorem wallBlock_0_33 : wallCheck 54 10 2341871806232657920 2377900603251621888 = true := by cbv
+private theorem wallBlock_0_34 : wallCheck 54 10 2377900603251621888 2413929400270585856 = true := by cbv
+private theorem wallBlock_0_35 : wallCheck 54 10 2413929400270585856 2449958197289549824 = true := by cbv
+private theorem wallBlock_0_36 : wallCheck 54 10 2449958197289549824 2485986994308513792 = true := by cbv
+private theorem wallBlock_0_37 : wallCheck 54 10 2485986994308513792 2522015791327477760 = true := by cbv
+private theorem wallBlock_0_38 : wallCheck 54 10 2522015791327477760 2558044588346441728 = true := by cbv
+private theorem wallBlock_0_39 : wallCheck 54 10 2558044588346441728 2594073385365405696 = true := by cbv
+private theorem wallBlock_0_40 : wallCheck 54 10 2594073385365405696 2630102182384369664 = true := by cbv
+private theorem wallBlock_0_41 : wallCheck 54 10 2630102182384369664 2666130979403333632 = true := by cbv
+private theorem wallBlock_0_42 : wallCheck 54 10 2666130979403333632 2702159776422297600 = true := by cbv
+private theorem wallBlock_0_43 : wallCheck 54 10 2702159776422297600 2738188573441261568 = true := by cbv
+private theorem wallBlock_0_44 : wallCheck 54 10 2738188573441261568 2774217370460225536 = true := by cbv
+private theorem wallBlock_0_45 : wallCheck 54 10 2774217370460225536 2810246167479189504 = true := by cbv
+private theorem wallBlock_0_46 : wallCheck 54 10 2810246167479189504 2846274964498153472 = true := by cbv
+private theorem wallBlock_0_47 : wallCheck 54 10 2846274964498153472 2882303761517117440 = true := by cbv
+private theorem wallBlock_0_48 : wallCheck 54 10 2882303761517117440 2918332558536081408 = true := by cbv
+private theorem wallBlock_0_49 : wallCheck 54 10 2918332558536081408 2954361355555045376 = true := by cbv
+private theorem wallBlock_0_50 : wallCheck 54 10 2954361355555045376 2990390152574009344 = true := by cbv
+private theorem wallBlock_0_51 : wallCheck 54 10 2990390152574009344 3026418949592973312 = true := by cbv
+private theorem wallBlock_0_52 : wallCheck 54 10 3026418949592973312 3062447746611937280 = true := by cbv
+private theorem wallBlock_0_53 : wallCheck 54 10 3062447746611937280 3098476543630901248 = true := by cbv
+private theorem wallBlock_0_54 : wallCheck 54 10 3098476543630901248 3134505340649865216 = true := by cbv
+private theorem wallBlock_0_55 : wallCheck 54 10 3134505340649865216 3170534137668829184 = true := by cbv
+private theorem wallBlock_0_56 : wallCheck 54 10 3170534137668829184 3206562934687793152 = true := by cbv
+private theorem wallBlock_0_57 : wallCheck 54 10 3206562934687793152 3242591731706757120 = true := by cbv
+private theorem wallBlock_0_58 : wallCheck 54 10 3242591731706757120 3278620528725721088 = true := by cbv
+private theorem wallBlock_0_59 : wallCheck 54 10 3278620528725721088 3314649325744685056 = true := by cbv
+private theorem wallBlock_0_60 : wallCheck 54 10 3314649325744685056 3350678122763649024 = true := by cbv
+private theorem wallBlock_0_61 : wallCheck 54 10 3350678122763649024 3386706919782612992 = true := by cbv
+private theorem wallBlock_0_62 : wallCheck 54 10 3386706919782612992 3422735716801576960 = true := by cbv
+private theorem wallBlock_0_63 : wallCheck 54 10 3422735716801576960 3458764513820540928 = true := by cbv
+private theorem wallBlock_1_0 : wallCheck 54 11 1152921504606846976 1224979098644774912 = true :=
+  wallCheck_combine 54 10 1152921504606846976 1224979098644774912 wallBlock_0_0 wallBlock_0_1
+private theorem wallBlock_1_1 : wallCheck 54 11 1224979098644774912 1297036692682702848 = true :=
+  wallCheck_combine 54 10 1224979098644774912 1297036692682702848 wallBlock_0_2 wallBlock_0_3
+private theorem wallBlock_1_2 : wallCheck 54 11 1297036692682702848 1369094286720630784 = true :=
+  wallCheck_combine 54 10 1297036692682702848 1369094286720630784 wallBlock_0_4 wallBlock_0_5
+private theorem wallBlock_1_3 : wallCheck 54 11 1369094286720630784 1441151880758558720 = true :=
+  wallCheck_combine 54 10 1369094286720630784 1441151880758558720 wallBlock_0_6 wallBlock_0_7
+private theorem wallBlock_1_4 : wallCheck 54 11 1441151880758558720 1513209474796486656 = true :=
+  wallCheck_combine 54 10 1441151880758558720 1513209474796486656 wallBlock_0_8 wallBlock_0_9
+private theorem wallBlock_1_5 : wallCheck 54 11 1513209474796486656 1585267068834414592 = true :=
+  wallCheck_combine 54 10 1513209474796486656 1585267068834414592 wallBlock_0_10 wallBlock_0_11
+private theorem wallBlock_1_6 : wallCheck 54 11 1585267068834414592 1657324662872342528 = true :=
+  wallCheck_combine 54 10 1585267068834414592 1657324662872342528 wallBlock_0_12 wallBlock_0_13
+private theorem wallBlock_1_7 : wallCheck 54 11 1657324662872342528 1729382256910270464 = true :=
+  wallCheck_combine 54 10 1657324662872342528 1729382256910270464 wallBlock_0_14 wallBlock_0_15
+private theorem wallBlock_1_8 : wallCheck 54 11 1729382256910270464 1801439850948198400 = true :=
+  wallCheck_combine 54 10 1729382256910270464 1801439850948198400 wallBlock_0_16 wallBlock_0_17
+private theorem wallBlock_1_9 : wallCheck 54 11 1801439850948198400 1873497444986126336 = true :=
+  wallCheck_combine 54 10 1801439850948198400 1873497444986126336 wallBlock_0_18 wallBlock_0_19
+private theorem wallBlock_1_10 : wallCheck 54 11 1873497444986126336 1945555039024054272 = true :=
+  wallCheck_combine 54 10 1873497444986126336 1945555039024054272 wallBlock_0_20 wallBlock_0_21
+private theorem wallBlock_1_11 : wallCheck 54 11 1945555039024054272 2017612633061982208 = true :=
+  wallCheck_combine 54 10 1945555039024054272 2017612633061982208 wallBlock_0_22 wallBlock_0_23
+private theorem wallBlock_1_12 : wallCheck 54 11 2017612633061982208 2089670227099910144 = true :=
+  wallCheck_combine 54 10 2017612633061982208 2089670227099910144 wallBlock_0_24 wallBlock_0_25
+private theorem wallBlock_1_13 : wallCheck 54 11 2089670227099910144 2161727821137838080 = true :=
+  wallCheck_combine 54 10 2089670227099910144 2161727821137838080 wallBlock_0_26 wallBlock_0_27
+private theorem wallBlock_1_14 : wallCheck 54 11 2161727821137838080 2233785415175766016 = true :=
+  wallCheck_combine 54 10 2161727821137838080 2233785415175766016 wallBlock_0_28 wallBlock_0_29
+private theorem wallBlock_1_15 : wallCheck 54 11 2233785415175766016 2305843009213693952 = true :=
+  wallCheck_combine 54 10 2233785415175766016 2305843009213693952 wallBlock_0_30 wallBlock_0_31
+private theorem wallBlock_1_16 : wallCheck 54 11 2305843009213693952 2377900603251621888 = true :=
+  wallCheck_combine 54 10 2305843009213693952 2377900603251621888 wallBlock_0_32 wallBlock_0_33
+private theorem wallBlock_1_17 : wallCheck 54 11 2377900603251621888 2449958197289549824 = true :=
+  wallCheck_combine 54 10 2377900603251621888 2449958197289549824 wallBlock_0_34 wallBlock_0_35
+private theorem wallBlock_1_18 : wallCheck 54 11 2449958197289549824 2522015791327477760 = true :=
+  wallCheck_combine 54 10 2449958197289549824 2522015791327477760 wallBlock_0_36 wallBlock_0_37
+private theorem wallBlock_1_19 : wallCheck 54 11 2522015791327477760 2594073385365405696 = true :=
+  wallCheck_combine 54 10 2522015791327477760 2594073385365405696 wallBlock_0_38 wallBlock_0_39
+private theorem wallBlock_1_20 : wallCheck 54 11 2594073385365405696 2666130979403333632 = true :=
+  wallCheck_combine 54 10 2594073385365405696 2666130979403333632 wallBlock_0_40 wallBlock_0_41
+private theorem wallBlock_1_21 : wallCheck 54 11 2666130979403333632 2738188573441261568 = true :=
+  wallCheck_combine 54 10 2666130979403333632 2738188573441261568 wallBlock_0_42 wallBlock_0_43
+private theorem wallBlock_1_22 : wallCheck 54 11 2738188573441261568 2810246167479189504 = true :=
+  wallCheck_combine 54 10 2738188573441261568 2810246167479189504 wallBlock_0_44 wallBlock_0_45
+private theorem wallBlock_1_23 : wallCheck 54 11 2810246167479189504 2882303761517117440 = true :=
+  wallCheck_combine 54 10 2810246167479189504 2882303761517117440 wallBlock_0_46 wallBlock_0_47
+private theorem wallBlock_1_24 : wallCheck 54 11 2882303761517117440 2954361355555045376 = true :=
+  wallCheck_combine 54 10 2882303761517117440 2954361355555045376 wallBlock_0_48 wallBlock_0_49
+private theorem wallBlock_1_25 : wallCheck 54 11 2954361355555045376 3026418949592973312 = true :=
+  wallCheck_combine 54 10 2954361355555045376 3026418949592973312 wallBlock_0_50 wallBlock_0_51
+private theorem wallBlock_1_26 : wallCheck 54 11 3026418949592973312 3098476543630901248 = true :=
+  wallCheck_combine 54 10 3026418949592973312 3098476543630901248 wallBlock_0_52 wallBlock_0_53
+private theorem wallBlock_1_27 : wallCheck 54 11 3098476543630901248 3170534137668829184 = true :=
+  wallCheck_combine 54 10 3098476543630901248 3170534137668829184 wallBlock_0_54 wallBlock_0_55
+private theorem wallBlock_1_28 : wallCheck 54 11 3170534137668829184 3242591731706757120 = true :=
+  wallCheck_combine 54 10 3170534137668829184 3242591731706757120 wallBlock_0_56 wallBlock_0_57
+private theorem wallBlock_1_29 : wallCheck 54 11 3242591731706757120 3314649325744685056 = true :=
+  wallCheck_combine 54 10 3242591731706757120 3314649325744685056 wallBlock_0_58 wallBlock_0_59
+private theorem wallBlock_1_30 : wallCheck 54 11 3314649325744685056 3386706919782612992 = true :=
+  wallCheck_combine 54 10 3314649325744685056 3386706919782612992 wallBlock_0_60 wallBlock_0_61
+private theorem wallBlock_1_31 : wallCheck 54 11 3386706919782612992 3458764513820540928 = true :=
+  wallCheck_combine 54 10 3386706919782612992 3458764513820540928 wallBlock_0_62 wallBlock_0_63
+private theorem wallBlock_2_0 : wallCheck 54 12 1152921504606846976 1297036692682702848 = true :=
+  wallCheck_combine 54 11 1152921504606846976 1297036692682702848 wallBlock_1_0 wallBlock_1_1
+private theorem wallBlock_2_1 : wallCheck 54 12 1297036692682702848 1441151880758558720 = true :=
+  wallCheck_combine 54 11 1297036692682702848 1441151880758558720 wallBlock_1_2 wallBlock_1_3
+private theorem wallBlock_2_2 : wallCheck 54 12 1441151880758558720 1585267068834414592 = true :=
+  wallCheck_combine 54 11 1441151880758558720 1585267068834414592 wallBlock_1_4 wallBlock_1_5
+private theorem wallBlock_2_3 : wallCheck 54 12 1585267068834414592 1729382256910270464 = true :=
+  wallCheck_combine 54 11 1585267068834414592 1729382256910270464 wallBlock_1_6 wallBlock_1_7
+private theorem wallBlock_2_4 : wallCheck 54 12 1729382256910270464 1873497444986126336 = true :=
+  wallCheck_combine 54 11 1729382256910270464 1873497444986126336 wallBlock_1_8 wallBlock_1_9
+private theorem wallBlock_2_5 : wallCheck 54 12 1873497444986126336 2017612633061982208 = true :=
+  wallCheck_combine 54 11 1873497444986126336 2017612633061982208 wallBlock_1_10 wallBlock_1_11
+private theorem wallBlock_2_6 : wallCheck 54 12 2017612633061982208 2161727821137838080 = true :=
+  wallCheck_combine 54 11 2017612633061982208 2161727821137838080 wallBlock_1_12 wallBlock_1_13
+private theorem wallBlock_2_7 : wallCheck 54 12 2161727821137838080 2305843009213693952 = true :=
+  wallCheck_combine 54 11 2161727821137838080 2305843009213693952 wallBlock_1_14 wallBlock_1_15
+private theorem wallBlock_2_8 : wallCheck 54 12 2305843009213693952 2449958197289549824 = true :=
+  wallCheck_combine 54 11 2305843009213693952 2449958197289549824 wallBlock_1_16 wallBlock_1_17
+private theorem wallBlock_2_9 : wallCheck 54 12 2449958197289549824 2594073385365405696 = true :=
+  wallCheck_combine 54 11 2449958197289549824 2594073385365405696 wallBlock_1_18 wallBlock_1_19
+private theorem wallBlock_2_10 : wallCheck 54 12 2594073385365405696 2738188573441261568 = true :=
+  wallCheck_combine 54 11 2594073385365405696 2738188573441261568 wallBlock_1_20 wallBlock_1_21
+private theorem wallBlock_2_11 : wallCheck 54 12 2738188573441261568 2882303761517117440 = true :=
+  wallCheck_combine 54 11 2738188573441261568 2882303761517117440 wallBlock_1_22 wallBlock_1_23
+private theorem wallBlock_2_12 : wallCheck 54 12 2882303761517117440 3026418949592973312 = true :=
+  wallCheck_combine 54 11 2882303761517117440 3026418949592973312 wallBlock_1_24 wallBlock_1_25
+private theorem wallBlock_2_13 : wallCheck 54 12 3026418949592973312 3170534137668829184 = true :=
+  wallCheck_combine 54 11 3026418949592973312 3170534137668829184 wallBlock_1_26 wallBlock_1_27
+private theorem wallBlock_2_14 : wallCheck 54 12 3170534137668829184 3314649325744685056 = true :=
+  wallCheck_combine 54 11 3170534137668829184 3314649325744685056 wallBlock_1_28 wallBlock_1_29
+private theorem wallBlock_2_15 : wallCheck 54 12 3314649325744685056 3458764513820540928 = true :=
+  wallCheck_combine 54 11 3314649325744685056 3458764513820540928 wallBlock_1_30 wallBlock_1_31
+private theorem wallBlock_3_0 : wallCheck 54 13 1152921504606846976 1441151880758558720 = true :=
+  wallCheck_combine 54 12 1152921504606846976 1441151880758558720 wallBlock_2_0 wallBlock_2_1
+private theorem wallBlock_3_1 : wallCheck 54 13 1441151880758558720 1729382256910270464 = true :=
+  wallCheck_combine 54 12 1441151880758558720 1729382256910270464 wallBlock_2_2 wallBlock_2_3
+private theorem wallBlock_3_2 : wallCheck 54 13 1729382256910270464 2017612633061982208 = true :=
+  wallCheck_combine 54 12 1729382256910270464 2017612633061982208 wallBlock_2_4 wallBlock_2_5
+private theorem wallBlock_3_3 : wallCheck 54 13 2017612633061982208 2305843009213693952 = true :=
+  wallCheck_combine 54 12 2017612633061982208 2305843009213693952 wallBlock_2_6 wallBlock_2_7
+private theorem wallBlock_3_4 : wallCheck 54 13 2305843009213693952 2594073385365405696 = true :=
+  wallCheck_combine 54 12 2305843009213693952 2594073385365405696 wallBlock_2_8 wallBlock_2_9
+private theorem wallBlock_3_5 : wallCheck 54 13 2594073385365405696 2882303761517117440 = true :=
+  wallCheck_combine 54 12 2594073385365405696 2882303761517117440 wallBlock_2_10 wallBlock_2_11
+private theorem wallBlock_3_6 : wallCheck 54 13 2882303761517117440 3170534137668829184 = true :=
+  wallCheck_combine 54 12 2882303761517117440 3170534137668829184 wallBlock_2_12 wallBlock_2_13
+private theorem wallBlock_3_7 : wallCheck 54 13 3170534137668829184 3458764513820540928 = true :=
+  wallCheck_combine 54 12 3170534137668829184 3458764513820540928 wallBlock_2_14 wallBlock_2_15
+private theorem wallBlock_4_0 : wallCheck 54 14 1152921504606846976 1729382256910270464 = true :=
+  wallCheck_combine 54 13 1152921504606846976 1729382256910270464 wallBlock_3_0 wallBlock_3_1
+private theorem wallBlock_4_1 : wallCheck 54 14 1729382256910270464 2305843009213693952 = true :=
+  wallCheck_combine 54 13 1729382256910270464 2305843009213693952 wallBlock_3_2 wallBlock_3_3
+private theorem wallBlock_4_2 : wallCheck 54 14 2305843009213693952 2882303761517117440 = true :=
+  wallCheck_combine 54 13 2305843009213693952 2882303761517117440 wallBlock_3_4 wallBlock_3_5
+private theorem wallBlock_4_3 : wallCheck 54 14 2882303761517117440 3458764513820540928 = true :=
+  wallCheck_combine 54 13 2882303761517117440 3458764513820540928 wallBlock_3_6 wallBlock_3_7
+private theorem wallBlock_5_0 : wallCheck 54 15 1152921504606846976 2305843009213693952 = true :=
+  wallCheck_combine 54 14 1152921504606846976 2305843009213693952 wallBlock_4_0 wallBlock_4_1
+private theorem wallBlock_5_1 : wallCheck 54 15 2305843009213693952 3458764513820540928 = true :=
+  wallCheck_combine 54 14 2305843009213693952 3458764513820540928 wallBlock_4_2 wallBlock_4_3
+private theorem wallBlock_6_0 : wallCheck 54 16 1152921504606846976 3458764513820540928 = true :=
+  wallCheck_combine 54 15 1152921504606846976 3458764513820540928 wallBlock_5_0 wallBlock_5_1
+end
+
+/-- Exact interval certification of the whole continuous wall. -/
 theorem wall_certificate :
-    wallCheck 54 16 (S/16) (3*S/16) = true := by decide +kernel
+    wallCheck 54 16 (S/16) (3*S/16) = true := wallBlock_6_0
 
 theorem wall_escape (y : ℝ) (hl : 1/16 ≤ y) (hh : y ≤ 3/16) :
     ∃ k ≤ 54, 5 < ‖QuadraticEscape.orbit (wallParam y) k 0‖ := by
   apply wallCheck_sound 54 16 (S/16) (3*S/16) y (by decide)
-  · norm_num [SR,S]
-    exact hl
-  · norm_num [SR,S]
-    exact hh
+  · simpa [SR,S] using hl
+  · simpa [SR,S] using hh
   · exact wall_certificate
 
 theorem wall_absent_stage (y : ℝ) (hl : 1/16 ≤ y) (hh : y ≤ 3/16) :
@@ -197,12 +397,12 @@ theorem b_coordinates : b.re = -101/128 ∧ b.im = 1/8 := by
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem a_entry_check : hit (trace aRe yIm 0 1312) waRe waIm (S/512) := by
-  decide +kernel
+  decide_cbv
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem b_entry_check : hit (trace bRe yIm 0 366) wbRe wbIm (S/256) := by
-  decide +kernel
+  decide_cbv
 
 theorem norm_le_of_coordinates (z : ℂ) (R : ℝ) (hR : 0 ≤ R)
     (h : z.re^2+z.im^2 ≤ R^2) : ‖z‖ ≤ R := by
