@@ -365,5 +365,69 @@ theorem bad_contact_cut (G : DiskSystem) (n m : ℕ) (r δ : ℝ)
   intro h
   exact hbad ⟨huL,hvL,h⟩
 
+
+/-- Cap at one to give a nonempty bounded real set of admissible
+tolerances even at radii where every tolerance works. -/
+def cappedTolerance (K : Set ℂ) (r : ℝ) : ℝ :=
+  sSup {δ : ℝ | 0 ≤ δ ∧ δ ≤ 1 ∧ GoodAt K r δ}
+
+theorem goodAt_mono (K : Set ℂ) {r r' δ δ' : ℝ}
+    (hr : r ≤ r') (hδ : δ' ≤ δ) (h : GoodAt K r δ) :
+    GoodAt K r' δ' := by
+  intro x hx y hy hxy
+  have hj := h x hx y hy (hxy.trans_le hδ)
+  unfold JoinWithin at hj ⊢
+  exact connectedComponentIn_mono x
+    (Set.inter_subset_inter_left K (closedBall_subset_closedBall hr)) hj
+
+theorem tolerance_candidates_nonempty (K : Set ℂ) (r : ℝ) :
+    ({δ : ℝ | 0 ≤ δ ∧ δ ≤ 1 ∧ GoodAt K r δ} : Set ℝ).Nonempty := by
+  refine ⟨0,le_rfl,zero_le_one,?_⟩
+  intro x hx y hy hxy
+  exact False.elim ((not_lt_of_ge dist_nonneg) hxy)
+
+theorem tolerance_candidates_bdd (K : Set ℂ) (r : ℝ) :
+    BddAbove {δ : ℝ | 0 ≤ δ ∧ δ ≤ 1 ∧ GoodAt K r δ} :=
+  ⟨1,fun _ h => h.2.1⟩
+
+theorem cappedTolerance_le_of_failure (K : Set ℂ) (r δ : ℝ)
+    (hbad : ¬ GoodAt K r δ) : cappedTolerance K r ≤ δ := by
+  apply csSup_le (tolerance_candidates_nonempty K r)
+  intro D hD
+  by_contra hnot
+  exact hbad (goodAt_mono K le_rfl (le_of_lt (lt_of_not_ge hnot)) hD.2.2)
+
+theorem cappedTolerance_pos_iff (K : Set ℂ) (r : ℝ) :
+    0 < cappedTolerance K r ↔ ∃ δ > 0, GoodAt K r δ := by
+  constructor
+  · intro hp
+    by_contra h
+    push_neg at h
+    have hz : cappedTolerance K r ≤ 0 := by
+      apply csSup_le (tolerance_candidates_nonempty K r)
+      intro δ hδ
+      by_contra hnot
+      exact h δ (lt_of_not_ge hnot) hδ.2.2
+    exact (not_lt_of_ge hz) hp
+  · rintro ⟨δ,hδ,h⟩
+    have hp : 0 < min δ 1 := lt_min hδ zero_lt_one
+    have hm : min δ 1 ∈ {D : ℝ | 0 ≤ D ∧ D ≤ 1 ∧ GoodAt K r D} :=
+      ⟨hp.le,min_le_right _ _,goodAt_mono K le_rfl (min_le_left _ _) h⟩
+    exact hp.trans_le (le_csSup (tolerance_candidates_bdd K r) hm)
+
+theorem actual_mlc_iff_positive_tolerance :
+    LocallyConnectedSpace parameterSet ↔ ∀ r > 0, 0 < cappedTolerance parameterSet r := by
+  have hc : IsCompact parameterSet := by
+    rw [← stage_limit]
+    exact limit_compact stage stage_compact
+  constructor
+  · intro h r hr
+    exact (cappedTolerance_pos_iff parameterSet r).mpr
+      (uniformJoin_of_locallyConnected parameterSet hc h r hr)
+  · intro h
+    apply locallyConnected_of_uniformJoin parameterSet
+    intro r hr
+    exact (cappedTolerance_pos_iff parameterSet r).mp (h r hr)
+
 end
 end LoopsPersistenceDefects

@@ -587,4 +587,14 @@ theorem explicit_squared_defect (n m : ℕ) (hn : 54 ≤ n) (hm : n ≤ m) :
     ((gridTest_iff_squared_spectrum rationalGrid n m (15/256) (29/512)
       (by norm_num)).mpr h)
 
+
+/-- The actual scalar modulus at the certified window has this upper
+bound without a ray-landing hypothesis. -/
+theorem actual_capped_tolerance_bound :
+    cappedTolerance parameterSet (1/16) ≤ 7/128 := by
+  apply csSup_le (tolerance_candidates_nonempty parameterSet (1/16))
+  intro δ hδ
+  by_contra hnot
+  exact actual_parameter_obstruction δ (lt_of_not_ge hnot) hδ.2.2
+
 end LoopsBasilicaFiniteBarrier

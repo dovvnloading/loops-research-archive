@@ -97,6 +97,7 @@ formalization/weighted/BasilicaDefect.lean	METADATA
 formalization/weighted/BasilicaFiniteBarrier.lean	METADATA
 formalization/weighted/BinaryShiftExactness.lean	METADATA
 formalization/weighted/BinaryShiftPeriodic.lean	METADATA
+formalization/weighted/BlindInverseCloud.lean	METADATA
 formalization/weighted/ChebyshevQuotientRigidity.lean	METADATA
 formalization/weighted/CircularCrestEnergy.lean	METADATA
 formalization/weighted/CircularCrestModulus.lean	METADATA

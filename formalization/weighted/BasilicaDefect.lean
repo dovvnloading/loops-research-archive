@@ -263,5 +263,16 @@ theorem basilica_forces_graph_tail (H : RootCutData) (C : ℝ)
   exact ⟨r₀,hr₀,fun R hR hR₀ r δ hr hd =>
     actual_tail_failure hR hr hd (h R hR hR₀)⟩
 
+
+/-- Quantified normalized upper ceiling for the capped scalar profile. -/
+theorem capped_tolerance_quadratic_ceiling (H : RootCutData) (C : ℝ)
+    (hC : 11/4 < C) :
+    ∃ r₀ > 0, ∀ r, 0 < r → r ≤ r₀ →
+      cappedTolerance parameterSet r / r^2 ≤ C := by
+  obtain ⟨r₀,hr₀,h⟩ := asymptotic_quadratic_ceiling H C hC
+  refine ⟨r₀,hr₀,fun r hr hle => ?_⟩
+  apply (div_le_iff₀ (by positivity : 0 < r^2)).mpr
+  exact cappedTolerance_le_of_failure parameterSet r _ (h r hr hle)
+
 end
 end LoopsBasilicaDefect
