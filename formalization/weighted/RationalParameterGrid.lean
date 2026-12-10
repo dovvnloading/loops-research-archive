@@ -51,8 +51,8 @@ theorem mesh_cofinal : ∀ ε > 0, ∃ N, ∀ n ≥ N, mesh n < ε := by
   have ht : Tendsto (fun n : ℕ => (1/16:ℝ)^n) atTop (𝓝 0) :=
     tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
   have hT : Tendsto mesh atTop (𝓝 0) := by
-    simpa only [mesh_as_power, mul_zero] using
-      (tendsto_const_nhds (x := (1/8:ℝ))).mul ht
+    rw [show mesh = (fun n : ℕ => (1/8:ℝ)*(1/16)^n) from funext mesh_as_power]
+    simpa only [mul_zero] using (tendsto_const_nhds (x := (1/8:ℝ))).mul ht
   exact eventually_atTop.1 (hT.eventually (Iio_mem_nhds hε))
 
 theorem orbit_perturbation (n : ℕ) (c d : ℂ)
@@ -159,7 +159,9 @@ theorem lattice_net (n : ℕ) (z : ℂ) (hz : ‖z‖ ≤ 4) :
     change |z.re-(i:ℝ)/L| + |z.im-(j:ℝ)/L| ≤ 2/L
     have hdi' : |z.re-(i:ℝ)/L| ≤ 1/L := hdi
     have hdj' : |z.im-(j:ℝ)/L| ≤ 1/L := hdj
-    linarith
+    calc
+      _ ≤ 1/L + 1/L := add_le_add hdi' hdj'
+      _ = 2/L := by ring
 
 def accepted (n : ℕ) (c : ℂ) : Prop :=
   ‖c‖ ≤ 7/2 ∧ ∀ k ≤ n, ‖QuadraticEscape.orbit c k 0‖ ≤ 9/2
@@ -280,8 +282,8 @@ theorem disks_overlap_iff (a b : ℂ) (r s : ℝ) (hr : 0 ≤ r) (hs : 0 ≤ s) 
       let z : ℂ := a+t • (b-a)
       have ha : z-a = t • (b-a) := by dsimp [z]; abel
       have hb : z-b = (1-t) • (a-b) := by
-        dsimp [z]
-        simp only [sub_smul, one_smul, smul_sub]
+        change a + t • (b-a) - b = (1-t) • (a-b)
+        rw [sub_smul, one_smul, show b-a = -(a-b) by abel, smul_neg]
         abel
       have htr : t*(r+s) = r := by dsimp [t]; field_simp
       have hts : (1-t)*(r+s) = s := by nlinarith
