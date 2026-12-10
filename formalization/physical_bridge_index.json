@@ -6366,5 +6366,28 @@
     "obligations": [
       "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
     ]
+  },
+  "marked-survival-coupling-20261210": {
+    "guide": "contributions/marked_survival_coupling_20261210/NOTE.md#marked-survival-coupling-20261210",
+    "theorems": {
+      "formalization/weighted/MarkedSurvivalCoupling.lean": [
+        "tilt_total",
+        "matchedTilt_nonneg",
+        "matchedTilt_row_le",
+        "matchedTilt_col_le",
+        "matched_reward_bound",
+        "survival_reward_bound",
+        "survival_composition",
+        "pair_error_charge",
+        "clock_debt",
+        "persistent_floor_cost",
+        "rare_shared_port_normalization",
+        "rare_shared_port_overlap",
+        "no_raw_overlap_floor"
+      ]
+    },
+    "obligations": [
+      "H2_FORWARD_CONTRACTION_CALIBRATION"
+    ]
   }
 }
