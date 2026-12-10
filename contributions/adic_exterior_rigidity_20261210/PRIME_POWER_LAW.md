@@ -154,6 +154,8 @@ The equality follows by writing d-1=p^e(u-1)+(p^e-1), a concatenation of disjoin
 
 ## 7. Exact independent audit and proof boundary
 
+The follow-up [REFEREE.md](REFEREE.md) checks the root-filter boundary cases and records an independent labelled-assignment dynamic program and exact companion-trace computation. These checks do not replace full Lean formalization.
+
 The script check_prime_power_law.py was executed successfully. It checks both valuations and unit residues of the forward coefficients and the stabilized jets, all symmetry zeros in the tested ranges, and explicit non-prime-power first-coefficient counterexamples:
 
     degree 2, depth 10: 1024 forward coefficients, 1023 jets
