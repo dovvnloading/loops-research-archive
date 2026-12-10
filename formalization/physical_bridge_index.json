@@ -6366,5 +6366,52 @@
     "obligations": [
       "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
     ]
+  },
+  "marked-survival-coupling-20261210": {
+    "guide": "contributions/marked_survival_coupling_20261210/NOTE.md#marked-survival-coupling-20261210",
+    "theorems": {
+      "formalization/weighted/MarkedSurvivalCoupling.lean": [
+        "tilt_total",
+        "matchedTilt_nonneg",
+        "matchedTilt_row_le",
+        "matchedTilt_col_le",
+        "matched_reward_bound",
+        "survival_reward_bound",
+        "survival_composition",
+        "pair_error_charge",
+        "clock_debt",
+        "persistent_floor_cost",
+        "rare_shared_port_normalization",
+        "rare_shared_port_overlap",
+        "no_raw_overlap_floor",
+        "binary_cross_ratio",
+        "binary_cross_ratio_abs",
+        "four_mass_cross_ratio",
+        "four_mass_ratio",
+        "binary_cross_ratio_sharp",
+        "normalized_overlap_lower",
+        "integral_ratio_mass",
+        "disk_kernel_bounds",
+        "disk_conditioned_expectation",
+        "prefix_corrected_antitone",
+        "accumulated_gain_rate",
+        "cumulative_forgetting",
+        "partial_edge_overlap",
+        "matchedTilt_eq_min",
+        "projective_matched_mass",
+        "projective_survival_gain",
+        "clipped_relative_debt",
+        "cumulative_relative_forgetting",
+        "survival_scale",
+        "tilt_scale_invariant",
+        "edgeEnergy_scale",
+        "diskKernel_eq_mathlib",
+        "harmonic_gate_harnack",
+        "harmonic_port_overlap"
+      ]
+    },
+    "obligations": [
+      "H2_FORWARD_CONTRACTION_CALIBRATION"
+    ]
   }
 }
