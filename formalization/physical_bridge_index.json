@@ -6266,5 +6266,37 @@
     "obligations": [
       "DIRECT_DECORATION_END_PRIME_END_COFINALITY"
     ]
+  },
+  "kkl-marked-contour-lean-20261209": {
+    "guide": "contributions/kkl_marked_contour_lean_20261209/NOTE.md#kkl-marked-contour-lean-20261209",
+    "theorems": {
+      "formalization/weighted/KKLMarkedContourGrowth.lean": [
+        "meets_mem_starts",
+        "mem_starts_meets",
+        "starts_card_le",
+        "starts_card_exact",
+        "strict_excess_repeats",
+        "orbit_add",
+        "orbit_proper_backward",
+        "orbit_proper_prefix",
+        "orbit_mass_mono",
+        "orbit_mass_strict",
+        "period_multiple",
+        "no_proper_period",
+        "no_repeat_before",
+        "orbit_length_mono",
+        "critical_visits_force_growth",
+        "mem_shortStates",
+        "shortStates_card_le",
+        "slotCount_twice",
+        "kkl_slotCount",
+        "plateau_orbit",
+        "critical_chain_bound",
+        "kkl_published_bound_exceeds_slots"
+      ]
+    },
+    "obligations": [
+      "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
+    ]
   }
 }

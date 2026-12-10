@@ -5,6 +5,57 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
-# Marked-contour interval growth in Lean
+<a id="kkl-marked-contour-lean-20261209"></a>
 
-Draft claim: formalize the finite interval-growth and nonperiodicity mechanism in the November 6 audit; native realization stays open.
+# Kernel-oriented formalization of finite marked-contour growth
+
+## Claim
+
+For finite cyclic marked-contour states, the exact number of proper length-k starts meeting a fixed length-r run is min(M,r+k-1), for positive M,k,r with k,r at most M. This includes punctured circles (length M), whose starting atom records the omitted endpoint. Consequently strict pigeonhole excess yields a repeated start. Under backwards properness, a nonnegative expanding edge mass and eventual escape from every proper zero-mass state, proper periodic states are impossible. With nondecreasing lengths and endpoint-aware identification by start and length, more than r+k-1 distinct critical encounters force growth or full saturation. The variable-time enlargement chain has at most the cumulative candidate count, hence at most (12b-1)^2 states when r=6b and K=12b-1 (a shorter limb can be enlarged to the bound).
+
+## Evidence
+
+Lean source: [KKLMarkedContourGrowth.lean](../../formalization/weighted/KKLMarkedContourGrowth.lean). It formalizes the finite combinatorial conclusions of the earlier [November 6 audit](../../research/independent_audits/interval_growth_repair_20261106.md), rather than asserting the native geometric bridge.
+
+1. A shared atom has coordinates i<k and j<r with s+i=j in ZMod M. Translate by k-1; the resulting residue is t=j+k-1-i, in the range [0,r+k-1). Conversely split at t=k-1 to recover a shared atom. Reducing t modulo M does not change the candidate start. On the first min(M,r+k-1) integers the residue map is injective, giving the exact cardinality. The strict excess result applies to the indexed visit list rather than substituting encounter positions for actual times.
+2. If a positive-weight proper state has period q>0, its weight strictly increases along that period, a contradiction. If a periodic state has zero weight, choose an escape time n. A multiple (n+1)q of the period lies beyond n and returns to the state. Backwards properness rules out saturation at n; nondecreasing weight on the segment from n to the period multiple rules out positive mass at n. Thus neither escape alternative is compatible with periodicity. This proof does not assume that the zero-mass escape time is uniformly bounded.
+3. Properness of the final image implies properness of all prefixes. If final length has not grown, every intermediate length equals the initial one. Strict excess produces equal starts at distinct actual encounter times. Endpoint-aware identification then produces equal states, contradicting proper nonperiodicity.
+4. For a chain of positive-time images followed by enlargement, assume nondecreasing lengths and equality of each enlargement at equal length. Any repeat would lie on a constant-length plateau; the step equalities compose to a positive iterate returning to the repeated state. The map to (length,start) is therefore injective. The finite union over lengths 1,...,K has cardinality at most slotCount(r,K), the sum of r+k-1 over those lengths. The algebraic identity 2 slotCount(r,K)+K=K(2r+K) yields the square bound and the strict 216b² comparison.
+
+The registered declarations are:
+- meets_mem_starts
+- mem_starts_meets
+- starts_card_le
+- starts_card_exact
+- strict_excess_repeats
+- orbit_add
+- orbit_proper_backward
+- orbit_proper_prefix
+- orbit_mass_mono
+- orbit_mass_strict
+- period_multiple
+- no_proper_period
+- no_repeat_before
+- orbit_length_mono
+- critical_visits_force_growth
+- mem_shortStates
+- shortStates_card_le
+- slotCount_twice
+- kkl_slotCount
+- plateau_orbit
+- critical_chain_bound
+- kkl_published_bound_exceeds_slots
+
+The argument is all-parameter, not an enumeration. Lean 4.32 and Mathlib are not installed in this execution environment, and outbound git access is unavailable. The registered module is submitted for compilation and the repository's transitive proof audit; no local kernel or full contribution-check pass is asserted.
+
+## Dependencies
+
+Ledger: KKL_WAVE_ATOMIC_SOURCE_OCCURRENCE_MANIFEST (source audit prerequisite). Finite mathematical dependencies: the explicitly stated marked-contour model assumptions in the November 6 audit, Sections 4–7; Mathlib finite sets, cyclic residues, real order and arithmetic. In particular expansion, backwards properness, zero-mass escape, endpoint-faithful state identification and plateau step equality remain explicit hypotheses where used.
+
+## Boundary
+
+This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The geometric zero-weight escape mechanism in Sections 5–6 of the earlier audit and its realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. No claim about H1–H4, UPTCR or MLC is made.
+
+## Attribution
+
+Kahn, Kapiamba and Lyubich, *MLC for parabolically bounded primitive renormalization*, arXiv:2606.27272v1, Proposition 6.9 and Lemma 6.4; the archive's November 6 marked-contour audit and Section 3.2 of direct_decoration_wave_proof_use_ledger.md. The present contribution is Lean formalization of the finite results and the explicit periodic-orbit/plateau argument. No priority beyond the archive is asserted.
