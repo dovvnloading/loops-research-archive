@@ -6450,7 +6450,9 @@
         "leafwise_three_steps",
         "reference_cloud_radial_contrast",
         "oriented_moment_error",
-        "nonlinear_chart_radial_rigidity"
+        "nonlinear_chart_radial_rigidity",
+        "eq_or_conj_of_relativeCloudObservation",
+        "connected_basis_of_relativeCloudObservation"
       ]
     },
     "obligations": [

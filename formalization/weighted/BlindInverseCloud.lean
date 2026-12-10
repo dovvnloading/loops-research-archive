@@ -1314,5 +1314,91 @@ theorem nonlinear_chart_radial_rigidity
       hmax hb hcc hd h₂ h₄
     exact (mul_le_mul_of_nonneg_left (min_le_right _ _) (by positivity)).trans hparam
 
+
+/-! ## Relative-contrast fiber collapse: the precise remaining H4 interface -/
+
+/-- No uniform lower bound on radial contrast is demanded. The contrast may
+decay if the effective fitting error e+2BR e/(s Δ) tends to zero. The source
+clouds, depths, observation map and chart coefficients may change at every
+tolerance. The four scale/support constants are fixed for the parameter pair. -/
+def RelativeCloudObservation (c d : ℂ) (s A R B : ℝ) : Prop :=
+  ∀ τ : ℝ, 0 < τ →
+    ∃ (a b w v : ℂ) (h : ℂ → ℂ) (n m : ℕ) (Δ e : ℝ),
+      0 < Δ ∧ 0 ≤ e ∧ ‖a‖ ≤ A ∧ ‖b‖ ≤ A ∧ s ≤ max ‖a‖ ‖b‖ ∧
+      (‖a‖+‖b‖)*R ≤ B ∧
+      Δ ≤ ‖radialEnergy c (n+3) w-radialEnergy c (m+3) v‖ ∧
+      leafwise c (fun z => ‖z‖ ≤ R ∧ ‖h z‖ ≤ B) (n+3) w ∧
+      leafwise c (fun z => ‖z‖ ≤ R ∧ ‖h z‖ ≤ B) (m+3) v ∧
+      realAverage c (fun z => ‖a*z+b*(starRingEnd ℂ) z-h z‖) (n+3) w ≤ e ∧
+      realAverage c (fun z => ‖a*z+b*(starRingEnd ℂ) z-h z‖) (m+3) v ≤ e ∧
+      average c (fun z => (h z)^2) (n+3) w = -d ∧
+      average c (fun z => (h z)^2) (m+3) v = -d ∧
+      average c (fun z => (h z)^4) (n+3) w = d^2-d ∧
+      e+R*(2*B*e/(s*Δ)) ≤ τ
+
+theorem eq_or_conj_of_relativeCloudObservation
+    (c d : ℂ) (s A C R B : ℝ)
+    (hs : 0 < s) (hs₁ : s ≤ 1) (hA : 1 ≤ A) (hC : 0 ≤ C)
+    (hR : 0 ≤ R) (hB : 0 ≤ B) (hc : ‖c‖ ≤ C) (hd : ‖d‖ ≤ C)
+    (hobs : RelativeCloudObservation c d s A R B) :
+    d = c ∨ d = (starRingEnd ℂ) c := by
+  by_contra! hne
+  have hpos₁ : 0 < ‖c-d‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne.1.symm)
+  have hpos₂ : 0 < ‖(starRingEnd ℂ) c-d‖ :=
+    norm_pos_iff.mpr (sub_ne_zero.mpr hne.2.symm)
+  let D := s^4*min ‖c-d‖ ‖(starRingEnd ℂ) c-d‖
+  have hD : 0 < D := by
+    dsimp only [D]
+    exact mul_pos (pow_pos hs _) (lt_min hpos₁ hpos₂)
+  let K := (2*B+2*B*(A^2+1)*C+4*B^3)*(2*A^2+1)
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  let τ := D/(2*(K+1))
+  have hτ : 0 < τ := by
+    dsimp only [τ]
+    exact div_pos hD (by linarith)
+  obtain ⟨a,b,w,v,h,n,m,Δ,e,hΔ,he,ha,hb,hmax,hBR,hgap,hw,hv,hwfit,hvfit,hw₂,hv₂,hw₄,hfit⟩ :=
+    hobs τ hτ
+  have hbound := nonlinear_chart_radial_rigidity c d a b w v h n m s A C R B Δ e
+    hs hs₁ hA hC hR hB hΔ he ha hb hmax hc hd hBR hgap hw hv hwfit hvfit hw₂ hv₂ hw₄
+  have hle : D ≤ K*τ := by
+    calc
+      _ ≤ (2*B+2*B*(A^2+1)*C+4*B^3)*(e+R*(2*B*e/(s*Δ)))*(2*A^2+1) := hbound
+      _ ≤ (2*B+2*B*(A^2+1)*C+4*B^3)*τ*(2*A^2+1) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hfit (by positivity)) (by positivity)
+      _ = _ := by dsimp only [K]; ring
+  have hle' : D ≤ (K+1)*τ :=
+    hle.trans (mul_le_mul_of_nonneg_right (by linarith) hτ.le)
+  have hid : (K+1)*τ = D/2 := by
+    dsimp only [τ]
+    have hk : K+1 ≠ 0 := by linarith
+    field_simp [hk] <;> ring
+  rw [hid] at hle'
+  linarith only [hD,hle']
+
+/-- Actual Mandelbrot local-connectivity endpoint, conditional on the
+relative-contrast observation interface on the chosen monotone fiber.
+No canonical quotient or physical realization of the interface is supplied.
+The four constants can depend on each parameter pair, not on tolerance. -/
+theorem connected_basis_of_relativeCloudObservation
+    {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyConnectedSpace Y]
+    (q : QuadraticMixedSusceptibility.mandelbrot → Y) (hq : Continuous q)
+    (hsurj : Function.Surjective q) (hf : ∀ y, IsPreconnected (q ⁻¹' {y}))
+    (c : QuadraticMixedSusceptibility.mandelbrot)
+    (hobs : ∀ d : QuadraticMixedSusceptibility.mandelbrot, q d = q c →
+      ∃ s A R B : ℝ, 0 < s ∧ s ≤ 1 ∧ 1 ≤ A ∧ 0 ≤ R ∧ 0 ≤ B ∧
+        RelativeCloudObservation (c : ℂ) (d : ℂ) s A R B) :
+    ∀ U ∈ 𝓝 c, ∃ V : Set QuadraticMixedSusceptibility.mandelbrot,
+      V ⊆ U ∧ IsOpen V ∧ c ∈ V ∧ IsConnected V := by
+  apply connected_basis_of_intensity q hq hsurj hf c
+  intro d hd
+  obtain ⟨s,A,R,B,hs,hs₁,hA,hR,hB,hpair⟩ := hobs d hd
+  have hc₃ := QuadraticMixedSusceptibility.mandelbrot_norm_le_three c.property
+  have hd₃ := QuadraticMixedSusceptibility.mandelbrot_norm_le_three d.property
+  rcases eq_or_conj_of_relativeCloudObservation (c : ℂ) (d : ℂ) s A 3 R B
+      hs hs₁ hA (by norm_num) hR hB hc₃ hd₃ hpair with heq|heq
+  · rw [heq]
+  · rw [heq,parameterIntensity_conj]
+
 end
 end BlindInverseCloud
