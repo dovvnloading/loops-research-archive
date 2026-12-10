@@ -95,3 +95,32 @@ The Lean source also explicitly encodes the ghost exhaustion's interior padding 
 ## Follow-up: finite disk graphs
 
 `formalization/weighted/PersistentDiskGraph.lean` gives a generic finite overlap-graph reduction. It proves that a connected subset of a finite compact cover cannot cross a separation of its overlap graph; conversely, overlapping connected cells realize actual continuum connections. Given finite disk unions P_n satisfying M ⊆ int P_n ⊆ P_n ⊆ A_n, with mesh tending to zero, the new GridPersistent predicate is equivalent to local connectivity of M. Its cofinal carrier clock and independent endpoint clock retain the quantifier order. Every pair of sufficiently close fine centers must have all touching carrier disks connected in a graph restricted by the distance from the first fine center. In the forward direction choose actual endpoint-containing disks and pass to the compact component limit with radius slack. In the reverse direction first find an entire padded A_l inside P_n, choose a deeper A_s using the two-clock criterion, and use the actual connector and its two endpoint disks to force a local finite graph chain. The disk-union hypotheses must be established for the particular grid; the generic theorem alone does not supply an all-scale certificate.
+
+
+## Follow-up II: an explicit rational lattice, and a universal false-positive trap
+
+Set L_n = 16^(n+1) and h_n = 2/L_n. Enumerate integer pairs (i,j) in [-5L_n,5L_n]^2, with complex center q=(i+j sqrt(-1))/L_n. Accept q exactly when |q| <= 7/2 and |p_k(q)| <= 9/2 for every k <= n. Let P_n be the union of the closed radius-h_n disks about accepted centers.
+
+**Geometric proof of the sandwich.** If the reference orbit is bounded by 5 through n and |d-c| <= 2h_n, the difference at step k <= n is bounded by E_k=16^k(2h_n) <= 1/4. Indeed E_0 bounds the zero initial difference, and the perturbed orbit is then bounded by 6. Factoring the difference of squares gives the recurrence bound 11E_k+2h_n <= 16E_k. The accepted-center margins imply P_n subset A_n. Conversely every parameter in M has norm at most 3 and its critical orbit has norm at most 4. Every point z at distance less than h_n from such a parameter has norm less than 4 and a lattice center q at distance at most h_n: floor both coordinates after scaling by L_n, use coordinate error <=1/L_n and the complex norm bound by the sum of coordinate absolute values. The center q is within 2h_n of the parameter; the perturbation estimate puts q inside the acceptance thresholds. Thus B(c,h_n) subset P_n, proving M subset int P_n. The mesh tends to zero. These are the hypotheses of the generic graph equivalence, discharged in the new module RationalParameterGrid.
+
+Two closed disks with centers a,b and nonnegative radii r,s overlap iff |a-b| <= r+s. The reverse follows by the point a + (r/(r+s))(b-a) when r+s>0; coincident zero-radius disks are handled separately. Squaring the Euclidean inequality gives an exact rational test, including tangencies.
+
+**Arithmetic recurrence.** For q=(i+j sqrt(-1))/L, write p_1(q)=(u+v sqrt(-1))/D with u=i,v=j,D=L. If p_k has this representation, update simultaneously to
+    D' = D^2,
+    u' = u^2-v^2+i(D'/L),
+    v' = 2uv+j(D'/L).
+The denominator D' is divisible by L at every step. The acceptance tests are 4(i^2+j^2)<=49L^2 and 4(u^2+v^2)<=81D^2. At equal carrier scale graph edges are integer offsets (dx,dy) with dx^2+dy^2<=16. For an endpoint index (i,j) at scale M and a carrier index (u,v) at scale L, overlap is exactly
+    (uM-iL)^2+(vM-jL)^2 <= 4(M+L)^2.
+All window and proximity tests likewise use squared rational distances. Rational radii and thresholds suffice in the all-scale condition by monotonicity and cofinality of dyadic numbers. The finite tests have a terminating, elementary integer implementation, without a CAD or ray-landing oracle. Runtime grows very quickly; no practical all-scale solver is claimed. The Python is independent executable regression evidence, not formally verified executable extraction from Lean.
+
+**Universal false-positive theorem.** For any finite equal-radius disk family with radius h, the diagonal graph test with carrier and endpoint families equal automatically passes whenever 0<delta<=2h and r>=2h+delta. For close endpoint centers a,b and touching carrier centers u,v, all four centers are inside the selected window; the three-edge path u--a--b--v is guaranteed by disk overlap. Consequently every shrinking mesh family passes at a shrinking tolerance delta_n=h_n for any fixed positive window radius once the mesh is small enough. The result makes no assumption about the topology of its limit. An experiment that lets proximity shrink with resolution can therefore certify essentially nothing about MLC, even if all its graph tests pass. This does not rule out a uniform positive threshold at each requested macroscopic radius.
+
+Run the independent exact regression and optional full finite test:
+    python contributions/persistent_parameter_joins_20261210/check_rational_disk_graph.py
+    python contributions/persistent_parameter_joins_20261210/check_rational_disk_graph.py --test 0 0 7 1/2
+
+Build the new modules:
+    cd formalization/weighted
+    lake build PersistentParameterJoins PersistentDiskGraph RationalParameterGrid
+
+The first module's corrected weighted compilation passed; the new modules are submitted proof source pending the pinned compiler and trust audit. MLC and the uniform all-scale graph condition remain open. No ledger promotion or claim that these classical ingredients are globally new is requested.

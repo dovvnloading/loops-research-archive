@@ -6416,6 +6416,26 @@
         "uniformJoin_of_grid",
         "grid_of_persistent",
         "grid_iff_locallyConnected"
+      ],
+      "formalization/weighted/RationalParameterGrid.lean": [
+        "scale_cast",
+        "scale_pos",
+        "mesh_pos",
+        "mesh_error",
+        "mesh_le",
+        "mesh_as_power",
+        "mesh_cofinal",
+        "orbit_perturbation",
+        "floor_in_grid",
+        "lattice_net",
+        "stage_iff",
+        "rationalGrid_upper",
+        "rationalGrid_padding",
+        "actual_mlc_iff_rational_grid",
+        "disks_overlap_iff",
+        "disks_squared_test",
+        "diagonal_grid_test",
+        "shrinking_tolerance_always_passes"
       ]
     },
     "obligations": [
