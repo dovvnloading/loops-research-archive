@@ -162,6 +162,32 @@ A candidate physical replacement for H4 now involves (i) two genuinely balanced 
 
 The new 24 declarations in the first affine extension reached CI with two elaboration failures (conjugation of the numeral 2, coercion in the circle inverse calculation); this revision repairs those. The new extension is pending kernel verification. The independent exact checker `check_joukowski_affine.py` passed locally: 48 all-depth Laurent aliases, 108 harmonic moment cases and 180 radial-contrast bounds (336 additional finite regressions). No global gate is promoted.
 
+### 10. Uniform reference pair and statistical nonlinearity estimate
+
+The radial gap need not be assumed to exist for arbitrary global quadratic inverse populations. For every parameter with \(|c|\le3\), the two fixed seeds \(0\) and \(200000\), both at depth exactly three, give leaf radii respectively at most 3 and between 4 and 6. Indeed, any child \(z\) of \(w\) satisfies \(|z|^2=|w-c|\). The upper-bound chains are \(3\to3\to3\to3\) and \(200000\to500\to23\to6\); the lower-bound chain for the latter is \(200000\to400\to19\to4\). Each arrow follows from \(|w|-3\le |z|^2\le |w|+3\). Thus both populations lie in the disk of radius 6, and their mean-square radii differ by at least \(16-9=7\). This applies to the entire Mandelbrot locus using the archive's radius-three bound. The second seed is external, not part of a guaranteed physical carrier.
+
+For general source populations at depths at least three, let \(h\) be an arbitrary common observation map (with centered target readings) and \(L(z)=az+b\bar z\) a common real-linear fit. Let the source leaf radii be bounded by \(R\), the output norms \(|h(z)|\le B\), and \((|a|+|b|)R\le B\). Suppose each population has mean fit error \(\mathbb E|h-L|\le e\), not a maximum error. Assume the first and second \(h\)-populations have second harmonic moment \(-d\), and the first has fourth harmonic moment \(d^2-d\); these follow from exact transport of empirical measures to complete actual depth-three-or-deeper \(d\)-clouds, but require only three low-order observations. Assume \(0<s\le1\), \(1\le A\), \(\max(|a|,|b|)\ge s\), \(|a|,|b|\le A\), \(|c|,|d|\le C\), and radial contrast at least \(\Delta>0\).
+
+The elementary factorization bounds on a disk of radius \(B\) are
+\[
+|x^2-y^2|\le2B|x-y|,\qquad |x^4-y^4|\le4B^3|x-y|.
+\]
+The balanced averages preserve order and satisfy the triangle inequality. Therefore the two second-moment residuals of \(L\) are bounded by \(2Be\). The radial contrast theorem gives \(\min(|a|,|b|)\le2Be/(s\Delta)\). Discard the minor coefficient to obtain a pure similarity or antisimi­larity with mean error at most
+\[
+\eta=e+R\,\frac{2Be}{s\Delta}.
+\]
+Its second and fourth moments differ from the target by at most \(2B\eta\) and \(4B^3\eta\), respectively. Writing \(P\) for its second moment and \(Q=-d\), \(|P+Q|\le(A^2+1)C\). The defect difference therefore is bounded by \(2B\eta(A^2+1)C+4B^3\eta\), since the difference of the squares of the second moments factors. Apply the division-free Lipschitz decoder (§4) with \(\kappa=s^4\), \(L=A^2\), and common error upper bound \([2B+2B(A^2+1)C+4B^3]\eta\). This proves the explicit nonlinearity/parameter inequality
+\[
+\boxed{
+s^4\min(|c-d|,|\bar c-d|)
+\le [2B+2B(A^2+1)C+4B^3]
+(1+2BR/(s\Delta))e(2A^2+1).
+}
+\]
+No vanishing moment is divided by. If the physical comparison supplies such fits with fixed positive \(s,\Delta\), bounded \(A,B,C,R\), and errors tending to zero, equality up to reflection follows. This is a conditional estimate, not a proof that the archive's renormalization carriers produce these fits. It also quantifies a lower bound on the mean non-affinity needed by a common map that disguises two distinct parameters.
+
+Lean: leafwise_imp, realAverage_mono, realAverage_add, realAverage_scale, realAverage_const, realAverage_cast, average_sub, average_norm_le_realAverage, radialEnergy_real, square_error, fourth_error, averaged_difference_bound, mean_error_moments, mean_error_triangle, root_upper_bound, root_lower_bound, leafwise_three_steps, reference_cloud_radial_contrast, oriented_moment_error, nonlinear_chart_radial_rigidity. The extension is submitted for Lean kernel and transitive-axiom verification; no verification success for this extension is claimed until CI confirms it.
+
 ## Dependencies
 
 H4_RIGIDITY is the target, not an assumption used to prove the algebra. No ledger closure requested. The actual Mandelbrot-locus compactness instance is imported from `QuadraticMixedSusceptibilityMLC.lean` solely for the final topology. The singleton-fiber-to-neighborhood-basis implication is imported from `QuadraticMonotoneFiberTopology.lean`. No external complex-dynamical result, rigidity theorem, landing theorem, equilibrium-measure convergence or canonical model theorem is needed for the finite algebra.

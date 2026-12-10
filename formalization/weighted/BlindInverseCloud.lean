@@ -900,5 +900,417 @@ theorem radial_contrast_minor_coefficient (a b : ℂ) (Δ s e : ℝ)
     _ = ‖a‖*‖b‖*Δ := by rw [hm]
     _ ≤ e := hprod
 
+
+/-! ## Mean-error transport and uniform reference populations -/
+
+/-- A predicate holds at every actual leaf, including repeated leaves. -/
+def leafwise (c : ℂ) (p : ℂ → Prop) : ℕ → ℂ → Prop
+  | 0, w => p w
+  | n+1, w => leafwise c p n (root c w) ∧ leafwise c p n (-root c w)
+
+/-- Real averages use exactly the same balanced inverse multiplicities. -/
+def realAverage (c : ℂ) (g : ℂ → ℝ) : ℕ → ℂ → ℝ
+  | 0, w => g w
+  | n+1, w => (realAverage c g n (root c w)+realAverage c g n (-root c w))/2
+
+theorem leafwise_imp (c : ℂ) (p q : ℂ → Prop) (h : ∀ z, p z → q z)
+    (n : ℕ) (w : ℂ) (hp : leafwise c p n w) : leafwise c q n w := by
+  induction n generalizing w with
+  | zero => exact h w hp
+  | succ n ih => exact ⟨ih _ hp.1,ih _ hp.2⟩
+
+theorem realAverage_mono (c : ℂ) (g h : ℂ → ℝ) (n : ℕ) (w : ℂ)
+    (hp : leafwise c (fun z => g z ≤ h z) n w) :
+    realAverage c g n w ≤ realAverage c h n w := by
+  induction n generalizing w with
+  | zero => exact hp
+  | succ n ih =>
+    change (realAverage c g n (root c w)+realAverage c g n (-root c w))/2 ≤
+      (realAverage c h n (root c w)+realAverage c h n (-root c w))/2
+    exact div_le_div_of_nonneg_right (add_le_add (ih _ hp.1) (ih _ hp.2)) (by norm_num)
+
+theorem realAverage_add (c : ℂ) (g h : ℂ → ℝ) (n : ℕ) (w : ℂ) :
+    realAverage c (fun z => g z+h z) n w =
+      realAverage c g n w+realAverage c h n w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih => simp only [realAverage,ih]; ring
+
+theorem realAverage_scale (c : ℂ) (a : ℝ) (g : ℂ → ℝ) (n : ℕ) (w : ℂ) :
+    realAverage c (fun z => a*g z) n w = a*realAverage c g n w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih => simp only [realAverage,ih]; ring
+
+theorem realAverage_const (c : ℂ) (v : ℝ) (n : ℕ) (w : ℂ) :
+    realAverage c (fun _ => v) n w = v := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih => simp only [realAverage,ih]; ring
+
+theorem realAverage_cast (c : ℂ) (g : ℂ → ℝ) (n : ℕ) (w : ℂ) :
+    average c (fun z => (g z : ℂ)) n w = (realAverage c g n w : ℂ) := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    simp only [average,realAverage,ih]
+    push_cast <;> ring
+
+theorem average_sub (c : ℂ) (g h : ℂ → ℂ) (n : ℕ) (w : ℂ) :
+    average c (fun z => g z-h z) n w = average c g n w-average c h n w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih => simp only [average,ih]; ring
+
+theorem average_norm_le_realAverage (c : ℂ) (g : ℂ → ℂ) (n : ℕ) (w : ℂ) :
+    ‖average c g n w‖ ≤ realAverage c (fun z => ‖g z‖) n w := by
+  induction n generalizing w with
+  | zero => exact le_rfl
+  | succ n ih =>
+    let A := average c g n (root c w)
+    let B := average c g n (-root c w)
+    change ‖(A+B)/2‖ ≤ _
+    calc
+      _ = ‖A+B‖/2 := by rw [norm_div]; norm_num
+      _ ≤ (‖A‖+‖B‖)/2 :=
+        div_le_div_of_nonneg_right (norm_add_le _ _) (by norm_num)
+      _ ≤ _ := by
+        change (‖A‖+‖B‖)/2 ≤
+          (realAverage c (fun z => ‖g z‖) n (root c w)+
+           realAverage c (fun z => ‖g z‖) n (-root c w))/2
+        exact div_le_div_of_nonneg_right (add_le_add (ih _) (ih _)) (by norm_num)
+
+theorem radialEnergy_real (c : ℂ) (n : ℕ) (w : ℂ) :
+    radialEnergy c n w = (realAverage c (fun z => ‖z‖^2) n w : ℂ) := by
+  unfold radialEnergy
+  have hf : (fun z : ℂ => z*(starRingEnd ℂ) z) =
+      (fun z => ((‖z‖^2 : ℝ) : ℂ)) := by
+    funext z
+    rw [Complex.mul_conj,Complex.normSq_eq_norm_sq]
+  rw [hf,realAverage_cast]
+
+theorem square_error (x y : ℂ) (B : ℝ) (hx : ‖x‖ ≤ B) (hy : ‖y‖ ≤ B) :
+    ‖x^2-y^2‖ ≤ 2*B*‖x-y‖ := by
+  rw [show x^2-y^2 = (x-y)*(x+y) by ring,norm_mul]
+  calc
+    _ ≤ ‖x-y‖*(B+B) :=
+      mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add hx hy)) (norm_nonneg _)
+    _ = _ := by ring
+
+theorem fourth_error (x y : ℂ) (B : ℝ) (hx : ‖x‖ ≤ B) (hy : ‖y‖ ≤ B) :
+    ‖x^4-y^4‖ ≤ 4*B^3*‖x-y‖ := by
+  have hx2 : ‖x^2‖ ≤ B^2 := by
+    rw [norm_pow]
+    exact pow_le_pow_left₀ (norm_nonneg _) hx 2
+  have hy2 : ‖y^2‖ ≤ B^2 := by
+    rw [norm_pow]
+    exact pow_le_pow_left₀ (norm_nonneg _) hy 2
+  calc
+    _ = ‖(x^2)^2-(y^2)^2‖ := by congr 1 <;> ring
+    _ ≤ 2*B^2*‖x^2-y^2‖ := square_error _ _ _ hx2 hy2
+    _ ≤ 2*B^2*(2*B*‖x-y‖) :=
+      mul_le_mul_of_nonneg_left (square_error x y B hx hy) (by positivity)
+    _ = _ := by ring
+
+theorem averaged_difference_bound (c : ℂ) (g h : ℂ → ℂ) (r : ℂ → ℝ)
+    (K e : ℝ) (n : ℕ) (w : ℂ) (hK : 0 ≤ K)
+    (hp : leafwise c (fun z => ‖g z-h z‖ ≤ K*r z) n w)
+    (hr : realAverage c r n w ≤ e) :
+    ‖average c g n w-average c h n w‖ ≤ K*e := by
+  rw [← average_sub]
+  calc
+    _ ≤ realAverage c (fun z => ‖g z-h z‖) n w :=
+      average_norm_le_realAverage c _ n w
+    _ ≤ realAverage c (fun z => K*r z) n w := realAverage_mono c _ _ n w hp
+    _ = K*realAverage c r n w := realAverage_scale c K r n w
+    _ ≤ _ := mul_le_mul_of_nonneg_left hr hK
+
+/-- Mean chart error, not maximum error, controls the low-order observables.
+The functions need not be linear, injective, continuous or branch-preserving. -/
+theorem mean_error_moments (c : ℂ) (g h : ℂ → ℂ) (B e : ℝ)
+    (n : ℕ) (w : ℂ) (hB : 0 ≤ B)
+    (hb : leafwise c (fun z => ‖g z‖ ≤ B ∧ ‖h z‖ ≤ B) n w)
+    (he : realAverage c (fun z => ‖g z-h z‖) n w ≤ e) :
+    ‖average c (fun z => (g z)^2) n w-average c (fun z => (h z)^2) n w‖ ≤ 2*B*e ∧
+    ‖average c (fun z => (g z)^4) n w-average c (fun z => (h z)^4) n w‖ ≤ 4*B^3*e := by
+  constructor
+  · exact averaged_difference_bound c _ _ (fun z => ‖g z-h z‖) (2*B) e n w
+      (by positivity)
+      (leafwise_imp c _ _ (fun z hz => square_error _ _ B hz.1 hz.2) n w hb) he
+  · exact averaged_difference_bound c _ _ (fun z => ‖g z-h z‖) (4*B^3) e n w
+      (by positivity)
+      (leafwise_imp c _ _ (fun z hz => fourth_error _ _ B hz.1 hz.2) n w hb) he
+
+theorem mean_error_triangle (c : ℂ) (f g h : ℂ → ℂ) (δ e : ℝ)
+    (n : ℕ) (w : ℂ)
+    (hfg : leafwise c (fun z => ‖f z-g z‖ ≤ δ) n w)
+    (hgh : realAverage c (fun z => ‖g z-h z‖) n w ≤ e) :
+    realAverage c (fun z => ‖f z-h z‖) n w ≤ δ+e := by
+  have hp : leafwise c (fun z => ‖f z-h z‖ ≤ δ+‖g z-h z‖) n w := by
+    apply leafwise_imp c _ _ _ n w hfg
+    intro z hz
+    have hid : f z-h z = (f z-g z)+(g z-h z) := by ring
+    rw [hid]
+    exact (norm_add_le _ _).trans (add_le_add_right hz _)
+  have hle := realAverage_mono c _ _ n w hp
+  rw [realAverage_add,realAverage_const] at hle
+  exact hle.trans (add_le_add_left hgh δ)
+
+theorem root_upper_bound (c w : ℂ) (C U V : ℝ)
+    (hc : ‖c‖ ≤ C) (hw : ‖w‖ ≤ U) (hV : 0 ≤ V) (hUV : U+C ≤ V^2) :
+    ‖root c w‖ ≤ V := by
+  have h := norm_sub_le w c
+  rw [← root_sq c w,norm_pow] at h
+  have hs : ‖root c w‖^2 ≤ V^2 := h.trans ((add_le_add hw hc).trans hUV)
+  by_contra! hn
+  have hpos := mul_pos (sub_pos.mpr hn)
+    (by linarith : 0 < ‖root c w‖+V)
+  nlinarith only [hs,hpos]
+
+theorem root_lower_bound (c w : ℂ) (C U V : ℝ)
+    (hc : ‖c‖ ≤ C) (hw : U ≤ ‖w‖) (hUV : V^2+C ≤ U) :
+    V ≤ ‖root c w‖ := by
+  have h := norm_add_le ((root c w)^2) c
+  have hr : (root c w)^2+c = w := by rw [root_sq,sub_add_cancel]
+  rw [hr,norm_pow] at h
+  have hs : V^2 ≤ ‖root c w‖^2 := by linarith only [h,hw,hc,hUV]
+  by_contra! hn
+  have hpos := mul_pos (sub_pos.mpr hn)
+    (by linarith [norm_nonneg (root c w)] : 0 < V+‖root c w‖)
+  nlinarith only [hs,hpos]
+
+theorem leafwise_three_steps (c w : ℂ) (P Q S T : ℂ → Prop)
+    (hw : P w)
+    (h₁ : ∀ z, P z → Q (root c z) ∧ Q (-root c z))
+    (h₂ : ∀ z, Q z → S (root c z) ∧ S (-root c z))
+    (h₃ : ∀ z, S z → T (root c z) ∧ T (-root c z)) :
+    leafwise c T 3 w := by
+  have htwo (z : ℂ) (hz : Q z) : leafwise c T 2 z :=
+    ⟨h₃ _ (h₂ z hz).1,h₃ _ (h₂ z hz).2⟩
+  exact ⟨htwo _ (h₁ w hw).1,htwo _ (h₁ w hw).2⟩
+
+/-- Uniform finite reference contrast for every parameter in the radius-three
+disk, in particular the actual Mandelbrot set. These reference seeds are
+not asserted to lie in a protected renormalization carrier. -/
+theorem reference_cloud_radial_contrast (c : ℂ) (hc : ‖c‖ ≤ 3) :
+    leafwise c (fun z => ‖z‖ ≤ 6) 3 0 ∧
+    leafwise c (fun z => ‖z‖ ≤ 6) 3 200000 ∧
+    7 ≤ ‖radialEnergy c 3 0-radialEnergy c 3 200000‖ := by
+  have up (U V : ℝ) (hV : 0 ≤ V) (hUV : U+3 ≤ V^2)
+      (z : ℂ) (hz : ‖z‖ ≤ U) : ‖root c z‖ ≤ V ∧ ‖-root c z‖ ≤ V := by
+    have h := root_upper_bound c z 3 U V hc hz hV hUV
+    exact ⟨h,by simpa only [norm_neg] using h⟩
+  have down (U V : ℝ) (hUV : V^2+3 ≤ U)
+      (z : ℂ) (hz : U ≤ ‖z‖) : V ≤ ‖root c z‖ ∧ V ≤ ‖-root c z‖ := by
+    have h := root_lower_bound c z 3 U V hc hz hUV
+    exact ⟨h,by simpa only [norm_neg] using h⟩
+  have hs : leafwise c (fun z => ‖z‖ ≤ 3) 3 0 :=
+    leafwise_three_steps c 0 _ _ _ _ (by norm_num : ‖(0 : ℂ)‖ ≤ 3)
+      (up 3 3 (by norm_num) (by norm_num))
+      (up 3 3 (by norm_num) (by norm_num))
+      (up 3 3 (by norm_num) (by norm_num))
+  have hfu : leafwise c (fun z => ‖z‖ ≤ 6) 3 200000 :=
+    leafwise_three_steps c 200000 _ _ _ _ (by norm_num : ‖(200000 : ℂ)‖ ≤ 200000)
+      (up 200000 500 (by norm_num) (by norm_num))
+      (up 500 23 (by norm_num) (by norm_num))
+      (up 23 6 (by norm_num) (by norm_num))
+  have hfl : leafwise c (fun z => 4 ≤ ‖z‖) 3 200000 :=
+    leafwise_three_steps c 200000 _ _ _ _ (by norm_num : 200000 ≤ ‖(200000 : ℂ)‖)
+      (down 200000 400 (by norm_num))
+      (down 400 19 (by norm_num))
+      (down 19 4 (by norm_num))
+  have he₁ := realAverage_mono c (fun z => ‖z‖^2) (fun _ => 9) 3 0
+    (leafwise_imp c _ _ (fun z hz => by
+      have h := pow_le_pow_left₀ (norm_nonneg z) hz 2
+      norm_num at h
+      exact h) 3 0 hs)
+  have he₂ := realAverage_mono c (fun _ => 16) (fun z => ‖z‖^2) 3 200000
+    (leafwise_imp c _ _ (fun z hz => by
+      have h := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 4) hz 2
+      norm_num at h
+      exact h) 3 200000 hfl)
+  rw [realAverage_const] at he₁ he₂
+  refine ⟨leafwise_imp c _ _ (fun z hz => hz.trans (by norm_num)) 3 0 hs,hfu,?_⟩
+  rw [radialEnergy_real,radialEnergy_real,← Complex.ofReal_sub,Complex.norm_real,
+    Real.norm_eq_abs,abs_of_nonpos (by linarith only [he₁,he₂])]
+  linarith only [he₁,he₂]
+
+/-- Robust oriented decoder from actual second/fourth harmonic readings.
+No division by a possibly vanishing parameter is used. -/
+theorem oriented_moment_error
+    (c d a : ℂ) (s A C B η : ℝ)
+    (hs : 0 < s) (hs₁ : s ≤ 1) (hA : 1 ≤ A) (hC : 0 ≤ C)
+    (hB : 0 ≤ B) (hη : 0 ≤ η)
+    (has : s ≤ ‖a‖) (haA : ‖a‖ ≤ A) (hc : ‖c‖ ≤ C) (hd : ‖d‖ ≤ C)
+    (h₂ : ‖a^2*(-c)-(-d)‖ ≤ 2*B*η)
+    (h₄ : ‖a^4*(c^2-c)-(d^2-d)‖ ≤ 4*B^3*η) :
+    s^4*‖c-d‖ ≤ (2*B+2*B*(A^2+1)*C+4*B^3)*η*(2*A^2+1) := by
+  let P := a^2*(-c)
+  let Q := -d
+  let e := (2*B+2*B*(A^2+1)*C+4*B^3)*η
+  have ha₂ : ‖a‖^2 ≤ A^2 := pow_le_pow_left₀ (norm_nonneg _) haA 2
+  have hp : ‖P‖ ≤ A^2*C := by
+    dsimp only [P]
+    rw [norm_mul,norm_pow,norm_neg]
+    exact mul_le_mul ha₂ hc (norm_nonneg _) (by positivity)
+  have hq : ‖Q‖ ≤ C := by simpa only [Q,norm_neg] using hd
+  have hpq : ‖P+Q‖ ≤ (A^2+1)*C := by
+    calc
+      _ ≤ ‖P‖+‖Q‖ := norm_add_le _ _
+      _ ≤ A^2*C+C := add_le_add hp hq
+      _ = _ := by ring
+  have hsq : ‖P^2-Q^2‖ ≤ 2*B*η*((A^2+1)*C) := by
+    rw [show P^2-Q^2 = (P-Q)*(P+Q) by ring,norm_mul]
+    exact mul_le_mul h₂ hpq (norm_nonneg _) (by positivity)
+  have hT : ‖a^4*c-d‖ ≤ 2*B*η*((A^2+1)*C)+4*B^3*η := by
+    have hid : a^4*c-d = (P^2-Q^2)-(a^4*(c^2-c)-(d^2-d)) := by
+      dsimp only [P,Q]
+      ring
+    rw [hid]
+    exact (norm_sub_le _ _).trans (add_le_add hsq h₄)
+  have he : 0 ≤ e := by dsimp [e]; positivity
+  have he₂ : ‖P-Q‖ ≤ e := h₂.trans (by
+    dsimp only [e]
+    nlinarith only [mul_nonneg (by positivity : 0 ≤ 2*B*(A^2+1)*C) hη,
+      mul_nonneg (by positivity : 0 ≤ 4*B^3) hη])
+  have heT : ‖a^4*c-d‖ ≤ e := hT.trans (by
+    dsimp only [e]
+    nlinarith only [mul_nonneg (by positivity : 0 ≤ 2*B) hη])
+  change s^4*‖c-d‖ ≤ e*(2*A^2+1)
+  apply cross_defect_lipschitz c d P Q (a^4*c) d (s^4) (A^2) e
+  · dsimp [P]; ring
+  · dsimp [Q]; ring
+  · positivity
+  · positivity
+  · exact he
+  · dsimp only [P]
+    rw [norm_mul,norm_pow,norm_neg]
+    exact mul_le_mul_of_nonneg_right ha₂ (norm_nonneg _)
+  · dsimp only [Q]
+    rw [norm_neg]
+    have hA₂ : 1 ≤ A^2 := by nlinarith [sq_nonneg (A-1)]
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hA₂ (norm_nonneg d)
+  · rw [norm_mul,norm_pow]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hs.le has 4) (norm_nonneg _)
+  · have hs₄ : s^4 ≤ 1 := by simpa using pow_le_pow_left₀ hs.le hs₁ 4
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hs₄ (norm_nonneg d)
+  · exact he₂
+  · exact heT
+
+/-- A common nonlinear observation map can disguise unequal parameters only
+by paying a mean error in its fit by one noncollapsing real-linear chart.
+The three h-moment hypotheses follow from equality of the two transported
+empirical measures with arbitrary complete depth-at-least-three d-clouds.
+No pointwise closeness or full inverse-tree matching is required. -/
+theorem nonlinear_chart_radial_rigidity
+    (c d a b w v : ℂ) (h : ℂ → ℂ) (n m : ℕ)
+    (s A C R B Δ e : ℝ)
+    (hs : 0 < s) (hs₁ : s ≤ 1) (hA : 1 ≤ A) (hC : 0 ≤ C)
+    (hR : 0 ≤ R) (hB : 0 ≤ B) (hΔ : 0 < Δ) (he : 0 ≤ e)
+    (ha : ‖a‖ ≤ A) (hb : ‖b‖ ≤ A) (hmax : s ≤ max ‖a‖ ‖b‖)
+    (hc : ‖c‖ ≤ C) (hd : ‖d‖ ≤ C)
+    (hBR : (‖a‖+‖b‖)*R ≤ B)
+    (hgap : Δ ≤ ‖radialEnergy c (n+3) w-radialEnergy c (m+3) v‖)
+    (hw : leafwise c (fun z => ‖z‖ ≤ R ∧ ‖h z‖ ≤ B) (n+3) w)
+    (hv : leafwise c (fun z => ‖z‖ ≤ R ∧ ‖h z‖ ≤ B) (m+3) v)
+    (hwfit : realAverage c (fun z => ‖a*z+b*(starRingEnd ℂ) z-h z‖) (n+3) w ≤ e)
+    (hvfit : realAverage c (fun z => ‖a*z+b*(starRingEnd ℂ) z-h z‖) (m+3) v ≤ e)
+    (hw₂ : average c (fun z => (h z)^2) (n+3) w = -d)
+    (hv₂ : average c (fun z => (h z)^2) (m+3) v = -d)
+    (hw₄ : average c (fun z => (h z)^4) (n+3) w = d^2-d) :
+    s^4*min ‖c-d‖ ‖(starRingEnd ℂ) c-d‖ ≤
+      (2*B+2*B*(A^2+1)*C+4*B^3)*(e+R*(2*B*e/(s*Δ)))*(2*A^2+1) := by
+  let L := fun z : ℂ => a*z+b*(starRingEnd ℂ) z
+  have bound (z : ℂ) (hz : ‖z‖ ≤ R) :
+      ‖L z‖ ≤ B ∧ ‖a*z‖ ≤ B ∧ ‖b*(starRingEnd ℂ) z‖ ≤ B := by
+    have hconj : ‖(starRingEnd ℂ) z‖ = ‖z‖ := by simp
+    have h₁ : ‖a*z‖ ≤ ‖a‖*R := by
+      rw [norm_mul]
+      exact mul_le_mul_of_nonneg_left hz (norm_nonneg _)
+    have h₂ : ‖b*(starRingEnd ℂ) z‖ ≤ ‖b‖*R := by
+      rw [norm_mul,hconj]
+      exact mul_le_mul_of_nonneg_left hz (norm_nonneg _)
+    have hsum : ‖a*z‖+‖b*(starRingEnd ℂ) z‖ ≤ B := by
+      calc
+        _ ≤ ‖a‖*R+‖b‖*R := add_le_add h₁ h₂
+        _ = (‖a‖+‖b‖)*R := by ring
+        _ ≤ B := hBR
+    exact ⟨(norm_add_le _ _).trans hsum,by linarith [norm_nonneg (b*(starRingEnd ℂ) z)],
+      by linarith [norm_nonneg (a*z)]⟩
+  have hwl : leafwise c (fun z => ‖L z‖ ≤ B ∧ ‖h z‖ ≤ B) (n+3) w :=
+    leafwise_imp c _ _ (fun z hz => ⟨(bound z hz.1).1,hz.2⟩) _ _ hw
+  have hvl : leafwise c (fun z => ‖L z‖ ≤ B ∧ ‖h z‖ ≤ B) (m+3) v :=
+    leafwise_imp c _ _ (fun z hz => ⟨(bound z hz.1).1,hz.2⟩) _ _ hv
+  have hp := (mean_error_moments c L h B e (n+3) w hB hwl hwfit).1
+  have hq := (mean_error_moments c L h B e (m+3) v hB hvl hvfit).1
+  rw [hw₂,sub_neg_eq_add] at hp
+  rw [hv₂,sub_neg_eq_add] at hq
+  have hprod := radial_contrast_anisotropy c d a b w v n m (2*B*e) hp hq
+  have hprod' : ‖a‖*‖b‖*Δ ≤ 2*B*e :=
+    (mul_le_mul_of_nonneg_left hgap (by positivity)).trans hprod
+  have hmin := radial_contrast_minor_coefficient a b Δ s (2*B*e) hΔ.le hmax hprod'
+  let δ := 2*B*e/(s*Δ)
+  let η := e+R*δ
+  have hδ : 0 ≤ δ := by dsimp [δ]; positivity
+  have hη : 0 ≤ η := by dsimp [η]; positivity
+  have hminor : min ‖a‖ ‖b‖ ≤ δ := by
+    dsimp only [δ]
+    apply (le_div_iff₀ (mul_pos hs hΔ)).mpr
+    calc
+      _ = s*Δ*min ‖a‖ ‖b‖ := by ring
+      _ ≤ _ := hmin
+  change s^4*min ‖c-d‖ ‖(starRingEnd ℂ) c-d‖ ≤
+    (2*B+2*B*(A^2+1)*C+4*B^3)*η*(2*A^2+1)
+  rcases le_total ‖b‖ ‖a‖ with hba|hab
+  · rw [max_eq_left hba] at hmax
+    rw [min_eq_right hba] at hminor
+    let f := fun z : ℂ => a*z
+    have hstep : leafwise c (fun z => ‖f z-L z‖ ≤ R*δ) (n+3) w := by
+      apply leafwise_imp c _ _ _ _ _ hw
+      intro z hz
+      have hconj : ‖(starRingEnd ℂ) z‖ = ‖z‖ := by simp
+      have hid : f z-L z = -(b*(starRingEnd ℂ) z) := by dsimp [f,L]; ring
+      rw [hid,norm_neg,norm_mul,hconj]
+      calc
+        _ ≤ δ*R := mul_le_mul hminor hz.1 (norm_nonneg _) hδ
+        _ = _ := by ring
+    have hfit := mean_error_triangle c f L h (R*δ) e (n+3) w hstep hwfit
+    have hfit' : realAverage c (fun z => ‖f z-h z‖) (n+3) w ≤ η := by
+      dsimp only [η]; linarith only [hfit]
+    have hfb : leafwise c (fun z => ‖f z‖ ≤ B ∧ ‖h z‖ ≤ B) (n+3) w :=
+      leafwise_imp c _ _ (fun z hz => ⟨(bound z hz.1).2.1,hz.2⟩) _ _ hw
+    obtain ⟨h₂,h₄⟩ := mean_error_moments c f h B η (n+3) w hB hfb hfit'
+    dsimp only [f] at h₂ h₄
+    rw [scaled_power_average,second_at_two c (n+1),hw₂] at h₂
+    rw [scaled_power_average,fourth_at_three,hw₄] at h₄
+    have hparam := oriented_moment_error c d a s A C B η hs hs₁ hA hC hB hη
+      hmax ha hc hd h₂ h₄
+    exact (mul_le_mul_of_nonneg_left (min_le_left _ _) (by positivity)).trans hparam
+  · rw [max_eq_right hab] at hmax
+    rw [min_eq_left hab] at hminor
+    let f := fun z : ℂ => b*(starRingEnd ℂ) z
+    have hstep : leafwise c (fun z => ‖f z-L z‖ ≤ R*δ) (n+3) w := by
+      apply leafwise_imp c _ _ _ _ _ hw
+      intro z hz
+      have hid : f z-L z = -(a*z) := by dsimp [f,L]; ring
+      rw [hid,norm_neg,norm_mul]
+      calc
+        _ ≤ δ*R := mul_le_mul hminor hz.1 (norm_nonneg _) hδ
+        _ = _ := by ring
+    have hfit := mean_error_triangle c f L h (R*δ) e (n+3) w hstep hwfit
+    have hfit' : realAverage c (fun z => ‖f z-h z‖) (n+3) w ≤ η := by
+      dsimp only [η]; linarith only [hfit]
+    have hfb : leafwise c (fun z => ‖f z‖ ≤ B ∧ ‖h z‖ ≤ B) (n+3) w :=
+      leafwise_imp c _ _ (fun z hz => ⟨(bound z hz.1).2.2,hz.2⟩) _ _ hw
+    obtain ⟨h₂,h₄⟩ := mean_error_moments c f h B η (n+3) w hB hfb hfit'
+    dsimp only [f] at h₂ h₄
+    rw [conj_scaled_power_average,second_at_two c (n+1),hw₂] at h₂
+    rw [conj_scaled_power_average,fourth_at_three,hw₄] at h₄
+    simp only [map_neg,map_pow,map_sub] at h₂ h₄
+    have hcc : ‖(starRingEnd ℂ) c‖ ≤ C := by simpa using hc
+    have hparam := oriented_moment_error ((starRingEnd ℂ) c) d b s A C B η hs hs₁ hA hC hB hη
+      hmax hb hcc hd h₂ h₄
+    exact (mul_le_mul_of_nonneg_left (min_le_right _ _) (by positivity)).trans hparam
+
 end
 end BlindInverseCloud

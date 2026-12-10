@@ -6430,7 +6430,27 @@
         "eq_of_scaled_second_fourth",
         "two_cloud_real_affine_rigidity",
         "radial_contrast_anisotropy",
-        "radial_contrast_minor_coefficient"
+        "radial_contrast_minor_coefficient",
+        "leafwise_imp",
+        "realAverage_mono",
+        "realAverage_add",
+        "realAverage_scale",
+        "realAverage_const",
+        "realAverage_cast",
+        "average_sub",
+        "average_norm_le_realAverage",
+        "radialEnergy_real",
+        "square_error",
+        "fourth_error",
+        "averaged_difference_bound",
+        "mean_error_moments",
+        "mean_error_triangle",
+        "root_upper_bound",
+        "root_lower_bound",
+        "leafwise_three_steps",
+        "reference_cloud_radial_contrast",
+        "oriented_moment_error",
+        "nonlinear_chart_radial_rigidity"
       ]
     },
     "obligations": [
