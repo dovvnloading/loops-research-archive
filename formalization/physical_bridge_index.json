@@ -6436,6 +6436,24 @@
         "disks_squared_test",
         "diagonal_grid_test",
         "shrinking_tolerance_always_passes"
+      ],
+      "formalization/weighted/PersistenceDefects.lean": [
+        "eventual_implies_cofinal",
+        "tailFailure_iff_not_cofinal",
+        "goodAt_of_cofinal_grid",
+        "physical_failure_forces_tail",
+        "eventual_grid_of_goodAt",
+        "actual_eventual_success",
+        "actual_tail_failure",
+        "mem_badSquared",
+        "gridTest_iff_bad_distance",
+        "gridTest_iff_squared_spectrum",
+        "gridTest_iff_min_defect",
+        "empty_spectrum_all_tolerances",
+        "min_defect_has_witness",
+        "not_reach_iff_cut",
+        "contacts_inside_window",
+        "bad_contact_cut"
       ]
     },
     "obligations": [

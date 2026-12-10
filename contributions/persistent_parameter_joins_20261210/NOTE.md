@@ -124,3 +124,19 @@ Build the new modules:
     lake build PersistentParameterJoins PersistentDiskGraph RationalParameterGrid
 
 The first module's corrected weighted compilation passed; the new modules are submitted proof source pending the pinned compiler and trust audit. MLC and the uniform all-scale graph condition remain open. No ledger promotion or claim that these classical ingredients are globally new is requested.
+
+
+## Follow-up III: the margin-stable persistence defect spectrum
+
+The repaired three-module reduction (commit d01795fff9997677caea28320c0681f95d279939) passed the weighted Lean kernel build and transitive axiom audit (run 48604829187), as well as the archive's model-to-geometry and research validation workflows. The following new module is submitted separately for compilation.
+
+At fixed n,m,r let B(n,m,r) be the finite set of squared distances |a-b|² over endpoint center pairs with at least one failed carrier contact demand. If B is empty, every tolerance passes. Otherwise let d²(n,m,r)=min B. Since proximity is strict, GridTest at nonnegative delta holds **iff delta² <= d²(n,m,r)**, including equality. A minimum is attained by an actual failed contact pair; this is an exact threshold, not a statistic. If delta+h_n+h_m<=r, both touching carrier centers lie inside the local window by the triangle inequality, so a failed demand admits a genuine finite graph cut certificate: one subset contains the source, omits the target and has no overlap edge to its complement. Without that slack a failed demand may be mere geometric clipping.
+
+Define GoodAt(K,R,D) to mean that all true pairs closer than D join inside the closed radius-R ball centered at the first point. Two sharpened clock statements hold for any finite disk system satisfying the earlier sandwich and shrinking mesh:
+
+* If GoodAt(K,R,D) and R<r, delta<D, then eventually in n, for each n all sufficiently deep m pass GridTest at (r,delta). Proof: choose a small tube about K inside P_n, then use compact exhaustion to bring every endpoint center into that tube. Attach its complete disk to a genuine small continuum in K using convex balls. The union has radius at most R+3t about the first endpoint center and every carrier disk meeting it has its center within R+3t+h_n. Choose t and the meshes inside the strict slack; the finite-cover cut lemma forces every contact pair into one component.
+* If GoodAt(K,R,D) fails, R>0, r<R, D<delta, then for **all sufficiently late n and every m>=n**, GridTest at (r,delta) fails. Otherwise cofinal pairs of clocks pass. Pick true endpoint-containing disks at each passing pair; the added distance and radius errors go to zero, and the compact component intersection identity forces actual joins at (R,D), a contradiction.
+
+Thus failure is not just a subsequence phenomenon and success can be made eventual in the survival clock. At any continuity radius of the monotone capped physical tolerance profile, these two margin inequalities squeeze the corresponding iterated lower and upper finite defect envelopes to the physical tolerance (with strict thresholds handled by approaching from either side). This last numerical-profile description is an interpretation of the proved predicate inequalities; no separate formalization of real limsup/liminf or convergence rate is asserted. The all-scale positivity of the physical tolerance remains precisely the unresolved question.
+
+Lean source: PersistenceDefects.lean; core declarations eventual_grid_of_goodAt, goodAt_of_cofinal_grid, physical_failure_forces_tail, actual_eventual_success, actual_tail_failure, gridTest_iff_min_defect, min_defect_has_witness and bad_contact_cut. No new ledger promotion.
