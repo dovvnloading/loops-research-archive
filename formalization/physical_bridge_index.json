@@ -6366,5 +6366,44 @@
     "obligations": [
       "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
     ]
+  },
+  "persistent-parameter-joins-20261210": {
+    "guide": "contributions/persistent_parameter_joins_20261210/NOTE.md#persistent-parameter-joins-20261210",
+    "theorems": {
+      "formalization/weighted/PersistentParameterJoins.lean": [
+        "works",
+        "limit_compact",
+        "stage_inside_open",
+        "clipped_component_limit",
+        "stageTest_mono",
+        "uniformJoin_of_persistent",
+        "locallyConnected_of_uniformJoin",
+        "uniformJoin_of_locallyConnected",
+        "persistent_of_uniformJoin",
+        "persistent_iff_locallyConnected",
+        "critical_continuous",
+        "parameter_bounds",
+        "stage_antitone",
+        "stage_compact",
+        "openStage_open",
+        "openStage_subset",
+        "parameter_in_openStage",
+        "stage_limit",
+        "stage_padding",
+        "actual_mlc_iff",
+        "dyadic_pos",
+        "dyadic_below",
+        "persistent_iff_dyadic",
+        "actual_mlc_iff_dyadic",
+        "ghost_disconnected",
+        "ghostStage_compact",
+        "ghostStage_antitone",
+        "ghostStage_limit",
+        "ghost_one_clock_fails"
+      ]
+    },
+    "obligations": [
+      "MLC"
+    ]
   }
 }

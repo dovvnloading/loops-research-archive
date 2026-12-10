@@ -1,0 +1,89 @@
+---
+ledger: MLC
+result: partial
+ai: OpenAI ChatGPT GPT-6.2
+human_review: none
+---
+
+<a id="persistent-parameter-joins-20261210"></a>
+
+# Two-clock persistent parameter joins: an exact finite-test reformulation of MLC
+
+Ledger statement: the Mandelbrot set is locally connected.
+
+## Claim
+
+For the actual bounded critical-orbit locus M of z ↦ z²+c, define p₀(c)=0, pₖ₊₁(c)=pₖ(c)²+c, and
+
+    Aₙ = { c : |c| ≤ 4, |pₖ(c)| ≤ 5 for every 1 ≤ k ≤ n }.
+
+For r,δ>0 and integers m≥n let J(r,δ;n,m) mean: for **every** x,y∈Aₘ with |x−y|<δ, y lies in the connected component of x in Aₙ∩closedDisk(x,r). Then
+
+    M is locally connected
+    iff ∀ k∈ℕ ∃ j∈ℕ ∀ n∈ℕ ∃ m≥n : J(2⁻ᵏ,2⁻ʲ;n,m).
+
+The finite-parameter tests are semialgebraic component problems. No assertion is made that the alternating infinite condition holds. Neither marked widths nor a canonical quotient nor any existing candidate gate is used as a premise.
+
+## Evidence
+
+### 1. Why the clocks are independent
+
+The carrier clock n fixes where a connection is permitted. The endpoint clock m determines which apparent points have survived. The endpoint threshold δ must be chosen once for the requested radius r, before n is known; m may then depend on n. Swapping these quantifiers is not licensed.
+
+For any nested compact exhaustion Aₙ with intersection K in a metric space, any closed F and x∈K∩F,
+
+    component(K∩F,x) = ⋂ₙ component(Aₙ∩F,x).
+
+Each component on the right is compact (closed in a compact subspace), preconnected, contains x, and the components are nested. Their intersection is preconnected by the archive's directed compact intersection theorem. It lies in K∩F, so maximality gives inclusion in the left side. The converse follows from monotonicity of components. This is a limit of full geometric components, not a limit of arbitrary chosen paths.
+
+If J holds in the displayed quantifier order, take x,y∈K within δ. They belong to Aₘ for every m. The component identity with F=closedDisk(x,r) implies that y is in the same component of K∩F as x. Thus for every r>0 there is one δ>0 such that each component of K∩closedDisk(x,r) containing x contains K∩openDisk(x,δ). Taking r smaller than a prescribed neighborhood radius gives a connected **relative neighborhood** basis. This proves local connectivity, including at non-path-connected candidate limits.
+
+### 2. The converse, and the interior cushion
+
+Let K be compact and locally connected. For any r>0 there is d>0 so that points a,b∈K within d lie in one connected subset of K∩closedDisk(a,r/2). Indeed cover K by connected relatively open subsets each contained in a ball of radius r/6 around its chosen center (or radius r/3 when proving the uniform join statement with radius r). A Lebesgue number of this cover supplies d.
+
+Suppose additionally K⊂int Aₙ for each n. Fix n. By compactness, some e>0 has its open e-neighborhood of K contained in int Aₙ. Also nested compact exhaustion implies that for every t>0, eventually Aₘ is inside the open t-neighborhood of K (otherwise a cluster point outside that neighborhood would belong to every Aₙ). Put δ=min(d/3,r/6) and t=min(e/2,d/6,r/12), and choose m≥n with Aₘ inside this t-neighborhood.
+
+For x,y∈Aₘ with |x−y|<δ, choose a,b∈K with |x−a|,|y−b|<t. Then |a−b|<2t+δ≤2d/3<d. The core component C in K∩closedDisk(a,r/2) joins a,b. The closed balls of radius t around a and b are contained in Aₙ, and contain x,y respectively. Their union with C is connected. Every point of this union is within r of x: the three bounds are 2t, r/2+t and 2t+δ. Hence J(r,δ;n,m). The endpoint scale δ does not depend on the carrier clock.
+
+The actual Aₙ are compact and nested. The elementary escape estimate already formalized in QuadraticEscape gives, for a bounded critical orbit, |pₖ(c)|≤1+|c|. Since |c|²≤|c²+c|+|c|≤1+2|c|, we get |c|≤3 and |pₖ(c)|≤4. Thus M⊂int Aₙ for every finite n. Conversely, a parameter in every Aₙ has orbit bounded by 5, so belongs to M. All padding and the actual identification are explicit.
+
+Restricting r,δ to dyadic radii changes nothing: powers of 1/2 are cofinal at zero, and the test is monotone under increasing r, decreasing δ, decreasing n, or increasing m. The Lean theorem actual_mlc_iff_dyadic states the exact equivalence.
+
+### 3. An adversarial example: the one-clock replacement is false
+
+Set tₙ=2⁻ⁿ and Gₙ=[−tₙ/2,tₙ/2]∪{tₙ} in the real line. These are nested compact semialgebraic sets; Gₙ₊₁⊆[−tₙ/2,tₙ/2]. Their intersection is {0}, and {0} is in every interior. For every δ>0 some n satisfies tₙ<δ, yet 0 and tₙ belong to different components of Gₙ, even without clipping by a ball. The two open half-lines cut at 3tₙ/4 separate them. Therefore demanding m=n for all n fails at every positive radius despite a locally connected limit. The formal theorems ghostStage_antitone, ghostStage_limit and ghost_one_clock_fails encode the obstruction for all δ, not just a numerical example.
+
+### 4. The finite algebraic decision interface
+
+Write pₖ=uₖ+ivₖ, c=a+ib. The integer polynomials obey
+
+    u₀=v₀=0,
+    uₖ₊₁=uₖ²−vₖ²+a,  vₖ₊₁=2uₖvₖ+b.
+
+Aₙ has rational polynomial inequalities a²+b²≤16 and uₖ²+vₖ²≤25. The clipped family has the additional inequality (a−x_re)²+(b−x_im)²≤r². For rational r,δ and fixed n,m, the graph of the relation "u and v in the same connected component of the fiber over x" is effectively semialgebraic: apply effective semialgebraic trivialization to the projection of the clipped family onto x. On each trivialization stratum, the relation is the finite union of the products of each fiber component with itself; pull back by the trivialization. Intersect with u=x, with both endpoints in Aₘ, and with squared endpoint distance <δ². Real closed field quantifier elimination decides whether a bad pair exists. A finite question therefore admits exact algebraic certification in principle, with no ray-landing or floating-point oracle. This is a written application of external real algebraic geometry, **not** a Lean-implemented CAD/quantifier-elimination engine or a complexity guarantee.
+
+For a cheap exact first test, A₀=A₁=closedDisk(0,4), so convexity shows J(r,δ;0,m) and J(r,δ;1,m) for m≥n and δ≤r. The first interesting carrier stage is n=2. The accompanying Python regression uses exact rational orbit arithmetic and checks the ghost separation and monotone schedules; it does not decide the general semialgebraic predicate.
+
+### 5. Lean evidence
+
+`formalization/weighted/PersistentParameterJoins.lean` contains the full generic compact-component equality, the local connectivity implication and converse, the actual polynomial-sublevel exhaustion and dyadic quantifier theorem, and the one-clock counterexample. Run:
+
+    cd formalization/weighted
+    lake build PersistentParameterJoins
+
+The pinned compiler is not available in the authoring environment. The Lean source has proof terms and no placeholder declarations, but elaboration and the transitive trust audit must be confirmed by the repository CI. The classical semialgebraic decision procedure and its effective implementation are outside this Lean module.
+
+## Dependencies
+
+No new ledger premise is assumed. Imports from the repository: QuadraticEscape (orbit_continuous, escape_zero_iff_bounded, escape_zero_orbit_bound) and LeastSaturatedCarrier (directed_carrier_preconnected). The elementary coarse norm estimate is reproduced from QuadraticTwinMLC, independently of its semiconjugacy results. Mathlib supplies the compactness, Lebesgue number, convexity, and locally connected space interfaces.
+
+The effective semialgebraic decision observation uses R. M. Hardt, *Semi-algebraic local-triviality in semi-algebraic mappings*, American Journal of Mathematics 102 (1980), 291–302, and S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed. (2006), sections 5.1, 5.2 and 5.8 (CAD, components, Hardt triviality) and its quantifier elimination algorithms. See also Basu, *On the number of homotopy types of fibres of a definable map*, Theorem 1.1, https://arxiv.org/abs/math/0605517. These are classical inputs, not claims of novelty.
+
+## Boundary
+
+MLC remains open. No finite collection of successful tests establishes the alternating all-scale statement. No single unsuccessful test with finite m refutes MLC: it may disappear at later endpoint clocks. A refutation at some radius would require, for every proposed endpoint threshold, a carrier clock with failure for every deeper endpoint clock. No such witness is supplied. Conversely, the semialgebraic algorithm can be extremely expensive; no efficient solver or all-scale uniform endpoint modulus is supplied. The project-specific synthesis is the padded quadratic exhaustion with the ordered two-clock predicate, not a claim of priority for the classical topology or Hardt triviality. The code has not been kernel-checked locally. No ledger or gate status change is requested.
+
+## Attribution
+
+OpenAI ChatGPT GPT-6.2, independently developed as an alternative parameter-plane research route for the archive. Classical metric compactness, local connectivity and semialgebraic geometry are credited above. The archive's prior escape estimate and directed compact carrier lemma are reused with attribution. CC0.
