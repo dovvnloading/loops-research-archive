@@ -22,6 +22,8 @@ Lean source: [KKLMarkedContourGrowth.lean](../../formalization/weighted/KKLMarke
 3. Properness of the final image implies properness of all prefixes. If final length has not grown, every intermediate length equals the initial one. Strict excess produces equal starts at distinct actual encounter times. Endpoint-aware identification then produces equal states, contradicting proper nonperiodicity.
 4. For a chain of positive-time images followed by enlargement, assume nondecreasing lengths and equality of each enlargement at equal length. Any repeat would lie on a constant-length plateau; the step equalities compose to a positive iterate returning to the repeated state. The map to (length,start) is therefore injective. The finite union over lengths 1,...,K has cardinality at most slotCount(r,K), the sum of r+k-1 over those lengths. The algebraic identity 2 slotCount(r,K)+K=K(2r+K) yields the square bound and the strict 216b² comparison.
 
+5. The endpoint-aware proper-run type proves containment rigidity, including distinct length-M punctures. The arithmetic gate-count lemma finds a birth candidate at the critical degree-two step or a noncritical increase from one gate to two. If a proper zero-weight orbit advances cyclically and a specified phase certifies birth, its zero-weight proper segment ends within one cycle: choose the residue of the difference between the birth phase and the initial phase, then take the next step. Combining this with expanding mass gives nonperiodicity without assuming eventual escape separately. Identification of the candidate gate event with actual edge birth is still geometric input.
+
 The registered declarations are:
 - meets_mem_starts
 - mem_starts_meets
@@ -45,6 +47,13 @@ The registered declarations are:
 - plateau_orbit
 - critical_chain_bound
 - kkl_published_bound_exceeds_slots
+- properRun_eq
+- contained_length
+- contained_same_length
+- distinct_punctures_not_contained
+- gate_birth_event
+- zero_escape_from_phase_event
+- no_period_with_gate_event
 
 The argument is all-parameter, not an enumeration. Lean 4.32 and Mathlib are not installed in this execution environment, and outbound git access is unavailable. The registered module is submitted for compilation and the repository's transitive proof audit; no local kernel or full contribution-check pass is asserted.
 
@@ -54,7 +63,7 @@ Ledger: KKL_WAVE_ATOMIC_SOURCE_OCCURRENCE_MANIFEST (source audit prerequisite). 
 
 ## Boundary
 
-This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The geometric zero-weight escape mechanism in Sections 5–6 of the earlier audit and its realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. No claim about H1–H4, UPTCR or MLC is made.
+This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The finite arithmetic and phase-clock parts of the zero-weight escape mechanism are formalized. Its geometric attachment/preimage-to-edge birth implication and realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. No claim about H1–H4, UPTCR or MLC is made.
 
 ## Attribution
 

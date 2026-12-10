@@ -23,6 +23,7 @@ noncomputable def starts (M k r : ℕ) : Finset (ZMod M) :=
 theorem meets_mem_starts {M k r : ℕ} {s : ZMod M}
     (h : Meets s k r) : s ∈ starts M k r := by
   obtain ⟨i, j, hi, hj, he⟩ := h
+  unfold starts
   apply Finset.mem_image.mpr
   refine ⟨j + (k - 1 - i), Finset.mem_range.mpr (by omega), ?_⟩
   have hh : i + (k - 1 - i) = k - 1 := by omega
@@ -36,6 +37,7 @@ theorem meets_mem_starts {M k r : ℕ} {s : ZMod M}
 theorem mem_starts_meets {M k r : ℕ} {s : ZMod M}
     (hk : 0 < k) (hr : 0 < r) (h : s ∈ starts M k r) :
     Meets s k r := by
+  unfold starts at h
   obtain ⟨t, ht, hs⟩ := Finset.mem_image.mp h
   have ht' := Finset.mem_range.mp ht
   rw [← hs]
@@ -47,7 +49,8 @@ theorem mem_starts_meets {M k r : ℕ} {s : ZMod M}
       simpa only [Nat.cast_add] using
         congrArg (fun a : ℕ => (a : ZMod M)) hh
     rw [← hc]
-    simp
+    simp only [Nat.cast_zero]
+    ring
   · refine ⟨0, t - (k - 1), hk, by omega, ?_⟩
     have hh : (k - 1) + (t - (k - 1)) = t := by omega
     have hc : ((k - 1 : ℕ) : ZMod M) +
@@ -55,7 +58,8 @@ theorem mem_starts_meets {M k r : ℕ} {s : ZMod M}
       simpa only [Nat.cast_add] using
         congrArg (fun a : ℕ => (a : ZMod M)) hh
     rw [← hc]
-    simp
+    simp only [Nat.cast_zero]
+    ring
 
 theorem starts_card_le (M k r : ℕ) :
     (starts M k r).card ≤ r + k - 1 := by
@@ -81,9 +85,8 @@ theorem starts_card_exact (M k r : ℕ) (hM : 0 < M) :
       obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hs
       exact Finset.mem_image.mpr ⟨t, Finset.mem_range.mpr
         (lt_of_lt_of_le (Finset.mem_range.mp ht) (min_le_right _ _)), hts⟩
-  rw [he, Finset.card_image_of_injOn]
-  · simp
-  · intro a ha b hb hab
+  have hinj : Set.InjOn f (↑(Finset.range (min M N)) : Set ℕ) := by
+    intro a ha b hb hab
     have ha' : a < M := lt_of_lt_of_le (Finset.mem_range.mp ha) (min_le_left _ _)
     have hb' : b < M := lt_of_lt_of_le (Finset.mem_range.mp hb) (min_le_left _ _)
     have hcast : (a : ZMod M) = (b : ZMod M) := by
@@ -91,6 +94,7 @@ theorem starts_card_exact (M k r : ℕ) (hM : 0 < M) :
       simpa [f] using hh
     have hh := congrArg (fun z : ZMod M => z.val) hcast
     simpa only [ZMod.val_natCast, Nat.mod_eq_of_lt ha', Nat.mod_eq_of_lt hb'] using hh
+  rw [he, Finset.card_image_of_injOn hinj, Finset.card_range]
 
 theorem strict_excess_repeats {M k r n : ℕ} (s : ℕ → ZMod M)
     (hmeet : ∀ i < n, Meets (s i) k r) (hexcess : r + k - 1 < n) :
@@ -354,16 +358,15 @@ theorem plateau_orbit {α : Type*} (f : α → α) (x : ℕ → α)
       have hlo := hmono i (i + a) (by omega) (by omega)
       have hhi := hmono (i + a) (i + a.succ) (by omega) hbound
       have he1 : len (x i) = len (x (i + a)) := by omega
-      have he2 : len (x (i + a)) = len (x (i + a + 1)) := by
-        rw [← Nat.add_assoc]
-        omega
+      change len (x (i + a)) ≤ len (x (i + a + 1)) at hhi
+      change len (x i) = len (x (i + a + 1)) at hlen
+      have he2 : len (x (i + a)) = len (x (i + a + 1)) := by omega
       obtain ⟨t, _, ht⟩ := ih (by omega) he1
       refine ⟨t + d (i + a), ?_, ?_⟩
       · intro _
         have hh := hpos (i + a) (by omega)
         omega
       · rw [orbit_add, ht, heqstep (i + a) (by omega) he2]
-        rfl
   have hidx : i + (j - i) = j := by omega
   obtain ⟨t, ht, hte⟩ := aux (j - i) (by omega) (by rw [hidx]; exact he)
   exact ⟨t, ht (by omega), by rwa [hidx] at hte⟩
@@ -404,7 +407,142 @@ theorem critical_chain_bound {α : Type*} {M : ℕ}
 theorem kkl_published_bound_exceeds_slots (b : ℕ) (hb : 0 < b) :
     slotCount (6 * b) (12 * b - 1) + 1 < 216 * b^2 := by
   rw [kkl_slotCount b hb]
-  have hK : (12 * b - 1) + 1 = 12 * b := by omega
+  have hK : 12 * b - 1 ≤ 12 * b := Nat.sub_le _ _
+  have hsq := Nat.mul_le_mul hK hK
+  have hb2 : 0 < b^2 := pow_pos hb _
   nlinarith
+
+
+/-- A proper cyclic run retains its omitted endpoint when its length is M.
+    The whole circle is represented separately, e.g. by Option.none. -/
+structure ProperRun (M : ℕ) where
+  start : ZMod M
+  length : ℕ
+  positive : 0 < length
+  bounded : length ≤ M
+
+def Contained {M : ℕ} (s t : ProperRun M) : Prop :=
+  ∃ d : ℕ, s.start = t.start + (d : ZMod M) ∧ d + s.length ≤ t.length
+
+theorem properRun_eq {M : ℕ} {s t : ProperRun M}
+    (hs : s.start = t.start) (hl : s.length = t.length) : s = t := by
+  cases s with
+  | mk ss sl sp sb =>
+    cases t with
+    | mk ts tl tp tb =>
+      change ss = ts at hs
+      change sl = tl at hl
+      subst ts
+      subst tl
+      rfl
+
+theorem contained_length {M : ℕ} {s t : ProperRun M}
+    (h : Contained s t) : s.length ≤ t.length := by
+  obtain ⟨d, _, hd⟩ := h
+  omega
+
+theorem contained_same_length {M : ℕ} {s t : ProperRun M}
+    (h : Contained s t) (he : s.length = t.length) : s = t := by
+  obtain ⟨d, hs, hd⟩ := h
+  have hz : d = 0 := by omega
+  apply properRun_eq _ he
+  simpa [hz] using hs
+
+theorem distinct_punctures_not_contained {M : ℕ} {s t : ProperRun M}
+    (hs : s.length = M) (ht : t.length = M) (hne : s.start ≠ t.start) :
+    ¬ Contained s t := by
+  intro hc
+  exact hne (congrArg ProperRun.start (contained_same_length hc (hs.trans ht.symm)))
+
+/-- In the normalized cyclic list of vertex gate counts starting at a leaf,
+    either the last count is one (the critical degree-two step has an extra
+    preimage), or some noncritical step goes from one gate to two.
+    Actual gate cardinalities and the geometric birth implication remain inputs. -/
+theorem gate_birth_event (a : ℕ → ℕ) (p : ℕ) (hstart : a 0 = 1)
+    (hb : ∀ i ≤ p, 0 < a i ∧ a i ≤ 2) :
+    a p = 1 ∨ ∃ j < p, a j = 1 ∧ a (j + 1) = 2 := by
+  have aux : ∀ n ≤ p, 1 < a n →
+      ∃ j < n, a j = 1 ∧ a (j + 1) = 2 := by
+    intro n
+    induction n with
+    | zero => intro _ hn; omega
+    | succ n ih =>
+      intro hn hval
+      by_cases he : a n = 1
+      · have hcap := (hb (n + 1) hn).2
+        exact ⟨n, by omega, he, by omega⟩
+      · have hpositive := (hb n (by omega)).1
+        obtain ⟨j, hj, hj1, hj2⟩ := ih (by omega) (by omega)
+        exact ⟨j, by omega, hj1, hj2⟩
+  by_cases he : a p = 1
+  · exact Or.inl he
+  · have hpositive := (hb p le_rfl).1
+    exact Or.inr (aux p le_rfl (by omega))
+
+/-- Every persistently proper zero-weight state advances by one phase.
+    One phase with a certified birth therefore gives escape within one cycle.
+    This separates the arithmetic clock from the native geometric gate birth. -/
+theorem zero_escape_from_phase_event {α : Type*} {p : ℕ} (hp : 0 < p)
+    (f : α → α) (P : α → Prop) (μ : α → ℝ)
+    (phase : α → ZMod p) (event : ZMod p)
+    (hμ : ∀ x, 0 ≤ μ x)
+    (hphase : ∀ x, P x → μ x = 0 → P (f x) → μ (f x) = 0 →
+      phase (f x) = phase x + 1)
+    (hbirth : ∀ x, P x → μ x = 0 → phase x = event →
+      ¬ P (f x) ∨ 0 < μ (f x))
+    (x : α) : ∃ n ≤ p, ¬ P (orbit f n x) ∨ 0 < μ (orbit f n x) := by
+  classical
+  letI : NeZero p := ⟨Nat.ne_of_gt hp⟩
+  by_contra h
+  have hkeep : ∀ n ≤ p, P (orbit f n x) ∧ μ (orbit f n x) = 0 := by
+    intro n hn
+    have hproper : P (orbit f n x) := by
+      by_contra hbad
+      exact h ⟨n, hn, Or.inl hbad⟩
+    have hnot : ¬ 0 < μ (orbit f n x) := fun hpos => h ⟨n, hn, Or.inr hpos⟩
+    exact ⟨hproper, le_antisymm (le_of_not_gt hnot) (hμ _)⟩
+  have hclock : ∀ n ≤ p, phase (orbit f n x) = phase x + (n : ZMod p) := by
+    intro n
+    induction n with
+    | zero => intro _; simp [orbit]
+    | succ n ih =>
+      intro hn
+      have hcur := hkeep n (by omega)
+      have hnext := hkeep (n + 1) hn
+      have hh := hphase (orbit f n x) hcur.1 hcur.2 hnext.1 hnext.2
+      change phase (orbit f (n + 1) x) = _ at hh
+      rw [hh, ih (by omega), Nat.cast_succ, add_assoc]
+  let k := (event - phase x).val
+  have hk : k < p := ZMod.val_lt _
+  have hhit : phase (orbit f k x) = event := by
+    rw [hclock k hk.le]
+    change phase x + ((event - phase x).val : ZMod p) = event
+    rw [ZMod.natCast_zmod_val]
+    ring
+  have hcur := hkeep k hk.le
+  have he := hbirth (orbit f k x) hcur.1 hcur.2 hhit
+  exact h ⟨k + 1, by omega, he⟩
+
+/-- The mass and cyclic-gate mechanisms together discharge the abstract
+    nonperiodicity hypothesis; a global spectral radius alone cannot do so. -/
+theorem no_period_with_gate_event {α : Type*} {p : ℕ} (hp : 0 < p)
+    (f : α → α) (P : α → Prop) (μ : α → ℝ) (λ : ℝ)
+    (phase : α → ZMod p) (event : ZMod p)
+    (hλ : 1 < λ) (hμ : ∀ x, 0 ≤ μ x)
+    (hback : ∀ x, P (f x) → P x)
+    (hstep : ∀ x, P (f x) → λ * μ x ≤ μ (f x))
+    (hphase : ∀ x, P x → μ x = 0 → P (f x) → μ (f x) = 0 →
+      phase (f x) = phase x + 1)
+    (hbirth : ∀ x, P x → μ x = 0 → phase x = event →
+      ¬ P (f x) ∨ 0 < μ (f x))
+    (x : α) (hx : P x) (q : ℕ) (hq : 0 < q) :
+    orbit f q x ≠ x := by
+  have hzero : ∀ x, P x → μ x = 0 →
+      ∃ n, ¬ P (orbit f n x) ∨ 0 < μ (orbit f n x) := by
+    intro y _ _
+    obtain ⟨n, _, hn⟩ :=
+      zero_escape_from_phase_event hp f P μ phase event hμ hphase hbirth y
+    exact ⟨n, hn⟩
+  exact no_proper_period f P μ λ hλ hμ hback hstep hzero x hx q hq
 
 end KKLMarkedContourGrowth

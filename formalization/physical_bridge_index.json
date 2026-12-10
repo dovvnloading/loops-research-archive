@@ -6292,7 +6292,14 @@
         "kkl_slotCount",
         "plateau_orbit",
         "critical_chain_bound",
-        "kkl_published_bound_exceeds_slots"
+        "kkl_published_bound_exceeds_slots",
+        "properRun_eq",
+        "contained_length",
+        "contained_same_length",
+        "distinct_punctures_not_contained",
+        "gate_birth_event",
+        "zero_escape_from_phase_event",
+        "no_period_with_gate_event"
       ]
     },
     "obligations": [
