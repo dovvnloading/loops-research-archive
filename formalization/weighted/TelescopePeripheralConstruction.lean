@@ -42,6 +42,7 @@ private theorem mapOfEq_comp_at {A E X : Type*}
       Path.Homotopic.Quotient.map (FundamentalGroup.toPath γ) (p.comp s)
   rw [← Path.Homotopic.Quotient.map_comp]
   exact Path.Homotopic.Quotient.cast_rfl_rfl
+    (Path.Homotopic.Quotient.map (FundamentalGroup.toPath γ) (p.comp s))
 
 private theorem cover_group_injective {E X : Type*}
     [TopologicalSpace E] [TopologicalSpace X]

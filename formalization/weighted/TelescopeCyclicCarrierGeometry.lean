@@ -53,7 +53,8 @@ theorem phaseCarrier_eq_image (c : ℂ) {n : ℕ} {r R : ℝ}
     exact (image_id K).symm
   · refine Subset.antisymm ?_ hinc
     intro z hz
-    have hfz : orbit c (n-j) z ∈ K := connectedComponentIn_subset _ _ hz
+    have hfz : orbit c (n-j) z ∈ K :=
+      connectedComponentIn_subset (orbit c (n-j) ⁻¹' K) (orbit c j 0) hz
     rw [← he] at hfz
     obtain ⟨w,hw,heq⟩ := hfz
     have hinj := suffix_injective_of_signed c (Nat.pos_of_ne_zero hj0) hj
