@@ -6452,7 +6452,17 @@
         "oriented_moment_error",
         "nonlinear_chart_radial_rigidity",
         "eq_or_conj_of_relativeCloudObservation",
-        "connected_basis_of_relativeCloudObservation"
+        "connected_basis_of_relativeCloudObservation",
+        "average_root_choice_independent",
+        "inverseLeaves_length",
+        "average_eq_leaf_sum",
+        "orbitPolynomial_eval",
+        "inverseLeaves_factorization",
+        "circleChart_minor_pos",
+        "circleChart_bijective",
+        "parameterIntensity_eq_iff",
+        "relativeCloudObservation_of_eq_or_conj",
+        "relativeCloudObservation_eq_iff"
       ]
     },
     "obligations": [

@@ -1400,5 +1400,172 @@ theorem connected_basis_of_relativeCloudObservation
   · rw [heq]
   · rw [heq,parameterIntensity_conj]
 
+
+/-! ## Referee certificates: actual root multisets, chart invertibility, and scope -/
+
+/-- Allow an entirely different root selection. -/
+def averageWith (r : ℂ → ℂ) (g : ℂ → ℂ) : ℕ → ℂ → ℂ
+  | 0, w => g w
+  | n+1, w => (averageWith r g n (r w)+averageWith r g n (-r w))/2
+
+theorem average_root_choice_independent (c : ℂ) (r g : ℂ → ℂ)
+    (hr : ∀ w, (r w)^2 = w-c) (n : ℕ) (w : ℂ) :
+    averageWith r g n w = average c g n w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    change (averageWith r g n (r w)+averageWith r g n (-r w))/2 = _
+    rw [ih,ih]
+    exact (average_one_eq_pair c w (r w) (average c g n) (hr w)).symm
+
+/-- List enumeration retains every leaf occurrence, including ramification. -/
+def inverseLeaves (c : ℂ) : ℕ → ℂ → List ℂ
+  | 0, w => [w]
+  | n+1, w => inverseLeaves c n (root c w) ++ inverseLeaves c n (-root c w)
+
+theorem inverseLeaves_length (c : ℂ) (n : ℕ) (w : ℂ) :
+    (inverseLeaves c n w).length = 2^n := by
+  induction n generalizing w with
+  | zero => simp [inverseLeaves]
+  | succ n ih =>
+    simp only [inverseLeaves,List.length_append,ih,pow_succ]
+    omega
+
+theorem average_eq_leaf_sum (c : ℂ) (g : ℂ → ℂ) (n : ℕ) (w : ℂ) :
+    average c g n w = ((inverseLeaves c n w).map g).sum / (2:ℂ)^n := by
+  induction n generalizing w with
+  | zero => simp [inverseLeaves,average]
+  | succ n ih =>
+    simp only [inverseLeaves,average,List.map_append,List.sum_append,ih,pow_succ]
+    have hn : (2:ℂ)^n ≠ 0 := pow_ne_zero _ (by norm_num)
+    field_simp [hn] <;> ring
+
+/-- Polynomial of the actual global quadratic iterate (not a local return germ). -/
+def orbitPolynomial (c : ℂ) : ℕ → Polynomial ℂ
+  | 0 => Polynomial.X
+  | n+1 => (orbitPolynomial c n)^2+Polynomial.C c
+
+theorem orbitPolynomial_eval (c z : ℂ) (n : ℕ) :
+    (orbitPolynomial c n).eval z = QuadraticEscape.orbit c n z := by
+  induction n with
+  | zero => simp [orbitPolynomial,QuadraticEscape.orbit]
+  | succ n ih =>
+    simp only [orbitPolynomial,QuadraticEscape.orbit,Polynomial.eval_add,
+      Polynomial.eval_pow,Polynomial.eval_C,ih]
+
+/-- Exact monic factorization, including algebraic multiplicity at collisions.
+The list-based average is therefore the normalized empirical integral over
+the entire polynomial root multiset, not just a set of selected preimages. -/
+theorem inverseLeaves_factorization (c : ℂ) (n : ℕ) (w : ℂ) :
+    ((inverseLeaves c n w).map (fun z => Polynomial.X-Polynomial.C z)).prod =
+      orbitPolynomial c n-Polynomial.C w := by
+  induction n generalizing w with
+  | zero => simp [inverseLeaves,orbitPolynomial]
+  | succ n ih =>
+    simp only [inverseLeaves,List.map_append,List.prod_append,ih,map_neg,orbitPolynomial]
+    have hr : (Polynomial.C (root c w))^2 =
+        Polynomial.C w-Polynomial.C c := by
+      rw [← map_pow,root_sq,map_sub]
+    calc
+      _ = (orbitPolynomial c n)^2-(Polynomial.C (root c w))^2 := by ring
+      _ = _ := by rw [hr]; ring
+
+/-- Both singular values of the Joukowski affine chart are positive for
+the exterior shells used by the counterexample. -/
+theorem circleChart_minor_pos (R : ℝ) (hR : 1 < R) :
+    0 < 1-(R^2)⁻¹ := by
+  have hR2 : 1 < R^2 := by nlinarith [sq_nonneg (R-1)]
+  have hpos : 0 < R^2 := by linarith
+  have h : (R^2)⁻¹ < 1 := by
+    rw [← one_div]
+    exact (div_lt_iff₀ hpos).mpr (by simpa only [one_mul] using hR2)
+  linarith
+
+theorem circleChart_bijective (R : ℝ) (hR : 1 < R) :
+    Function.Bijective (circleChart R) := by
+  have hR0 : 0 < R := by linarith
+  have hminor := circleChart_minor_pos R hR
+  refine ⟨?_,?_⟩
+  · intro x y hxy
+    have h := (circleChart_distortion R hR0 x y).1
+    rw [hxy,sub_self,norm_zero] at h
+    by_contra hne
+    have hnorm : 0 < ‖x-y‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
+    exact (not_lt_of_ge h) (mul_pos hminor hnorm)
+  · intro z
+    let q : ℝ := (R^2)⁻¹
+    let x : ℂ := ⟨z.re/(1+q),z.im/(1-q)⟩
+    have hp : 1+q ≠ 0 := by dsimp [q]; positivity
+    have hm : 1-q ≠ 0 := hminor.ne'
+    have hre (w : ℂ) : (circleChart R w).re = (1+q)*w.re := by
+      simp [circleChart,q,Complex.add_re,Complex.mul_re,Complex.ofReal_re,
+        Complex.ofReal_im,Complex.conj_re,Complex.conj_im]
+      ring
+    have him (w : ℂ) : (circleChart R w).im = (1-q)*w.im := by
+      simp [circleChart,q,Complex.add_im,Complex.mul_im,Complex.ofReal_re,
+        Complex.ofReal_im,Complex.conj_re,Complex.conj_im]
+      ring
+    refine ⟨x,?_⟩
+    apply Complex.ext
+    · rw [hre]
+      change (1+q)*(z.re/(1+q)) = z.re
+      field_simp [hp]
+    · rw [him]
+      change (1-q)*(z.im/(1-q)) = z.im
+      field_simp [hm]
+
+/-- The two-real-number invariant classifies *exactly* modulo reflection. -/
+theorem parameterIntensity_eq_iff (c d : ℂ) :
+    parameterIntensity c = parameterIntensity d ↔
+      d = c ∨ d = (starRingEnd ℂ) c := by
+  constructor
+  · exact parameter_eq_or_conj c d
+  · rintro (h|h)
+    · rw [h]
+    · rw [h,parameterIntensity_conj]
+
+/-- The relative observation condition is not logically weaker than
+equality modulo conjugation: on the radius-three disk, the identity and
+conjugation themselves supply exact witnesses with the two reference seeds.
+Its utility is solely as a possible analytic way to *verify* rigidity. -/
+theorem relativeCloudObservation_of_eq_or_conj (c d : ℂ) (hc : ‖c‖ ≤ 3)
+    (h : d = c ∨ d = (starRingEnd ℂ) c) :
+    RelativeCloudObservation c d 1 1 6 6 := by
+  intro τ hτ
+  obtain ⟨hw,hv,hgap⟩ := reference_cloud_radial_contrast c hc
+  rcases h with heq|heq
+  · subst d
+    refine ⟨1,0,0,200000,(fun z => z),0,0,7,0,
+      by norm_num,le_rfl,by norm_num,by norm_num,by norm_num,by norm_num,
+      hgap,?_,?_,?_,?_,?_,?_,?_,?_⟩
+    · exact leafwise_imp c _ _ (fun z hz => ⟨hz,hz⟩) 3 0 hw
+    · exact leafwise_imp c _ _ (fun z hz => ⟨hz,hz⟩) 3 200000 hv
+    · simpa only [one_mul,zero_mul,add_zero,sub_self,norm_zero,realAverage_const]
+    · simpa only [one_mul,zero_mul,add_zero,sub_self,norm_zero,realAverage_const]
+    · exact second_at_two c 1 0
+    · exact second_at_two c 1 200000
+    · exact fourth_at_three c 0 0
+    · simpa using hτ.le
+  · subst d
+    refine ⟨0,1,0,200000,(fun z => (starRingEnd ℂ) z),0,0,7,0,
+      by norm_num,le_rfl,by norm_num,by norm_num,by norm_num,by norm_num,
+      hgap,?_,?_,?_,?_,?_,?_,?_,?_⟩
+    · exact leafwise_imp c _ _ (fun z hz => ⟨hz,by simpa using hz⟩) 3 0 hw
+    · exact leafwise_imp c _ _ (fun z hz => ⟨hz,by simpa using hz⟩) 3 200000 hv
+    · simpa only [one_mul,zero_mul,zero_add,sub_self,norm_zero,realAverage_const]
+    · simpa only [one_mul,zero_mul,zero_add,sub_self,norm_zero,realAverage_const]
+    · rw [← map_pow,average_conj,second_at_two c 1 0,map_neg]
+    · rw [← map_pow,average_conj,second_at_two c 1 200000,map_neg]
+    · rw [← map_pow,average_conj,fourth_at_three c 0 0,map_sub,map_pow]
+    · simpa using hτ.le
+
+theorem relativeCloudObservation_eq_iff (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3) :
+    RelativeCloudObservation c d 1 1 6 6 ↔
+      d = c ∨ d = (starRingEnd ℂ) c := by
+  constructor
+  · exact eq_or_conj_of_relativeCloudObservation c d 1 1 3 6 6
+      (by norm_num) le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num) hc hd
+  · exact relativeCloudObservation_of_eq_or_conj c d hc
+
 end
 end BlindInverseCloud
