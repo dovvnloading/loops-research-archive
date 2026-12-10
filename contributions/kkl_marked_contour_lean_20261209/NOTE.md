@@ -28,6 +28,8 @@ Lean source: [KKLMarkedContourGrowth.lean](../../formalization/weighted/KKLMarke
 7. **Quantitative strengthening.** If the finite certificate succeeds, every word of length k grows to length at least 2^q k after qm iterations, by additivity of ordered substitution and induction. A proper contour orbit with the complete ordered-word trace identity and maximal proper length M must saturate whenever 2^q k>M. This includes the punctured-circle length M as proper. The result gives a new model-level saturation criterion independent of a separately chosen edge-weight vector. It is conditional on complete occurrence-preserving substitution and is not claimed for arbitrary selected or compressed native contours.
 8. The proper-run containment theorem now derives monotonicity and plateau equality from one-step length nondecrease, actual positive-time proper-image containment, and injective marked run identification, rather than requiring plateau equality as an independent premise.
 
+9. **Endpoint-birth tolerant strengthening.** An exact word identity is unnecessary and may be too restrictive when an internal marked endpoint births additional atoms. Replace it by the ordered sublist relation between the mandatory substituted word and the actual complete proper trace. Substitution preserves ordered sublists, so the entire mandatory iterated word embeds in the actual trace at every proper time. Its length is a lower bound even in the presence of additional births. If each atom doubles within L iterations, the contour saturates whenever 2^q k>M after qL steps. Proper periodicity is likewise impossible, since a multiple of a period is also a multiple of L and the positive trace cannot be both repeated and strictly longer. The bound permits an instance-specific L smaller than the alphabet cardinality. For the audit's ten-atom positive substitution, independent exact enumeration gives L=3; its three-atom negative control retains the fixed atom 0. These checks concern the abstract examples only. The sublist hypothesis retains multiplicity and order, and is strictly weaker than equality; it does not assert that the native pullback actually has this property.
+
 The registered declarations are:
 - meets_mem_starts
 - mem_starts_meets
@@ -73,6 +75,11 @@ The registered declarations are:
 - no_period_from_word_certificate
 - saturation_from_word_certificate
 - properRun_chain_bound
+- wordStep_sublist
+- proper_trace_sublist_orbit
+- proper_trace_length_nondecrease
+- saturation_from_subword_certificate
+- no_period_from_subword_certificate
 
 The argument is all-parameter, not an enumeration. Lean 4.32 and Mathlib are not installed in this execution environment, and outbound git access is unavailable. The registered module is submitted for compilation and the repository's transitive proof audit; no local kernel or full contribution-check pass is asserted.
 
@@ -82,7 +89,7 @@ Ledger: KKL_WAVE_ATOMIC_SOURCE_OCCURRENCE_MANIFEST (source audit prerequisite). 
 
 ## Boundary
 
-This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The finite arithmetic and phase-clock parts of the zero-weight escape mechanism are formalized. Its geometric attachment/preimage-to-edge birth implication and realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. In the complete-word alternative the native boundary must furnish nonempty ordered atom images, one-step compatibility of the entire proper trace (with all multiplicities) and a finite cardinality-time growth certificate. The mathematical advance is the equivalence of that finite test to atom nonperiodicity and the quantitative saturation bound, not a claim that the actual KKL boundary satisfies the word identity. No claim about H1–H4, UPTCR or MLC is made.
+This is a formalization of the finite repair and its logical interface, not a construction of actual native KKL prime-end attachment gates, edge traversal multiplicities, or saturated contour lifts. The finite arithmetic and phase-clock parts of the zero-weight escape mechanism are formalized. Its geometric attachment/preimage-to-edge birth implication and realization on the non-locally-connected physical boundary remain to be connected to the Lean hypotheses. No native wave crest or source theorem is promoted; no ledger status changes are proposed. The source bound is conditional on this remaining identification. In the complete-word alternative the native boundary must furnish nonempty ordered atom images, one-step compatibility of the entire proper trace (with all multiplicities), or the weaker ordered-sublist embedding that tolerates extra births, and a finite cardinality-time growth certificate. The mathematical advance is the equivalence of that finite test to atom nonperiodicity and the quantitative saturation bound, not a claim that the actual KKL boundary satisfies the word identity. No claim about H1–H4, UPTCR or MLC is made.
 
 ## Attribution
 

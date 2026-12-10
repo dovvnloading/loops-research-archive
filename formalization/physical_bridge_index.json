@@ -6314,7 +6314,12 @@
         "proper_trace_orbit",
         "no_period_from_word_certificate",
         "saturation_from_word_certificate",
-        "properRun_chain_bound"
+        "properRun_chain_bound",
+        "wordStep_sublist",
+        "proper_trace_sublist_orbit",
+        "proper_trace_length_nondecrease",
+        "saturation_from_subword_certificate",
+        "no_period_from_subword_certificate"
       ]
     },
     "obligations": [

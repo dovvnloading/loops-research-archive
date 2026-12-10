@@ -828,4 +828,95 @@ theorem properRun_chain_bound {S : Type*} {M : ℕ}
     x d n r K hp (fun i hi => ⟨(run (x i)).positive, hlen i hi⟩)
     hmeet hmono hpos heq
 
+
+/-! ## Endpoint-birth tolerant substitution
+
+The exact word identity above is stronger than necessary. Additional atoms
+can be born at internal marked endpoints when a larger interval is
+saturated. It is sufficient that the required atom images occur, in order
+and without losing multiplicity, as a sublist of the complete proper trace.
+-/
+
+theorem wordStep_sublist {A : Type*} (σ : A → List A) {u v : List A}
+    (h : List.Sublist u v) : List.Sublist (wordStep σ u) (wordStep σ v) := by
+  induction h with
+  | slnil => exact List.Sublist.refl _
+  | cons a _ ih =>
+    change List.Sublist (wordStep σ _) (σ a ++ wordStep σ _)
+    exact ih.trans (List.sublist_append_right (σ a) _)
+  | cons_cons a _ ih =>
+    change List.Sublist (σ a ++ wordStep σ _) (σ a ++ wordStep σ _)
+    exact ih.append_left (σ a)
+
+/-- The mandatory iterated word embeds in the actual complete trace, even
+    if saturation creates additional atoms at intermediate marks. -/
+theorem proper_trace_sublist_orbit {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → List.Sublist (wordStep σ (trace x)) (trace (f x)))
+    (n : ℕ) (x : S) (hp : P (orbit f n x)) :
+    List.Sublist (orbit (wordStep σ) n (trace x)) (trace (orbit f n x)) := by
+  induction n with
+  | zero => exact List.Sublist.refl _
+  | succ n ih =>
+    change P (f (orbit f n x)) at hp
+    change List.Sublist (wordStep σ (orbit (wordStep σ) n (trace x)))
+      (trace (f (orbit f n x)))
+    exact (wordStep_sublist σ (ih (hback _ hp))).trans (htrace _ hp)
+
+theorem proper_trace_length_nondecrease {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → List.Sublist (wordStep σ (trace x)) (trace (f x)))
+    (hne : ∀ a, 0 < (σ a).length)
+    (n : ℕ) (x : S) (hp : P (orbit f n x)) :
+    (trace x).length ≤ (trace (orbit f n x)).length :=
+  (wordOrbit_length_ge σ hne n (trace x)).trans
+    (proper_trace_sublist_orbit f P trace σ hback htrace n x hp).length_le
+
+/-- A shorter, instance-specific certificate time L is allowed; the
+    cardinality-time theorem supplies a uniform choice when no cycles exist. -/
+theorem saturation_from_subword_certificate {S A : Type*}
+    (f : S → S) (P : S → Prop) (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → List.Sublist (wordStep σ (trace x)) (trace (f x)))
+    (M L : ℕ) (hbound : ∀ x, P x → (trace x).length ≤ M)
+    (hgrowth : ∀ a, 2 ≤ (orbit (wordStep σ) L [a]).length)
+    (x : S) (q : ℕ) (hexcess : M < 2^q * (trace x).length) :
+    ¬ P (orbit f (q * L) x) := by
+  intro hp
+  have hsub := (proper_trace_sublist_orbit f P trace σ hback htrace (q * L) x hp).length_le
+  have hg := wordOrbit_length_doubling σ L hgrowth q (trace x)
+  exact (not_lt_of_ge (hg.trans (hsub.trans (hbound _ hp)))) hexcess
+
+/-- Proper nonperiodicity survives extra ordered births; equality of traces
+    is not needed. Repetition would make the mandatory exponential lower
+    bound exceed the length of the repeated trace. -/
+theorem no_period_from_subword_certificate {S A : Type*}
+    (f : S → S) (P : S → Prop) (trace : S → List A) (σ : A → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (htrace : ∀ x, P (f x) → List.Sublist (wordStep σ (trace x)) (trace (f x)))
+    (hpositive : ∀ x, P x → 0 < (trace x).length)
+    (L : ℕ) (hgrowth : ∀ a, 2 ≤ (orbit (wordStep σ) L [a]).length)
+    (x : S) (hx : P x) (q : ℕ) (hq : 0 < q) :
+    orbit f q x ≠ x := by
+  intro he
+  have hret : orbit f (q * L) x = x := by
+    rw [Nat.mul_comm]
+    exact period_multiple f he L
+  have hp : P (orbit f (q * L) x) := by rw [hret]; exact hx
+  have hsub := (proper_trace_sublist_orbit f P trace σ hback htrace (q * L) x hp).length_le
+  have hg := (wordOrbit_length_doubling σ L hgrowth q (trace x)).trans hsub
+  rw [hret] at hg
+  have hpow : 1 < (2 : ℕ)^q := by
+    cases q with
+    | zero => omega
+    | succ q =>
+      rw [pow_succ]
+      have hpos : 0 < (2 : ℕ)^q := pow_pos (by decide) _
+      omega
+  have hgt : (trace x).length < 2^q * (trace x).length := by
+    simpa only [one_mul] using (mul_lt_mul_of_pos_right hpow (hpositive x hx))
+  exact (not_lt_of_ge hg) hgt
+
 end KKLMarkedContourGrowth
