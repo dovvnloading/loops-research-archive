@@ -53,7 +53,7 @@ theorem return_component_neg (c : ℂ) {n : ℕ} (hn : 0 < n) (V : Set ℂ)
     rintro _ ⟨z,hz,rfl⟩
     change orbit c n (-z) ∈ V
     rw [return_even c hn]
-    exact connectedComponentIn_subset _ _ hz
+    exact connectedComponentIn_subset (orbit c n ⁻¹' V) 0 hz
   have hz : (0 : ℂ) ∈ (fun z : ℂ => -z) '' C := ⟨0,h0,neg_zero⟩
   intro z hzC
   exact hpre.subset_connectedComponentIn hz hs ⟨z,hzC,rfl⟩
@@ -103,10 +103,14 @@ theorem returnDisk_data (c : ℂ) {n : ℕ} {r R ρ : ℝ}
     rw [← honto] at hw
     obtain ⟨z,hz,hzw⟩ := hw
     rcases hsign z (hCU hz) w (htrap l) hzw with heq | heq
-    · simpa only [← heq] using hz
+    · change w ∈ C
+      rw [← heq]
+      exact hz
     · have hz' := hcneg hz
       have hw' : -z = w := by rw [heq,neg_neg]
-      exact hw' ▸ hz'
+      change w ∈ C
+      rw [← hw']
+      exact hz'
 
 theorem returnDisk_closure_compact (c : ℂ) {n : ℕ} {r R ρ : ℝ}
     (h : TrappedClosingReturn c n r R) (hrρ : r ≤ ρ) (hρR : ρ ≤ R) (k : ℕ) :
@@ -194,11 +198,18 @@ theorem returnDisk_image_closure (c : ℂ) {n : ℕ} {r R ρ : ℝ}
   obtain ⟨ho,hpre,_,hmem⟩ := returnDisk_data c h hrρ hρR k
   have hv : orbit c n 0 ∈ D := by simpa using hmem 1
   have him : orbit c n '' C = D := orbit_component_image c n D ho hpre 0 hv
+  have hsub : C ⊆ orbit c n ⁻¹' closure D := by
+    intro z hz
+    change orbit c n z ∈ closure D
+    exact subset_closure (show orbit c n z ∈ D from
+      connectedComponentIn_subset (orbit c n ⁻¹' D) 0 hz)
+  have hcl : closure C ⊆ orbit c n ⁻¹' closure D :=
+    (isClosed_closure.preimage hF).closure_subset_iff.mpr hsub
   apply Subset.antisymm
   · rintro _ ⟨z,hz,rfl⟩
-    exact ((isClosed_closure.preimage hF).closure_subset_iff.mpr
-      (fun _ hw => subset_closure (connectedComponentIn_subset (orbit c n ⁻¹' D) 0 hw))) hz
+    exact hcl hz
   · apply ((returnDisk_closure_compact c h hrρ hρR (k+1)).image hF).isClosed.closure_subset_iff.mpr
+    change D ⊆ orbit c n '' closure C
     rw [← him]
     exact image_mono subset_closure
 
@@ -237,6 +248,7 @@ theorem returnCarrier_saturated (c : ℂ) {n : ℕ} {r R ρ : ℝ}
   refine ⟨h0,hv,him,Subset.antisymm ?_ ?_⟩
   · apply hpre.subset_connectedComponentIn h0
     intro z hz
+    change orbit c n z ∈ K
     rw [← him]
     exact ⟨z,hz,rfl⟩
   · intro z hz

@@ -23,7 +23,9 @@ private theorem map_comp_at {A E X : Type*}
     (s : C(A,E)) (p : C(E,X)) (a : A) (γ : FundamentalGroup A a) :
     FundamentalGroup.map p (s a) (FundamentalGroup.map s a γ) =
       FundamentalGroup.map (p.comp s) a γ := by
-  change (γ.map s).map p = γ.map (p.comp s)
+  change Path.Homotopic.Quotient.map (Path.Homotopic.Quotient.map
+    (FundamentalGroup.toPath γ) s) p =
+      Path.Homotopic.Quotient.map (FundamentalGroup.toPath γ) (p.comp s)
   exact Path.Homotopic.Quotient.map_comp.symm
 
 private theorem mapOfEq_comp_at {A E X : Type*}
@@ -35,7 +37,9 @@ private theorem mapOfEq_comp_at {A E X : Type*}
       FundamentalGroup.map i a γ := by
   subst i
   rw [FundamentalGroup.mapOfEq_apply]
-  change ((γ.map s).map p).cast _ _ = γ.map (p.comp s)
+  change (Path.Homotopic.Quotient.map (Path.Homotopic.Quotient.map
+    (FundamentalGroup.toPath γ) s) p).cast _ _ =
+      Path.Homotopic.Quotient.map (FundamentalGroup.toPath γ) (p.comp s)
   rw [← Path.Homotopic.Quotient.map_comp]
   exact Path.Homotopic.Quotient.cast_rfl_rfl
 
@@ -46,8 +50,13 @@ private theorem cover_group_injective {E X : Type*}
   subst b
   intro u v huv
   apply cov.injective_path_homotopic_map e e
-  simpa only [FundamentalGroup.mapOfEq_apply,
-    Path.Homotopic.Quotient.cast_rfl_rfl] using huv
+  simp only [FundamentalGroup.mapOfEq_apply,
+    Path.Homotopic.Quotient.cast_rfl_rfl] at huv
+  change Path.Homotopic.Quotient.map (FundamentalGroup.toPath u)
+      (⟨p,cov.continuous⟩ : C(E,X)) =
+    Path.Homotopic.Quotient.map (FundamentalGroup.toPath v)
+      (⟨p,cov.continuous⟩ : C(E,X)) at huv
+  exact huv
 
 /-- The collar section is constructed from the actual peripheral
 subgroup equality. In addition to its existence, every loop class
@@ -162,17 +171,18 @@ theorem actual_peripheral_bases (c : ℂ) (A B C H K M N : Set ℂ) (a b d : ℂ
   have hsub : X' ⊆ (H ∪ M)ᶜ := by
     intro z hz
     intro hm
-    have hy : orbit c 1 z ∈ Y := connectedComponentIn_subset _ _ hz
-    exact (connectedComponentIn_subset _ _ hy) (hclosed hm)
+    have hy : orbit c 1 z ∈ Y := connectedComponentIn_subset (orbit c 1 ⁻¹' Y) a hz
+    have hy' : orbit c 1 z ∈ (K ∪ N)ᶜ := connectedComponentIn_subset (K ∪ N)ᶜ d hy
+    exact hy' (hclosed hm)
   have hjoin : X' ∪ X ⊆ (H ∪ M)ᶜ :=
     union_subset hsub (connectedComponentIn_subset _ _)
   have hpre : IsPreconnected (X' ∪ X) :=
-    isPreconnected_connectedComponentIn.union (show (X' ∩ X).Nonempty from ⟨a,hAX' ha,haX⟩)
+    IsPreconnected.union a (hAX' ha) haX isPreconnected_connectedComponentIn
       isPreconnected_connectedComponentIn
   have hba : b ∈ X' ∪ X := Or.inr (hBX hb)
   have hX'X : X' ⊆ X := subset_union_left.trans
     (hpre.subset_connectedComponentIn hba hjoin)
-  exact ⟨hBX,hCY,hAX',hX'X,fun z hz => connectedComponentIn_subset _ _ hz⟩
+  exact ⟨hBX,hCY,hAX',hX'X,fun z hz => connectedComponentIn_subset (orbit c 1 ⁻¹' Y) a hz⟩
 
 end
 end LoopsPeripheralConstruction
