@@ -6342,7 +6342,25 @@
         "ranked_orbit_gain",
         "no_period_from_ranked_transitions",
         "saturation_from_ranked_transitions",
-        "ranked_properRun_chain_bound"
+        "ranked_properRun_chain_bound",
+        "higherScoreRank_le_card",
+        "higherScoreRank_strict",
+        "phase_distance_decreases",
+        "edge_vertex_unary_rank",
+        "unary_blocks_ranked",
+        "deadlineMass_append",
+        "deadlineMass_subperm",
+        "deadlineMass_ge_length",
+        "deadlineMass_zero",
+        "deadlineMass_full",
+        "deadline_block_gain",
+        "deadline_blocks_gain",
+        "deadline_transition_gain",
+        "deadline_orbit_gain",
+        "ranked_length_doubles",
+        "ranked_length_doubles_iterated",
+        "ranked_exponential_saturation",
+        "edge_vertex_exponential_saturation"
       ]
     },
     "obligations": [

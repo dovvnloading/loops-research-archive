@@ -1287,4 +1287,295 @@ theorem ranked_properRun_chain_bound {S A : Type*} {M : ℕ}
     (no_period_from_ranked_transitions f P trace R rank hr hback hpositive hlocal)
     hinjective x d n r K hp hlen hmeet hpos hcontain
 
+
+/-! ## Deriving the rank from the edge/vertex mechanism
+
+Only unary blocks require a rank certificate. For edge atoms, the number
+of strictly heavier atoms decreases with a strictly increasing edge
+score. For vertex atoms, the remaining time to the mandatory birth
+phase decreases with each unary vertex step. A transition from vertex
+to edge is also a rank descent. This is a finite reduction of the
+edge/vertex requirements, not a construction of the native prime ends.
+-/
+
+noncomputable def higherScoreRank {A : Type*} [Fintype A]
+    (score : A → ℝ) (a : A) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun b => score a < score b)).card
+
+theorem higherScoreRank_le_card {A : Type*} [Fintype A]
+    (score : A → ℝ) (a : A) : higherScoreRank score a ≤ Fintype.card A := by
+  classical
+  unfold higherScoreRank
+  exact (Finset.card_filter_le Finset.univ _).trans_eq Finset.card_univ
+
+theorem higherScoreRank_strict {A : Type*} [Fintype A]
+    (score : A → ℝ) {a b : A} (h : score a < score b) :
+    higherScoreRank score b < higherScoreRank score a := by
+  classical
+  unfold higherScoreRank
+  apply Finset.card_lt_card
+  have hs : (Finset.univ.filter (fun c : A => score b < score c)) ⊆
+      Finset.univ.filter (fun c : A => score a < score c) := by
+    intro c hc
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h.trans (Finset.mem_filter.mp hc).2⟩
+  apply (Finset.ssubset_iff_of_subset hs).mpr
+  exact ⟨b, Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩,
+    fun hb => (lt_irrefl _) (Finset.mem_filter.mp hb).2⟩
+
+/-- Remaining time to a vertex birth event strictly decreases at every
+    unary vertex step prior to that event, including modular wraparound. -/
+theorem phase_distance_decreases {p : ℕ} (hp : 0 < p)
+    (event phase : ZMod p) (h : phase ≠ event) :
+    (event - (phase + 1)).val < (event - phase).val := by
+  letI : NeZero p := ⟨Nat.ne_of_gt hp⟩
+  have hpos : 0 < (event - phase).val := by
+    by_contra hn
+    have hz : (event - phase).val = 0 := by omega
+    exact h (sub_eq_zero.mp ((ZMod.val_eq_zero _).mp hz)).symm
+  have hcast : (((event - phase).val - 1 : ℕ) : ZMod p) =
+      event - (phase + 1) := by
+    rw [Nat.cast_sub (by omega), ZMod.natCast_zmod_val, Nat.cast_one]
+    ring
+  have hv := congrArg (fun z : ZMod p => z.val) hcast
+  rw [ZMod.val_natCast, Nat.mod_eq_of_lt (by
+    have hb := ZMod.val_lt (event - phase)
+    omega)] at hv
+  omega
+
+/-- A finite common rank exists for any allowed unary relation satisfying
+    the edge-score and vertex-phase criteria. Branching blocks impose no
+    restrictions on their individual child ranks. -/
+theorem edge_vertex_unary_rank {A : Type*} [Fintype A] {p : ℕ} (hp : 0 < p)
+    (edge : A → Prop) (score : A → ℝ) (phase : A → ZMod p) (event : ZMod p)
+    (unary : A → A → Prop)
+    (hedge : ∀ a b, unary a b → edge a → edge b ∧ score a < score b)
+    (hvertex : ∀ a b, unary a b → ¬ edge a → ¬ edge b →
+      phase a ≠ event ∧ phase b = phase a + 1) :
+    ∃ rank : A → ℕ, (∀ a, rank a ≤ Fintype.card A + p) ∧
+      (∀ a b, unary a b → rank b < rank a) := by
+  classical
+  letI : NeZero p := ⟨Nat.ne_of_gt hp⟩
+  let rank : A → ℕ := fun a =>
+    if edge a then higherScoreRank score a
+    else Fintype.card A + 1 + (event - phase a).val
+  refine ⟨rank, ?_, ?_⟩
+  · intro a
+    by_cases ha : edge a
+    · simp only [rank, if_pos ha]
+      have hcard := higherScoreRank_le_card score a
+      omega
+    · simp only [rank, if_neg ha]
+      have hd := ZMod.val_lt (event - phase a)
+      omega
+  · intro a b hab
+    by_cases ha : edge a
+    · obtain ⟨hb, hs⟩ := hedge a b hab ha
+      simpa only [rank, if_pos ha, if_pos hb] using higherScoreRank_strict score hs
+    · by_cases hb : edge b
+      · simp only [rank, if_neg ha, if_pos hb]
+        have hcard := higherScoreRank_le_card score b
+        omega
+      · obtain ⟨hne, heq⟩ := hvertex a b hab ha hb
+        simp only [rank, if_neg ha, if_neg hb, heq]
+        have hd := phase_distance_decreases hp event (phase a) hne
+        omega
+
+/-- The native-facing local certificate separates branching from unary
+    transitions. In the latter case only the specified unary relation is
+    required; it need not be functional. -/
+def UnaryOrBranch {A : Type*} (unary : A → A → Prop) (a : A) (bs : List A) : Prop :=
+  2 ≤ bs.length ∨ ∃ b, bs = [b] ∧ unary a b
+
+theorem unary_blocks_ranked {A : Type*} (unary : A → A → Prop) (rank : A → ℕ)
+    (h : ∀ a b, unary a b → rank b < rank a) {src : List A} {blocks : List (List A)}
+    (hb : List.Forall₂ (UnaryOrBranch unary) src blocks) :
+    List.Forall₂ (RankedBlock rank) src blocks := by
+  induction hb with
+  | nil => exact List.Forall₂.nil
+  | @cons a bs src blocks hhead htail ih =>
+    apply List.Forall₂.cons _ ih
+    rcases hhead with hh | ⟨b, he, hu⟩
+    · exact Or.inl hh
+    · exact Or.inr ⟨b, he, h a b hu⟩
+
+/-! ## Sharp branching deadline under context dependence
+
+For a remaining horizon d, assign weight two to atoms of rank < d,
+and weight one to all other atoms. A legal local block has child
+deadline mass at d at least its parent's mass at d+1. Iterating this
+one-step inequality backwards from the final time proves actual length
+doubling within R+1 steps without selecting an atom genealogy.
+-/
+
+def deadlineWeight {A : Type*} (rank : A → ℕ) (d : ℕ) (a : A) : ℕ :=
+  if rank a < d then 2 else 1
+
+def deadlineMass {A : Type*} (rank : A → ℕ) (d : ℕ) (w : List A) : ℕ :=
+  (w.map (deadlineWeight rank d)).sum
+
+theorem deadlineMass_append {A : Type*} (rank : A → ℕ) (d : ℕ) (u v : List A) :
+    deadlineMass rank d (u ++ v) = deadlineMass rank d u + deadlineMass rank d v := by
+  simp [deadlineMass]
+
+theorem deadlineMass_subperm {A : Type*} (rank : A → ℕ) (d : ℕ) {u v : List A}
+    (h : List.Subperm u v) : deadlineMass rank d u ≤ deadlineMass rank d v := by
+  obtain ⟨w, hperm, hsub⟩ := List.subperm_iff.mp h
+  obtain ⟨extra, hextra⟩ := hsub.exists_perm_append
+  have he1 : deadlineMass rank d w = deadlineMass rank d v :=
+    (hperm.map (deadlineWeight rank d)).sum_nat
+  have he2 : deadlineMass rank d w = deadlineMass rank d (u ++ extra) :=
+    (hextra.map (deadlineWeight rank d)).sum_nat
+  rw [deadlineMass_append] at he2
+  omega
+
+theorem deadlineMass_ge_length {A : Type*} (rank : A → ℕ) (d : ℕ) (w : List A) :
+    w.length ≤ deadlineMass rank d w := by
+  induction w with
+  | nil => simp [deadlineMass]
+  | cons a w ih =>
+    have ha : 1 ≤ deadlineWeight rank d a := by
+      unfold deadlineWeight
+      split <;> omega
+    simp only [deadlineMass, List.map_cons, List.sum_cons, List.length_cons] at *
+    omega
+
+theorem deadlineMass_zero {A : Type*} (rank : A → ℕ) (w : List A) :
+    deadlineMass rank 0 w = w.length := by
+  induction w with
+  | nil => simp [deadlineMass]
+  | cons a w ih =>
+    change deadlineWeight rank 0 a + deadlineMass rank 0 w = w.length + 1
+    simp [deadlineWeight, ih, Nat.add_comm]
+
+theorem deadlineMass_full {A : Type*} (rank : A → ℕ) (R : ℕ)
+    (hr : ∀ a, rank a ≤ R) (w : List A) :
+    deadlineMass rank (R + 1) w = 2 * w.length := by
+  induction w with
+  | nil => simp [deadlineMass]
+  | cons a w ih =>
+    change deadlineWeight rank (R + 1) a + deadlineMass rank (R + 1) w =
+      2 * (w.length + 1)
+    have ha : rank a < R + 1 := by have hh := hr a; omega
+    rw [ih]
+    simp only [deadlineWeight, if_pos ha]
+    omega
+
+theorem deadline_block_gain {A : Type*} (rank : A → ℕ) (d : ℕ)
+    (a : A) (bs : List A) (h : RankedBlock rank a bs) :
+    deadlineWeight rank (d + 1) a ≤ deadlineMass rank d bs := by
+  rcases h with hb | ⟨b, rfl, hs⟩
+  · have hm := deadlineMass_ge_length rank d bs
+    have ha : deadlineWeight rank (d + 1) a ≤ 2 := by
+      unfold deadlineWeight
+      split <;> omega
+    omega
+  · simp only [deadlineMass, List.map_cons, List.map_nil, List.sum_cons,
+      List.sum_nil, Nat.add_zero]
+    unfold deadlineWeight
+    split <;> split <;> omega
+
+theorem deadline_blocks_gain {A : Type*} (rank : A → ℕ) (d : ℕ)
+    {src : List A} {blocks : List (List A)}
+    (h : List.Forall₂ (RankedBlock rank) src blocks) :
+    deadlineMass rank (d + 1) src ≤ deadlineMass rank d blocks.flatten := by
+  induction h with
+  | nil => simp [deadlineMass]
+  | @cons a bs src blocks hhead htail ih =>
+    have ha := deadline_block_gain rank d a bs hhead
+    rw [List.flatten_cons, deadlineMass_append]
+    change deadlineWeight rank (d + 1) a + deadlineMass rank (d + 1) src ≤ _
+    omega
+
+theorem deadline_transition_gain {A : Type*} (rank : A → ℕ) (d : ℕ)
+    {src target : List A} (h : RankedTransition rank src target) :
+    deadlineMass rank (d + 1) src ≤ deadlineMass rank d target := by
+  obtain ⟨blocks, hb, hc⟩ := h
+  exact (deadline_blocks_gain rank d hb).trans (deadlineMass_subperm rank d hc)
+
+theorem deadline_orbit_gain {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (rank : A → ℕ)
+    (hback : ∀ x, P (f x) → P x)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (n d : ℕ) (x : S) (hp : P (orbit f n x)) :
+    deadlineMass rank (d + n) (trace x) ≤ deadlineMass rank d (trace (orbit f n x)) := by
+  induction n generalizing d with
+  | zero => simp [orbit]
+  | succ n ih =>
+    change P (f (orbit f n x)) at hp
+    change deadlineMass rank (d + (n + 1)) (trace x) ≤
+      deadlineMass rank d (trace (f (orbit f n x)))
+    rw [show d + (n + 1) = (d + 1) + n by omega]
+    exact (ih (d + 1) (hback _ hp)).trans (deadline_transition_gain rank d (hlocal _ hp))
+
+/-- Every proper trace doubles in at most R+1 iterations, even with
+    context-dependent blocks, births and arbitrary ordering. -/
+theorem ranked_length_doubles {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (R : ℕ) (rank : A → ℕ) (hr : ∀ a, rank a ≤ R)
+    (hback : ∀ x, P (f x) → P x)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (x : S) (hp : P (orbit f (R + 1) x)) :
+    2 * (trace x).length ≤ (trace (orbit f (R + 1) x)).length := by
+  have hg := deadline_orbit_gain f P trace rank hback hlocal (R + 1) 0 x hp
+  rw [Nat.zero_add, deadlineMass_full rank R hr, deadlineMass_zero] at hg
+  exact hg
+
+theorem ranked_length_doubles_iterated {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (R : ℕ) (rank : A → ℕ) (hr : ∀ a, rank a ≤ R)
+    (hback : ∀ x, P (f x) → P x)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (q : ℕ) (x : S) (hp : P (orbit f (q * (R + 1)) x)) :
+    2^q * (trace x).length ≤ (trace (orbit f (q * (R + 1)) x)).length := by
+  induction q with
+  | zero => simp [orbit]
+  | succ q ih =>
+    rw [Nat.succ_mul, orbit_add] at hp ⊢
+    have hprev := orbit_proper_backward f P hback (R + 1)
+      (orbit f (q * (R + 1)) x) hp
+    have hg := ranked_length_doubles f P trace R rank hr hback hlocal
+      (orbit f (q * (R + 1)) x) hp
+    rw [pow_succ]
+    calc
+      (2^q * 2) * (trace x).length = 2 * (2^q * (trace x).length) := by ac_rfl
+      _ ≤ 2 * (trace (orbit f (q * (R + 1)) x)).length :=
+        Nat.mul_le_mul_left _ (ih hprev)
+      _ ≤ _ := hg
+
+theorem ranked_exponential_saturation {S A : Type*} (f : S → S) (P : S → Prop)
+    (trace : S → List A) (R : ℕ) (rank : A → ℕ) (hr : ∀ a, rank a ≤ R)
+    (hback : ∀ x, P (f x) → P x)
+    (hlocal : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)))
+    (M : ℕ) (hbound : ∀ x, P x → (trace x).length ≤ M)
+    (q : ℕ) (x : S) (hexcess : M < 2^q * (trace x).length) :
+    ¬ P (orbit f (q * (R + 1)) x) := by
+  intro hp
+  exact (not_lt_of_ge
+    ((ranked_length_doubles_iterated f P trace R rank hr hback hlocal q x hp).trans
+      (hbound _ hp))) hexcess
+
+/-- Combined finite result: derive the rank from unary edge/vertex
+    conditions, then apply the sharp exponential stopping criterion.
+    All local blocks are context-dependent, and all their occurrence
+    claims must hold jointly in the actual proper target trace. -/
+theorem edge_vertex_exponential_saturation {S A : Type*} [Fintype A] {p : ℕ}
+    (hp : 0 < p) (edge : A → Prop) (score : A → ℝ)
+    (phase : A → ZMod p) (event : ZMod p) (unary : A → A → Prop)
+    (hedge : ∀ a b, unary a b → edge a → edge b ∧ score a < score b)
+    (hvertex : ∀ a b, unary a b → ¬ edge a → ¬ edge b →
+      phase a ≠ event ∧ phase b = phase a + 1)
+    (f : S → S) (P : S → Prop) (trace : S → List A)
+    (hback : ∀ x, P (f x) → P x)
+    (hlocal : ∀ x, P (f x) → ∃ blocks : List (List A),
+      List.Forall₂ (UnaryOrBranch unary) (trace x) blocks ∧
+      List.Subperm blocks.flatten (trace (f x)))
+    (M : ℕ) (hbound : ∀ x, P x → (trace x).length ≤ M)
+    (q : ℕ) (x : S) (hexcess : M < 2^q * (trace x).length) :
+    ¬ P (orbit f (q * (Fintype.card A + p + 1)) x) := by
+  obtain ⟨rank, hr, hd⟩ := edge_vertex_unary_rank hp edge score phase event unary hedge hvertex
+  have hl : ∀ x, P (f x) → RankedTransition rank (trace x) (trace (f x)) := by
+    intro y hy
+    obtain ⟨blocks, hb, hc⟩ := hlocal y hy
+    exact ⟨blocks, unary_blocks_ranked unary rank hd hb, hc⟩
+  exact ranked_exponential_saturation f P trace _ rank hr hback hl M hbound q x hexcess
+
 end KKLMarkedContourGrowth
