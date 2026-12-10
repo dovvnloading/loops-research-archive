@@ -6366,5 +6366,50 @@
     "obligations": [
       "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR"
     ]
+  },
+  "blind-inverse-cloud-20261210": {
+    "guide": "contributions/blind_inverse_cloud_20261210/NOTE.md#blind-inverse-cloud-20261210",
+    "theorems": {
+      "formalization/weighted/BlindInverseCloud.lean": [
+        "root_sq",
+        "average_one_eq_pair",
+        "average_affine",
+        "mean_succ",
+        "one_second",
+        "one_fourth",
+        "one_sixth",
+        "second_at_two",
+        "two_fourth",
+        "fourth_at_three",
+        "two_sixth",
+        "sixth_at_three",
+        "centroid",
+        "centered_scale",
+        "observed_moments",
+        "one_step_similarity",
+        "two_step_similarity",
+        "two_step_any_nonzero_parameters",
+        "decode_scaled",
+        "decode_cloud",
+        "radial_expansion",
+        "radial_ne_zero",
+        "radial_eq_imp",
+        "radial_conj",
+        "intensity_scaled",
+        "intensity_cloud",
+        "parameter_eq_or_conj",
+        "parameterIntensity_conj",
+        "defect_cloud",
+        "one_sided_cross_defect",
+        "cross_defect_lipschitz",
+        "cloud_lipschitz",
+        "eq_of_approxClouds",
+        "singleton_fiber_of_intensity",
+        "connected_basis_of_intensity"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
