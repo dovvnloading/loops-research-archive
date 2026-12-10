@@ -6371,7 +6371,6 @@
     "guide": "contributions/persistent_parameter_joins_20261210/NOTE.md#persistent-parameter-joins-20261210",
     "theorems": {
       "formalization/weighted/PersistentParameterJoins.lean": [
-        "works",
         "limit_compact",
         "stage_inside_open",
         "clipped_component_limit",
@@ -6385,6 +6384,9 @@
         "parameter_bounds",
         "stage_antitone",
         "stage_compact",
+        "stage_one_eq_zero",
+        "stage_zero_test",
+        "orbit_coordinates",
         "openStage_open",
         "openStage_subset",
         "parameter_in_openStage",
@@ -6399,6 +6401,8 @@
         "ghostStage_compact",
         "ghostStage_antitone",
         "ghostStage_limit",
+        "ghostStage_padding",
+        "ghost_two_clock_succeeds",
         "ghost_one_clock_fails"
       ]
     },

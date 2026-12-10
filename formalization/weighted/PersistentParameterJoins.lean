@@ -6,7 +6,7 @@ import QuadraticEscape
 # Two-clock persistent local joins in the actual quadratic parameter plane
 
 The endpoint survival clock is independent of the carrier clock. The limit
-theorem works for any decreasing compact exhaustion with an interior cushion.
+result works for any decreasing compact exhaustion with an interior cushion.
 The specialization uses the actual bounded critical-orbit locus, not a model.
 -/
 namespace LoopsPersistentParameterJoins
@@ -334,6 +334,42 @@ theorem stage_compact (n : ℕ) : IsCompact (stage n) := by
   | succ n ih =>
     exact ih.inter_right (isClosed_le (critical_continuous (n+1)).norm continuous_const)
 
+/-- The first two carrier stages coincide. -/
+theorem stage_one_eq_zero : stage 1 = stage 0 := by
+  apply Subset.antisymm (stage_antitone (by decide : 0 ≤ 1))
+  intro c hc
+  refine ⟨hc, ?_⟩
+  change ‖QuadraticEscape.orbit c 1 0‖ ≤ 5
+  have hc' : ‖c‖ ≤ 4 := hc
+  simpa [QuadraticEscape.orbit] using hc'.trans (by norm_num : (4 : ℝ) ≤ 5)
+
+/-- An exact finite family of tests, for every endpoint clock. -/
+theorem stage_zero_test (r δ : ℝ) (hr : 0 ≤ r) (hd : δ ≤ r) (m : ℕ) :
+    StageTest stage r δ 0 m := by
+  intro x hx y hy hxy
+  have hx0 := stage_antitone (Nat.zero_le m) hx
+  have hy0 := stage_antitone (Nat.zero_le m) hy
+  have hs : stage 0 = closedBall (0 : ℂ) 4 := by
+    ext c
+    simp [stage, Metric.mem_closedBall, dist_zero_right]
+  have hp : IsPreconnected (stage 0 ∩ closedBall x r) := by
+    rw [hs]
+    exact ((convex_closedBall (0 : ℂ) 4).inter (convex_closedBall x r)).isPreconnected
+  exact hp.subset_connectedComponentIn ⟨hx0, mem_closedBall_self hr⟩ Subset.rfl
+    ⟨hy0, by change dist y x ≤ r; rw [dist_comm]; exact hxy.le.trans hd⟩
+
+/-- Real and imaginary coordinate recurrences, with integer coefficients. -/
+theorem orbit_coordinates (c : ℂ) (n : ℕ) :
+    (QuadraticEscape.orbit c (n+1) 0).re =
+      (QuadraticEscape.orbit c n 0).re^2 -
+      (QuadraticEscape.orbit c n 0).im^2 + c.re ∧
+    (QuadraticEscape.orbit c (n+1) 0).im =
+      2 * (QuadraticEscape.orbit c n 0).re *
+      (QuadraticEscape.orbit c n 0).im + c.im := by
+  constructor <;>
+    simp only [QuadraticEscape.orbit, pow_two, Complex.add_re, Complex.add_im,
+      Complex.mul_re, Complex.mul_im] <;> ring
+
 theorem openStage_open (n : ℕ) : IsOpen (openStage n) := by
   induction n with
   | zero => exact isOpen_lt continuous_norm continuous_const
@@ -492,6 +528,49 @@ theorem ghostStage_limit : (⋂ n, ghostStage n) = {0} := by
     intro n
     exact Or.inl ⟨by linarith [dyadic_pos n], by linarith [dyadic_pos n]⟩
 
+theorem ghostStage_padding (n : ℕ) :
+    (⋂ i, ghostStage i) ⊆ interior (ghostStage n) := by
+  rw [ghostStage_limit]
+  intro x hx
+  have he : x = 0 := hx
+  subst x
+  have hpos := dyadic_pos n
+  have hI : (0 : ℝ) ∈ Ioo (-(dyadic n)/2) (dyadic n/2) :=
+    ⟨by linarith, by linarith⟩
+  have hsub : Ioo (-(dyadic n)/2) (dyadic n/2) ⊆ ghostStage n := by
+    intro y hy
+    exact Or.inl ⟨hy.1.le, hy.2.le⟩
+  exact ((subset_interior_iff_isOpen.mpr isOpen_Ioo).trans (interior_mono hsub)) hI
+
+/-- One extra survival step suffices on the adversarial exhaustion. -/
+theorem ghost_two_clock_succeeds : PersistentJoin ghostStage := by
+  intro r hr
+  refine ⟨r, hr, fun n => ⟨n+1, Nat.le_succ n, ?_⟩⟩
+  intro x hx y hy hxy
+  have he : dyadic (n+1) = dyadic n/2 := by
+    unfold dyadic
+    rw [pow_succ]
+    ring
+  let I : Set ℝ := Icc (-(dyadic n)/2) (dyadic n/2)
+  have hpos := dyadic_pos n
+  have hsub : ghostStage (n+1) ⊆ I := by
+    intro z hz
+    rcases hz with hz | hz
+    · change -(dyadic (n+1))/2 ≤ z ∧ z ≤ dyadic (n+1)/2 at hz
+      change -(dyadic n)/2 ≤ z ∧ z ≤ dyadic n/2
+      rw [he] at hz
+      exact ⟨by linarith [hz.1], by linarith [hz.2]⟩
+    · have hz' : z = dyadic (n+1) := hz
+      change -(dyadic n)/2 ≤ z ∧ z ≤ dyadic n/2
+      rw [hz', he]
+      exact ⟨by linarith, le_rfl⟩
+  have hp : IsPreconnected (I ∩ closedBall x r) :=
+    ((convex_Icc (-(dyadic n)/2) (dyadic n/2)).inter
+      (convex_closedBall x r)).isPreconnected
+  exact hp.subset_connectedComponentIn ⟨hsub hx, mem_closedBall_self hr.le⟩
+    (fun _ hz => ⟨Or.inl hz.1, hz.2⟩)
+    ⟨hsub hy, by change dist y x ≤ r; rw [dist_comm]; exact hxy.le⟩
+
 /-- The one-clock replacement is false even for a singleton limit of
 decreasing compact sets. This holds at every positive joining radius. -/
 theorem ghost_one_clock_fails (r δ : ℝ) (hδ : 0 < δ) :
@@ -503,7 +582,8 @@ theorem ghost_one_clock_fails (r δ : ℝ) (hδ : 0 < δ) :
     Or.inl ⟨by linarith [dyadic_pos n], by linarith [dyadic_pos n]⟩
   have ht : dyadic n ∈ ghostStage n := Or.inr rfl
   have hdist : dist (0 : ℝ) (dyadic n) < δ := by
-    simpa [dist_comm, Real.dist_eq, abs_of_pos (dyadic_pos n)] using hn
+    rw [Real.dist_eq, zero_sub, abs_neg, abs_of_pos (dyadic_pos n)]
+    exact hn
   have hj := h 0 h0 (dyadic n) ht hdist
   exact ghost_disconnected (dyadic n) (dyadic_pos n)
     (connectedComponentIn_mono 0 inter_subset_left hj)

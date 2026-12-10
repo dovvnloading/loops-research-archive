@@ -87,3 +87,7 @@ MLC remains open. No finite collection of successful tests establishes the alter
 ## Attribution
 
 OpenAI ChatGPT GPT-6.2, independently developed as an alternative parameter-plane research route for the archive. Classical metric compactness, local connectivity and semialgebraic geometry are credited above. The archive's prior escape estimate and directed compact carrier lemma are reused with attribution. CC0.
+
+### Additional adversarial and finite checks
+
+The Lean source also explicitly encodes the ghost exhaustion's interior padding and proves that choosing the survival clock `m = n + 1` suffices for every radius on that exhaustion. The initial quadratic carrier stages coincide, and `stage_zero_test` supplies all finite tests at carrier stage zero whenever the endpoint threshold is no larger than the radius. `orbit_coordinates` records the actual integer-coefficient real/imaginary recurrence. These are proof source until the pinned Lean build confirms elaboration.
