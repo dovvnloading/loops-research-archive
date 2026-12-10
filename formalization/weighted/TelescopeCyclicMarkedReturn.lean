@@ -110,7 +110,8 @@ theorem deep_endpoint_full_degree (c : ℂ) {n : ℕ} {r R : ℝ}
       (connectedComponentIn_subset _ _)
   have hc : orbit c (n-1) c ∈ V := by
     have ha := suffix_anchor_image c (show 1≤n by omega)
-    rwa [show orbit c 1 0=c by simp [orbit]] at ha
+    rw [show orbit c 1 0=c by simp [orbit]] at ha
+    rwa [ha]
   have hi : InjOn (orbit c (n-1)) D :=
     (suffix_injective_of_signed c (j:=1) (by omega) (by omega) isOpen_ball
       (hsub hv) h.1.2.2.2.2.2).mono (suffix_mono c n 1 hsub)
