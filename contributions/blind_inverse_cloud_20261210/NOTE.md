@@ -109,8 +109,58 @@ Lean: singleton_fiber_of_intensity, connected_basis_of_intensity, connected_basi
 ### 6. Reproducibility and audit
 
 - `formalization/weighted/BlindInverseCloud.lean` contains the actual quadratic inverse-tree averaging proofs and the explicit conditional topological endpoint. Registered in the weighted Lake targets, physical bridge index, and source table (METADATA: no physical tower comparison established).
-- `check_exact.py` uses standard-library Gaussian rational arithmetic and Newton identities on monic iterate polynomials, independent of the Lean tree recurrence. It tests repeated roots, zero, small complex parameters, complex scaling, arbitrary seeds and exact polynomial aliasing, plus the cross-defect identity and the squared stability inequality. Finite regression, not proof. The contribution-intake workflow passed on commit 23a80f2637556640c0e7fb4c876429fb3ba641fd. The exact regression enumerates 252 affine moment cases, 63 depth-two aliases and 441 stability cases (756 total).
+- `check_exact.py` uses standard-library Gaussian rational arithmetic and Newton identities on monic iterate polynomials, independent of the Lean tree recurrence. It tests repeated roots, zero, small complex parameters, complex scaling, arbitrary seeds and exact polynomial aliasing, plus the cross-defect identity and the squared stability inequality. Finite regression, not proof. The contribution-intake workflow passed on commit 23a80f2637556640c0e7fb4c876429fb3ba641fd. The exact regression enumerates 189 affine moment cases, 63 depth-two aliases and 441 stability cases (693 total; also reproduced locally).
 - Lean was not installed in the authoring runtime. The first weighted-mathlib workflow failed on three elaboration errors in this module (mean_succ induction unfolding, intensity simplification, multiplication cancellation lemma name); the present revision repairs these. Successful kernel compilation and transitive-axiom audit have not yet been observed for the repaired revision. The pull request is deliberately a draft. Neither the finite check nor written argument certifies Lean elaboration.
+
+### 7. Real-affine stress test: an exact Joukowski alias at every depth
+
+The natural attempt to replace similarity charts by uniformly quasiconformal charts is false for the unrestricted seed protocol. Define \(J(z)=z+z^{-1}\) for \(z\ne0\). Direct algebra gives
+\[
+J(z^2)=J(z)^2-2,\qquad J(-z)=-J(z).
+\]
+Consequently the complete balanced inverse averages for \(c=0\) and \(d=-2\) intertwine under \(J\), at every depth \(n\) and every nonzero seed \(w\):
+\[
+A_n(-2,J(w);g)=A_n(0,w;g\circ J).
+\]
+Proof: for a root \(r\) of \(w\), \(J(r)\) is a square root of \(J(w)+2\), and \(J(-r)=-J(r)\). Apply the two-sign average lemma and induction, including multiplicities.
+
+For \(R>1\), take \(w=R^{2^n}\). All leaves of the zero-parameter cloud have norm \(R\). On that circle \(J(z)=L_R(z)=z+R^{-2}\bar z\), a real-linear chart whose singular values are \(1+R^{-2}\) and \(1-R^{-2}\). Its distortion ratio is \((R^2+1)/(R^2-1)\); its point displacement on the cloud is exactly \(1/R\). This supplies a common chart for the two clouds at any specified depth, and even the same chart across all depths when seeds are allowed to vary with depth. Both parameters belong to the actual Mandelbrot set (critical orbits 0 and 0,-2,2,2,...). They are not conjugate. Thus even exact affine cloud equivalence is not sufficient without a conformality constraint or an additional calibration. For large \(R\) the distortion ratio approaches one and the displacement approaches zero, but **the cloud radius grows without bound**. This example does not contradict stability on a uniformly bounded observation region, nor does it establish failure for seeds restricted to the filled Julia sets.
+
+Lean: joukowski_square, joukowski_neg, average_joukowski, squareHeight_pos, root_on_shell, average_on_shell, joukowski_on_shell, circleChart_displacement, circleChart_distortion, all_depth_affine_alias, alias_parameters_in_mandelbrot.
+
+### 8. Radial-diversity theorem: statistical enforcement of conformality
+
+The preceding alias works because there is only one radial population. Consider two complete balanced inverse clouds of \(f_c\), with arbitrary respective seeds and depths at least three, and write
+\[
+E_i=\mathbb E_i[z\bar z].
+\]
+Suppose one and the same nonconstant real-affine chart \(H(z)=az+b\bar z+t\) sends the two empirical measures to two complete balanced inverse clouds of \(f_d\), again with arbitrary seeds and depths at least three. Equality of empirical measures means equality of integrals against all complex test functions; no inverse genealogical correspondence is assumed.
+
+The centroids of all four clouds vanish, hence \(t=0\). Expanding the centered second moments gives
+\[
+m_{2,i}(H)=-a^2c-b^2\bar c+2abE_i.
+\]
+Both transformed moments equal \(-d\); subtracting gives \(2ab(E_1-E_2)=0\). If \(E_1\ne E_2\), then \(ab=0\). Nonconstancy means one coefficient is nonzero, so the chart is conformal or anticonformal. The exact second/fourth decoder from §3 then gives \(d=c\) or \(d=\bar c\). This is a genuine extension beyond prescribed similarities: the chart type is a **conclusion**, obtained from two marginal populations and only a common frame. The same argument applies to any four measures having these moment identities.
+
+For approximate second-moment agreement in the centered common chart, suppose each residual satisfies \(|m_{2,i}(H)+d|\le\varepsilon\). Subtracting and applying the triangle inequality yields
+\[
+|a||b||E_1-E_2|\le\varepsilon.
+\]
+If \(\max(|a|,|b|)\ge s>0\) and \(|E_1-E_2|\ge\Delta>0\), then
+\[
+\min(|a|,|b|)\le\varepsilon/(s\Delta).
+\]
+Thus two populations with uniform radial contrast suppress the minor coefficient even with imperfect moment matching. This bound controls anisotropy, not by itself the parameter error in an arbitrary nonlinear chart. Exact comparison of all four measures is stronger than needed for the exact theorem (first, second and fourth moments suffice); the quantitative anisotropy lemma needs only the two second moments.
+
+For the zero-parameter cloud, \(E=R^2\) exactly for a prescribed leaf radius \(R\), verified using the shell lemma. The Joukowski alias cannot be realized by a single nonconstant real-affine chart for two different radii: \(0,-2\) are neither equal nor conjugate. This explains precisely how the additional population breaks the loophole.
+
+Lean: average_add, average_scale, average_const, average_conj, radialEnergy_shell, realAffine_mean, realLinear_second, scaled_power_average, conj_scaled_power_average, eq_of_scaled_second_fourth, two_cloud_real_affine_rigidity, radial_contrast_anisotropy, radial_contrast_minor_coefficient.
+
+### 9. New analytic interface and limitations
+
+A candidate physical replacement for H4 now involves (i) two genuinely balanced inverse populations with distinct radial energies in the same actual global polynomial coordinate, (ii) one common observation chart, and (iii) sufficiently small moment defects. The contrast must stay uniformly positive for the quantitative result. The physical marked tower supplies none of these automatically. Separate charts fitted independently at different scales allow the alias; bounded dilatation alone is not a substitute. A complete three-generation local polynomial-like return is not automatically a full three-generation global quadratic inverse cloud. Those are separate construction and normalization obligations.
+
+All new results are written proofs with explicit Lean declarations; the new extension is pending kernel verification. No global gate is promoted.
 
 ## Dependencies
 
@@ -122,4 +172,4 @@ The balanced inverse clouds here consist of **all** inverse leaves of the actual
 
 ## Attribution
 
-Complex moments and their similarity invariants are classical (for background, Abu-Mostafa and Psaltis, *Recognitive Aspects of Moment Invariants*, IEEE TPAMI 6 (1984); Ghorbel et al., *Image reconstruction from a complete set of similarity invariants extracted from complex moments*, Pattern Recognition Letters 27 (2006), doi:10.1016/j.patrec.2006.01.001). Balanced preimage averages and their relation to moments are classical in complex dynamics (Barnsley, Geronimo and Harrington, *Geometry, electrostatic measure and orthogonal polynomials on Julia sets for polynomials*, Ergodic Theory and Dynamical Systems, doi:10.1017/S0143385700002108). The present packet uses direct elementary proofs and combines these ideas into a sharp unknown-seed depth-two alias versus depth-three rigidity comparison, with a division-free Lipschitz error bound and an explicitly conditional H4 interface. No claim that these elementary identities or the general use of moment invariants are new. The prior archive's compactness and quotient topology are separately credited above.
+The Joukowski semiconjugacy between the squaring map and the Chebyshev quadratic is classical; the alias and shared-frame radial-contrast argument here are elementary applications, not a claim of worldwide priority. Complex moments and their similarity invariants are classical (for background, Abu-Mostafa and Psaltis, *Recognitive Aspects of Moment Invariants*, IEEE TPAMI 6 (1984); Ghorbel et al., *Image reconstruction from a complete set of similarity invariants extracted from complex moments*, Pattern Recognition Letters 27 (2006), doi:10.1016/j.patrec.2006.01.001). Balanced preimage averages and their relation to moments are classical in complex dynamics (Barnsley, Geronimo and Harrington, *Geometry, electrostatic measure and orthogonal polynomials on Julia sets for polynomials*, Ergodic Theory and Dynamical Systems, doi:10.1017/S0143385700002108). The present packet uses direct elementary proofs and combines these ideas into a sharp unknown-seed depth-two alias versus depth-three rigidity comparison, with a division-free Lipschitz error bound and an explicitly conditional H4 interface. No claim that these elementary identities or the general use of moment invariants are new. The prior archive's compactness and quotient topology are separately credited above.

@@ -528,5 +528,373 @@ theorem connected_basis_of_approxClouds
           ((starRingEnd ℂ) (d : ℂ)) k L hk hL h)
       _ = _ := parameterIntensity_conj (d : ℂ)
 
+
+/-! ## Joukowski alias and common-chart radial-diversity rigidity -/
+
+theorem average_add (c : ℂ) (g h : ℂ → ℂ) (n : ℕ) (w : ℂ) :
+    average c (fun z => g z+h z) n w =
+      average c g n w+average c h n w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    simp only [average, ih]
+    ring
+
+theorem average_scale (c a : ℂ) (g : ℂ → ℂ) (n : ℕ) (w : ℂ) :
+    average c (fun z => a*g z) n w = a*average c g n w := by
+  simpa only [add_zero] using average_affine c a 0 g n w
+
+theorem average_const (c v : ℂ) (n : ℕ) (w : ℂ) :
+    average c (fun _ => v) n w = v := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    simp only [average, ih]
+    ring
+
+theorem average_conj (c : ℂ) (g : ℂ → ℂ) (n : ℕ) (w : ℂ) :
+    average c (fun z => (starRingEnd ℂ) (g z)) n w =
+      (starRingEnd ℂ) (average c g n w) := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    simp only [average, ih]
+    simp
+
+def joukowski (z : ℂ) : ℂ := z+z⁻¹
+
+theorem joukowski_square (z : ℂ) (hz : z ≠ 0) :
+    joukowski (z^2) = (joukowski z)^2-2 := by
+  unfold joukowski
+  field_simp [hz] <;> ring
+
+theorem joukowski_neg (z : ℂ) : joukowski (-z) = -joukowski z := by
+  unfold joukowski
+  rw [inv_neg]
+  ring
+
+/-- All balanced inverse generations intertwine, for every test function.
+There is no missing critical multiplicity or arbitrary matching assumption. -/
+theorem average_joukowski (g : ℂ → ℂ) (n : ℕ) (w : ℂ) (hw : w ≠ 0) :
+    average (-2) g n (joukowski w) =
+      average 0 (fun z => g (joukowski z)) n w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    let r := root 0 w
+    have hr : r^2 = w := by simpa [r] using root_sq 0 w
+    have hrne : r ≠ 0 := by
+      intro h
+      apply hw
+      rw [← hr,h]
+      norm_num
+    have hj := joukowski_square r hrne
+    rw [hr] at hj
+    have hjs : (joukowski r)^2 = joukowski w-(-2) := by
+      linear_combination -hj
+    change average (-2) (average (-2) g n) 1 (joukowski w) =
+      (average 0 (fun z => g (joukowski z)) n r +
+       average 0 (fun z => g (joukowski z)) n (-r))/2
+    rw [average_one_eq_pair (-2) (joukowski w) (joukowski r) (average (-2) g n) hjs,
+        ← joukowski_neg r, ih r hrne, ih (-r) (neg_ne_zero.mpr hrne)]
+
+/-- The radius of the seed for a prescribed leaf radius R. -/
+def squareHeight (R : ℝ) : ℕ → ℝ
+  | 0 => R
+  | n+1 => (squareHeight R n)^2
+
+theorem squareHeight_pos (R : ℝ) (hR : 0 < R) (n : ℕ) :
+    0 < squareHeight R n := by
+  induction n with
+  | zero => exact hR
+  | succ n ih =>
+    change 0 < (squareHeight R n)^2
+    positivity
+
+theorem root_on_shell (R : ℝ) (hR : 0 < R) (n : ℕ) (w : ℂ)
+    (hw : ‖w‖ = squareHeight R (n+1)) :
+    ‖root 0 w‖ = squareHeight R n := by
+  have h : ‖root 0 w‖^2 = (squareHeight R n)^2 := by
+    rw [← norm_pow,root_sq,sub_zero,hw,squareHeight]
+  exact (sq_eq_sq₀ (norm_nonneg _) (squareHeight_pos R hR n).le).mp h
+
+/-- Functions equal on the leaf shell give the same empirical integral. -/
+theorem average_on_shell (R : ℝ) (hR : 0 < R) (g h : ℂ → ℂ)
+    (he : ∀ z, ‖z‖ = R → g z = h z) (n : ℕ) (w : ℂ)
+    (hw : ‖w‖ = squareHeight R n) :
+    average 0 g n w = average 0 h n w := by
+  induction n generalizing w with
+  | zero => exact he w hw
+  | succ n ih =>
+    have hr := root_on_shell R hR n w hw
+    have hn : ‖-root 0 w‖ = squareHeight R n := by simpa only [norm_neg] using hr
+    change (average 0 g n (root 0 w)+average 0 g n (-root 0 w))/2 =
+      (average 0 h n (root 0 w)+average 0 h n (-root 0 w))/2
+    rw [ih _ hr,ih _ hn]
+
+/-- Complex notation for a genuinely real-affine chart. -/
+def realAffine (a b t z : ℂ) : ℂ := a*z+b*(starRingEnd ℂ) z+t
+
+def circleChart (R : ℝ) (z : ℂ) : ℂ :=
+  z+((R^2)⁻¹ : ℝ)*(starRingEnd ℂ) z
+
+theorem joukowski_on_shell (R : ℝ) (hR : 0 < R) (z : ℂ) (hzR : ‖z‖ = R) :
+    joukowski z = circleChart R z := by
+  have hz : z ≠ 0 := by
+    intro he
+    rw [he,norm_zero] at hzR
+    linarith
+  have hp : z*(starRingEnd ℂ) z = ((R^2 : ℝ) : ℂ) := by
+    rw [Complex.mul_conj,Complex.normSq_eq_norm_sq,hzR]
+  have hR2 : (R^2 : ℝ) ≠ 0 := pow_ne_zero _ hR.ne'
+  have hc : ((R^2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hR2
+  have hi : z*((((R^2)⁻¹ : ℝ) : ℂ)*(starRingEnd ℂ) z) = 1 := by
+    calc
+      _ = (((R^2)⁻¹ : ℝ) : ℂ)*(z*(starRingEnd ℂ) z) := by ring
+      _ = _ := by
+        rw [hp]
+        push_cast
+        exact inv_mul_cancel₀ hc
+  have hinv : z⁻¹ = (((R^2)⁻¹ : ℝ) : ℂ)*(starRingEnd ℂ) z := by
+    calc
+      _ = z⁻¹*(z*((((R^2)⁻¹ : ℝ) : ℂ)*(starRingEnd ℂ) z)) := by rw [hi,mul_one]
+      _ = _ := by rw [← mul_assoc,inv_mul_cancel₀ hz,one_mul]
+  unfold joukowski circleChart
+  rw [hinv]
+
+theorem circleChart_displacement (R : ℝ) (hR : 0 < R) (z : ℂ) (hzR : ‖z‖ = R) :
+    ‖circleChart R z-z‖ = 1/R := by
+  have h : circleChart R z-z = (((R^2)⁻¹ : ℝ) : ℂ)*(starRingEnd ℂ) z := by
+    unfold circleChart
+    ring
+  have hc : ‖(starRingEnd ℂ) z‖ = ‖z‖ := by simp
+  rw [h,norm_mul,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_pos (inv_pos.mpr (pow_pos hR 2)),hc,hzR]
+  field_simp [hR.ne'] <;> ring
+
+/-- The two singular-value bounds; for R>1 this is nondegenerate.
+The map is real-linear, with a nonzero anticonformal part. -/
+theorem circleChart_distortion (R : ℝ) (hR : 0 < R) (x y : ℂ) :
+    (1-(R^2)⁻¹)*‖x-y‖ ≤ ‖circleChart R x-circleChart R y‖ ∧
+      ‖circleChart R x-circleChart R y‖ ≤ (1+(R^2)⁻¹)*‖x-y‖ := by
+  let z := x-y
+  let t := (((R^2)⁻¹ : ℝ) : ℂ)*(starRingEnd ℂ) z
+  have he : circleChart R x-circleChart R y = z+t := by
+    simp only [circleChart,z,t,map_sub]
+    ring
+  have ht : ‖t‖ = (R^2)⁻¹*‖z‖ := by
+    have hc : ‖(starRingEnd ℂ) z‖ = ‖z‖ := by simp
+    dsimp only [t]
+    rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,
+      abs_of_pos (inv_pos.mpr (pow_pos hR 2)),hc]
+  have hl := norm_sub_le (z+t) t
+  rw [add_sub_cancel_right,ht] at hl
+  have hu := norm_add_le z t
+  rw [ht] at hu
+  rw [he]
+  change (1-(R^2)⁻¹)*‖z‖ ≤ ‖z+t‖ ∧ ‖z+t‖ ≤ (1+(R^2)⁻¹)*‖z‖
+  constructor <;> linarith only [hl,hu]
+
+/-- Exact affine alias for actual parameters 0 and -2 at every depth.
+The seeds are allowed to vary with depth. R>1 makes the map invertible,
+and arbitrarily large R makes its distortion arbitrarily small. -/
+theorem all_depth_affine_alias (R : ℝ) (hR : 1 < R) (n : ℕ) :
+    ∃ w v : ℂ, ‖w‖ = squareHeight R n ∧
+      ∀ g : ℂ → ℂ, average (-2) g n v =
+        average 0 (fun z => g (circleChart R z)) n w := by
+  let w : ℂ := (squareHeight R n : ℂ)
+  have hp : 0 < R := by linarith
+  have hw : ‖w‖ = squareHeight R n := by
+    dsimp only [w]
+    rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos (squareHeight_pos R hp n)]
+  have hne : w ≠ 0 := by
+    intro h
+    rw [h,norm_zero] at hw
+    exact (squareHeight_pos R hp n).ne' hw.symm
+  refine ⟨w,joukowski w,hw,?_⟩
+  intro g
+  rw [average_joukowski g n w hne]
+  exact average_on_shell R hp _ _
+    (fun z hz => congrArg g (joukowski_on_shell R hp z hz)) n w hw
+
+/-- Both parameters in the alias belong to the actual Mandelbrot locus. -/
+theorem alias_parameters_in_mandelbrot :
+    (0 : ℂ) ∈ QuadraticMixedSusceptibility.mandelbrot ∧
+      (-2 : ℂ) ∈ QuadraticMixedSusceptibility.mandelbrot := by
+  have h0 : ∀ n, QuadraticEscape.orbit 0 n 0 = 0 := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih => simp [QuadraticEscape.orbit,ih]
+  have h2 : ∀ n, QuadraticEscape.orbit (-2) n 0 = 0 ∨
+      QuadraticEscape.orbit (-2) n 0 = -2 ∨ QuadraticEscape.orbit (-2) n 0 = 2 := by
+    intro n
+    induction n with
+    | zero => exact Or.inl rfl
+    | succ n ih =>
+      rcases ih with h|h|h
+      · right; left
+        simp [QuadraticEscape.orbit,h]
+      · right; right
+        norm_num [QuadraticEscape.orbit,h]
+      · right; right
+        norm_num [QuadraticEscape.orbit,h]
+  constructor
+  · refine ⟨0,?_⟩
+    intro n
+    rw [h0 n,norm_zero]
+  · refine ⟨2,?_⟩
+    intro n
+    rcases h2 n with h|h|h <;> rw [h] <;> norm_num
+
+/-- Mean-square radius, represented as a real-valued complex integral. -/
+def radialEnergy (c : ℂ) (n : ℕ) (w : ℂ) : ℂ :=
+  average c (fun z => z*(starRingEnd ℂ) z) n w
+
+theorem radialEnergy_shell (R : ℝ) (hR : 0 < R) (n : ℕ) (w : ℂ)
+    (hw : ‖w‖ = squareHeight R n) :
+    radialEnergy 0 n w = ((R^2 : ℝ) : ℂ) := by
+  unfold radialEnergy
+  calc
+    _ = average 0 (fun _ => ((R^2 : ℝ) : ℂ)) n w := by
+      apply average_on_shell R hR _ _ _ n w hw
+      intro z hz
+      rw [Complex.mul_conj,Complex.normSq_eq_norm_sq,hz]
+    _ = _ := average_const 0 _ n w
+
+theorem realAffine_mean (c a b t : ℂ) (n : ℕ) (w : ℂ) :
+    average c (realAffine a b t) (n+3) w = t := by
+  unfold realAffine
+  rw [average_add,average_add,average_scale,average_scale,average_conj,
+    mean_succ c (n+2),average_const]
+  simp
+
+/-- Radial energy is the only cross term in the second harmonic moment. -/
+theorem realLinear_second (c a b : ℂ) (n : ℕ) (w : ℂ) :
+    average c (fun z => (a*z+b*(starRingEnd ℂ) z)^2) (n+3) w =
+      -a^2*c-b^2*(starRingEnd ℂ) c+2*a*b*radialEnergy c (n+3) w := by
+  have hfun : (fun z : ℂ => (a*z+b*(starRingEnd ℂ) z)^2) =
+      (fun z => a^2*z^2+b^2*(starRingEnd ℂ) (z^2)+(2*a*b)*(z*(starRingEnd ℂ) z)) := by
+    funext z
+    rw [map_pow]
+    ring
+  rw [hfun,average_add,average_add,average_scale,average_scale,average_scale,
+    average_conj,second_at_two c (n+1)]
+  simp only [map_neg,radialEnergy]
+  ring
+
+theorem scaled_power_average (c a : ℂ) (n k : ℕ) (w : ℂ) :
+    average c (fun z => (a*z)^k) n w =
+      a^k*average c (fun z => z^k) n w := by
+  simp only [mul_pow]
+  exact average_scale c (a^k) (fun z => z^k) n w
+
+theorem conj_scaled_power_average (c b : ℂ) (n k : ℕ) (w : ℂ) :
+    average c (fun z => (b*(starRingEnd ℂ) z)^k) n w =
+      b^k*(starRingEnd ℂ) (average c (fun z => z^k) n w) := by
+  simp only [mul_pow,← map_pow]
+  rw [average_scale,average_conj]
+
+theorem eq_of_scaled_second_fourth (c d a : ℂ) (ha : a ≠ 0)
+    (h2 : -d = a^2*(-c)) (h4 : d^2-d = a^4*(c^2-c)) :
+    d = c := by
+  have hD := decode_scaled d 1 one_ne_zero
+  simp only [one_pow,one_mul] at hD
+  have hC := decode_scaled c a ha
+  rw [← h2,← h4] at hC
+  exact hD.symm.trans hC
+
+/-- A shared real-affine observation chart for two radially distinct
+complete inverse clouds must be conformal or anticonformal. All four
+depths and all four seeds may differ. No branch labeling survives. -/
+theorem two_cloud_real_affine_rigidity
+    (c d a b t w₁ w₂ v₁ v₂ : ℂ) (n₁ n₂ m₁ m₂ : ℕ)
+    (hnon : a ≠ 0 ∨ b ≠ 0)
+    (hE : radialEnergy c (n₁+3) w₁ ≠ radialEnergy c (n₂+3) w₂)
+    (h₁ : ∀ g : ℂ → ℂ, average d g (m₁+3) v₁ =
+      average c (fun z => g (realAffine a b t z)) (n₁+3) w₁)
+    (h₂ : ∀ g : ℂ → ℂ, average d g (m₂+3) v₂ =
+      average c (fun z => g (realAffine a b t z)) (n₂+3) w₂) :
+    t = 0 ∧ a*b = 0 ∧ (d = c ∨ d = (starRingEnd ℂ) c) := by
+  have hm := h₁ (fun z => z)
+  change average d (fun z => z) (m₁+3) v₁ =
+    average c (realAffine a b t) (n₁+3) w₁ at hm
+  rw [mean_succ d (m₁+2),realAffine_mean] at hm
+  have ht : t = 0 := hm.symm
+  have hp := h₁ (fun z => z^2)
+  have hq := h₂ (fun z => z^2)
+  rw [second_at_two d (m₁+1)] at hp
+  rw [second_at_two d (m₂+1)] at hq
+  simp only [realAffine,ht,add_zero] at hp hq
+  rw [realLinear_second] at hp hq
+  have hzero : (2*a*b)*(radialEnergy c (n₁+3) w₁-radialEnergy c (n₂+3) w₂) = 0 := by
+    linear_combination hq-hp
+  have hz : 2*a*b = 0 := (mul_eq_zero.mp hzero).resolve_right (sub_ne_zero.mpr hE)
+  have hab : a*b = 0 := by linear_combination hz/2
+  refine ⟨ht,hab,?_⟩
+  have hfirst := h₁ (fun z => z^2)
+  have hfourth := h₁ (fun z => z^4)
+  rw [second_at_two d (m₁+1)] at hfirst
+  rw [fourth_at_three] at hfourth
+  rcases mul_eq_zero.mp hab with ha|hb
+  · have hbne : b ≠ 0 := hnon.resolve_left (fun h => h ha)
+    simp only [realAffine,ha,zero_mul,zero_add,ht,add_zero] at hfirst hfourth
+    rw [conj_scaled_power_average,second_at_two c (n₁+1)] at hfirst
+    rw [conj_scaled_power_average,fourth_at_three] at hfourth
+    simp only [map_neg,map_pow,map_sub] at hfirst hfourth
+    exact Or.inr (eq_of_scaled_second_fourth ((starRingEnd ℂ) c) d b hbne hfirst hfourth)
+  · have hane : a ≠ 0 := hnon.resolve_right (fun h => h hb)
+    simp only [realAffine,hb,zero_mul,add_zero,ht] at hfirst hfourth
+    rw [scaled_power_average,second_at_two c (n₁+1)] at hfirst
+    rw [scaled_power_average,fourth_at_three] at hfourth
+    exact Or.inl (eq_of_scaled_second_fourth c d a hane hfirst hfourth)
+
+/-- Quantitative suppression of the anticonformal/conformal product.
+Only two second-moment errors enter; not even a whole-cloud matching is
+required. A common chart is essential. -/
+theorem radial_contrast_anisotropy
+    (c d a b w v : ℂ) (n m : ℕ) (e : ℝ)
+    (h₁ : ‖average c (fun z => (a*z+b*(starRingEnd ℂ) z)^2) (n+3) w+d‖ ≤ e)
+    (h₂ : ‖average c (fun z => (a*z+b*(starRingEnd ℂ) z)^2) (m+3) v+d‖ ≤ e) :
+    ‖a‖*‖b‖*‖radialEnergy c (n+3) w-radialEnergy c (m+3) v‖ ≤ e := by
+  let X := average c (fun z => (a*z+b*(starRingEnd ℂ) z)^2) (n+3) w
+  let Y := average c (fun z => (a*z+b*(starRingEnd ℂ) z)^2) (m+3) v
+  have hid : X-Y = (2*a*b)*(radialEnergy c (n+3) w-radialEnergy c (m+3) v) := by
+    dsimp only [X,Y]
+    rw [realLinear_second,realLinear_second]
+    ring
+  have hbound : ‖X-Y‖ ≤ 2*e := by
+    calc
+      _ = ‖(X+d)-(Y+d)‖ := by congr 1; ring
+      _ ≤ ‖X+d‖+‖Y+d‖ := norm_sub_le _ _
+      _ ≤ 2*e := by
+        change ‖X+d‖ ≤ e at h₁
+        change ‖Y+d‖ ≤ e at h₂
+        linarith only [h₁,h₂]
+  have hn : ‖(2*a*b)*(radialEnergy c (n+3) w-radialEnergy c (m+3) v)‖ =
+      2*‖a‖*‖b‖*‖radialEnergy c (n+3) w-radialEnergy c (m+3) v‖ := by
+    simp only [norm_mul]
+    norm_num
+  rw [hid,hn] at hbound
+  linarith only [hbound]
+
+/-- If the dominant coefficient is noncollapsing and radial contrast is
+positive, the smaller coefficient has a quantitative upper bound. -/
+theorem radial_contrast_minor_coefficient (a b : ℂ) (Δ s e : ℝ)
+    (hΔ : 0 ≤ Δ) (hs : s ≤ max ‖a‖ ‖b‖)
+    (hprod : ‖a‖*‖b‖*Δ ≤ e) :
+    s*Δ*min ‖a‖ ‖b‖ ≤ e := by
+  have hm : max ‖a‖ ‖b‖ * min ‖a‖ ‖b‖ = ‖a‖*‖b‖ := by
+    rcases le_total ‖a‖ ‖b‖ with h|h
+    · rw [max_eq_right h,min_eq_left h,mul_comm]
+    · rw [max_eq_left h,min_eq_right h]
+  calc
+    _ = s*min ‖a‖ ‖b‖*Δ := by ring
+    _ ≤ (max ‖a‖ ‖b‖ * min ‖a‖ ‖b‖)*Δ :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hs (le_min (norm_nonneg _) (norm_nonneg _))) hΔ
+    _ = ‖a‖*‖b‖*Δ := by rw [hm]
+    _ ≤ e := hprod
+
 end
 end BlindInverseCloud
