@@ -603,7 +603,7 @@ theorem defect_bounds {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     constructor <;> nlinarith [mul_nonneg ha0 (sub_nonneg.mpr hr1)]
   | succ k ih =>
     have h := pulse_minus_bounds ha0 ha1 hr0 hr1 k
-    rw [show k.succ = k+1 by rfl, defect_succ]
+    rw [defect_succ]
     push_cast
     have h₁ := mul_nonneg (sub_nonneg.mpr hr1) h.1
     have h₂ := mul_le_mul_of_nonneg_left h.2 (sub_nonneg.mpr hr1)
@@ -617,10 +617,9 @@ theorem energy_balance (a r : ℝ) (N : ℕ) :
   induction N with
   | zero => simp [traceEnergy,survival,partialMass,squareMass,driftCharge]
   | succ N ih =>
-    rw [show N.succ = N+1 by rfl]
     simp only [traceEnergy,squareMass,driftCharge,Finset.sum_range_succ] at ih ⊢
     rw [survival_succ]
-    unfold defect pulse
+    unfold defect pulse at ih ⊢
     linear_combination ih
 
 theorem reciprocal_square_step (k : ℕ) :
@@ -654,7 +653,7 @@ theorem reciprocal_square_sum (N : ℕ) :
   cases N with
   | zero => norm_num
   | succ N =>
-    exact (reciprocal_square_sum_succ N).trans (by positivity)
+    exact (reciprocal_square_sum_succ N).trans (by linarith [inv_nonneg.mpr (show 0 ≤ (N:ℝ)+1 by positivity)])
 
 theorem squareMass_bounds {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (N : ℕ) :
@@ -797,7 +796,7 @@ theorem energy_clock_prefix (n m : ℕ) (hn : 0 < n) (hm : m ≤ n) :
   have hsL := mul_le_mul_of_nonneg_left hsq.1 (show 0 ≤ a/2 by positivity)
   have hsU := mul_le_mul_of_nonneg_left hsq.2 (show 0 ≤ a/2 by positivity)
   have hN : (N:ℝ) ≤ ((2^n:ℕ):ℝ) := by
-    exact_mod_cast (show (2:ℕ)^m ≤ 2^n by gcongr)
+    exact_mod_cast (show (2:ℕ)^m ≤ 2^n by gcongr <;> norm_num)
   have hclock : (N:ℝ)*(1-r) ≤ 1 := by
     have h := mul_le_mul_of_nonneg_right hN (sub_nonneg.mpr hr.2.le)
     exact h.trans_eq (dyadic_damping_clock n)
@@ -823,7 +822,7 @@ theorem energy_clock (n m : ℕ) (hn : 0 < n) :
     rw [clockValue_saturated n n hn le_rfl, abs_le] at hprefix
     rw [clockValue_saturated n m hn hnm, abs_le]
     have hmono := traceEnergy_mono (alpha n) (radius n)
-      (show (2:ℕ)^n ≤ 2^m by gcongr)
+      (show (2:ℕ)^n ≤ 2^m by gcongr <;> norm_num)
     have hbound := family_energy_sharp n (2^m) hn
     have ha := alpha_bounds n hn
     constructor <;> nlinarith [hprefix.1,hprefix.2,sq_nonneg (alpha n)]
