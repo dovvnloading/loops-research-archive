@@ -6613,5 +6613,42 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "algebraic-necklaces-20261210": {
+    "guide": "contributions/algebraic_necklaces_20261210/NOTE.md#algebraic-necklaces-20261210",
+    "theorems": {
+      "formalization/weighted/AlgebraicNecklaces.lean": [
+        "is",
+        "necklace_root_iff",
+        "necklace_monic_degree",
+        "necklace_root_norm",
+        "quadratic_lower",
+        "parameter_le_orbit",
+        "parameter_le_of_four",
+        "necklace_parameter_bound",
+        "escape_step_three",
+        "escape_tail_four",
+        "escape_log_argument_bound",
+        "phase_term_bound",
+        "phase_term_exp",
+        "exponential_ledger",
+        "phase_clock_succ",
+        "phase_clock_step",
+        "phase_clock_tail",
+        "phase_clock_limit",
+        "actual_phase_correction",
+        "bernoulli_lower",
+        "collar_power_bounds",
+        "grid_iff_tail",
+        "uniform_limit_tail",
+        "tail_modulus_limit",
+        "grid_limit_iff",
+        "needle_short_pair",
+        "needle_adjacent"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
