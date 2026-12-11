@@ -80,7 +80,9 @@ theorem logTail_add (c : ℂ) (n k l : ℕ) :
   induction l with
   | zero => simp [logTail]
   | succ l ih =>
-    simp only [Nat.add_succ, logTail, ih, Nat.add_assoc, add_assoc]
+    change logTail c n (k+l) + correction c (n+(k+l)) =
+      logTail c n k + (logTail c (n+k) l + correction c ((n+k)+l))
+    rw [ih, Nat.add_assoc n k l, add_assoc]
 
 /-- Finite complex, not merely radial, logarithmic error budget. -/
 theorem logTail_bound (c : ℂ) (n : ℕ) (h : 4 ≤ ‖P n c‖) (k : ℕ) :
@@ -95,7 +97,8 @@ theorem logTail_bound (c : ℂ) (n : ℕ) (h : 4 ≤ ‖P n c‖) (k : ℕ) :
       _ ≤ (weight n-weight (n+k))*(3/8)+weight (n+k+1)*(3/8) :=
         add_le_add ih (correction_bound c (n+k) hk)
       _ = (weight n-weight (n+(k+1)))*(3/8) := by
-        rw [Nat.add_succ, weight_succ]; ring
+        have he : n+(k+1) = (n+k)+1 := by omega
+        rw [he, weight_succ (n+k)]; ring
 
 theorem logTail_cauchy (c : ℂ) (n : ℕ) (h : 4 ≤ ‖P n c‖) :
     CauchySeq (logTail c n) := by
@@ -142,7 +145,7 @@ theorem first_escape_shell (c : ℂ) (hc : ‖c‖ ≤ 4)
   | zero => simpa [hn0,P,orbit] using hc.trans (by norm_num : (4:ℝ) ≤ 20)
   | succ k =>
     have hk := hmin k (by omega)
-    rw [hn0,P_succ]
+    rw [P_succ]
     calc
       ‖(P k c)^2+c‖ ≤ ‖(P k c)^2‖+‖c‖ := norm_add_le _ _
       _ = ‖P k c‖^2+‖c‖ := by rw [norm_pow]
