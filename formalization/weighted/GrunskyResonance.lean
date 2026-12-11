@@ -76,11 +76,12 @@ theorem liftPoly_monic_degree (q n : ℕ) :
           have hp := Polynomial.natDegree_pow_le (p := orbitQ n) (n := i)
           rw [orbitQ_degree] at hp
           have he : ((faber (q+1)).coeff i).natDegree + i*2^n < (q+1)*2^n := by
-            have hprod := Nat.mul_le_mul_left (2^n) (show i+1≤q+1 by omega)
-            have hgap := Nat.mul_le_mul_right (q+1-i) (show 1≤(2:ℕ)^n by omega)
-            have hsum : (i+(q+1-i))*2^n=(q+1)*2^n := by rw [Nat.add_sub_of_le hri.le]
-            rw [Nat.add_mul] at hsum
-            nlinarith
+            have hgap : q+1-i ≤ (q+1-i)*2^n := by
+              simpa using Nat.mul_le_mul_left (q+1-i) (show 1≤(2:ℕ)^n by omega)
+            have hlt : ((faber (q+1)).coeff i).natDegree < q+1-i := by omega
+            have hsum : i*2^n+(q+1-i)*2^n=(q+1)*2^n := by
+              rw [← Nat.add_mul,Nat.add_sub_of_le hri.le]
+            omega
           omega)
       have hh : 0<(q+1)*2^n := by positivity
       omega
@@ -149,7 +150,7 @@ theorem smallB_square :
 
 theorem B_functional : B^2+PowerSeries.C (Polynomial.X:CP)*PowerSeries.X^2=dilate B := by
   have h := congrArg dilate smallB_square
-  rw [map_add,map_pow,map_mul,← B_is_dilate,← B_is_dilate] at h
+  simp only [map_add,map_pow,map_mul,← B_is_dilate] at h
   have hC (a : CP) : dilate (PowerSeries.C a)=PowerSeries.C a := by
     exact (dilate.commutes a)
   have hX : dilate PowerSeries.X=PowerSeries.X^2 := by
@@ -288,7 +289,39 @@ theorem peak_ratio_bound {A B C D r s : ℝ} (hA : 0≤A) (hB : 0<B)
   calc
     A/B ≤ (C*r^L)/B := div_le_div_of_nonneg_right hupper hB.le
     _ ≤ (C*r^L)/(D*s^L) := div_le_div_of_nonneg_left (by positivity) hpos hlower
-    _ = _ := by rw [div_pow]; ring
+    _ = _ := by
+      rw [div_pow]
+      field_simp
+      <;> ring
+
+/-- The exact strong defect when a norm-preserving sequence has a weak limit
+of smaller norm. The analytic application identifies the lost norm with the
+filled Julia Dirichlet form. -/
+theorem weak_norm_defect {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (u : ℕ → E) (v : E) (N : ℝ) (hn : ∀ n, ‖u n‖^2=N)
+    (hi : Tendsto (fun n => (inner ℂ (u n) v).re) atTop (𝓝 (‖v‖^2))) :
+    Tendsto (fun n => ‖u n-v‖^2) atTop (𝓝 (N-‖v‖^2)) := by
+  have hc : Tendsto (fun _ : ℕ => N) atTop (𝓝 N) := tendsto_const_nhds
+  have hv : Tendsto (fun _ : ℕ => ‖v‖^2) atTop (𝓝 (‖v‖^2)) := tendsto_const_nhds
+  have h := (hc.sub (hi.const_mul 2)).add hv
+  have he : (fun n => ‖u n-v‖^2) =
+      fun n => N-2*(inner ℂ (u n) v).re+‖v‖^2 := by
+    funext n
+    rw [norm_sub_sq (𝕜:=ℂ),hn]
+  rw [he]
+  convert h using 1
+  ring
+
+/-- Every fixed finite frequency window misses precisely the limiting
+complement mass. This does not interchange the frequency and parameter limits. -/
+theorem tail_defect_limit {I : Type*} (u : ℕ → L2 I) (v : L2 I) (N : ℝ)
+    (hn : ∀ n, ‖u n‖^2=N)
+    (hc : ∀ i, Tendsto (fun n => u n i) atTop (𝓝 (v i))) (s : Finset I) :
+    Tendsto (fun n => ‖u n-head s (u n)‖^2)
+      atTop (𝓝 (N-∑ i ∈ s, ‖v i‖^2)) := by
+  have hN : Tendsto (fun _ : ℕ => N) atTop (𝓝 N) := tendsto_const_nhds
+  have h := hN.sub (energy_tendsto s (fun n i => u n i) (fun i => v i) hc)
+  simpa only [head_energy,hn] using h
 
 end
 end GrunskyResonance

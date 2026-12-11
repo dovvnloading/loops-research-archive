@@ -6682,7 +6682,8 @@
         "peak_norm_le",
         "peak_at_minus_two",
         "peak_eq_only",
-        "peak_strict"
+        "peak_strict",
+        "dyadic_compression_entry"
       ],
       "formalization/weighted/GrunskyResonance.lean": [
         "orbitQ_monic",
@@ -6705,7 +6706,9 @@
         "finite_mask_preserves_limit",
         "peak_measure_upper",
         "peak_measure_lower",
-        "peak_ratio_bound"
+        "peak_ratio_bound",
+        "weak_norm_defect",
+        "tail_defect_limit"
       ]
     },
     "obligations": [

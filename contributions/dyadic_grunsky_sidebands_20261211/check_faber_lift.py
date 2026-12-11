@@ -68,6 +68,10 @@ def dyn_rows(qmax,order):
                 composed[2*j]=add(composed.get(2*j,{}),mon)
         assert F[2*q]=={i:p for i,p in composed.items() if p}
     for q in range(1,qmax+1):
+        for m in range(1,qmax+1):
+            assert scale(R[q].get(q+m,{}),Q(m)) == scale(R[m].get(m+q,{}),Q(q))
+            if q%2 != m%2: assert not R[q].get(q+m,{})
+    for q in range(1,qmax+1):
         ev={n:sum(x*(-2)**j for j,x in p.items()) for n,p in R[q].items()}
         assert {n:x for n,x in ev.items() if x}=={0:Q(1),2*q:Q(1)}
     return F,R,checks
@@ -96,6 +100,8 @@ def param_rows(qmax,order,F,R):
     U=C;d=1;cases=checks=0
     for _ in range(4):
         U=add(mul(U,U,order),shift(C,2*d-1));U={i:x for i,x in U.items() if i<=order};d*=2
+        for e in (2,4,8,16):
+            if d+e<=order: assert U.get(d+e,Q(0)) == (Q(1,4) if d==e else 0)
         up=[{0:Q(1)}]
         for q in range(1,qmax+1):up.append(mul(up[-1],U,order))
         for q in range(1,qmax+1):

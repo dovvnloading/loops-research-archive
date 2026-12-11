@@ -156,3 +156,77 @@ GrunskyResonance.lean connects the composed polynomial to the actual quadratic o
 The exact rational regression check_faber_lift.py is independent of the Lean proof. It checked 584 normalized dynamical coefficients, 4 doubled polynomial/row identities, 8 Chebyshev rows, and 1,460 normalized coefficients across 20 parameter-clock compositions. The same test independently constructs the parameter series by the Jungreis/Ewing–Schober recursion.
 
 The analytic identification of the two uniformizations, Grunsky area formula, harmonic-measure zero-area input, radial boundary/Parseval and Stokes arguments are explicitly imported classical analysis or written proofs; they have not been fully kernel-formalized. No proof of MLC, no claimed identification with a KKL marked response, no ledger promotion, no claim of worldwide priority. The new Lean source is subject to actual final-head CI; earlier compiler errors in DyadicGrunskySidebands were used to repair that source. No independent human referee review.
+
+
+## 8. An exact discontinuity law at positive-area Julia sets
+
+There is a distinct obstruction to strong operator compactness in the field
+itself. The map c -> G_c is weak-operator continuous on M: each fixed entry
+is a polynomial in c times a normalization, and the common contraction
+bound extends finite-vector convergence to weak operator convergence.
+If area(K_c*)=0, G_c* is isometric, so the coordinate-saturation argument
+gives strong convergence G_c_i -> G_c* for every c_i -> c* in M, not
+only for zero-area approximants. By symmetry the adjoints converge
+strongly too.
+
+Conversely, the full support of omega and the Dujardin–Favre theorem
+give zero-area parameters c_i -> c* at every boundary point c*.
+For these isometries, for each fixed vector x,
+
+    ||G_c_i x-G_c* x||^2 -> ||x||^2-||G_c* x||^2.
+
+This is the inner-product identity for the squared norm of a difference
+and weak convergence. For finite x the right side equals
+
+    (1/pi) int_(K_c*) |sum_q x_q (F_q^c*)'/sqrt(q)|^2 dA.
+
+In particular the defect for x=e_1 is area(K_c*)/pi. If area is positive
+there cannot be strong continuity at c*. This proves that the
+strong-operator (and strong-adjoint) continuity locus of the field on
+the actual parameter boundary is precisely the zero-area filled Julia
+locus. This is not a claim about local connectivity of parameter space.
+
+There is also an exact frequency escape interpretation. For a finite
+output cutoff J, use norm one of the approximating rows and coefficient
+convergence to obtain
+
+    lim_i sum_(m>J)|G_c_i(1,m)|^2
+       = 1-sum_(m<=J)|G_c*(1,m)|^2.
+
+Then let J tend to infinity. The resulting iterated limit is exactly
+area(K_c*)/pi. The lost mass does not vanish with increasingly large
+fixed observation windows; it migrates to unbounded frequencies.
+
+The doubling identity repeats the norm defect at every dyadic dilation.
+If K is any compact operator on the dynamical frequency Hilbert space,
+the vectors e_(2^n) are weakly null, and for each fixed i,
+
+    ||G_c_i-G_c*+K|| >= ||(G_c_i-G_c*) e_1||.
+
+Hence
+
+    liminf_i ||G_c_i-G_c*||_ess >= sqrt(area(K_c*)/pi).
+
+The same argument with repeated dilation of finitely supported x
+gives the stronger bound sqrt(||I-G_c*^*G_c*||) in place of the
+first-row bound. Indeed the exact repeated block identity shows
+||G_c-G_c'||_ess=||G_c-G_c'|| for all connected c,c'.
+The difference decomposes into identical blocks at every valuation,
+so compact perturbations cannot reduce its norm.
+
+Positive-area quadratic Julia sets are actual, not hypothetical:
+X. Buff and A. Chéritat, Quadratic Julia sets with positive area,
+Annals of Mathematics 176 (2012), 673–746,
+https://doi.org/10.4007/annals.2012.176.2.1, constructs examples
+with Cremer fixed points and infinitely satellite-renormalizable
+examples on the boundary. Thus the field really has strong-operator
+discontinuities, even though all its finite entries are continuous.
+
+The lost norm is an explicit Dirichlet-area defect. A compactification
+using only weak matrix entries would lose it. The Lean declarations
+weak_norm_defect and tail_defect_limit give the Hilbert norm identity
+and finite-window limiting mass transfer; the actual area formula,
+boundary density and operator interpretation are the written analytic
+bridges.
+
+The same independent regression also checks 64 exact Grunsky symmetry entries, all their cross-parity zeros, and 16 exact parameter dyadic compression entries.

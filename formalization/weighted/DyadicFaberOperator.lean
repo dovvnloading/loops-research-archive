@@ -252,7 +252,10 @@ theorem normEval_shift {p : FP} {q i : ℕ} (hdeg : p.natDegree≤i) (hi : i≤q
   apply sum_congr rfl
   intro j hj
   have hj' : j≤i := by have := mem_range.mp hj; omega
-  rw [← mul_assoc,← pow_add,show q-i+(i-j)=q-j by omega]
+  calc
+    _ = PowerSeries.X^(q-i+(i-j))*(PowerSeries.C (p.coeff j)*B^j) := by
+      rw [show q-i+(i-j)=q-j by omega]
+    _ = _ := by rw [pow_add]; ring
 
 /-- Actual normalized Faber Laurent row, with c still a polynomial variable. -/
 def row (q : ℕ) : PS := normEvalHom q (faber q)
@@ -308,7 +311,8 @@ theorem row_low (q r : ℕ) (hr : r≤q) :
         · rw [PowerSeries.coeff_X_pow_mul',show n+1-(n+1-r)=r by omega,
             if_pos le_rfl,Nat.sub_self,PowerSeries.coeff_C_mul,
             ih (n+1-r) (by omega) 0 (by omega)]
-          simp [headCoeff,h]
+          rw [headCoeff,show n+1-(n+1-r)=r by omega]
+          simp [h]
         · intro i hi hne
           rw [PowerSeries.coeff_X_pow_mul']
           split_ifs with hle
@@ -478,6 +482,31 @@ theorem peak_eq_only {c : ℂ} (hc : ‖c‖≤2) (he : ‖peak c‖=1) : c=-2 :
 
 theorem peak_strict {c : ℂ} (hc : ‖c‖≤2) (hne : c≠-2) :
     ‖peak c‖<1 := lt_of_le_of_ne (peak_norm_le hc) (fun h => hne (peak_eq_only hc h))
+
+/-- Exact compression on dyadic indices for a symmetric row matrix with the
+quadratic Faber low-frequency gap and the first diagonal coefficient. -/
+theorem dyadic_compression_entry (G : ℕ → ℕ → ℂ)
+    (hs : ∀ i j, G i j=G j i)
+    (hg : ∀ n j, j+1 < 2^(n+1) → G (2^(n+1)) j=0)
+    (hd : ∀ n, G (2^(n+1)) (2^(n+1))=(1/4:ℂ))
+    (n m : ℕ) :
+    G (2^(n+1)) (2^(m+1))=if n=m then (1/4:ℂ) else 0 := by
+  have gap (a b : ℕ) (hab : a<b) : (2:ℕ)^(a+1)+1 < 2^(b+1) := by
+    have hp : (2:ℕ) ≤ 2^(a+1) := by
+      calc
+        2 = 2^1 := by norm_num
+        _ ≤ 2^(a+1) := pow_le_pow_right₀ (by norm_num) (by omega)
+    have hq : (2:ℕ)^(a+1+1) ≤ 2^(b+1) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    rw [pow_succ] at hq
+    omega
+  by_cases h : n=m
+  · subst m; simpa using hd n
+  · rw [if_neg h]
+    rcases lt_or_gt_of_ne h with hnm | hmn
+    · rw [hs]
+      exact hg m _ (gap n m hnm)
+    · exact hg n _ (gap m n hmn)
 
 end
 end DyadicFaberOperator

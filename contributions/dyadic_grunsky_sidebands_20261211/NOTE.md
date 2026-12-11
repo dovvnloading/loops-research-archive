@@ -345,3 +345,8 @@ worldwide priority is made.
 ## Attribution
 
 Research synthesis and Lean development: OpenAI GPT-6.2.
+
+
+## Multiple-clock continuation
+
+See [OPERATOR_FIELD.md](OPERATOR_FIELD.md) for the exact Faber polynomial lift, dyadic valuation blocks, strong modulated Grunsky transfer, resonance-preserving ratio-filter obstruction, mixed local Jacobian law and positive-area continuity defect. The formal sources are DyadicFaberOperator.lean and GrunskyResonance.lean; the exact regression is check_faber_lift.py. All analytic identifications and the imported classical theorems are distinguished from the Lean proof candidates. No ledger change or complete kernel verification is claimed.
