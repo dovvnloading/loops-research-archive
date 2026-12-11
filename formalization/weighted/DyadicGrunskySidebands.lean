@@ -40,7 +40,7 @@ theorem stage_agrees (n j : ℕ) (hj : j ≤ n) : stage n j = dyn j := by
     by_cases h : j=n+1
     · subst j
       rfl
-    · rw [stage, if_neg h]
+    · simp only [stage, if_neg h]
       exact ih (by omega)
 
 theorem dyn_zero : dyn 0 = 1 := by simp [dyn,stage]
@@ -51,7 +51,8 @@ theorem dyn_succ (n : ℕ) :
         (∑ i ∈ range n, dyn (i+1)*dyn (n-i)) -
         (if n=0 then X else 0)) := by
   change stage (n+1) (n+1) = _
-  rw [stage, if_pos rfl, stage_agrees n ((n+1)/2) (by omega)]
+  simp only [stage, if_pos rfl]
+  rw [stage_agrees n ((n+1)/2) (by omega)]
   have h : (∑ i ∈ range n, stage n (i+1)*stage n (n-i)) =
       ∑ i ∈ range n, dyn (i+1)*dyn (n-i) := by
     apply sum_congr rfl
@@ -63,7 +64,6 @@ theorem dyn_succ (n : ℕ) :
 theorem dyn_one : dyn 1 = C (-1/2)*X := by
   rw [show (1:ℕ)=0+1 by rfl,dyn_succ]
   norm_num
-  ring
 
 /-- No later harmonic can contribute a positive Laurent mode above
 its own polynomial degree. -/
@@ -94,7 +94,7 @@ theorem dyn_degree (k : ℕ) : (dyn k).natDegree ≤ k := by
       have hx : (if n=0 then (X:ℚ[X]) else 0).coeff r = 0 := by
         split_ifs with h
         · have hr' : r ≠ 1 := by omega
-          simp [Polynomial.coeff_X,hr']
+          simp [Polynomial.coeff_X,hr'.symm]
         · simp
       rw [hh,hs,hx]
       ring
@@ -107,9 +107,8 @@ theorem eval_dyn_succ (c : ℂ) (n : ℕ) :
         (∑ i ∈ range n, aeval c (dyn (i+1))*aeval c (dyn (n-i))) -
         (if n=0 then c else 0)) := by
   rw [dyn_succ]
-  simp only [map_mul,map_sub,map_sum,Polynomial.aeval_C,Polynomial.aeval_X,
-    map_ite,map_zero]
-  norm_num
+  by_cases h : (n+1)%2=0 <;> by_cases hz : n=0 <;>
+    simp [h,hz,map_sum,Polynomial.aeval_C,Polynomial.aeval_X] <;> norm_num
 
 theorem eval_dyn_unique (c : ℂ) (a : ℕ → ℂ) (h0 : a 0=1)
     (hs : ∀ n : ℕ, a (n+1) = (1/2:ℂ) *
@@ -135,7 +134,7 @@ def top (k : ℕ) : ℚ := (dyn k).coeff k
 
 theorem top_zero : top 0=1 := by simp [top,dyn_zero]
 
-theorem top_one : top 1=-(1/2:ℚ) := by simp [top,dyn_one]
+theorem top_one : top 1=-(1/2:ℚ) := by norm_num [top,dyn_one]
 
 /-- The leading coefficient recurrence drops the lower degree
 Böttcher term. It is exactly the square-root series recurrence. -/
@@ -188,7 +187,7 @@ theorem leadingSeries_square : leadingSeries^2 = 1-PowerSeries.X := by
     have he := top_succ n
     by_cases hn : n=0
     · subst n
-      simp [top_one]
+      norm_num [top_one]
     · have hn' : n+1≠1 := by omega
       simp [hn,hn'] at he ⊢
       linarith
@@ -197,7 +196,9 @@ theorem leading_deriv :
     (PowerSeries.C (2:ℚ)) * leadingSeries *
       PowerSeries.derivative ℚ leadingSeries = -1 := by
   have h := congrArg (PowerSeries.derivative ℚ) leadingSeries_square
-  simpa [PowerSeries.derivative_pow,show (2:ℕ)-1=1 by decide,← PowerSeries.C_eq_natCast] using h
+  have hC : PowerSeries.C (2:ℚ) = (2:PowerSeries ℚ) := by norm_num
+  rw [hC]
+  simpa [PowerSeries.derivative_pow,show (2:ℕ)-1=1 by decide,mul_assoc] using h
 
 theorem leading_linear_identity :
     PowerSeries.C (2:ℚ) * (1-PowerSeries.X) *
@@ -232,9 +233,8 @@ theorem top_negative (k : ℕ) : top (k+1)<0 := by
     have hn := mul_neg_of_pos_of_neg hp ih
     have he : top (k+2)<0 := by
       apply neg_of_mul_neg_right ?_ hq.le
-      rw [mul_comm,← h]
-      -- The preceding equality is used by the linear inequality below.
-      all_goals try linarith
+      rw [mul_comm,h]
+      exact hn
     exact he
 
 /-- A squared-coefficient identity, convenient for avoiding square
@@ -299,7 +299,7 @@ def sidebandIndex (d k : ℕ) (j : ℤ) : ℤ :=
   (2*(k:ℤ)-1)*(d:ℤ)+j
 
 theorem later_band_zero (a : ℕ → ℤ → ℂ)
-    (hs : ∀ l j, j < -(l:ℤ) → a l j=0)
+    (hs : ∀ (l : ℕ) (j : ℤ), j < -(l:ℤ) → a l j=0)
     {d k l : ℕ} (hkl : k<l) (hd : 0<d) {j : ℤ}
     (hclock : j+(k:ℤ)+1 < 2*(d:ℤ)) :
     a l (sidebandIndex d k j-(2*(l:ℤ)-1)*(d:ℤ))=0 := by
@@ -320,7 +320,7 @@ def band (a : ℕ → ℤ → ℂ) (d k : ℕ) (j : ℤ) : ℂ :=
   readout a d k (sidebandIndex d k j)
 
 theorem readout_cut (a : ℕ → ℤ → ℂ)
-    (hs : ∀ l j, j < -(l:ℤ) → a l j=0)
+    (hs : ∀ (l : ℕ) (j : ℤ), j < -(l:ℤ) → a l j=0)
     {d k K : ℕ} (hkK : k≤K) (hd : 0<d) {j : ℤ}
     (hclock : j+(k:ℤ)+1 < 2*(d:ℤ)) :
     readout a d K (sidebandIndex d k j)=band a d k j := by
@@ -370,7 +370,8 @@ theorem band_tendsto (a : ℕ → ℤ → ℂ)
       a (i+1) (j+2*((k:ℤ)-(i:ℤ))*(d:ℤ))) atTop (𝓝 0) := by
     have hh := tendsto_finset_sum (range k) (fun i hi => hterm i hi)
     simpa using hh
-  have h := tendsto_const_nhds.add hsum
+  have hc : Tendsto (fun _ : ℕ => a (k+1) j) atTop (𝓝 (a (k+1) j)) := tendsto_const_nhds
+  have h := hc.add hsum
   simpa only [band_succ,add_zero] using h
 
 /-- Independent finite-row energy saturation: a finite set of identified
