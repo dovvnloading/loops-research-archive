@@ -175,3 +175,78 @@ of general signed/complex spectra need not be monotone, and the
 Lean: weighted_kernel_norm_sq, low_kernel_budget, high_kernel_budget,
 arbitrary_complex_abel_defect, complex_abel_limit. These declarations
 are proof candidates until final-head CI confirms them.
+
+
+## 6. Connection to the actual Mandelbrot exterior, without assuming MLC
+
+The existing mlc_boundary_spectral_program_20261111.md already gives a
+Fejer-polynomial uniform-Cauchy criterion for MLC, and
+mlc_logarithmic_area_tail_barrier_20261112.md already proves an
+inverse-logarithmic area-tail obstruction from imported ray landings.
+The following consequence is a different, phase-preserving sharp-cutoff
+bridge. It does not assume the boundary extension that it is testing.
+
+Use the actual Laurent expansion and classical Gronwall area theorem
+exactly as in the existing spectral program:
+
+    Psi(w)=w-1/2+sum_(j>=1)b_j w^(-j), |w|>1,
+    H=sum_(j>=1)j |b_j|^2 < infinity.
+
+Let P_N(z)=sum_(1<=j<=N)b_j z^j and F(z)=sum_(j>=1)b_j z^j.
+For t_N=1-1/N, apply the phase-independent Abel estimate with
+c_k=b_(k+1) exp(i(k+1) theta). For any K<=N, split the coefficients
+at K and apply the same estimate to the zero-padded tail. This gives
+
+    sup_theta |P_N(exp(i theta))-F(t_N exp(i theta))|
+       <= (1/N) sum_(j<=K)j |b_j| + sqrt(2 sum_(j>K)j |b_j|^2).
+
+The finite head bound uses 1-t_N^j<=j/N. With fixed K the first term
+tends to zero, and then K can be increased because H is finite. Thus
+the discrepancy tends to zero uniformly in angle, without any
+continuity or landing assumption. This is the crucial extra use of
+the finite energy theorem, rather than merely invoking bounded H.
+
+For t_N<=t<=t_(N+1), the derivative bound obtained by Cauchy-Schwarz,
+
+    |F'(t exp(i theta))| <= sqrt(H)/(1-t^2),
+
+implies |F(t exp(i theta))-F(t_N exp(i theta))|<=sqrt(H)/N.
+For 2^m<=N<2^(m+1), weighted Cauchy-Schwarz also gives
+
+    sup_theta |P_N(exp(i theta))-P_(2^m)(exp(i theta))|
+       <= sqrt(sum_(j>2^m)j |b_j|^2).
+
+The last inequality uses sum_(2^m<j<=N)1/j<=1. Hence as t tends to
+one, the dyadic sharp spectral readout at the corresponding frequency
+scale differs uniformly by o(1) from the physical radial readout.
+
+In particular, put Q_m(theta)=exp(i theta)-1/2+P_(2^m)(exp(-i theta)).
+For each angle theta the full exterior prime-end impression is the set
+
+    intersection_(ell>=1) closure(
+      union_(m>=ell) {Q_m(phi): angular_distance(phi,theta)<1/ell}).
+
+Indeed both sides are sequential cluster sets in the plane: use the
+uniform matching estimate above in the forward direction and the
+specific positive heights t_(2^m) in the reverse direction. The
+explicit leading term of Psi(1/(t exp(-i phi))) also tends uniformly
+to exp(i phi). Fixed phi=theta gives the analogous radial cluster
+set statement. In particular a singleton radial cluster set is not
+silently identified with a full impression.
+
+It follows, with the same classical Caratheodory input as the prior
+spectral program, that MLC is equivalent to uniform Cauchy convergence
+of the unsmoothed dyadic sharp Laurent truncations Q_m. This is not a
+new solution: the angle-uniform infinite Cauchy condition is still
+open. The impression identity additionally preserves all cluster
+points even at nonlanding angles, unlike a criterion restricted to
+continuous boundary extensions.
+
+The analytic/area/prime-end inputs and cluster-limit corollaries are
+written mathematics, not claimed as completed Lean formalizations.
+The formalized phase-independent kernel inequality is the new
+quantitative ingredient. The exact Gaussian-rational regression
+check_complex_abel.py passed 315 coefficient sequences (45 exact
+weighted Cauchy-Schwarz saturators). No assertion of priority for
+these classical Fourier/Abel tools, no changes to the earlier ledger
+or claims of actual tower construction.

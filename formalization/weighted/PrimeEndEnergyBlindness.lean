@@ -848,7 +848,7 @@ theorem weighted_kernel_norm_sq {ι : Type*} (s : Finset ι) (w h : ι → ℝ)
     apply Finset.sum_congr rfl
     intro i hi
     simp [g,div_pow,sq_abs,Real.sq_sqrt (hw i hi).le]
-  have hfg : ∑ i ∈ s, f i*g i = ∑ i ∈ s, |h i|*‖c i‖ := by
+  have hfg : ∑ i ∈ s, f i*g i = ∑ i ∈ s, |h i| * ‖c i‖ := by
     apply Finset.sum_congr rfl
     intro i hi
     have hn : Real.sqrt (w i) ≠ 0 := (Real.sqrt_pos.2 (hw i hi)).ne'
@@ -857,21 +857,21 @@ theorem weighted_kernel_norm_sq {ι : Type*} (s : Finset ι) (w h : ι → ℝ)
     <;> ring
   have hCS := Finset.sum_mul_sq_le_sq_mul_sq s f g
   rw [hfg,hf,hg] at hCS
-  have htriangle : ‖∑ i ∈ s, (h i:ℂ)*c i‖ ≤ ∑ i ∈ s, |h i|*‖c i‖ := by
+  have htriangle : ‖∑ i ∈ s, (h i:ℂ)*c i‖ ≤ ∑ i ∈ s, |h i| * ‖c i‖ := by
     calc
       _ ≤ ∑ i ∈ s, ‖(h i:ℂ)*c i‖ := norm_sum_le _ _
       _ = _ := by simp [norm_mul,Complex.norm_real,Real.norm_eq_abs]
-  have hnon : 0 ≤ ∑ i ∈ s, |h i|*‖c i‖ :=
+  have hnon : 0 ≤ ∑ i ∈ s, |h i| * ‖c i‖ :=
     Finset.sum_nonneg (fun _ _ => by positivity)
   have hsq := mul_le_mul htriangle htriangle (norm_nonneg _) hnon
-  exact (show ‖∑ i ∈ s, (h i:ℂ)*c i‖^2 ≤ (∑ i ∈ s, |h i|*‖c i‖)^2 by
+  exact (show ‖∑ i ∈ s, (h i:ℂ)*c i‖^2 ≤ (∑ i ∈ s, |h i| * ‖c i‖)^2 by
     nlinarith).trans hCS
 
 theorem low_kernel_budget {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
     {N : ℕ} (hc : (N:ℝ)*(1-t)=1) :
     ∑ k ∈ range N, (1-t^(k+1))^2/((k:ℝ)+1) ≤ 1 := by
   calc
-    _ ≤ ∑ k ∈ range N, 1-t := by
+    _ ≤ ∑ k ∈ range N, (1-t) := by
       apply Finset.sum_le_sum
       intro k hk
       have hj : 0 < (k:ℝ)+1 := by positivity
