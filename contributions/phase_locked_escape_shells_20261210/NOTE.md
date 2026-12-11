@@ -562,3 +562,282 @@ lower semicomputable. Neither upper semicomputability nor a
 decision algorithm for MLC follows. The path-lifting and
 dual infimum/supremum characterization in this subsection are
 written consequences, not additional Lean kernel claims.
+
+
+## III. Escape-derivative rigidity and sparse dangerous angular cells
+
+The goal here is a direct dynamical restriction on the collision mechanism,
+not another arbitrary approximation criterion. Let \(d_n=2^n\),
+\(p_n(u)=Q_n^{-1}(4^{1/d_n}u)\), and let
+\[
+ J_0=1,\qquad J_{n+1}=2P_nJ_n+1,\qquad
+ a_n(u)=|J_n(p_n(u))|^{-1}.
+\]
+The derivative is with respect to the parameter, not the dynamical
+phase-space multiplier. By induction \(J_n=P_n'\). The proof in Section 2
+that the normalized root is univalent on \(|P_n|>2\) makes \(J_n\ne0\)
+there, including every contour point.
+
+### A. Physical one-generation motion is comparable to the inverse tangent
+
+For every \(u\in S^1\) and every \(n\ge0\),
+\[
+ \boxed{\frac25a_{n+1}(u)\le |p_{n+1}(u)-p_n(u)|
+                     \le80a_{n+1}(u).} \tag{III.1}
+\]
+This is a two-sided comparison on the actual parameter contours.
+
+Indeed, set \(c=p_n(u)\), \(D=d_{n+1}\), \(c'=p_{n+1}(u)\).
+Then \(P_{n+1}(c')=4u^D\) and
+\(P_{n+1}(c)=16u^D+c\), with \(|c|\le4\).
+On the raw half-plane \(\Re W>2\) choose the holomorphic branch
+\[
+ h(W)=Q_{n+1}^{-1}\big(u\exp(D^{-1}\operatorname{Log}W)\big).
+\]
+This is injective, because the principal root is injective on the
+half-plane and the normalized inverse is injective. It satisfies
+\(P_{n+1}(h(W))=u^D W\), hence \(h(4)=c'\) and
+\(|h'(4)|=1/|J_{n+1}(c')|\).
+The normalized-root correction identity in Section 2 ensures
+\(h(16+c/u^D)=c\): this is a specified lifted sheet, not a freely chosen
+root of \(P_{n+1}(x)=P_{n+1}(c)\).
+Explicitly \(Q_{n+1}(c)=Q_n(c)\exp(D^{-1}\Log(1+c/P_n(c)^2))\),
+and \(\Log(16+c/u^D)=\log16+\Log(1+c/(16u^D))\).
+
+Use \(W=4/(1-z)\), the conformal bijection from the disk onto
+\(\Re W>2\) taking zero to 4. For \(v=c/u^D\) the outer point
+corresponds to \(z=(12+v)/(16+v)\). Since \(|v|\le4\),
+\[
+ 2/5\le |z|\le4/5.
+\]
+The lower inequality follows from \(|12+v|\ge8,\ |16+v|\le20\).
+For the upper inequality, expand squares:
+\[
+25|12+v|^2-16|16+v|^2=-496+88\Re v+9|v|^2\le0.
+\]
+The normalized disk schlicht growth theorem, applied to \(h(4/(1-z))\)
+whose derivative at zero has magnitude \(4a_{n+1}(u)\), gives
+\[
+ 4a_{n+1}(u)\frac{|z|}{(1+|z|)^2}
+ \le|c-c'|\le
+ 4a_{n+1}(u)\frac{|z|}{(1-|z|)^2}.
+\]
+The claimed constants follow (not claimed optimal).
+
+### B. A finite global energy budget from disjoint physical escape bands
+
+Let \(\mathcal A_n=\{3<|P_n|<5\}\). At \(|P_n|\ge3\),
+\(|c|\le|P_n|\): if \(|c|\ge3\), start at \(P_0=c\) and use
+\(|P_{j+1}|\ge |P_j|^2-|c|\ge2|P_j|\); otherwise immediate.
+Thus once a parameter enters \(\mathcal A_n\), every later iterate
+has modulus greater than six. The bands are pairwise disjoint.
+If \(n\ge1\), every point in \(\mathcal A_n\) has \(|c|<3\):
+otherwise \(|P_1|\ge6\) and subsequent moduli grow. These facts
+are exact quadratic orbit statements.
+
+Write \(V_n=\operatorname{Area}(\mathcal A_n)/\pi\); consequently
+\(\sum_{n\ge1}V_n\le9\). The bands are outside M; subtracting its area
+would improve the bound but is not needed.
+
+For fixed \(n\ge1\) and fixed raw unit phase \(\xi\), the \(d_n\)
+preimages of \(4\xi\) are exactly \(p_n(u)\) with \(u^{d_n}=\xi\).
+The open disk \(B(4\xi,1)\) lies in \(3<|W|<5\).
+It has \(d_n\) distinct inverse branches of \(P_n\), with pairwise
+disjoint image domains in \(\mathcal A_n\); this follows directly
+by lifting the \(d_n\) roots on this simply connected disk to the
+univalent \(Q_n\) inverse, retaining the sheet labels.
+For each branch \(H\) centered at \(p_n(u)\), the area formula and
+the mean-square inequality for holomorphic \(H'\) give
+\[
+ \operatorname{Area}(H(B(4\xi,1)))=
+ \int_{B(4\xi,1)}|H'|^2\,dA\ge\pi|H'(4\xi)|^2=\pi a_n(u)^2.
+\]
+The inequality also follows by expanding \(H'\) in its disk power
+series and integrating on concentric smaller disks, then taking the
+increasing limit. Summing disjoint images proves the **finite raw
+fiber budget**, uniformly in \(\xi\):
+\[
+ \boxed{\sum_{u^{d_n}=\xi}a_n(u)^2\le V_n,\qquad
+        \sum_{n\ge1}V_n\le9.} \tag{III.2}
+\]
+The weaker disk-only version follows from the classical Koebe
+quarter theorem: the branch image contains the physical disk of
+radius \(a_n(u)/4\). Its finite packing inequality (across arbitrary
+positive depths and same-depth disjoint branches) is proved in Lean,
+with total squared reciprocal-tangent budget 144 instead of 9.
+The area-formula strengthening above is written.
+
+In particular \(\alpha_n=\max_{u\in S^1}a_n(u)\) satisfies
+\[
+ \sum_{n\ge1}\alpha_n^2\le9,\quad \alpha_n\to0,\quad
+ \sum_{n\ge1}\max_u|p_n(u)-p_{n-1}(u)|^2\le57600.
+\]
+Hence successive contours converge uniformly *to one another*,
+and the minimum actual \(|P_n'|\) on \(|P_n|=4\) tends to infinity.
+This is not uniform convergence of the contours themselves.
+
+Integrate III.2 over the raw angle with normalized Haar measure.
+The covering \(u\mapsto u^{d_n}\) averages the \(d_n\) inverse
+phases, so \(\int a_n(u)^2\,d\sigma(u)\le 2^{-n}V_n\).
+By III.1, Cauchy--Schwarz (first for finite sums, then monotone
+convergence), and the triangle inequality in \(L^2\),
+\[
+ \boxed{\left\|\sum_{n\ge N}|p_n-p_{n-1}|\right\|_{L^2(\sigma)}
+  \le80\sqrt{2^{1-N}\sum_{n\ge N}V_n}.} \tag{III.3}
+\]
+The same bound holds for the \(L^2\) norm of the difference between
+\(p_{N-1}\) and the almost-everywhere limit of the contours. In
+particular the contour sequence converges in \(L^2\) at least
+exponentially in the depth, with absolute pointwise convergence
+almost everywhere, whether or not MLC is true. This shows why
+mean-square error alone cannot resolve the collision conjecture.
+
+At a *fixed* escaped parameter, the true derivative recurrence
+also gives \(|J_{n+1}|\ge 2|P_n||J_n|-1\ge5|J_n|\)
+when \(|P_n|\ge3,\ |J_n|\ge1\). It does **not** compare the
+moving parameters \(p_n(u)\) and \(p_{n+1}(u)\). A purported
+contraction proof confusing these parameters would be invalid.
+
+### C. Polynomial sparsification of the exponentially large phase grid
+
+At depth \(n\ge1\), partition the angular circle into \(32d_n\)
+equal half-open cells, centered at
+\[
+ u_{n,j}=\exp(2\pi i j/(32d_n)),\quad 0\le j<32d_n.
+\]
+Use circular distance to assign each point to its nearest center;
+ties are assigned consistently. For \(u\) in its cell,
+\[
+ |4u^{d_n}-4u_{n,j}^{d_n}|\le\pi/8<1/2.
+\]
+On the raw inverse disk of radius one about \(4u_{n,j}^{d_n}\),
+the lift at \(u\) is the same branch as at the center: the short
+raw circular arc stays in the disk and the continuous normalized
+phase lift fixes the sheet. By Koebe derivative distortion at
+normalized radius at most \(1/2\),
+\[
+ a_n(u)\le\frac{1+1/2}{(1-1/2)^3}a_n(u_{n,j})=12a_n(u_{n,j}).
+\]
+The grid separates into 32 residue classes modulo 32, each
+class a single raw fiber, so
+\[
+ \sum_{j=0}^{32d_n-1}a_n(u_{n,j})^2\le32V_n .
+\]
+
+Take \(\tau_n=1/(n+1)^2\). Call a cell active if its center
+has \(a_n>\tau_n/12\). Let \(H_n\) denote the union of the active
+cells, \(M_n\) their number. Then
+\[
+ \boxed{M_n\le4608(n+1)^4 V_n,\qquad
+       \sum_{n\ge1}\frac{M_n}{(n+1)^4}\le41472.} \tag{III.4}
+\]
+Thus only polynomially many angular cells can be dangerous at
+each depth, although the grid itself has exponentially many cells.
+All centers and derivative comparisons are algebraic: the phase
+centers are roots of unity, \(P_n(p_n(u_{n,j}))=4u_{n,j}^{d_n}\),
+and normalized sheet selection is as in Sections 3 and II.G.
+No floating-point root ordering is allowed. We claim sparsity of
+the output, not polynomial running time in n.
+
+On every inactive cell, III.1 gives
+\(|p_n(u)-p_{n-1}(u)|\le80\tau_n\).
+If \(\widehat D_n(u)=\mathbf 1_{H_n}(u)(p_n(u)-p_{n-1}(u))\),
+then for any \(M\ge N\ge1\)
+\[
+ \boxed{\sup_u\left|p_M(u)-p_{N-1}(u)
+           -\sum_{n=N}^M\widehat D_n(u)\right|\le 80/N.} \tag{III.5}
+\]
+This preserves the *signed complex displacement*; do not replace
+the active sum by its absolute values in an equivalence claim.
+By the phase and height estimates of Section 2 and the ordinary
+uniform-limit criterion (or the single-contour invariant II.5),
+MLC holds iff \(p_n\) converges uniformly. Therefore
+\[
+ \boxed{\mathrm{MLC}\ \Longleftrightarrow\
+ \lim_{N\to\infty}\sup_{M\ge N,u\in S^1}
+      \left|\sum_{n=N}^M\widehat D_n(u)\right|=0.} \tag{III.6}
+\]
+This is an exact pruning theorem: all but the polynomially sparse
+active cells can be discarded with a certified uniform error.
+The remaining mechanism is coherent signed drift across
+overlapping cells, not the behavior of all \(2^n\) phases.
+
+### D. A concrete obstruction to non-MLC, and what it does not prove
+
+Let \(T_N=\sum_{n\ge N}\alpha_n^2\), which tends to zero by III.2.
+For a block of depths \(N,\ldots,M\) and phase \(u\), let \(K\)
+count the active levels containing \(u\) in that block.
+III.5 and finite Cauchy--Schwarz give
+\[
+ |p_M(u)-p_{N-1}(u)|\le80/N+80\sqrt{K T_N}. \tag{III.7}
+\]
+In particular an eventual uniform bound on the number of
+overlapping active levels per phase would prove MLC, without any
+renormalization or width hypothesis. More generally \(K T_N\to0\)
+uniformly over future finite blocks suffices.
+
+If MLC is false, failure of the uniform Cauchy criterion supplies
+some \(\epsilon>0\) and arbitrarily late blocks and phases with
+displacement at least \(\epsilon\). For every sufficiently large
+cutoff \(N\) a block starting no earlier than \(N\) has
+\[
+ \boxed{K\ge \epsilon^2/(25600 T_N)}
+\]
+(by taking \(80/N\le\epsilon/2\)). Thus arbitrarily many distinct
+levels of sparse active cells must have a common angular point,
+and their **signed** displacements must fail to cancel. There is
+no claim that a single infinite nested active chain follows from
+arbitrarily long finite overlaps. A binary tree with marks only on
+branches which first take a right turn after \(m\) left turns and
+then take \(m\) further steps has arbitrarily long finite marked
+branches but no infinite branch with infinitely many marks.
+Moreover sparsity and square summability alone do not prove
+bounded overlap: nested cells can carry nonsummable amplitudes
+\(1/n\) with finite squared mass. These are explicit failures of
+the tempting shortcuts, not counterexamples to MLC.
+
+The set \(E=\limsup H_n\) has Hausdorff dimension zero: each
+active cell has arc length \(2\pi/(32\,2^n)\), and for every
+\(s>0\), the sum of the \(s\)-powers of diameters of active cells
+in the tail tends to zero by III.4. Outside E the contour samples
+converge absolutely (only finitely many active steps). They also
+give the ordinary nontangential exterior limit: any exterior
+sequence tending in a fixed Stolz cone to phase u has a first
+radius-four crossing n tending to infinity, with height comparable
+to \(2^{-n}\) by Section 2. Its normalized phase differs from u
+by \(O(2^{-n})\). In the normalized raw coordinate, radial motion
+from \(|P_n|\in[4,20]\) to 4 at fixed phase is in the same
+holomorphic inverse sheet; its physical distance is at most
+\(16\alpha_n\). To justify the bound, \(1/P_n'\) is holomorphic
+on \(|P_n|>2\) and, for \(n\ge1\), tends to zero at infinity.
+The maximum modulus principle on \(|P_n|\ge4\) bounds its norm
+by \(\alpha_n\). A raw radial path of length at most 16 proves
+the estimate. On the contour the derivative with respect to the
+angular coordinate has magnitude \(4d_n a_n\), so changing phase
+by arc length \(O(2^{-n})\) moves the point by \(O(\alpha_n)\).
+This tends to zero. Hence a non-singleton full impression at an
+angle outside E, if one exists, necessarily involves tangential
+approach. Classical radial and nontangential convergence results
+are not novel here; III.4--III.7 are the explicit orbit-polynomial
+sparsification and quantitative overlap restriction.
+
+### E. Verification boundary
+
+The actual tangent recurrence, fixed-parameter expansion,
+cross-generation disjointness, radius-three containment,
+raw Möbius ratio, finite Koebe constants, physical disk packing,
+inverse tangent disk budget, cell-count inequality, finite overlap
+bound and masked-error inequality are Lean declarations in the
+existing module. The normalized conformal root construction,
+Koebe growth/distortion/quarter theorem, area change of variables,
+full angular sampling realization and asymptotic consequences
+are written analytic arguments. In particular the Koebe-based
+disk inclusion is an explicit premise of inverse_tangent_disk_budget,
+not claimed as a Lean theorem about all contours. Classical sources:
+P. L. Duren, *Univalent Functions* (Springer, 1983), Chapter 2,
+growth, distortion and covering theorems; standard holomorphic
+area formula and mean-square inequality. Compare Beurling's
+classical exceptional-set results for radial limits and variation.
+No historical-priority claim. The actual unresolved new gate is
+control of the signed active-cell overlap of the true quadratic
+parameter tangents; this packet does not assert that gate or MLC.

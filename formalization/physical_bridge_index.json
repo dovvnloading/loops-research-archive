@@ -6656,7 +6656,23 @@
         "realP_parabolic_drift",
         "real_growth_after_unit",
         "positive_real_root_budget",
-        "positive_real_fill_errors"
+        "positive_real_fill_errors",
+        "P_parameter_hasDerivAt",
+        "J_eq_deriv",
+        "band_step",
+        "band_forever",
+        "parameter_le_at_three",
+        "later_band_excluded",
+        "escapeBands_disjoint",
+        "escapeBand_inside_three",
+        "fixed_parameter_tangent_growth",
+        "raw_mobius_ratio_bounds",
+        "koebe_step_constants",
+        "physical_band_disk_budget",
+        "inverse_tangent_disk_budget",
+        "active_cell_count",
+        "active_overlap_required",
+        "masked_displacement_error"
       ]
     },
     "obligations": [

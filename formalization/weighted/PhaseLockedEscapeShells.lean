@@ -2,6 +2,8 @@ import QuadraticExtremalMultiplier
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Topology.Instances.Real.Lemmas
 
@@ -1010,6 +1012,306 @@ theorem positive_real_fill_errors (q R b : ℝ)
   have hd : 2-q ≤ R/q := (le_div_iff₀ hqp).mpr
     (by nlinarith [sq_nonneg (q-1)])
   exact ⟨by linarith,by linarith,by linarith,by linarith⟩
+
+end
+end PhaseLockedEscapeShells
+
+
+namespace PhaseLockedEscapeShells
+
+open Set Metric MeasureTheory
+open scoped BigOperators ENNReal NNReal ComplexConjugate
+
+noncomputable section
+
+/-- The true parameter tangent, not the phase-space multiplier. -/
+def J (n : ℕ) (c : ℂ) : ℂ :=
+  match n with
+  | 0 => 1
+  | k+1 => 2*P k c*J k c+1
+
+theorem P_parameter_hasDerivAt (n : ℕ) (c : ℂ) :
+    HasDerivAt (P n) (J n c) c := by
+  induction n with
+  | zero =>
+    change HasDerivAt (fun w : ℂ => w) 1 c
+    exact hasDerivAt_id c
+  | succ n ih =>
+    have h := (ih.pow 2).add (hasDerivAt_id c)
+    have he : P (n+1) = fun w => (P n w)^2+w := funext (P_succ n)
+    rw [he]
+    simpa only [J, Nat.cast_ofNat, Nat.reduceSub, pow_one] using h
+
+theorem J_eq_deriv (n : ℕ) (c : ℂ) : deriv (P n) c = J n c :=
+  (P_parameter_hasDerivAt n c).deriv
+
+/-- Radius three, rather than four, already suffices for an isolated
+one-generation escape band. -/
+theorem band_step (c z : ℂ) (hc : ‖c‖ ≤ ‖z‖) (hz : 3 ≤ ‖z‖) :
+    2*‖z‖ ≤ ‖z^2+c‖ ∧ ‖c‖ ≤ ‖z^2+c‖ ∧ 3 ≤ ‖z^2+c‖ := by
+  have hl := norm_step_lower c z
+  have hm := mul_nonneg (show 0 ≤ ‖z‖-3 by linarith) (norm_nonneg z)
+  have h : 2*‖z‖ ≤ ‖z^2+c‖ := by nlinarith only [hl,hc,hm]
+  exact ⟨h,by linarith,by linarith⟩
+
+theorem band_forever (c : ℂ) (n : ℕ)
+    (hc : ‖c‖ ≤ ‖P n c‖) (hz : 3 ≤ ‖P n c‖) (k : ℕ) :
+    ‖c‖ ≤ ‖P (n+k) c‖ ∧ 3 ≤ ‖P (n+k) c‖ ∧ ‖P n c‖ ≤ ‖P (n+k) c‖ := by
+  induction k with
+  | zero => simpa using And.intro hc (And.intro hz (le_refl ‖P n c‖))
+  | succ k ih =>
+    have h := band_step c (P (n+k) c) ih.1 ih.2.1
+    rw [Nat.add_succ,P_succ]
+    exact ⟨h.2.1,h.2.2,by linarith [ih.2.2,ih.2.1,h.1]⟩
+
+theorem parameter_le_at_three (c : ℂ) (n : ℕ) (h : 3 ≤ ‖P n c‖) :
+    ‖c‖ ≤ ‖P n c‖ := by
+  by_cases hc : ‖c‖ ≤ 3
+  · exact hc.trans h
+  · have h0 : 3 ≤ ‖c‖ := (lt_of_not_ge hc).le
+    simpa [P,orbit] using
+      (band_forever c 0 (by simp [P,orbit]) (by simpa [P,orbit] using h0) n).1
+
+def EscapeBand (n : ℕ) : Set ℂ := {c | 3 < ‖P n c‖ ∧ ‖P n c‖ < 5}
+
+theorem later_band_excluded (c : ℂ) (n m : ℕ) (hnm : n < m)
+    (h : 3 < ‖P n c‖) : 6 < ‖P m c‖ := by
+  have hp := band_step c (P n c) (parameter_le_at_three c n h.le) h.le
+  have hnext : 6 < ‖P (n+1) c‖ := by rw [P_succ]; linarith [hp.1]
+  obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le (show n+1 ≤ m by omega)
+  rw [hk]
+  have hfore := band_forever c (n+1) (parameter_le_at_three c (n+1) (by linarith)) (by linarith) k
+  exact hnext.trans_le hfore.2.2
+
+/-- Every two distinct generations have disjoint actual parameter bands. -/
+theorem escapeBands_disjoint (n m : ℕ) (h : n ≠ m) :
+    Disjoint (EscapeBand n) (EscapeBand m) := by
+  apply Set.disjoint_left.mpr
+  intro c hc hd
+  change 3 < ‖P n c‖ ∧ ‖P n c‖ < 5 at hc
+  change 3 < ‖P m c‖ ∧ ‖P m c‖ < 5 at hd
+  rcases lt_or_gt_of_ne h with hnm | hmn
+  · linarith [later_band_excluded c n m hnm hc.1,hd.2]
+  · linarith [later_band_excluded c m n hmn hd.1,hc.2]
+
+/-- The entire positive-depth band lies inside a fixed radius-three disk. -/
+theorem escapeBand_inside_three (n : ℕ) (hn : 1 ≤ n) :
+    EscapeBand n ⊆ ball (0:ℂ) 3 := by
+  intro c hc
+  change 3 < ‖P n c‖ ∧ ‖P n c‖ < 5 at hc
+  rw [mem_ball,dist_zero_right]
+  by_contra h
+  have hc3 : 3 ≤ ‖c‖ := le_of_not_gt h
+  have hstep := band_step c c le_rfl hc3
+  have hp : 6 ≤ ‖P 1 c‖ := by
+    change 6 ≤ ‖c^2+c‖
+    linarith [hstep.1]
+  obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le hn
+  have hf := band_forever c 1 (parameter_le_at_three c 1 (by linarith)) (by linarith) k
+  rw [hk] at hc
+  linarith [hf.2.2,hc.2]
+
+/-- Once an escaped tangent is at least one, at a fixed parameter it
+expands at least fivefold in each further radius-three step. This does
+not compare derivatives at two moving contour parameters. -/
+theorem fixed_parameter_tangent_growth (n : ℕ) (c : ℂ)
+    (hp : 3 ≤ ‖P n c‖) (hj : 1 ≤ ‖J n c‖) :
+    5*‖J n c‖ ≤ ‖J (n+1) c‖ := by
+  have h := norm_sub_le (2*P n c*J n c+1) (1:ℂ)
+  rw [add_sub_cancel_right,norm_mul,norm_mul] at h
+  norm_num at h
+  have hm := mul_nonneg (show 0 ≤ ‖P n c‖-3 by linarith) (norm_nonneg (J n c))
+  change 5*‖J n c‖ ≤ ‖2*P n c*J n c+1‖
+  nlinarith only [h,hm,hj]
+
+private theorem norm_sq_translate_real (a : ℝ) (z : ℂ) :
+    ‖(a:ℂ)+z‖^2 = a^2+2*a*z.re+‖z‖^2 := by
+  simp only [Complex.sq_norm,Complex.normSq_apply,Complex.add_re,Complex.add_im,
+    Complex.ofReal_re,Complex.ofReal_im]
+  ring
+
+/-- Uniform half-plane coordinate for the actual raw transport 4 -> 16+z.
+The disk |z|<=4 gives the exact rational endpoints for Koebe growth. -/
+theorem raw_mobius_ratio_bounds (z : ℂ) (hz : ‖z‖ ≤ 4) :
+    (2/5:ℝ) ≤ ‖(12+z)/(16+z)‖ ∧ ‖(12+z)/(16+z)‖ ≤ 4/5 := by
+  have h12 : 8 ≤ ‖(12:ℂ)+z‖ := by
+    have h := norm_sub_le ((12:ℂ)+z) z
+    rw [add_sub_cancel_right] at h
+    norm_num at h
+    linarith
+  have h16 : 12 ≤ ‖(16:ℂ)+z‖ := by
+    have h := norm_sub_le ((16:ℂ)+z) z
+    rw [add_sub_cancel_right] at h
+    norm_num at h
+    linarith
+  have h20 : ‖(16:ℂ)+z‖ ≤ 20 := by
+    have h := norm_add_le (16:ℂ) z
+    norm_num at h
+    linarith
+  have hz2 : ‖z‖^2 ≤ 16 := by
+    simpa using pow_le_pow_left₀ (norm_nonneg z) hz 2
+  have hcmp : 25*‖(12:ℂ)+z‖^2 ≤ 16*‖(16:ℂ)+z‖^2 := by
+    rw [show (12:ℂ)=((12:ℝ):ℂ) by norm_num,
+        show (16:ℂ)=((16:ℝ):ℂ) by norm_num,
+        norm_sq_translate_real,norm_sq_translate_real]
+    nlinarith [Complex.re_le_norm z,hz2]
+  have hm : ‖(12:ℂ)+z‖ ≤ (4/5)*‖(16:ℂ)+z‖ := by
+    by_contra h
+    have hprod : 0 < (5*‖(12:ℂ)+z‖-4*‖(16:ℂ)+z‖)*
+        (5*‖(12:ℂ)+z‖+4*‖(16:ℂ)+z‖) :=
+      mul_pos (by linarith) (by linarith)
+    nlinarith only [hcmp,hprod]
+  rw [norm_div]
+  have hpos : 0 < ‖(16:ℂ)+z‖ := by linarith
+  exact ⟨(le_div_iff₀ hpos).2 (by linarith),
+    (div_le_iff₀ hpos).2 hm⟩
+
+/-- Finite two-sided numerical consequence of the standard normalized
+Koebe growth inequality. The analytic branch realization remains an
+explicit separate input. -/
+theorem koebe_step_constants (a r d : ℝ) (ha : 0 ≤ a)
+    (hr₁ : 2/5 ≤ r) (hr₂ : r ≤ 4/5)
+    (hl : 4*a*r/(1+r)^2 ≤ d)
+    (hu : d ≤ 4*a*r/(1-r)^2) :
+    (2/5)*a ≤ d ∧ d ≤ 80*a := by
+  have hr0 : 0 ≤ r := by linarith
+  have hp : 0 < 1+r := by linarith
+  have hm : 0 < 1-r := by linarith
+  have hs : (1+r)^2 ≤ 4 := by
+    have h := pow_le_pow_left₀ (by linarith : 0 ≤ 1+r)
+      (show 1+r ≤ 2 by linarith) 2
+    norm_num at h
+    exact h
+  have ht : (1/25:ℝ) ≤ (1-r)^2 := by
+    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/5)
+      (show 1/5 ≤ 1-r by linarith) 2
+    norm_num at h
+    exact h
+  have hlow : (2/5)*a ≤ 4*a*r/(1+r)^2 := by
+    apply (le_div_iff₀ (pow_pos hp 2)).2
+    have h1 := mul_le_mul_of_nonneg_left hs (show 0 ≤ (2/5)*a by positivity)
+    have h2 := mul_le_mul_of_nonneg_left hr₁ (show 0 ≤ 4*a by positivity)
+    nlinarith only [h1,h2]
+  have hhigh : 4*a*r/(1-r)^2 ≤ 80*a := by
+    apply (div_le_iff₀ (pow_pos hm 2)).2
+    have h1 := mul_le_mul_of_nonneg_left ht (show 0 ≤ 80*a by positivity)
+    have h2 := mul_le_mul_of_nonneg_left hr₂ (show 0 ≤ 4*a by positivity)
+    nlinarith only [h1,h2]
+  exact ⟨hlow.trans hl,hu.trans hhigh⟩
+
+private theorem ball_area_real (c : ℂ) (s : ℝ) (hs : 0 ≤ s) :
+    (volume (ball c s)).toReal = Real.pi*s^2 := by
+  rw [Complex.volume_ball,ENNReal.toReal_mul,ENNReal.toReal_pow,ENNReal.toReal_ofReal hs]
+  simp [NNReal.coe_real_pi,mul_comm]
+
+/-- A genuine finite packing theorem in the physical parameter plane:
+cross-generation disjointness is supplied by the actual orbit recurrence.
+Within-generation disjoint inverse neighborhoods are explicit inputs. -/
+theorem physical_band_disk_budget {ι : Type*} (s : Finset ι)
+    (n : ι → ℕ) (c : ι → ℂ) (r : ι → ℝ)
+    (hn : ∀ i ∈ s, 1 ≤ n i) (hr : ∀ i ∈ s, 0 ≤ r i)
+    (hsub : ∀ i ∈ s, ball (c i) (r i) ⊆ EscapeBand (n i))
+    (hsame : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → n i = n j →
+      Disjoint (ball (c i) (r i)) (ball (c j) (r j))) :
+    ∑ i ∈ s, (r i)^2 ≤ 9 := by
+  classical
+  let f : ι → Set ℂ := fun i => ball (c i) (r i)
+  have hd : Set.PairwiseDisjoint (↑s : Set ι) f := by
+    intro i hi j hj hij
+    have hi' : i ∈ s := by simpa using hi
+    have hj' : j ∈ s := by simpa using hj
+    by_cases h : n i = n j
+    · exact hsame i hi' j hj' hij h
+    · exact (escapeBands_disjoint (n i) (n j) h).mono (hsub i hi') (hsub j hj')
+  have hU : (⋃ i ∈ s, f i) ⊆ ball (0:ℂ) 3 := by
+    intro z hz
+    obtain ⟨i,hi,hzi⟩ := Set.mem_iUnion₂.mp hz
+    exact escapeBand_inside_three (n i) (hn i hi) (hsub i hi hzi)
+  have hvol := measure_mono (μ := volume) hU
+  rw [measure_biUnion_finset hd (fun _ _ => isOpen_ball.measurableSet)] at hvol
+  have hreal := ENNReal.toReal_mono
+    (show volume (ball (0:ℂ) 3) ≠ ⊤ from measure_ball_lt_top.ne) hvol
+  rw [ENNReal.toReal_sum (fun i _ => (show volume (f i) ≠ ⊤ from measure_ball_lt_top.ne)),
+    ball_area_real (0:ℂ) 3 (by norm_num)] at hreal
+  have hcalc : (∑ i ∈ s, (volume (f i)).toReal) =
+      Real.pi * ∑ i ∈ s, (r i)^2 := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    exact ball_area_real (c i) (r i) (hr i hi)
+  rw [hcalc] at hreal
+  exact (mul_le_mul_left₀ Real.pi_pos).mp (by norm_num at hreal ⊢; exact hreal)
+
+/-- If the inverse branches supply the Koebe quarter disks, the actual
+derivative recurrence and disk disjointness give an absolute squared
+reciprocal-tangent budget. No mass is counted twice across depths. -/
+theorem inverse_tangent_disk_budget {ι : Type*} (s : Finset ι)
+    (n : ι → ℕ) (c : ι → ℂ)
+    (hn : ∀ i ∈ s, 1 ≤ n i)
+    (hsub : ∀ i ∈ s, ball (c i) (1/(4*‖J (n i) (c i)‖)) ⊆ EscapeBand (n i))
+    (hsame : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → n i = n j →
+      Disjoint (ball (c i) (1/(4*‖J (n i) (c i)‖)))
+        (ball (c j) (1/(4*‖J (n j) (c j)‖)))) :
+    ∑ i ∈ s, (1/‖J (n i) (c i)‖)^2 ≤ 144 := by
+  let R : ι → ℝ := fun i => 1/(4*‖J (n i) (c i)‖)
+  have h := physical_band_disk_budget s n c R hn (fun i _ => by dsimp [R]; positivity)
+    hsub hsame
+  have he : (∑ i ∈ s, (1/‖J (n i) (c i)‖)^2) =
+      16*∑ i ∈ s, (R i)^2 := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp [R]
+    by_cases hz : ‖J (n i) (c i)‖ = 0
+    · simp [hz]
+    · field_simp
+      <;> ring
+  rw [he]
+  linarith
+
+/-- Count the cells above an arbitrary positive threshold using their
+quadratic energy. This applies to actual sampled reciprocal tangents. -/
+theorem active_cell_count {ι : Type*} (s : Finset ι) (a : ι → ℝ)
+    (t E : ℝ) (ht : 0 < t) (ha : ∀ i ∈ s, t ≤ a i)
+    (hE : ∑ i ∈ s, (a i)^2 ≤ E) :
+    (s.card:ℝ)*t^2 ≤ E := by
+  calc
+    (s.card:ℝ)*t^2 = ∑ i ∈ s, t^2 := by simp
+    _ ≤ ∑ i ∈ s, (a i)^2 :=
+      Finset.sum_le_sum (fun i hi => pow_le_pow_left₀ ht.le (ha i hi) 2)
+    _ ≤ E := hE
+
+/-- Quantitative obstruction to bounded overlap: a block displacement
+attributed to active cells of squared mass E must visit many levels. -/
+theorem active_overlap_required {ι : Type*} (s : Finset ι) (a : ι → ℝ)
+    (E ε : ℝ) (hε : 0 ≤ ε) (hE : ∑ i ∈ s, (a i)^2 ≤ E)
+    (hdisplacement : ε ≤ 80*∑ i ∈ s, a i) :
+    ε^2 ≤ 6400*(s.card:ℝ)*E := by
+  have hcs : (∑ i ∈ s, a i)^2 ≤ (s.card:ℝ)*∑ i ∈ s, (a i)^2 := by
+    simpa using (Finset.sum_mul_sq_le_sq_mul_sq s (fun _ : ι => (1:ℝ)) a)
+  have hh : ε^2 ≤ (80*∑ i ∈ s, a i)^2 :=
+    pow_le_pow_left₀ hε hdisplacement 2
+  have hmul := mul_le_mul_of_nonneg_left hE (show (0:ℝ) ≤ s.card by positivity)
+  nlinarith only [hh,hcs,hmul]
+
+/-- Dropping subthreshold displacements incurs only a summable scalar
+error, independently of all cancellations in the retained signed sum. -/
+theorem masked_displacement_error {ι : Type*} (s : Finset ι)
+    (d : ι → ℂ) (τ : ι → ℝ) (active : ι → Prop) [DecidablePred active]
+    (hτ : ∀ i ∈ s, 0 ≤ τ i)
+    (hsmall : ∀ i ∈ s, ¬active i → ‖d i‖ ≤ 80*τ i) :
+    ‖∑ i ∈ s, (if active i then (0:ℂ) else d i)‖ ≤ 80*∑ i ∈ s, τ i := by
+  calc
+    ‖∑ i ∈ s, (if active i then (0:ℂ) else d i)‖ ≤
+        ∑ i ∈ s, ‖if active i then (0:ℂ) else d i‖ := norm_sum_le _ _
+    _ ≤ ∑ i ∈ s, 80*τ i := by
+      apply Finset.sum_le_sum
+      intro i hi
+      by_cases ha : active i
+      · simp [ha]
+        linarith [hτ i hi]
+      · simpa [ha] using hsmall i hi ha
+    _ = _ := by rw [Finset.mul_sum]
 
 end
 end PhaseLockedEscapeShells
