@@ -727,3 +727,4 @@ formalization/weighted/RationalClockDebt.lean	METADATA
 formalization/weighted/ClockExteriorApproximation.lean	METADATA
 formalization/weighted/RationalClockCancellation.lean	METADATA
 formalization/weighted/RationalClockLimit.lean	METADATA
+formalization/weighted/ClockPrecriticalPoles.lean	METADATA

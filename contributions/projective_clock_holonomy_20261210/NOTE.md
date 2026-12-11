@@ -299,3 +299,41 @@ Lean: ClockExteriorApproximation, especially uniform_error, chart_degree_bound, 
 The exact complexity law remains a promising rigidity test, but an exterior comparison bridge alone cannot yield it by an unrestricted approximation limit. A viable realization must supply at least one fixed finite horizon with a subthreshold bounded algebraic degree and an actual noncollapse/normalization certificate, or quantitative control of the error relative to a horizon-dependent gap, together with genuinely critical/interior geometric information. The exterior construction shows why proving only coherent exterior holomorphic comparison, or merely arbitrarily long approximate rational comparison, would not suffice. The actual protected tower construction and any uniform analytic realization of these sufficient criteria remain open. The new algebraic compactification removes one apparent obstacle (resultant degeneration) rather than claiming to solve that physical problem.
 
 No ledger change is requested. No priority claim is made. The elementary exterior recursion is related to the usual construction of normalized coordinates at infinity; its explicit all-parameter rational-degree and growing-horizon residual bounds are the point of the contribution.
+
+
+## Fifth attack: exact reduced pole multiplicities of the exterior aliases
+
+The universal rational exterior approximants have a singularity distribution dictated by the actual critical tree. Assume $c\ne0$ and $c\ne d$, with $|c|\le3$. Let $r(a)$ be the first depth at which the actual forward orbit of $a$ hits zero, or infinity if it never hits. For the *canonically reduced* rational function $H_n$, the finite-pole multiplicity is exactly
+$$
+\boxed{p_n(a)=2^{\max(n-r(a),0)}-1,}
+$$
+with zero interpreted when there is no hit before depth $n$. This includes periodic critical orbits; the first-hit convention is essential. The formula is for reduced denominators, not merely the raw product denominator used to construct the rational approximation.
+
+### Noncancellation proof
+
+Use the recurrence in section IV. A local pole order $m$ is certified by a polynomial identity $A V (X-a)^m=B U$, with $V(a)\ne0$ and, for $m>0$, $U(a)\ne0$, where $(A,B)$ is the raw numerator/denominator pair. If $m=0$, the numerator may vanish. Composition with $f_c$ changes the local order by a factor of two at zero and by a factor of one at every other point, since
+$$
+f_c(z)-f_c(a)=(z-a)(z+a).
+$$
+At each step, before dividing by $2z$, compare the pole orders of the inherited term $u_n(f_c(z))$ and the squared term $u_n(z)^2$. The constant term cannot cancel a strictly positive pole. A common-denominator local identity with exponent $M=\max(\ell,2m)$ has numerator
+$$
+(c-d)TV^2(z-a)^M+SV^2(z-a)^{M-\ell}-U^2T(z-a)^{M-2m},
+$$
+where $U/V$ and $S/T$ are the regular parts of the local and inherited terms. If $\ell>2m$, only the inherited term survives evaluation at $a$; if $2m>\ell$, only the squared term survives. Both are nonzero by the local certificate. This argument works even with spurious common factors in the raw pairs.
+
+Define $w_0(a)=0$ and
+$$
+w_{n+1}(a)=
+\begin{cases}
+2^{n+1}-1,&a=0,\\
+w_n(f_c(a)),&a\ne0.
+\end{cases}
+$$
+These weights are monotone in $n$; every positive next weight is exactly twice the prior weight plus one. For $a\ne0$, if the inherited weight $w_n(f_c(a))$ is positive it equals $2w_n(a)+1$, so inheritance wins over squaring by one order. If the inherited weight is zero, both terms are regular. Division by $2a$ costs no order. For $a=0$ and $n\ge1$, $c\ne0$ implies $w_n(c)\le2^{n-1}-1<w_n(0)$, so the squared local term wins even after doubling the inherited order at the critical point. Division by $2z$ adds one. The base step at zero has leading coefficient $(c-d)/2\ne0$. This proves the exact local certificate at every depth. The first-hit formula follows by unfolding the weight recursion. Adding the identity $z$ cannot cancel a positive pole.
+
+Finally, pass to the canonical reduced pair $(A',B')$ using RatFunc normalization. The raw identity remains valid for $(A',B')$ by cross multiplication and cancellation of the nonzero raw denominator. For $m>0$, evaluation at $a$ forces $B'(a)=0$ and coprimality forces $A'(a)\ne0$. Taking root multiplicities in the local identity gives precisely $\operatorname{ord}_a B'=m$. For $m=0$, simultaneous vanishing of the reduced numerator and denominator would contradict coprimality; hence $B'(a)\ne0$. This proves exact reduced multiplicity, with no analytic assumptions about the critical point beyond $c\ne0$.
+
+In particular the critical point itself carries pole multiplicity $2^n-1$ at approximation depth $n$. All other poles are exactly first-hit precritical points of depths $r<n$, with the formula above. The obstruction is now physical as well as algebraic: an exterior deformation can approximate the wrong parameter to high accuracy, while concentrating singularities on the precritical dynamics. A tower comparison that controls extension across these points could exclude this particular deception mechanism. It has **not** been proved that every approximate rational alias has this pole distribution, or that a protected tower necessarily supplies such extension control.
+
+Lean: ClockPrecriticalPoles.lean, including local_comp_regular_point, local_comp_critical, combine_identity, combine_inherited_pole, combine_squared_pole, local_pole_cascade, weight_first_hit, local_rep_reduced_order, reduced_chart_pole_cascade, reduced_pole_at_first_hit, reduced_critical_pole, reduced_no_pole_without_hit. These are new proof scripts submitted for kernel verification, not a claim of successful elaboration.
+
