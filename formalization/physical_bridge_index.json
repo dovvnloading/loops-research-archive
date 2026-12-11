@@ -6731,7 +6731,10 @@
         "positive_axis_clock_lower",
         "positive_axis_cubic_scaled_lower",
         "positive_axis_cubic_lower",
-        "negative_axis_exponential"
+        "negative_axis_exponential",
+        "positive_axis_scaled_upper",
+        "positive_axis_quadratic_scale",
+        "positive_axis_cubic_upper"
       ]
     },
     "obligations": [

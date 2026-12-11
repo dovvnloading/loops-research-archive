@@ -159,7 +159,7 @@ theorem increment_transport (c : ℝ) (j : ℕ) :
   have h1 : realP (j+2) c=(realP (j+1) c)^2+c := rfl
   have h0 : realP (j+1) c=(realP j c)^2+c := rfl
   rw [h1]
-  linear_combination h0
+  linear_combination -h0
 
 theorem positive_orbit_increasing (c : ℝ) (hc : 1/4 < c) :
     StrictMono (fun j => realP j c) := by
@@ -268,7 +268,9 @@ theorem positive_axis_cubic_scaled_lower (n : ℕ) (c s : ℝ)
     have hh := hmono.monotone hj
     exact hh.trans_eq hfinal
   have ht (j : ℕ) : 0 < t j := realJ_positive c (by linarith) j
-  have hq (j : ℕ) : 0 ≤ q j := by dsimp [q]; positivity
+  have hq (j : ℕ) : 0 ≤ q j := by
+    dsimp [q]
+    exact div_nonneg (mul_nonneg (by linarith [hx j]) (ht j).le) (hd j).le
   have hstart : clip s (c-1/2) = -s := by
     apply clip_eq_low s _ hs.le
     have hh := mul_nonneg hs.le (show 0 ≤ 1/8-s by linarith)
@@ -283,14 +285,13 @@ theorem positive_axis_cubic_scaled_lower (n : ℕ) (c s : ℝ)
     | zero =>
       change clip s (c-1/2)-clip s (c-1/2) ≤ 800*s^4*q 0
       rw [sub_self]
-      positivity
+      exact mul_nonneg (by positivity : 0 ≤ 800*s^4) (hq 0)
     | succ j ih =>
       have hj' : j ≤ n := Nat.le_of_succ_le hj
       have hid : x (j+1)-1/2 = (x j-1/2)+(x j-1/2)^2+s^2 := by
-        change realP (j+1) c-1/2=_
-        rw [realP,he]
         dsimp [x]
-        ring
+        rw [realP]
+        nlinarith only [he]
       let z := clip s (x (j+1)-1/2)-clip s (x j-1/2)
       have hstep := clipped_parabolic_step s (x j-1/2) (x (j+1)-1/2)
         hs hs8 (by linarith [hx j]) hid
@@ -310,8 +311,9 @@ theorem positive_axis_cubic_scaled_lower (n : ℕ) (c s : ℝ)
         have hh := mul_le_mul_of_nonneg_right hd8 hz
         have hh' := mul_le_mul_of_nonneg_left (hx (j+1)) (show 0 ≤ 800*s^4 by positivity)
         have hi : z*d (j+1) ≤ 800*s^4*x (j+1) := by nlinarith only [hh,hdz,hh']
-        have hjd := (le_div_iff₀ (hd (j+1))).2 hi
-        convert hjd using 1 <;> ring
+        calc
+          z ≤ (800*s^4*x (j+1))/d (j+1) := (le_div_iff₀ (hd (j+1))).2 hi
+          _ = 800*s^4*(x (j+1)/d (j+1)) := by rw [mul_div_assoc]
       have hr := positive_ratio_step (x j) (x (j+1)) (d j) (d (j+1)) (t j)
         (by linarith [hx j]) (hmono.monotone (Nat.le_succ j)) (hd j) (ht j).le hdt
       have hqstep : q j+x (j+1)/d (j+1) ≤ q (j+1) := by
@@ -363,7 +365,7 @@ theorem positive_axis_cubic_lower (n : ℕ) (c : ℝ)
   have h₁ := mul_le_mul_of_nonneg_right hp hpos.le
   have h₂ := mul_le_mul_of_nonneg_left hscale (show 0 ≤ (n:ℝ)^3 by positivity)
   norm_num at h₁
-  nlinarith only [h₁,h₂]
+  nlinarith only [h₁,h₂,hpos.le]
 
 /-- The negative real axis has uniform exponential parameter tangent
 growth at the actual Chebyshev side of the parameter plane. -/
@@ -390,12 +392,95 @@ theorem negative_axis_exponential (c : ℝ) (hc : c ≤ -2) (n : ℕ) :
     change 2*realP (n+1) c*realJ (n+1) c+1 ≤ -(3:ℝ)^(n+2)
     have hp : (1:ℝ) ≤ 3^(n+1) := one_le_pow₀ (by norm_num : (1:ℝ) ≤ 3)
     have ht : realJ (n+1) c ≤ -1 := by linarith
-    have hmul := mul_le_mul_of_nonpos_right (hP n) ht
+    have hmul := mul_le_mul_of_nonpos_right (hP n) (by linarith : realJ (n+1) c ≤ 0)
     have hnext : 2*realP (n+1) c*realJ (n+1) c+1 ≤ 3*realJ (n+1) c := by
       nlinarith only [hmul,ht]
     have hbound := mul_le_mul_of_nonneg_left ih (by norm_num : (0:ℝ) ≤ 3)
     rw [show n+2=(n+1)+1 by omega,pow_succ]
     linarith
+
+/-- An upper tangent estimate on the positive real orbit, with no
+complex cancellation assumption. -/
+theorem positive_axis_scaled_upper (c s : ℝ) (hs : 0 < s)
+    (he : c=1/4+s^2) (j : ℕ) :
+    s^2*realJ j c ≤ ((j:ℝ)+1)*orbitIncrement c j := by
+  have hc : 1/4 < c := by nlinarith
+  have hmono := positive_orbit_increasing c hc
+  have hP (k : ℕ) : 0 ≤ realP k c := realP_nonneg_of_nonneg c (by linarith) k
+  have hD (k : ℕ) : s^2 ≤ orbitIncrement c k := by
+    rw [increment_formula]
+    nlinarith [sq_nonneg (realP k c - 1/2)]
+  induction j with
+  | zero =>
+    simp only [realJ,Nat.cast_zero,zero_add,mul_one,one_mul]
+    exact hD 0
+  | succ j ih =>
+    have hdt := increment_transport c j
+    have hxy := hmono.monotone (Nat.le_succ j)
+    have hdnon : 0 ≤ orbitIncrement c j := (sq_nonneg s).trans (hD j)
+    have ht : 0 ≤ 2*realP j c := by linarith [hP j]
+    have hcoeff : 2*realP j c*orbitIncrement c j ≤ orbitIncrement c (j+1) := by
+      rw [hdt]
+      exact mul_le_mul_of_nonneg_right (by linarith) hdnon
+    have ha := mul_le_mul_of_nonneg_left ih ht
+    have hb := mul_le_mul_of_nonneg_left hcoeff (by positivity : 0 ≤ (j:ℝ)+1)
+    have hz := hD (j+1)
+    rw [Nat.cast_succ]
+    change s^2*(2*realP j c*realJ j c+1) ≤ ((j:ℝ)+1+1)*orbitIncrement c (j+1)
+    nlinarith only [ha,hb,hz]
+
+/-- Matching quadratic approach bounds for the actual positive
+radius-four contour parameter. -/
+theorem positive_axis_quadratic_scale (n : ℕ) (c : ℝ)
+    (hn : 224 ≤ n) (hc : 1/4 < c) (hfinal : realP n c=4) :
+    4/25 ≤ (n:ℝ)^2*(c-1/4) ∧ (n:ℝ)^2*(c-1/4) ≤ 784 := by
+  let s := Real.sqrt (c-1/4)
+  have hs : 0 < s := Real.sqrt_pos.2 (by linarith)
+  have hsq : s^2=c-1/4 := Real.sq_sqrt (by linarith)
+  have he : c=1/4+s^2 := by linarith
+  have hclock := positive_axis_clock_upper n c s hs he hfinal
+  have hnR : (224:ℝ) ≤ n := by exact_mod_cast hn
+  have hs8 : s ≤ 1/8 := by
+    have hh := mul_le_mul_of_nonneg_right hnR hs.le
+    linarith
+  have hlo := positive_axis_clock_lower n c s hs hs8 he hfinal
+  have hhi2 := pow_le_pow_left₀ (by positivity : 0 ≤ (n:ℝ)*s) hclock 2
+  have hlo2 := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2/5) hlo 2
+  constructor <;> rw [← hsq] <;> nlinarith only [hhi2,hlo2]
+
+/-- Matching cubic upper bound at the positive real contour point. -/
+theorem positive_axis_cubic_upper (n : ℕ) (c : ℝ)
+    (hn : 224 ≤ n) (hc : 1/4 < c) (hfinal : realP n c=4) :
+    realJ n c ≤ 200*(n:ℝ)^3 := by
+  let s := Real.sqrt (c-1/4)
+  have hs : 0 < s := Real.sqrt_pos.2 (by linarith)
+  have hsq : s^2=c-1/4 := Real.sq_sqrt (by linarith)
+  have he : c=1/4+s^2 := by linarith
+  have hclock := positive_axis_clock_upper n c s hs he hfinal
+  have hnR : (224:ℝ) ≤ n := by exact_mod_cast hn
+  have hs8 : s ≤ 1/8 := by
+    have hh := mul_le_mul_of_nonneg_right hnR hs.le
+    linarith
+  have hlow := positive_axis_clock_lower n c s hs hs8 he hfinal
+  have hscaled := positive_axis_scaled_upper c s hs he n
+  have hd : orbitIncrement c n=12+c := by
+    unfold orbitIncrement
+    rw [realP,hfinal]
+    ring
+  have hcl : c ≤ 4 := by
+    have hh := (positive_orbit_increasing c hc).monotone (Nat.zero_le n)
+    change c ≤ realP n c at hh
+    linarith
+  have hbound : s^2*realJ n c ≤ 16*((n:ℝ)+1) := by
+    have hh := mul_le_mul_of_nonneg_left (show orbitIncrement c n ≤ 16 by linarith) (by positivity : 0 ≤ (n:ℝ)+1)
+    nlinarith only [hscaled,hh]
+  have hJ := realJ_positive c (by linarith) n
+  have hsqlo := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2/5) hlow 2
+  have h₁ := mul_le_mul_of_nonneg_right hsqlo hJ.le
+  have h₂ := mul_le_mul_of_nonneg_left hbound (show 0 ≤ (n:ℝ)^2 by positivity)
+  have h₃ := mul_le_mul_of_nonneg_left (show (n:ℝ)+1 ≤ 2*(n:ℝ) by linarith) (show 0 ≤ (n:ℝ)^2 by positivity)
+  nlinarith only [h₁,h₂,h₃]
+
 
 end
 end PhaseLockedEscapeRealTransit

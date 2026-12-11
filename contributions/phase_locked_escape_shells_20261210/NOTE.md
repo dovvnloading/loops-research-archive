@@ -1479,11 +1479,25 @@ satellite sequences.
 The new module PhaseLockedEscapeRealTransit.lean contains the
 exact rational gauge and clipped-step inequalities, the actual
 real recurrence and derivative, both clock bounds, the scaled
-and cubic lower derivative bounds, and the negative-axis
-exponential bound. The written upper cubic comparison is
-included above and will be kept distinct from the kernel-checked
-declarations unless separately formalized. These are not new
+and matching cubic derivative bounds, the quadratic parameter
+scale, and the negative-axis exponential bound. These are not new
 MLC parameter cases; they remove the naive real cusp as a
 possible quadratic-order bottleneck for the global tangent
 target and give a genuinely dynamical calibration for
 future complex cancellation estimates.
+
+### V.3. Independent exact arithmetic certificate
+
+Run `python contributions/phase_locked_escape_shells_20261210/check_real_transit.py`.
+The checker uses outward-rounded integer interval arithmetic at scale
+2^160 (no floating-point endpoint decisions) and exact rational
+gauge tests. It independently checked 32,896 saturated-clock steps,
+73,792 clipped-clock steps, and certified ten positive-real contour
+brackets and corresponding derivative intervals through depth 4096.
+Strict monotonicity in the positive parameter gives uniqueness of each
+bracketed contour root. In particular at depth 4096 it encloses
+the normalized gap in [9.85745444, 9.85745445] and the normalized
+tangent in [0.19945960, 0.19945961]. These are finite certificates,
+not claims of asymptotic constants or bounds on a complex global
+minimum. The universal inequalities are addressed by the Lean module
+and the written proof, not by extrapolating the table.
