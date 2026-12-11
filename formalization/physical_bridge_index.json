@@ -6636,7 +6636,20 @@
         "tail_iff_collar",
         "impression_iff",
         "impression_pair_bound",
-        "persistent_collision_iff_impression"
+        "persistent_collision_iff_impression",
+        "real_part_maximum",
+        "unit_chord_sq",
+        "anchor_defect_le",
+        "localized_support_barrier",
+        "eventual_rim_support",
+        "support_test_re",
+        "support_test_analytic",
+        "directional_rim_support",
+        "synchronized_directional_collision",
+        "exists_separating_unit",
+        "synchronized_euclidean_collision",
+        "finite_rim_width_bound",
+        "finite_physical_witness"
       ]
     },
     "obligations": [

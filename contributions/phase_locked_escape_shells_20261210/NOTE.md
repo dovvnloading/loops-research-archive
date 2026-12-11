@@ -311,3 +311,89 @@ The local harmonic barrier recovers directional extremes, not every
 point of a nonconvex impression. The physical proof uses no unproved
 renormalization hypothesis and makes no claim to solve MLC or establish
 historical priority.
+
+
+### E. A finite certificate propagating through every later contour
+
+The barrier gives a useful nonasymptotic dual inequality.
+Let \(D=B_n(\delta)\), \(K=64/\delta^2\), fix any \(|u|=1\)
+in the inverted coordinate, and take two interior points \(z,t\).
+The oscillation of every unit directional projection on the rim
+window of radius \(\delta/2\) is at most \(D\), since its physical
+diameter is at most \(D\). Apply II.1 to its upper and lower support
+bounds with the same \(K\) (global physical norm \(\le4\)).
+Choose the unit direction realizing the distance of \(F_n(z)\)
+and \(F_n(t)\). This proves
+\[
+ |F_n(z)-F_n(t)|\le D+K[(1-\Re(z\bar u))+(1-\Re(t\bar u))].
+ \tag{II.6}
+\]
+The Lean theorem finite_rim_width_bound proves this directly by
+two applications of the barrier, avoiding an assumption that a local
+maximum is attained on an open window. The theorem
+finite_physical_witness adds the two physical observation errors and
+bounds each localization defect by the corresponding chord distance.
+
+In particular, suppose \(c,d\) are two exterior parameters,
+\(|P_N(c)|>4, |P_N(d)|>4\), and \(q=Q_N(c), q'=Q_N(d)\) are
+their correctly normalized roots. Define the finite algebraic numbers
+\[
+ a=\frac{3}{8}\,2^{-N},\quad L=(1-a)^{-1},\quad R=4^{1/2^N},
+\]
+\[
+ E(q)=L|q|-\frac1{L|q|},\qquad
+ A(q,u)=|q^{-1}-u|+\frac{RL-1}{|q|}.
+\]
+For **every** \(n\ge N\) the finite log-tail bound gives
+\(Q_n(c)=q e^\ell\), \(|\ell|\le a\).
+The elementary power-series estimate
+\(|e^{\pm\ell}-1|\le e^a-1\le L-1\) follows by bounding
+\(1/k!\le1\) in the exponential series; it is valid since \(a<1\).
+Also \(1\le R_n\le R\). Therefore
+\[
+ |F_n(R_n/Q_n(c))-c|
+ =|Q_n(c)|-R_n^2/|Q_n(c)|\le E(q),
+\]
+\[
+ |R_n/Q_n(c)-u|\le |q^{-1}-u|+(RL-1)/|q|=A(q,u).
+\]
+These statements hold at all later depths because escape persists.
+The same applies to \(d\). Substitution in II.6 yields the **finite
+all-future lower certificate**
+\[
+ \boxed{\forall n\ge N:\quad
+ B_n(\delta)\ \ge\ |c-d|-E(q)-E(q')
+              -\frac{64}{\delta^2}\,[A(q,u)+A(q',u)].} \tag{II.7}
+\]
+For Gaussian-rational \(c,d\), rational \(\delta>0\), and an algebraic
+unit anchor \(u\), the entire right side is real algebraic; it can be
+certified with exact root selection and rational isolations. For
+parameters outside the original upper shell radius, select the
+normalized component on the annulus \(4\le|P_N|\le H\) with any
+integer \(H\) enclosing both values. The proof of Section 3 applies
+unchanged. The estimate need not be positive for arbitrary inputs.
+
+For fixed \(\delta>0\), these certificates detect every separation
+strictly below \(\Delta\): pick \(x,y\) in a common impression with
+separation above the target, choose exterior approximations \(c,d\)
+as close as necessary to these points with \(\Phi(c),\Phi(d)\)
+as close as necessary to their common \(U\), and choose an algebraic
+unit anchor as close as necessary to \(\bar U\). Gaussian-rational
+exterior approximations suffice by continuity of \(\Phi\) at the
+chosen exterior points. Finally take \(N\) large; the errors converge
+to those from \(\Phi(c),\Phi(d)\), which can be made arbitrarily small.
+Thus for every fixed \(\delta>0\) and \(0\le b<\Delta\), there is
+one finite algebraic certificate forcing \(B_n(\delta)>b\)
+for every \(n\ge N\). This is stronger than an isolated finite
+collision and does not depend on a rate of convergence of the
+unknown boundary function.
+
+The converse at a fixed \(\delta\) is false: even a locally connected
+set can have nonzero oscillation over a positive angular interval.
+The asymptotic obstruction requires certificates at arbitrarily small
+fixed windows, with a common positive lower bound. II.7 is a
+one-sided lower certificate, **not** a finite upper certificate
+or a proof/refutation of MLC. The direct finite harmonic inequalities
+are Lean declarations; the application of the normalized-root identity,
+geometric-series exponential majorant and physical algebraic root
+selection in II.7 is a written argument.

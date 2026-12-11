@@ -752,3 +752,116 @@ theorem synchronized_euclidean_collision
 
 end
 end PhaseLockedEscapeShells
+
+
+namespace PhaseLockedEscapeShells
+open Set Metric
+open scoped ComplexConjugate
+noncomputable section
+
+/-- Quantitative finite, same-rim inequality. No sequential limit is
+needed: one angular-window width controls the separation of two actual
+interior harmonic-fill observations, with explicit localization defects. -/
+theorem finite_rim_width_bound (g : ℂ → ℂ) (r : ℝ) (u z t : ℂ)
+    (hu : ‖u‖ = 1) (hz : ‖z‖ < 1) (ht : ‖t‖ < 1)
+    (B D K δ : ℝ) (hδ : 0 < δ) (hD : 0 ≤ D) (hK : 0 ≤ K)
+    (hgap : 2*B ≤ K*(δ/2)^2/2)
+    (hg : DiffContOnCl ℂ g (ball 0 1))
+    (hB : ∀ v, ‖v‖ = 1 → ‖harmonicFill g r v‖ ≤ B)
+    (hwidth : ∀ v w : ℂ, ‖v‖ = 1 → ‖w‖ = 1 → ‖v-w‖ < δ →
+      ‖harmonicFill g r v-harmonicFill g r w‖ ≤ D) :
+    ‖harmonicFill g r z-harmonicFill g r t‖ ≤
+      D+K*((1-(z*conj u).re)+(1-(t*conj u).re)) := by
+  obtain ⟨λ,hλ,hsep⟩ := exists_separating_unit (harmonicFill g r z) (harmonicFill g r t)
+  let p := supportTest g r λ
+  let q := supportTest g r (-λ)
+  have ha : DiffContOnCl ℂ p (ball 0 1) := support_test_analytic g r λ hg
+  have hb : DiffContOnCl ℂ q (ball 0 1) := support_test_analytic g r (-λ) hg
+  have hp (v : ℂ) : (p v).re = (λ*harmonicFill g r v).re := support_test_re g r λ v
+  have hq (v : ℂ) : (q v).re = -(p v).re := by
+    dsimp [q]
+    rw [support_test_re,neg_mul,Complex.neg_re,hp]
+  have hpr : ∀ v, ‖v‖ = 1 → (p v).re ≤ B := by
+    intro v hv
+    rw [hp]
+    have hh := Complex.re_le_norm (λ*harmonicFill g r v)
+    rw [norm_mul,hλ,one_mul] at hh
+    exact hh.trans (hB v hv)
+  have hqr : ∀ v, ‖v‖ = 1 → (q v).re ≤ B := by
+    intro v hv
+    change (supportTest g r (-λ) v).re ≤ B
+    rw [support_test_re]
+    have hh := Complex.re_le_norm ((-λ)*harmonicFill g r v)
+    rw [norm_mul,norm_neg,hλ,one_mul] at hh
+    exact hh.trans (hB v hv)
+  have htl := real_part_maximum q hb B hqr t ht
+  rw [hq] at htl
+  have htd : 0 ≤ 1-(t*conj u).re := by
+    have hh := Complex.re_le_norm (t*conj u)
+    rw [norm_mul,Complex.norm_conj,hu,mul_one] at hh
+    linarith
+  have htdK := mul_nonneg hK htd
+  have hδ2 : 0 < δ/2 := by positivity
+  have hloc : ∀ v : ℂ, ‖v‖ = 1 → ‖v-u‖ < δ/2 →
+      (p v).re ≤ (p t).re+D+K*(1-(t*conj u).re) := by
+    intro v hv hvu
+    have hlocalq : ∀ w : ℂ, ‖w‖ = 1 → ‖w-u‖ < δ/2 →
+        (q w).re ≤ -(p v).re+D := by
+      intro w hw hwu
+      have hdist : ‖v-w‖ < δ := by
+        have hh := norm_add_le (v-u) (u-w)
+        have he : v-u+(u-w) = v-w := by ring
+        rw [he,norm_sub_rev u w] at hh
+        linarith
+      have hwd := hwidth v w hv hw hdist
+      have hh := Complex.re_le_norm
+        (λ*(harmonicFill g r v-harmonicFill g r w))
+      rw [norm_mul,hλ,one_mul,mul_sub,Complex.sub_re] at hh
+      rw [hq,hp v,hp w]
+      linarith
+    have hgapq : B ≤ -(p v).re+D+K*(δ/2)^2/2 := by
+      linarith [hpr v hv]
+    have h := localized_support_barrier q hb u hu (δ/2) B (-(p v).re+D) K
+      hδ2 hK hgapq hqr hlocalq t ht
+    rw [hq] at h
+    linarith
+  have hgap2 : B ≤ (p t).re+D+K*(1-(t*conj u).re)+K*(δ/2)^2/2 := by
+    linarith
+  have h := localized_support_barrier p ha u hu (δ/2) B
+    ((p t).re+D+K*(1-(t*conj u).re)) K hδ2 hK hgap2 hpr hloc z hz
+  have he : (p z).re-(p t).re = ‖harmonicFill g r z-harmonicFill g r t‖ := by
+    rw [hp z,hp t,← Complex.sub_re,← mul_sub,hsep]
+  linarith
+
+/-- A finite lower-witness inequality for a physical pair and two
+interior observations. The four certified errors may be replaced by any
+upper bounds valid at all subsequent depths. -/
+theorem finite_physical_witness (g : ℂ → ℂ) (r : ℝ) (u z t c d : ℂ)
+    (hu : ‖u‖ = 1) (hz : ‖z‖ < 1) (ht : ‖t‖ < 1)
+    (B D K δ e₁ e₂ a₁ a₂ : ℝ)
+    (hδ : 0 < δ) (hD : 0 ≤ D) (hK : 0 ≤ K)
+    (hgap : 2*B ≤ K*(δ/2)^2/2)
+    (hg : DiffContOnCl ℂ g (ball 0 1))
+    (hB : ∀ v, ‖v‖ = 1 → ‖harmonicFill g r v‖ ≤ B)
+    (hwidth : ∀ v w : ℂ, ‖v‖ = 1 → ‖w‖ = 1 → ‖v-w‖ < δ →
+      ‖harmonicFill g r v-harmonicFill g r w‖ ≤ D)
+    (he₁ : ‖c-harmonicFill g r z‖ ≤ e₁)
+    (he₂ : ‖d-harmonicFill g r t‖ ≤ e₂)
+    (ha₁ : ‖z-u‖ ≤ a₁) (ha₂ : ‖t-u‖ ≤ a₂) :
+    ‖c-d‖ ≤ D+e₁+e₂+K*(a₁+a₂) := by
+  have hw := finite_rim_width_bound g r u z t hu hz ht B D K δ hδ hD hK hgap hg hB hwidth
+  have hd₁ := (anchor_defect_le u z hu).trans ha₁
+  have hd₂ := (anchor_defect_le u t hu).trans ha₂
+  have hm := mul_le_mul_of_nonneg_left (add_le_add hd₁ hd₂) hK
+  have htri₁ := norm_add_le (c-harmonicFill g r z)
+    (harmonicFill g r z-harmonicFill g r t)
+  have htri₂ := norm_add_le (c-harmonicFill g r t) (harmonicFill g r t-d)
+  have h₁ : c-harmonicFill g r z+(harmonicFill g r z-harmonicFill g r t) =
+      c-harmonicFill g r t := by ring
+  have h₂ : c-harmonicFill g r t+(harmonicFill g r t-d) = c-d := by ring
+  rw [h₁] at htri₁
+  rw [h₂,norm_sub_rev (harmonicFill g r t) d] at htri₂
+  linarith
+
+end
+end PhaseLockedEscapeShells
