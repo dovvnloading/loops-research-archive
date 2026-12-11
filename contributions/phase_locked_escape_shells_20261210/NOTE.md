@@ -397,3 +397,91 @@ or a proof/refutation of MLC. The direct finite harmonic inequalities
 are Lean declarations; the application of the normalized-root identity,
 geometric-series exponential majorant and physical algebraic root
 selection in II.7 is a written argument.
+
+
+### F. A parabolic stress test: an unconditional inverse-log-squared floor
+
+There is an explicit obstruction to any power-law shrinking target for
+the new single-contour profile, independent of the truth of MLC. This
+complements the earlier archive's spectral inverse-log obstructions
+but uses a different mechanism: real parabolic orbit delay, algebraic
+root bounds, and the harmonic finite-width inequality, not a published
+sequence of landing angles or Laurent-area estimates.
+
+For any integer \(m\ge1\), put \(e=1/(16m^2)\) and choose the actual
+real parameters
+\[
+ c=1/4+e,\qquad d=1/4+2e.
+\]
+For each \(p\in[c,d]\) and \(0\le j\le m\),
+\[
+ 0\le P_j(p)\le 1/2+3je.
+\]
+This follows by induction: \(P_0=p\le1/2\); the upper comparison at
+the next step is
+\[
+ (1/2+3je)^2+p\le1/2+3je+9j^2e^2+2e
+ \le1/2+3(j+1)e
+\]
+because \(9m^2e\le1\). In particular \(P_m(p)\le1\).
+All these parameters escape, since
+\[
+ P_{j+1}(p)-P_j(p)=(P_j(p)-1/2)^2+p-1/4\ge e.
+\]
+For every \(n\ge64m^2\), \(P_n(p)\ge p+ne>4\).
+The threshold is deliberately coarse and explicit.
+
+After time \(m\), put \(M_j=\max(1,P_{m+j}(p))\). Since \(p\le1\),
+\(M_{j+1}\le2M_j^2\), hence
+\(2M_j\le2^{2^j}\). For \(n=m+j\) the positive normalized real root
+\(q=Q_n(p)\) has \(q^{2^n}=P_n(p)\le2^{2^j}\).
+Bernoulli gives \((1+2^{-m})^{2^m}\ge2\), so
+\[
+ 1\le q\le1+2^{-m}\quad(n\ge64m^2).
+\]
+These estimates require no floating-point iteration to astronomical
+polynomial degrees. The positive-real branch is fixed by the
+normalization, and \(q>R_n\ge1\).
+
+With inverted anchor \(u=1\), \(z=R_n/q\in(0,1)\).
+The physical and angular fill errors are therefore bounded by
+\[
+ 0\le q-R_n^2/q\le2\cdot2^{-m},\qquad
+ 0\le1-R_n/q\le2^{-m}.
+\]
+The first follows from \(q-R_n^2/q\le q-1/q\le2(q-1)\);
+the second from \(1-R_n/q\le1-1/q\le q-1\).
+Use these for both \(c,d\) in II.6. We obtain the explicit
+finite-depth lower bound
+\[
+ B_n(\delta)\ge \frac1{16m^2}
+                 -(4+128/\delta^2)2^{-m}
+ \quad(n\ge64m^2). \tag{II.8}
+\]
+
+Choose \(\delta=2^{-k}\), \(m=4k+32\), \(k\ge0\).
+Induction gives \(k+8\le8\cdot2^k\), so
+\(m^2\le1024\cdot4^k\).
+Since \(4+128\cdot4^k\le132\cdot4^k\),
+\[
+ 32m^2(4+128\cdot4^k)2^{-m}
+ \le 32\cdot1024\cdot132\cdot2^{-32}<1 .
+\]
+Thus the new profile has the explicit **all-late-depth parabolic floor**
+\[
+ \boxed{B_n(2^{-k})\ge \frac1{32(4k+32)^2}
+       \quad\text{whenever }n\ge64(4k+32)^2.} \tag{II.9}
+\]
+In particular the limiting upper or lower single-contour profile
+cannot be \(O(\delta^\alpha)\) for any \(\alpha>0\). If MLC holds,
+its modulus in this particular metric must still decay slowly enough
+to respect the parabolic floor. The floor tends to zero, so it is
+not a positive impression diameter and is not evidence against MLC.
+
+The new Lean declarations realP_nonneg_of_nonneg,
+parabolic_bottleneck, cusp_bottleneck_unit, realP_parabolic_drift,
+real_growth_after_unit, positive_real_root_budget, and
+positive_real_fill_errors are the actual finite recurrence,
+algebraic-root and error lemmas behind II.8. The conversion to the
+global normalized root graph and the final numerical dyadic
+specialization II.9 are written, not claimed as a kernel theorem.

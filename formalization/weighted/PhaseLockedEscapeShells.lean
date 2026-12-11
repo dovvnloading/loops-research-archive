@@ -865,3 +865,151 @@ theorem finite_physical_witness (g : ℂ → ℂ) (r : ℝ) (u z t c d : ℂ)
 
 end
 end PhaseLockedEscapeShells
+
+
+namespace PhaseLockedEscapeShells
+noncomputable section
+
+theorem realP_nonneg_of_nonneg (c : ℝ) (hc : 0 ≤ c) (j : ℕ) :
+    0 ≤ realP j c := by
+  cases j with
+  | zero => exact hc
+  | succ j => change 0 ≤ (realP j c)^2+c; positivity
+
+/-- A parabolic bottleneck for the actual real critical-value recurrence.
+The quadratic perturbation stays at most e throughout the prescribed
+initial time window. -/
+theorem parabolic_bottleneck (c e : ℝ) (m j : ℕ)
+    (he : 0 ≤ e) (he8 : e ≤ 1/8) (hc : 1/4 ≤ c)
+    (hc2 : c ≤ 1/4+2*e) (hbudget : 9*(m:ℝ)^2*e ≤ 1)
+    (hj : j ≤ m) :
+    0 ≤ realP j c ∧ realP j c ≤ 1/2+3*(j:ℝ)*e := by
+  induction j with
+  | zero =>
+    change 0 ≤ c ∧ c ≤ 1/2+3*(0:ℝ)*e
+    constructor <;> linarith
+  | succ j ih =>
+    obtain ⟨hlo,hhi⟩ := ih (Nat.le_of_succ_le hj)
+    have hnm : (j:ℝ) ≤ (m:ℝ) := by exact_mod_cast (Nat.le_of_succ_le hj)
+    have hjsq := pow_le_pow_left₀ (Nat.cast_nonneg j : 0 ≤ (j:ℝ)) hnm 2
+    have hb : 9*(j:ℝ)^2*e ≤ 1 := by
+      have hh := mul_le_mul_of_nonneg_right hjsq he
+      linarith
+    have hsmall : (3*(j:ℝ)*e)^2 ≤ e := by
+      have hh := mul_le_mul_of_nonneg_right hb he
+      nlinarith only [hh]
+    have hsq := pow_le_pow_left₀ hlo hhi 2
+    rw [realP,Nat.cast_succ]
+    constructor
+    · nlinarith [sq_nonneg (realP j c)]
+    · nlinarith only [hsq,hsmall,hc2]
+
+/-- Exact initial bottleneck with e=1/(16*m^2), valid for every real
+parameter in the indicated interval, not just sampled parameters. -/
+theorem cusp_bottleneck_unit (m : ℕ) (hm : 1 ≤ m) (c : ℝ)
+    (hc : 1/4 ≤ c) (hc2 : c ≤ 1/4+2/(16*(m:ℝ)^2)) :
+    realP m c ≤ 1 := by
+  let e : ℝ := 1/(16*(m:ℝ)^2)
+  have hmR : (1:ℝ) ≤ (m:ℝ) := by exact_mod_cast hm
+  have hm2 : (1:ℝ) ≤ (m:ℝ)^2 :=
+    by simpa using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) hmR 2
+  have hden : 0 < 16*(m:ℝ)^2 := by positivity
+  have he : 0 ≤ e := by dsimp [e]; positivity
+  have he8 : e ≤ 1/8 := (div_le_iff₀ hden).mpr (by linarith)
+  have hprod : e*(16*(m:ℝ)^2) = 1 := div_mul_cancel₀ _ hden.ne'
+  have hbudget : 9*(m:ℝ)^2*e ≤ 1 := by nlinarith only [hprod]
+  have hc2' : c ≤ 1/4+2*e := by
+    have hh : 2/(16*(m:ℝ)^2) = 2*e := by dsimp [e]; ring
+    linarith
+  have hb := (parabolic_bottleneck c e m m he he8 hc hc2' hbudget le_rfl).2
+  have hme : 3*(m:ℝ)*e ≤ 1/2 := by
+    have hh : 3*(m:ℝ)*e = (3*(m:ℝ))/(16*(m:ℝ)^2) := by dsimp [e]; ring
+    rw [hh]
+    apply (div_le_iff₀ hden).mpr
+    nlinarith [sq_nonneg ((m:ℝ)-1)]
+  linarith
+
+/-- The exact lower drift through the real cusp forces eventual escape;
+the lower bound on the escape depth is not inferred from a float. -/
+theorem realP_parabolic_drift (c : ℝ) (j : ℕ) :
+    c+(j:ℝ)*(c-1/4) ≤ realP j c := by
+  induction j with
+  | zero => simp [realP]
+  | succ j ih =>
+    rw [realP,Nat.cast_succ]
+    nlinarith only [ih,sq_nonneg (realP j c-1/2)]
+
+/-- After any unit-bounded initial value, a dyadic growth envelope for
+the actual positive real orbit. -/
+theorem real_growth_after_unit (c : ℝ) (m k : ℕ)
+    (hc : 0 ≤ c) (hc1 : c ≤ 1) (hm : realP m c ≤ 1) :
+    2*max 1 (realP (m+k) c) ≤ (2:ℝ)^(2^k : ℕ) := by
+  induction k with
+  | zero => norm_num [max_eq_left hm]
+  | succ k ih =>
+    let M := max 1 (realP (m+k) c)
+    have hM : 1 ≤ M := le_max_left _ _
+    have hp : realP (m+k) c ≤ M := le_max_right _ _
+    have hs := pow_le_pow_left₀ (realP_nonneg_of_nonneg c hc (m+k)) hp 2
+    have hM2 : (1:ℝ) ≤ M^2 := by
+      simpa using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) hM 2
+    have hn : max 1 ((realP (m+k) c)^2+c) ≤ 2*M^2 := by
+      apply max_le <;> linarith
+    rw [Nat.add_succ,realP]
+    calc
+      2*max 1 ((realP (m+k) c)^2+c) ≤ (2*M)^2 := by nlinarith only [hn]
+      _ ≤ ((2:ℝ)^(2^k : ℕ))^2 :=
+        pow_le_pow_left₀ (by positivity) ih 2
+      _ = (2:ℝ)^(2^(k+1) : ℕ) := by rw [pow_succ (2:ℕ),pow_mul]
+
+/-- Bernoulli converts the finite growth estimate to an algebraic root
+budget. The positive root is the relevant sheet on the positive axis. -/
+theorem positive_real_root_budget (c q : ℝ) (m k : ℕ)
+    (hc : 0 ≤ c) (hc1 : c ≤ 1) (hm : realP m c ≤ 1)
+    (hq : 1 ≤ q) (hroot : q^(2^(m+k) : ℕ) = realP (m+k) c) :
+    q ≤ 1+1/(2:ℝ)^m := by
+  let b : ℝ := 1/(2:ℝ)^m
+  have hb : 0 < b := by dsimp [b]; positivity
+  have hbern := one_add_mul_le_pow (a:=b) (by positivity : 0 ≤ 2+b) (2^m)
+  have hprod : ((2^m : ℕ):ℝ)*b = 1 := by
+    dsimp [b]
+    push_cast
+    field_simp
+  have htwo : (2:ℝ) ≤ (1+b)^(2^m : ℕ) := by linarith only [hbern,hprod]
+  have hpow : (2:ℝ)^(2^k : ℕ) ≤ (1+b)^(2^(m+k) : ℕ) := by
+    calc
+      (2:ℝ)^(2^k : ℕ) ≤ ((1+b)^(2^m : ℕ))^(2^k : ℕ) :=
+        pow_le_pow_left₀ (by norm_num) htwo _
+      _ = _ := by rw [pow_add (2:ℕ) m k,pow_mul]
+  have hg := real_growth_after_unit c m k hc hc1 hm
+  have hmax : realP (m+k) c ≤ max 1 (realP (m+k) c) := le_max_right _ _
+  have hmax1 : (1:ℝ) ≤ max 1 (realP (m+k) c) := le_max_left _ _
+  have hP : realP (m+k) c ≤ (2:ℝ)^(2^k : ℕ) := by linarith
+  change q ≤ 1+b
+  by_contra h
+  have hlt : 1+b < q := lt_of_not_ge h
+  have hstrict := pow_lt_pow_left₀ hlt (by positivity : 0 ≤ 1+b)
+    (show (2^(m+k) : ℕ) ≠ 0 by positivity)
+  rw [hroot] at hstrict
+  exact (not_lt_of_ge (hP.trans hpow)) hstrict
+
+/-- The physical and angular errors of the positive-axis harmonic fill
+from an algebraic root budget, with no logarithm or trigonometry. -/
+theorem positive_real_fill_errors (q R b : ℝ)
+    (hR : 1 ≤ R) (hRq : R ≤ q) (hq : q ≤ 1+b) :
+    0 ≤ q-R^2/q ∧ q-R^2/q ≤ 2*b ∧ 0 ≤ 1-R/q ∧ 1-R/q ≤ b := by
+  have hq1 : 1 ≤ q := hR.trans hRq
+  have hqp : 0 < q := by linarith
+  have hsq := pow_le_pow_left₀ (by linarith : 0 ≤ R) hRq 2
+  have hR2 : (1:ℝ) ≤ R^2 := by
+    simpa using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) hR 2
+  have ha : R^2/q ≤ q := (div_le_iff₀ hqp).mpr (by nlinarith)
+  have hb : 2-q ≤ R^2/q := (le_div_iff₀ hqp).mpr
+    (by nlinarith [sq_nonneg (q-1)])
+  have hc : R/q ≤ 1 := (div_le_iff₀ hqp).mpr (by simpa using hRq)
+  have hd : 2-q ≤ R/q := (le_div_iff₀ hqp).mpr
+    (by nlinarith [sq_nonneg (q-1)])
+  exact ⟨by linarith,by linarith,by linarith,by linarith⟩
+
+end
+end PhaseLockedEscapeShells

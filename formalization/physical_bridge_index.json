@@ -6649,7 +6649,14 @@
         "exists_separating_unit",
         "synchronized_euclidean_collision",
         "finite_rim_width_bound",
-        "finite_physical_witness"
+        "finite_physical_witness",
+        "realP_nonneg_of_nonneg",
+        "parabolic_bottleneck",
+        "cusp_bottleneck_unit",
+        "realP_parabolic_drift",
+        "real_growth_after_unit",
+        "positive_real_root_budget",
+        "positive_real_fill_errors"
       ]
     },
     "obligations": [
