@@ -106,7 +106,7 @@ theorem mirror_coeff (p : P) (n : ℕ) :
   | add p q hp hq => simp [add_comp, coeff_add, hp, hq, mul_add]
   | monomial k a =>
     have hneg : (-(X:P))^k = C ((-1:ℂ)^k)*X^k := by
-      rw [← map_pow, ← mul_pow]
+      rw [map_pow, ← mul_pow]
       simp
     rw [monomial_comp, hneg, ← mul_assoc, ← map_mul, coeff_C_mul_X_pow, coeff_monomial]
     by_cases h : k = n
@@ -124,7 +124,11 @@ theorem even_factor (p : P) (h : EvenP p) :
     congr 1
     omega
   · rw [if_neg hn]
-    have ho : Odd n := by omega
+    have ho : Odd n := by
+      rcases Nat.even_or_odd n with he | ho
+      · rcases he with ⟨k,hk⟩
+        exact False.elim (hn ⟨k, by omega⟩)
+      · exact ho
     have e := congrArg (fun q : P => q.coeff n) h
     change (p.comp (-X)).coeff n = p.coeff n at e
     rw [mirror_coeff, ho.neg_one_pow, neg_one_mul] at e
@@ -178,6 +182,7 @@ theorem odd_target_square {c d : ℂ} {p q : P} (h : Edge c d p q)
   obtain ⟨a,ha⟩ := odd_factor p ho
   refine ⟨a.comp (X-C c), ?_⟩
   apply comp_F_injective c
+  change (q-C d).comp (F c) = ((X-C c)*(a.comp (X-C c))^2).comp (F c)
   have hf : (X-C c).comp (F c) = X^2 := by simp [F]
   calc
     (q-C d).comp (F c) = p^2 := by rw [sub_comp,h,C_comp,add_sub_cancel_right]

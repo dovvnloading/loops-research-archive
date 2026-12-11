@@ -61,7 +61,7 @@ theorem correction_bound (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
           ‖(correction c d n z)^2‖ := norm_sub_le _ _
       _ ≤ (‖c-d‖+‖correction c d n (z^2+c)‖)+
           ‖(correction c d n z)^2‖ :=
-        add_le_add_right (norm_add_le _ _) _
+        add_le_add (norm_add_le _ _) le_rfl
       _ ≤ 8 := by linarith [norm_sub_le c d]
     have hden := denominator_bound z hz
     change ‖(c-d+correction c d n (z^2+c)-(correction c d n z)^2)/(2*z)‖ ≤ 1
@@ -149,9 +149,9 @@ theorem uniform_error (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
     have ht := difference_numerator_bound c d hc hd n z hz (amplitude n)
       (amplitude_nonneg n) (delta_bound c d hc hd n z hz)
       (delta_bound c d hc hd n _ (exterior_invariant c z hc hz))
-    unfold amplitude at ht
-    rw [pow_succ]
-    linarith
+    calc
+      _ ≤ 3*amplitude n := ht
+      _ = 8*(3/16:ℝ)^(n+1) := by unfold amplitude; rw [pow_succ]; ring
 
 /-- A uniform two-point noncollapse witness. More generally the chart is
 within one of the identity everywhere on the exterior. -/
@@ -230,7 +230,7 @@ theorem numDen_degree (c d : ℂ) (n : ℕ) :
     have hright : (A^2*Q).natDegree ≤ 4*T :=
       natDegree_mul_le.trans (by omega)
     have hsum : (C (c-d)*Q*B^2+(A.comp (sourcePoly c))*B^2).natDegree ≤ 4*T :=
-      natDegree_add_le.trans (max_le hleft hmid)
+      (natDegree_add_le _ _).trans (max_le hleft hmid)
     have hCX : (C (2:ℂ)*X).natDegree ≤ 1 := by
       have h := natDegree_mul_le (p:=C (2:ℂ)) (q:=(X:Poly))
       simpa using h
@@ -238,7 +238,7 @@ theorem numDen_degree (c d : ℂ) (n : ℕ) :
       natDegree_mul_le.trans (by omega)
     change (C (c-d)*Q*B^2+(A.comp (sourcePoly c))*B^2-A^2*Q).natDegree ≤ 4*T+1 ∧
       (C 2*X*Q*B^2).natDegree ≤ 4*T+1
-    exact ⟨natDegree_sub_le.trans (max_le (by omega) (by omega)),
+    exact ⟨(natDegree_sub_le _ _).trans (max_le (by omega) (by omega)),
       natDegree_mul_le.trans (by omega)⟩
 
 /-- Exact rational representation on the exterior; no pole occurs there. -/
@@ -278,7 +278,7 @@ theorem chart_degree_bound (c d : ℂ) (n : ℕ) :
   have hcap := cap_bound n
   apply max_le
   · unfold numerator
-    apply natDegree_add_le.trans
+    apply (natDegree_add_le _ _).trans
     apply max_le
     · have h := natDegree_mul_le (p:=(X:Poly)) (q:=(numDen c d n).2)
       rw [natDegree_X] at h
@@ -338,7 +338,8 @@ theorem linear_geometric (n : ℕ) : (n:ℝ)+1 ≤ 6*(7/6:ℝ)^n := by
     | zero => norm_num
     | succ n ih =>
       rw [pow_succ,Nat.cast_succ]
-      nlinarith
+      have hh := mul_le_mul_of_nonneg_right ih (by norm_num : (0:ℝ) ≤ 7/6)
+      nlinarith [Nat.cast_nonneg (α:=ℝ) n]
   linarith
 
 theorem chosen_horizon_error (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)

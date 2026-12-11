@@ -337,3 +337,33 @@ In particular the critical point itself carries pole multiplicity $2^n-1$ at app
 
 Lean: ClockPrecriticalPoles.lean, including local_comp_regular_point, local_comp_critical, combine_identity, combine_inherited_pole, combine_squared_pole, local_pole_cascade, weight_first_hit, local_rep_reduced_order, reduced_chart_pole_cascade, reduced_pole_at_first_hit, reduced_critical_pole, reduced_no_pole_without_hit. These are new proof scripts submitted for kernel verification, not a claim of successful elaboration.
 
+
+
+## Sixth attack: actual pole transport from bounded defects
+
+**Verification correction:** the weighted CI on revision 4f46ab9 completed with failure, not success (run 48776536074). The original projective revision 9d67b45 remains kernel-certified. The failed run identified elaboration errors in PolynomialClockParity and ClockExteriorApproximation; the present revision repairs those reported errors. The dependent polynomial/rational/compactification/cascade modules were not thereby certified. New work below is independent of those modules, importing only the previously checked QuadraticEscape and its Mathlib dependencies.
+
+### Universal pole-set law
+
+Let $c$ have bounded critical orbit, i.e. $g_c(0)=0$, using the archive's actual escape function $g_c$. Let $R_j=A_j/B_j$ be arbitrary reduced complex rational maps, $B_j\ne0$, and assume no finite pole in $K_c=\{g_c=0\}$ at any clock. For each edge require merely that the ordinary-value defect
+$$
+e_j(z)=R_{j+1}(z^2+c)-R_j(z)^2-d
+$$
+is locally bounded at each escaping point on regular points (where both denominators in the expression are nonzero). The local bound may depend on the edge and point, and need not be small. No exact transition equality is assumed.
+
+Let $S_j$ be the set of **distinct finite poles**, without multiplicity. Then
+$$
+\boxed{S_j=f_c^{-1}(S_{j+1}),\qquad |S_0|=2^L|S_L|.}
+$$
+For the first assertion, cross multiply by $B_j(z)^2 B_{j+1}(f_c(z))$. The raw cross numerator is continuous. Near a candidate pole in the escaping basin the ordinary local error bound gives the cross numerator bound by the product of the denominator norms times a finite constant. At the pole that product vanishes. The bound passes to the point along regular escaping points: the basin is open by continuity of the actual escape function, and the exceptional polynomial zero sets are finite. In Lean an explicit injective sequence $a+1/(n+1)$ tends to $a$ and eventually avoids each finite root set. If the source is a pole, coprimality gives $A_j(a)\ne0$, so the vanishing cross numerator forces $B_{j+1}(f_c(a))=0$. Conversely if the target is a pole, its numerator is nonzero and the same argument forces the source denominator to vanish. For filled points both denominators are nonzero by the assumed protection and $g_c(f_c(z))=2g_c(z)$.
+
+The critical value $c$ belongs to $K_c$, so is not a target pole. Each target pole has two distinct square-root preimages; each lies in the escaping basin. The exact pullback law therefore gives a bijection between the signed inverse population of the target pole set and the source pole set. This gives the count at each edge and hence the full exponential law. It is a count of *distinct physical points*, not a denominator multiplicity or a degree estimate masquerading as a count.
+
+If $\deg B_0<2^L$, then $S_L$ is empty, and every pole set is empty. In particular a stationary chart used twice has $|S|=2|S|$, hence no finite poles, without a degree budget. Over the complex field a nonzero polynomial with no roots is constant. If every chart is normalized at infinity by $R_j(z)=z+O(1/z)$ (implemented as $A_j=XB_j+U_j$ with $U_j=0$ or $\deg U_j<\deg B_j$), a pole-free chart is the identity. Thus the subthreshold chain satisfies
+$$
+\|c-d\|\le E
+$$
+whenever the first ordinary residual has norm at most $E$ at even one point. Stationary normalized comparisons satisfy the exact residual $c-d$. This endpoint needs only local boundedness of the defects near potential singularities, not uniform smallness on the entire exterior. The normalization is essential; without it arbitrary polynomial frames remain.
+
+Lean: ClockBasinPoleBudget.lean, particularly cross_zero_at_escape_pole, pole_pullback, pole_count_double, pole_count_chain, subthreshold_pole_free, normalized_budget_error, stationary_error. The entire theorem is about actual quadratic maps, the actual escape-zero set, and reduced rational charts; there is no assumption about MLC. No protected-tower realization or ledger promotion is asserted. The new module is independent of the earlier unverified polynomial-clock extensions.
+
