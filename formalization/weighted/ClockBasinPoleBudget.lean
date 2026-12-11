@@ -14,6 +14,7 @@ namespace ClockBasinPoleBudget
 open Polynomial Set Filter Topology
 noncomputable section
 set_option maxHeartbeats 4000000
+local instance : DecidableEq ℂ := Classical.decEq _
 
 abbrev P := Polynomial ℂ
 abbrev green := QuadraticEscape.escape
@@ -236,7 +237,7 @@ theorem signed_injective (c w : ℂ) (hw : w ≠ c) :
   have hr := root_ne_zero c w hw
   cases s <;> cases t
   · rfl
-  · simp only [signedRoot,Bool.false_eq_true,if_false,if_true] at he
+  · simp [signedRoot] at he
     exfalso
     apply hr
     linear_combination -(1/2:ℂ)*he
@@ -378,7 +379,7 @@ theorem normalized_budget_error (c d : ℂ) (hc : green c 0=0)
   have hfree := subthreshold_pole_free c d hc L p hp h hcap
   have h0 := normalized_no_poles_identity (p 0) (hn 0 (by omega)) (hfree 0 (by omega))
   have h1 := normalized_no_poles_identity (p 1) (hn 1 (by omega)) (hfree 1 (by omega))
-  simpa [error,h0,h1] using he
+  simpa only [error,h0,h1,add_sub_cancel_left] using he
 
 /-- A stationary normalized rational comparison cannot hide the
 parameter by any number or multiplicity of poles. -/

@@ -367,3 +367,49 @@ whenever the first ordinary residual has norm at most $E$ at even one point. Sta
 
 Lean: ClockBasinPoleBudget.lean, particularly cross_zero_at_escape_pole, pole_pullback, pole_count_double, pole_count_chain, subthreshold_pole_free, normalized_budget_error, stationary_error. The entire theorem is about actual quadratic maps, the actual escape-zero set, and reduced rational charts; there is no assumption about MLC. No protected-tower realization or ledger promotion is asserted. The new module is independent of the earlier unverified polynomial-clock extensions.
 
+
+
+## Seventh attack: defect-pole charge and robust exponential rigidity
+
+This step allows failure of local boundedness rather than requiring that every defect singularity cancel. Use the same reduced charts and $c$ with bounded critical orbit. Let
+$$
+D_j=\operatorname{Poles}\bigl(R_{j+1}\circ f_c-R_j^2-d\bigr)
+$$
+be the **distinct poles of the canonically reduced rational defect**, not the zeros of its raw common denominator. Define $a_j=|S_j|$ and $b_j=|D_j|$.
+
+### Exact charge at mismatches
+
+The two ordinary pole sets can differ, but
+$$
+\boxed{S_j\,\triangle\,f_c^{-1}(S_{j+1})\ \subseteq D_j.}
+$$
+Indeed, at a source-only pole the cross numerator is nonzero (the source numerator and the target denominator are nonzero); the common raw denominator vanishes. The identity between the raw and canonically reduced fractions forces the reduced defect denominator to vanish there. The target-only case is symmetric. This is algebraic, and counts *real* residual poles after cancellation. The canonical RatFunc numerator/denominator supply the certificate. At regular points the represented rational defect equals the ordinary-value error.
+
+Since $R_{j+1}$ has no pole on $K_c$, each target pole has exactly two distinct preimages. Thus
+$$
+|a_j-2a_{j+1}|\le b_j,
+\qquad
+a_0+\sum_{j=0}^{L-1}2^j b_j\ge 2^L a_L.
+$$
+The second inequality is the telescoping consequence of $2a_{j+1}\le a_j+b_j$. In particular a stationary rational chart which is pole-free on the filled set has at least as many distinct actual defect poles as chart poles. This is independent of how tiny its ordinary errors may be far outside the filled set. It also explains why the stationary exterior approximants must violate the principal-part condition whenever they have poles.
+
+### A genuinely tolerant rigidity endpoint
+
+A simple exact relative budget is
+$$
+2b_j\le a_{j+1}.
+$$
+It permits a nonzero population of defect poles, including unmatched branches; it is not an exact semiconjugacy or zero-residual premise. It gives $3a_{j+1}\le2a_j$, hence $3^L a_L\le2^L a_0$. Suppose all charts are pole-free on $K_c$, normalized at infinity as in Section VI, and
+$$
+2^L\deg B_0<3^L.
+$$
+Then $a_L=0$. The relative charge bound forces $b_{L-1}=0$ and the reverse pole inequality gives $a_{L-1}=0$. Iterate backwards to conclude all charts are identity maps. Therefore one residual observation of norm at most $\varepsilon$ gives $|c-d|\le\varepsilon$. This is a varying-horizon approximation criterion with base $3/2$, not an appeal to a fixed-degree compact limit. More generally a real fraction $0\le\theta<1$ with $b_j\le\theta a_{j+1}$ yields growth factor $2-\theta$ by the identical written argument. The registered Lean theorem instantiates the explicit half-charge criterion using integer inequalities.
+
+### Actual MLC endpoint
+
+Define ChargedCompare by requiring, for every positive tolerance, a finite (possibly tolerance-dependent) normalized rational chain as above and one residual observation of norm at most the tolerance. Then $c=d$ by the norm estimate. For a continuous monotone quotient of the actual compact Mandelbrot locus onto a locally connected Hausdorff space, if each parameter in a selected fiber has such a comparison with the selected parameter, that fiber is a singleton, and the existing monotone-fiber topology gives a connected relative open neighborhood basis.
+
+This is a new alternative interface to test against the protected tower: bound the population of actual singularities of the comparison defects relative to the target pole population. It does not assume that the desired charts exist, that the tower already controls those singularities, or that a small ordinary-value exterior residual supplies a small pole charge. The latter is false in general. The relative charge assumption is substantive. No H4 or MLC promotion is claimed.
+
+Lean: ClockChargedPoleTransport.lean, including mismatch_subset_defects, charged_pole_counts, stationary_defect_pole_cost, charged_chain, half_charge_chain, half_charge_rigidity, charged_compare_rigid, charged_connected_basis. New code submitted for kernel verification, not a statement of successful elaboration.
+

@@ -729,3 +729,4 @@ formalization/weighted/RationalClockCancellation.lean	METADATA
 formalization/weighted/RationalClockLimit.lean	METADATA
 formalization/weighted/ClockPrecriticalPoles.lean	METADATA
 formalization/weighted/ClockBasinPoleBudget.lean	METADATA
+formalization/weighted/ClockChargedPoleTransport.lean	METADATA

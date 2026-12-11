@@ -6852,6 +6852,26 @@
         "normalized_no_poles_identity",
         "normalized_budget_error",
         "stationary_error"
+      ],
+      "formalization/weighted/ClockChargedPoleTransport.lean": [
+        "defectDen_nonzero",
+        "defect_reduced_identity",
+        "defect_regular_value",
+        "mem_prePoles",
+        "missing_source_charged",
+        "excess_source_charged",
+        "mismatch_subset_defects",
+        "prePoles_count",
+        "charged_pole_counts",
+        "stationary_defect_pole_cost",
+        "charged_chain",
+        "half_charge_step",
+        "half_charge_chain",
+        "empty_backwards_half_charge",
+        "half_charge_rigidity",
+        "charged_compare_rigid",
+        "charged_singleton_fiber",
+        "charged_connected_basis"
       ]
     },
     "obligations": [
