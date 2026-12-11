@@ -6712,6 +6712,27 @@
         "liftChain_degree",
         "sharp_delay",
         "sharp_minimum"
+      ],
+      "formalization/weighted/RationalClockDebt.lean": [
+        "odd_two_zero_target",
+        "odd_two_zero_source",
+        "zero_pair_degree_dvd",
+        "one_edge_polynomial_alias",
+        "sharp_zero_pair",
+        "comp_coprime",
+        "comp_F_ne_zero",
+        "rat_edge_den_dvd",
+        "dvd_natDegree_le",
+        "rat_edge_den_exact",
+        "rat_den_chain",
+        "denominator_debt",
+        "cheap_rational_is_polynomial",
+        "rational_budget_rigid",
+        "rationalOfPoly_degree",
+        "rationalOfPoly_chain",
+        "sharp_rational_delay",
+        "rational_edge_of_probes",
+        "rational_probe_budget"
       ]
     },
     "obligations": [

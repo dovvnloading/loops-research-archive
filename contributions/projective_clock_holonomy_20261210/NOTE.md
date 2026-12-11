@@ -185,3 +185,33 @@ An independent standard-library coefficient-arithmetic enumeration, [check_polyn
 ### Literature and status
 
 The coprime-degree decomposition problem is classical (Ritt's second theorem; see F. Pakovich, *Generalized Ritt theorem and moment problem*, Compositio Math. 2013, for a modern statement). The proof above does not invoke that theorem: it directly uses parity, explicit Bezout factors and derivative degree. The specific proposed contribution is the sharp non-autonomous finite clock/degree law, including its divisibility rather than just size threshold, and finite-observation interface. No priority claim is made without a full literature search. All newly stated mathematical results have Lean proof scripts; current revision is subject to kernel validation. H4 and MLC remain open; no ledger edits or new workflows.
+
+
+## Third attack: the rational denominator is itself a clock
+
+The polynomial-only obstruction can be removed for every nonzero source parameter. First the zero/nonzero pair has a sharper polynomial theorem. If exactly one of $c,d$ is zero, two edges of odd degree are impossible: for $d=0$ the reflected square factors contradict multiplicity parity at $c$; for $c=0$, the odd middle chart evaluated at zero forces $d=0$. The same binary peeling induction therefore gives
+$$
+L\ge1,\quad c\ne d,\quad cd=0
+\quad\Longrightarrow\quad 2^{L-1}\mid m.
+$$
+The bound is attained for every such pair by lifting the single affine edge $P_0(z)=z$, $P_1(z)=z+d-c$.
+
+Now let $R_j=A_j/B_j$ be arbitrary nonconstant rational comparison maps written in coprime polynomial form with monic denominator. A transition means the cross-multiplied identity
+$$
+(A_{j+1}\circ f_c)B_j^2=(A_j^2+dB_j^2)(B_{j+1}\circ f_c).
+$$
+The two numerator/denominator pairs on either side before cross multiplication are coprime: composition preserves a Bezout relation, taking powers preserves coprimality, and adding a denominator multiple to a numerator does not change it. Thus the two denominators divide one another. They are both monic (the source quadratic is monic), so they are identical:
+$$
+\boxed{B_{j+1}\circ f_c=B_j^2.}
+$$
+This is an actual polynomial clock from $c$ to $0$, not a metaphor. If $c\ne0$, the improved zero-pair theorem gives
+$$
+\boxed{2^{L-1}\mid\deg B_0.}
+$$
+The statement includes degree zero. All denominator degrees agree. Any chain of rational degree $m<2^{L-1}$ must therefore have denominator one at every clock. Applying the polynomial theorem proves the same sharp size threshold $m\ge2^{L-2}$ for unequal nonzero source and nonzero target; if the target is zero, the denominator debt and the zero-pair polynomial theorem instead give the sharper $m\ge2^{L-1}$. The first threshold is attained by the polynomial constructions, which are valid rational charts. The theorem is not asserting that $2^{L-2}$ divides the full rational degree in the finite-pole case; it divides the denominator degree, and the lower bound on full degree follows.
+
+The source parameter condition is essential, not cosmetic. At $c=0,d=-2$, the rational Joukowski map $z+z^{-1}$ of degree two intertwines every clock. This known identity is already formalized in the archive. Thus the correct result is source-asymmetric. For the MLC setting the parameter $0$ is an interior point, not a difficult infinitely renormalizable boundary case.
+
+For rational degree at most $B$, each side of the cross-multiplied identity has degree at most $4B$. Hence $4B+1$ distinct finite probes per edge, including possible poles, certify the exact identity. If $B<2^{L-2}$, this finite comparison forces parameter equality for every nonzero source parameter. In contrast to the first projective approach, there is no fixed chart degree, injectivity, or conformality hypothesis beyond the specified degree budget and nonconstancy. This gives a concrete target for a future protected-tower comparison: a coherent rational approximation with algebraic complexity growing slower than the exponential hiding threshold. The approximate version still needs a fixed finite degree cap at each tested horizon and a compact noncollapse/cancellation argument; it is not inferred merely from pointwise approximability.
+
+The new Lean module RationalClockDebt.lean proves the zero-pair obstruction and sharp construction, the exact reduced denominator identity, denominator debt, rational size threshold, sharp nonzero-pair construction and finite rational probe criterion. Public endpoints: zero_pair_degree_dvd, sharp_zero_pair, rat_edge_den_exact, denominator_debt, rational_budget_rigid, sharp_rational_delay, rational_probe_budget. This is submitted for the same weighted kernel check and audit, without a ledger promotion.
