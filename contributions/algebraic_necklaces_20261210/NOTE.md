@@ -130,3 +130,8 @@ No assertion that either necklace modulus holds. No uniform physical-distance es
 ## Attribution
 
 AI-generated research contribution under the user's request for an independent route. Uses the archive's actual orbit polynomial and geometric clock, classical exterior theory, and pinned Mathlib. No human mathematical review. Released under the repository's CC0 license.
+
+
+## Independent exact arithmetic regressions
+
+Run `python contributions/algebraic_necklaces_20261210/check_algebraic_necklaces.py` from the repository root. A local run passed: squarefreeness at levels 1–6 by degree-preserving modular polynomial gcd certificates (degrees 1, 4, 16, 64, 256, 1024; respective primes 3, 7, 3, 5, 7, 5); exact complex rational escape and multiplicative correction identities at 245 escaped parameters for three further iterates; collar-power inequalities at 11 degrees; and 5,495 adjacent-edge negative-control comparisons. These are finite checks, not a proof of the infinite oscillation bound or a substitute for Lean compilation.
