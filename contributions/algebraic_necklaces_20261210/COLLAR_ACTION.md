@@ -119,3 +119,23 @@ This follows from the window inequality ε²≤16π k_n e_n, by summing. It is a
 No claim that the bad windows have k_n≤Ln is made; much wider mesoscopic windows remain possible. The action law alone does not establish a uniform angular modulus.
 
 Lean: tight_collar_disk_image, tight_collar_closed, escape_three_six, tight_collar_disjoint_of_lt, tight_collar_pairwise, tight_collar_subset_ball, tight_volume_sum_bound, tight_area_sum_bound, reciprocal_width_budget. The finite real area bank and the reciprocal-width inequality conditional on the window charges are explicit Lean statements. The analytic charge connecting physical arc diameters to that bank is the written Section 3 proof. Countable summation and density interpretation are written corollaries of the finite inequalities.
+
+
+## 8. Formalized Jacobian bridge and executable finite area oracle
+
+The further Lean declarations complex_mul_det and holomorphic_image_area use the actual real determinant of multiplication by a complex number, the complex-to-real derivative, and Mathlib's injective change-of-variables theorem. The union of the sampling disks is defined as collarSource. The declarations collar_source_image, collar_source_energy and collar_source_total_energy charge the complex derivative's squared norm, integrated over that genuine disk union, to the finite physical area bank, for any injective holomorphic map satisfying the exact critical-polynomial readout. Thus the Jacobian part of the analytical bridge now has an explicit Lean proof source; the existence of the normalized conformal coordinates, disk-mean estimate, angular Tonelli step and continuous-arc diameter step still require the written classical argument. These new declarations are subject to the actual CI verdict.
+
+The included script check_collar_area.py implements exact rational interval arithmetic on a finite dyadic square partition of [-6,6]^2. Each box is certified entirely inside, entirely outside, or undecided for the squared-modulus interval [9,256/9]. Only undecided boxes contribute to the uncertainty. Earlier certified escape above 16/3 is a safe rejection by the actual monotone escape theorem. Since the two boundary curves are zero sets of nonzero real polynomials, they have zero planar measure. Interval evaluation converges pointwise off those curves as box size tends to zero, so the refinement loop terminates for any fixed positive rational tolerance (no uniform complexity claim).
+
+Local execution passed six exact area enclosures at depth 10, the inclusion of each refined enclosure in its depth-9 predecessor, and 2401 exact parameter-point no-revisit regressions across eight levels. The exact bounds were:
+
+| level | rational lower | rational upper |
+|---|---:|---:|
+| 1 | 994599/16384 | 1007397/16384 |
+| 2 | 28863/4096 | 62487/8192 |
+| 3 | 26181/16384 | 71883/32768 |
+| 4 | 3177/8192 | 35847/32768 |
+| 5 | 81/4096 | 855/1024 |
+| 6 | 9/8192 | 29781/32768 |
+
+The widening later intervals reflect limited grid resolution, not a claim of nonmonotone true area. The algorithm applies directly to the tighter e_n in Section 7. The exact finite checks are independent regressions, not a substitute for the all-level proof or the Lean kernel.

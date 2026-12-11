@@ -2,6 +2,9 @@ import AlgebraicNecklaces
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.RingTheory.Complex
 
 /-!
 # Vanishing physical collar action
@@ -345,6 +348,68 @@ theorem reciprocal_width_budget (s : Finset ℕ) (k : ℕ → ℕ)
     _ ≤ C*B := mul_le_mul_of_nonneg_left
       ((tight_area_sum_bound s).trans hB) hC.le
 
+
+
+/-- Multiplication by a complex number has real Jacobian equal to
+the squared modulus, with the actual real two-dimensional determinant. -/
+theorem complex_mul_det (z : ℂ) :
+    (z • (1 : ℂ →L[ℝ] ℂ)).det = ‖z‖^2 := by
+  change LinearMap.det ((z • (1 : ℂ →L[ℝ] ℂ)).toLinearMap) = _
+  have h : (z • (1 : ℂ →L[ℝ] ℂ)).toLinearMap = Algebra.lmul ℝ ℂ z := by
+    ext w
+    rfl
+  rw [h,← Algebra.norm_apply,Algebra.norm_complex_apply,Complex.normSq_eq_norm_sq]
+
+/-- Exact area/Dirichlet energy identity for an injective holomorphic
+coordinate, using actual Lebesgue measure and the real Jacobian. -/
+theorem holomorphic_image_area (F F' : ℂ → ℂ) (S : Set ℂ)
+    (hS : MeasurableSet S) (hd : ∀ z ∈ S, HasDerivWithinAt F (F' z) S z)
+    (hi : InjOn F S) :
+    (∫⁻ z in S, ENNReal.ofReal (‖F' z‖^2)) = volume (F '' S) := by
+  have h := lintegral_abs_det_fderiv_eq_addHaar_image (μ := volume) hS
+    (fun z hz => (hd z hz).complexToReal_fderiv) hi
+  simpa [complex_mul_det,abs_of_nonneg (sq_nonneg _)] using h
+
+def collarSource (n : ℕ) : Set ℂ :=
+  ⋃ w : ℂ, ⋃ (_ : ‖w‖ = 1), Metric.ball w (1/(4*((2^n:ℕ):ℝ)))
+
+theorem collar_source_open (n : ℕ) : IsOpen (collarSource n) :=
+  isOpen_iUnion (fun _ => isOpen_iUnion (fun _ => Metric.isOpen_ball))
+
+theorem collar_source_image (n : ℕ) (F : ℂ → ℂ)
+    (hread : ∀ z ∈ collarSource n, orbit (F z) (n+1) = (4:ℂ)*z^(2^n)) :
+    F '' collarSource n ⊆ tightCollar n := by
+  rintro c ⟨z,hz,rfl⟩
+  obtain ⟨w,hwz⟩ := mem_iUnion.mp hz
+  obtain ⟨hw,hball⟩ := mem_iUnion.mp hwz
+  apply tight_collar_disk_image n F w hw _ ⟨z,hball,rfl⟩
+  intro x hx
+  exact hread x (mem_iUnion.mpr ⟨w,mem_iUnion.mpr ⟨hw,hx⟩⟩)
+
+/-- Actual conformal collar energy is charged to the pairwise-disjoint
+critical-orbit area bank. Only the stated coordinate identity,
+injectivity and differentiability are required. -/
+theorem collar_source_energy (n : ℕ) (F F' : ℂ → ℂ)
+    (hd : ∀ z ∈ collarSource n, HasDerivWithinAt F (F' z) (collarSource n) z)
+    (hi : InjOn F (collarSource n))
+    (hread : ∀ z ∈ collarSource n, orbit (F z) (n+1) = (4:ℂ)*z^(2^n)) :
+    (∫⁻ z in collarSource n, ENNReal.ofReal (‖F' z‖^2)) ≤ volume (tightCollar n) := by
+  rw [holomorphic_image_area F F' _ (collar_source_open n).measurableSet hd hi]
+  exact measure_mono (collar_source_image n F hread)
+
+/-- A finite all-level integral energy budget, independent of the number
+of chosen levels, for actual injective holomorphic polynomial coordinates. -/
+theorem collar_source_total_energy (s : Finset ℕ) (F F' : ℕ → ℂ → ℂ)
+    (hd : ∀ n ∈ s, ∀ z ∈ collarSource n,
+      HasDerivWithinAt (F n) (F' n z) (collarSource n) z)
+    (hi : ∀ n ∈ s, InjOn (F n) (collarSource n))
+    (hread : ∀ n ∈ s, ∀ z ∈ collarSource n,
+      orbit (F n z) (n+1) = (4:ℂ)*z^(2^n)) :
+    (∑ n ∈ s, ∫⁻ z in collarSource n, ENNReal.ofReal (‖F' n z‖^2)) ≤
+      volume (Metric.closedBall (0:ℂ) ((16:ℝ)/3)) := by
+  exact (Finset.sum_le_sum (fun n hn =>
+    collar_source_energy n (F n) (F' n) (hd n hn) (hi n hn) (hread n hn))).trans
+      (tight_volume_sum_bound s)
 
 section Chain
 

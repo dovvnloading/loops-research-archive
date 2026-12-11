@@ -6672,6 +6672,12 @@
         "tight_volume_sum_bound",
         "tight_area_sum_bound",
         "reciprocal_width_budget",
+        "complex_mul_det",
+        "holomorphic_image_area",
+        "collar_source_open",
+        "collar_source_image",
+        "collar_source_energy",
+        "collar_source_total_energy",
         "chain_length_le",
         "chain_energy_le",
         "mesoscopic_exclusion"
