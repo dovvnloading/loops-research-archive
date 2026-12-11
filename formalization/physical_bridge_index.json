@@ -6687,6 +6687,17 @@
         "realJ_cast",
         "realP_hasDerivAt",
         "actual_critical_values_approach_two"
+      ],
+      "formalization/weighted/PhaseLockedEscapeClearance.lean": [
+        "P_entire",
+        "J_entire",
+        "zero_P_zero_escape",
+        "polynomial_log_on_escape_disk",
+        "positive_real_part_half_disk",
+        "positive_real_part_harnack",
+        "positive_real_part_derivative",
+        "parameter_escape_harnack",
+        "clearance_tangent_bound"
       ]
     },
     "obligations": [

@@ -1105,3 +1105,182 @@ bound, derivative identity, interior minimum and critical-value
 conclusion are included in Lean as nested_negative_real_zeros,
 near_two_root_bound, and actual_critical_values_approach_two.
 The all-depth critical-value obstruction is independent of MLC.
+
+
+## IV. Escape-clearance duality: a metric attack on the tangent target
+
+The strongest open target in III is a lower bound for the *minimum*
+actual parameter tangent \(m_n=\min_{|P_n|=4}|J_n|\). The new step
+changes the object one has to estimate: the radius of an actual
+Mandelbrot-free parameter disk. The following bound uses the genuine
+critical-orbit polynomials and works without local connectivity,
+without any uniform boundary extension, and without a global
+Böttcher map in its analytic proof.
+
+### A. An actual disk Harnack theorem from finite logarithms
+
+Let \(G(c)=\texttt{parameterEscape}(c)\), and suppose \(B(c,r)\)
+lies entirely in \(\{G>0\}\), with \(r>0\).
+For every \(n\), \(P_n\) has no zero on this disk: a zero returns
+the critical orbit to zero and hence belongs to \(M=\{G=0\}\).
+Thus \(J_n/P_n\) has a primitive \(g_n\) on the disk.
+Normalize it at the center by a complex logarithm of \(P_n(c)\).
+Differentiating \(e^{-g_n}P_n\) shows that it is identically one,
+and therefore
+\[
+ g_n'=J_n/P_n,\qquad \Re g_n=\log|P_n|.
+\]
+The logarithms here are genuine local analytic lifts, not pointwise
+principal logarithms across a cut.
+
+Here is the elementary Schwarz estimate used twice. If a
+holomorphic \(f\) on \(B(c,r)\) has positive real part, set
+\(a=f(c)\) and \(T=(f-a)/(f+\bar a)\).
+Then \(|T|\le1,\ T(c)=0\). Schwarz gives \(|T(z)|\le1/2\)
+for \(|z-c|<r/2\). The identity
+\(f+\bar a=(f-a)+2\Re a\) yields
+\[
+ |f(z)-f(c)|\le2\Re f(c),\quad
+ \Re f(z)\le3\Re f(c),\quad
+ r|f'(c)|\le4\Re f(c).                         \tag{IV.1}
+\]
+The derivative inequality is Schwarz again, now on the half disk.
+
+On the compact closed disk of radius \(r/2\), \(G\) has a positive
+minimum by the already formalized continuity of parameterEscape.
+Uniform scalar escape-rate convergence implies that for every
+sufficiently large \(m\), \(|P_m|>1\) throughout that closed disk.
+Apply IV.1 to \(g_m\) on \(B(c,r/2)\); multiply by \(2^{-m}\)
+and take the limit. This gives an actual, uniform disk Harnack
+inequality directly from finite polynomials:
+\[
+ G(z)\le3G(c)\quad (|z-c|<r/4).                \tag{IV.2}
+\]
+The construction does not assume analytic uniformization of the
+parameter plane; in Lean the limit is taken using the existing
+scalar escape convergence. This also avoids a hidden assumption
+that a particular global branch of the logarithm exists.
+
+### B. A uniform finite derivative bound from physical clearance
+
+Suppose \(|c|\le4,\ 4\le|P_n(c)|\le20,\ 0<r\le4\),
+and \(B(c,r)\cap M=\varnothing\).
+On \(B(c,r/4)\), \(|z|\le6\). The formal scalar error estimate
+for the actual orbit gives
+\[
+ G(c)\le2^{-n}(\log20+\log5),\quad
+ \log|P_n(z)|\le2^nG(z)+\log7.
+\]
+Using IV.2 and \(C=3(\log20+\log5)+\log7+1\), the analytic
+function \(C-g_n\) has positive real part on \(B(c,r/4)\).
+Its derivative at \(c\) has norm \(|J_n(c)|/|P_n(c)|\).
+IV.1 gives the uniform bound
+\[
+ \boxed{r|J_n(c)|\le320C.}                     \tag{IV.3}
+\]
+In fact the proof before discarding \(\log|P_n(c)|\) gives
+\(r|J_n(c)|\le16|P_n(c)|(C-\log|P_n(c)|)\).
+The coarse universal constant in IV.3 avoids any numerical
+evaluation of logs. This is a derivative **upper** bound; in
+the duality it is used to bound the clearance above by the
+reciprocal tangent, not to assert a derivative lower bound.
+
+Taking \(r=\operatorname{dist}(c,M)\) is legitimate:
+\(0\in M,\ |c|\le4\), the disk is open and misses \(M\), and
+positive distance holds because the escaping parameter is
+outside the closed zero locus. We obtain
+\[
+ \operatorname{dist}(c,M)\le K/|J_n(c)|,\quad K=320C.
+\]
+Conversely the normalized inverse branch over the raw disk
+\(B(P_n(c),1)\) exists by the earlier exterior univalence;
+for \(|P_n(c)|\ge4\) the entire disk lies in \(|W|>3\).
+Koebe quarter puts a parameter disk of radius \(1/(4|J_n(c)|)\)
+inside its inverse image, which avoids \(M\).
+Thus, on the actual first-escape shell under \(|c|\le4\),
+\[
+ \boxed{\frac1{4|J_n(c)|}\le\operatorname{dist}(c,M)
+          \le\frac{K}{|J_n(c)|}.}              \tag{IV.4}
+\]
+The lower half is the classical Koebe distance estimate applied
+to a *finite polynomial inverse branch*, not to the boundary
+of M. The upper half is proved directly from the true scalar
+escape-rate approximation and the disk Harnack theorem.
+
+### C. Exact equivalence of quantitative escape-gap and tangent targets
+
+Let \(K_n=\{|P_n|\le4\}\), and
+\[
+ h_n=\max_{c\in K_n}\operatorname{dist}(c,M),\qquad
+ \alpha_n=\max_{|P_n|=4}|J_n|^{-1}.
+\]
+These are well defined: \(K_n\) is compact, contains M, and is
+contained in \(|c|\le4\). The sets are decreasing by the
+strict radius-four escape propagation and their intersection
+is exactly M. Thus \(h_n\) is the actual Hausdorff distance,
+monotone and tending to zero. For \(c\in K_n\setminus M\),
+let \(m\) be the first *strict* crossing \(|P_m(c)|>4\).
+If \(m>n\), the preceding modulus is at most four, so
+\(|P_m(c)|\le20\). On \(|P_m|\ge4\), maximum modulus applied
+to \(1/J_m\) (holomorphic on \(|P_m|>2\) and tending to zero
+at infinity for \(m\ge1\)) gives \(|J_m(c)|^{-1}\le\alpha_m\).
+IV.4 gives \(h_n\le K\sup_{m>n}\alpha_m\).
+Conversely every later contour \(|P_m|=4\), \(m>n\), lies
+in \(K_n\) by escape propagation, so IV.4 gives
+\[
+ \boxed{\frac14\sup_{m>n}\alpha_m\le h_n
+        \le K\sup_{m>n}\alpha_m.}             \tag{IV.5}
+\]
+This comparison is uniform in n. In particular for any
+\(p>0\), the following are exactly equivalent as big-O bounds
+(with possibly different constants):
+\[
+ h_n=O(n^{-p})
+ \quad\Longleftrightarrow\quad
+ \alpha_n=O(n^{-p})
+ \quad\Longleftrightarrow\quad
+ m_n=\Omega(n^p).
+\]
+Consequently a single geometric quantitative assertion
+\[
+ \forall c\notin M,\ |c|\le4:\quad
+ \tau(c)\le A\operatorname{dist}(c,M)^{-1/p}+A
+ \quad\text{for some }p>1
+\]
+(where \(\tau\) is first strict radius-four escape)
+would prove MLC by the existing III.10 uniform displacement
+bound. The implication follows by translating \(\tau>n\)
+to \(c\in K_n\) and summing \(\alpha_n\).
+Conversely a bound \(h_n=O(n^{-p})\) implies such a clock
+bound (adjust the additive constant at finite small n).
+This is **not** a claim that a power-law Hausdorff rate holds.
+It removes complex susceptibility cancellation from the
+statement of the new sufficient target: one may instead
+seek a uniform escape-time bound for disks known to avoid M.
+
+The sharp possible exponent ceiling III.12 now applies also
+to this Hausdorff approximation rate: no exponent strictly
+larger than two can hold. If the quadratic target is true,
+the physical finite polynomial neighborhoods approach M
+at quadratic inverse depth, while III.10 yields the
+inverse-log angular modulus. These are distinct metrics,
+and neither is promoted to a known theorem.
+
+### D. Scope and formalization
+
+PhaseLockedEscapeClearance.lean develops the local analytic
+logarithm construction, positive-real-part Schwarz bounds,
+actual parameter escape Harnack, and IV.3 on the genuine
+polynomial recurrence. The source is checked in the weighted
+Lean workflow. The global normalized-root inverse/Koebe
+direction in IV.4, maximum-modulus on the exterior, and
+compactness/endgame in IV.5 remain written; no claim is
+made that the full Hausdorff equivalence is already formalized
+in Lean. The classical distance-estimator relationship between
+the parameter Green function derivative and distance to M
+is well known (e.g. Hertling, *Is the Mandelbrot set computable?*,
+discussion following Proposition 15); the new packet gives
+a finite-orbit Harnack proof and a comparison with the
+Hausdorff error of the specific nested polynomial sublevels.
+No priority assertion. The missing quantitative escape-gap
+estimate is open, and no MLC status changes.
