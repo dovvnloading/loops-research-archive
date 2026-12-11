@@ -886,7 +886,9 @@ theorem low_kernel_budget {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
       have hm := mul_le_mul_of_nonneg_right hb (mul_nonneg hj.le ht)
       apply (div_le_iff₀ hj).2
       nlinarith
-    _ = 1 := by simpa [nsmul_eq_mul] using hc
+    _ = 1 := by
+      simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      exact hc
 
 theorem high_kernel_budget {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
     {N : ℕ} (hN : 0 < N) (hc : (N:ℝ)*(1-t)=1) (M : ℕ) :
