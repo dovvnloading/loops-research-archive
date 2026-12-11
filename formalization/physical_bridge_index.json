@@ -6697,7 +6697,24 @@
         "positive_real_part_harnack",
         "positive_real_part_derivative",
         "parameter_escape_harnack",
-        "clearance_tangent_bound"
+        "clearance_tangent_bound",
+        "Mzero_closed",
+        "zero_mem_Mzero",
+        "Mzero_nonempty",
+        "Mzero_subset_K",
+        "K_closed",
+        "K_radius_four",
+        "K_compact",
+        "K_nonempty",
+        "K_antitone",
+        "Mzero_eq_iInter_K",
+        "Mzero_compact",
+        "clearance_tangent_integer",
+        "infDist_tangent_integer",
+        "later_strict_escape_shell",
+        "hausdorff_bound_of_shell_tangent_tail",
+        "distance_lower_of_inverse_disk",
+        "contour_tangent_tail_of_hausdorff_bound"
       ]
     },
     "obligations": [

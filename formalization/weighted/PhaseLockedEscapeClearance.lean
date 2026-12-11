@@ -24,7 +24,7 @@ theorem J_entire (n : ℕ) : Differentiable ℂ (J n) := by
   | zero => simpa [J] using (differentiable_const : Differentiable ℂ (fun _ : ℂ => (1:ℂ)))
   | succ n ih =>
     change Differentiable ℂ (fun c => 2*P n c*J n c+1)
-    exact ((differentiable_const.mul (P_entire n)).mul ih).add_const 1
+    exact ((((differentiable_const : Differentiable ℂ (fun _ : ℂ => (2:ℂ))).mul (P_entire n)).mul ih).add_const 1)
 
 /-- A zero of any finite critical-value polynomial is an actual bounded
 critical-orbit parameter. No density of such parameters is used. -/
@@ -34,7 +34,7 @@ theorem zero_P_zero_escape (n : ℕ) (c : ℂ) (h : P n c = 0) :
   change escape c (P n c) = (2:ℝ)^n * parameterEscape c at he
   rw [h] at he
   have hp := parameterEscape_critical c
-  have hpow : (1:ℝ) ≤ 2^n := one_le_pow₀ (by norm_num) _
+  have hpow : (1:ℝ) ≤ 2^n := one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2)
   by_contra hn
   have hpos : 0 < parameterEscape c :=
     lt_of_le_of_ne (escape_nonneg c c) (Ne.symm hn)
@@ -74,7 +74,7 @@ theorem polynomial_log_on_escape_disk (n : ℕ) (c : ℂ) (r : ℝ)
   have heq : Set.EqOn k (fun _ => (1:ℂ)) (ball c r) :=
     isOpen_ball.eqOn_of_deriv_eq (convex_ball c r).isPreconnected
       (fun z hz => (hk z hz).differentiableAt.differentiableWithinAt)
-      differentiable_const.differentiableOn
+      (differentiable_const : Differentiable ℂ (fun _ : ℂ => (1:ℂ))).differentiableOn
       (fun z hz => by rw [(hk z hz).deriv,deriv_const]) hc hkc
   refine ⟨g,hg,?_⟩
   intro z hz
@@ -281,13 +281,15 @@ theorem clearance_tangent_bound (n : ℕ) (c : ℂ) (r : ℝ)
     simp only [Complex.sub_re,Complex.ofReal_re,hre z hz]
     linarith
   have hfd : DifferentiableOn ℂ (fun z => (C:ℂ)-g z) (ball c (r/4)) :=
-    differentiable_const.differentiableOn.sub
+    (differentiable_const : Differentiable ℂ (fun _ : ℂ => (C:ℂ))).differentiableOn.sub
       (fun z hz => (hg z hz).differentiableAt.differentiableWithinAt)
   have hder := positive_real_part_derivative (fun z => (C:ℂ)-g z) c (r/4)
     (by positivity) hfd hpos
   have hcc := mem_ball_self (by positivity : 0 < r/4) (x:=c)
   have hd : deriv (fun z => (C:ℂ)-g z) c = -(J n c/P n c) := by
-    simpa using ((hasDerivAt_const c (C:ℂ)).sub (hg c hcc)).deriv
+    have hh : HasDerivAt (fun z : ℂ => (C:ℂ)-g z) (-(J n c/P n c)) c := by
+      convert ((hasDerivAt_const c (C:ℂ)).sub (hg c hcc)) using 1 <;> simp
+    exact hh.deriv
   rw [hd,norm_neg,norm_div] at hder
   simp only [Complex.sub_re,Complex.ofReal_re,hre c hcc] at hder
   have hp : 0 < ‖P n c‖ := by linarith
@@ -299,6 +301,203 @@ theorem clearance_tangent_bound (n : ℕ) (c : ℂ) (r : ℝ)
   have h₄ := mul_le_mul_of_nonneg_left hupper hC.le
   change r*‖J n c‖ ≤ 320*C
   nlinarith only [h₃,h₄]
+
+end
+end PhaseLockedEscapeClearance
+
+namespace PhaseLockedEscapeClearance
+open Set Metric Filter QuadraticEscape PhaseLockedEscapeShells
+open scoped Topology
+noncomputable section
+
+/-- The actual bounded critical-orbit locus, via the already proved
+equivalence of zero escape with a bounded orbit. -/
+def Mzero : Set ℂ := {c | parameterEscape c = 0}
+
+/-- One finite polynomial sublevel, with exactly the same critical-value
+clock as the phase-locked contours. -/
+def K (n : ℕ) : Set ℂ := {c | ‖P n c‖ ≤ 4}
+
+theorem Mzero_closed : IsClosed Mzero :=
+  isClosed_eq parameterEscape_continuous continuous_const
+
+theorem zero_mem_Mzero : (0:ℂ) ∈ Mzero :=
+  zero_P_zero_escape 0 0 rfl
+
+theorem Mzero_nonempty : Mzero.Nonempty := ⟨0,zero_mem_Mzero⟩
+
+theorem Mzero_subset_K (n : ℕ) : Mzero ⊆ K n := by
+  intro c hc
+  change parameterEscape c = 0 at hc
+  change ‖P n c‖ ≤ 4
+  by_contra h
+  have he := shell_escapes c n (le_of_lt (lt_of_not_ge h))
+  linarith
+
+theorem K_closed (n : ℕ) : IsClosed (K n) :=
+  isClosed_le (P_entire n).continuous.norm continuous_const
+
+theorem K_radius_four (n : ℕ) : K n ⊆ closedBall (0:ℂ) 4 := by
+  intro c hc
+  change ‖P n c‖ ≤ 4 at hc
+  rw [mem_closedBall,dist_zero_right]
+  by_contra h
+  have h4 : 4 < ‖c‖ := lt_of_not_ge h
+  have hf := exterior_forever c 0 (by simp [P,orbit]) (by simpa [P,orbit] using h4.le) n
+  simp only [Nat.zero_add] at hf
+  linarith [hf.1]
+
+theorem K_compact (n : ℕ) : IsCompact (K n) :=
+  (isCompact_closedBall (0:ℂ) 4).of_isClosed_subset (K_closed n) (K_radius_four n)
+
+theorem K_nonempty (n : ℕ) : (K n).Nonempty :=
+  ⟨0,Mzero_subset_K n zero_mem_Mzero⟩
+
+theorem K_antitone : Antitone K := by
+  intro n m hnm c hc
+  change ‖P m c‖ ≤ 4 at hc
+  change ‖P n c‖ ≤ 4
+  by_contra h
+  have h4 : 4 < ‖P n c‖ := lt_of_not_ge h
+  obtain ⟨j,hj⟩ := Nat.exists_eq_add_of_le hnm
+  have hf := band_forever c n (parameter_le_at_three c n (by linarith))
+    (by linarith) j
+  rw [hj] at hc
+  linarith [hf.2.2]
+
+theorem Mzero_eq_iInter_K : Mzero = ⋂ n, K n := by
+  ext c
+  constructor
+  · intro hc
+    exact mem_iInter.mpr (fun n => Mzero_subset_K n hc)
+  · intro hc
+    change parameterEscape c = 0
+    exact (escape_zero_iff_bounded c c).2 ⟨4,fun n => mem_iInter.mp hc n⟩
+
+theorem Mzero_compact : IsCompact Mzero :=
+  (K_compact 0).of_isClosed_subset Mzero_closed (Mzero_subset_K 0)
+
+theorem clearance_tangent_integer (n : ℕ) (c : ℂ) (r : ℝ)
+    (hc : ‖c‖ ≤ 4) (hr : 0 < r) (hr4 : r ≤ 4)
+    (hout : ∀ z ∈ ball c r, 0 < parameterEscape z)
+    (hshell : 4 ≤ ‖P n c‖) (hupper : ‖P n c‖ ≤ 20) :
+    r*‖J n c‖ ≤ 25000 := by
+  have h := clearance_tangent_bound n c r hc hr hr4 hout hshell hupper
+  have h20 := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 20)
+  have h5 := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 5)
+  have h7 := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 7)
+  linarith
+
+/-- The radius in the analytic theorem can be the actual distance to M,
+not an independently assumed or numerical clearance. -/
+theorem infDist_tangent_integer (n : ℕ) (c : ℂ)
+    (hc : ‖c‖ ≤ 4) (hshell : 4 ≤ ‖P n c‖) (hupper : ‖P n c‖ ≤ 20) :
+    infDist c Mzero * ‖J n c‖ ≤ 25000 := by
+  have he := shell_escapes c n hshell
+  have hnot : c ∉ Mzero := ne_of_gt he
+  have hpos := (Mzero_closed.notMem_iff_infDist_pos Mzero_nonempty).mp hnot
+  have h4 : infDist c Mzero ≤ 4 := by
+    have hh := infDist_le_dist_of_mem (x:=c) zero_mem_Mzero
+    simpa [dist_zero_right] using hh.trans hc
+  apply clearance_tangent_integer n c (infDist c Mzero) hc hpos h4 _ hshell hupper
+  intro z hz
+  have hnotz : z ∉ Mzero := ball_infDist_subset_compl hz
+  exact lt_of_le_of_ne (escape_nonneg z z) (Ne.symm hnotz)
+
+/-- Every undetected exterior point in the true finite sublevel has a
+later first strict crossing in the finite shell of radii four and twenty. -/
+theorem later_strict_escape_shell (n : ℕ) (c : ℂ)
+    (hc : c ∈ K n) (he : c ∉ Mzero) :
+    ∃ m : ℕ, n < m ∧ 4 < ‖P m c‖ ∧ ‖P m c‖ ≤ 20 := by
+  have h4 : ‖c‖ ≤ 4 := by simpa [mem_closedBall,dist_zero_right] using K_radius_four n hc
+  have hex : ∃ m : ℕ, 4 < ‖P m c‖ := by
+    by_contra hn
+    push Not at hn
+    exact he ((escape_zero_iff_bounded c c).2 ⟨4,hn⟩)
+  let m := Nat.find hex
+  have hm : 4 < ‖P m c‖ := Nat.find_spec hex
+  have hmn : n < m := by
+    by_contra hn
+    have hmem : c ∈ K m := K_antitone (le_of_not_gt hn) hc
+    exact (not_le_of_gt hm) hmem
+  have hmin : ∀ j < m, ‖P j c‖ ≤ 4 := by
+    intro j hj
+    by_contra hn
+    exact (not_le_of_gt hj) (Nat.find_min' hex (lt_of_not_ge hn))
+  refine ⟨m,hmn,hm,?_⟩
+  cases hh : m with
+  | zero => omega
+  | succ k =>
+    have hk := hmin k (by omega)
+    rw [P_succ]
+    calc
+      ‖(P k c)^2+c‖ ≤ ‖(P k c)^2‖+‖c‖ := norm_add_le _ _
+      _ = ‖P k c‖^2+‖c‖ := by rw [norm_pow]
+      _ ≤ 20 := by
+        have hsq := pow_le_pow_left₀ (norm_nonneg (P k c)) hk 2
+        linarith
+
+/-- Uniform inverse-tangent bound on all later shell points implies a
+Hausdorff error bound for the actual polynomial sublevel. This direction
+does not invoke the normalized root inverse or the Koebe theorem. -/
+theorem hausdorff_bound_of_shell_tangent_tail (n : ℕ) (b : ℝ)
+    (hb : 0 ≤ b)
+    (htail : ∀ m > n, ∀ c : ℂ, ‖c‖ ≤ 4 → 4 < ‖P m c‖ →
+      ‖P m c‖ ≤ 20 → 0 < ‖J m c‖ ∧ 1/‖J m c‖ ≤ b) :
+    hausdorffDist (K n) Mzero ≤ 25000*b := by
+  apply hausdorffDist_le_of_infDist (by positivity)
+  · intro c hc
+    by_cases hmem : c ∈ Mzero
+    · rw [infDist_zero_of_mem hmem]
+      positivity
+    · obtain ⟨m,hm,hlo,hhi⟩ := later_strict_escape_shell n c hc hmem
+      have hc4 : ‖c‖ ≤ 4 := by simpa [mem_closedBall,dist_zero_right] using K_radius_four n hc
+      obtain ⟨hj,hb'⟩ := htail m hm c hc4 hlo hhi
+      have hclear := infDist_tangent_integer m c hc4 hlo.le hhi
+      have hdist : infDist c Mzero ≤ 25000/‖J m c‖ :=
+        (le_div_iff₀ hj).mpr hclear
+      have hh := mul_le_mul_of_nonneg_left hb' (by norm_num : (0:ℝ) ≤ 25000)
+      calc
+        infDist c Mzero ≤ 25000/‖J m c‖ := hdist
+        _ = 25000*(1/‖J m c‖) := by ring
+        _ ≤ 25000*b := hh
+  · intro c hc
+    rw [infDist_zero_of_mem (Mzero_subset_K n hc)]
+    positivity
+
+/-- Any explicit disk inclusion (for example the finite inverse-branch
+Koebe quarter inclusion) implies the corresponding distance lower bound.
+The disk inclusion is an explicit hypothesis, not an imported axiom. -/
+theorem distance_lower_of_inverse_disk (n : ℕ) (c : ℂ)
+    (hj : 0 < ‖J n c‖)
+    (hdisk : ∀ z ∈ ball c (1/(4*‖J n c‖)), 0 < parameterEscape z) :
+    1/‖J n c‖ ≤ 4*infDist c Mzero := by
+  have hr : 1/(4*‖J n c‖) ≤ infDist c Mzero := by
+    apply (le_infDist Mzero_nonempty).mpr
+    intro z hz
+    by_contra h
+    have hh := hdisk z (mem_ball.mpr (by rw [dist_comm]; exact lt_of_not_ge h))
+    change parameterEscape z = 0 at hz
+    linarith
+  have hh : 1/(4*‖J n c‖) = (1/‖J n c‖)/4 := by ring
+  rw [hh] at hr
+  linarith
+
+/-- Transfer a Hausdorff bound to every later radius-four contour tangent,
+conditional only on the explicit physical inverse-disk inclusions. -/
+theorem contour_tangent_tail_of_hausdorff_bound (n : ℕ) (b : ℝ)
+    (h : hausdorffDist (K n) Mzero ≤ b)
+    (hdisks : ∀ m > n, ∀ c : ℂ, ‖P m c‖ = 4 →
+      0 < ‖J m c‖ ∧ ∀ z ∈ ball c (1/(4*‖J m c‖)), 0 < parameterEscape z) :
+    ∀ m > n, ∀ c : ℂ, ‖P m c‖ = 4 → 1/‖J m c‖ ≤ 4*b := by
+  intro m hm c hc
+  obtain ⟨hj,hdisk⟩ := hdisks m hm c hc
+  have hmem : c ∈ K n := K_antitone hm.le (show c ∈ K m from hc.le)
+  have hfinite : hausdorffEDist (K n) Mzero ≠ ⊤ :=
+    hausdorffEDist_ne_top_of_nonempty_of_bounded (K_nonempty n) Mzero_nonempty
+      (K_compact n).isBounded Mzero_compact.isBounded
+  have hh := infDist_le_hausdorffDist_of_mem hmem hfinite
+  linarith [distance_lower_of_inverse_disk m c hj hdisk]
 
 end
 end PhaseLockedEscapeClearance

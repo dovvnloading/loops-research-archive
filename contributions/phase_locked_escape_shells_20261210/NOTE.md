@@ -1284,3 +1284,89 @@ a finite-orbit Harnack proof and a comparison with the
 Hausdorff error of the specific nested polynomial sublevels.
 No priority assertion. The missing quantitative escape-gap
 estimate is open, and no MLC status changes.
+
+
+### E. Effective convergence, and its exact computability content
+
+We can discard transcendental constants in the upper bound:
+\(\log t\le t-1\) gives \(320C\le24320<25000\).
+Using \(K=25000\) in IV.4--IV.5 makes the modulus transfer
+entirely rational. The new Lean declarations construct the
+actual closed compact zero locus \(M_0=\{G=0\}\), the decreasing
+compact polynomial sublevels \(K_n\), their exact intersection,
+the later strict-escape shell, and
+\[
+ \operatorname{dist}(c,M_0)|J_n(c)|\le25000
+\]
+for every physical shell point under the radius-four parameter
+bound. They also prove the Hausdorff upper transfer assuming
+a bound for the inverse tangents on all future first-escape
+shells, and the converse transfer under an explicit disk
+inclusion hypothesis. Maximum modulus and Koebe discharge the
+remaining shell/contour and disk inclusions in the written proof
+of IV.5.
+
+Each \(\alpha_n\) is a uniformly computable positive algebraic
+number: maximize \(1/|J_n(c)|\) over the real algebraic compact
+contour \(|P_n(c)|^2=16\), on which the derivative never vanishes.
+This is an effective real-algebraic optimization statement;
+it does not presume an efficient algorithm.
+
+The comparison IV.5 now yields a precise effective result:
+\[
+ \boxed{M\text{ computable as a compact metric set}
+ \quad\Longleftrightarrow\quad
+ (\alpha_n)\text{ converges effectively to zero}.}       \tag{IV.6}
+\]
+Here effective convergence means a total computable function
+\(N(k)\) with \(\alpha_m\le2^{-k}\) for every \(m>N(k)\).
+If that modulus exists, \(K_{N(k)}\) approximates M in Hausdorff
+distance by at most \(25000\,2^{-k}\).
+For a rational query point, its distance to \(K_{N(k)}\) is
+uniformly computable by real algebraic optimization; the error
+in the distance to M is at most the same Hausdorff bound.
+Rational queries suffice for arbitrary computable query points
+because distance to a nonempty set is 1-Lipschitz.
+
+Conversely, if distance to M is computable, maximize it on the
+uniformly computably compact semialgebraic \(K_n\) (or use a
+finite metric net with the 1-Lipschitz error bound). This computes
+\(h_n\). Since \(h_n\downarrow0\), search for a strict certified
+\(h_n<2^{-k}/4\); that search terminates and IV.5 bounds every
+later \(\alpha_m\) by \(2^{-k}\).
+
+This is the exact link to the escape-time computability question
+posed by Peter Hertling, *Is the Mandelbrot set computable?*,
+Math. Logic Quarterly 51 (2005), 5--18,
+DOI 10.1002/malq.200310124. The computability notion is the
+distance function of the compact set, not BSS decidability of
+exact membership or computability of the signed distance.
+The effective comparison IV.6 is a written reduction, not a
+formalized computable-analysis theorem or a resolution of
+Hertling's question. In particular an explicit power-law
+tangent lower bound with exponent \(p>1\) would imply BOTH
+MLC and computability, while any effective vanishing modulus
+(not necessarily summable) would already imply computability.
+
+The square-summability bound \(\sum\alpha_n^2\le9\) from III
+does not imply effective convergence. For example, a computable
+enumeration of halting machines without repetition yields
+a computable sequence which outputs \(2^{-e}\) when machine
+number \(e\) first appears, and zero at stages with no output
+(use at most one output per stage). Its square mass is bounded
+by \(\sum_{e\ge0}4^{-e}\), and it tends to zero. A computable
+tail modulus would decide the halting problem by checking all
+stages before the cutoff for each \(e\). This countermodel
+is to the inference from a finite energy budget to an effective
+modulus, not to the actual quadratic contour estimates.
+
+One concrete sufficient new target below full MLC is therefore:
+prove an effective bound on \(\sup_{m>n}\alpha_m\), or even
+eventual monotonicity of the exact computable \(\alpha_n\).
+With eventual monotonicity a fixed finite exceptional cutoff
+can be built into a modulus program and a strict-threshold
+search terminates. Neither monotonicity nor an effective
+modulus is claimed. To reach MLC, aim at a summable envelope
+or the already established signed sparse-tree criterion.
+The point of this duality is to distinguish the effective
+escape-gap problem from the stronger summability problem.
