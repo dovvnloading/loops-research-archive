@@ -102,12 +102,14 @@ theorem lift_hasDerivAt (a : ℝ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
     {u : ℂ} (hu : 0 ≤ u.re) : HasDerivAt (lift a r) (slope a r u) u := by
   have hq : HasDerivAt (q r) (-q r u) u := by
     have he := (Complex.hasDerivAt_exp (-u)).comp u ((hasDerivAt_id u).neg)
-    simpa [q, Function.comp_def, mul_neg, neg_mul] using he.const_mul (r : ℂ)
+    change HasDerivAt (fun y : ℂ => (r:ℂ) * Complex.exp (-y)) (-(q r u)) u
+    simpa only [q, Function.comp_def, id_eq, one_mul, mul_neg, neg_mul] using! he.const_mul (r : ℂ)
   have hs : 1-q r u ∈ Complex.slitPlane := by
     rw [Complex.mem_slitPlane_iff]
     exact Or.inl (one_sub_re_pos (q_norm_lt_one hr0 hr1 hu))
   have hl := (hq.const_sub (1 : ℂ)).clog hs
-  simpa [lift, slope, q, Function.comp_def] using
+  change HasDerivAt (fun y : ℂ => y + (a:ℂ) * Complex.log (1-q r y)) (slope a r u) u
+  simpa only [slope, id_eq, neg_neg, Pi.add_apply, Function.comp_def] using!
     (hasDerivAt_id u).add (hl.const_mul (a : ℂ))
 
 theorem halfplane_inj_of_positive_real_derivative {G D : ℂ → ℂ}
@@ -170,8 +172,8 @@ theorem chart_injOn {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
   intro w hw z hz heq
   change 1 ≤ ‖w‖ at hw
   change 1 ≤ ‖z‖ at hz
-  have hwn : w ≠ 0 := by intro h; simp [h] at hw
-  have hzn : z ≠ 0 := by intro h; simp [h] at hz
+  have hwn : w ≠ 0 := by intro h; rw [h, norm_zero] at hw; linarith
+  have hzn : z ≠ 0 := by intro h; rw [h, norm_zero] at hz; linarith
   let u := Complex.log w
   let v := Complex.log z
   have hu : 0 ≤ u.re := by simpa [u, Complex.log_re] using Real.log_nonneg hw
@@ -230,7 +232,7 @@ theorem loss_bounds {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (k : ℕ) :
     have hfac : 0 ≤ (k+1:ℝ)-a := by linarith [Nat.cast_nonneg (α := ℝ) k]
     have hl : 0 ≤ loss a (k+1) := by
       apply nonneg_of_mul_nonneg_left _ hpos
-      rw [h]
+      rw [mul_comm, h]
       exact mul_nonneg hfac ih.1
     refine ⟨hl, ?_⟩
     push_cast
@@ -265,10 +267,13 @@ theorem mass_hasSum (a r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
   have ht := (hasSum_nat_add_iff' 1).mpr h'
   have ht' : HasSum (fun j : ℕ => Ring.choose a (j+1) * (-r)^(j+1)) ((1-r)^a-1) := by
     simpa using ht
-  convert ht'.neg using 1
-  · ext j
-    simp [mass, loss, ← mul_pow, mul_assoc, mul_comm, mul_left_comm]
-  · ring
+  have hfun : (fun j : ℕ => -(Ring.choose a (j+1) * (-r)^(j+1))) = mass a r := by
+    funext j
+    unfold mass loss
+    rw [show -r = (-1:ℝ)*r by ring, mul_pow]
+    ring
+  rw [show 1-(1-r)^a = -((1-r)^a-1) by ring, ← hfun]
+  exact ht'.neg
 
 theorem finite_energy_bound {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     (hr0 : 0 ≤ r) (hr1 : r < 1) (N : ℕ) :
