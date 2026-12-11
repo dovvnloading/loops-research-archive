@@ -6680,7 +6680,13 @@
         "deepest_active_prefix",
         "signed_path_collapse",
         "positive_ratio_step",
-        "reciprocal_increment_mass"
+        "reciprocal_increment_mass",
+        "nested_negative_real_zeros",
+        "near_two_defect_identity",
+        "near_two_root_bound",
+        "realJ_cast",
+        "realP_hasDerivAt",
+        "actual_critical_values_approach_two"
       ]
     },
     "obligations": [

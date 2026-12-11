@@ -1245,7 +1245,8 @@ theorem physical_band_disk_budget {ι : Type*} (s : Finset ι)
     exact ball_area_real (c i) (r i) (hr i hi)
   rw [hcalc] at hreal
   apply le_of_mul_le_mul_left _ Real.pi_pos
-  simpa using hreal
+  norm_num at hreal
+  exact hreal
 
 /-- If the inverse branches supply the Koebe quarter disks, the actual
 derivative recurrence and disk disjointness give an absolute squared
@@ -1338,7 +1339,7 @@ theorem orbit_disk_error (p a c b : ℂ) (e r : ℝ)
     ‖2*a*(p-a)+(p-a)^2+(c-b)‖ ≤ ‖2*a*(p-a)+(p-a)^2‖+‖c-b‖ :=
       norm_add_le _ _
     _ ≤ ‖2*a*(p-a)‖+‖(p-a)^2‖+‖c-b‖ :=
-      add_le_add_right (norm_add_le _ _) _
+      add_le_add (norm_add_le _ _) le_rfl
     _ ≤ 2*‖a‖*e+e^2+r := by
       rw [norm_mul,norm_mul,norm_pow]
       norm_num
@@ -1356,12 +1357,11 @@ theorem tangent_disk_error (p a j b : ℂ) (e f : ℝ)
       2*(a*(j-b)+b*(p-a)+(p-a)*(j-b)) := by ring
   rw [hfac,norm_mul]
   norm_num
-  apply mul_le_mul_of_nonneg_left _ (by norm_num)
   calc
     ‖a*(j-b)+b*(p-a)+(p-a)*(j-b)‖ ≤
         ‖a*(j-b)+b*(p-a)‖+‖(p-a)*(j-b)‖ := norm_add_le _ _
     _ ≤ ‖a*(j-b)‖+‖b*(p-a)‖+‖(p-a)*(j-b)‖ :=
-      add_le_add_right (norm_add_le _ _) _
+      add_le_add (norm_add_le _ _) le_rfl
     _ ≤ _ := by
       simp only [norm_mul]
       exact add_le_add
@@ -1460,6 +1460,210 @@ theorem reciprocal_increment_mass {ι : Type*} (s : Finset ι) (d : ι → ℝ)
   have h' : (s.card:ℝ)^2 ≤ (∑ i ∈ s, d i) * ∑ i ∈ s, (d i)⁻¹ := by
     simpa using h
   exact h'.trans (mul_le_mul_of_nonneg_right hT hs)
+
+end
+end PhaseLockedEscapeShells
+
+
+namespace PhaseLockedEscapeShells
+open Set Filter
+noncomputable section
+
+private theorem first_zero_before_negative (f : ℝ → ℝ)
+    (hf : Continuous f) (a b : ℝ) (hab : a < b)
+    (ha : 0 < f a) (hb : f b < 0) :
+    ∃ x : ℝ, a < x ∧ x < b ∧ f x = 0 ∧
+      ∀ y : ℝ, a ≤ y → y < x → 0 < f y := by
+  obtain ⟨z,hz,hfz⟩ := intermediate_value_Icc' hab.le hf.continuousOn
+    (show (0:ℝ) ∈ Icc (f b) (f a) from ⟨hb.le,ha.le⟩)
+  let K : Set ℝ := Icc a b ∩ f ⁻¹' ({0}:Set ℝ)
+  have hK : IsCompact K := isCompact_Icc.inter_right (isClosed_singleton.preimage hf)
+  have hzK : z ∈ K := ⟨hz,by simpa using hfz⟩
+  obtain ⟨x,hx⟩ := hK.exists_isLeast ⟨z,hzK⟩
+  have hxi : x ∈ Icc a b := hx.1.1
+  have hx0 : f x = 0 := by simpa using hx.1.2
+  have hxa : a < x := by
+    by_contra h
+    have h' : x = a := le_antisymm (le_of_not_gt h) hxi.1
+    rw [h'] at hx0
+    linarith
+  have hxb : x < b := by
+    by_contra h
+    have h' : x = b := le_antisymm hxi.2 (le_of_not_gt h)
+    rw [h'] at hx0
+    linarith
+  refine ⟨x,hxa,hxb,hx0,?_⟩
+  intro y hy hyx
+  by_contra h
+  obtain ⟨w,hw,hw0⟩ := intermediate_value_Icc' hy hf.continuousOn
+    (show (0:ℝ) ∈ Icc (f y) (f a) from ⟨le_of_not_gt h,ha.le⟩)
+  have hwK : w ∈ K := ⟨⟨hw.1,hw.2.trans (hyx.le.trans hxb.le)⟩,by simpa using hw0⟩
+  exact (not_lt_of_ge (hx.2 hwK)) (hw.2.trans_lt hyx)
+
+/-- The leftmost real critical zeros form an arbitrarily long positive
+initial itinerary before their first zero. The index k uses P_(k+1). -/
+theorem nested_negative_real_zeros (k : ℕ) :
+    ∃ c : ℝ, -2 < c ∧ c ≤ -1 ∧ realP (k+1) c = 0 ∧
+      (∀ j ≤ k, ∀ y : ℝ, -2 ≤ y → y < c → 0 < realP (j+1) y) ∧
+      (∀ j < k, 0 < realP (j+1) c) := by
+  induction k with
+  | zero =>
+    refine ⟨-1,by norm_num,le_rfl,by norm_num [realP],?_,?_⟩
+    · intro j hj y hy hyc
+      have hj0 : j = 0 := by omega
+      subst j
+      change 0 < y^2+y
+      have hp := mul_pos (show 0 < -y by linarith) (show 0 < -y-1 by linarith)
+      nlinarith only [hp]
+    · intro j hj
+      omega
+  | succ k ih =>
+    obtain ⟨a,ha,ha1,ha0,hleft,hprev⟩ := ih
+    have hfa : 0 < realP (k+2) (-2) := by rw [negative_two_value]; norm_num
+    have hfb : realP (k+2) a = a := by
+      change (realP (k+1) a)^2+a = a
+      rw [ha0]
+      ring
+    obtain ⟨c,hcl,hca,hzero,hnew⟩ := first_zero_before_negative
+      (realP (k+2)) (realP_continuous (k+2)) (-2) a ha hfa (by rw [hfb]; linarith)
+    refine ⟨c,hcl,hca.le.trans ha1,hzero,?_,?_⟩
+    · intro j hj y hy hyc
+      by_cases he : j = k+1
+      · subst j
+        exact hnew y hy hyc
+      · exact hleft j (by omega) y hy (hyc.trans hca)
+    · intro j hj
+      exact hleft j (by omega) c hcl.le hca
+
+theorem near_two_defect_identity (c : ℝ) (j : ℕ) :
+    2-realP (j+2) c =
+      4*(2-realP (j+1) c)-(2-realP (j+1) c)^2-(c+2) := by
+  change 2-((realP (j+1) c)^2+c) = _
+  ring
+
+/-- A real orbit staying nonnegative through its first zero must be
+exponentially close to the Chebyshev parameter -2. -/
+theorem near_two_root_bound (k : ℕ) (c : ℝ)
+    (hc : -2 < c) (hc1 : c ≤ -1) (hroot : realP (k+1) c = 0)
+    (hprev : ∀ j < k, 0 < realP (j+1) c) :
+    c+2 ≤ (2/3:ℝ)^k := by
+  let s : ℝ := c+2
+  let E : ℕ → ℝ := fun j => 2-realP (j+1) c
+  have hs : 0 < s := by dsimp [s]; linarith
+  have hs1 : s ≤ 1 := by dsimp [s]; linarith
+  have hupper (j : ℕ) (hj : j ≤ k) : E j ≤ 2 := by
+    dsimp [E]
+    by_cases h : j = k
+    · subst j
+      rw [hroot]
+      norm_num
+    · linarith [hprev j (by omega)]
+  have hg (j : ℕ) (hj : j ≤ k) :
+      2*s ≤ E j ∧ 2*s*(3/2:ℝ)^j ≤ E j := by
+    induction j with
+    | zero =>
+      have hid : E 0 = 3*s-s^2 := by
+        dsimp [E,s]
+        change 2-(c^2+c) = 3*(c+2)-(c+2)^2
+        ring
+      have hp := mul_nonneg hs.le (sub_nonneg.mpr hs1)
+      simp only [pow_zero,mul_one]
+      constructor <;> nlinarith only [hid,hp]
+    | succ j ih =>
+      obtain ⟨h1,h2⟩ := ih (Nat.le_of_succ_le hj)
+      have hu := hupper j (Nat.le_of_succ_le hj)
+      have hid : E (j+1) = 4*E j-(E j)^2-s := by
+        dsimp [E,s]
+        exact near_two_defect_identity c j
+      have hnon : 0 ≤ E j*(2-E j) := mul_nonneg (by linarith) (by linarith)
+      have hstep : (3/2:ℝ)*E j ≤ E (j+1) := by
+        nlinarith only [hid,hnon,h1]
+      constructor
+      · linarith [hs,h1,hstep]
+      · rw [pow_succ]
+        have hm := mul_le_mul_of_nonneg_right h2 (by norm_num : (0:ℝ) ≤ 3/2)
+        nlinarith only [hm,hstep]
+  have hfinal := (hg k le_rfl).2
+  have he : E k = 2 := by simp [E,hroot]
+  rw [he] at hfinal
+  have hmul := mul_le_mul_of_nonneg_right hfinal (by positivity : (0:ℝ) ≤ (2/3)^k)
+  have hinv : (3/2:ℝ)^k*(2/3:ℝ)^k = 1 := by rw [← mul_pow]; norm_num
+  have heq : (2*s*(3/2:ℝ)^k)*(2/3:ℝ)^k = 2*s := by
+    rw [mul_assoc,hinv,mul_one]
+  rw [heq] at hmul
+  change s ≤ (2/3:ℝ)^k
+  linarith
+
+def realJ (n : ℕ) (c : ℝ) : ℝ :=
+  match n with
+  | 0 => 1
+  | j+1 => 2*realP j c*realJ j c+1
+
+theorem realJ_cast (n : ℕ) (c : ℝ) : (realJ n c : ℂ) = J n (c:ℂ) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [realJ,J,Complex.ofReal_add,Complex.ofReal_mul,Complex.ofReal_ofNat,
+      Complex.ofReal_one,realP_cast,ih]
+
+theorem realP_hasDerivAt (n : ℕ) (c : ℝ) : HasDerivAt (realP n) (realJ n c) c := by
+  induction n with
+  | zero =>
+    change HasDerivAt (fun w : ℝ => w) 1 c
+    exact hasDerivAt_id c
+  | succ n ih =>
+    have hh := (ih.pow 2).add (hasDerivAt_id c)
+    have he : realP (n+1) = (realP n)^2+id := by funext x; rfl
+    rw [he]
+    simpa only [realJ,Nat.cast_ofNat,Nat.reduceSub,pow_one] using hh
+
+private theorem minus_one_orbit_lower (n : ℕ) : -1 ≤ realP n (-1) := by
+  cases n with
+  | zero => rfl
+  | succ n =>
+    change -1 ≤ (realP n (-1))^2-1
+    linarith [sq_nonneg (realP n (-1))]
+
+/-- Actual critical values approach the radius-two barrier. The first
+available index is n=3 (k=1), n=k+2. No model critical point is used. -/
+theorem actual_critical_values_approach_two (k : ℕ) (hk : 1 ≤ k) :
+    ∃ c : ℝ, c ∈ Ioo (-2:ℝ) (-1) ∧ J (k+2) (c:ℂ) = 0 ∧
+      2-(2/3:ℝ)^k ≤ ‖P (k+2) (c:ℂ)‖ := by
+  obtain ⟨a,ha,ha1,ha0,hleft,hprev⟩ := nested_negative_real_zeros k
+  have ha' : a < -1 := by
+    by_contra h
+    have he : a = -1 := le_antisymm ha1 (le_of_not_gt h)
+    have hp := hprev 0 (by omega)
+    rw [he] at hp
+    norm_num [realP] at hp
+  have hdecay := near_two_root_bound k a ha ha1 ha0 hprev
+  have hpa : realP (k+2) a = a := by
+    change (realP (k+1) a)^2+a = a
+    rw [ha0]
+    ring
+  obtain ⟨c,hc,hmin⟩ := isCompact_Icc.exists_isMinOn
+    (show (Icc (-2:ℝ) (-1)).Nonempty from ⟨-2,by norm_num⟩)
+    (realP_continuous (k+2)).continuousOn
+  have hv : realP (k+2) c ≤ a := by
+    rw [← hpa]
+    exact hmin (show a ∈ Icc (-2:ℝ) (-1) from ⟨ha.le,ha1⟩)
+  have hc' : c ∈ Ioo (-2:ℝ) (-1) := by
+    constructor
+    · by_contra h
+      have he : c = -2 := le_antisymm (le_of_not_gt h) hc.1
+      rw [he,negative_two_value] at hv
+      linarith
+    · by_contra h
+      have he : c = -1 := le_antisymm hc.2 (le_of_not_gt h)
+      rw [he] at hv
+      linarith [minus_one_orbit_lower (k+2)]
+  have hj : realJ (k+2) c = 0 :=
+    (hmin.isLocalMin (Icc_mem_nhds hc'.1 hc'.2)).hasDerivAt_eq_zero
+      (realP_hasDerivAt (k+2) c)
+  refine ⟨c,hc',?_,?_⟩
+  · rw [← realJ_cast,hj,Complex.ofReal_zero]
+  · rw [← realP_cast,Complex.norm_real,Real.norm_eq_abs,abs_of_neg (by linarith)]
+    linarith
 
 end
 end PhaseLockedEscapeShells

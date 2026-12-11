@@ -1059,3 +1059,49 @@ https://archive.mpim-bonn.mpg.de/3259/1/preprint_1988_46.pdf#page=15 .
 The landing witness is classical and imported; the derivative
 tail deduction is the new combination. No historical-priority
 claim or MLC status change.
+
+
+### I. A sharp obstruction to a naive inward derivative induction
+
+The exterior inverse region \(|P_n|>2\) cannot be replaced by
+\(|P_n|>r\) for any fixed \(r<2\) uniformly in n. This is not
+just a limitation of the existing proof:
+\[
+ \boxed{\forall n\ge3\ \exists b_n\in(-2,-1):
+    J_n(b_n)=0,\qquad
+    |P_n(b_n)|\ge2-(2/3)^{n-2}.} \tag{III.15}
+\]
+To see this, let \(a_k\) be the smallest real zero of \(P_k\) in
+\([-2,-1]\), for \(k\ge1\). Such zeros exist by induction:
+\(a_1=-1\), \(P_{k+1}(-2)=2\) and \(P_{k+1}(a_k)=a_k<0\).
+Therefore \(a_{k+1}<a_k\). Continuity and the leftmost choice
+give \(P_j(a_k)>0\) for \(1\le j<k\).
+
+Write \(s=a_k+2\in(0,1]\) and \(e_j=2-P_j(a_k)\), for
+\(1\le j\le k\). Then \(e_1=3s-s^2\ge2s\) and
+\(e_{j+1}=4e_j-e_j^2-s\). Since \(0\le P_j(a_k)\), \(e_j\le2\).
+If \(2s\le e_j\le2\), the recurrence gives
+\(e_{j+1}\ge(3/2)e_j\). Thus \(e_k=2\ge2s(3/2)^{k-1}\),
+or \(a_k+2\le(2/3)^{k-1}\).
+
+For \(n\ge3\), \(P_n(a_{n-1})=a_{n-1}<-1\).
+But \(P_n(-2)=2\) and \(P_n(-1)\ge-1\).
+The minimum of the real polynomial \(P_n\) on \([-2,-1]\)
+is consequently attained at an interior point \(b_n\).
+Fermat's rule gives \(J_n(b_n)=0\), while
+\(P_n(b_n)\le a_{n-1}\le -2+(2/3)^{n-2}\).
+This proves III.15. These are genuine real parameters in M,
+not hypothetical critical values outside the physical set.
+Combined with the exterior univalence for \(|P_n|>2\),
+this proves the uniform threshold two is sharp.
+
+This obstruction is relevant to the proposed tangent-growth
+attack: if \(|P_{n+1}(c)|=4\), the predecessor \(P_n(c)\)
+need not remain above radius two. One cannot transfer an
+exterior derivative lower bound at depth n to the entire
+needed predecessor region without addressing these interior
+critical values. The actual negative real zeros, defect-growth
+bound, derivative identity, interior minimum and critical-value
+conclusion are included in Lean as nested_negative_real_zeros,
+near_two_root_bound, and actual_critical_values_approach_two.
+The all-depth critical-value obstruction is independent of MLC.
