@@ -1,3 +1,12 @@
+---
+ledger: H2_RESPONSE_REALIZATION
+result: partial
+ai: OpenAI GPT-6.2
+human_review: none
+---
+
+<a id="dyadic-grunsky-sidebands-20261211"></a>
+
 # Dyadic Grunsky sidebands: an actual Mandelbrot–Julia spectral transfer
 
 ## Claim
@@ -215,6 +224,86 @@ again by the dynamical area identity and Tonelli. At T=0 use the row
 identity directly and sum p_k=1. This is a parameter-space/dynamical-space
 identity on actual regions, without a prime-end landing assumption at
 all angles. It does not imply that M has area zero.
+
+### F. Spatially localized transfer (stronger than total area)
+
+For every fixed T>0, the actual planar measures
+
+    mu_{d,T}=(1/(pi d)) 1_{M_{exp(T/d)}} |P'_{n+1}|² dA
+
+converge weakly, as d=2^n tends to infinity, to
+
+    [area(K_c(exp(T)))/pi] d omega(c).
+
+At T=0 this follows immediately from the total mass going to zero.
+Here is the proof for T>0. Put r_d=exp(T/d), B_d(theta)=
+P_{n+1}(Psi(r_d exp(i theta))) and D_d=(1/(id)) partial_theta B_d.
+The exact sideband identity implies A_{d,m}=0 for m<d-1.
+In fact the smallest possible negative frequency in harmonic k is
+(2k-1)d-k, minimized at k=1. Thus all contributing m/d>=1/2.
+The Fourier expansions of B_d and D_d have the same positive part
+exp(T) exp(id theta), and negative coefficients respectively
+A_{d,m}exp(-Tm/d) and -(m/d)A_{d,m}exp(-Tm/d).
+
+Choose a fixed finite packet (1<=k<=K, |j|<=J) of limiting mass
+>1-eps as in part D. Discard the negative frequencies outside this
+packet, retaining the positive term. The discarded squared normalized
+L² norms are at most 2 times the discarded row mass for B_d and at
+most sup_{x>=0}(x exp(-2Tx)) times the discarded row mass for D_d.
+The total L² norms are uniformly bounded. Cauchy–Schwarz therefore
+bounds the L¹ error in conjugate(B_d) D_d by O_T(sqrt(eps)) in limsup.
+
+Take a smooth compactly supported test function f(c). The bounded
+multipliers f(Psi(r_d exp(i theta))) converge a.e. and in L^p for
+finite p to f(Psi*(exp(i theta))) by Fatou and dominated convergence.
+For a fixed packet the retained amplitudes converge uniformly,
+by part B. Distinct bands and the positive mode have distinct
+integer multiples of d as their carrier frequencies. All cross
+terms vanish in the angular integral against the limiting bounded
+multiplier by the Riemann–Lebesgue lemma (the sideband offsets are
+fixed). The diagonal terms converge to the integral of f(Psi*) times
+
+    exp(2T)-sum_{k<=K}(2k-1)exp(-2(2k-1)T)|H_k^{(J)}|²,
+
+where H_k^{(J)} is the finite Fourier truncation of H_k. Send J,K
+to infinity along finite packets of mass approaching one. Parseval
+and Cauchy–Schwarz give convergence in L¹ of the squared amplitudes
+for each k, while the tail is controlled by sum p_k=1. The limiting
+angular expression is exactly the dynamical equipotential area divided
+by pi, integrated against f(Psi*).
+
+It remains to identify that boundary expression with the claimed
+planar measure. Stokes gives
+
+    int f |P'|² dA = (1/(2i)) int_boundary f conjugate(P) dP
+                       -(1/(2i)) int df wedge conjugate(P) dP.
+
+After division by pi*d, the first term is precisely the angular
+integral just analyzed. The correction is O_T(d^{-1/2}): all M_{r_d}
+lie in a fixed bounded region, and part C bounds int |P'|² by
+pi*d*exp(2T). Also sup_{M_{r_d}} |P| is bounded independently of d.
+Indeed on the boundary g_c(P_{n+1}(c))=T for the dynamical escape
+Green function, by its functional equation and g_c(c)=log|Phi(c)|.
+For bounded c, if |z|>max(2,2|c|), iteration of
+|z²+c|>=|z|²/2 shows g_c(z)>=log|z|-log 2.
+This uniformly bounds P on the boundary, and the maximum principle
+extends the bound inside. Cauchy–Schwarz now bounds the correction
+using the fixed support area, sup|P| and the Jacobian estimate.
+Thus the correction vanishes. Density of smooth tests in continuous
+tests on the fixed compact support completes weak convergence.
+
+This local law identifies WHERE the critical polynomial Jacobian
+concentrates in the parameter plane, not only its total mass.
+It is a written analytic extension, not an additional kernel claim.
+
+### Exact regression
+
+Run python3 check_dyadic_grunsky.py. The independently computed forward
+critical-orbit series and inverse dynamical polynomial series agreed
+in 774 exact rational coefficients at d=2,4,8,16,32,64, through
+series degree 128. The 48 leading-coefficient energy floors and
+recurrences were also checked in exact arithmetic. These finite
+tests are regression evidence, not a proof of the limits.
 
 ## Dependencies
 
