@@ -180,7 +180,8 @@ def collarArea (n : ℕ) : ℝ := (volume (collar n)).toReal
 
 theorem collar_area_tendsto : Tendsto collarArea atTop (𝓝 0) := by
   have ht := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp collar_volume_tendsto
-  simpa [collarArea,Function.comp_def] using ht
+  change Tendsto (fun n => (volume (collar n)).toReal) atTop (𝓝 0)
+  simpa only [Function.comp_def,ENNReal.toReal_zero] using ht
 
 /-- For any function satisfying the physical polynomial readout on a
 small disk about the unit circle, its image lies inside the real collar.
@@ -361,7 +362,7 @@ theorem chain_length_le (a : ℕ → X) (i k : ℕ) :
   | succ k ih =>
     rw [Finset.sum_range_succ]
     exact (dist_triangle (a i) (a (i+k)) (a (i+k+1))).trans
-      (add_le_add_right ih _)
+      (add_le_add_left ih _)
 
 theorem chain_energy_le (a : ℕ → X) (i k : ℕ) :
     dist (a i) (a (i+k))^2 ≤ (k:ℝ)*action a i k := by
