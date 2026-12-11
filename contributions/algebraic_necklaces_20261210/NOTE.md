@@ -134,4 +134,9 @@ AI-generated research contribution under the user's request for an independent r
 
 ## Independent exact arithmetic regressions
 
-Run `python contributions/algebraic_necklaces_20261210/check_algebraic_necklaces.py` from the repository root. A local run passed: squarefreeness at levels 1–6 by degree-preserving modular polynomial gcd certificates (degrees 1, 4, 16, 64, 256, 1024; respective primes 3, 7, 3, 5, 7, 5); exact complex rational escape and multiplicative correction identities at 245 escaped parameters for three further iterates; collar-power inequalities at 11 degrees; and 5,495 adjacent-edge negative-control comparisons. These are finite checks, not a proof of the infinite oscillation bound or a substitute for Lean compilation.
+Run `python contributions/algebraic_necklaces_20261210/check_algebraic_necklaces.py` from the repository root. The script exited 0 in contribution-intake CI (run 48710728116, job 149733060196). It checks squarefreeness at six levels, exact rational complex growth and phase-product regressions, collar powers and adjacent-edge negative controls. These are finite checks, not a proof of the infinite oscillation bound or a substitute for Lean compilation.
+
+
+## Follow-up: vanishing collar action
+
+[COLLAR_ACTION.md](COLLAR_ACTION.md) proves a stronger written theorem: linear-size root sets of P_n−4 suffice; the sum of squared diameters of the elementary arcs tends to zero, bounded by 16π times a vanishing physical semialgebraic collar area. It also excludes all windows on a growing computable mesoscopic scale. [NecklaceCollarAction.lean](../../formalization/weighted/NecklaceCollarAction.lean) formalizes the actual area limit and discrete transfer. The area-to-action conformal comparison remains a written analytic proof. The earlier weighted CI failed on elaboration diagnostics, and those have been repaired in the branch; the new head requires its own complete build and axiom audit. No H4 or MLC status changes.

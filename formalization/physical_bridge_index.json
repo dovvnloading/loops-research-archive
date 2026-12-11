@@ -6644,6 +6644,28 @@
         "grid_limit_iff",
         "needle_short_pair",
         "needle_adjacent"
+      ],
+      "formalization/weighted/NecklaceCollarAction.lean": [
+        "linear_root_iff",
+        "linear_monic_degree",
+        "parameter_le_escaped",
+        "critical_escape_growth",
+        "mem_M_iff_bounded",
+        "filled_antitone",
+        "M_subset_filled",
+        "filled_inter_eq_M",
+        "filled_closed",
+        "M_closed",
+        "outer_remainder_antitone",
+        "outer_remainder_empty_inter",
+        "outer_remainder_area_tendsto",
+        "collar_subset_remainder",
+        "collar_volume_tendsto",
+        "collar_area_tendsto",
+        "collar_disk_image",
+        "chain_length_le",
+        "chain_energy_le",
+        "mesoscopic_exclusion"
       ]
     },
     "obligations": [

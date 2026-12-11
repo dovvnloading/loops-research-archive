@@ -24,7 +24,8 @@ def necklacePoly (n : ℕ) : ℤ[X] :=
 theorem necklace_root_iff (c : ℂ) (n : ℕ) :
     Polynomial.aeval c (necklacePoly n) = 0 ↔
       orbit c (n+1) ^ (2^n) = (4:ℂ) ^ (2^n) := by
-  simp [necklacePoly, orbitPoly_aeval, sub_eq_zero]
+  simp only [necklacePoly, map_sub, map_pow, orbitPoly_aeval, Polynomial.aeval_C,
+    map_pow, map_ofNat, sub_eq_zero]
 
 theorem necklace_monic_degree (n : ℕ) :
     (necklacePoly n).Monic ∧ (necklacePoly n).natDegree = (2^n)^2 := by
