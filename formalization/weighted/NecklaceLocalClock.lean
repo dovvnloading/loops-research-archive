@@ -32,7 +32,9 @@ theorem quad_add (c z : K) (m n : ℕ) :
     quad c (m+n) z=quad c n (quad c m z) := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [Nat.add_succ,quad,ih]
+  | succ n ih =>
+    change quad c (m+n) z^2+c=quad c n (quad c m z)^2+c
+    rw [ih]
 
 theorem quad_diff (c z w : K) (n : ℕ) :
     quad c (n+1) z-quad c (n+1) w =
@@ -105,7 +107,10 @@ theorem return_seq_actual (c : K) (t k : ℕ) :
     returnSeq (quad c (t+1)) k=quad c ((t+1)*k) 0 := by
   induction k with
   | zero => simp [returnSeq,quad]
-  | succ k ih => rw [returnSeq,ih,Nat.mul_succ,quad_add]
+  | succ k ih =>
+    change quad c (t+1) (returnSeq (quad c (t+1)) k)=_
+    rw [ih,Nat.mul_succ]
+    exact (quad_add c 0 ((t+1)*k) (t+1)).symm
 
 def BlockLaw (F : K → K) (t : ℕ) : Prop :=
   ∀ z w : K, ‖z‖≤1/2 → ‖w‖≤1/2 →

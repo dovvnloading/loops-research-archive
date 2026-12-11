@@ -44,7 +44,7 @@ theorem adjacent_resultant (R : ℤ) (n : ℕ) :
       rw [(orbitPoly_monic_degree n).2,natDegree_C,max_eq_left (Nat.zero_le _)])
   have hl : l.natDegree ≤ 1 := by
     dsimp [l]
-    exact (natDegree_sub_le _ _).trans (by simp)
+    exact (natDegree_sub_le _ _).trans (by rw [natDegree_X,natDegree_C]; omega)
   have he : g=l+f*p := by
     change orbitPoly (n+2)-C R =
       (X-C (R-R^2))+(orbitPoly (n+1)-C R)*(orbitPoly (n+1)+C R)
@@ -160,8 +160,8 @@ theorem adjacent_resultant_dyadic_exact (s n : ℕ) (hs : 2 ≤ s) :
     ring
   · obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
     have he : (-1:ℤ)^(2^(k+1))=1 := by
-      rw [pow_succ,pow_mul]
-      simp
+      rw [pow_succ,Nat.mul_comm,pow_mul]
+      norm_num
     exact ⟨a,by rw [he,one_mul]⟩
 
 section Residue
@@ -178,7 +178,8 @@ theorem residue_succ (n : ℕ) :
 
 theorem even_sample_reduction (R : ℤ) (hR : (R:K)=0) (n : ℕ) :
     (sample R n).map (Int.castRingHom K)=residue K (n+1) := by
-  simp [sample,residue,hR]
+  simp [sample,residue]
+  exact hR
 
 theorem residue_monic_degree (n : ℕ) :
     (residue K (n+1)).Monic ∧ (residue K (n+1)).natDegree=2^n := by
@@ -217,7 +218,7 @@ theorem trace_clock (n : ℕ) (x : K) :
         rw [trace_eval_succ,add_pow_char _ _ 2,add_pow_char _ _ 2]
         ring
       _ = _ := by
-        rw [ih,add_pow_char _ _ 2,pow_succ,pow_mul]
+        rw [ih,add_pow_char _ _ 2,show (2:ℕ)^(n+1)=2^n*2 by exact pow_succ 2 n,pow_mul]
         rw [show (x^(2^n))^2+x^2+x^2+x =
           (x^(2^n))^2+(x^2+x^2)+x by ring,hx,add_zero]
 
@@ -236,7 +237,7 @@ theorem trace_root_clock (n : ℕ) (x : K) (h : tEval K n x=0) :
   rw [h] at hsum
   simp at hsum
   have hx : x+x=0 := by rw [← two_mul,htwo,zero_mul]
-  linear_combination -hsum+hx
+  linear_combination -hsum-hx
 
 theorem trace_iterated_stability (m k : ℕ) (x : K) (hx : tEval K m x=0) :
     tEval K m (x^(2^k))=0 := by

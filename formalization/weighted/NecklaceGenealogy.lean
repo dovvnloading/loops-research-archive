@@ -235,20 +235,20 @@ theorem stride_band_volume_bound (r : ℕ) (s : Finset ℕ) :
 section Flow
 
 /-- A depth-m binary leaf numbered i has this edge index at depth k+1. -/
-def prefix (m k i : ℕ) : ℕ := i / 2^(m-(k+1))
+def prefixIndex (m k i : ℕ) : ℕ := i / 2^(m-(k+1))
 
 theorem prefix_lt (m k i : ℕ) (hk : k < m) (hi : i < 2^m) :
-    prefix m k i < 2^(k+1) := by
-  unfold prefix
+    prefixIndex m k i < 2^(k+1) := by
+  unfold prefixIndex
   apply (Nat.div_lt_iff_lt_mul (by positivity : 0 < (2:ℕ)^(m-(k+1)))).mpr
   rw [← pow_add,show k+1+(m-(k+1))=m by omega]
   exact hi
 
 theorem prefix_fiber_card (s : Finset ℕ) (m k j : ℕ) :
-    (s.filter (fun i => prefix m k i=j)).card ≤ 2^(m-(k+1)) := by
+    (s.filter (fun i => prefixIndex m k i=j)).card ≤ 2^(m-(k+1)) := by
   let a : ℕ := 2^(m-(k+1))
   have ha : 0 < a := by dsimp [a]; positivity
-  have h := Finset.card_le_card_of_injOn (s := s.filter (fun i => prefix m k i=j))
+  have h := Finset.card_le_card_of_injOn (s := s.filter (fun i => prefixIndex m k i=j))
     (t := Finset.range a) (fun i : ℕ => i%a)
     (by
       intro i _
@@ -265,7 +265,7 @@ theorem prefix_fiber_card (s : Finset ℕ) (m k j : ℕ) :
   simpa [a] using h
 
 def prefixMass (s : Finset ℕ) (m k j : ℕ) : ℝ :=
-  ((s.filter (fun i => prefix m k i=j)).card:ℝ)/(s.card:ℝ)
+  ((s.filter (fun i => prefixIndex m k i=j)).card:ℝ)/(s.card:ℝ)
 
 theorem prefix_mass_nonneg (s : Finset ℕ) (m k j : ℕ) :
     0 ≤ prefixMass s m k j := by unfold prefixMass; positivity
@@ -274,13 +274,13 @@ theorem prefix_mass_total (s : Finset ℕ) (m k : ℕ) (hk : k < m)
     (hs : s.Nonempty) (hsub : ∀ i ∈ s, i < 2^m) :
     (∑ j ∈ Finset.range (2^(k+1)), prefixMass s m k j)=1 := by
   have hc := Finset.sum_card_fiberwise_eq_card_filter s
-    (Finset.range (2^(k+1))) (prefix m k)
-  have hf : s.filter (fun i => prefix m k i ∈ Finset.range (2^(k+1)))=s :=
+    (Finset.range (2^(k+1))) (prefixIndex m k)
+  have hf : s.filter (fun i => prefixIndex m k i ∈ Finset.range (2^(k+1)))=s :=
     Finset.filter_eq_self.mpr (fun i hi => Finset.mem_range.mpr
       (prefix_lt m k i hk (hsub i hi)))
   rw [hf] at hc
   have hcast : (∑ j ∈ Finset.range (2^(k+1)),
-      ((s.filter (fun i => prefix m k i=j)).card:ℝ))=(s.card:ℝ) := by exact_mod_cast hc
+      ((s.filter (fun i => prefixIndex m k i=j)).card:ℝ))=(s.card:ℝ) := by exact_mod_cast hc
   have hpos : (0:ℝ)<s.card := by exact_mod_cast Finset.card_pos.mpr hs
   unfold prefixMass
   rw [← Finset.sum_div,hcast,div_self hpos.ne']
@@ -290,7 +290,7 @@ theorem prefix_mass_tail_cap (s : Finset ℕ) (m k r j : ℕ)
     (hk : k < m) (hr : r ≤ k) (hs : s.Nonempty)
     (hden : (2:ℝ)^m ≤ (2:ℝ)^r*(s.card:ℝ)) :
     prefixMass s m k j ≤ QuadraticEscape.weight (k+1-r) := by
-  have hcard : ((s.filter (fun i => prefix m k i=j)).card:ℝ) ≤
+  have hcard : ((s.filter (fun i => prefixIndex m k i=j)).card:ℝ) ≤
       (2:ℝ)^(m-(k+1)) := by exact_mod_cast prefix_fiber_card s m k j
   have hpos : (0:ℝ)<s.card := by exact_mod_cast Finset.card_pos.mpr hs
   have hpow : (2:ℝ)^(m-(k+1))*(2:ℝ)^(k+1-r)*(2:ℝ)^r=(2:ℝ)^m := by
@@ -299,7 +299,7 @@ theorem prefix_mass_tail_cap (s : Finset ℕ) (m k r j : ℕ)
     omega
   have hmul := mul_le_mul_of_nonneg_right hcard
     (show 0 ≤ (2:ℝ)^(k+1-r)*(2:ℝ)^r by positivity)
-  have hh : ((s.filter (fun i => prefix m k i=j)).card:ℝ)*
+  have hh : ((s.filter (fun i => prefixIndex m k i=j)).card:ℝ)*
       (2:ℝ)^(k+1-r)*(2:ℝ)^r ≤ (s.card:ℝ)*(2:ℝ)^r := by
     rw [← mul_assoc, hpow] at hmul
     simpa [mul_comm] using hmul.trans hden
@@ -311,24 +311,24 @@ theorem prefix_mass_tail_cap (s : Finset ℕ) (m k r j : ℕ)
 theorem prefix_mass_readout (s : Finset ℕ) (m k : ℕ) (hk : k < m)
     (hsub : ∀ i ∈ s, i < 2^m) (l : ℕ → ℝ) :
     (∑ j ∈ Finset.range (2^(k+1)), l j*prefixMass s m k j)=
-      (∑ i ∈ s, l (prefix m k i))/(s.card:ℝ) := by
+      (∑ i ∈ s, l (prefixIndex m k i))/(s.card:ℝ) := by
   have hfiber (j : ℕ) :
-      (∑ i ∈ s.filter (fun i => prefix m k i=j), l (prefix m k i)) =
-        l j*((s.filter (fun i => prefix m k i=j)).card:ℝ) := by
+      (∑ i ∈ s.filter (fun i => prefixIndex m k i=j), l (prefixIndex m k i)) =
+        l j*((s.filter (fun i => prefixIndex m k i=j)).card:ℝ) := by
     calc
-      _ = ∑ i ∈ s.filter (fun i => prefix m k i=j), l j :=
+      _ = ∑ i ∈ s.filter (fun i => prefixIndex m k i=j), l j :=
         Finset.sum_congr rfl (fun i hi => by rw [(Finset.mem_filter.mp hi).2])
       _ = _ := by simp [mul_comm]
   calc
     _ = (∑ j ∈ Finset.range (2^(k+1)),
-        l j*((s.filter (fun i => prefix m k i=j)).card:ℝ))/(s.card:ℝ) := by
+        l j*((s.filter (fun i => prefixIndex m k i=j)).card:ℝ))/(s.card:ℝ) := by
       simp only [prefixMass,mul_div_assoc,Finset.sum_div]
     _ = _ := by
       congr 1
       simp only [← hfiber]
-      exact Finset.sum_fiberwise_of_maps_to (g := prefix m k)
+      exact Finset.sum_fiberwise_of_maps_to (g := prefixIndex m k)
         (fun i hi => Finset.mem_range.mpr (prefix_lt m k i hk (hsub i hi)))
-        (fun i => l (prefix m k i))
+        (fun i => l (prefixIndex m k i))
 
 def edgeEnergy (l : ℕ → ℕ → ℝ) (m : ℕ) : ℝ :=
   ∑ k ∈ Finset.range m, ∑ j ∈ Finset.range (2^(k+1)), (l k j)^2
@@ -399,11 +399,11 @@ theorem selected_leaf_flow_energy (s : Finset ℕ) (m r : ℕ)
       (prefix_mass_total s m k hk hs hsub)
 
 def branchCost (l : ℕ → ℕ → ℝ) (m i : ℕ) : ℝ :=
-  ∑ k ∈ Finset.range m, l k (prefix m k i)
+  ∑ k ∈ Finset.range m, l k (prefixIndex m k i)
 
 /-- If at least 2^(-r) of a finite binary cylinder's descendants have
 cost at least ε, the actual edge energy is at least ε²/(r+1).
-The leaves, prefix fibers and density bound are explicit finite objects. -/
+The leaves, prefixIndex fibers and density bound are explicit finite objects. -/
 theorem finite_descendant_entropy_barrier (l : ℕ → ℕ → ℝ) (m r : ℕ)
     (s : Finset ℕ) (ε : ℝ) (hε : 0 < ε)
     (hs : s.Nonempty) (hsub : ∀ i ∈ s, i<2^m)
