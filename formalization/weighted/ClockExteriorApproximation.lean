@@ -1,264 +1,366 @@
 import Mathlib
 
 /-!
-# The exterior approximation obstruction to algebraic clock rigidity
+# A universal exterior approximation obstruction for quadratic clocks
 
-For the actual parameters c = -2, d = 0, a nonrational inverse of the
-Joukowski map on the real exterior satisfies the exact clock identity.
-Finite continuants approximate it exponentially with only linear
-rational degree. The same approximate map can be reused at every clock.
-No claim of exact global rational semiconjugacy is made.
+An elementary rational iteration on the entire forward invariant region
+|z| >= 8 gives arbitrarily accurate comparison maps for ANY two parameters
+of norm at most 3. No Böttcher existence theorem is needed. The number of
+clocks can grow faster than the binary logarithm of the degree, even when
+the summed value defect over 4B+1 probes per edge tends to zero.
+
+The residual here is the ordinary finite-value difference (hence also
+bounds the chordal difference), not an unnormalized polynomial cross product.
 -/
 
 namespace ClockExteriorApproximation
 
-open Polynomial
+open Polynomial Filter Topology
+open scoped BigOperators
 noncomputable section
+set_option maxHeartbeats 4000000
 
-set_option maxHeartbeats 2000000
+def correction (c d : ℂ) : ℕ → ℂ → ℂ
+  | 0, _ => 0
+  | n+1, z => (c-d+correction c d n (z^2+c)-(correction c d n z)^2)/(2*z)
 
-def exteriorRoot (x : ℝ) : ℝ := (x + Real.sqrt (x^2-4))/2
+def chart (c d : ℂ) (n : ℕ) (z : ℂ) : ℂ := z+correction c d n z
 
-theorem root_bounds (x : ℝ) (hx : 3 ≤ x) :
-    2 ≤ exteriorRoot x ∧ exteriorRoot x ≤ x := by
-  have ht : 0 ≤ x^2-4 := by nlinarith
-  have hs := Real.sq_sqrt ht
-  have hn := Real.sqrt_nonneg (x^2-4)
-  have h1 : 1 ≤ Real.sqrt (x^2-4) := by
-    by_contra h
-    have h' : Real.sqrt (x^2-4) < 1 := lt_of_not_ge h
-    nlinarith [mul_nonneg (sub_nonneg.mpr h'.le) (add_nonneg hn zero_le_one)]
-  have h2 : Real.sqrt (x^2-4) ≤ x := by
-    by_contra h
-    have h' : x < Real.sqrt (x^2-4) := lt_of_not_ge h
-    have hh := mul_pos (sub_pos.mpr h') (show 0 < Real.sqrt (x^2-4)+x by linarith)
-    nlinarith
-  unfold exteriorRoot
-  constructor <;> linarith
+def residual (c d : ℂ) (n : ℕ) (z : ℂ) : ℂ :=
+  chart c d n (z^2+c)-(chart c d n z)^2-d
 
-theorem root_equation (x : ℝ) (hx : 3 ≤ x) :
-    exteriorRoot x ^ 2 - x * exteriorRoot x + 1 = 0 := by
-  have hs := Real.sq_sqrt (show 0 ≤ x^2-4 by nlinarith)
-  unfold exteriorRoot
-  nlinarith
+theorem exterior_invariant (c z : ℂ) (hc : ‖c‖ ≤ 3) (hz : 8 ≤ ‖z‖) :
+    8 ≤ ‖z^2+c‖ := by
+  have h : ‖z‖^2 ≤ ‖z^2+c‖+‖c‖ := calc
+    _ = ‖z^2‖ := (norm_pow z 2).symm
+    _ = ‖(z^2+c)-c‖ := by rw [add_sub_cancel_right]
+    _ ≤ _ := norm_sub_le _ _
+  nlinarith [mul_nonneg (show 0 ≤ ‖z‖-8 by linarith)
+    (show 0 ≤ ‖z‖+8 by positivity)]
 
-theorem root_fixed (x : ℝ) (hx : 3 ≤ x) :
-    exteriorRoot x = x - (exteriorRoot x)⁻¹ := by
-  have hn : exteriorRoot x ≠ 0 := by linarith [(root_bounds x hx).1]
-  have he := root_equation x hx
-  field_simp [hn]
-  nlinarith
-
-theorem root_unique_large (x a b : ℝ) (ha : 2 ≤ a) (hb : 2 ≤ b)
-    (hae : a^2-x*a+1=0) (hbe : b^2-x*b+1=0) : a=b := by
-  by_contra h
-  have he : (a-b)*(a+b-x)=0 := by nlinarith only [hae,hbe]
-  have hx : a+b=x := sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left (sub_ne_zero.mpr h))
-  have hp : a*b=1 := by rw [← hx] at hae; nlinarith
-  have hm : 4 ≤ a*b := by nlinarith [mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr hb)]
+theorem denominator_bound (z : ℂ) (hz : 8 ≤ ‖z‖) :
+    16 ≤ ‖(2:ℂ)*z‖ := by
+  rw [norm_mul]
+  have h : ‖(2:ℂ)‖ = 2 := by norm_num
+  rw [h]
   linarith
 
-/-- The exact inverse-Joukowski identity on the real exterior. -/
-theorem exterior_root_clock (x : ℝ) (hx : 3 ≤ x) :
-    exteriorRoot (x^2-2) = exteriorRoot x ^ 2 := by
-  have hy : 3 ≤ x^2-2 := by nlinarith
-  have h := root_equation x hx
-  have hr := (root_bounds x hx).1
-  apply root_unique_large (x^2-2) _ _
-    (root_bounds _ hy).1 (by nlinarith) (root_equation _ hy)
-  calc
-    _ = (exteriorRoot x ^ 2 + x*exteriorRoot x + 1) *
-        (exteriorRoot x ^ 2 - x*exteriorRoot x + 1) := by ring
-    _ = 0 := by rw [h,mul_zero]
+theorem correction_bound (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
+    (n : ℕ) (z : ℂ) (hz : 8 ≤ ‖z‖) : ‖correction c d n z‖ ≤ 1 := by
+  induction n generalizing z with
+  | zero => simp [correction]
+  | succ n ih =>
+    have h1 := ih z hz
+    have h2 := ih (z^2+c) (exterior_invariant c z hc hz)
+    have hsq : ‖(correction c d n z)^2‖ ≤ 1 := by
+      rw [norm_pow]
+      nlinarith [mul_nonneg (sub_nonneg.mpr h1)
+        (show 0 ≤ 1+‖correction c d n z‖ by positivity)]
+    have ht : ‖c-d+correction c d n (z^2+c)-(correction c d n z)^2‖ ≤ 8 := calc
+      _ ≤ ‖c-d+correction c d n (z^2+c)‖+
+          ‖(correction c d n z)^2‖ := norm_sub_le _ _
+      _ ≤ (‖c-d‖+‖correction c d n (z^2+c)‖)+
+          ‖(correction c d n z)^2‖ :=
+        add_le_add_right (norm_add_le _ _) _
+      _ ≤ 8 := by linarith [norm_sub_le c d]
+    have hden := denominator_bound z hz
+    change ‖(c-d+correction c d n (z^2+c)-(correction c d n z)^2)/(2*z)‖ ≤ 1
+    rw [norm_div]
+    exact (div_le_iff₀ (by linarith : 0 < ‖(2:ℂ)*z‖)).2 (by linarith)
 
-/-- Finite continued fractions, starting with the identity. -/
-def approx : ℕ → ℝ → ℝ
-  | 0, x => x
-  | n+1, x => x - (approx n x)⁻¹
+def delta (c d : ℂ) (n : ℕ) (z : ℂ) : ℂ :=
+  correction c d (n+1) z-correction c d n z
 
-theorem approx_error_step (x a : ℝ) (hx : 3 ≤ x)
-    (ha : exteriorRoot x ≤ a) :
-    x-a⁻¹-exteriorRoot x = (a-exteriorRoot x)/(a*exteriorRoot x) := by
-  have hr := (root_bounds x hx).1
-  have ha0 : a ≠ 0 := by linarith
-  have hr0 : exteriorRoot x ≠ 0 := by linarith
-  conv_lhs => rw [root_fixed x hx]
-  field_simp [ha0,hr0]
+def amplitude (n : ℕ) : ℝ := (1/2)*(3/16)^n
+
+theorem amplitude_nonneg (n : ℕ) : 0 ≤ amplitude n := by unfold amplitude; positivity
+
+theorem amplitude_succ (n : ℕ) : amplitude (n+1) = (3/16)*amplitude n := by
+  unfold amplitude
+  rw [pow_succ]
   ring
 
-/-- Uniform exponential convergence on the entire real half-line x>=3. -/
-theorem approx_bounds (n : ℕ) (x : ℝ) (hx : 3 ≤ x) :
-    exteriorRoot x ≤ approx n x ∧ approx n x ≤ x ∧
-      approx n x-exteriorRoot x ≤ (1/2:ℝ)*(1/4)^n := by
-  have hr := (root_bounds x hx).1
-  have hr0 : 0 < exteriorRoot x := by linarith
-  induction n with
+theorem delta_formula (c d : ℂ) (n : ℕ) (z : ℂ) :
+    delta c d (n+1) z =
+    (delta c d n (z^2+c)-
+      (correction c d (n+1) z+correction c d n z)*delta c d n z)/(2*z) := by
+  unfold delta
+  change (c-d+correction c d (n+1) (z^2+c)-(correction c d (n+1) z)^2)/(2*z) -
+      (c-d+correction c d n (z^2+c)-(correction c d n z)^2)/(2*z) = _
+  ring
+
+theorem difference_numerator_bound (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
+    (n : ℕ) (z : ℂ) (hz : 8 ≤ ‖z‖) (e : ℝ) (he : 0 ≤ e)
+    (ha : ‖delta c d n z‖ ≤ e) (hb : ‖delta c d n (z^2+c)‖ ≤ e) :
+    ‖delta c d n (z^2+c)-
+      (correction c d (n+1) z+correction c d n z)*delta c d n z‖ ≤ 3*e := by
+  have hs : ‖correction c d (n+1) z+correction c d n z‖ ≤ 2 := by
+    linarith [norm_add_le (correction c d (n+1) z) (correction c d n z),
+      correction_bound c d hc hd (n+1) z hz, correction_bound c d hc hd n z hz]
+  have hp : ‖(correction c d (n+1) z+correction c d n z)*delta c d n z‖ ≤ 2*e := by
+    rw [norm_mul]
+    exact mul_le_mul hs ha (norm_nonneg _) (by norm_num)
+  linarith [norm_sub_le (delta c d n (z^2+c))
+    ((correction c d (n+1) z+correction c d n z)*delta c d n z)]
+
+theorem delta_bound (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
+    (n : ℕ) (z : ℂ) (hz : 8 ≤ ‖z‖) : ‖delta c d n z‖ ≤ amplitude n := by
+  induction n generalizing z with
   | zero =>
-    have he := root_fixed x hx
-    have hi : (exteriorRoot x)⁻¹ ≤ (1/2:ℝ) := by
-      rw [inv_le_comm₀ hr0 (by norm_num : 0 < (1/2:ℝ))]
-      norm_num
-      exact hr
-    simp only [approx,pow_zero,mul_one]
-    exact ⟨(root_bounds x hx).2,le_rfl,by linarith⟩
+    have hden := denominator_bound z hz
+    have hnum : ‖c-d‖ ≤ 6 := by linarith [norm_sub_le c d]
+    simp only [delta,correction,add_zero,zero_pow (by decide : (2:ℕ) ≠ 0),
+      sub_zero,amplitude,pow_zero,mul_one,norm_div]
+    exact (div_le_iff₀ (by linarith : 0 < ‖(2:ℂ)*z‖)).2 (by linarith)
   | succ n ih =>
-    obtain ⟨ha,hax,he⟩ := ih
-    have hapos : 0 < approx n x := by linarith
-    have hprod : 4 ≤ approx n x*exteriorRoot x := by
-      nlinarith [mul_nonneg (show 0 ≤ approx n x-2 by linarith)
-        (show 0 ≤ exteriorRoot x-2 by linarith)]
-    have hstep := approx_error_step x (approx n x) hx ha
-    have hnon : 0 ≤ (approx n x-exteriorRoot x)/(approx n x*exteriorRoot x) :=
-      div_nonneg (sub_nonneg.mpr ha) (mul_nonneg hapos.le hr0.le)
-    have hbound : (approx n x-exteriorRoot x)/(approx n x*exteriorRoot x) ≤
-        ((1/2:ℝ)*(1/4)^n)/4 := by
-      apply (div_le_iff₀ (mul_pos hapos hr0)).mpr
-      have hh : 0 ≤ ((1/2:ℝ)*(1/4)^n)/4 := by positivity
-      have hh' := mul_le_mul_of_nonneg_left hprod hh
-      nlinarith
-    change exteriorRoot x ≤ x-(approx n x)⁻¹ ∧
-      x-(approx n x)⁻¹ ≤ x ∧
-      x-(approx n x)⁻¹-exteriorRoot x ≤ (1/2:ℝ)*(1/4)^(n+1)
-    refine ⟨by linarith,sub_le_self _ (inv_nonneg.mpr hapos.le),?_⟩
-    rw [hstep,pow_succ]
+    have hden := denominator_bound z hz
+    have he := amplitude_nonneg n
+    have ht := difference_numerator_bound c d hc hd n z hz (amplitude n) he
+      (ih z hz) (ih (z^2+c) (exterior_invariant c z hc hz))
+    rw [delta_formula,norm_div,amplitude_succ]
+    apply (div_le_iff₀ (by linarith : 0 < ‖(2:ℂ)*z‖)).2
+    have hp := mul_le_mul_of_nonneg_left hden
+      (show 0 ≤ (3/16:ℝ)*amplitude n by positivity)
+    nlinarith
+
+theorem residual_formula (c d : ℂ) (n : ℕ) (z : ℂ) (hz : z ≠ 0) :
+    residual c d (n+1) z =
+    delta c d n (z^2+c)-
+      (correction c d (n+1) z+correction c d n z)*delta c d n z := by
+  have he : 2*z*correction c d (n+1) z =
+      c-d+correction c d n (z^2+c)-(correction c d n z)^2 := by
+    change 2*z*((c-d+correction c d n (z^2+c)-(correction c d n z)^2)/(2*z)) = _
+    field_simp [hz]
+  unfold residual chart delta
+  linear_combination -he
+
+/-- Uniform ordinary-value residual on the entire forward invariant exterior,
+with no truncation of the orbit region or phase choices. -/
+theorem uniform_error (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
+    (n : ℕ) (z : ℂ) (hz : 8 ≤ ‖z‖) :
+    ‖residual c d n z‖ ≤ 8*(3/16:ℝ)^n := by
+  cases n with
+  | zero =>
+    simp only [residual,chart,correction,add_zero,pow_zero,mul_one,add_sub_cancel_left]
+    linarith [norm_sub_le c d]
+  | succ n =>
+    have hz0 : z ≠ 0 := by intro h; rw [h,norm_zero] at hz; norm_num at hz
+    rw [residual_formula c d n z hz0]
+    have ht := difference_numerator_bound c d hc hd n z hz (amplitude n)
+      (amplitude_nonneg n) (delta_bound c d hc hd n z hz)
+      (delta_bound c d hc hd n _ (exterior_invariant c z hc hz))
+    unfold amplitude at ht
+    rw [pow_succ]
     linarith
 
-theorem approx_positive (n : ℕ) (x : ℝ) (hx : 3 ≤ x) :
-    2 ≤ approx n x :=
-  (root_bounds x hx).1.trans (approx_bounds n x hx).1
+/-- A uniform two-point noncollapse witness. More generally the chart is
+within one of the identity everywhere on the exterior. -/
+theorem separated_values (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
+    (n : ℕ) (z w : ℂ) (hz : 8 ≤ ‖z‖) (hw : 8 ≤ ‖w‖) :
+    ‖z-w‖-2 ≤ ‖chart c d n z-chart c d n w‖ := by
+  have he : z-w = (chart c d n z-chart c d n w)-
+      (correction c d n z-correction c d n w) := by unfold chart; ring
+  have ht := norm_sub_le (chart c d n z-chart c d n w)
+    (correction c d n z-correction c d n w)
+  rw [← he] at ht
+  linarith [norm_sub_le (correction c d n z) (correction c d n w),
+    correction_bound c d hc hd n z hz,correction_bound c d hc hd n w hw]
 
-/-- A fixed noncollapse estimate, independent of the approximation depth. -/
-theorem approx_increasing_gap (n : ℕ) (x y : ℝ) (hx : 3 ≤ x) (hxy : x ≤ y) :
-    y-x ≤ approx n y-approx n x := by
+theorem fixed_anchor (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3) (n : ℕ) :
+    2 ≤ ‖chart c d n 12-chart c d n 8‖ := by
+  have h := separated_values c d hc hd n 12 8 (by norm_num) (by norm_num)
+  norm_num at h
+  exact h
+
+abbrev Poly := Polynomial ℂ
+
+def sourcePoly (c : ℂ) : Poly := X^2+C c
+
+def numDen (c d : ℂ) : ℕ → Poly × Poly
+  | 0 => (0,1)
+  | n+1 =>
+    let A := (numDen c d n).1
+    let B := (numDen c d n).2
+    let Q := B.comp (sourcePoly c)
+    (C (c-d)*Q*B^2+(A.comp (sourcePoly c))*B^2-A^2*Q,
+      C 2*X*Q*B^2)
+
+def degreeCap : ℕ → ℕ
+  | 0 => 0
+  | n+1 => 4*degreeCap n+1
+
+theorem cap_bound (n : ℕ) : degreeCap n + 1 ≤ 4^n := by
   induction n with
-  | zero => rfl
+  | zero => simp [degreeCap]
   | succ n ih =>
-    have hp : 0 < approx n x := by linarith [approx_positive n x hx]
-    have hq : 0 < approx n y := by linarith [approx_positive n y (hx.trans hxy)]
-    have hle : approx n x ≤ approx n y := by linarith
-    have hinv : (approx n y)⁻¹ ≤ (approx n x)⁻¹ :=
-      (inv_le_inv₀ hq hp).2 hle
-    simp only [approx]
-    linarith
+    rw [degreeCap,pow_succ]
+    omega
 
-/-- Actual clock residual on a fixed exterior interval. Neither the input
-interval nor the output separation shrinks as n grows. -/
-theorem approx_clock_error (n : ℕ) (x : ℝ) (hx : 3 ≤ x) (hx' : x ≤ 4) :
-    |approx n (x^2-2)-(approx n x)^2| ≤ (9/2:ℝ)*(1/4)^n := by
-  have hy : 3 ≤ x^2-2 := by nlinarith
-  obtain ⟨ha,ha',hae⟩ := approx_bounds n x hx
-  obtain ⟨hb,hb',hbe⟩ := approx_bounds n (x^2-2) hy
-  have hr := exterior_root_clock x hx
-  have hp := (root_bounds x hx).1
-  have hp' := (root_bounds x hx).2
-  have hsum : 0 ≤ approx n x+exteriorRoot x := by linarith
-  have hsum' : approx n x+exteriorRoot x ≤ 8 := by linarith
-  have herr : 0 ≤ approx n x-exteriorRoot x := sub_nonneg.mpr ha
-  have hmul := mul_le_mul hae hsum' hsum (by positivity : 0 ≤ (1/2:ℝ)*(1/4)^n)
-  have hsq : (approx n x)^2-exteriorRoot x^2 ≤ 4*(1/4:ℝ)^n := by nlinarith
-  have hsq0 : 0 ≤ (approx n x)^2-exteriorRoot x^2 := by
-    nlinarith [mul_nonneg herr hsum]
-  rw [hr] at hb hbe
-  apply abs_le.mpr
-  constructor <;> linarith
+theorem source_degree (c : ℂ) : (sourcePoly c).natDegree = 2 := by simp [sourcePoly]
 
-/-- Integer-coefficient continuants, here viewed over the reals. -/
-def numDen : ℕ → ℝ[X] × ℝ[X]
-  | 0 => (X,1)
-  | n+1 => (X*(numDen n).1-(numDen n).2,(numDen n).1)
-
-theorem continuant_degree (n : ℕ) :
-    (numDen n).1.natDegree ≤ n+1 ∧ (numDen n).2.natDegree ≤ n := by
+theorem numDen_degree (c d : ℂ) (n : ℕ) :
+    (numDen c d n).1.natDegree ≤ degreeCap n ∧
+    (numDen c d n).2.natDegree ≤ degreeCap n := by
   induction n with
-  | zero => simp [numDen]
+  | zero => simp [numDen,degreeCap]
   | succ n ih =>
-    change (X*(numDen n).1-(numDen n).2).natDegree ≤ n+1+1 ∧
-      (numDen n).1.natDegree ≤ n+1
-    refine ⟨?_,ih.1⟩
-    apply le_trans natDegree_sub_le
+    let A := (numDen c d n).1
+    let B := (numDen c d n).2
+    let Q := B.comp (sourcePoly c)
+    let T := degreeCap n
+    have ha : A.natDegree ≤ T := ih.1
+    have hb : B.natDegree ≤ T := ih.2
+    have hq : Q.natDegree ≤ 2*T := by
+      dsimp [Q]
+      rw [natDegree_comp,source_degree]
+      omega
+    have hac : (A.comp (sourcePoly c)).natDegree ≤ 2*T := by
+      rw [natDegree_comp,source_degree]
+      omega
+    have hB2 : (B^2).natDegree ≤ 2*T := by rw [natDegree_pow]; omega
+    have hA2 : (A^2).natDegree ≤ 2*T := by rw [natDegree_pow]; omega
+    have hCQ : (C (c-d)*Q).natDegree ≤ 2*T := by
+      have h := natDegree_mul_le (p:=C (c-d)) (q:=Q)
+      rw [natDegree_C] at h
+      omega
+    have hleft : (C (c-d)*Q*B^2).natDegree ≤ 4*T :=
+      natDegree_mul_le.trans (by omega)
+    have hmid : ((A.comp (sourcePoly c))*B^2).natDegree ≤ 4*T :=
+      natDegree_mul_le.trans (by omega)
+    have hright : (A^2*Q).natDegree ≤ 4*T :=
+      natDegree_mul_le.trans (by omega)
+    have hsum : (C (c-d)*Q*B^2+(A.comp (sourcePoly c))*B^2).natDegree ≤ 4*T :=
+      natDegree_add_le.trans (max_le hleft hmid)
+    have hCX : (C (2:ℂ)*X).natDegree ≤ 1 := by
+      have h := natDegree_mul_le (p:=C (2:ℂ)) (q:=(X:Poly))
+      simpa using h
+    have hCXQ : (C (2:ℂ)*X*Q).natDegree ≤ 2*T+1 :=
+      natDegree_mul_le.trans (by omega)
+    change (C (c-d)*Q*B^2+(A.comp (sourcePoly c))*B^2-A^2*Q).natDegree ≤ 4*T+1 ∧
+      (C 2*X*Q*B^2).natDegree ≤ 4*T+1
+    exact ⟨natDegree_sub_le.trans (max_le (by omega) (by omega)),
+      natDegree_mul_le.trans (by omega)⟩
+
+/-- Exact rational representation on the exterior; no pole occurs there. -/
+theorem numDen_eval (c d : ℂ) (hc : ‖c‖ ≤ 3)
+    (n : ℕ) (z : ℂ) (hz : 8 ≤ ‖z‖) :
+    (numDen c d n).2.eval z ≠ 0 ∧
+    (numDen c d n).1.eval z/(numDen c d n).2.eval z = correction c d n z := by
+  induction n generalizing z with
+  | zero => simp [numDen,correction]
+  | succ n ih =>
+    obtain ⟨hb,he⟩ := ih z hz
+    obtain ⟨hbf,hef⟩ := ih (z^2+c) (exterior_invariant c z hc hz)
+    have hz0 : z ≠ 0 := by intro h; rw [h,norm_zero] at hz; norm_num at hz
+    let a := (numDen c d n).1.eval z
+    let b := (numDen c d n).2.eval z
+    let af := (numDen c d n).1.eval (z^2+c)
+    let bf := (numDen c d n).2.eval (z^2+c)
+    simp only [numDen,eval_sub,eval_add,eval_mul,eval_C,eval_X,eval_pow,eval_comp,sourcePoly]
+    change 2*z*bf*b^2 ≠ 0 ∧
+      ((c-d)*bf*b^2+af*b^2-a^2*bf)/(2*z*bf*b^2) = correction c d (n+1) z
+    refine ⟨mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) hz0) hbf)
+      (pow_ne_zero 2 hb),?_⟩
+    change _ = (c-d+correction c d n (z^2+c)-(correction c d n z)^2)/(2*z)
+    rw [← he,← hef]
+    change _ = (c-d+af/bf-(a/b)^2)/(2*z)
+    field_simp [show b ≠ 0 from hb,show bf ≠ 0 from hbf,hz0]
+    <;> ring
+
+def numerator (c d : ℂ) (n : ℕ) : Poly :=
+  X*(numDen c d n).2+(numDen c d n).1
+
+def denominator (c d : ℂ) (n : ℕ) : Poly := (numDen c d n).2
+
+theorem chart_degree_bound (c d : ℂ) (n : ℕ) :
+    max (numerator c d n).natDegree (denominator c d n).natDegree ≤ 4^n := by
+  obtain ⟨ha,hb⟩ := numDen_degree c d n
+  have hcap := cap_bound n
+  apply max_le
+  · unfold numerator
+    apply natDegree_add_le.trans
     apply max_le
-    · have h := natDegree_mul_le (p := (X:ℝ[X])) (q := (numDen n).1)
+    · have h := natDegree_mul_le (p:=(X:Poly)) (q:=(numDen c d n).2)
       rw [natDegree_X] at h
       omega
     · omega
+  · unfold denominator
+    omega
 
-theorem continuant_eval (n : ℕ) (x : ℝ) (hx : 3 ≤ x) :
-    0 < (numDen n).1.eval x ∧ 0 < (numDen n).2.eval x ∧
-      (numDen n).1.eval x/(numDen n).2.eval x = approx n x := by
-  induction n with
-  | zero => simp [numDen,approx]; linarith
-  | succ n ih =>
-    obtain ⟨ha,hb,he⟩ := ih
-    let a := (numDen n).1.eval x
-    let b := (numDen n).2.eval x
-    have hratio : (x*a-b)/a = x-(a/b)⁻¹ := by
-      field_simp [a,b,ne_of_gt ha,ne_of_gt hb]
-      ring
-    change (0 < (X*(numDen n).1-(numDen n).2).eval x) ∧
-      0 < (numDen n).1.eval x ∧
-      (X*(numDen n).1-(numDen n).2).eval x/(numDen n).1.eval x = approx (n+1) x
-    simp only [eval_sub,eval_mul,eval_X]
-    change 0 < x*a-b ∧ 0 < a ∧ (x*a-b)/a = approx (n+1) x
-    have hre : (x*a-b)/a = approx (n+1) x := by
-      rw [hratio,show a/b=approx n x from he]
-      rfl
-    refine ⟨?_,ha,hre⟩
-    have hp : 0 < (x*a-b)/a := by rw [hre]; linarith [approx_positive (n+1) x hx]
-    exact (div_pos_iff_of_pos_right ha).mp hp
+theorem chart_rational_eval (c d : ℂ) (hc : ‖c‖ ≤ 3) (n : ℕ) (z : ℂ)
+    (hz : 8 ≤ ‖z‖) :
+    (denominator c d n).eval z ≠ 0 ∧
+      (numerator c d n).eval z/(denominator c d n).eval z = chart c d n z := by
+  obtain ⟨hb,he⟩ := numDen_eval c d hc n z hz
+  refine ⟨hb,?_⟩
+  simp only [numerator,denominator,eval_add,eval_mul,eval_X,chart]
+  rw [← he]
+  field_simp [hb]
+  <;> ring
 
-def ratEval (n : ℕ) (x : ℝ) : ℝ :=
-  (numDen n).1.eval x/(numDen n).2.eval x
-
-theorem ratEval_eq (n : ℕ) (x : ℝ) (hx : 3 ≤ x) :
-    ratEval n x = approx n x := (continuant_eval n x hx).2.2
-
-theorem rational_clock_error (n : ℕ) (x : ℝ) (hx : 3 ≤ x) (hx' : x ≤ 4) :
-    |ratEval n (x^2-2)-(ratEval n x)^2| ≤ (9/2:ℝ)*(1/4)^n := by
-  rw [ratEval_eq n _ (by nlinarith),ratEval_eq n x hx]
-  exact approx_clock_error n x hx hx'
-
-theorem rational_anchor_gap (n : ℕ) : 1 ≤ ratEval n 4-ratEval n 3 := by
-  rw [ratEval_eq n 4 (by norm_num),ratEval_eq n 3 le_rfl]
-  simpa using approx_increasing_gap n 3 4 le_rfl (by norm_num)
-
-/-- All edges can use the same degree-(n+1)-bounded rational map and
-the same entire input interval. A total defect bound for L arbitrary
-clocks follows by summing the uniform residual estimate. -/
-theorem repeated_clock_error (n L : ℕ) (x : Fin L → ℝ)
-    (hx : ∀ i, 3 ≤ x i ∧ x i ≤ 4) :
-    (∑ i : Fin L, |ratEval n ((x i)^2-2)-(ratEval n (x i))^2|)
-      ≤ L*((9/2:ℝ)*(1/4)^n) := by
+/-- A full 4B+1 probes per edge can be used. They may be placed anywhere
+in the exterior and need not be the same on different edges. -/
+theorem all_probe_error (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
+    (n L : ℕ) (z : Fin L → Fin (4*4^n+1) → ℂ)
+    (hz : ∀ j i, 8 ≤ ‖z j i‖) :
+    (∑ j : Fin L, ∑ i : Fin (4*4^n+1), ‖residual c d n (z j i)‖)
+      ≤ 40*(L:ℝ)*(3/4:ℝ)^n := by
+  have h1 : (1:ℝ) ≤ 4^n := one_le_pow₀ (by norm_num)
   calc
-    _ ≤ ∑ _i : Fin L, ((9/2:ℝ)*(1/4)^n) :=
-      Finset.sum_le_sum (fun i _ => rational_clock_error n (x i) (hx i).1 (hx i).2)
-    _ = _ := by simp
+    _ ≤ ∑ _j : Fin L, ∑ _i : Fin (4*4^n+1), 8*(3/16:ℝ)^n :=
+      Finset.sum_le_sum (fun j _ =>
+        Finset.sum_le_sum (fun i _ => uniform_error c d hc hd n (z j i) (hz j i)))
+    _ = (L:ℝ)*((4*4^n+1:ℕ):ℝ)*(8*(3/16:ℝ)^n) := by simp; ring
+    _ ≤ (L:ℝ)*(5*(4:ℝ)^n)*(8*(3/16:ℝ)^n) := by
+      push_cast
+      gcongr
+      linarith
+    _ = _ := by
+      rw [show (3/4:ℝ)=4*(3/16) by norm_num,mul_pow]
+      ring
 
-/-- Actual real parameters in the bounded critical-orbit locus.
-The c=-2 orbit is 0,-2,2,2,..., whereas the target c=0 orbit is zero. -/
-def orbit (c : ℝ) : ℕ → ℝ
-  | 0 => 0
-  | n+1 => (orbit c n)^2+c
+/-- The permitted degree is exponentially below the exact threshold
+when the chosen horizon is L=3n+3. -/
+theorem degree_below_threshold (n : ℕ) : 4^n < 2^(3*n+1) := by
+  have h : (2:ℕ)^n ≥ 1 := Nat.one_le_pow _ _ (by decide)
+  have he : (2:ℕ)^(3*n+1)=2*(4^n*2^n) := by
+    rw [pow_add,pow_mul]
+    norm_num
+    rw [show (8:ℕ)=4*2 by decide,mul_pow]
+    ring
+  rw [he]
+  have hp : 0 < (4:ℕ)^n := pow_pos (by decide) _
+  nlinarith
 
-theorem zero_orbit (n : ℕ) : orbit 0 n = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [orbit,ih]
+theorem linear_geometric (n : ℕ) : (n:ℝ)+1 ≤ 6*(7/6:ℝ)^n := by
+  have h : 1+(n:ℝ)/6 ≤ (7/6:ℝ)^n := by
+    induction n with
+    | zero => norm_num
+    | succ n ih =>
+      rw [pow_succ,Nat.cast_succ]
+      nlinarith
+  linarith
 
-theorem minus_two_orbit (n : ℕ) : orbit (-2) (n+2)=2 := by
-  induction n with
-  | zero => norm_num [orbit]
-  | succ n ih => change (orbit (-2) (n+2))^2-2=2; rw [ih]; norm_num
+theorem chosen_horizon_error (c d : ℂ) (hc : ‖c‖ ≤ 3) (hd : ‖d‖ ≤ 3)
+    (n : ℕ) (z : Fin (3*n+3) → Fin (4*4^n+1) → ℂ)
+    (hz : ∀ j i, 8 ≤ ‖z j i‖) :
+    (∑ j : Fin (3*n+3), ∑ i : Fin (4*4^n+1), ‖residual c d n (z j i)‖)
+      ≤ 720*(7/8:ℝ)^n := by
+  calc
+    _ ≤ 40*((3*n+3:ℕ):ℝ)*(3/4:ℝ)^n := all_probe_error c d hc hd n _ z hz
+    _ = 120*((n:ℝ)+1)*(3/4:ℝ)^n := by push_cast; ring
+    _ ≤ 120*(6*(7/6:ℝ)^n)*(3/4:ℝ)^n := by
+      gcongr
+      exact linear_geometric n
+    _ = _ := by
+      rw [show (7/8:ℝ)=(7/6)*(3/4) by norm_num,mul_pow]
+      ring
 
-theorem real_parameters_bounded (n : ℕ) :
-    |orbit (-2) n| ≤ 2 ∧ |orbit 0 n| ≤ 2 := by
-  constructor
-  · cases n with
-    | zero => norm_num [orbit]
-    | succ n =>
-      cases n with
-      | zero => norm_num [orbit]
-      | succ n => rw [show n+1+1=n+2 by omega,minus_two_orbit]; norm_num
-  · rw [zero_orbit]; norm_num
+theorem error_envelope_tends_zero :
+    Tendsto (fun n : ℕ => 720*(7/8:ℝ)^n) atTop (𝓝 0) := by
+  simpa using (tendsto_const_nhds (x := (720:ℝ))).mul
+    (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : 0 ≤ (7/8:ℝ))
+      (by norm_num : (7/8:ℝ) < 1))
 
 end
 end ClockExteriorApproximation
