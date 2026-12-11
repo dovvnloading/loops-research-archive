@@ -6760,6 +6760,28 @@
         "even_parameter_isometry",
         "chebyshev_fixed_return",
         "chebyshev_target_distance"
+      ],
+      "formalization/weighted/NecklacePhaseField.lean": [
+        "clock_power",
+        "clock_add",
+        "clock_injective",
+        "clock_preserves",
+        "root_clock_period",
+        "root_clock_order",
+        "equivariant_power_transfer",
+        "adjacent_parent_fixed",
+        "child_clock_squared_fixed",
+        "two_fiber_phase_clock",
+        "no_fixed_finite_phase_clock",
+        "sample_root_integral",
+        "conjugate_product_lower",
+        "conjugate_log_lower",
+        "conjugate_square_energy",
+        "root_matching_conjugate_energy",
+        "log_sum_le_card_log_mean",
+        "mean_energy_pos",
+        "conjugate_mean_log_budget",
+        "low_energy_embedding_count"
       ]
     },
     "obligations": [
