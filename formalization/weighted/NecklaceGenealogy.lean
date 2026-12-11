@@ -263,7 +263,7 @@ theorem split_transport_secant (p q t : ℂ) (n : ℕ)
     (hp : orbit p (n+1)^2=16) (hq : orbit q (n+1)^2+t*q=16) :
     (q-p)*secant q p (n+1)*(orbit q (n+1)+orbit p (n+1))= -t*q := by
   rw [← secant_identity]
-  linear_combination hq*(-1)+hp
+  linear_combination hq-hp
 
 /-- Actual Rouché margin in the preceding polynomial target plane.
 For a disk of radius one about +4 or -4, |z²-16|≥7; the

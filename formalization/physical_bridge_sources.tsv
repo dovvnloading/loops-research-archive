@@ -218,6 +218,7 @@ formalization/weighted/NecklaceGenealogy.lean	METADATA
 formalization/weighted/NecklaceLocalClock.lean	METADATA
 formalization/weighted/NecklacePhaseAlignment.lean	METADATA
 formalization/weighted/NecklacePhaseField.lean	METADATA
+formalization/weighted/NecklaceSplitResultant.lean	METADATA
 formalization/weighted/ParabolicArchiveBrackets.lean	PARABOLIC STRAIGHTEN
 formalization/weighted/ParabolicBranches.lean	PARABOLIC STRAIGHTEN
 formalization/weighted/ParabolicCenterBranch.lean	PARABOLIC STRAIGHTEN

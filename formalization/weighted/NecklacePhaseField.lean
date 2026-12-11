@@ -232,9 +232,15 @@ theorem marked_pair_injective (a : G) (ha : a≠0) :
   have h1 : i=j := congrArg Prod.fst h
   subst j
   have h2 := congrArg Prod.snd h
-  cases s <;> cases t <;> simp [ceilingParent] at h2 ⊢
-  · exact (ha (add_left_cancel (by simpa using h2.symm))).elim
-  · exact (ha (add_left_cancel (by simpa using h2))).elim
+  cases s <;> cases t
+  · rfl
+  · exfalso
+    change i=i+a at h2
+    exact ha (add_left_cancel (show i+a=i+0 by simpa using h2.symm))
+  · exfalso
+    change i+a=i at h2
+    exact ha (add_left_cancel (show i+a=i+0 by simpa using h2))
+  · rfl
 
 theorem parity_from_marked_pair (a : G) (ha : a≠0) (x : G×Bool) :
     floorParent x=ceilingParent a x ↔ x.2=false := by

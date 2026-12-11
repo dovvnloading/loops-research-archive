@@ -164,3 +164,6 @@ The all-pairs extension (ARITHMETIC_CLOCK.md §5) derives exact valuations contr
 ## Positive phase-sensitive calibration
 
 [ALIGNMENT.md](ALIGNMENT.md) derives the exact first positive/negative Laurent coefficients at every finite radius-16 level, uses them to recover cyclic orientation and start from the discrete first harmonic, and proves a quantitative angular calibration for energy-minimizing cyclic shifts, a fixed reversed-orientation energy obstruction, and a written critical Sobolev/mean-square convergence result. [NecklacePhaseAlignment.lean](../../formalization/weighted/NecklacePhaseAlignment.lean) gives the explicit finite Fourier/energy inequalities and two-jet implication. Numerical continuation is labeled evidence only. These results retain phase information rather than treating Galois conjugates as interchangeable. No MLC closure.
+
+
+The split deformation has an exact all-pairs Sylvester resultant at arbitrary integer coupling times, and a sharp derivative-product valuation change between the uncoupled and odd-coupling endpoints. See ALIGNMENT.md §8, NecklaceSplitResultant.lean and check_split_homotopy.py. These are new actual-polynomial statements; their finite test suite was executed locally. The derivative-product interpretation uses the written simple-root continuation, and the new Lean source requires successful CI.

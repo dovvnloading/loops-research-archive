@@ -6798,6 +6798,15 @@
         "cyclic_shift_energy",
         "reflected_energy_barrier",
         "normalized_root_two_jet"
+      ],
+      "formalization/weighted/NecklaceSplitResultant.lean": [
+        "monic_linear_shift_resultant",
+        "split_monic_degree",
+        "orbit_poly_eval_zero",
+        "split_eval_zero",
+        "split_difference",
+        "actual_split_resultant",
+        "split_resultant_nonzero"
       ]
     },
     "obligations": [

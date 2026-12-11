@@ -116,3 +116,40 @@ For the endpoints at t=0 and any t, the exact actual parameter secant identity b
     (q(t)−p) S_n(q(t),p) [P_n(q(t))+P_n(p)] = −t q(t).
 
 At t=1 the last factor has modulus >7 because the two preceding values have the same sign of their real parts, one of them exactly ±4 and the other with real part of magnitude >3. Hence the split transport replaces the old 240+p numerator by the bounded actual child q and a uniform nonzero factor, without an arbitrary algebraic root selection. The finite secant identity and Rouché margin are explicit Lean theorems split_transport_secant and split_rouche_margin. The branch existence, Rouché application, simple-root holomorphic dependence and parity identification are written analysis. This is a local uniformly analytic coupling of the two actual polynomial levels, not a proof of uniform cancellation along infinitely many levels. It is the phase-sensitive replacement for the impossible rational descent.
+
+
+## 8. Arithmetic of the very same holomorphic split deformation
+
+The phase-sensitive homotopy has a striking exact resultant law, valid for **all integer targets and coupling times**, not just target 16. Write
+
+    F_t(X)=P_n(X)^2+tX−R,   D=2d_n.
+
+It is monic of even degree D, with constant −R. Since F_u−F_t=(u−t)X, resultant row reduction and monicity give
+
+    Res(F_t,F_u)=(u−t)^D Res(F_t,X)
+                = −R (u−t)^D.
+
+The Lean theorem actual_split_resultant uses the genuine Sylvester resultant and degree-padding lemmas, not a numerical product. In particular at R=16 the split-to-actual homotopy (t,u)=(0,1) has resultant exactly −16 at every iteration, and there are no common roots at different coupling times for R≠0. This is quite different from the same-target consecutive-level resultant valuation 5n+3.
+
+For R=16 the holomorphic root branches q_i(t) on |t|<7/5 satisfy
+
+    q_i'(t)=−q_i(t)/F_t'(q_i(t)),
+    product_i q_i(t)=−16.
+
+Consequently, their aggregate signed velocity is the exact reciprocal-discriminant quantity
+
+    product_i q_i'(t)=−16 / product_i F_t'(q_i(t))
+                     =−16/[ (−1)^(D(D−1)/2) disc(F_t) ].
+
+This is rational at integer t; it is a product of the actual branch velocities, not their average or a bound on a single velocity.
+
+At t=0 every root satisfies P_n=±4. Its derivative is 2P_n P_n'=±8P_n'. The root is integral over Z and P_n'≡1 mod 2 by the critical polynomial recurrence, so in any normalized 2-adic extension v₂(P_n'(q_i))=0. Thus v₂(disc(F_0))=3D. At odd integer t, the derivative 2P_n P_n'+t is a 2-adic unit at every integral root, so the discriminant is odd and every root is simple. Therefore the two actual analytic endpoints have
+
+    v₂(product_i q_i'(0)) = 4−3D,
+    v₂(product_i q_i'(1)) = 4.
+
+This is a genuine quantitative discrepancy: a uniformly holomorphic complex root coupling crosses from a highly 2-adically ill-conditioned uncoupled system to an unramified odd-coupling system. It does not mean that the complex derivative product grows or shrinks according to the 2-adic valuation. The local derivative-product and valuation arguments are written arithmetic using actual integral roots; the explicit Lean Sylvester theorem is a separate proof source.
+
+The normalized phase proof in §7 also gives the stronger disk location |P_n(q)−s4|<5/7 for the correct sign s=±1, directly from (P_n(q)−s4)(P_n(q)+s4)=−q and the strict real margin. Thus the same-root branch identification is not inferred from a numerical phase plot.
+
+Independent exact computation: check_split_homotopy.py ran locally on iterations 1–6, targets 4,16,36 and coupling times −2,−1,0,1,2. All 180 exact integer resultants and all 18 discriminants at R=16 and t=−1,0,1 agreed. Finite checks do not prove the all-level formula or replace Lean CI. The velocity product is a new phase-sensitive algebraic observable, but no individual complex secant cancellation theorem follows from it yet.
