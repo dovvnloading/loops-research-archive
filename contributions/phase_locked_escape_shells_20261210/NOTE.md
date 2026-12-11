@@ -1370,3 +1370,120 @@ modulus is claimed. To reach MLC, aim at a summable envelope
 or the already established signed sparse-tree criterion.
 The point of this duality is to distinguish the effective
 escape-gap problem from the stronger summability problem.
+
+
+## V. A rigorous positive-axis cubic tangent (and a negative-axis exponential bound)
+
+The preceding global lower-tangent question must be separated
+from mechanisms on the real escape ray. In particular the positive
+parabolic cusp is not a quadratic-rate obstruction for the
+minimum tangent. A direct finite transit argument gives the
+stronger cubic order lower bound on this entire real slice.
+
+Take \(c=1/4+s^2\), \(s>0\), and \(x_j=P_j(c)\). Assume
+\(x_n=4\). Write \(y_j=x_j-1/2\),
+\(d_j=x_{j+1}-x_j=y_j^2+s^2>0\), and \(t_j=J_j(c)>0\).
+The orbit is increasing, so \(1/4<x_j\le4\) for \(j\le n\).
+In particular \(s\le2\) and \(|y_j|\le4\).
+
+### A. A saturated algebraic transit clock
+
+Let \(g_s(y)=y/(s+|y|)\), which stays in \([-1,1]\).
+For a step \(y'=y+y^2+s^2\) write \(d=y^2+s^2\).
+The numerator of the gauge increment, over
+\(D=(s+|y|)(s+|y'|)\), is
+\[
+ s(y'-y)+y'|y|-y|y'|\ \ge\ sd.
+\]
+The second term is nonnegative because \(y'\ge y\);
+this includes the step across zero. With \(A=s+|y|\),
+\[
+ D\le A(A+d)\le A^2(1+A)\le14d,
+\]
+since \(d\le A^2\le2d\), and \(1+A\le7\).
+Thus each step advances the gauge by at least \(s/14\).
+Telescoping its bounded range yields
+\[
+ ns\le28.                                                \tag{V.1}
+\]
+No numerical escape time or asymptotic Fatou coordinate is used.
+
+For \(s\le1/8\), introduce a second clock, the clipped ramp
+\(R_s(y)=\max(-s,\min(s,y))\).
+It begins at \(-s\) and ends at \(s\).
+Every step is nonnegative and has ramp increment at most \(d_j\).
+If the ramp increment is positive, then \(y_j<s\) and
+\(y_j>-2s\): indeed \(y_j\ge-1/4\), and on this range
+\(y\mapsto y+y^2\) is increasing; for \(y_j\le-2s\) one
+has \(y_{j+1}\le-2s+5s^2\le-s\). Therefore a nonzero
+ramp step has \(d_j\le5s^2\) and
+\[
+ 0\le R_s(y_{j+1})-R_s(y_j)\le5s^2,\quad
+ d_j[R_s(y_{j+1})-R_s(y_j)]\le25s^4.
+\]
+Telescoping the first inequality gives \(ns\ge2/5\).
+Thus for \(n\ge224\) (so \(s\le1/8\) by V.1), the actual
+positive-axis contour parameter has the explicit quadratic
+parameter scale
+\[
+ \frac4{25n^2}\le c-1/4\le\frac{784}{n^2}.                 \tag{V.2}
+\]
+
+### B. A clipped reciprocal-increment proof of cubic tangent growth
+
+The true orbit increments satisfy
+\(d_{j+1}=(x_j+x_{j+1})d_j\).
+Set \(q_j=x_jt_j/d_j\).
+The earlier positive-ratio step gives
+\(q_{j+1}\ge q_j+x_{j+1}/d_{j+1}\).
+Since \(x_j,x_{j+1}\le4\) for \(j<n\), \(d_{j+1}\le8d_j\).
+The weighted clipped-ramp bound therefore implies
+\[
+ R_s(y_{j+1})-R_s(y_j)
+ \le800s^4\,x_{j+1}/d_{j+1}.
+\]
+Telescoping both inequalities, using \(q_0\ge0\), gives
+\(2s\le800s^4q_n\).
+At \(x_n=4\), \(d_n=12+c\ge12\). Consequently
+\[
+ s^3 J_n(c)\ge3/400,\qquad
+ \boxed{J_n(c)\ge n^3/3000000\quad(n\ge224).}             \tag{V.3}
+\]
+This is an actual radius-four contour result, not a parameter
+tangent on a hypothetical renormalization model. Constants are
+very coarse. For the reverse order estimate, put \(u_j=t_j/d_j\);
+the same recurrence gives
+\(u_{j+1}\le u_j+1/d_{j+1}\), since \(2x_j\le x_j+x_{j+1}\).
+As \(d_j\ge s^2\), \(u_n\le(n+1)/s^2\), and \(d_n\le16\).
+V.2 implies \(J_n(c)\le200 n^3\) for \(n\ge224\).
+Thus the written theorem gives genuinely matching cubic orders,
+not just a one-sided bound with an unknown exponent.
+
+For \(c\le-2\), induction gives \(P_j(c)\ge2\) for \(j\ge1\),
+and \(J_1=2c+1\le-3\).
+The actual recurrence \(J_{j+1}=2P_jJ_j+1\) then implies
+\[
+ \boxed{|J_n(c)|\ge3^n\quad(n\ge1,\ c\le-2).}              \tag{V.4}
+\]
+The two real contour points therefore cannot generate an
+asymptotically subcubic minimum tangent. Any such minimum
+must be off the real axis for sufficiently large depths
+(the assertion is about a subcubic regime, not a proof that
+the minimum always lies in it). The earlier Koebe distortion
+on one raw inverse disk transfers these safe estimates to
+the correctly lifted phase windows of angular size a fixed
+constant times \(2^{-n}\) around the two real phases; it does
+not control larger angular neighborhoods of a cusp or arbitrary
+satellite sequences.
+
+The new module PhaseLockedEscapeRealTransit.lean contains the
+exact rational gauge and clipped-step inequalities, the actual
+real recurrence and derivative, both clock bounds, the scaled
+and cubic lower derivative bounds, and the negative-axis
+exponential bound. The written upper cubic comparison is
+included above and will be kept distinct from the kernel-checked
+declarations unless separately formalized. These are not new
+MLC parameter cases; they remove the naive real cusp as a
+possible quadratic-order bottleneck for the global tangent
+target and give a genuinely dynamical calibration for
+future complex cancellation estimates.

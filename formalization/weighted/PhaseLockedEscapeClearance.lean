@@ -74,7 +74,7 @@ theorem polynomial_log_on_escape_disk (n : ℕ) (c : ℂ) (r : ℝ)
   have heq : Set.EqOn k (fun _ => (1:ℂ)) (ball c r) :=
     isOpen_ball.eqOn_of_deriv_eq (convex_ball c r).isPreconnected
       (fun z hz => (hk z hz).differentiableAt.differentiableWithinAt)
-      (differentiable_const : Differentiable ℂ (fun _ : ℂ => (1:ℂ))).differentiableOn
+      (differentiable_const (1:ℂ) : Differentiable ℂ (fun _ : ℂ => (1:ℂ))).differentiableOn
       (fun z hz => by rw [(hk z hz).deriv,deriv_const]) hc hkc
   refine ⟨g,hg,?_⟩
   intro z hz
@@ -287,9 +287,9 @@ theorem clearance_tangent_bound (n : ℕ) (c : ℂ) (r : ℝ)
     (by positivity) hfd hpos
   have hcc := mem_ball_self (by positivity : 0 < r/4) (x:=c)
   have hd : deriv (fun z => (C:ℂ)-g z) c = -(J n c/P n c) := by
-    have hh : HasDerivAt (fun z : ℂ => (C:ℂ)-g z) (-(J n c/P n c)) c := by
-      convert ((hasDerivAt_const c (C:ℂ)).sub (hg c hcc)) using 1 <;> try simp
-    exact hh.deriv
+    have hh := (hasDerivAt_const c (C:ℂ)).sub (hg c hcc)
+    change HasDerivAt (fun z : ℂ => (C:ℂ)-g z) (0-J n c/P n c) c at hh
+    simpa only [zero_sub] using hh.deriv
   rw [hd,norm_neg,norm_div] at hder
   simp only [Complex.sub_re,Complex.ofReal_re,hre c hcc] at hder
   have hp : 0 < ‖P n c‖ := by linarith

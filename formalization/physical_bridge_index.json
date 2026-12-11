@@ -6715,6 +6715,23 @@
         "hausdorff_bound_of_shell_tangent_tail",
         "distance_lower_of_inverse_disk",
         "contour_tangent_tail_of_hausdorff_bound"
+      ],
+      "formalization/weighted/PhaseLockedEscapeRealTransit.lean": [
+        "gauge_bounds",
+        "gauge_step",
+        "clip_eq_low",
+        "clip_eq_high",
+        "clip_mono_increment",
+        "clipped_parabolic_step",
+        "increment_formula",
+        "increment_transport",
+        "positive_orbit_increasing",
+        "realJ_positive",
+        "positive_axis_clock_upper",
+        "positive_axis_clock_lower",
+        "positive_axis_cubic_scaled_lower",
+        "positive_axis_cubic_lower",
+        "negative_axis_exponential"
       ]
     },
     "obligations": [

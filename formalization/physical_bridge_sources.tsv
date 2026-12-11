@@ -720,3 +720,4 @@ formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
 formalization/weighted/PhaseLockedEscapeClearance.lean	METADATA
+formalization/weighted/PhaseLockedEscapeRealTransit.lean	METADATA
