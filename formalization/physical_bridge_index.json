@@ -6613,5 +6613,42 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "dyadic-grunsky-sidebands-20261211": {
+    "guide": "contributions/dyadic_grunsky_sidebands_20261211/NOTE.md#dyadic-grunsky-sidebands-20261211",
+    "theorems": {
+      "formalization/weighted/DyadicGrunskySidebands.lean": [
+        "stage_agrees",
+        "dyn_zero",
+        "dyn_succ",
+        "dyn_one",
+        "dyn_degree",
+        "eval_dyn_succ",
+        "eval_dyn_unique",
+        "top_zero",
+        "top_one",
+        "top_succ",
+        "leadingSeries_square",
+        "leading_deriv",
+        "leading_linear_identity",
+        "top_linear",
+        "top_negative",
+        "topWeight_zero",
+        "topWeight_step",
+        "topWeight_lower",
+        "topWeight_uniform",
+        "leading_energy_floor",
+        "later_band_zero",
+        "readout_cut",
+        "band_succ",
+        "band_tendsto",
+        "complement_energy_le",
+        "fixed_packet_limit",
+        "clock_band_injective"
+      ]
+    },
+    "obligations": [
+      "H2_RESPONSE_REALIZATION"
+    ]
   }
 }
