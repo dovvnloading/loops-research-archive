@@ -886,7 +886,7 @@ theorem parabolic_bottleneck (c e : ℝ) (m j : ℕ)
     0 ≤ realP j c ∧ realP j c ≤ 1/2+3*(j:ℝ)*e := by
   induction j with
   | zero =>
-    change 0 ≤ c ∧ c ≤ 1/2+3*(0:ℝ)*e
+    simp only [realP,Nat.cast_zero,mul_zero,zero_mul,add_zero]
     constructor <;> linarith
   | succ j ih =>
     obtain ⟨hlo,hhi⟩ := ih (Nat.le_of_succ_le hj)
@@ -970,7 +970,7 @@ theorem positive_real_root_budget (c q : ℝ) (m k : ℕ)
     q ≤ 1+1/(2:ℝ)^m := by
   let b : ℝ := 1/(2:ℝ)^m
   have hb : 0 < b := by dsimp [b]; positivity
-  have hbern := one_add_mul_le_pow (a:=b) (by positivity : 0 ≤ 2+b) (2^m)
+  have hbern := one_add_mul_le_pow (a:=b) (by linarith : (-2:ℝ) ≤ b) (2^m)
   have hprod : ((2^m : ℕ):ℝ)*b = 1 := by
     dsimp [b]
     push_cast

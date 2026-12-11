@@ -485,3 +485,80 @@ positive_real_fill_errors are the actual finite recurrence,
 algebraic-root and error lemmas behind II.8. The conversion to the
 global normalized root graph and the final numerical dyadic
 specialization II.9 are written, not claimed as a kernel theorem.
+
+
+Exact independent cusp regressions in check_exact.py cover 30 actual
+rational orbit cases (195 bottleneck steps), 513 dyadic budgets, and
+26,928 rational fill-error cases. These ran locally with exact
+Fraction arithmetic; they are checks, not a substitute for the
+universal arguments or a kernel audit.
+
+### G. Dual certificate characterization without a contour optimization
+
+Write \(S_N(c,d,u;\delta)\) for the finite right side of II.7.
+Restrict \(c,d\) to Gaussian rationals, and \(u\) to the rational
+unit circle (dense by stereographic parametrization). Define
+\[
+ {\cal L}(\delta)=\sup_{\substack{N,\ c,d\in\mathbb Q(i),\
+ u\in S^1\cap\mathbb Q(i)\\
+ |P_N(c)|,|P_N(d)|>4}}
+                 \max(0,S_N(c,d,u;\delta)).
+\]
+By II.7, \({\cal L}(\delta)\le\liminf_n B_n(\delta)\).
+The finite certificate detection argument in Section E proves
+\(\Delta\le{\cal L}(\delta)\) for every fixed \(\delta>0\).
+Consequently II.5 squeezes this dual profile exactly:
+\[
+ \boxed{\Delta=\lim_{k\to\infty}{\cal L}(2^{-k}).} \tag{II.10}
+\]
+This permits a characterization using *only finite two-point algebraic
+lower witnesses*, no optimization of an entire contour pair and no
+explicit quantifier over future contour depths in each witness:
+\[
+ \mathrm{MLC}\ \Longleftrightarrow\
+ \forall k\ge1\ \exists j\ge1\ \forall\text{ valid finite witnesses}:
+       S_N(c,d,u;2^{-j})<2^{-k}.
+\]
+Strict inequalities are sound here: in the converse the supremum
+may equal the threshold, which still bounds \(\Delta\) for every k.
+
+There is also an alternative to global connected-component selection
+for an individual exterior root in a lower witness. The open
+region \(|P_N|>4\) is connected (Section 2), hence polygonally
+connected. Connect a positive real rational anchor \(a\) with
+\(P_N(a)>4\) to a Gaussian-rational parameter \(c\) by a polygonal
+path in this region with Gaussian-rational vertices. Such paths
+exist: compact polygonal paths have positive clearance from the
+closed complement, so rational approximation preserves inclusion.
+Subdivide until each segment \(z(t)\), starting at \(z_0\), satisfies
+\[
+ |P_N(z(t))-P_N(z_0)|^2<|P_N(z_0)|^2/4
+ \quad(0\le t\le1).
+\]
+Uniform continuity and a positive minimum of \(|P_N|\) on the
+compact path ensure such a finite subdivision (rational endpoints
+suffice). Segment inclusion in \(|P_N|>4\) and the displayed
+inequality are univariate real polynomial inequalities with
+rational coefficients, so are decidable exactly. At the end of
+a segment multiply the tracked root by the unique \(d_N\)-th
+root of \(P_N(z_1)/P_N(z_0)\) with maximal real part among all
+its roots. This is the principal root: the ratio stays in the
+disk of radius \(1/2\) around 1 and therefore admits a continuous
+argument in \((-\pi/2,\pi/2)\); dividing this argument by \(d_N\)
+selects uniquely the root nearest the positive real direction.
+The uniqueness follows by comparing the absolute angles of all
+roots modulo \(2\pi\); for \(d_N=1\) it is immediate. The
+maximal-real-part condition is itself real algebraic and decidable.
+Starting at the positive root at \(a\), continuation gives precisely
+the normalized \(Q_N(c)\). No radial crossing or global phase alias
+is allowed. All of these claims use the same normalized-root
+construction already justified in Section 2.
+
+This makes the dual lower certificates enumerable by rational
+paths, polynomial checks, algebraic root isolation, and rational
+lower bounds on \(S_N\), without a CAD of the complete shell.
+For each fixed rational \(\delta>0\), \({\cal L}(\delta)\) is
+lower semicomputable. Neither upper semicomputability nor a
+decision algorithm for MLC follows. The path-lifting and
+dual infimum/supremum characterization in this subsection are
+written consequences, not additional Lean kernel claims.
