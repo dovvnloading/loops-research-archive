@@ -34,12 +34,12 @@ theorem clock_power (k : ℕ) (x : K) :
     change (squareMap K)^[k+1] x=_
     rw [Function.iterate_succ_apply']
     change (clock K k x)^2=_
-    rw [ih,pow_succ,pow_mul]
+    rw [ih,show (2:ℕ)^(k+1)=2^k*2 from pow_succ 2 k,pow_mul]
 
 theorem clock_add (a b : ℕ) (x : K) :
     clock K (a+b) x=clock K b (clock K a x) := by
-  rw [clock_power,clock_power,clock_power,pow_add,pow_mul]
-  rw [mul_comm (2^a) (2^b),pow_mul]
+  simp only [clock_power]
+  rw [show (2:ℕ)^(a+b)=2^a*2^b by rw [pow_add],pow_mul]
 
 theorem clock_injective (f : ℕ) : Function.Injective (clock K f) := by
   haveI : Fact (Nat.Prime 2) := ⟨by decide⟩
@@ -85,10 +85,10 @@ theorem root_clock_order (n f : ℕ) (hn : 2 ≤ n)
     rw [Multiset.mem_toFinset,mem_roots hp]
     change p.eval x=0
     simp [p,h3]
-  have hcard := (Finset.card_le_card hsub).trans (Multiset.toFinset_card_le (s := p.roots))
+  have hcard := (Finset.card_le_card hsub).trans (Multiset.toFinset_card_le p.roots)
   have hpow : (2:ℕ)^n ≤ 2^g := by
     rw [roots_at_card] at hcard
-    exact hcard.trans (hd ▸ p.card_roots')
+    exact hcard.trans ((p.card_roots').trans_eq hd)
   have hnle : n≤g := by
     by_contra! hh
     exact (not_le_of_gt (Nat.pow_lt_pow_right (by decide : 1<(2:ℕ)) hh)) hpow
@@ -195,7 +195,53 @@ theorem no_fixed_finite_phase_clock (f : ℕ) (hf : 0<f)
   have hle := Nat.le_of_dvd hf hd
   dsimp [n] at hle
   omega
+
+/-- Two jointly separating marked parent maps force BOTH clocks, not
+merely the square of the child clock. This applies to the angular floor
+assignment and its conjugate ceiling assignment. -/
+theorem joint_phase_clock (n f : ℕ) (hn : 2≤n)
+    (F H : K → K)
+    (heF : ∀ x ∈ rootsAt K (n+1), F (clock K f x)=clock K f (F x))
+    (heH : ∀ x ∈ rootsAt K (n+1), H (clock K f x)=clock K f (H x))
+    (hmF : ∀ x ∈ rootsAt K (n+1), F x∈rootsAt K n)
+    (hmH : ∀ x ∈ rootsAt K (n+1), H x∈rootsAt K n)
+    (hs : ∀ y ∈ rootsAt K n, ∃ x ∈ rootsAt K (n+1), F x=y)
+    (hjoint : ∀ x∈rootsAt K (n+1), ∀ y∈rootsAt K (n+1),
+      F x=F y → H x=H y → x=y) :
+    (n+1)∣f ∧ (n+2)∣f := by
+  have hp := adjacent_parent_fixed K n f F heF hs
+  refine ⟨root_clock_order K n f hn hp,root_clock_order K (n+1) f (by omega) ?_⟩
+  intro x hx
+  exact hjoint (clock K f x) (clock_preserves K _ _ hx) x hx
+    ((heF x hx).trans (hp _ (hmF x hx)))
+    ((heH x hx).trans (hp _ (hmH x hx)))
+
 end Residue
+
+section MarkedPair
+variable {G : Type*} [AddGroup G]
+
+def floorParent (x : G×Bool) : G := x.1
+
+def ceilingParent (a : G) (x : G×Bool) : G :=
+  if x.2 then x.1+a else x.1
+
+theorem marked_pair_injective (a : G) (ha : a≠0) :
+    Function.Injective (fun x : G×Bool => (floorParent x,ceilingParent a x)) := by
+  rintro ⟨i,s⟩ ⟨j,t⟩ h
+  have h1 : i=j := congrArg Prod.fst h
+  subst j
+  have h2 := congrArg Prod.snd h
+  cases s <;> cases t <;> simp [ceilingParent] at h2 ⊢
+  · exact (ha (add_left_cancel (by simpa using h2.symm))).elim
+  · exact (ha (add_left_cancel (by simpa using h2))).elim
+
+theorem parity_from_marked_pair (a : G) (ha : a≠0) (x : G×Bool) :
+    floorParent x=ceilingParent a x ↔ x.2=false := by
+  obtain ⟨j,b⟩ := x
+  cases b <;> simp [floorParent,ceilingParent,ha,eq_comm]
+
+end MarkedPair
 
 section Norm
 variable (L : Type*) [Field L] [Algebra ℚ L] [FiniteDimensional ℚ L]
@@ -346,7 +392,7 @@ theorem low_energy_embedding_count {α : Type*} [DecidableEq α]
   have hc : ((T\B).card:ℝ)=(T.card:ℝ)-(B.card:ℝ) := by
     rw [Finset.card_sdiff_of_subset hBT,Nat.cast_sub (Finset.card_le_card hBT)]
   rw [hc,Finset.sum_sdiff_eq_sub hBT] at h2
-  linarith
+  nlinarith only [h1,h2,hlog]
 end Norm
 end
 end NecklacePhaseField

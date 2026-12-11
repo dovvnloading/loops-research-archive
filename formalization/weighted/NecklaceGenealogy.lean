@@ -232,6 +232,66 @@ theorem stride_band_volume_bound (r : ℕ) (s : Finset ℕ) :
   exact measure_mono (iUnion₂_subset
     (fun i _ => transport_band_subset_six _ (by omega)))
 
+
+/-- The actual child parameter has a uniformly separated algebraic
+sign bit in its predecessor orbit value. No numerical ray label is
+used in this inequality. -/
+theorem predecessor_real_margin (q : ℂ) (n : ℕ)
+    (hq : orbit q (n+2)=16) :
+    11≤(orbit q (n+1)).re^2 ∧ 3<|(orbit q (n+1)).re| := by
+  have hc := child_parameter_bound q n hq
+  have hr : q.re≤5 := (Complex.re_le_norm q).trans hc
+  have he : (orbit q (n+1)).re^2-(orbit q (n+1)).im^2+q.re=16 := by
+    have h := congrArg Complex.re hq
+    change ((orbit q (n+1))^2+q).re=(16:ℂ).re at h
+    rw [pow_two,Complex.add_re,Complex.mul_re] at h
+    norm_num at h
+    nlinarith only [h]
+  have hsq : 11≤(orbit q (n+1)).re^2 := by
+    nlinarith only [he,hr,sq_nonneg (orbit q (n+1)).im]
+  refine ⟨hsq,?_⟩
+  by_contra! hb
+  have h := pow_le_pow_left₀ (abs_nonneg _) hb 2
+  rw [sq_abs] at h
+  norm_num at h
+  linarith
+
+/-- Exact secant for a same-radius split transport: start at a
+root of P_n²=16 and turn on the actual added parameter term t*q.
+At t=1 the endpoint is a genuine child. -/
+theorem split_transport_secant (p q t : ℂ) (n : ℕ)
+    (hp : orbit p (n+1)^2=16) (hq : orbit q (n+1)^2+t*q=16) :
+    (q-p)*secant q p (n+1)*(orbit q (n+1)+orbit p (n+1))= -t*q := by
+  rw [← secant_identity]
+  linear_combination hq*(-1)+hp
+
+/-- Actual Rouché margin in the preceding polynomial target plane.
+For a disk of radius one about +4 or -4, |z²-16|≥7; the
+perturbing parameter term has norm at most 5 when |t|≤1. -/
+theorem split_rouche_margin (z c t : ℂ)
+    (hz : ‖z-(4:ℂ)‖=1 ∨ ‖z-(-4:ℂ)‖=1)
+    (hc : ‖c‖≤5) (ht : ‖t‖≤1) :
+    7≤‖z^2-16‖ ∧ ‖t*c‖<‖z^2-16‖ := by
+  have hf : z^2-16=(z-4)*(z+4) := by ring
+  have hnorm : ‖z^2-16‖=‖z-4‖*‖z+4‖ := by rw [hf,norm_mul]
+  have hdist : 8≤‖z-4‖+‖z+4‖ := by
+    have h := norm_sub_le (z+4) (z-4)
+    rw [show z+4-(z-4)=(8:ℂ) by ring] at h
+    norm_num at h
+    linarith
+  have hlo : 7≤‖z^2-16‖ := by
+    rcases hz with h|h
+    · rw [hnorm,h,one_mul]; linarith
+    · rw [sub_neg_eq_add] at h
+      rw [hnorm,h,mul_one]; linarith
+  have hu : ‖t*c‖≤5 := by
+    rw [norm_mul]
+    calc
+      _≤1*5 := mul_le_mul ht hc (norm_nonneg _) (by norm_num)
+      _=5 := one_mul _
+  exact ⟨hlo,by linarith⟩
+
+
 section Flow
 
 /-- A depth-m binary leaf numbered i has this edge index at depth k+1. -/

@@ -90,3 +90,29 @@ The Laurent cutoff, area-theorem identification and dominated-convergence statem
 Numerical continuation (not certified root isolation) was run locally at 48 and 96 target-circle subdivisions for iterations 2–9. Both resolutions agreed at sampled roots to within 10^(-7), with residuals below 10^(-6); 254 actual cyclic/reversed shifts passed the finite moment identities and inequalities with the indicated numerical tolerances. The minimizing cyclic shift was zero at all tested levels, but no all-level claim of exact minimizer is made. The proof does not depend on this numerical experiment.
 
 The finite inequalities and two-jet implication are in NecklacePhaseAlignment.lean; the actual uniformization, Laurent coefficient comparison and sampling bridge remain written mathematics. No H4/MLC status promotion, human specialist review or priority claim. The current full Lean kernel and axiom audit must succeed before the formal source is considered verified.
+
+
+## 7. A direct local branch marker and uniform split transport
+
+For an actual child q with P_(n+1)(q)=16, Section 1 of GENEALOGY.md gives P_n(q)=4(−1)^k exp(−ℓ(q)/2) when k is the canonical child index, and |ℓ(q)|≤1/2. The real part of the exponential is strictly positive, since its argument has absolute value at most 1/4 radian. Thus the parity is exactly the sign of Re P_n(q). There is an intrinsic strict margin: |q|≤5 and P_n(q)^2=16−q imply
+
+    (Re P_n(q))² − (Im P_n(q))² = 16−Re q ≥11,
+    |Re P_n(q)| ≥sqrt(11)>3.
+
+The Lean theorem predecessor_real_margin proves this margin directly on the actual polynomial roots. The parity identification uses the written normalized branch formula; no ray landing assumption. A separate numerical check of 510 actual roots at levels 2–9 found the signed preceding real parts all >3 (minimum approximately 3.53113); numerical evidence only.
+
+This also gives a constructive branch-preserving local transport, independent of a global cyclic minimization. Start with the 2d distinct roots p of P_n²=16, namely the two sheets P_n=±4, and consider the polynomial homotopy
+
+    P_n(c)^2+t c−16=0.
+
+At t=0 these are the split parent roots; at t=1 they are the actual children. On each analytic inverse branch c=H(z) of P_n over D(4,1) or D(−4,1), all |z|>2 and |H(z)|≤|z|≤5 (the large-parameter escape induction). The branch exists on a neighborhood of the closed disk because the finite lemniscate uniformization is a degree-d cover of |z|>2. On the boundary, |z²−16|≥7, so for complex |t|<7/5,
+
+    |t H(z)|<|z²−16|.
+
+Rouché gives exactly one zero counting multiplicity of z²−16+t H(z) inside each branch disk; it is simple, hence defines a holomorphic function q(t) on |t|<7/5. The inverse branch images are disjoint; they contain all 2d roots by degree. At t=1 they give precisely the physical child labeling from the phase-lock formula, since in the preceding normalized log coordinate the two neighborhoods are centered on the alternating signed target values. The sign cannot change within either disk.
+
+For the endpoints at t=0 and any t, the exact actual parameter secant identity becomes
+
+    (q(t)−p) S_n(q(t),p) [P_n(q(t))+P_n(p)] = −t q(t).
+
+At t=1 the last factor has modulus >7 because the two preceding values have the same sign of their real parts, one of them exactly ±4 and the other with real part of magnitude >3. Hence the split transport replaces the old 240+p numerator by the bounded actual child q and a uniform nonzero factor, without an arbitrary algebraic root selection. The finite secant identity and Rouché margin are explicit Lean theorems split_transport_secant and split_rouche_margin. The branch existence, Rouché application, simple-root holomorphic dependence and parity identification are written analysis. This is a local uniformly analytic coupling of the two actual polynomial levels, not a proof of uniform cancellation along infinitely many levels. It is the phase-sensitive replacement for the impossible rational descent.
