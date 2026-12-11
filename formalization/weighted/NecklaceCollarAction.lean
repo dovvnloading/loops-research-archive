@@ -219,6 +219,132 @@ theorem collar_disk_image (n : ℕ) (F : ℂ → ℂ) (w : ℂ) (hw : ‖w‖ = 
   change (1+t)^d ≤ (4:ℝ)/3 at hU
   constructor <;> linarith only [he,hp1,hp2,hL,hU]
 
+
+/-- Tighter actual collar containing all the conformal disk images.
+A parameter can visit this annulus at most once in its critical orbit. -/
+def tightCollar (n : ℕ) : Set ℂ :=
+  {c | 3 ≤ ‖orbit c (n+1)‖ ∧ ‖orbit c (n+1)‖ ≤ (16:ℝ)/3}
+
+theorem tight_collar_disk_image (n : ℕ) (F : ℂ → ℂ) (w : ℂ) (hw : ‖w‖ = 1)
+    (hread : ∀ z ∈ Metric.ball w (1/(4*((2^n:ℕ):ℝ))),
+      orbit (F z) (n+1) = (4:ℂ)*z^(2^n)) :
+    F '' Metric.ball w (1/(4*((2^n:ℕ):ℝ))) ⊆ tightCollar n := by
+  rintro c ⟨z,hz,rfl⟩
+  let d : ℕ := 2^n
+  have hd : 0 < d := by dsimp [d]; positivity
+  let t : ℝ := 1/(4*(d:ℝ))
+  have hdR : (1:ℝ) ≤ d := by exact_mod_cast (Nat.succ_le_of_lt hd)
+  have ht1 : t ≤ 1 := by
+    dsimp [t]
+    apply (div_le_iff₀ (by positivity : 0 < 4*(d:ℝ))).mpr
+    linarith
+  have hdist : ‖z-w‖ < t := by
+    simpa [Metric.mem_ball,dist_eq_norm,t,d] using hz
+  have h1 := norm_sub_norm_le z w
+  have h2 := norm_sub_norm_le w z
+  rw [hw,norm_sub_rev w z] at h2
+  rw [hw] at h1
+  have hlo : 1-t ≤ ‖z‖ := by linarith
+  have hhi : ‖z‖ ≤ 1+t := by linarith
+  have hp1 := pow_le_pow_left₀ (sub_nonneg.mpr ht1) hlo d
+  have hp2 := pow_le_pow_left₀ (norm_nonneg z) hhi d
+  obtain ⟨hL,hU⟩ := collar_power_bounds d hd
+  have he : ‖orbit (F z) (n+1)‖ = 4*‖z‖^d := by
+    rw [hread z hz,norm_mul,norm_pow]
+    have hfour : ‖(4:ℂ)‖ = (4:ℝ) := by norm_num
+    rw [hfour]
+  change 3 ≤ ‖orbit (F z) (n+1)‖ ∧ ‖orbit (F z) (n+1)‖ ≤ (16:ℝ)/3
+  change (3:ℝ)/4 ≤ (1-t)^d at hL
+  change (1+t)^d ≤ (4:ℝ)/3 at hU
+  constructor <;> linarith only [he,hp1,hp2,hL,hU]
+
+theorem tight_collar_closed (n : ℕ) : IsClosed (tightCollar n) := by
+  have hc : Continuous (fun c : ℂ => ‖orbit c (n+1)‖) :=
+    (continuous_iff_continuousAt.mpr
+      (fun c => (orbit_hasDerivAt (n+1) c).continuousAt)).norm
+  exact (isClosed_le continuous_const hc).inter (isClosed_le hc continuous_const)
+
+theorem escape_three_six (c : ℂ) (n : ℕ)
+    (h : 3 ≤ ‖orbit c (n+1)‖) : 6 ≤ ‖orbit c (n+1+1)‖ := by
+  have hc := parameter_le_escaped c n (by linarith : 2 < ‖orbit c (n+1)‖)
+  have hs := quadratic_lower c (orbit c (n+1))
+  have hm := mul_nonneg (sub_nonneg.mpr h)
+    (show 0 ≤ ‖orbit c (n+1)‖+2 by positivity)
+  change 6 ≤ ‖orbit c (n+1)^2+c‖
+  nlinarith only [hc,hs,hm]
+
+theorem tight_collar_disjoint_of_lt (i j : ℕ) (hij : i < j) :
+    Disjoint (tightCollar i) (tightCollar j) := by
+  apply Set.disjoint_left.mpr
+  intro c hi hj
+  have hs := escape_three_six c i hi.1
+  have hmem : c ∈ filled ((16:ℝ)/3) j := hj.2
+  have hm := filled_antitone ((16:ℝ)/3) (by norm_num)
+    (Nat.succ_le_of_lt hij) hmem
+  change ‖orbit c (i+1+1)‖ ≤ (16:ℝ)/3 at hm
+  linarith
+
+theorem tight_collar_pairwise :
+    Pairwise (fun i j => Disjoint (tightCollar i) (tightCollar j)) := by
+  intro i j hne
+  rcases lt_or_gt_of_ne hne with h|h
+  · exact tight_collar_disjoint_of_lt i j h
+  · exact (tight_collar_disjoint_of_lt j i h).symm
+
+theorem tight_collar_subset_ball (n : ℕ) :
+    tightCollar n ⊆ Metric.closedBall (0:ℂ) ((16:ℝ)/3) := by
+  intro c hc
+  have hm : c ∈ filled ((16:ℝ)/3) n := hc.2
+  have h0 := filled_antitone ((16:ℝ)/3) (by norm_num) (Nat.zero_le n) hm
+  change ‖orbit c (0+1)‖ ≤ (16:ℝ)/3 at h0
+  simpa [Metric.mem_closedBall,dist_zero_right,orbit] using h0
+
+theorem tight_volume_sum_bound (s : Finset ℕ) :
+    (∑ n ∈ s, volume (tightCollar n)) ≤
+      volume (Metric.closedBall (0:ℂ) ((16:ℝ)/3)) := by
+  have hp : (↑s : Set ℕ).PairwiseDisjoint tightCollar :=
+    fun _ _ _ _ hij => tight_collar_pairwise hij
+  rw [← measure_biUnion_finset (μ := volume) hp
+    (fun n _ => (tight_collar_closed n).measurableSet)]
+  exact measure_mono (iUnion₂_subset (fun n _ => tight_collar_subset_ball n))
+
+def tightArea (n : ℕ) : ℝ := (volume (tightCollar n)).toReal
+
+/-- One finite physical area bank, independent of the number of levels. -/
+theorem tight_area_sum_bound (s : Finset ℕ) :
+    (∑ n ∈ s, tightArea n) ≤
+      (volume (Metric.closedBall (0:ℂ) ((16:ℝ)/3))).toReal := by
+  have h := ENNReal.toReal_mono measure_closedBall_lt_top.ne (tight_volume_sum_bound s)
+  rw [ENNReal.toReal_sum (fun n _ =>
+    ne_top_of_le_ne_top measure_closedBall_lt_top.ne
+      (measure_mono (tight_collar_subset_ball n)))] at h
+  exact h
+
+/-- A generic finite reciprocal-width law. Each bad window of size k
+must consume at least ε²/(C k) of the level's budget. -/
+theorem reciprocal_width_budget (s : Finset ℕ) (k : ℕ → ℕ)
+    (ε C B : ℝ) (hε : 0 < ε) (hC : 0 < C)
+    (hk : ∀ n ∈ s, 0 < k n)
+    (hbad : ∀ n ∈ s, ε^2 ≤ C*(k n:ℝ)*tightArea n)
+    (hB : (volume (Metric.closedBall (0:ℂ) ((16:ℝ)/3))).toReal ≤ B) :
+    ε^2 * (∑ n ∈ s, 1/(k n:ℝ)) ≤ C*B := by
+  have hterm (n : ℕ) (hn : n ∈ s) :
+      ε^2*(1/(k n:ℝ)) ≤ C*tightArea n := by
+    have hkn : 0 < (k n:ℝ) := by exact_mod_cast hk n hn
+    rw [mul_one_div]
+    apply (div_le_iff₀ hkn).mpr
+    calc
+      ε^2 ≤ C*(k n:ℝ)*tightArea n := hbad n hn
+      _ = C*tightArea n*(k n:ℝ) := by ring
+  calc
+    ε^2*(∑ n ∈ s, 1/(k n:ℝ)) =
+        ∑ n ∈ s, ε^2*(1/(k n:ℝ)) := by rw [Finset.mul_sum]
+    _ ≤ ∑ n ∈ s, C*tightArea n := Finset.sum_le_sum hterm
+    _ = C*(∑ n ∈ s, tightArea n) := by rw [Finset.mul_sum]
+    _ ≤ C*B := mul_le_mul_of_nonneg_left
+      ((tight_area_sum_bound s).trans hB) hC.le
+
+
 section Chain
 
 variable {X : Type*} [MetricSpace X]

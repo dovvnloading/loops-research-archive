@@ -93,3 +93,29 @@ Then K_n→∞ and K_n E_n≤sqrt(U_n+1/n)→0. The theorem supplies a computabl
 * The remaining MLC problem concerns mesoscopic windows with k growing at least on the reciprocal collar-area scale. No control of those windows, no priority claim and no ledger promotion.
 
 Classical inputs beyond NOTE.md: subharmonic mean-value inequality for |holomorphic derivative|² (or analytic disk mean + Cauchy–Schwarz), planar injective change of variables, Tonelli, fundamental theorem of calculus, Cauchy–Schwarz, and continuity from above for Lebesgue measure. The last and the discrete inequality are formalized in Lean; the others are used here in the explicitly stated classical bridge. Mathlib's corresponding Jacobian interface is MeasureTheory.Function.Jacobian.lintegral_abs_det_fderiv_eq_addHaar_image. No independent human review and no claim of local Lean compilation. This is an author-side mathematical proof pending kernel verification of the new module and specialist scrutiny of the analytic bridge.
+
+
+## 7. The cross-scale strengthening: one area bank for every level
+
+The above proof in fact uses only the tighter physical collar
+
+    T_n = {c : 3 ≤ |P_n(c)| ≤ 16/3},    e_n = area(T_n).
+
+It contains every disk image, by the exact lower and upper power bounds. **These collars are pairwise disjoint across all distinct n.** If |P_n(c)|≥3 then |c|≤|P_n(c)| and the next value has modulus at least |P_n(c)|²−|P_n(c)|≥6>16/3. Since subsequent moduli strictly increase, no later collar can contain the same parameter. All T_n are contained in the disk |c|≤16/3. Thus
+
+    Σ_(n≥1) e_n ≤ π(16/3)² = 256π/9.
+
+This needs no assumption about the actual area or regularity of M. It is stronger than the mere convergence E_n→0 of Section 1. Using e_n in the same analytic estimate gives the unconditional **summable collar action law**:
+
+    Σ_(n≥1) Σ_(j=0)^(d_n−1) diam(Ψ_n(I_(n,j)))²
+       ≤ 16π Σ_(n≥1) e_n ≤ 4096π²/9.
+
+In particular, for any selection of distinct levels n and one physical excursion of diameter at least ε>0 in a window of k_n≥1 elementary arcs at that level,
+
+    ε² Σ_(selected n) 1/k_n ≤ 4096π²/9.
+
+This follows from the window inequality ε²≤16π k_n e_n, by summing. It is a genuine multiscale restriction on the form of any persistent macroscopic excursions. For fixed K there can be only finitely many levels with such a window of k≤K, at most 4096π² K/(9ε²). More strongly, if k_n≤L n at a collection of levels, with L>0 fixed, those levels have a convergent sum of reciprocal indices and hence natural density zero. Indeed for a subset S of positive integers with Σ_(n∈S)1/n finite, the count |S∩[m,N]|/N is bounded by the reciprocal tail starting at m; then first take N→∞ and then m→∞.
+
+No claim that the bad windows have k_n≤Ln is made; much wider mesoscopic windows remain possible. The action law alone does not establish a uniform angular modulus.
+
+Lean: tight_collar_disk_image, tight_collar_closed, escape_three_six, tight_collar_disjoint_of_lt, tight_collar_pairwise, tight_collar_subset_ball, tight_volume_sum_bound, tight_area_sum_bound, reciprocal_width_budget. The finite real area bank and the reciprocal-width inequality conditional on the window charges are explicit Lean statements. The analytic charge connecting physical arc diameters to that bank is the written Section 3 proof. Countable summation and density interpretation are written corollaries of the finite inequalities.
