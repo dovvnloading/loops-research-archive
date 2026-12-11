@@ -6613,5 +6613,55 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "projective-clock-holonomy-20261210": {
+    "guide": "contributions/projective_clock_holonomy_20261210/NOTE.md#projective-clock-holonomy-20261210",
+    "theorems": {
+      "formalization/weighted/ProjectiveClockHolonomy.lean": [
+        "act_live",
+        "quadratic_live",
+        "wedge_from_common",
+        "act_wedge",
+        "quadratic_wedge",
+        "source_even",
+        "source_axes",
+        "diagonal_nonzero",
+        "anti_nonzero",
+        "adjacent_axes",
+        "diagonal_scale",
+        "three_edges_rigid",
+        "residualPoly_degree",
+        "residualPoly_eval",
+        "interpolation_identity",
+        "five_probes",
+        "three_probe_edges_rigid",
+        "affine_det",
+        "affine_step",
+        "two_edges_alias"
+      ],
+      "formalization/weighted/ProjectiveClockCompactness.lean": [
+        "frame_entry_continuous",
+        "probe_entry_continuous",
+        "frame_det_continuous",
+        "clockResidual_continuous",
+        "defect_continuous",
+        "defect_nonneg",
+        "residual_le_defect",
+        "defect_zero_rigid",
+        "compact_defect_gap",
+        "good_compact",
+        "good_det",
+        "good_probes",
+        "parameter_eq_of_approxClock",
+        "collapsed_frame_residual",
+        "clustered_middle_residual",
+        "reset_alias",
+        "singleton_fiber_of_projective",
+        "connected_basis_of_projective"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }

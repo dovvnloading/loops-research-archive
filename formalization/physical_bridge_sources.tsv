@@ -718,3 +718,5 @@ formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
+formalization/weighted/ProjectiveClockHolonomy.lean	METADATA
+formalization/weighted/ProjectiveClockCompactness.lean	METADATA

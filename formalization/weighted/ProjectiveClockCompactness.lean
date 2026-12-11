@@ -121,9 +121,8 @@ theorem good_compact (R δ η : ℝ) : IsCompact (Good R δ η) := by
         isClosed_iInter (fun k => ?_)))
       by_cases h : i = k
       · simp [h]
-      · simp only [h, not_false_eq_true, true_implies]
-        exact isClosed_le continuous_const
-          ((probe_entry_continuous j i).sub (probe_entry_continuous j k)).norm
+      · simpa [h] using (isClosed_le continuous_const
+          ((probe_entry_continuous j i).sub (probe_entry_continuous j k)).norm)
   · intro w hw
     exact hw.1.1
 
