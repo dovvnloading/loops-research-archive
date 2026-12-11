@@ -413,3 +413,31 @@ This is a new alternative interface to test against the protected tower: bound t
 
 Lean: ClockChargedPoleTransport.lean, including mismatch_subset_defects, charged_pole_counts, stationary_defect_pole_cost, charged_chain, half_charge_chain, half_charge_rigidity, charged_compare_rigid, charged_connected_basis. New code submitted for kernel verification, not a statement of successful elaboration.
 
+
+
+## Eighth attack: pole relocation — protection of K alone is not sufficient
+
+The previous exact cascade was special to the singular seed zero. For $|c|,|d|\le3$ and $|a|\le1$, move the seed:
+$$
+v_0=0,\qquad v_{n+1}(z)=\frac{c-d+v_n(f_c(z))-v_n(z)^2}{2(z-a)},\qquad G_{n,a}(z)=z+v_n(z).
+$$
+On $|z|\ge8$, the new denominator norm is at least 14, so $|v_n|\le1$ by the same numerator bound of 8. Let $u_n$ be the unshifted approximation and $\Delta_n=v_n-u_n$. Subtracting the two recurrences gives
+$$
+2(z-a)\Delta_{n+1}(z)=\Delta_n(f_c(z))-(v_n(z)+u_n(z))\Delta_n(z)+2a u_{n+1}(z).
+$$
+Induction gives $|\Delta_n|\le|a|$, since the right side is bounded by $5|a|$ and the denominator is at least 14. In fact $|2z\Delta_n|\le7|a|$ by adding $2a\Delta_n$ to the left-hand identity; this scaled estimate controls the entire unbounded exterior. Subtracting the ordinary residuals gives
+$$
+|G_{n,a}(f_c(z))-f_d(G_{n,a}(z))|
+ \le 8(3/16)^n+10|a|.
+$$
+The exterior anchor $|G_{n,a}(12)-G_{n,a}(8)|\ge2$ survives. The same raw degree argument bounds numerator and denominator of $G_{n,a}$ by $4^n$: only the factor $X$ in the recursion's denominator is replaced by $X-a$. In the raw pair the denominator is nonzero at every point whose forward orbit avoids $a$. This is an exact induction, using forward invariance of the avoidance predicate. If $g_c(a)>0$, all points of $K_c$ avoid $a$, because $g_c(f_c^k(z))=2^k g_c(z)$. Thus the rational charts are pole-free **on the entire actual filled Julia set**, and each chart is holomorphic on some neighborhood of it, not just at finitely many precritical marks.
+
+For every source whose critical point admits arbitrarily close escaping points, take such seeds $a_n$ with $|a_n|\le(3/16)^n/8$. For an explicit actual source $c=-2$ the verified filled-segment theorem gives escaping seeds $a_n=i(3/16)^n/8$. The uniform bound becomes at most $(8+10/8)(3/16)^n$, so the growing-horizon construction of Section IV still works (change the constant). The source can be fixed at $-2$ and the target at $-1$, which are distinct actual bounded-critical-orbit parameters. This refutes the proposed inference from individually pole-free neighborhoods of the whole filled Julia set, noncollapsed exterior anchors, subthreshold degree, and vanishing exterior ordinary-value errors. It does not refute the local-bounded-defect or relative defect-pole charge criteria in Sections VI–VII.
+
+The missing geometry is a **uniform control on the escaping side**, including the singularities of the residual itself. There is no claim that the shifted rational charts form a locally bounded family at the critical point or in a common collar. Indeed, for $c=-2,d=-1$ and $0<|a|\le1/8$, the two orbit points $\pm2$ obey $|v_n(\pm2)|\le1$ (denominator norm at least $15/4$, numerator at most 3). At zero $|v_1(0)|=1/(2|a|)\ge4$. If $x=|v_n(0)|\ge4$, the next numerator norm is at least $x^2-2\ge x$ and the denominator has norm $2|a|\le1/4$. Hence $|v_{n+1}(0)|\ge x$. For the stated seeds the critical values of the approximating charts are unbounded despite being finite at every depth. This last explicit critical-value growth argument is written mathematics; the general shifted exterior, degree, filled-set pole avoidance and imaginary-seed escape statements have Lean proof scripts in ClockPoleRelocation.lean. The critical growth is also covered by exact finite regressions, not claimed as a Lean theorem in this revision.
+
+### Independent tests and verification boundary
+
+Re-ran the prior 1,050 exterior residual/delta and rational-pair checks and 24 reduced pole-divisor cases successfully. New independent Gaussian-rational regression checked 196 reduced rational chart-pair mismatch inclusions, 10 exact binary chain edges, 14 shifted exterior residual cases, and two complete relocated reduced divisors (through depth 2), including exact critical blowup. At the actual source $-2$, the shifted example has 1 and 3 distinct chart poles at depths 1 and 2, and 3 and 7 distinct reduced defect poles respectively. Both denominators have no real roots. Higher-degree Gaussian-rational gcd tests were too slow in the local runtime and were not counted. These are exact finite tests, not a proof over the complex field or kernel validation.
+
+The new Lean modules import actual archive dynamics or the preceding algebraic modules, and all declarations are registered. The preceding projective result remains certified; later weighted verification is still outstanding. No main branch, claim ledger, or workflow change. The new conditional endpoint is not presented as a proof of H4: constructing normalized rational comparisons with a sufficiently small actual defect-pole population from the existing controlled towers is the remaining analytic realization problem.

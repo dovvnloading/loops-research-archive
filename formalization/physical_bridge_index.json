@@ -6872,6 +6872,23 @@
         "charged_compare_rigid",
         "charged_singleton_fiber",
         "charged_connected_basis"
+      ],
+      "formalization/weighted/ClockPoleRelocation.lean": [
+        "shifted_den_bound",
+        "shifted_bound",
+        "displacement_identity",
+        "displacement_bound",
+        "shifted_error",
+        "shifted_anchor",
+        "shiftPair_degree",
+        "shift_chart_degree",
+        "filled_avoids_escaping_seed",
+        "avoid_forward",
+        "shiftPair_eval",
+        "shift_chart_eval",
+        "shift_filled_pole_free",
+        "exterior_avoids_small_seed",
+        "imaginary_seed_escapes"
       ]
     },
     "obligations": [
