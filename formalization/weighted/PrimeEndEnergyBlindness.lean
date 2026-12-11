@@ -828,5 +828,167 @@ theorem energy_clock (n m : ℕ) (hn : 0 < n) :
     have ha := alpha_bounds n hn
     constructor <;> nlinarith [hprefix.1,hprefix.2,sq_nonneg (alpha n)]
 
+/-! ## A phase-independent Abel microscope
+
+The preceding special family admits a stronger bound via positivity. The
+following inequality works without positivity, univalence, or any alignment
+of coefficient phases. Its energy uses the positive Fourier weights k+1
+of the normalized physical coordinate readout. -/
+
+theorem weighted_kernel_norm_sq {ι : Type*} (s : Finset ι) (w h : ι → ℝ)
+    (c : ι → ℂ) (hw : ∀ i ∈ s, 0 < w i) :
+    ‖∑ i ∈ s, (h i:ℂ)*c i‖^2 ≤
+      (∑ i ∈ s, w i*‖c i‖^2)*(∑ i ∈ s, (h i)^2/w i) := by
+  let f (i : ι) : ℝ := Real.sqrt (w i)*‖c i‖
+  let g (i : ι) : ℝ := |h i|/Real.sqrt (w i)
+  have hf : ∑ i ∈ s, (f i)^2 = ∑ i ∈ s, w i*‖c i‖^2 := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp [f,mul_pow,Real.sq_sqrt (hw i hi).le]
+  have hg : ∑ i ∈ s, (g i)^2 = ∑ i ∈ s, (h i)^2/w i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp [g,div_pow,sq_abs,Real.sq_sqrt (hw i hi).le]
+  have hfg : ∑ i ∈ s, f i*g i = ∑ i ∈ s, |h i|*‖c i‖ := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hn : Real.sqrt (w i) ≠ 0 := (Real.sqrt_pos.2 (hw i hi)).ne'
+    dsimp [f,g]
+    field_simp
+    <;> ring
+  have hCS := Finset.sum_mul_sq_le_sq_mul_sq s f g
+  rw [hfg,hf,hg] at hCS
+  have htriangle : ‖∑ i ∈ s, (h i:ℂ)*c i‖ ≤ ∑ i ∈ s, |h i|*‖c i‖ := by
+    calc
+      _ ≤ ∑ i ∈ s, ‖(h i:ℂ)*c i‖ := norm_sum_le _ _
+      _ = _ := by simp [norm_mul,Complex.norm_real,Real.norm_eq_abs]
+  have hnon : 0 ≤ ∑ i ∈ s, |h i|*‖c i‖ :=
+    Finset.sum_nonneg (fun _ _ => by positivity)
+  have hsq := mul_le_mul htriangle htriangle (norm_nonneg _) hnon
+  exact (show ‖∑ i ∈ s, (h i:ℂ)*c i‖^2 ≤ (∑ i ∈ s, |h i|*‖c i‖)^2 by
+    nlinarith).trans hCS
+
+theorem low_kernel_budget {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
+    {N : ℕ} (hc : (N:ℝ)*(1-t)=1) :
+    ∑ k ∈ range N, (1-t^(k+1))^2/((k:ℝ)+1) ≤ 1 := by
+  calc
+    _ ≤ ∑ k ∈ range N, 1-t := by
+      apply Finset.sum_le_sum
+      intro k hk
+      have hj : 0 < (k:ℝ)+1 := by positivity
+      have hjN : (k:ℝ)+1 ≤ N := by exact_mod_cast Nat.succ_le_of_lt (mem_range.mp hk)
+      have ht : 0 ≤ 1-t := by linarith
+      have hx : 0 ≤ 1-t^(k+1) := sub_nonneg.mpr (pow_le_one₀ ht0 ht1.le)
+      have hp := power_loss_le ht0 (k+1)
+      push_cast at hp
+      have hb : ((k:ℝ)+1)*(1-t) ≤ 1 :=
+        (mul_le_mul_of_nonneg_right hjN ht).trans_eq hc
+      have hs := mul_le_mul hp hp hx (mul_nonneg hj.le ht)
+      have hm := mul_le_mul_of_nonneg_right hb (mul_nonneg hj.le ht)
+      apply (div_le_iff₀ hj).2
+      nlinarith
+    _ = 1 := by simpa [nsmul_eq_mul] using hc
+
+theorem high_kernel_budget {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
+    {N : ℕ} (hN : 0 < N) (hc : (N:ℝ)*(1-t)=1) (M : ℕ) :
+    ∑ k ∈ range M, (t^(k+N+1))^2/(((k+N:ℕ):ℝ)+1) ≤ 1 := by
+  have hNr : (0:ℝ) < N := by exact_mod_cast hN
+  have hgeo : HasSum (fun k : ℕ => (1/(N:ℝ))*t^k)
+      ((1/(N:ℝ))*(1-t)⁻¹) :=
+    (hasSum_geometric_of_norm_lt_one (show ‖t‖ < 1 by
+      rw [Real.norm_eq_abs,abs_of_nonneg ht0]; exact ht1)).mul_left _
+  have hval : (1/(N:ℝ))*(1-t)⁻¹ = 1 := by
+    have hn : (N:ℝ) ≠ 0 := hNr.ne'
+    have ht : 1-t ≠ 0 := by linarith
+    field_simp
+    nlinarith [hc]
+  calc
+    _ ≤ ∑ k ∈ range M, (1/(N:ℝ))*t^k := by
+      apply Finset.sum_le_sum
+      intro k hk
+      have hjN : (N:ℝ) ≤ ((k+N:ℕ):ℝ)+1 := by
+        push_cast
+        linarith [Nat.cast_nonneg (α := ℝ) k]
+      have hj : 0 < ((k+N:ℕ):ℝ)+1 := by positivity
+      have hpow : t^(k+N+1) ≤ t^k :=
+        pow_le_pow_of_le_one ht0 ht1.le (by omega)
+      have hpow2 := mul_le_of_le_one_right (pow_nonneg ht0 (k+N+1))
+        (pow_le_one₀ ht0 ht1.le : t^(k+N+1) ≤ 1)
+      calc
+        (t^(k+N+1))^2/(((k+N:ℕ):ℝ)+1) ≤ t^k/(((k+N:ℕ):ℝ)+1) :=
+          div_le_div_of_nonneg_right (by nlinarith) hj.le
+        _ ≤ t^k/(N:ℝ) := div_le_div_of_nonneg_left (pow_nonneg ht0 k) hNr hjN
+        _ = (1/(N:ℝ))*t^k := by ring
+    _ ≤ ∑' k : ℕ, (1/(N:ℝ))*t^k :=
+      hgeo.summable.sum_le_tsum _ (fun _ _ => by positivity)
+    _ = 1 := hgeo.tsum_eq.trans hval
+
+/-- A sharp cutoff and geometric damping are uniformly close in physical
+readout, with no sign or common-phase assumption on the coefficients. -/
+theorem arbitrary_complex_abel_defect (c : ℕ → ℂ) {t : ℝ}
+    (ht0 : 0 ≤ t) (ht1 : t < 1) {N : ℕ} (hN : 0 < N)
+    (hc : (N:ℝ)*(1-t)=1) (M : ℕ) :
+    ‖(∑ k ∈ range N, ((1-t^(k+1):ℝ):ℂ)*c k) -
+      (∑ k ∈ range M, ((t^(k+N+1):ℝ):ℂ)*c (k+N))‖^2 ≤
+      2*((∑ k ∈ range N, ((k:ℝ)+1)*‖c k‖^2) +
+         (∑ k ∈ range M, (((k+N:ℕ):ℝ)+1)*‖c (k+N)‖^2)) := by
+  let L : ℂ := ∑ k ∈ range N, ((1-t^(k+1):ℝ):ℂ)*c k
+  let H : ℂ := ∑ k ∈ range M, ((t^(k+N+1):ℝ):ℂ)*c (k+N)
+  let EL : ℝ := ∑ k ∈ range N, ((k:ℝ)+1)*‖c k‖^2
+  let EH : ℝ := ∑ k ∈ range M, (((k+N:ℕ):ℝ)+1)*‖c (k+N)‖^2
+  have hEL : 0 ≤ EL := Finset.sum_nonneg (fun _ _ => by positivity)
+  have hEH : 0 ≤ EH := Finset.sum_nonneg (fun _ _ => by positivity)
+  have hlow := weighted_kernel_norm_sq (range N) (fun k => (k:ℝ)+1)
+    (fun k => 1-t^(k+1)) c (fun _ _ => by positivity)
+  have hhigh := weighted_kernel_norm_sq (range M) (fun k => ((k+N:ℕ):ℝ)+1)
+    (fun k => t^(k+N+1)) (fun k => c (k+N)) (fun _ _ => by positivity)
+  have hL : ‖L‖^2 ≤ EL := hlow.trans
+    (mul_le_of_le_one_right hEL (low_kernel_budget ht0 ht1 hc))
+  have hH : ‖H‖^2 ≤ EH := hhigh.trans
+    (mul_le_of_le_one_right hEH (high_kernel_budget ht0 ht1 hN hc M))
+  have htri := norm_sub_le L H
+  have hsq := mul_le_mul htri htri (norm_nonneg _) (add_nonneg (norm_nonneg _) (norm_nonneg _))
+  change ‖L-H‖^2 ≤ 2*(EL+EH)
+  nlinarith [sq_nonneg (‖L‖-‖H‖)]
+
+/-- Infinite form, assuming the actual Abel and energy sums. These
+hypotheses are automatically satisfied for an analytic boundary extension
+with finite positive-frequency energy. -/
+theorem complex_abel_limit (c : ℕ → ℂ) {t : ℝ}
+    (ht0 : 0 ≤ t) (ht1 : t < 1) {N : ℕ} (hN : 0 < N)
+    (hc : (N:ℝ)*(1-t)=1) {A : ℂ} {E : ℝ}
+    (hA : HasSum (fun k : ℕ => ((t^(k+1):ℝ):ℂ)*c k) A)
+    (hE : HasSum (fun k : ℕ => ((k:ℝ)+1)*‖c k‖^2) E) :
+    ‖(∑ k ∈ range N, c k)-A‖^2 ≤ 2*E := by
+  let L : ℂ := ∑ k ∈ range N, ((1-t^(k+1):ℝ):ℂ)*c k
+  let B : ℂ := ∑ k ∈ range N, ((t^(k+1):ℝ):ℂ)*c k
+  let EL : ℝ := ∑ k ∈ range N, ((k:ℝ)+1)*‖c k‖^2
+  have htail : HasSum (fun k : ℕ => ((t^(k+N+1):ℝ):ℂ)*c (k+N)) (A-B) :=
+    (hasSum_nat_add_iff' N).mpr hA
+  have hEtail : HasSum (fun k : ℕ => (((k+N:ℕ):ℝ)+1)*‖c (k+N)‖^2) (E-EL) :=
+    (hasSum_nat_add_iff' N).mpr hE
+  have hfinite (M : ℕ) : ‖L-(∑ k ∈ range M, ((t^(k+N+1):ℝ):ℂ)*c (k+N))‖^2 ≤ 2*E := by
+    have h := arbitrary_complex_abel_defect c ht0 ht1 hN hc M
+    have ht : ∑ k ∈ range M, (((k+N:ℕ):ℝ)+1)*‖c (k+N)‖^2 ≤ E-EL := by
+      rw [← hEtail.tsum_eq]
+      exact hEtail.summable.sum_le_tsum _ (fun _ _ => by positivity)
+    change ‖L-(∑ k ∈ range M, ((t^(k+N+1):ℝ):ℂ)*c (k+N))‖^2 ≤
+      2*(EL+(∑ k ∈ range M, (((k+N:ℕ):ℝ)+1)*‖c (k+N)‖^2)) at h
+    linarith
+  have hlim : Filter.Tendsto
+      (fun M : ℕ => ‖L-(∑ k ∈ range M, ((t^(k+N+1):ℝ):ℂ)*c (k+N))‖^2)
+      Filter.atTop (nhds (‖L-(A-B)‖^2)) :=
+    ((tendsto_const_nhds.sub htail.tendsto_sum_nat).norm.pow 2)
+  have hbound := le_of_tendsto' hlim hfinite
+  have hsplit : L = (∑ k ∈ range N, c k)-B := by
+    unfold L B
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro k hk
+    push_cast
+    ring
+  have heq : L-(A-B) = (∑ k ∈ range N, c k)-A := by rw [hsplit]; ring
+  rwa [heq] at hbound
+
 end
 end PrimeEndEnergyBlindness

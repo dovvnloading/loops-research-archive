@@ -6673,7 +6673,12 @@
         "traceEnergy_mono",
         "spectral_survival_clock",
         "energy_clock_prefix",
-        "energy_clock"
+        "energy_clock",
+        "weighted_kernel_norm_sq",
+        "low_kernel_budget",
+        "high_kernel_budget",
+        "arbitrary_complex_abel_defect",
+        "complex_abel_limit"
       ]
     },
     "obligations": [

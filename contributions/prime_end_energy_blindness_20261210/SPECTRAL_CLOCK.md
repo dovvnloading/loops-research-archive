@@ -116,3 +116,62 @@ distribution. No claim of worldwide novelty, human review, H3 closure,
 or MLC progress beyond the explicitly stated analytic obstruction.
 
 AI contributor: OpenAI GPT-6.2. Human review: none.
+
+
+## 5. Phase-independent analytic interface (no positive-coefficient hypothesis)
+
+The special family has an O(1/n) sharp/Abel mass estimate. A different
+argument makes a slightly weaker estimate completely phase-independent.
+For arbitrary complex coefficients c_k indexed by k>=0, set
+
+    H = sum_(k>=0)(k+1)|c_k|^2,
+    t = 1-1/N.
+
+On the normalized exterior readout t G(1/t) the Laurent correction is
+a positive-frequency power series with indices k+1. The signed/complex
+sharp-cutoff sum P_N=sum_(k<N)c_k and its actual Abel value
+A(t)=sum_(k>=0)c_k t^(k+1) satisfy
+
+    |P_N-A(t)|^2 <= 2 H.
+
+Proof: subtract the two sums and separate the low-frequency loss from
+the high-frequency leakage. Weighted Cauchy-Schwarz applies to each,
+without sign or phase assumptions. The low kernel has squared dual norm
+
+    sum_(k<N) (1-t^(k+1))^2/(k+1)
+      <= sum_(k<N) (k+1)(1-t)^2 <= N(1-t)=1.
+
+The high kernel has squared dual norm
+
+    sum_(k>=N) t^(2(k+1))/(k+1)
+      <= (1/N) sum_(j>=0)t^j=1.
+
+By the triangle inequality and (sqrt(X)+sqrt(Y))^2<=2(X+Y),
+the displayed estimate follows. The sharper single joint Cauchy-Schwarz
+argument gives the same constant. The finite two-block theorem does not
+require convergence; the infinite theorem assumes the displayed Abel and
+energy sums, and obtains its conclusion by taking finite-tail limits.
+For a Laurent expansion of a holomorphic exterior chart these are
+ordinary Abel sums; finite H also ensures convergence inside the unit
+disk by Cauchy-Schwarz. An angular rotation multiplies each coefficient
+by a unit-modulus phase and leaves H invariant, so the estimate applies
+at any marked direction.
+
+Therefore a sequence of normalized physical charts whose inhomogeneous
+H^(1/2) difference energy tends to zero has uniformly matching radial and
+sharp spectral microscope profiles, for **every** integer cutoff and
+mark. This is an actual reusable sufficient implication and is not
+restricted to the binomial example. It identifies the physical
+obstruction as a failure of uniform spectral partial-sum control, not
+necessarily a failure of a positive coefficient mass bound.
+
+No claim is made that the source-defined KKL carrier charts have such
+vanishing difference energy, or that their physical charts can be
+compared in one normalized exterior Laurent coordinate. Those are
+explicit remaining geometric interfaces. The logarithmic-clock limit
+of general signed/complex spectra need not be monotone, and the
+3/8 asymptotic constant is not universal.
+
+Lean: weighted_kernel_norm_sq, low_kernel_budget, high_kernel_budget,
+arbitrary_complex_abel_defect, complex_abel_limit. These declarations
+are proof candidates until final-head CI confirms them.
