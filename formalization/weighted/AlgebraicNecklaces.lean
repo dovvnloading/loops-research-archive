@@ -110,7 +110,8 @@ theorem escape_log_argument_bound (c : ℂ) (n : ℕ)
     ‖c / orbit c (n+1+k)^2‖ ≤ 1/4 := by
   obtain ⟨hz,hc⟩ := escape_tail_four c n h k
   rw [norm_div, norm_pow]
-  apply (div_le_iff₀ (by positivity : 0 < ‖orbit c (n+1+k)‖^2)).mpr
+  have hzpos : 0 < ‖orbit c (n+1+k)‖ := by linarith
+  apply (div_le_iff₀ (pow_pos hzpos 2)).mpr
   have hm := mul_nonneg (norm_nonneg (orbit c (n+1+k))) (sub_nonneg.mpr hz)
   nlinarith only [hm,hc]
 
@@ -240,6 +241,7 @@ theorem actual_phase_correction (c : ℂ) (n : ℕ)
   have hb' : ‖L‖ ≤ 3/8 := by
     simpa [phaseClock,phaseLedger,QuadraticEscape.weight] using hb
   refine ⟨L,hL,hb',ht,?_⟩
+  intro k
   apply exponential_ledger
   · intro k
     exact norm_pos_iff.mp (lt_of_lt_of_le (by norm_num) (escape_tail_four c n h k).1)
@@ -261,7 +263,7 @@ theorem collar_power_bounds (d : ℕ) (hd : 0 < d) :
     (3/4:ℝ) ≤ (1-1/(4*(d:ℝ)))^d ∧
       (1+1/(4*(d:ℝ)))^d ≤ 4/3 := by
   let x : ℝ := 1/(4*(d:ℝ))
-  have hdR : (1:ℝ) ≤ d := by exact_mod_cast hd
+  have hdR : (1:ℝ) ≤ d := by exact_mod_cast (Nat.succ_le_of_lt hd)
   have hx : 0 ≤ x := by dsimp [x]; positivity
   have hx1 : x ≤ 1 := by
     dsimp [x]
@@ -408,7 +410,7 @@ theorem needle_short_pair (d : ℕ) (hd : 0 < d) :
   constructor
   · simp [needle]
   · unfold needle
-    rw [show (d:ℝ)*(1/(d:ℝ)) = 1 by field_simp, min_self]
+    rw [show (d:ℝ)*(1/(d:ℝ)) = 1 by field_simp [hne], min_self]
 
 theorem needle_adjacent (d j : ℕ) (hd : 0 < d) :
     |needle d (((j:ℝ)+1)/(d:ℝ)^2)-needle d ((j:ℝ)/(d:ℝ)^2)| ≤ 1/(d:ℝ) := by
@@ -418,7 +420,7 @@ theorem needle_adjacent (d j : ℕ) (hd : 0 < d) :
     field_simp [hne] <;> ring
   have hright : (d:ℝ)*((j:ℝ)+1)/(d:ℝ)^2 = ((j:ℝ)+1)/(d:ℝ) := by
     field_simp [hne] <;> ring
-  have hle : (j:ℝ)/(d:ℝ) ≤ ((j:ℝ)+1)/(d:ℝ) := by gcongr; linarith
+  have hle : (j:ℝ)/(d:ℝ) ≤ ((j:ℝ)+1)/(d:ℝ) := by gcongr <;> linarith
   have he : ((j:ℝ)+1)/(d:ℝ)-(j:ℝ)/(d:ℝ) = 1/(d:ℝ) := by ring
   unfold needle
   rw [← mul_div_assoc,← mul_div_assoc,hright,hleft]

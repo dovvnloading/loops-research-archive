@@ -6618,7 +6618,6 @@
     "guide": "contributions/algebraic_necklaces_20261210/NOTE.md#algebraic-necklaces-20261210",
     "theorems": {
       "formalization/weighted/AlgebraicNecklaces.lean": [
-        "is",
         "necklace_root_iff",
         "necklace_monic_degree",
         "necklace_root_norm",
