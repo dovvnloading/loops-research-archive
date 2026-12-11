@@ -245,7 +245,7 @@ theorem rational_edge_of_probes (c d : ℂ) (M N : RationalFrame) (B : ℕ)
       _ ≤ (C d:P).natDegree+(M.den^2).natDegree := natDegree_mul_le
       _ ≤ _ := by rw [natDegree_C,natDegree_pow]; omega
   have hadd : (M.num^2+C d*M.den^2).natDegree ≤ 2*B := by
-    apply le_trans natDegree_add_le
+    apply le_trans (natDegree_add_le _ _)
     rw [max_le_iff,natDegree_pow]
     exact ⟨by omega,hconst⟩
   have h2 : ((M.num^2+C d*M.den^2)*(N.den.comp (F c))).natDegree ≤ 4*B := by

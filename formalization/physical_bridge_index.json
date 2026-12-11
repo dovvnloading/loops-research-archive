@@ -6888,7 +6888,13 @@
         "shift_chart_eval",
         "shift_filled_pole_free",
         "exterior_avoids_small_seed",
-        "imaginary_seed_escapes"
+        "imaginary_seed_escapes",
+        "shifted_two_cycle_bound",
+        "relocated_critical_blowup",
+        "movedSeed_norm",
+        "movedSeed_small",
+        "movedSeed_escape",
+        "relocated_witness"
       ]
     },
     "obligations": [

@@ -183,7 +183,7 @@ theorem shiftPair_degree (c d a : ℂ) (n : ℕ) :
     (shiftPair c d a n).1.natDegree ≤ degreeCap n ∧
     (shiftPair c d a n).2.natDegree ≤ degreeCap n := by
   induction n with
-  | zero => simp [numDen,degreeCap]
+  | zero => simp [shiftPair,degreeCap]
   | succ n ih =>
     let A := (shiftPair c d a n).1
     let B := (shiftPair c d a n).2
@@ -325,6 +325,112 @@ theorem imaginary_seed_escapes (t : ℝ) (ht : 0<t) :
   have him := congrArg Complex.im he
   norm_num at him
   linarith
+
+
+theorem shifted_two_cycle_bound (a : ℂ) (ha : ‖a‖≤1/8) (n : ℕ)
+    (z : ℂ) (hz : z=(-2:ℂ) ∨ z=2) : ‖shifted (-2) (-1) a n z‖≤1 := by
+  induction n generalizing z with
+  | zero => simp [shifted]
+  | succ n ih =>
+    have hzn : ‖z‖=2 := by rcases hz with h | h <;> rw [h] <;> norm_num
+    have hf : z^2+(-2:ℂ)=2 := by rcases hz with h | h <;> rw [h] <;> norm_num
+    have h1 := ih z hz
+    have h2 := ih 2 (Or.inr rfl)
+    have hsq : ‖(shifted (-2) (-1) a n z)^2‖≤1 := by
+      rw [norm_pow]
+      nlinarith [mul_nonneg (sub_nonneg.mpr h1)
+        (show 0≤1+‖shifted (-2) (-1) a n z‖ by positivity)]
+    have hnum : ‖(-2:ℂ)-(-1)+shifted (-2) (-1) a n (z^2+(-2))-
+        (shifted (-2) (-1) a n z)^2‖≤3 := by
+      rw [hf]
+      have he := norm_add_le ((-2:ℂ)-(-1)) (shifted (-2) (-1) a n 2)
+      have hsub := norm_sub_le ((-2:ℂ)-(-1)+shifted (-2) (-1) a n 2)
+        ((shifted (-2) (-1) a n z)^2)
+      norm_num at he
+      linarith
+    have hh := norm_add_le (z-a) a
+    rw [sub_add_cancel,hzn] at hh
+    have hden : 3≤‖(2:ℂ)*(z-a)‖ := by
+      rw [norm_mul,show ‖(2:ℂ)‖=2 by norm_num]
+      linarith
+    change ‖((-2:ℂ)-(-1)+shifted (-2) (-1) a n (z^2+(-2))-
+      (shifted (-2) (-1) a n z)^2)/(2*(z-a))‖≤1
+    rw [norm_div]
+    exact (div_le_iff₀ (by linarith : 0<‖(2:ℂ)*(z-a)‖)).mpr (by linarith)
+
+/-- Although every chart is finite at the critical point for an
+escaping seed, there is no uniform local value bound as the seed moves
+to zero. This estimate is exact at the actual Chebyshev source. -/
+theorem relocated_critical_blowup (a : ℂ) (ha0 : a≠0) (ha : ‖a‖≤1/8) (n : ℕ) :
+    1/(2*‖a‖)≤‖shifted (-2) (-1) a (n+1) 0‖ := by
+  have hp : 0<‖a‖ := norm_pos_iff.mpr ha0
+  have hden : ‖(2:ℂ)*(0-a)‖=2*‖a‖ := by rw [zero_sub,norm_mul,norm_neg]; norm_num
+  have hlarge : 4≤1/(2*‖a‖) :=
+    (le_div_iff₀ (by positivity)).mpr (by linarith)
+  induction n with
+  | zero =>
+    change 1/(2*‖a‖)≤‖((-2:ℂ)-(-1)+0-0^2)/(2*(0-a))‖
+    rw [norm_div,hden]
+    norm_num
+  | succ n ih =>
+    let u := shifted (-2) (-1) a (n+1) 0
+    let v := (-2:ℂ)-(-1)+shifted (-2) (-1) a (n+1) (-2)
+    have hu : 4≤‖u‖ := hlarge.trans ih
+    have hv : ‖v‖≤2 := by
+      have h := norm_add_le ((-2:ℂ)-(-1)) (shifted (-2) (-1) a (n+1) (-2))
+      norm_num at h
+      exact h.trans (by linarith [shifted_two_cycle_bound a ha (n+1) (-2) (Or.inl rfl)])
+    have hsq : ‖u‖^2≤‖v‖+‖v-u^2‖ := calc
+      _ = ‖u^2‖ := (norm_pow u 2).symm
+      _ = ‖v-(v-u^2)‖ := by rw [sub_sub_cancel]
+      _ ≤ _ := norm_sub_le _ _
+    have hnum : ‖u‖≤‖v-u^2‖ := by
+      nlinarith [mul_nonneg (show 0≤‖u‖-4 by linarith) (show 0≤‖u‖ by positivity)]
+    have hnext : ‖u‖≤‖shifted (-2) (-1) a (n+1+1) 0‖ := by
+      change ‖u‖≤‖(v-u^2)/(2*(0-a))‖
+      rw [norm_div,hden]
+      apply (le_div_iff₀ (by positivity)).mpr
+      have hh := mul_le_mul_of_nonneg_left (show 2*‖a‖≤1 by linarith) (norm_nonneg u)
+      linarith
+    exact ih.trans hnext
+
+def movedSeed (n : ℕ) : ℂ := (((1/8:ℝ)*(3/16)^n : ℝ):ℂ)*Complex.I
+
+theorem movedSeed_norm (n : ℕ) : ‖movedSeed n‖=(1/8:ℝ)*(3/16)^n := by
+  unfold movedSeed
+  rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (by positivity),
+    Complex.norm_I,mul_one]
+
+theorem movedSeed_small (n : ℕ) : ‖movedSeed n‖≤1/8 := by
+  rw [movedSeed_norm]
+  have he : (3/16:ℝ)^n≤1 := pow_le_one₀ (by norm_num) (by norm_num)
+  linarith
+
+theorem movedSeed_escape (n : ℕ) : 0<QuadraticEscape.escape (-2) (movedSeed n) :=
+  imaginary_seed_escapes _ (by positivity)
+
+/-- A single explicit family simultaneously enjoys filled-set pole
+avoidance, low rational degree, noncollapsed exterior values and
+vanishing far-exterior residual. -/
+theorem relocated_witness (n : ℕ) :
+    max (shiftNum (-2) (-1) (movedSeed n) n).natDegree
+      (shiftDen (-2) (-1) (movedSeed n) n).natDegree≤4^n ∧
+    (∀ z, QuadraticEscape.escape (-2) z=0 →
+      (shiftDen (-2) (-1) (movedSeed n) n).eval z≠0) ∧
+    (∀ z, 8≤‖z‖ →
+      ‖shiftedResidual (-2) (-1) (movedSeed n) n z‖≤(37/4:ℝ)*(3/16)^n) ∧
+    2≤‖shiftedChart (-2) (-1) (movedSeed n) n 12-
+      shiftedChart (-2) (-1) (movedSeed n) n 8‖ := by
+  have hs : ‖movedSeed n‖≤1 := (movedSeed_small n).trans (by norm_num)
+  refine ⟨shift_chart_degree _ _ _ _,?_,?_,shifted_anchor _ _ _
+    (by norm_num) (by norm_num) hs _⟩
+  · intro z hz
+    exact shift_filled_pole_free _ _ _ (movedSeed_escape n) _ _ hz
+  · intro z hz
+    have he := shifted_error (-2) (-1) (movedSeed n)
+      (by norm_num) (by norm_num) hs n z hz
+    rw [movedSeed_norm] at he
+    linarith
 
 end
 end ClockExteriorApproximation

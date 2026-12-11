@@ -177,14 +177,14 @@ theorem rawResidual_degree (c d : ℂ) (M N : RawFrame) (B : ℕ)
       _ ≤ (C d:P).natDegree+(M.2^2).natDegree := natDegree_mul_le
       _ ≤ _ := by rw [natDegree_C,natDegree_pow]; omega
   have hadd : (M.1^2+C d*M.2^2).natDegree ≤ 2*B := by
-    apply le_trans natDegree_add_le
+    apply le_trans (natDegree_add_le _ _)
     rw [max_le_iff,natDegree_pow]
     exact ⟨by omega,hconst⟩
   have hq : ((M.1^2+C d*M.2^2)*(N.2.comp (F c))).natDegree ≤ 4*B := by
     calc
       _ ≤ (M.1^2+C d*M.2^2).natDegree+(N.2.comp (F c)).natDegree := natDegree_mul_le
       _ ≤ _ := by rw [natDegree_comp,F_degree]; omega
-  exact natDegree_sub_le.trans (max_le hp hq)
+  exact (natDegree_sub_le _ _).trans (max_le hp hq)
 
 /-- Distinct probes detect the raw polynomial identity even at holes:
 no evaluation at a pole requires dividing by zero. -/
