@@ -212,5 +212,62 @@ theorem decreasing_differences (u : ℕ → K)
       ring
     rw [he,norm_add_dominant _ _ hlt,ih]
 
+
+/-- The small parameter disk is mapped into itself by every critical
+polynomial. -/
+theorem small_parameter_orbit (c : K) (hc : ‖c‖≤1/2) (n : ℕ) :
+    ‖quad c n 0‖≤1/2 := by
+  induction n with
+  | zero => simp [quad]
+  | succ n ih =>
+    change ‖quad c n 0 ^ 2+c‖≤1/2
+    apply (IsUltrametricDist.norm_add_le_max _ _).trans
+    rw [norm_pow]
+    exact max_le ((pow_le_pow_left₀ (norm_nonneg _) ih 2).trans (by norm_num)) hc
+
+/-- Every positive critical polynomial is an exact isometry on the
+even parameter disk. The linear parameter difference strictly dominates
+the quadratic correction at every step. -/
+theorem even_parameter_isometry (c d : K) (hc : ‖c‖≤1/2) (hd : ‖d‖≤1/2)
+    (n : ℕ) :
+    ‖quad c (n+1) 0-quad d (n+1) 0‖=‖c-d‖ := by
+  by_cases he : c=d
+  · subst d; simp
+  have hpos : 0<‖c-d‖ := norm_pos_iff.mpr (sub_ne_zero.mpr he)
+  induction n with
+  | zero => simp [quad]
+  | succ n ih =>
+    have hsum : ‖quad c (n+1) 0+quad d (n+1) 0‖≤1/2 :=
+      (IsUltrametricDist.norm_add_le_max _ _).trans
+        (max_le (small_parameter_orbit c hc _) (small_parameter_orbit d hd _))
+    have hprod : ‖(quad c (n+1) 0-quad d (n+1) 0)*
+        (quad c (n+1) 0+quad d (n+1) 0)‖<‖c-d‖ := by
+      rw [norm_mul,ih]
+      exact mul_lt_of_lt_one_right hpos (hsum.trans_lt (by norm_num))
+    have hdiff : quad c (n+1+1) 0-quad d (n+1+1) 0 =
+        (c-d)+(quad c (n+1) 0-quad d (n+1) 0)*
+          (quad c (n+1) 0+quad d (n+1) 0) := by
+      simp only [quad]
+      ring
+    rw [hdiff,norm_add_dominant _ _ hprod]
+
+theorem chebyshev_fixed_return (n : ℕ) : quad (-2:K) (n+2) 0=2 := by
+  induction n with
+  | zero => norm_num [quad]
+  | succ n ih =>
+    rw [show n+1+2=n+2+1 by omega,quad,ih]
+    norm_num
+
+/-- At the exceptional escape target of valuation one, the distance
+to the Chebyshev parameter is measured exactly by R-2. -/
+theorem chebyshev_target_distance (c R : K) (hc : ‖c‖≤1/2)
+    (h2 : ‖(2:K)‖=1/2) (n : ℕ) (hR : quad c (n+2) 0=R) :
+    ‖c+2‖=‖R-2‖ := by
+  have hm : ‖(-2:K)‖≤1/2 := by simpa [norm_neg,h2]
+  have he := even_parameter_isometry c (-2) hc hm (n+1)
+  rw [hR,chebyshev_fixed_return,sub_neg_eq_add] at he
+  exact he.symm
+
+
 end
 end NecklaceLocalClock

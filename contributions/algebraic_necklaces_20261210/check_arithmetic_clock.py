@@ -33,6 +33,20 @@ def main():
                 assert v == want, (R,n,m,v,want)
                 checked += 1
     print('ALL_PAIRS_RESULTANT_PASS', checked, 'exact integer resultants; max degree', P[-1].degree())
+    exceptional = 0
+    for R in [-14,-10,-6,-2,2,6,10,14,18,22,34,66]:
+        for n in range(1,7):
+            for m in range(n+1,8):
+                res = S.resultant(P[n]-R,P[m]-R)
+                if R == 2 and n >= 2:
+                    assert res == 0
+                else:
+                    want = predicted(n,m,1)
+                    if n >= 2:
+                        want += v2(R-2)-1
+                    assert v2(res) == want, (R,n,m,v2(res),want)
+                exceptional += 1
+    print('CHEBYSHEV_CORRECTION_PASS', exceptional, 'exact resultants including common-root cases')
     for s in range(2,17):
         R = 2**s
         for n in range(1,257):

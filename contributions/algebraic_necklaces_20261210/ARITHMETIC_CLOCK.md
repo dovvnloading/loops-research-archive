@@ -117,3 +117,27 @@ Finally the monic resultant is the product of P_m(p)−R over all P_n−R roots.
 Run python contributions/algebraic_necklaces_20261210/check_arithmetic_clock.py. It computed 168 actual integer polynomial resultants by SymPy for all distinct pairs 1≤n<m≤7 and targets R in {4,8,12,16,20,24,32,48}; each exact 2-adic valuation agreed with (★). It also checked 3840 adjacent-clock instances for s=2,...,16 and n=1,...,256 by exact modular iteration, without expanding enormous integers. Both runs passed locally. No finite experiment establishes (★); the proof is the argument above.
 
 The all-pairs formula is not yet a complete kernel theorem of the integer resultant: the actual ultrametric block core has Lean proof source, whereas the unramified lifting and finite divisor census have the explicit written proofs. Final-head kernel verification and independent specialist review are still required. No claim that this arithmetic law forces the uniform complex secant cancellation needed for MLC.
+
+
+## 6. Sharp exceptional target: valuation one and the Chebyshev correction
+
+The formula can be extended to **every nonzero even integer R**, including s=v₂(R)=1, with one precise correction. For h=min(n,m), g=gcd(n,m), define B by the right-hand side of (★) with s=1. If h=1 the valuation is B=2. If h≥2 and R≠2, then
+
+    v₂(Res(P_n−R,P_m−R)) = B + v₂(R−2)−1.              (★★)
+
+If R=2 and h≥2 the resultant is zero: c=−2 is a common root, since its critical orbit is 0,−2,2,2,... . This is a sharp exceptional case, not an asymptotic approximation.
+
+Proof: for every shared residue of primitive return period t≥2, the local calculation in Section 5 remains valid at s=1 because the first positive-index difference has valuation t+1≥3>s+1. Only the unique residue of primitive return time one (α=0) can produce an anomaly. Its parameter lift p satisfies v₂(p)=1 by the same stable-return norm argument, and its actual critical orbit has
+
+    δ_1=P_2(p)−P_1(p)=p²,
+    δ_2=(P_2(p)+P_1(p))δ_1=p³(p+2).
+
+Thus v₂(δ_1)=2 and v₂(δ_2)=3+v₂(p+2). For h≥2, the parameter p is the lift of P_h−R at residue zero. Every positive critical polynomial is an exact isometry on the maximal ideal: the difference recurrence for two parameters c,d in that ideal has a quadratic term of norm at most one half the parameter difference norm, by induction, so the parameter difference strictly dominates. Since P_h(−2)=2, this yields v₂(p+2)=v₂(R−2). If R≠2 this value is finite and at least two. For k≥2 the differences now have valuation >2, and the sum P_(k+1)(p)+P_k(p) has valuation exactly 2. Consequently
+
+    v₂(δ_k)=2k−1+v₂(R−2), k≥2.
+
+Unique-minimum ultrametric telescoping gives the same value for P_m(p)−R at k=h. The uncorrected t=1 contribution in B is 2h, so the extra term is exactly v₂(R−2)−1. If h=1 the first difference has valuation 2 and there is no correction. If R=2 and h≥2 the common Chebyshev root gives zero resultant directly. This completes the all-even-target law.
+
+Lean additions in NecklaceLocalClock: small_parameter_orbit, even_parameter_isometry, chebyshev_fixed_return, chebyshev_target_distance. They formalize the actual isometry and the exact norm identity with the Chebyshev parameter; the final valuation and resultant assembly remain written.
+
+Independent exact checks extended to the 252 actual integer resultants for R in {−14,−10,−6,−2,2,6,10,14,18,22,34,66} and all 1≤n<m≤7, including all zero-resultant cases; all matched (★★). The combined finite check suite now covers 420 exact integer resultants and 3840 adjacent modular instances. This arithmetic theorem does not itself yield a uniform complex boundary estimate.
