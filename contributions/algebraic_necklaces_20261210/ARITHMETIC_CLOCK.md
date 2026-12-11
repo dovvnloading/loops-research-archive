@@ -62,3 +62,58 @@ Thus there are two distinct clocks:
 A rational readout cannot erase that distinction. This rules out a concrete route to the remaining uniform signed secant cancellation theorem: trying to express the actual angular parent as a universal rational function of its child, thereby collapsing the two-parameter secants to an iteration of a single rational map. It does not rule out multivalued correspondences, complex analytic branch choices, rational functions with nonrational coefficients, or a separate marked phase coordinate.
 
 No proof of H4 or MLC is claimed. No priority claim for the classical resultant, Hensel or finite-field facts. The actual consecutive critical-polynomial valuation and clock incompatibility are the specific proposed synthesis. The Lean file imports Mathlib's real Sylvester resultant and actual archive orbitPoly; CI must confirm the proof source. No human review.
+
+
+## 5. All-pairs resultant law (stronger than the adjacent obstruction)
+
+The preceding adjacent formula is the gcd-one instance of a more rigid arithmetic law. Let R be **any nonzero integer** with v₂(R)=s≥2 (not necessarily positive or a power of two). For distinct positive iteration levels n,m put g=gcd(n,m), h=min(n,m). Define
+
+    N_t = Σ_(d|t) μ(t/d) 2^(d−1),
+
+where μ is the integer Möbius function. N_t is the number of residues whose actual characteristic-two critical orbit has exact return period t. Then the written argument gives the exact formula
+
+    v₂(Res(P_n−R, P_m−R))
+      = Σ_(t|g) N_t [ (h/t)(s+t) + s−1 ].                 (★)
+
+The adjacent result follows because g=1 and N_1=1. For all distinct levels the resultant is nonzero. No complex root geometry or MLC is used in (★).
+
+### Proof
+
+Use the simultaneous unramified Hensel lift from Section 3 for the two actual monic polynomials, so every root is integral, normalized v₂ is integer-valued, and reduction is bijective on each root set. Assume n<m by symmetry of valuation. At a root p of P_n−R whose reduction α is not a root of T_m, P_m(p)−R is a unit and contributes zero to the resultant valuation.
+
+For a shared reduction α, the map z↦z²+α on its finite field has a periodic critical orbit starting at zero; let t be its least positive return time. Since zero returns at both n and m, t divides g. Conversely every residue of exact return time t|g is shared. All intermediate orbit values at times 1,...,t−1 are nonzero. For every t, exactly 2^(t−1) residues have return time dividing t, by the trace polynomial's degree and separability. Finite divisor inversion gives the displayed N_t.
+
+Work at this particular lifted parameter p. Write f(z)=z²+p, F=f^t, and u_k=F^k(0). The map F takes the maximal ideal of the unramified ring into itself. For z,w in that ideal, the exact quadratic factorization gives
+
+    F(z)−F(w) = (z−w)(z+w) ∏_(j=1)^(t−1) (f^j(z)+f^j(w)).
+
+At each intermediate j the two values reduce to the same nonzero critical-orbit value, so are units. Their difference is divisible by 4: at the first step both z−w and z+w are divisible by 2; subsequent differences stay divisible by 4 because the orbit remains integral. Thus each intermediate sum has valuation exactly 1 (it equals twice a unit plus a multiple of 4). We obtain the exact local law, in valuation notation with v₂(0)=∞,
+
+    v₂(F(z)−F(w)) = v₂(z−w)+v₂(z+w)+(t−1).             (1)
+
+The same identity in the normalized nonarchimedean norm is formalized for the actual quadratic block in NecklaceLocalClock.quadratic_block_norm.
+
+Let a=n/t, b=m/t; u_a=R≠0. In particular u_1≠0. Write s0=v₂(u_1)≥1. By (1), successive-return differences starting with u_2−u_1 have valuation at least 2s0+t−1>s0. The formula is strictly contractive on the maximal ideal. Inductively u_k has valuation s0 for every k≥1: a difference of valuation >s0 cannot change that valuation, and the next difference is still smaller in norm. Because u_a=R, s0=s.
+
+Put δ_k=u_(k+1)−u_k. The initial positive-index difference satisfies v₂(δ_1)=2s+t−1. For k≥1, its valuation is strictly greater than s+1 (s≥2). The sum u_(k+1)+u_k=2u_k+δ_k therefore has valuation exactly s+1. By (1),
+
+    v₂(δ_(k+1))=v₂(δ_k)+(s+t).
+
+So, for k≥1,
+
+    v₂(δ_k)=2s+t−1+(k−1)(s+t).
+
+These are all finite and strictly increasing. The nonarchimedean triangle equality for unequal valuations says that a sum with a unique smallest valuation has exactly that valuation. For b>a≥1,
+
+    v₂(u_b−u_a)=v₂(δ_a)
+                = (n/t)(s+t)+s−1.
+
+The local clock module formalizes the exact return norm, successive difference formula, and the unequal-norm telescoping step. Its input is a normed ultrametric field with norm(2)=1/2 and the actual intermediate unit conditions; Hensel/residue lifting and the conversion from local norm to the sum of integer resultant valuations are the written arithmetic bridge.
+
+Finally the monic resultant is the product of P_m(p)−R over all P_n−R roots. Nonshared reductions contribute zero valuation; exactly N_t shared reductions have exact period t for each t|g. Sum the local formula. This proves (★), including absence of coincident roots. It also shows that for fixed n, the valuation for m>n depends on m **only through gcd(n,m)**. In particular it is exactly constant for all m>n coprime to n. This is a rigid arithmetic cross-scale interaction, not a statement about the Archimedean size of any individual angular genealogy edge.
+
+### Exact independent regression
+
+Run python contributions/algebraic_necklaces_20261210/check_arithmetic_clock.py. It computed 168 actual integer polynomial resultants by SymPy for all distinct pairs 1≤n<m≤7 and targets R in {4,8,12,16,20,24,32,48}; each exact 2-adic valuation agreed with (★). It also checked 3840 adjacent-clock instances for s=2,...,16 and n=1,...,256 by exact modular iteration, without expanding enormous integers. Both runs passed locally. No finite experiment establishes (★); the proof is the argument above.
+
+The all-pairs formula is not yet a complete kernel theorem of the integer resultant: the actual ultrametric block core has Lean proof source, whereas the unramified lifting and finite divisor census have the explicit written proofs. Final-head kernel verification and independent specialist review are still required. No claim that this arithmetic law forces the uniform complex secant cancellation needed for MLC.

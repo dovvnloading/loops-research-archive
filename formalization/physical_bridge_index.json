@@ -6740,6 +6740,22 @@
         "roots_at_card",
         "mem_roots_at",
         "no_adjacent_equivariant_surjection"
+      ],
+      "formalization/weighted/NecklaceLocalClock.lean": [
+        "norm_sub_max",
+        "norm_add_dominant",
+        "quad_add",
+        "quad_diff",
+        "quad_unit_bound",
+        "quad_difference_small",
+        "intermediate_sum_norm",
+        "quadratic_block_norm",
+        "return_seq_actual",
+        "actual_block_law",
+        "return_norm_stable",
+        "first_norm_from_late_return",
+        "return_delta_exact",
+        "decreasing_differences"
       ]
     },
     "obligations": [

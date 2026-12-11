@@ -152,3 +152,5 @@ The tighter collars are pairwise disjoint at different iteration levels, giving 
 ## Follow-up: incompatible arithmetic and geometric clocks
 
 [ARITHMETIC_CLOCK.md](ARITHMETIC_CLOCK.md) derives the exact consecutive-level resultant valuation at every target 2^s (s≥2) and the characteristic-two Frobenius obstruction to rational angular parenthood. [NecklaceArithmeticClock.lean](../../formalization/weighted/NecklaceArithmeticClock.lean) gives Lean proof sources for the Sylvester resultant valuation and actual residue-root obstruction; the unramified Galois lift is a written classical argument. No MLC status change.
+
+The all-pairs extension (ARITHMETIC_CLOCK.md §5) derives exact valuations controlled by gcd and primitive residue return periods, with 168 exact resultant regressions and 3840 modular checks. NecklaceLocalClock.lean formalizes the actual ultrametric block law and exact local return clock. The unramified lifting and final divisor census remain written analysis. No H4/MLC closure.
