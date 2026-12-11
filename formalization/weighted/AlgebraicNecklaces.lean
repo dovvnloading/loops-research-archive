@@ -13,7 +13,7 @@ conformal identification and the circle interpolation are in NOTE.md.
 namespace AlgebraicNecklaces
 
 open LoopsQuadraticTransversality
-open Filter Topology
+open Filter Topology Polynomial
 
 noncomputable section
 set_option maxHeartbeats 800000
@@ -350,7 +350,7 @@ theorem uniform_limit_tail (F : ℕ → X → Y) (g : X → Y)
   refine ⟨δ,hδ,N,?_⟩
   intro n hn m hm _ x y hxy
   have h1 := hN n hn x
-  have h2 := hδg x y hxy
+  have h2 := hδg hxy
   have h3 := hN m hm y
   rw [dist_comm] at h3
   linarith only [h1,h2,h3,dist_triangle (F n x) (g x) (F m y),
@@ -432,7 +432,8 @@ theorem needle_adjacent (d j : ℕ) (hd : 0 < d) :
     · rw [min_eq_right hb]
       linarith
     · rw [min_eq_left (le_of_not_ge hb)]
-      positivity
+      have h : 0 ≤ 1/(d:ℝ) := by positivity
+      simpa using h
 
 end Sampling
 end
