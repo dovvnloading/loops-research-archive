@@ -418,7 +418,7 @@ theorem abel_cutoff {a r t : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
       apply (le_div_iff₀ hNreal).2
       have hh := (hb (k+N)).2
       push_cast at hh
-      have hle : (N:ℝ) ≤ (k:ℝ)+(N:ℝ)+1 := by positivity
+      have hle : (N:ℝ) ≤ (k:ℝ)+(N:ℝ)+1 := by linarith [Nat.cast_nonneg (α := ℝ) k]
       have hm := mul_le_mul_of_nonneg_right hle (hb (k+N)).1
       nlinarith
     have ht : t^(k+N+1) ≤ t^k :=
@@ -430,8 +430,10 @@ theorem abel_cutoff {a r t : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     field_simp
     nlinarith [hc]
   have htailBound : A-partialMass a (r*t) N ≤ a := by
-    rw [← htail.tsum_eq, ← hgval, ← hgeo.tsum_eq]
-    exact htail.summable.tsum_le_tsum hcompare hgeo.summable
+    calc
+      A-partialMass a (r*t) N = ∑' k : ℕ, mass a (r*t) (k+N) := htail.tsum_eq.symm
+      _ ≤ ∑' k : ℕ, (a/(N:ℝ))*t^k := htail.summable.tsum_le_tsum hcompare hgeo.summable
+      _ = a := hgeo.tsum_eq.trans hgval
   change |partialMass a r N - A| ≤ a
   rw [abs_le]
   constructor <;> linarith
