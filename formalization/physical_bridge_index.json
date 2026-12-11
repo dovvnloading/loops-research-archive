@@ -6683,6 +6683,29 @@
         "peak_at_minus_two",
         "peak_eq_only",
         "peak_strict"
+      ],
+      "formalization/weighted/GrunskyResonance.lean": [
+        "orbitQ_monic",
+        "orbitQ_degree",
+        "orbitQ_actual",
+        "liftPoly_actual",
+        "liftPoly_expansion",
+        "liftPoly_monic_degree",
+        "dilate_coeff",
+        "B_is_dilate",
+        "smallB_square",
+        "B_functional",
+        "head_energy",
+        "head_tendsto",
+        "energy_tendsto",
+        "head_approx",
+        "strong_of_coordinate_saturation",
+        "l2_norm_lower_from_packets",
+        "operator_lower_from_packets",
+        "finite_mask_preserves_limit",
+        "peak_measure_upper",
+        "peak_measure_lower",
+        "peak_ratio_bound"
       ]
     },
     "obligations": [
