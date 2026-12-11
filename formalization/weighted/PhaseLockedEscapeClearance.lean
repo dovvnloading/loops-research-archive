@@ -21,10 +21,10 @@ theorem P_entire (n : ℕ) : Differentiable ℂ (P n) :=
 
 theorem J_entire (n : ℕ) : Differentiable ℂ (J n) := by
   induction n with
-  | zero => simpa [J] using (differentiable_const : Differentiable ℂ (fun _ : ℂ => (1:ℂ)))
+  | zero => simpa [J] using (differentiable_const (1:ℂ) : Differentiable ℂ (fun _ : ℂ => (1:ℂ)))
   | succ n ih =>
     change Differentiable ℂ (fun c => 2*P n c*J n c+1)
-    exact ((((differentiable_const : Differentiable ℂ (fun _ : ℂ => (2:ℂ))).mul (P_entire n)).mul ih).add_const 1)
+    exact ((((differentiable_const (2:ℂ) : Differentiable ℂ (fun _ : ℂ => (2:ℂ))).mul (P_entire n)).mul ih).add_const 1)
 
 /-- A zero of any finite critical-value polynomial is an actual bounded
 critical-orbit parameter. No density of such parameters is used. -/
@@ -281,14 +281,14 @@ theorem clearance_tangent_bound (n : ℕ) (c : ℂ) (r : ℝ)
     simp only [Complex.sub_re,Complex.ofReal_re,hre z hz]
     linarith
   have hfd : DifferentiableOn ℂ (fun z => (C:ℂ)-g z) (ball c (r/4)) :=
-    (differentiable_const : Differentiable ℂ (fun _ : ℂ => (C:ℂ))).differentiableOn.sub
+    (differentiable_const (C:ℂ) : Differentiable ℂ (fun _ : ℂ => (C:ℂ))).differentiableOn.sub
       (fun z hz => (hg z hz).differentiableAt.differentiableWithinAt)
   have hder := positive_real_part_derivative (fun z => (C:ℂ)-g z) c (r/4)
     (by positivity) hfd hpos
   have hcc := mem_ball_self (by positivity : 0 < r/4) (x:=c)
   have hd : deriv (fun z => (C:ℂ)-g z) c = -(J n c/P n c) := by
     have hh : HasDerivAt (fun z : ℂ => (C:ℂ)-g z) (-(J n c/P n c)) c := by
-      convert ((hasDerivAt_const c (C:ℂ)).sub (hg c hcc)) using 1 <;> simp
+      convert ((hasDerivAt_const c (C:ℂ)).sub (hg c hcc)) using 1 <;> try simp
     exact hh.deriv
   rw [hd,norm_neg,norm_div] at hder
   simp only [Complex.sub_re,Complex.ofReal_re,hre c hcc] at hder
@@ -398,7 +398,8 @@ theorem infDist_tangent_integer (n : ℕ) (c : ℂ)
   have hpos := (Mzero_closed.notMem_iff_infDist_pos Mzero_nonempty).mp hnot
   have h4 : infDist c Mzero ≤ 4 := by
     have hh := infDist_le_dist_of_mem (x:=c) zero_mem_Mzero
-    simpa [dist_zero_right] using hh.trans hc
+    rw [dist_zero_right] at hh
+    exact hh.trans hc
   apply clearance_tangent_integer n c (infDist c Mzero) hc hpos h4 _ hshell hupper
   intro z hz
   have hnotz : z ∉ Mzero := ball_infDist_subset_compl hz
