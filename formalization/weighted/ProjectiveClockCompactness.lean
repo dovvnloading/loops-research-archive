@@ -60,8 +60,8 @@ theorem clockResidual_continuous (c d : ℂ) (j : Fin 3) (i : Fin 5) :
 
 theorem defect_continuous (c d : ℂ) : Continuous (defect c d) := by
   unfold defect
-  exact continuous_finset_sum _ (fun j _ =>
-    continuous_finset_sum _ (fun i _ => (clockResidual_continuous c d j i).norm))
+  exact continuous_finsetSum _ (fun j _ =>
+    continuous_finsetSum _ (fun i _ => (clockResidual_continuous c d j i).norm))
 
 theorem defect_nonneg (c d : ℂ) (w : ClockData) : 0 ≤ defect c d w := by
   unfold defect
