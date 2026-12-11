@@ -215,3 +215,87 @@ The source parameter condition is essential, not cosmetic. At $c=0,d=-2$, the ra
 For rational degree at most $B$, each side of the cross-multiplied identity has degree at most $4B$. Hence $4B+1$ distinct finite probes per edge, including possible poles, certify the exact identity. If $B<2^{L-2}$, this finite comparison forces parameter equality for every nonzero source parameter. In contrast to the first projective approach, there is no fixed chart degree, injectivity, or conformality hypothesis beyond the specified degree budget and nonconstancy. This gives a concrete target for a future protected-tower comparison: a coherent rational approximation with algebraic complexity growing slower than the exponential hiding threshold. The approximate version still needs a fixed finite degree cap at each tested horizon and a compact noncollapse/cancellation argument; it is not inferred merely from pointwise approximability.
 
 The new Lean module RationalClockDebt.lean proves the zero-pair obstruction and sharp construction, the exact reduced denominator identity, denominator debt, rational size threshold, sharp nonzero-pair construction and finite rational probe criterion. Public endpoints: zero_pair_degree_dvd, sharp_zero_pair, rat_edge_den_exact, denominator_debt, rational_budget_rigid, sharp_rational_delay, rational_probe_budget. This is submitted for the same weighted kernel check and audit, without a ledger promotion.
+
+
+## Fourth attack: compactified rational rigidity and the exterior approximation obstruction
+
+The original projective modules passed the full kernel/axiom audit at revision 9d67b45. The subsequent polynomial and rational extensions passed the contribution and registration checks, but their weighted builds were superseded before completion. The new modules below are registered and submitted for kernel verification; none of the later proof scripts is represented as kernel-accepted until that check succeeds.
+
+### A. Rational limit rigidity without a resultant lower bound
+
+Fix a nonzero source parameter $c$, a target $d$, a horizon $L=k+2$, and a degree budget $B<2^k$. The degree budget and horizon are fixed while the error tends to zero. Write each candidate chart as an arbitrary coefficient pair $(A_j,B_j)$ of degree at most $B$. Do not require the pairs to be reduced, do not require the leading coefficients to survive, and do not assume that there is a positive resultant in the limit. Define the raw residual at a finite probe $z$ by
+$$
+r_j(z)=A_{j+1}(f_c(z))B_j(z)^2-
+ (A_j(z)^2+dB_j(z)^2)B_{j+1}(f_c(z)).
+$$
+For each edge take $4B+1$ distinct finite probes; the probe sets may differ. Normalize the raw homogeneous pairs so that they lie in bounded coefficient space and a continuous nonzero-pair statistic stays uniformly positive at every clock. For example the implemented statistic is the sum of the absolute evaluations of both polynomials at $0,1,\ldots,B$. It is positive for every live pair by the root bound. A nonzero pair is not the same as a reduced pair, and no resultant constraint is introduced.
+
+In a compact limit of witnesses with probe separations bounded below, zero raw residual at all the retained probes gives the polynomial identity on every edge: the degree is at most $4B$. The chart pair may have acquired common factors of arbitrary multiplicity.
+
+The following elementary observation avoids the usual loss of compactness at the resultant divisor. If both pairs on an exact edge are live, their denominators are either both identically zero or both nonzero: substitute one zero denominator into the cross identity, use nonzero numerator and injectivity of composition by $f_c$, then use the domain property. A single initial nonzero evaluation wedge
+$$
+W_0(x,y)=A_0(x)B_0(y)-A_0(y)B_0(x)
+$$
+guarantees that the initial denominator is nonzero and its rational map is nonconstant. Consequently all denominators are nonzero. Reduce every pair *after taking the limit*. The canonical RatFunc numerator and denominator have no greater degrees than the raw pair, and the exact cross relation is preserved (multiply by the raw denominators and cancel their nonzero product). The initial wedge ensures positive reduced degree. The rational budget theorem now forces $c=d$.
+
+This proves an actual collapse dichotomy. On any compact live and probe-separated family, for fixed unequal parameters with $c\ne0$, for every $\alpha>0$ there is $\epsilon>0$ such that
+$$
+\sum_{j,i}|r_j(z_{ji})|<\epsilon
+\quad\Longrightarrow\quad |W_0(x,y)|<\alpha.
+$$
+It suffices to minimize the continuous nonnegative defect on the closed compact subset where the wedge norm is at least $\alpha$. There are no exact zeros there by the preceding argument. The theorem permits common factors, poles, holes and degree drops, but does not permit a raw pair to converge to $(0,0)$ or the probe sets to collapse. The gap is qualitative and can depend on the horizon, degree, parameters and compact family.
+
+The resulting predicate ApproxRationalClock requires only a single initial noncollapsing raw wedge and live, separated, bounded finite data at fixed subthreshold degree/horizon for every tolerance. It does not require a resultant lower bound or all clocks to have distinct anchored values. The new conditional endpoint is a singleton fiber and connected relative open neighborhood basis on the archive's actual compact Mandelbrot locus, for a supplied continuous monotone quotient to a locally connected Hausdorff space. No protected-tower realization is asserted.
+
+Lean: RationalClockCancellation (raw_den_nonzero_iff, normalize_degree, normalize_edge, normalize_anchor_degree, raw_budget_rigid, raw_edge_of_probes); RationalClockLimit (obs_zero_rigid, compact_anchored_gap, compact_collapse_dichotomy, liveGood_compact, parameter_eq_of_approxRationalClock, connected_basis_of_rational).
+
+### B. A universal exterior deception mechanism
+
+The fixed budget and order of limits cannot be discarded in favor of merely small ordinary-value defects along longer and longer clocks. This is not just the old exceptional Joukowski pair. For **every** $c,d$ with $|c|,|d|\le3$, define on the actual forward-invariant exterior $|z|\ge8$
+$$
+u_0(z)=0,\qquad
+u_{n+1}(z)=\frac{c-d+u_n(z^2+c)-u_n(z)^2}{2z},\qquad
+H_n(z)=z+u_n(z).
+$$
+The recurrence uses rational operations only. The exterior is invariant by $|f_c(z)|\ge|z|^2-|c|\ge61$. Induction gives $|u_n(z)|\le1$: the numerator is bounded by $6+1+1=8$ and the denominator norm is at least 16. Let $\Delta_n=u_{n+1}-u_n$. Then
+$$
+2z\Delta_{n+1}(z)=
+ \Delta_n(f_c(z))-(u_{n+1}(z)+u_n(z))\Delta_n(z).
+$$
+The initial difference is at most $6/16<1/2$, and the right-hand side has norm at most three times the uniform prior difference. Therefore
+$$
+|\Delta_n(z)|\le\tfrac12(3/16)^n.
+$$
+An exact cancellation in the genuine dynamical residual gives
+$$
+H_{n+1}(f_c(z))-H_{n+1}(z)^2-d
+ =\Delta_n(f_c(z))-(u_{n+1}(z)+u_n(z))\Delta_n(z).
+$$
+Including $n=0$, this yields
+$$
+|H_n(f_c(z))-f_d(H_n(z))|\le 8(3/16)^n
+$$
+uniformly on the **entire** exterior. No truncation of the forward orbit domain is needed. The chart values are noncollapsed: $|H_n(12)-H_n(8)|\ge2$ by the bound on the corrections. These are ordinary finite values with no poles in the exterior. In particular this controls chordal comparison errors there.
+
+Write $u_n=A_n/B_n$ with initial pair $(0,1)$ and $Q_n=B_n\circ f_c$. A direct polynomial representation of the next correction is
+$$
+A_{n+1}=(c-d)Q_nB_n^2+(A_n\circ f_c)B_n^2-A_n^2Q_n,
+\qquad B_{n+1}=2zQ_nB_n^2.
+$$
+The denominator has no zeros on the exterior, by the same forward invariance. The maximum raw degree satisfies the bound $D_0=0$, $D_{n+1}=4D_n+1$. The chart itself has numerator $zB_n+A_n$ and denominator $B_n$, so its rational degree is at most $D_n+1\le4^n$. It is genuinely nonconstant by the anchor separation. Reduced degree cannot increase.
+
+Use the same $H_n$ at every clock, set the horizon $L_n=3n+3$ and budget $B=4^n$. Then $B/2^{L_n-2}=2^{-n-1}$. At each edge take any $4B+1$ distinct probes on the exterior. The sum of *ordinary finite-value* residuals over all edges is bounded by
+$$
+8L_n(4B+1)(3/16)^n
+ \le40L_n(3/4)^n
+ \le720(7/8)^n\longrightarrow0.
+$$
+The last inequality uses $(n+1)\le6(7/6)^n$ (Bernoulli's inequality). These witnesses can even use a fixed bounded exterior annulus for their probe locations, though a uniform positive separation between a growing number of probes in a bounded set is impossible. This is a universal counterexample to the proposed naive growing-horizon approximate rigidity inference from ordinary residual decay, subthreshold degree and surviving chart values. The parameters may be arbitrary distinct nonzero boundary parameters of the actual Mandelbrot set. The proof needs no imported Böttcher theorem or parameter motion. It does **not** contradict the fixed-horizon result in A: the degree, horizon, probe separation, and defect normalization differ; in particular ordinary-value residuals are not automatically bounded raw homogeneous polynomial cross products uniformly as degrees grow.
+
+Lean: ClockExteriorApproximation, especially uniform_error, chart_degree_bound, chart_rational_eval, fixed_anchor, degree_below_threshold, all_probe_error, chosen_horizon_error, error_envelope_tends_zero. The new module is independent of the earlier clock-debt modules.
+
+### C. What this changes for H4
+
+The exact complexity law remains a promising rigidity test, but an exterior comparison bridge alone cannot yield it by an unrestricted approximation limit. A viable realization must supply at least one fixed finite horizon with a subthreshold bounded algebraic degree and an actual noncollapse/normalization certificate, or quantitative control of the error relative to a horizon-dependent gap, together with genuinely critical/interior geometric information. The exterior construction shows why proving only coherent exterior holomorphic comparison, or merely arbitrarily long approximate rational comparison, would not suffice. The actual protected tower construction and any uniform analytic realization of these sufficient criteria remain open. The new algebraic compactification removes one apparent obstacle (resultant degeneration) rather than claiming to solve that physical problem.
+
+No ledger change is requested. No priority claim is made. The elementary exterior recursion is related to the usual construction of normalized coordinates at infinity; its explicit all-parameter rational-degree and growing-horizon residual bounds are the point of the contribution.

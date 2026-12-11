@@ -724,3 +724,6 @@ formalization/weighted/PolynomialClockParity.lean	METADATA
 formalization/weighted/PolynomialClockRamification.lean	METADATA
 formalization/weighted/PolynomialClockDelay.lean	METADATA
 formalization/weighted/RationalClockDebt.lean	METADATA
+formalization/weighted/ClockExteriorApproximation.lean	METADATA
+formalization/weighted/RationalClockCancellation.lean	METADATA
+formalization/weighted/RationalClockLimit.lean	METADATA
