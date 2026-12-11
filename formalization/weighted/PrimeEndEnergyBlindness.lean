@@ -546,5 +546,287 @@ theorem radial_spectral_comparison (n m : ℕ) (hn : 0 < n) (hm : 0 < m) :
   exact dyadic_abel_cutoff n m hn
 
 
+/-! ## An exact conservation law for the genuine trace energy -/
+
+def survival (a r : ℝ) (N : ℕ) : ℝ := 1-partialMass a r N
+def pulse (a r : ℝ) (k : ℕ) : ℝ := ((k:ℝ)+1)*mass a r k
+def defect (a r : ℝ) (k : ℕ) : ℝ := a*survival a r k-pulse a r k
+def traceEnergy (a r : ℝ) (N : ℕ) : ℝ :=
+  ∑ k ∈ range N, (k:ℝ)*(mass a r k)^2
+def squareMass (a r : ℝ) (N : ℕ) : ℝ :=
+  ∑ k ∈ range N, (mass a r k)^2
+def driftCharge (a r : ℝ) (N : ℕ) : ℝ :=
+  ∑ k ∈ range N, defect a r k*mass a r k
+
+theorem survival_succ (a r : ℝ) (k : ℕ) :
+    survival a r (k+1) = survival a r k-mass a r k := by
+  simp only [survival, partialMass, Finset.sum_range_succ]
+  ring
+
+theorem pulse_zero (a r : ℝ) : pulse a r 0 = a*r := by
+  simp [pulse,mass,loss_zero]
+
+theorem pulse_succ (a r : ℝ) (k : ℕ) :
+    pulse a r (k+1) = r*(pulse a r k-a*mass a r k) := by
+  unfold pulse mass
+  push_cast
+  have h := loss_step a k
+  rw [pow_succ r (k+1)]
+  linear_combination (r*r^(k+1))*h
+
+theorem defect_succ (a r : ℝ) (k : ℕ) :
+    defect a r (k+1) =
+      defect a r k+(1-r)*(pulse a r k-a*mass a r k) := by
+  simp only [defect,survival_succ,pulse_succ]
+  ring
+
+theorem pulse_minus_bounds {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (k : ℕ) :
+    0 ≤ pulse a r k-a*mass a r k ∧ pulse a r k-a*mass a r k ≤ a := by
+  have h := mass_bounds ha0 ha1 hr0 hr1 k
+  have hcoef : 0 ≤ (k:ℝ)+1-a := by linarith [Nat.cast_nonneg (α := ℝ) k]
+  constructor
+  · unfold pulse
+    nlinarith [mul_nonneg hcoef h.1]
+  · unfold pulse
+    nlinarith [mul_nonneg ha0 h.1]
+
+/-- The loss of coefficient recurrence caused by radial damping is
+nonnegative and bounded linearly in the number of coefficients. -/
+theorem defect_bounds {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (k : ℕ) :
+    0 ≤ defect a r k ∧ defect a r k ≤ a*((k:ℝ)+1)*(1-r) := by
+  induction k with
+  | zero =>
+    simp only [defect,pulse_zero,survival,partialMass,Finset.range_zero,
+      Finset.sum_empty,sub_zero,mul_one,Nat.cast_zero,zero_add]
+    constructor <;> nlinarith [mul_nonneg ha0 (sub_nonneg.mpr hr1)]
+  | succ k ih =>
+    have h := pulse_minus_bounds ha0 ha1 hr0 hr1 k
+    rw [show k.succ = k+1 by rfl, defect_succ]
+    push_cast
+    have h₁ := mul_nonneg (sub_nonneg.mpr hr1) h.1
+    have h₂ := mul_le_mul_of_nonneg_left h.2 (sub_nonneg.mpr hr1)
+    constructor <;> nlinarith [ih.1, ih.2]
+
+/-- Exact finite conservation identity, with no asymptotic assumptions.
+The two corrections have a definite sign for the admissible family. -/
+theorem energy_balance (a r : ℝ) (N : ℕ) :
+    traceEnergy a r N =
+      a/2*(1-(survival a r N)^2)-(1-a/2)*squareMass a r N-driftCharge a r N := by
+  induction N with
+  | zero => simp [traceEnergy,survival,partialMass,squareMass,driftCharge]
+  | succ N ih =>
+    rw [show N.succ = N+1 by rfl]
+    simp only [traceEnergy,squareMass,driftCharge,Finset.sum_range_succ] at ih ⊢
+    rw [survival_succ]
+    unfold defect pulse
+    linear_combination ih
+
+theorem reciprocal_square_step (k : ℕ) :
+    (((k:ℝ)+2)⁻¹)^2 ≤ ((k:ℝ)+1)⁻¹-((k:ℝ)+2)⁻¹ := by
+  have h1 : 0 < (k:ℝ)+1 := by positivity
+  have h2 : 0 < (k:ℝ)+2 := by positivity
+  have hle : ((k:ℝ)+2)⁻¹ ≤ ((k:ℝ)+1)⁻¹ :=
+    inv_le_inv₀ h2 h1 |>.2 (by linarith)
+  have hprod := mul_le_mul_of_nonneg_right hle (show 0 ≤ ((k:ℝ)+2)⁻¹ by positivity)
+  have he : ((k:ℝ)+1)⁻¹*((k:ℝ)+2)⁻¹ =
+      ((k:ℝ)+1)⁻¹-((k:ℝ)+2)⁻¹ := by
+    field_simp
+    <;> ring
+  rw [he] at hprod
+  nlinarith
+
+theorem reciprocal_square_sum_succ (N : ℕ) :
+    (∑ k ∈ range (N+1), (((k:ℝ)+1)⁻¹)^2) ≤ 2-((N:ℝ)+1)⁻¹ := by
+  induction N with
+  | zero => norm_num
+  | succ N ih =>
+    rw [show N.succ+1 = (N+1)+1 by rfl,Finset.sum_range_succ]
+    push_cast
+    have h := reciprocal_square_step N
+    have he : (N:ℝ)+1+1 = (N:ℝ)+2 := by ring
+    rw [he]
+    linarith
+
+theorem reciprocal_square_sum (N : ℕ) :
+    (∑ k ∈ range N, (((k:ℝ)+1)⁻¹)^2) ≤ 2 := by
+  cases N with
+  | zero => norm_num
+  | succ N =>
+    exact (reciprocal_square_sum_succ N).trans (by positivity)
+
+theorem squareMass_bounds {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (N : ℕ) :
+    0 ≤ squareMass a r N ∧ squareMass a r N ≤ 2*a^2 := by
+  constructor
+  · unfold squareMass
+    exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  · unfold squareMass
+    calc
+      _ ≤ ∑ k ∈ range N, a^2*(((k:ℝ)+1)⁻¹)^2 := by
+        apply Finset.sum_le_sum
+        intro k hk
+        have h := mass_bounds ha0 ha1 hr0 hr1 k
+        have hp : 0 < (k:ℝ)+1 := by positivity
+        have hb : mass a r k ≤ a*((k:ℝ)+1)⁻¹ := by
+          rw [← div_eq_mul_inv]
+          exact (le_div_iff₀ hp).2 (by simpa [mul_comm] using h.2)
+        have hn : 0 ≤ a*((k:ℝ)+1)⁻¹ := by positivity
+        have hsq := mul_le_mul hb hb h.1 hn
+        nlinarith
+      _ = a^2*(∑ k ∈ range N, (((k:ℝ)+1)⁻¹)^2) := by rw [Finset.mul_sum]
+      _ ≤ 2*a^2 := by
+        have h := mul_le_mul_of_nonneg_left (reciprocal_square_sum N) (sq_nonneg a)
+        linarith
+
+theorem driftCharge_bounds {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (N : ℕ) :
+    0 ≤ driftCharge a r N ∧ driftCharge a r N ≤ a^2*(N:ℝ)*(1-r) := by
+  constructor
+  · unfold driftCharge
+    exact Finset.sum_nonneg (fun k _ =>
+      mul_nonneg (defect_bounds ha0 ha1 hr0 hr1 k).1 (mass_bounds ha0 ha1 hr0 hr1 k).1)
+  · unfold driftCharge
+    calc
+      _ ≤ ∑ k ∈ range N, a^2*(1-r) := by
+        apply Finset.sum_le_sum
+        intro k hk
+        have hb := mass_bounds ha0 ha1 hr0 hr1 k
+        have hd := defect_bounds ha0 ha1 hr0 hr1 k
+        have ha : 0 ≤ a*(1-r) := mul_nonneg ha0 (sub_nonneg.mpr hr1)
+        calc
+          defect a r k*mass a r k ≤ (a*((k:ℝ)+1)*(1-r))*mass a r k :=
+            mul_le_mul_of_nonneg_right hd.2 hb.1
+          _ = (a*(1-r))*(((k:ℝ)+1)*mass a r k) := by ring
+          _ ≤ a^2*(1-r) := by
+            have h := mul_le_mul_of_nonneg_left hb.2 ha
+            nlinarith
+      _ = _ := by simp [nsmul_eq_mul]; ring
+
+theorem energy_interval {a r : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (N : ℕ) :
+    a/2*(1-(survival a r N)^2)-2*a^2-a^2*(N:ℝ)*(1-r) ≤ traceEnergy a r N ∧
+    traceEnergy a r N ≤ a/2*(1-(survival a r N)^2) := by
+  have hQ := squareMass_bounds ha0 ha1 hr0 hr1 N
+  have hD := driftCharge_bounds ha0 ha1 hr0 hr1 N
+  have hq0 : 0 ≤ (1-a/2)*squareMass a r N :=
+    mul_nonneg (by linarith) hQ.1
+  have hq1 : (1-a/2)*squareMass a r N ≤ 2*a^2 := by
+    have h := mul_le_of_le_one_left hQ.1 (show 1-a/2 ≤ 1 by linarith)
+    exact h.trans hQ.2
+  rw [energy_balance]
+  constructor <;> linarith [hD.1,hD.2]
+
+theorem family_survival_bounds (n N : ℕ) (hn : 0 < n) :
+    (1/2:ℝ) ≤ survival (alpha n) (radius n) N ∧
+    survival (alpha n) (radius n) N ≤ 1 := by
+  have h := family_mass n hn
+  have hb (k : ℕ) := (mass_bounds (alpha_bounds n hn).1.le (alpha_bounds n hn).2
+    (radius_bounds n hn).1 (radius_bounds n hn).2.le k).1
+  have hle : partialMass (alpha n) (radius n) N ≤ 1/2 := by
+    unfold partialMass
+    rw [← h.tsum_eq]
+    exact h.summable.sum_le_tsum _ (fun k _ => hb k)
+  have hp : 0 ≤ partialMass (alpha n) (radius n) N :=
+    Finset.sum_nonneg (fun k _ => hb k)
+  unfold survival
+  constructor <;> linarith
+
+/-- Sharp global bound: the earlier a/2 estimate improves to 3a/8. -/
+theorem family_energy_sharp (n N : ℕ) (hn : 0 < n) :
+    traceEnergy (alpha n) (radius n) N ≤ 3*alpha n/8 := by
+  have ha := alpha_bounds n hn
+  have hr := radius_bounds n hn
+  have hs := family_survival_bounds n N hn
+  have h := (energy_interval ha.1.le ha.2 hr.1 hr.2.le N).2
+  have hsq : (1/4:ℝ) ≤ (survival (alpha n) (radius n) N)^2 := by
+    nlinarith [hs.1]
+  have hm := mul_le_mul_of_nonneg_left hsq ha.1.le
+  nlinarith
+
+theorem clockValue_bounds (n m : ℕ) (hn : 0 < n) :
+    0 ≤ clockValue n m ∧ clockValue n m ≤ 1 := by
+  have hd0 : 0 ≤ (1/2:ℝ)^(min n m) := by positivity
+  have hd1 : (1/2:ℝ)^(min n m) ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  exact ⟨Real.rpow_nonneg hd0 _, Real.rpow_le_one hd0 hd1 (alpha_bounds n hn).1.le⟩
+
+theorem clockValue_saturated (n m : ℕ) (hn : 0 < n) (hm : n ≤ m) :
+    clockValue n m = (1/2:ℝ) := by
+  unfold clockValue
+  rw [min_eq_left hm]
+  have h := family_rpow n hn
+  rwa [radius,sub_sub_cancel] at h
+
+theorem traceEnergy_mono (a r : ℝ) : Monotone (traceEnergy a r) := by
+  intro N M h
+  unfold traceEnergy
+  apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr h)
+  intro k hk hkn
+  positivity
+
+theorem spectral_survival_clock (n m : ℕ) (hn : 0 < n) :
+    |survival (alpha n) (radius n) (2^m)-clockValue n m| ≤ 2*alpha n := by
+  have h := spectral_clock n m hn
+  unfold survival
+  rw [abs_le] at h ⊢
+  constructor <;> linarith [h.1,h.2]
+
+theorem energy_clock_prefix (n m : ℕ) (hn : 0 < n) (hm : m ≤ n) :
+    |traceEnergy (alpha n) (radius n) (2^m) -
+      alpha n/2*(1-(clockValue n m)^2)| ≤ 5*(alpha n)^2 := by
+  let a := alpha n
+  let r := radius n
+  let N : ℕ := 2^m
+  let S := survival a r N
+  let C := clockValue n m
+  have ha := alpha_bounds n hn
+  have hr := radius_bounds n hn
+  have hs : (1/2:ℝ) ≤ S ∧ S ≤ 1 := family_survival_bounds n N hn
+  have hC : 0 ≤ C ∧ C ≤ 1 := clockValue_bounds n m hn
+  have hdiff : |S-C| ≤ 2*a := spectral_survival_clock n m hn
+  rw [abs_le] at hdiff
+  have hsum0 : 0 ≤ S+C := by linarith [hs.1,hC.1]
+  have hsum2 : S+C ≤ 2 := by linarith [hs.2,hC.2]
+  have hL := mul_le_mul_of_nonneg_right hdiff.1 hsum0
+  have hU := mul_le_mul_of_nonneg_right hdiff.2 hsum0
+  have ha0 : 0 ≤ a := ha.1.le
+  have hmul := mul_le_mul_of_nonneg_left hsum2 ha0
+  have hsq : -(4*a) ≤ S^2-C^2 ∧ S^2-C^2 ≤ 4*a := by
+    constructor <;> nlinarith
+  have hsL := mul_le_mul_of_nonneg_left hsq.1 (show 0 ≤ a/2 by positivity)
+  have hsU := mul_le_mul_of_nonneg_left hsq.2 (show 0 ≤ a/2 by positivity)
+  have hN : (N:ℝ) ≤ ((2^n:ℕ):ℝ) := by
+    exact_mod_cast (show (2:ℕ)^m ≤ 2^n by gcongr)
+  have hclock : (N:ℝ)*(1-r) ≤ 1 := by
+    have h := mul_le_mul_of_nonneg_right hN (sub_nonneg.mpr hr.2.le)
+    exact h.trans_eq (dyadic_damping_clock n)
+  have hcharge : a^2*(N:ℝ)*(1-r) ≤ a^2 := by
+    have h := mul_le_mul_of_nonneg_left hclock (sq_nonneg a)
+    nlinarith
+  have hi := energy_interval ha0 ha.2 hr.1 hr.2.le N
+  change |traceEnergy a r N-a/2*(1-C^2)| ≤ 5*a^2
+  rw [abs_le]
+  change a/2*(1-S^2)-2*a^2-a^2*(N:ℝ)*(1-r) ≤ traceEnergy a r N ∧
+    traceEnergy a r N ≤ a/2*(1-S^2) at hi
+  constructor <;> nlinarith [hi.1,hi.2]
+
+/-- All-cutoff finite energy profile, implying the asymptotic constant
+3/8 for n times the true homogeneous energy. -/
+theorem energy_clock (n m : ℕ) (hn : 0 < n) :
+    |traceEnergy (alpha n) (radius n) (2^m) -
+      alpha n/2*(1-(clockValue n m)^2)| ≤ 5*(alpha n)^2 := by
+  by_cases hm : m ≤ n
+  · exact energy_clock_prefix n m hn hm
+  · have hnm : n ≤ m := by omega
+    have hprefix := energy_clock_prefix n n hn le_rfl
+    rw [clockValue_saturated n n hn le_rfl, abs_le] at hprefix
+    rw [clockValue_saturated n m hn hnm, abs_le]
+    have hmono := traceEnergy_mono (alpha n) (radius n)
+      (show (2:ℕ)^n ≤ 2^m by gcongr)
+    have hbound := family_energy_sharp n (2^m) hn
+    have ha := alpha_bounds n hn
+    constructor <;> nlinarith [hprefix.1,hprefix.2,sq_nonneg (alpha n)]
+
 end
 end PrimeEndEnergyBlindness
