@@ -6782,6 +6782,16 @@
         "mean_energy_pos",
         "conjugate_mean_log_budget",
         "low_energy_embedding_count"
+      ],
+      "formalization/weighted/NecklacePhaseAlignment.lean": [
+        "moment_cost_bound",
+        "phase_charge",
+        "weight_unit",
+        "rotation_moment",
+        "reflection_moment",
+        "cyclic_shift_energy",
+        "reflected_energy_barrier",
+        "normalized_root_two_jet"
       ]
     },
     "obligations": [

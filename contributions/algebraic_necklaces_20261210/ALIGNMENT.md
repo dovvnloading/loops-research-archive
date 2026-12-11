@@ -1,0 +1,92 @@
+# Phase-sensitive Fourier calibration of the actual root matching
+
+This is the positive side of the arithmetic obstruction in PHASE_FIELD.md. The finite inequalities below are explicit Lean proof sources, and the identification with the actual cyclic root geometry uses the written analytic argument. No uniform angular continuity or MLC is assumed.
+
+## 1. Exact first two Laurent coefficients at every finite level
+
+For n≥2 let d=2^(n−1). The actual monic critical polynomial has top three coefficients
+
+    P_n(c)=c^d+(d/2)c^(d−1)+d(d−2)/8 c^(d−2)+lower terms.
+
+At n=2 this is c²+c. Squaring doubles the second coefficient and sends the third coefficient a₂ to a₁²+2a₂; the added c has degree below the top three at every subsequent step. Induction gives the displayed formula. Thus the normalized analytic d-th root of P_n at infinity has expansion
+
+    Φ_n(c)=P_n(c)^(1/d)=c+1/2−1/(8c)+O(c^(-2)).
+
+Indeed comparison of the first two coefficients in Φ_n^d=P_n forces A=1/2 and B=−1/8. Lean normalized_root_two_jet proves this last finite algebraic implication. Invert the series and put r_n=16^(1/d). The actual inverse lemniscate map at target 16 is
+
+    Ψ_n(w)=r_n w−1/2+(1/(8r_n))w^(-1)+O(w^(-2)).
+
+It is univalent on a neighborhood of the circle by the argument of NOTE.md. Consequently its first positive and negative complex Fourier coefficients on the unit circle are exactly r_n and 1/(8r_n). This is not an assertion about boundary continuity of the limiting Mandelbrot map.
+
+## 2. Discrete sampling preserves these two harmonics asymptotically
+
+Let p_j=b_(n,j), q_k=b_(n+1,k), with d and 2d roots respectively, and define
+
+    G_n(θ)=p_floor(d θ/(2π)).
+
+At radius 16 the collar proof of COLLAR_ACTION.md applies with physical band 12≤|P_n|≤64/3, which is disjoint across n. If e_n is the area of that band, then e_n→0 and the elementary arc diameters satisfy Σ_j D_j²≤16π e_n. Thus the normalized circular L² distance between G_n and Ψ_n is at most sqrt(16π e_n/d).
+
+For either sign ±, integration on the elementary arcs gives the exact step Fourier coefficient as the discrete root coefficient multiplied by κ_d^±=(d/(2π))∫_0^(2π/d)exp(∓it)dt. The multipliers converge to 1, and Cauchy–Schwarz bounds the difference from the true finite inverse coefficient by sqrt(16π e_n/d). It follows that
+
+    M_n^+ = (1/d) Σ_j p_j exp(−2πij/d) → 1,
+    M_n^- = (1/d) Σ_j p_j exp(+2πij/d) → 1/8.
+
+No sampled root approximation is needed in this argument. Conjugation symmetry p_(-j)=conj(p_j) makes both discrete moments real in the canonical labeling. For all sufficiently late n the first moment M_n^+ is positive and has larger magnitude than M_n^-. Therefore the canonical orientation and starting phase can be recovered from a cyclic order known only up to dihedral relabeling: choose the orientation with larger first-harmonic magnitude, then the unique cyclic shift making the first harmonic positive real. Multiplicative phases for distinct shifts are distinct; no uniform boundary modulus is required.
+
+## 3. Energy separates the geometric phase from cyclicly misaligned transport
+
+Represent a child by (j,s), j∈Z/d, s∈{0,1}, with its actual index 2j+s. On this set use the unit weight
+
+    w_(j,s)=exp(−2πij/d) exp(−πis/d).
+
+Use normalized moments (divide by 2d). Let C be the weighted child moment, A the moment of the canonical parent assignment p_j, and B_a the moment of the shifted assignment p_(j+a). Then
+
+    C=M_(n+1)^+,
+    A=λ_d M_n^+,   λ_d=(1+exp(−πi/d))/2,
+    B_a χ(a)=A,   χ(a)=exp(−2πia/d).
+
+The rotation identity follows by the finite permutation j↦j+a; its general character version is Lean rotation_moment. For any two arrays u,v, the finite norm triangle inequality and Cauchy–Schwarz give
+
+    |mean[w(u−v)]|² ≤ mean[|u−v|²].
+
+This is Lean moment_cost_bound. Put E_a=Σ_(j,s)|q_(2j+s)−p_(j+a)|², actual total squared cost; M_a=E_a/(2d). Applying the moment bound to the zero and shifted assignments gives |C−A|²≤M_0 and |C−B_a|²≤M_a. Since |χ(a)|=1 and B_a χ(a)=A,
+
+    |χ(a)−1|² |A|² ≤ 2(M_0+M_a)
+                    = (E_0+E_a)/d.                 (†)
+
+The finite theorem cyclic_shift_energy states exactly the unnormalized version of (†), with no asymptotic or geometry assumption.
+
+By GENEALOGY.md, the actual canonical E_0 tends to zero (indeed the sum over levels is finite). Any minimum-energy cyclic shift has E_a≤E_0. As A→1, (†) implies its circular angular offset is o(d^(-1/2)), uniformly over all minimizers. Quantitatively, for sufficiently late n with |A|≥1/2,
+
+    angular distance(2πa/d,0) ≤ π sqrt(2E_0/d).
+
+This is a phase-sensitive calibration at exponentially shrinking angular accuracy. It is not a statement that the minimizer is exactly the canonical shift; proving E_0=o(1/d) would suffice for that but is not known and is not assumed.
+
+## 4. Reversed transport has a fixed macroscopic energy cost
+
+For reversed parent assignment p_(-j+a), the moment is χ(a) λ_d M_n^- by reindexing j↦−j+a. Lean reflection_moment formalizes the exact finite identity. Its magnitude tends to 1/8, independently of a, whereas |C|→1. Thus the normalized cost of every reversed alignment satisfies
+
+    E_a^rev/(2d) ≥ (|C|−|λ_d M_n^-|)²,
+
+and the right side tends to 49/64. The finite bound is Lean reflected_energy_barrier. For all sufficiently large n the reversed mean cost is at least 1/2, while the canonical total cost itself tends to zero. In particular the optimum among all dihedral matchings is orientation preserving and has the phase calibration above.
+
+This is a positive phase recovery result. Unlike Galois averaging, the first complex harmonic retains the marked planar orientation. It also provides a rigorous reason to reject all arithmetic conjugates that reverse the canonical order or introduce a nonvanishing relative cyclic rotation. It says nothing about arbitrary Galois permutations that scramble the cyclic order (most need not preserve it).
+
+## 5. A stronger low-frequency cancellation observation
+
+The normalized inverse maps at infinity have a genuine exact cutoff for their Laurent jets. For |c| sufficiently large,
+
+    Φ_(n+1)(c)/Φ_n(c)=(1+c/P_n(c)^2)^(1/(2d)),
+    Φ_(n+1)(c)−Φ_n(c)=O(c^(-(2d−2))).
+
+The branch is uniquely fixed by its leading coefficient. Local holomorphic inversion at infinity preserves this order of agreement: with X=1/c, the reciprocal coordinates have difference O(X^(2d)), and their inverse local coordinates have the same order of difference; taking reciprocals converts it back to O(w^(-(2d−2))). Thus the normalized inverses before radius rescaling have identical Laurent coefficients through index 2d−3. All later levels retain these coefficients, by the increasing d. Locally uniform convergence to the normalized Mandelbrot exterior map (the written phase-lock argument) identifies them with its Laurent coefficients b_k.
+
+This gives an exact low-frequency cancellation mechanism for phase-aligned continuous approximants, up to the explicit factors r_n^(-k). In the root step functions the only additional error is the finite interpolation estimate from Section 2. This is not a uniform tail theorem: the remaining high frequencies can still concentrate. A classical area-theorem calculation makes the limitation precise. The weighted coefficient square-sums of the finite inverses at radius r_n converge to those of the true inverse because the filled polynomial sublevels decrease to M and their areas converge. Coordinatewise convergence plus convergence of those squared norms gives strong weighted ℓ² convergence (critical H^(1/2) circle regularity). In fact the squared L² error is o(1/d): the stabilized low modes contribute Σ_k |b_k|²(1−r_n^(-k))², which after multiplication by d tends to zero by dominated convergence using Σ k|b_k|²<∞ and (1−exp(−x))²≤x; the high modes are bounded after multiplication by d by a constant times the vanishing weighted tail. The leading coefficient error is O(1/d), the constant term is identical. The same o(1/d) squared L² estimate holds for G_n by the vanishing collar action. This is an unconditional mean-square rate for the distinguished phase-aligned algebraic genealogy, not a uniform angular-modulus estimate.
+
+The Laurent cutoff, area-theorem identification and dominated-convergence statements are written arguments, not asserted Lean-verified here. They use the classical exterior uniformization and area theorem already employed in the archive. In particular they do not assert any new decay rate for the global Laurent area tail, which the earlier archive shows has a slow subsequence.
+
+## 6. Reproduction and scope
+
+Numerical continuation (not certified root isolation) was run locally at 48 and 96 target-circle subdivisions for iterations 2–9. Both resolutions agreed at sampled roots to within 10^(-7), with residuals below 10^(-6); 254 actual cyclic/reversed shifts passed the finite moment identities and inequalities with the indicated numerical tolerances. The minimizing cyclic shift was zero at all tested levels, but no all-level claim of exact minimizer is made. The proof does not depend on this numerical experiment.
+
+The finite inequalities and two-jet implication are in NecklacePhaseAlignment.lean; the actual uniformization, Laurent coefficient comparison and sampling bridge remain written mathematics. No H4/MLC status promotion, human specialist review or priority claim. The current full Lean kernel and axiom audit must succeed before the formal source is considered verified.

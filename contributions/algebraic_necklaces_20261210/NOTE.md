@@ -159,3 +159,8 @@ The all-pairs extension (ARITHMETIC_CLOCK.md §5) derives exact valuations contr
 ## Phase-field and conjugate-energy bridge
 
 [PHASE_FIELD.md](PHASE_FIELD.md) derives the sharp residue-model two-fiber divisibility obstruction, quadratic local coefficient-field lower bounds and lcm growth across scales. It also proves a complementary logarithmic energy budget for arithmetic conjugates of actual algebraic matching differences: small Archimedean mean energy is exceptional among embeddings. [NecklacePhaseField.lean](../../formalization/weighted/NecklacePhaseField.lean) formalizes the finite residue clock and actual field-norm inequalities; the unramified lifting and phase-sensitive identification are written. No uniform signed secant cancellation or MLC closure is claimed.
+
+
+## Positive phase-sensitive calibration
+
+[ALIGNMENT.md](ALIGNMENT.md) derives the exact first positive/negative Laurent coefficients at every finite radius-16 level, uses them to recover cyclic orientation and start from the discrete first harmonic, and proves a quantitative angular calibration for energy-minimizing cyclic shifts, a fixed reversed-orientation energy obstruction, and a written critical Sobolev/mean-square convergence result. [NecklacePhaseAlignment.lean](../../formalization/weighted/NecklacePhaseAlignment.lean) gives the explicit finite Fourier/energy inequalities and two-jet implication. Numerical continuation is labeled evidence only. These results retain phase information rather than treating Galois conjugates as interchangeable. No MLC closure.
