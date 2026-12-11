@@ -1,5 +1,7 @@
 import QuadraticExtremalMultiplier
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+import Mathlib.Analysis.Complex.AbsMax
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Topology.Instances.Real.Lemmas
 
@@ -456,6 +458,297 @@ theorem persistent_collision_iff_impression
       linarith [weight_pos N]
 
 end CompactCollision
+
+end
+end PhaseLockedEscapeShells
+
+
+/-!
+## Single-depth harmonic localization
+
+The scalar barrier is a maximum-modulus theorem applied to the exponential
+of a holomorphic function. No boundary extension of a limiting map is
+assumed. The harmonic fill keeps the conjugate linear term explicitly;
+dropping it would incorrectly apply a disk maximum principle to a pole.
+-/
+
+namespace PhaseLockedEscapeShells
+open Set Metric
+open scoped ComplexConjugate
+
+noncomputable section
+
+/-- A real-part maximum principle derived from the kernel's maximum
+modulus principle, with the actual exponential test. -/
+theorem real_part_maximum (f : ℂ → ℂ)
+    (hf : DiffContOnCl ℂ f (ball 0 1)) (s : ℝ)
+    (hrim : ∀ v : ℂ, ‖v‖ = 1 → (f v).re ≤ s)
+    (z : ℂ) (hz : ‖z‖ < 1) : (f z).re ≤ s := by
+  have he : DiffContOnCl ℂ (fun w => Complex.exp (f w)) (ball 0 1) :=
+    Complex.differentiable_exp.comp_diffContOnCl hf
+  have hb : ∀ v ∈ frontier (ball (0 : ℂ) 1),
+      ‖Complex.exp (f v)‖ ≤ Real.exp s := by
+    intro v hv
+    have hvs : v ∈ sphere (0 : ℂ) 1 := frontier_ball_subset_sphere hv
+    have hvn : ‖v‖ = 1 := by simpa [mem_sphere, dist_zero_right] using hvs
+    rw [Complex.norm_exp]
+    exact Real.exp_le_exp.mpr (hrim v hvn)
+  have hzc : z ∈ closure (ball (0 : ℂ) 1) :=
+    subset_closure (by simpa [mem_ball, dist_zero_right] using hz)
+  have h := Complex.norm_le_of_forall_mem_frontier_norm_le isBounded_ball he hb hzc
+  change ‖Complex.exp (f z)‖ ≤ Real.exp s at h
+  rwa [Complex.norm_exp, Real.exp_le_exp] at h
+
+/-- The exact quadratic chord identity on the unit circle. -/
+theorem unit_chord_sq (u v : ℂ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
+    ‖v-u‖^2 = 2*(1-(v*conj u).re) := by
+  have h := Complex.normSq_sub v u
+  simp only [Complex.normSq_eq_norm_sq,hu,hv] at h
+  nlinarith
+
+/-- The localization defect is no larger than the distance to the
+unit-circle anchor. The interior point need not have unit modulus. -/
+theorem anchor_defect_le (u z : ℂ) (hu : ‖u‖ = 1) :
+    1-(z*conj u).re ≤ ‖z-u‖ := by
+  have h : ((u-z)*conj u).re = 1-(z*conj u).re := by
+    rw [sub_mul,Complex.sub_re,Complex.mul_conj,Complex.normSq_eq_norm_sq,hu]
+    norm_num
+  rw [← h]
+  calc
+    ((u-z)*conj u).re ≤ ‖(u-z)*conj u‖ := Complex.re_le_norm _
+    _ = ‖z-u‖ := by rw [norm_mul,Complex.norm_conj,hu,mul_one,norm_sub_rev]
+
+private theorem affine_barrier_re (u z : ℂ) (s K : ℝ) :
+    ((s:ℂ)+(K:ℂ)*(1-z*conj u)).re = s+K*(1-(z*conj u).re) := by
+  simp [Complex.add_re,Complex.sub_re,Complex.mul_re]
+
+/-- Local rim support controls the entire interior by one explicit
+harmonic barrier. The coefficient is chosen to dominate the global rim
+bound on the complement of the angular window. -/
+theorem localized_support_barrier (f : ℂ → ℂ)
+    (hf : DiffContOnCl ℂ f (ball 0 1))
+    (u : ℂ) (hu : ‖u‖ = 1) (δ B s K : ℝ)
+    (hδ : 0 < δ) (hK : 0 ≤ K) (hgap : B ≤ s+K*δ^2/2)
+    (hglobal : ∀ v : ℂ, ‖v‖ = 1 → (f v).re ≤ B)
+    (hlocal : ∀ v : ℂ, ‖v‖ = 1 → ‖v-u‖ < δ → (f v).re ≤ s)
+    (z : ℂ) (hz : ‖z‖ < 1) :
+    (f z).re ≤ s+K*(1-(z*conj u).re) := by
+  let b : ℂ → ℂ := fun w => (s:ℂ)+(K:ℂ)*(1-w*conj u)
+  have hb : Differentiable ℂ b := by dsimp [b]; fun_prop
+  have hsub : DiffContOnCl ℂ (f-b) (ball 0 1) :=
+    hf.sub hb.diffContOnCl
+  have hbound : ∀ v : ℂ, ‖v‖ = 1 → ((f-b) v).re ≤ 0 := by
+    intro v hv
+    change (f v-b v).re ≤ 0
+    rw [Complex.sub_re]
+    change (f v).re - ((s:ℂ)+(K:ℂ)*(1-v*conj u)).re ≤ 0
+    rw [affine_barrier_re]
+    have hc := unit_chord_sq u v hu hv
+    have hdef : 0 ≤ 1-(v*conj u).re := by nlinarith [sq_nonneg ‖v-u‖]
+    by_cases hin : ‖v-u‖ < δ
+    · have hp := mul_nonneg hK hdef
+      linarith [hlocal v hv hin]
+    · have hs := pow_le_pow_left₀ hδ.le (le_of_not_gt hin) 2
+      have ht : δ^2/2 ≤ 1-(v*conj u).re := by linarith
+      have hm := mul_le_mul_of_nonneg_left ht hK
+      linarith [hglobal v hv]
+  have h := real_part_maximum (f-b) hsub 0 hbound z hz
+  change (f z-b z).re ≤ 0 at h
+  rw [Complex.sub_re] at h
+  change (f z).re - ((s:ℂ)+(K:ℂ)*(1-z*conj u)).re ≤ 0 at h
+  rw [affine_barrier_re] at h
+  linarith
+
+/-- A scalar value approached by interior observations at every sufficiently
+large depth cannot disappear from any fixed angular rim window. -/
+theorem eventual_rim_support (f : ℕ → ℂ → ℂ) (u : ℂ) (hu : ‖u‖ = 1)
+    (B H : ℝ) (hf : ∀ n, DiffContOnCl ℂ (f n) (ball 0 1))
+    (hglobal : ∀ n v, ‖v‖ = 1 → (f n v).re ≤ B)
+    (hinterior : ∀ η : ℝ, 0 < η → ∃ N : ℕ, ∀ n ≥ N,
+      ∃ z : ℂ, ‖z‖ < 1 ∧ ‖z-u‖ < η ∧ H-η < (f n z).re)
+    (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v : ℂ, ‖v‖ = 1 ∧ ‖v-u‖ < δ ∧
+      H-ε < (f n v).re := by
+  let s := H-ε
+  let K := 2*(|B|+|s|+1)/δ^2
+  have hden : 0 < δ^2 := by positivity
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  have hprod : K*δ^2 = 2*(|B|+|s|+1) := by
+    dsimp [K]
+    exact div_mul_cancel₀ _ hden.ne'
+  have hgap : B ≤ s+K*δ^2/2 := by
+    linarith [le_abs_self B,neg_le_abs s,hprod]
+  let η := ε/(2*(K+1))
+  have hpos : 0 < 2*(K+1) := by linarith
+  have hη : 0 < η := div_pos hε hpos
+  have heta : η*(2*(K+1)) = ε := div_mul_cancel₀ _ hpos.ne'
+  obtain ⟨N,hN⟩ := hinterior η hη
+  refine ⟨N,?_⟩
+  intro n hn
+  obtain ⟨z,hz,hzu,hval⟩ := hN n hn
+  by_contra hex
+  have hl : ∀ v : ℂ, ‖v‖ = 1 → ‖v-u‖ < δ → (f n v).re ≤ s := by
+    intro v hv hd
+    exact le_of_not_gt (fun h => hex ⟨v,hv,hd,h⟩)
+  have hb := localized_support_barrier (f n) (hf n) u hu δ B s K
+    hδ hK hgap (hglobal n) hl z hz
+  have hp := mul_le_mul_of_nonneg_left (anchor_defect_le u z hu) hK
+  have hq := mul_le_mul_of_nonneg_left hzu.le hK
+  have hs : s = H-ε := rfl
+  linarith [heta]
+
+/-- Harmonic fill of a normalized exterior function after inversion.
+The second term restores the positive Laurent mode on the rim. -/
+def harmonicFill (g : ℂ → ℂ) (r : ℝ) (z : ℂ) : ℂ :=
+  g z+(r:ℂ)*conj z
+
+/-- A holomorphic test whose real part equals a directional projection of
+the harmonic fill, including in the interior. -/
+def supportTest (g : ℂ → ℂ) (r : ℝ) (λ z : ℂ) : ℂ :=
+  λ*g z+((r:ℂ)*conj λ)*z
+
+theorem support_test_re (g : ℂ → ℂ) (r : ℝ) (λ z : ℂ) :
+    (supportTest g r λ z).re = (λ*harmonicFill g r z).re := by
+  simp only [supportTest,harmonicFill,Complex.add_re,Complex.add_im,
+    Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
+    Complex.conj_re,Complex.conj_im]
+  ring
+
+theorem support_test_analytic (g : ℂ → ℂ) (r : ℝ) (λ : ℂ)
+    (hg : DiffContOnCl ℂ g (ball 0 1)) :
+    DiffContOnCl ℂ (supportTest g r λ) (ball 0 1) := by
+  have h1 : Differentiable ℂ (fun w : ℂ => λ*w) := by fun_prop
+  have h2 : Differentiable ℂ (fun z : ℂ => ((r:ℂ)*conj λ)*z) := by fun_prop
+  exact (h1.comp_diffContOnCl hg).add h2.diffContOnCl
+
+/-- The eventually-at-every-depth interior approach condition. This is
+strictly stronger than having a subsequence of rim samples. In the
+physical application it is discharged using a fixed exterior parameter
+and the normalized-root convergence, not assumed for arbitrary shells. -/
+def InteriorApproach (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ) (u x : ℂ) : Prop :=
+  ∀ η : ℝ, 0 < η → ∃ N : ℕ, ∀ n ≥ N, ∃ z : ℂ,
+    ‖z‖ < 1 ∧ ‖z-u‖ < η ∧ ‖harmonicFill (g n) (r n) z-x‖ < η
+
+/-- Directional support survives on the rim at every sufficiently large
+depth, for every fixed positive angular window and error tolerance. -/
+theorem directional_rim_support (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ)
+    (u x λ : ℂ) (hu : ‖u‖ = 1) (hλ : ‖λ‖ = 1) (B : ℝ)
+    (hg : ∀ n, DiffContOnCl ℂ (g n) (ball 0 1))
+    (hB : ∀ n v, ‖v‖ = 1 → ‖harmonicFill (g n) (r n) v‖ ≤ B)
+    (hx : InteriorApproach g r u x)
+    (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v : ℂ, ‖v‖ = 1 ∧ ‖v-u‖ < δ ∧
+      (λ*x).re-ε < (λ*harmonicFill (g n) (r n) v).re := by
+  let f := fun n => supportTest (g n) (r n) λ
+  have ha : ∀ n, DiffContOnCl ℂ (f n) (ball 0 1) :=
+    fun n => support_test_analytic (g n) (r n) λ (hg n)
+  have hb : ∀ n v, ‖v‖ = 1 → (f n v).re ≤ B := by
+    intro n v hv
+    change (supportTest (g n) (r n) λ v).re ≤ B
+    rw [support_test_re]
+    have hh := Complex.re_le_norm (λ*harmonicFill (g n) (r n) v)
+    rw [norm_mul,hλ,one_mul] at hh
+    exact hh.trans (hB n v hv)
+  have hc : ∀ η : ℝ, 0 < η → ∃ N : ℕ, ∀ n ≥ N,
+      ∃ z : ℂ, ‖z‖ < 1 ∧ ‖z-u‖ < η ∧ (λ*x).re-η < (f n z).re := by
+    intro η hη
+    obtain ⟨N,hN⟩ := hx η hη
+    refine ⟨N,?_⟩
+    intro n hn
+    obtain ⟨z,hz,hzu,hzx⟩ := hN n hn
+    refine ⟨z,hz,hzu,?_⟩
+    have hh := Complex.re_le_norm (λ*(x-harmonicFill (g n) (r n) z))
+    rw [norm_mul,hλ,one_mul,norm_sub_rev,mul_sub,Complex.sub_re] at hh
+    change (λ*x).re-η < (supportTest (g n) (r n) λ z).re
+    rw [support_test_re]
+    linarith
+  obtain ⟨N,hN⟩ := eventual_rim_support f u hu B (λ*x).re ha hb hc δ ε hδ hε
+  refine ⟨N,?_⟩
+  intro n hn
+  obtain ⟨v,hv,hvu,hval⟩ := hN n hn
+  refine ⟨v,hv,hvu,?_⟩
+  simpa only [f,support_test_re] using hval
+
+/-- Both endpoints of a directional separation are witnessed at the SAME
+depth, and at EVERY sufficiently large depth. This avoids any exchange
+of limsup and liminf or a presumed uniform boundary extension. -/
+theorem synchronized_directional_collision
+    (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ) (u x y λ : ℂ)
+    (hu : ‖u‖ = 1) (hλ : ‖λ‖ = 1) (B : ℝ)
+    (hg : ∀ n, DiffContOnCl ℂ (g n) (ball 0 1))
+    (hB : ∀ n v, ‖v‖ = 1 → ‖harmonicFill (g n) (r n) v‖ ≤ B)
+    (hx : InteriorApproach g r u x) (hy : InteriorApproach g r u y)
+    (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v w : ℂ, ‖v‖ = 1 ∧ ‖w‖ = 1 ∧
+      ‖v-u‖ < δ/2 ∧ ‖w-u‖ < δ/2 ∧ ‖v-w‖ < δ ∧
+      (λ*(x-y)).re-ε <
+        ‖harmonicFill (g n) (r n) v-harmonicFill (g n) (r n) w‖ := by
+  have hδ2 : 0 < δ/2 := by positivity
+  have hε2 : 0 < ε/2 := by positivity
+  obtain ⟨N₁,h₁⟩ := directional_rim_support g r u x λ hu hλ B hg hB hx
+    (δ/2) (ε/2) hδ2 hε2
+  have hnλ : ‖-λ‖ = 1 := by simpa using hλ
+  obtain ⟨N₂,h₂⟩ := directional_rim_support g r u y (-λ) hu hnλ B hg hB hy
+    (δ/2) (ε/2) hδ2 hε2
+  refine ⟨max N₁ N₂,?_⟩
+  intro n hn
+  obtain ⟨v,hv,hvu,hval⟩ := h₁ n ((le_max_left N₁ N₂).trans hn)
+  obtain ⟨w,hw,hwu,hwval⟩ := h₂ n ((le_max_right N₁ N₂).trans hn)
+  refine ⟨v,w,hv,hw,hvu,hwu,?_,?_⟩
+  · have hh := norm_add_le (v-u) (u-w)
+    have he : v-u+(u-w) = v-w := by ring
+    rw [he,norm_sub_rev u w] at hh
+    linarith
+  · have hh := Complex.re_le_norm
+      (λ*(harmonicFill (g n) (r n) v-harmonicFill (g n) (r n) w))
+    rw [norm_mul,hλ,one_mul,mul_sub,Complex.sub_re] at hh
+    rw [neg_mul,Complex.neg_re,neg_mul,Complex.neg_re] at hwval
+    rw [mul_sub,Complex.sub_re]
+    linarith
+
+/-- A unit complex direction realizing Euclidean separation, with no
+choice of angle or trigonometric inverse. -/
+theorem exists_separating_unit (x y : ℂ) :
+    ∃ λ : ℂ, ‖λ‖ = 1 ∧ (λ*(x-y)).re = ‖x-y‖ := by
+  by_cases he : x = y
+  · exact ⟨1,norm_one,by simp [he]⟩
+  · let d := x-y
+    have hd : 0 < ‖d‖ := norm_pos_iff.mpr (sub_ne_zero.mpr he)
+    let λ := conj d/(‖d‖:ℂ)
+    have hnorm : ‖(‖d‖:ℂ)‖ = ‖d‖ := by simp [abs_of_nonneg (norm_nonneg d)]
+    have hλ : ‖λ‖ = 1 := by
+      dsimp [λ]
+      rw [norm_div,Complex.norm_conj,hnorm,div_self hd.ne']
+    have hc : (‖d‖:ℂ) ≠ 0 := by exact_mod_cast hd.ne'
+    have hm : λ*d = (‖d‖:ℂ) := by
+      dsimp [λ]
+      calc
+        conj d/(‖d‖:ℂ)*d = (d*conj d)/(‖d‖:ℂ) := by ring
+        _ = (‖d‖:ℂ) := by
+          rw [Complex.mul_conj,Complex.normSq_eq_norm_sq]
+          push_cast
+          field_simp
+    refine ⟨λ,hλ,?_⟩
+    change (λ*d).re = ‖d‖
+    rw [hm,Complex.ofReal_re]
+
+/-- Euclidean same-depth version: all pairs of eventually approachable
+interior limit points force an asymptotically full collision at every
+sufficiently late single depth. -/
+theorem synchronized_euclidean_collision
+    (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ) (u x y : ℂ)
+    (hu : ‖u‖ = 1) (B : ℝ)
+    (hg : ∀ n, DiffContOnCl ℂ (g n) (ball 0 1))
+    (hB : ∀ n v, ‖v‖ = 1 → ‖harmonicFill (g n) (r n) v‖ ≤ B)
+    (hx : InteriorApproach g r u x) (hy : InteriorApproach g r u y)
+    (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v w : ℂ, ‖v‖ = 1 ∧ ‖w‖ = 1 ∧
+      ‖v-u‖ < δ/2 ∧ ‖w-u‖ < δ/2 ∧ ‖v-w‖ < δ ∧
+      ‖x-y‖-ε <
+        ‖harmonicFill (g n) (r n) v-harmonicFill (g n) (r n) w‖ := by
+  obtain ⟨λ,hλ,hsep⟩ := exists_separating_unit x y
+  simpa only [hsep] using synchronized_directional_collision g r u x y λ hu hλ B
+    hg hB hx hy δ ε hδ hε
 
 end
 end PhaseLockedEscapeShells

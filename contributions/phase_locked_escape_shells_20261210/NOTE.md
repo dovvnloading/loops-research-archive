@@ -127,3 +127,187 @@ No proof/refutation of MLC, no new verified MLC parameter class, no proof of van
 ## Attribution
 
 The underlying Mandelbrot uniformization is Douady–Hubbard's, the critical-orbit approximation and escape lemniscates are classical, and Carathéodory's theorem supplies the boundary endgame. The archive's spectral route, parameter-capacity route, and existing physical escape estimates are acknowledged. The contribution here is the finite normalized semialgebraic phase selection, the two-sided collision/impression invariant, and the all-depth adversarial control. The user requested an independent direction rather than pursuit of existing candidates.
+
+
+## II. Single-clock upgrade: harmonic localization and extremal synchronization
+
+This section strengthens the cross-scale theorem rather than restating it.
+Only the inner contour \(|P_n|=4\) is needed. Put \(R_n=4^{1/d_n}\),
+let \(\psi_n\) be the inverse of \(Q_n\) on the exterior of the
+radius-three lemniscate (Section 2), and use the inverted unit coordinate
+\(z=R_n/Q_n(c)\). Define
+\[
+ g_n(z)=\psi_n(R_n/z)-R_n/z,\qquad
+ F_n(z)=g_n(z)+R_n\bar z .
+\]
+Here \(g_n(0)\) is defined by removal of the pole: the normalization
+\(Q_n(c)/c\to1\) makes the Laurent coefficient of the pole exactly \(R_n\).
+The inverse extends to \(|w|>3^{1/d_n}\), hence \(g_n\) is holomorphic on
+an open disk strictly larger than the closed unit disk. On \(|z|=1\),
+\(F_n(z)=\psi_n(R_n/z)\). Thus the rim is the **actual** algebraic inner
+contour with the conjugate normalized phase. Its physical norm is at
+most four, by parameter_le_at_escape. Do not apply the disk maximum
+principle directly to \(\psi_n(R_n/z)\): it has a pole at zero.
+
+### A. A quantitative harmonic barrier
+
+Let \(f\) be holomorphic in the unit disk and continuous on its closure,
+with \(\Re f\le B\) on the rim. Let \(|u|=1,\delta>0\), and suppose
+\(\Re f(v)\le s\) on the rim window \(|v-u|<\delta\).
+For any \(K\ge0\) with \(B\le s+K\delta^2/2\), one has
+\[
+ \Re f(z)\le s+K(1-\Re(z\bar u)),\quad |z|<1. \tag{II.1}
+\]
+Indeed \(|v-u|^2=2(1-\Re(v\bar u))\) on the circle, so the
+right-hand side dominates \(\Re f(v)\) everywhere on the rim,
+including the complementary closed window. Apply the maximum modulus
+principle to \(\exp(f(z)-s-K(1-z\bar u))\).
+Also \(1-\Re(z\bar u)=\Re((u-z)\bar u)\le |z-u|\).
+
+For any unit direction \(\lambda\), the real-valued projection
+\(\Re(\lambda F_n(z))\) is the real part of the holomorphic function
+\[
+ T_{n,\lambda}(z)=\lambda g_n(z)+R_n\bar\lambda z .
+\]
+The conjugation in the last term is essential. The global rim bound
+is \(B=4\); for an actual rim support \(s\in[-4,4]\), the universal
+choice \(K=16/\delta^2\) works. Thus II.1 is an explicit finite
+bound for *interior* directional values in terms of a local rim maximum.
+
+### B. The missing synchronization mechanism
+
+Fix a full prime-end impression \(I(U)\), \(U\) on the unit circle,
+and \(x\in I(U)\). For each small \(\eta>0\), choose one actual
+exterior parameter \(c\) with \(c\) close to \(x\) and \(\Phi(c)\)
+close to \(U\). Such a choice is the defining cluster property of
+the full impression, not a radial landing hypothesis. Keep this
+\(c\) fixed while \(n\to\infty\). It eventually belongs to
+\(|P_n|>4\), and the normalized-root formula gives
+\(Q_n(c)\to\Phi(c)\), \(R_n\to1\). Consequently
+\[
+ z_n=R_n/Q_n(c)\to 1/\Phi(c),\qquad
+ F_n(z_n)=c-Q_n(c)+R_n^2/\overline{Q_n(c)}
+ \longrightarrow c-\Phi(c)+1/\overline{\Phi(c)}.
+\]
+As \(\Phi(c)\to U\), the last two terms cancel in the limit;
+\(1/\Phi(c)\to\bar U\). Therefore for every \(\eta>0\), there
+exists \(N\) such that **every** \(n\ge N\) has an interior
+observation \(z_n\) with
+\[
+ |z_n-\bar U|<\eta,\quad |z_n|<1,\quad |F_n(z_n)-x|<\eta. \tag{II.2}
+\]
+The order of quantifiers is the key: choose the exterior parameter
+first, then all sufficiently large depths. There is no claim that
+all points of an impression are approached by rim points at all depths.
+
+Now fix \(\delta,\epsilon>0\) and unit \(\lambda\). If the rim window
+had no point with \(\Re(\lambda F_n(v))>\Re(\lambda x)-\epsilon\),
+II.1 with \(s=\Re(\lambda x)-\epsilon\) would force
+\[
+ \Re(\lambda F_n(z_n))\le s+K|z_n-\bar U|.
+\]
+Choose \(\eta>0\) with \((K+1)\eta<\epsilon\), taking \(K\)
+depending only on \(B,s,\delta\), not on \(n\). This contradicts
+II.2 for every sufficiently large \(n\). We obtain the **eventual
+directional support theorem**:
+\[
+ \forall x\in I(U),\lambda\in S^1,\delta,\epsilon>0\
+ \exists N\ \forall n\ge N\ \exists v\in S^1:
+ \quad |v-\bar U|<\delta,\quad
+ \Re(\lambda F_n(v))>\Re(\lambda x)-\epsilon. \tag{II.3}
+\]
+It is a lower bound on the local support at every late depth,
+not just along a subsequence. Applying this to \(x,y\in I(U)\)
+with opposite directions \(\lambda=\overline{x-y}/|x-y|\)
+and \(-\lambda\) gives two rim observations at the **same** depth,
+within \(\delta/2\) of the same inverted phase, and
+\[
+ |v-w|<\delta,\qquad
+ |F_n(v)-F_n(w)|>|x-y|-\epsilon \tag{II.4}
+\]
+for every sufficiently large \(n\). The case \(x=y\) is trivial.
+Conjugation preserves chord distance, so these are actual
+same-depth normalized phase collisions.
+
+### C. Exact one-clock invariant and robustness under sparse sampling
+
+Define
+\[
+ B_n(\delta)=\max\{|F_n(v)-F_n(w)|:\ |v|=|w|=1,\ |v-w|\le\delta\}.
+\]
+Each maximum is an exact finite semialgebraic test: use the
+radius-four slice of the already selected component \(\Gamma_n\).
+Write \(\Delta=\max_U\operatorname{diam} I(U)\), as established
+in Section 4. From II.4,
+\[
+ \Delta\le\liminf_{n\to\infty} B_n(\delta)\quad\text{for every fixed }\delta>0.
+\]
+For the reverse inequality after shrinking the windows, take
+\(\delta_j\downarrow0\), \(n_j\to\infty\), and pairs attaining
+\(B_{n_j}(\delta_j)\). Extract a subsequence of both phases and
+both physical points in the compact product. The two limiting phases
+coincide. The uniform shell height and angle estimates in Section 2
+place both limiting physical points in the same full impression.
+Thus every such diagonal sequence satisfies
+\(\limsup_j B_{n_j}(\delta_j)\le\Delta\).
+It follows (using an appropriate diagonal choice if a limsup
+were larger) that
+\[
+ \boxed{\Delta=\lim_{\delta\downarrow0}\liminf_n B_n(\delta)
+              =\lim_{\delta\downarrow0}\limsup_n B_n(\delta).} \tag{II.5}
+\]
+The same equality holds along **any** unbounded subsequence of
+depths (strictly increasing indices). In particular non-MLC
+forces a persistent positive same-depth collision floor at every fixed
+angular resolution, even under arbitrary sparse sampling of contours.
+
+Equivalently, MLC iff
+\[
+ \forall k\ge1\ \exists j\ge1\ \exists N\
+       \forall n\ge N:\ B_n(2^{-j})<2^{-k}.
+\]
+This still has an infinite tail quantifier. It is not a finite
+certificate of MLC at one particular depth. It removes one unbounded
+depth variable from each exact pair test and allows sparse sampling
+without loss of the asymptotic obstruction.
+
+A stronger geometric interpretation: at any fixed \(U\), for an arbitrary
+subsequence whose compact rim graphs converge in Hausdorff distance,
+let \(J(U)\) be the fiber of the limiting graph at phase \(U\).
+The phase/height bounds give \(J(U)\subset I(U)\). II.3 gives
+\(\max_{J(U)}\Re(\lambda p)=\max_{I(U)}\Re(\lambda p)\) for every unit
+direction (choose successively smaller windows and errors on the
+subsequence; compactness supplies the limit). By finite-dimensional
+convex separation, their closed convex hulls agree. In particular the
+diameter agrees, and exposed points of the impression's convex hull
+are necessarily retained. This does **not** claim the nonconvex fibers
+themselves agree. It explains exactly what harmonic localization recovers.
+
+### D. Formalization and adversarial boundary
+
+The Lean addition to PhaseLockedEscapeShells.lean contains
+real_part_maximum, unit_chord_sq, anchor_defect_le,
+localized_support_barrier, eventual_rim_support,
+harmonicFill, supportTest, support_test_re, support_test_analytic,
+InteriorApproach, directional_rim_support,
+synchronized_directional_collision, exists_separating_unit, and
+synchronized_euclidean_collision. It proves II.1 and the two-point
+eventual same-depth theorem with the precise analytic fill and
+InteriorApproach hypothesis, using Mathlib's genuine maximum modulus
+principle (Mathlib/Analysis/Complex/AbsMax.lean). The actual polynomial
+root/inverse construction and the verification II.2 of the
+InteriorApproach premise, the limiting compact-product argument II.5,
+and the convex-hull interpretation remain written analytic arguments.
+The new Lean code must pass CI before it is called kernel-verified.
+
+Do not replace the fixed angular window followed by the depth limit
+with an arbitrary shrinking diagonal window. For each individual
+analytic contour, continuity alone permits a tiny enough positive
+window with oscillation below any prescribed tolerance; choosing one
+such window independently at each depth can make the diagonal
+oscillation tend to zero even without establishing MLC. Also, a
+single-depth finite upper bound is not a uniform future upper bound.
+The local harmonic barrier recovers directional extremes, not every
+point of a nonconvex impression. The physical proof uses no unproved
+renormalization hypothesis and makes no claim to solve MLC or establish
+historical priority.
