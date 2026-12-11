@@ -5,13 +5,21 @@ ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
 
+<a id="prime-end-energy-blindness-20261210"></a>
+
 # Boundary energy blindness and the logarithmic prime-end clock
 
 - Target: DIRECT_DECORATION_TRACE_WELDING_COMPACTNESS (obstruction / alternative analytic observable)
 - Scope: normalized univalent exterior charts of Jordan compacta; not a realization in the quadratic family.
 - Status: written proof and Lean candidate; no ledger promotion.
 
-## Construction and geometric proof
+## Claim
+
+The concrete normalized analytic family below disproves the implication from strong coordinate trace convergence and Hausdorff convergence to continuity of a marked physical boundary evaluation.
+
+## Evidence
+
+### Construction and geometric proof
 
 For n >= 2 take a=1/n, r=1-2^(-n), G_n(w)=w(1-r/w)^a on |w|>=1, with the principal power. The logarithmic lift L(u)=u+a Log(1-r exp(-u)) is holomorphic on a neighborhood of Re u>=0. Write q=r exp(-u). Since |q|<1, Re((1+q)/(1-q))=(1-|q|²)/|1-q|²>0. Thus Re L'(u)=Re(1+a q/(1-q))>1-a/2>0. Integration along a straight segment in the closed half-plane gives injectivity of L. Its period equivariance L(u+2πik)=L(u)+2πik and exp L(u)=G_n(exp u) give injectivity of G_n on the closed exterior. Its leading Laurent coefficient is 1; its derivative is nonzero. The unit circle maps to an analytic Jordan curve; G_n maps the exterior conformally onto the unbounded complementary component by the argument principle (or open mapping and properness). The polar angle of G_n(exp(iθ)) has strictly positive derivative Re L'(iθ), and increases by 2π on one revolution; the bounded complementary compactum K_n is star-shaped about zero.
 
@@ -37,12 +45,24 @@ For finite S⊂positive integers, weighted Cauchy-Schwarz gives (∑_S |c_k|)^2 
 
 For our family, liminf_n T_J(b)≥1/2 for every fixed J because b_k≤1/[n(k+1)] and the total mass is exactly 1/2. Even though E_n→0, energy is spread across scales in a way the unweighted aggregate misses. If the coefficient band 1≤k≤N carries mass at least 1/4, then 1/16≤E_n(1+log N)≤(1+log N)/(2n), so log N≥n/8-1.
 
-## Interface to LOOPS
+## Boundary
+
+### Interface to LOOPS
 
 The proposed new task is to derive uniform dyadic-tail tightness for genuine normalized physical coordinate readouts of the contact-closed carriers, or else retain scale-resolved logarithmic clocks and prove their admissibility and compatibility under the source-defined immersion, transport and welding compositions. Neither route is established here. A physical embedding is not a response operator; the counterexample only excludes an inference from strong coordinate trace convergence alone to marked physical compactness. In particular this does not disprove DIRECT_DECORATION_TRACE_WELDING_COMPACTNESS or H3_COERCIVITY, or imply anything about the truth of MLC.
 
 Distinction from earlier archive work: weak_welding_graph_compactification_20260725.md concerns weak-operator composition; dyadic_bottcher_external_trace_isometry_20260725.md concerns intrinsic scalar trace norms. The present example has strong coordinate trace convergence, analytic Jordan boundaries, a fixed macroscopic inradius, normalized capacity, and a lost physical mark.
 
+## Dependencies
+
+Classical complex analysis, binomial series, Cauchy-Schwarz, and the listed intrinsic and weak-operator archive distinctions. No open ledger claim is assumed.
+
+## Attribution
+
+Matthew Robert Wesney: archive stewardship. OpenAI GPT-6.2: candidate construction and formalization.
+
 ## Verification boundary
 
 The independent rational regression check_exact.py checks finite coefficient recurrences, exact mass enclosures, energy bounds and block Cauchy-Schwarz. This is not a proof of convergence or univalence. The Lean candidate targets the actual analytic maps and key coefficient inequalities. The geometric Hausdorff/graph-limit and infinite-tail arguments are written proofs rather than claimed kernel theorems. No local Lean binary or shell network is available; compilation and axiom auditing must be checked on CI. No independent human referee or exhaustive priority search has been conducted. This is a research candidate, not a verified closure.
+
+Lean source: formalization/weighted/PrimeEndEnergyBlindness.lean. The independent local rational regression passed for 1,008 coefficients and 39 dyadic bands (n=2,...,7). The Lean file is a proof candidate pending kernel verification.

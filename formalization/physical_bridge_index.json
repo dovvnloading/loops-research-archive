@@ -6613,5 +6613,40 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "prime-end-energy-blindness-20261210": {
+    "guide": "contributions/prime_end_energy_blindness_20261210/NOTE.md#prime-end-energy-blindness-20261210",
+    "theorems": {
+      "formalization/weighted/PrimeEndEnergyBlindness.lean": [
+        "radius_bounds",
+        "alpha_bounds",
+        "family_rpow",
+        "family_mark",
+        "q_norm_lt_one",
+        "one_sub_re_pos",
+        "cayley_re_pos",
+        "slope_re_pos",
+        "lift_hasDerivAt",
+        "halfplane_inj_of_positive_real_derivative",
+        "lift_injOn",
+        "chart_exp",
+        "chart_injOn",
+        "family_injOn",
+        "choose_step",
+        "loss_zero",
+        "loss_step",
+        "loss_bounds",
+        "mass_bounds",
+        "mass_hasSum",
+        "finite_energy_bound",
+        "family_mass",
+        "family_energy",
+        "weighted_block_bound",
+        "fixed_band_mass_bound"
+      ]
+    },
+    "obligations": [
+      "DIRECT_DECORATION_TRACE_WELDING_COMPACTNESS"
+    ]
   }
 }
