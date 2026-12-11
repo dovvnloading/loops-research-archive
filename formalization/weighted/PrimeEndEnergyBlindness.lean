@@ -103,7 +103,7 @@ theorem lift_hasDerivAt (a : ℝ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   have hq : HasDerivAt (q r) (-q r u) u := by
     have he := (Complex.hasDerivAt_exp (-u)).comp u ((hasDerivAt_id u).neg)
     change HasDerivAt (fun y : ℂ => (r:ℂ) * Complex.exp (-y)) (-(q r u)) u
-    simpa only [q, Function.comp_def, id_eq, one_mul, mul_neg, neg_mul] using! he.const_mul (r : ℂ)
+    simpa only [q, Function.comp_def, id_eq, one_mul, mul_one, mul_neg, neg_mul] using! he.const_mul (r : ℂ)
   have hs : 1-q r u ∈ Complex.slitPlane := by
     rw [Complex.mem_slitPlane_iff]
     exact Or.inl (one_sub_re_pos (q_norm_lt_one hr0 hr1 hu))
