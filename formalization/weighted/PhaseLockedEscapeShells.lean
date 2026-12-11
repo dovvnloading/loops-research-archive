@@ -367,5 +367,95 @@ theorem impression_pair_bound (Q : ℕ → A → B → Prop) (a : A) (x y : B)
   linarith
 
 end Relational
+
+section CompactCollision
+variable {A B : Type*} [MetricSpace A] [MetricSpace B]
+  [CompactSpace A] [CompactSpace B]
+
+/-- All depths admit two almost phase-equal observations whose separation
+approaches or exceeds R. The slack permits thresholds at an unattained
+supremum over the unbounded depth indices. -/
+def PersistentCollision (Q : ℕ → A → B → Prop) (R : ℝ) : Prop :=
+  ∀ N : ℕ, ∃ (n m : ℕ) (a b : A) (x y : B),
+    N ≤ n ∧ N ≤ m ∧ Q n a x ∧ Q m b y ∧
+    dist a b ≤ weight N ∧ R-weight N ≤ dist x y
+
+/-- The quantitative compactness principle: persistent collisions at
+threshold R are equivalent to two points at distance at least R in
+one impression. No boundary extension or singleton assumption. -/
+theorem persistent_collision_iff_impression
+    (Q : ℕ → A → B → Prop) (R : ℝ) :
+    PersistentCollision Q R ↔
+      ∃ (a : A) (x y : B), ShellImpression Q a x ∧
+        ShellImpression Q a y ∧ R ≤ dist x y := by
+  classical
+  constructor
+  · intro h
+    unfold PersistentCollision at h
+    choose n m a b x y hN using h
+    let z : ℕ → A × A × B × B := fun k => (a k,b k,x k,y k)
+    obtain ⟨w,σ,hσ,hlim⟩ := CompactSpace.tendsto_subseq z
+    have hpa : Continuous (fun p : A × A × B × B => p.1) := continuous_fst
+    have hpb : Continuous (fun p : A × A × B × B => p.2.1) :=
+      continuous_fst.comp continuous_snd
+    have hpx : Continuous (fun p : A × A × B × B => p.2.2.1) :=
+      continuous_fst.comp (continuous_snd.comp continuous_snd)
+    have hpy : Continuous (fun p : A × A × B × B => p.2.2.2) :=
+      continuous_snd.comp (continuous_snd.comp continuous_snd)
+    have ha := (hpa.tendsto w).comp hlim
+    have hb := (hpb.tendsto w).comp hlim
+    have hx := (hpx.tendsto w).comp hlim
+    have hy := (hpy.tendsto w).comp hlim
+    change Tendsto (fun k => a (σ k)) atTop (𝓝 w.1) at ha
+    change Tendsto (fun k => b (σ k)) atTop (𝓝 w.2.1) at hb
+    change Tendsto (fun k => x (σ k)) atTop (𝓝 w.2.2.1) at hx
+    change Tendsto (fun k => y (σ k)) atTop (𝓝 w.2.2.2) at hy
+    have hw : Tendsto (fun k => weight (σ k)) atTop (𝓝 0) :=
+      weight_tendsto.comp hσ.tendsto_atTop
+    have hz : dist w.1 w.2.1 ≤ 0 :=
+      le_of_tendsto_of_tendsto' (ha.dist hb) hw
+        (fun k => (hN (σ k)).2.2.2.2.1)
+    have he : w.1 = w.2.1 := dist_eq_zero.mp (le_antisymm hz dist_nonneg)
+    have hlow : Tendsto (fun k => R-weight (σ k)) atTop (𝓝 R) := by
+      simpa using (tendsto_const_nhds (x := R)).sub hw
+    have hsep : R ≤ dist w.2.2.1 w.2.2.2 :=
+      le_of_tendsto_of_tendsto' hlow (hx.dist hy)
+        (fun k => (hN (σ k)).2.2.2.2.2)
+    refine ⟨w.1,w.2.2.1,w.2.2.2,?_,?_,hsep⟩
+    · intro δ hδ N
+      obtain ⟨i,hi⟩ := Metric.tendsto_atTop.mp ha δ hδ
+      obtain ⟨j,hj⟩ := Metric.tendsto_atTop.mp hx δ hδ
+      let k := max N (max i j)
+      have hk : k ≤ σ k := hσ.id_le k
+      have hNk : N ≤ σ k := (le_max_left N (max i j)).trans hk
+      exact ⟨n (σ k),hNk.trans (hN (σ k)).1,a (σ k),x (σ k),
+        (hN (σ k)).2.2.1,hi k (by dsimp [k]; omega),
+        hj k (by dsimp [k]; omega)⟩
+    · rw [he]
+      intro δ hδ N
+      obtain ⟨i,hi⟩ := Metric.tendsto_atTop.mp hb δ hδ
+      obtain ⟨j,hj⟩ := Metric.tendsto_atTop.mp hy δ hδ
+      let k := max N (max i j)
+      have hk : k ≤ σ k := hσ.id_le k
+      have hNk : N ≤ σ k := (le_max_left N (max i j)).trans hk
+      exact ⟨m (σ k),hNk.trans (hN (σ k)).2.1,b (σ k),y (σ k),
+        (hN (σ k)).2.2.2.1,hi k (by dsimp [k]; omega),
+        hj k (by dsimp [k]; omega)⟩
+  · rintro ⟨a,x,y,hx,hy,hsep⟩
+    intro N
+    have hh : 0 < weight N / 3 := by linarith [weight_pos N]
+    obtain ⟨n,hn,b,p,hp,hba,hpx⟩ := hx (weight N/3) hh N
+    obtain ⟨m,hm,c,q,hq,hca,hqy⟩ := hy (weight N/3) hh N
+    refine ⟨n,m,b,c,p,q,hn,hm,hp,hq,?_,?_⟩
+    · have ht := dist_triangle b a c
+      rw [dist_comm a c] at ht
+      linarith [weight_pos N]
+    · have ht := dist_triangle x p q
+      have hu := dist_triangle x q y
+      rw [dist_comm x p] at ht
+      linarith [weight_pos N]
+
+end CompactCollision
+
 end
 end PhaseLockedEscapeShells

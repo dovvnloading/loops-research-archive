@@ -105,9 +105,10 @@ Other failed shortcuts:
 `formalization/weighted/PhaseLockedEscapeShells.lean` contains Lean declarations for:
 - actual escape-shell growth, the quarter bound on the actual correction, the finite complex-log telescope, its Cauchy convergence and limit bound;
 - actual first-shell coverage, escape, and the all-depth raw alias via the real intermediate value theorem;
-- abstract exact transport of the collar Cauchy criterion and individual impression membership under separately stated shadow/cofinal-cover hypotheses; the pairwise limiting separation bound.
+- abstract exact transport of the collar Cauchy criterion and individual impression membership under separately stated shadow/cofinal-cover hypotheses; the pairwise limiting separation bound;
+- `persistent_collision_iff_impression`: on compact metric angular and physical spaces, persistent pairs with angle separation ≤ 2⁻ᴺ and physical separation ≥ R − 2⁻ᴺ exist at every depth cutoff N iff two points in one shell impression have separation ≥ R. This is the compactness core of the exact quantitative invariant, with explicit threshold slack; instantiation on the normalized algebraic phase graphs remains written.
 
-The global analytic normalized-root construction, semialgebraic component selection, the compactness upper bound of the collision theorem, and application of Carathéodory remain written analytic mathematics, not claimed kernel-checked. The Lean relational hypotheses are discharged in the written proof for the specified physical shells, not silently assumed as a proof of MLC. No local Lean executable is available; the source is a candidate until the pinned-toolchain CI succeeds. The packet is submitted as a draft; no status promotion is requested.
+The global analytic normalized-root construction, semialgebraic component selection, the passage from the abstract threshold theorem to the supremum identity, and application of Carathéodory remain written analytic mathematics, not claimed kernel-checked. The Lean relational hypotheses are discharged in the written proof for the specified physical shells, not silently assumed as a proof of MLC. No local Lean executable is available; the source is a candidate until the pinned-toolchain CI succeeds. The packet is submitted as a draft; no status promotion is requested.
 
 Run `python -B contributions/phase_locked_escape_shells_20261210/check_exact.py` for the independent Gaussian-rational finite escape/alias regressions. The finite test is not an infinite proof.
 

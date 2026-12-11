@@ -6635,7 +6635,8 @@
         "raw_alias_all_depths",
         "tail_iff_collar",
         "impression_iff",
-        "impression_pair_bound"
+        "impression_pair_bound",
+        "persistent_collision_iff_impression"
       ]
     },
     "obligations": [
