@@ -6672,7 +6672,15 @@
         "inverse_tangent_disk_budget",
         "active_cell_count",
         "active_overlap_required",
-        "masked_displacement_error"
+        "masked_displacement_error",
+        "orbit_disk_error",
+        "tangent_disk_error",
+        "nested_prefix_of_length",
+        "dyadic_prefix_trans",
+        "deepest_active_prefix",
+        "signed_path_collapse",
+        "positive_ratio_step",
+        "reciprocal_increment_mass"
       ]
     },
     "obligations": [

@@ -1019,7 +1019,7 @@ end PhaseLockedEscapeShells
 
 namespace PhaseLockedEscapeShells
 
-open Set Metric MeasureTheory
+open Set Metric MeasureTheory QuadraticEscape
 open scoped BigOperators ENNReal NNReal ComplexConjugate
 
 noncomputable section
@@ -1038,7 +1038,9 @@ theorem P_parameter_hasDerivAt (n : ℕ) (c : ℂ) :
     exact hasDerivAt_id c
   | succ n ih =>
     have h := (ih.pow 2).add (hasDerivAt_id c)
-    have he : P (n+1) = fun w => (P n w)^2+w := funext (P_succ n)
+    have he : P (n+1) = (P n)^2 + id := by
+      funext w
+      exact P_succ n w
     rw [he]
     simpa only [J, Nat.cast_ofNat, Nat.reduceSub, pow_one] using h
 
@@ -1149,7 +1151,9 @@ theorem raw_mobius_ratio_bounds (z : ℂ) (hz : ‖z‖ ≤ 4) :
     norm_num at h
     linarith
   have hz2 : ‖z‖^2 ≤ 16 := by
-    simpa using pow_le_pow_left₀ (norm_nonneg z) hz 2
+    have h := pow_le_pow_left₀ (norm_nonneg z) hz 2
+    norm_num at h
+    exact h
   have hcmp : 25*‖(12:ℂ)+z‖^2 ≤ 16*‖(16:ℂ)+z‖^2 := by
     rw [show (12:ℂ)=((12:ℝ):ℂ) by norm_num,
         show (16:ℂ)=((16:ℝ):ℂ) by norm_num,
@@ -1240,7 +1244,8 @@ theorem physical_band_disk_budget {ι : Type*} (s : Finset ι)
     intro i hi
     exact ball_area_real (c i) (r i) (hr i hi)
   rw [hcalc] at hreal
-  exact (mul_le_mul_left₀ Real.pi_pos).mp (by norm_num at hreal ⊢; exact hreal)
+  apply le_of_mul_le_mul_left _ Real.pi_pos
+  simpa using hreal
 
 /-- If the inverse branches supply the Koebe quarter disks, the actual
 derivative recurrence and disk disjointness give an absolute squared
@@ -1312,6 +1317,149 @@ theorem masked_displacement_error {ι : Type*} (s : Finset ι)
         linarith [hτ i hi]
       · simpa [ha] using hsmall i hi ha
     _ = _ := by rw [Finset.mul_sum]
+
+end
+end PhaseLockedEscapeShells
+
+
+namespace PhaseLockedEscapeShells
+open scoped BigOperators
+noncomputable section
+
+/-- An actual parameter-orbit interval enclosure step. The center
+recurrence can be rounded separately with a certified additive error. -/
+theorem orbit_disk_error (p a c b : ℂ) (e r : ℝ)
+    (he : ‖p-a‖ ≤ e) (hr : ‖c-b‖ ≤ r) :
+    ‖(p^2+c)-(a^2+b)‖ ≤ 2*‖a‖*e+e^2+r := by
+  have he0 : 0 ≤ e := (norm_nonneg _).trans he
+  have hfac : (p^2+c)-(a^2+b) = (2*a)*(p-a)+(p-a)^2+(c-b) := by ring
+  rw [hfac]
+  calc
+    ‖2*a*(p-a)+(p-a)^2+(c-b)‖ ≤ ‖2*a*(p-a)+(p-a)^2‖+‖c-b‖ :=
+      norm_add_le _ _
+    _ ≤ ‖2*a*(p-a)‖+‖(p-a)^2‖+‖c-b‖ :=
+      add_le_add_right (norm_add_le _ _) _
+    _ ≤ 2*‖a‖*e+e^2+r := by
+      rw [norm_mul,norm_mul,norm_pow]
+      norm_num
+      exact add_le_add
+        (add_le_add (mul_le_mul_of_nonneg_left he (by positivity))
+          (pow_le_pow_left₀ (norm_nonneg _) he 2)) hr
+
+/-- The parameter derivative enclosure retains the mixed error term. -/
+theorem tangent_disk_error (p a j b : ℂ) (e f : ℝ)
+    (he : ‖p-a‖ ≤ e) (hf : ‖j-b‖ ≤ f) :
+    ‖(2*p*j+1)-(2*a*b+1)‖ ≤ 2*(‖a‖*f+‖b‖*e+e*f) := by
+  have he0 : 0 ≤ e := (norm_nonneg _).trans he
+  have hf0 : 0 ≤ f := (norm_nonneg _).trans hf
+  have hfac : (2*p*j+1)-(2*a*b+1) =
+      2*(a*(j-b)+b*(p-a)+(p-a)*(j-b)) := by ring
+  rw [hfac,norm_mul]
+  norm_num
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  calc
+    ‖a*(j-b)+b*(p-a)+(p-a)*(j-b)‖ ≤
+        ‖a*(j-b)+b*(p-a)‖+‖(p-a)*(j-b)‖ := norm_add_le _ _
+    _ ≤ ‖a*(j-b)‖+‖b*(p-a)‖+‖(p-a)*(j-b)‖ :=
+      add_le_add_right (norm_add_le _ _) _
+    _ ≤ _ := by
+      simp only [norm_mul]
+      exact add_le_add
+        (add_le_add (mul_le_mul_of_nonneg_left hf (norm_nonneg _))
+          (mul_le_mul_of_nonneg_left he (norm_nonneg _)))
+        (mul_le_mul he hf (norm_nonneg _) he0)
+
+/-- A dyadic interval is encoded by its finite binary address. -/
+def DyadicPrefix (v w : List Bool) : Prop := w.take v.length = v
+
+instance (v w : List Bool) : Decidable (DyadicPrefix v w) :=
+  inferInstanceAs (Decidable (w.take v.length = v))
+
+theorem nested_prefix_of_length (v a w : List Bool)
+    (hv : DyadicPrefix v w) (ha : DyadicPrefix a w)
+    (h : v.length ≤ a.length) : DyadicPrefix v a := by
+  unfold DyadicPrefix at *
+  rw [← ha,List.take_take,min_eq_left h,hv]
+
+theorem dyadic_prefix_trans (v a w : List Bool)
+    (hv : DyadicPrefix v a) (ha : DyadicPrefix a w) : DyadicPrefix v w := by
+  have hlen : v.length ≤ a.length := by
+    have h := congrArg List.length hv
+    simp only [DyadicPrefix,List.length_take] at h
+    omega
+  unfold DyadicPrefix at *
+  rw [← min_eq_left hlen,← List.take_take,ha,hv]
+
+/-- A path's signed sum depends only on its deepest active ancestor.
+Hence no exhaustive traversal of empty dyadic leaves is needed. -/
+theorem deepest_active_prefix (s : Finset (List Bool)) (w : List Bool)
+    (h : (s.filter (fun v => DyadicPrefix v w)).Nonempty) :
+    ∃ a ∈ s, DyadicPrefix a w ∧
+      s.filter (fun v => DyadicPrefix v w) =
+        s.filter (fun v => DyadicPrefix v a) := by
+  classical
+  obtain ⟨a,ha,hm⟩ := Finset.exists_max_image
+    (s.filter (fun v => DyadicPrefix v w)) List.length h
+  have ha' := Finset.mem_filter.mp ha
+  refine ⟨a,ha'.1,ha'.2,?_⟩
+  ext v
+  simp only [Finset.mem_filter]
+  constructor
+  · rintro ⟨hv,hvw⟩
+    exact ⟨hv,nested_prefix_of_length v a w hvw ha'.2
+      (hm v (Finset.mem_filter.mpr ⟨hv,hvw⟩))⟩
+  · rintro ⟨hv,hva⟩
+    exact ⟨hv,dyadic_prefix_trans v a w hva ha'.2⟩
+
+theorem signed_path_collapse (s : Finset (List Bool)) (w : List Bool)
+    (f : List Bool → ℂ) :
+    (∑ v ∈ s.filter (fun v => DyadicPrefix v w), f v) = 0 ∨
+      ∃ a ∈ s, DyadicPrefix a w ∧
+        (∑ v ∈ s.filter (fun v => DyadicPrefix v w), f v) =
+          ∑ v ∈ s.filter (fun v => DyadicPrefix v a), f v := by
+  classical
+  by_cases h : (s.filter (fun v => DyadicPrefix v w)).Nonempty
+  · obtain ⟨a,ha,haw,he⟩ := deepest_active_prefix s w h
+    exact Or.inr ⟨a,ha,haw,by rw [he]⟩
+  · left
+    have he : s.filter (fun v => DyadicPrefix v w) = ∅ :=
+      Finset.not_nonempty_iff_eq_empty.mp h
+    rw [he,Finset.sum_empty]
+
+/-- The algebraic positive-orbit mechanism behind a quadratic tangent
+lower bound: no cancellation in the reciprocal orbit increments. -/
+theorem positive_ratio_step (x y d d' t : ℝ)
+    (hx : 0 < x) (hxy : x ≤ y) (hd : 0 < d)
+    (ht : 0 ≤ t) (he : d' = (x+y)*d) :
+    x*t/d+y/d' ≤ y*(2*x*t+1)/d' := by
+  have hy : 0 < y := hx.trans_le hxy
+  have hdp : 0 < d' := by rw [he]; positivity
+  have hmul : (x+y)*(x*t) ≤ 2*y*(x*t) :=
+    mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+  apply (le_div_iff₀ hdp).2
+  have hfirst : (x*t/d)*d' = (x+y)*(x*t) := by
+    rw [he]
+    field_simp
+    <;> ring
+  have hsecond : (y/d')*d' = y := div_mul_cancel₀ _ hdp.ne'
+  rw [add_mul,hfirst,hsecond]
+  nlinarith only [hmul]
+
+/-- The sum of reciprocal positive increments is at least the square
+of their count divided by the total increment budget. -/
+theorem reciprocal_increment_mass {ι : Type*} (s : Finset ι) (d : ι → ℝ)
+    (T : ℝ) (hd : ∀ i ∈ s, 0 < d i)
+    (hT : ∑ i ∈ s, d i ≤ T) :
+    (s.card:ℝ)^2 ≤ T * ∑ i ∈ s, (d i)⁻¹ := by
+  have h := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul s
+    (r:=fun _ : ι => (1:ℝ)) (f:=d) (g:=fun i => (d i)⁻¹)
+    (fun i hi => (hd i hi).le) (fun i hi => inv_nonneg.mpr (hd i hi).le)
+    (fun i hi => by rw [mul_inv_cancel₀ (hd i hi).ne']; norm_num)
+  have hs : 0 ≤ ∑ i ∈ s, (d i)⁻¹ :=
+    Finset.sum_nonneg (fun i hi => inv_nonneg.mpr (hd i hi).le)
+  have h' : (s.card:ℝ)^2 ≤ (∑ i ∈ s, d i) * ∑ i ∈ s, (d i)⁻¹ := by
+    simpa using h
+  exact h'.trans (mul_le_mul_of_nonneg_right hT hs)
 
 end
 end PhaseLockedEscapeShells
