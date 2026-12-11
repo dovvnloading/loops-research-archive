@@ -340,5 +340,209 @@ theorem fixed_band_mass_bound (n : ℕ) (hn : 0 < n) (N : ℕ) :
       nlinarith [(hb k).1, (hb k).2, mul_nonneg (Nat.cast_nonneg (α := ℝ) k) (hb k).1]
     _ = _ := by simp
 
+/-! ## Quantitative spectral/physical clock correspondence
+
+For nonnegative coefficients with (k+1)b_k ≤ a, Abel damping at
+t = 1 - 1/N is uniformly within a of the sharp cutoff. The actual
+binomial family has an exact Abel sum, so this yields an all-cutoff
+dyadic law without a Tauberian limiting hypothesis. -/
+
+def partialMass (a r : ℝ) (N : ℕ) : ℝ :=
+  ∑ k ∈ range N, mass a r k
+
+theorem mass_damp (a r t : ℝ) (k : ℕ) :
+    mass a (r*t) k = mass a r k * t^(k+1) := by
+  unfold mass
+  rw [mul_pow]
+  ring
+
+theorem power_loss_le {t : ℝ} (ht0 : 0 ≤ t) (j : ℕ) :
+    1-t^j ≤ (j:ℝ)*(1-t) := by
+  have h := one_add_mul_sub_le_pow (a := t) (by linarith : -1 ≤ t) j
+  linarith
+
+/-- An all-cutoff estimate, with the geometric damping chosen so that
+N(1-t)=1. The upper/lower errors do not grow with N. -/
+theorem abel_cutoff {a r t : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (ht0 : 0 ≤ t) (ht1 : t < 1)
+    {N : ℕ} (hN : 0 < N) (hc : (N:ℝ)*(1-t)=1) :
+    |partialMass a r N - (1-(1-r*t)^a)| ≤ a := by
+  have hrt0 : 0 ≤ r*t := mul_nonneg hr0 ht0
+  have hrt1 : r*t < 1 := (mul_le_of_le_one_right hr0 ht1.le).trans_lt hr1
+  have hNreal : (0:ℝ) < N := by exact_mod_cast hN
+  let A : ℝ := 1-(1-r*t)^a
+  have hA : HasSum (mass a (r*t)) A := mass_hasSum a (r*t) hrt0 hrt1
+  have hb (k : ℕ) := mass_bounds ha0 ha1 hr0 hr1.le k
+  have hd (k : ℕ) := mass_bounds ha0 ha1 hrt0 hrt1.le k
+  have hsum : partialMass a (r*t) N ≤ A := by
+    unfold partialMass
+    rw [← hA.tsum_eq]
+    exact hA.summable.sum_le_tsum _ (fun k _ => (hd k).1)
+  have hlow (k : ℕ) : mass a r k - mass a (r*t) k ≤ a*(1-t) := by
+    rw [mass_damp]
+    have hp := power_loss_le ht0 (k+1)
+    push_cast at hp
+    calc
+      mass a r k - mass a r k * t^(k+1) =
+          mass a r k * (1-t^(k+1)) := by ring
+      _ ≤ mass a r k * (((k:ℝ)+1)*(1-t)) :=
+          mul_le_mul_of_nonneg_left hp (hb k).1
+      _ = (((k:ℝ)+1)*mass a r k)*(1-t) := by ring
+      _ ≤ a*(1-t) := mul_le_mul_of_nonneg_right (hb k).2 (by linarith)
+  have hlowSum : partialMass a r N - partialMass a (r*t) N ≤ a := by
+    unfold partialMass
+    rw [← Finset.sum_sub_distrib]
+    calc
+      _ ≤ ∑ k ∈ range N, a*(1-t) := Finset.sum_le_sum (fun k _ => hlow k)
+      _ = a := by
+        simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+        calc
+          (N:ℝ)*(a*(1-t)) = a*((N:ℝ)*(1-t)) := by ring
+          _ = a := by rw [hc, mul_one]
+  have hpart : partialMass a (r*t) N ≤ partialMass a r N := by
+    unfold partialMass
+    apply Finset.sum_le_sum
+    intro k hk
+    rw [mass_damp]
+    exact mul_le_of_le_one_right (hb k).1 (pow_le_one₀ ht0 ht1.le)
+  have htail : HasSum (fun k : ℕ => mass a (r*t) (k+N))
+      (A-partialMass a (r*t) N) := (hasSum_nat_add_iff' N).mpr hA
+  have hgeo : HasSum (fun k : ℕ => (a/(N:ℝ))*t^k)
+      ((a/(N:ℝ))*(1-t)⁻¹) :=
+    (hasSum_geometric_of_norm_lt_one (show ‖t‖ < 1 by
+      rw [Real.norm_eq_abs, abs_of_nonneg ht0]; exact ht1)).mul_left _
+  have hcompare (k : ℕ) :
+      mass a (r*t) (k+N) ≤ (a/(N:ℝ))*t^k := by
+    rw [mass_damp]
+    have hbn : mass a r (k+N) ≤ a/(N:ℝ) := by
+      apply (le_div_iff₀ hNreal).2
+      have hh := (hb (k+N)).2
+      push_cast at hh
+      have hle : (N:ℝ) ≤ (k:ℝ)+(N:ℝ)+1 := by positivity
+      have hm := mul_le_mul_of_nonneg_right hle (hb (k+N)).1
+      nlinarith
+    have ht : t^(k+N+1) ≤ t^k :=
+      pow_le_pow_of_le_one ht0 ht1.le (by omega)
+    exact mul_le_mul hbn ht (pow_nonneg ht0 _) (div_nonneg ha0 hNreal.le)
+  have hgval : (a/(N:ℝ))*(1-t)⁻¹ = a := by
+    have he : (N:ℝ) ≠ 0 := hNreal.ne'
+    have htne : 1-t ≠ 0 := by linarith
+    field_simp
+    nlinarith [hc]
+  have htailBound : A-partialMass a (r*t) N ≤ a := by
+    rw [← htail.tsum_eq, ← hgval, ← hgeo.tsum_eq]
+    exact htail.summable.tsum_le_tsum hcompare hgeo.summable
+  change |partialMass a r N - A| ≤ a
+  rw [abs_le]
+  constructor <;> linarith
+
+theorem dyadic_damping_clock (m : ℕ) :
+    ((2^m : ℕ):ℝ)*(1-radius m)=1 := by
+  rw [radius, sub_sub_cancel, Nat.cast_pow, Nat.cast_ofNat, ← mul_pow]
+  norm_num
+
+theorem dyadic_abel_cutoff (n m : ℕ) (hn : 0 < n) :
+    |partialMass (alpha n) (radius n) (2^m) -
+      (1-(1-radius n*radius m)^alpha n)| ≤ alpha n := by
+  have hm : 0 ≤ radius m ∧ radius m < 1 := by
+    cases m with
+    | zero => norm_num [radius]
+    | succ m => exact radius_bounds _ (by omega)
+  exact abel_cutoff (alpha_bounds n hn).1.le (alpha_bounds n hn).2
+    (radius_bounds n hn).1 (radius_bounds n hn).2 hm.1 hm.2
+    (by positivity) (dyadic_damping_clock m)
+
+def clockValue (n m : ℕ) : ℝ := ((1/2:ℝ)^(min n m))^alpha n
+
+theorem two_root_upper (n : ℕ) (hn : 0 < n) :
+    (2:ℝ)^alpha n ≤ 1+alpha n := by
+  have ha := alpha_bounds n hn
+  have hn0 : (n:ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  have hm : (n:ℝ)*alpha n = 1 := by unfold alpha; exact mul_inv_cancel₀ hn0
+  have hb := one_add_mul_le_pow (a := alpha n) (by linarith [ha.1] : -2 ≤ alpha n) n
+  rw [hm] at hb
+  have hb' : (2:ℝ) ≤ (1+alpha n)^n := by linarith
+  have he : ((1+alpha n)^n)^alpha n = 1+alpha n := by
+    rw [← Real.rpow_natCast_mul (by linarith [ha.1] : 0 ≤ 1+alpha n), hm, Real.rpow_one]
+  exact (Real.rpow_le_rpow (by norm_num) hb' ha.1.le).trans_eq he
+
+theorem dyadic_base_squeeze (n m : ℕ) :
+    (1/2:ℝ)^(min n m) ≤ 1-radius n*radius m ∧
+    1-radius n*radius m ≤ 2*(1/2:ℝ)^(min n m) := by
+  let x : ℝ := (1/2:ℝ)^n
+  let y : ℝ := (1/2:ℝ)^m
+  have hx0 : 0 ≤ x := by dsimp [x]; positivity
+  have hy0 : 0 ≤ y := by dsimp [y]; positivity
+  have hx1 : x ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  have hy1 : y ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  have hxy0 := mul_nonneg hx0 hy0
+  have hxyx := mul_le_of_le_one_right hx0 hy1
+  have hxyy := mul_le_of_le_one_left hy0 hx1
+  change (1/2:ℝ)^(min n m) ≤ 1-(1-x)*(1-y) ∧
+    1-(1-x)*(1-y) ≤ 2*(1/2:ℝ)^(min n m)
+  rcases le_total n m with h | h
+  · rw [min_eq_left h]
+    change x ≤ 1-(1-x)*(1-y) ∧ 1-(1-x)*(1-y) ≤ 2*x
+    have hyx : y ≤ x := pow_le_pow_of_le_one (by norm_num) (by norm_num) h
+    constructor <;> nlinarith
+  · rw [min_eq_right h]
+    change y ≤ 1-(1-x)*(1-y) ∧ 1-(1-x)*(1-y) ≤ 2*y
+    have hxy : x ≤ y := pow_le_pow_of_le_one (by norm_num) (by norm_num) h
+    constructor <;> nlinarith
+
+/-- Uniform dyadic spectral law: at every resolution m, the absolute
+coefficient-mass error is at most 2/n, even for m much larger than n. -/
+theorem spectral_clock (n m : ℕ) (hn : 0 < n) :
+    |partialMass (alpha n) (radius n) (2^m) - (1-clockValue n m)| ≤
+      2*alpha n := by
+  have ha := alpha_bounds n hn
+  let D : ℝ := (1/2:ℝ)^(min n m)
+  have hD0 : 0 ≤ D := by dsimp [D]; positivity
+  have hD1 : D ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  have hcl0 : 0 ≤ D^alpha n := Real.rpow_nonneg hD0 _
+  have hcl1 : D^alpha n ≤ 1 := Real.rpow_le_one hD0 hD1 ha.1.le
+  have hbase := dyadic_base_squeeze n m
+  have hlo : D^alpha n ≤ (1-radius n*radius m)^alpha n :=
+    Real.rpow_le_rpow hD0 hbase.1 ha.1.le
+  have hup : (1-radius n*radius m)^alpha n ≤ (2*D)^alpha n :=
+    Real.rpow_le_rpow (hD0.trans hbase.1) hbase.2 ha.1.le
+  rw [Real.mul_rpow (by norm_num : 0 ≤ (2:ℝ)) hD0] at hup
+  have hmul := mul_le_mul_of_nonneg_right (two_root_upper n hn) hcl0
+  have hsmall := mul_le_mul_of_nonneg_left hcl1 ha.1.le
+  have hdiff : (1-radius n*radius m)^alpha n - D^alpha n ≤ alpha n := by
+    nlinarith
+  have h := dyadic_abel_cutoff n m hn
+  rw [abs_le] at h ⊢
+  change - (2*alpha n) ≤ partialMass (alpha n) (radius n) (2^m) -
+    (1-D^alpha n) ∧ partialMass (alpha n) (radius n) (2^m) -
+    (1-D^alpha n) ≤ 2*alpha n
+  constructor <;> linarith [h.1,h.2]
+
+/-- The actual radial physical readout at an exterior point (not a
+formal coefficient model) is the complement of the Abel sum. -/
+theorem radial_readout (a r t : ℝ) (ht : 0 < t) (hr0 : 0 ≤ r)
+    (hr1 : r < 1) (ht1 : t ≤ 1) :
+    (t:ℂ)*chart a r ((t:ℂ)⁻¹) = (((1-r*t)^a : ℝ):ℂ) := by
+  have htn : (t:ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+  have hb : 0 ≤ 1-r*t := by
+    have h := mul_le_of_le_one_right hr0 ht1
+    linarith
+  unfold chart
+  rw [← mul_assoc, mul_inv_cancel₀ htn, one_mul, div_inv_eq_mul,
+    ← Complex.ofReal_mul, ← Complex.ofReal_one, ← Complex.ofReal_sub,
+    ← Complex.ofReal_cpow hb]
+
+theorem radial_spectral_comparison (n m : ℕ) (hn : 0 < n) (hm : 0 < m) :
+    |partialMass (alpha n) (radius n) (2^m) -
+      (1-((radius m:ℂ)*family n ((radius m:ℂ)⁻¹)).re)| ≤ alpha n := by
+  have ht : 0 < radius m := by
+    unfold radius
+    have hh : (1/2:ℝ)^m < 1 := pow_lt_one₀ (by norm_num) (by norm_num) hm.ne'
+    linarith
+  rw [family, radial_readout _ _ _ ht (radius_bounds n hn).1
+    (radius_bounds n hn).2 (radius_bounds m hm).2.le, Complex.ofReal_re]
+  exact dyadic_abel_cutoff n m hn
+
+
 end
 end PrimeEndEnergyBlindness

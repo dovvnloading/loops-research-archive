@@ -6642,7 +6642,17 @@
         "family_mass",
         "family_energy",
         "weighted_block_bound",
-        "fixed_band_mass_bound"
+        "fixed_band_mass_bound",
+        "mass_damp",
+        "power_loss_le",
+        "abel_cutoff",
+        "dyadic_damping_clock",
+        "dyadic_abel_cutoff",
+        "two_root_upper",
+        "dyadic_base_squeeze",
+        "spectral_clock",
+        "radial_readout",
+        "radial_spectral_comparison"
       ]
     },
     "obligations": [
