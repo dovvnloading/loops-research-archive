@@ -604,21 +604,21 @@ def harmonicFill (g : ℂ → ℂ) (r : ℝ) (z : ℂ) : ℂ :=
 
 /-- A holomorphic test whose real part equals a directional projection of
 the harmonic fill, including in the interior. -/
-def supportTest (g : ℂ → ℂ) (r : ℝ) (λ z : ℂ) : ℂ :=
-  λ*g z+((r:ℂ)*conj λ)*z
+def supportTest (g : ℂ → ℂ) (r : ℝ) (lam z : ℂ) : ℂ :=
+  lam*g z+((r:ℂ)*conj lam)*z
 
-theorem support_test_re (g : ℂ → ℂ) (r : ℝ) (λ z : ℂ) :
-    (supportTest g r λ z).re = (λ*harmonicFill g r z).re := by
+theorem support_test_re (g : ℂ → ℂ) (r : ℝ) (lam z : ℂ) :
+    (supportTest g r lam z).re = (lam*harmonicFill g r z).re := by
   simp only [supportTest,harmonicFill,Complex.add_re,Complex.add_im,
     Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
     Complex.conj_re,Complex.conj_im]
   ring
 
-theorem support_test_analytic (g : ℂ → ℂ) (r : ℝ) (λ : ℂ)
+theorem support_test_analytic (g : ℂ → ℂ) (r : ℝ) (lam : ℂ)
     (hg : DiffContOnCl ℂ g (ball 0 1)) :
-    DiffContOnCl ℂ (supportTest g r λ) (ball 0 1) := by
-  have h1 : Differentiable ℂ (fun w : ℂ => λ*w) := by fun_prop
-  have h2 : Differentiable ℂ (fun z : ℂ => ((r:ℂ)*conj λ)*z) := by fun_prop
+    DiffContOnCl ℂ (supportTest g r lam) (ball 0 1) := by
+  have h1 : Differentiable ℂ (fun w : ℂ => lam*w) := by fun_prop
+  have h2 : Differentiable ℂ (fun z : ℂ => ((r:ℂ)*conj lam)*z) := by fun_prop
   exact (h1.comp_diffContOnCl hg).add h2.diffContOnCl
 
 /-- The eventually-at-every-depth interior approach condition. This is
@@ -632,37 +632,37 @@ def InteriorApproach (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ) (u x : ℂ) : P
 /-- Directional support survives on the rim at every sufficiently large
 depth, for every fixed positive angular window and error tolerance. -/
 theorem directional_rim_support (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ)
-    (u x λ : ℂ) (hu : ‖u‖ = 1) (hλ : ‖λ‖ = 1) (B : ℝ)
+    (u x lam : ℂ) (hu : ‖u‖ = 1) (hlam : ‖lam‖ = 1) (B : ℝ)
     (hg : ∀ n, DiffContOnCl ℂ (g n) (ball 0 1))
     (hB : ∀ n v, ‖v‖ = 1 → ‖harmonicFill (g n) (r n) v‖ ≤ B)
     (hx : InteriorApproach g r u x)
     (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∃ v : ℂ, ‖v‖ = 1 ∧ ‖v-u‖ < δ ∧
-      (λ*x).re-ε < (λ*harmonicFill (g n) (r n) v).re := by
-  let f := fun n => supportTest (g n) (r n) λ
+      (lam*x).re-ε < (lam*harmonicFill (g n) (r n) v).re := by
+  let f := fun n => supportTest (g n) (r n) lam
   have ha : ∀ n, DiffContOnCl ℂ (f n) (ball 0 1) :=
-    fun n => support_test_analytic (g n) (r n) λ (hg n)
+    fun n => support_test_analytic (g n) (r n) lam (hg n)
   have hb : ∀ n v, ‖v‖ = 1 → (f n v).re ≤ B := by
     intro n v hv
-    change (supportTest (g n) (r n) λ v).re ≤ B
+    change (supportTest (g n) (r n) lam v).re ≤ B
     rw [support_test_re]
-    have hh := Complex.re_le_norm (λ*harmonicFill (g n) (r n) v)
-    rw [norm_mul,hλ,one_mul] at hh
+    have hh := Complex.re_le_norm (lam*harmonicFill (g n) (r n) v)
+    rw [norm_mul,hlam,one_mul] at hh
     exact hh.trans (hB n v hv)
   have hc : ∀ η : ℝ, 0 < η → ∃ N : ℕ, ∀ n ≥ N,
-      ∃ z : ℂ, ‖z‖ < 1 ∧ ‖z-u‖ < η ∧ (λ*x).re-η < (f n z).re := by
+      ∃ z : ℂ, ‖z‖ < 1 ∧ ‖z-u‖ < η ∧ (lam*x).re-η < (f n z).re := by
     intro η hη
     obtain ⟨N,hN⟩ := hx η hη
     refine ⟨N,?_⟩
     intro n hn
     obtain ⟨z,hz,hzu,hzx⟩ := hN n hn
     refine ⟨z,hz,hzu,?_⟩
-    have hh := Complex.re_le_norm (λ*(x-harmonicFill (g n) (r n) z))
-    rw [norm_mul,hλ,one_mul,norm_sub_rev,mul_sub,Complex.sub_re] at hh
-    change (λ*x).re-η < (supportTest (g n) (r n) λ z).re
+    have hh := Complex.re_le_norm (lam*(x-harmonicFill (g n) (r n) z))
+    rw [norm_mul,hlam,one_mul,norm_sub_rev,mul_sub,Complex.sub_re] at hh
+    change (lam*x).re-η < (supportTest (g n) (r n) lam z).re
     rw [support_test_re]
     linarith
-  obtain ⟨N,hN⟩ := eventual_rim_support f u hu B (λ*x).re ha hb hc δ ε hδ hε
+  obtain ⟨N,hN⟩ := eventual_rim_support f u hu B (lam*x).re ha hb hc δ ε hδ hε
   refine ⟨N,?_⟩
   intro n hn
   obtain ⟨v,hv,hvu,hval⟩ := hN n hn
@@ -673,22 +673,22 @@ theorem directional_rim_support (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ)
 depth, and at EVERY sufficiently large depth. This avoids any exchange
 of limsup and liminf or a presumed uniform boundary extension. -/
 theorem synchronized_directional_collision
-    (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ) (u x y λ : ℂ)
-    (hu : ‖u‖ = 1) (hλ : ‖λ‖ = 1) (B : ℝ)
+    (g : ℕ → ℂ → ℂ) (r : ℕ → ℝ) (u x y lam : ℂ)
+    (hu : ‖u‖ = 1) (hlam : ‖lam‖ = 1) (B : ℝ)
     (hg : ∀ n, DiffContOnCl ℂ (g n) (ball 0 1))
     (hB : ∀ n v, ‖v‖ = 1 → ‖harmonicFill (g n) (r n) v‖ ≤ B)
     (hx : InteriorApproach g r u x) (hy : InteriorApproach g r u y)
     (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∃ v w : ℂ, ‖v‖ = 1 ∧ ‖w‖ = 1 ∧
       ‖v-u‖ < δ/2 ∧ ‖w-u‖ < δ/2 ∧ ‖v-w‖ < δ ∧
-      (λ*(x-y)).re-ε <
+      (lam*(x-y)).re-ε <
         ‖harmonicFill (g n) (r n) v-harmonicFill (g n) (r n) w‖ := by
   have hδ2 : 0 < δ/2 := by positivity
   have hε2 : 0 < ε/2 := by positivity
-  obtain ⟨N₁,h₁⟩ := directional_rim_support g r u x λ hu hλ B hg hB hx
+  obtain ⟨N₁,h₁⟩ := directional_rim_support g r u x lam hu hlam B hg hB hx
     (δ/2) (ε/2) hδ2 hε2
-  have hnλ : ‖-λ‖ = 1 := by simpa using hλ
-  obtain ⟨N₂,h₂⟩ := directional_rim_support g r u y (-λ) hu hnλ B hg hB hy
+  have hnlam : ‖-lam‖ = 1 := by simpa using hlam
+  obtain ⟨N₂,h₂⟩ := directional_rim_support g r u y (-lam) hu hnlam B hg hB hy
     (δ/2) (ε/2) hδ2 hε2
   refine ⟨max N₁ N₂,?_⟩
   intro n hn
@@ -700,8 +700,8 @@ theorem synchronized_directional_collision
     rw [he,norm_sub_rev u w] at hh
     linarith
   · have hh := Complex.re_le_norm
-      (λ*(harmonicFill (g n) (r n) v-harmonicFill (g n) (r n) w))
-    rw [norm_mul,hλ,one_mul,mul_sub,Complex.sub_re] at hh
+      (lam*(harmonicFill (g n) (r n) v-harmonicFill (g n) (r n) w))
+    rw [norm_mul,hlam,one_mul,mul_sub,Complex.sub_re] at hh
     rw [neg_mul,Complex.neg_re,neg_mul,Complex.neg_re] at hwval
     rw [mul_sub,Complex.sub_re]
     linarith
@@ -709,27 +709,27 @@ theorem synchronized_directional_collision
 /-- A unit complex direction realizing Euclidean separation, with no
 choice of angle or trigonometric inverse. -/
 theorem exists_separating_unit (x y : ℂ) :
-    ∃ λ : ℂ, ‖λ‖ = 1 ∧ (λ*(x-y)).re = ‖x-y‖ := by
+    ∃ lam : ℂ, ‖lam‖ = 1 ∧ (lam*(x-y)).re = ‖x-y‖ := by
   by_cases he : x = y
   · exact ⟨1,norm_one,by simp [he]⟩
   · let d := x-y
     have hd : 0 < ‖d‖ := norm_pos_iff.mpr (sub_ne_zero.mpr he)
-    let λ := conj d/(‖d‖:ℂ)
+    let lam := conj d/(‖d‖:ℂ)
     have hnorm : ‖(‖d‖:ℂ)‖ = ‖d‖ := by simp [abs_of_nonneg (norm_nonneg d)]
-    have hλ : ‖λ‖ = 1 := by
-      dsimp [λ]
+    have hlam : ‖lam‖ = 1 := by
+      dsimp [lam]
       rw [norm_div,Complex.norm_conj,hnorm,div_self hd.ne']
     have hc : (‖d‖:ℂ) ≠ 0 := by exact_mod_cast hd.ne'
-    have hm : λ*d = (‖d‖:ℂ) := by
-      dsimp [λ]
+    have hm : lam*d = (‖d‖:ℂ) := by
+      dsimp [lam]
       calc
         conj d/(‖d‖:ℂ)*d = (d*conj d)/(‖d‖:ℂ) := by ring
         _ = (‖d‖:ℂ) := by
           rw [Complex.mul_conj,Complex.normSq_eq_norm_sq]
           push_cast
           field_simp
-    refine ⟨λ,hλ,?_⟩
-    change (λ*d).re = ‖d‖
+    refine ⟨lam,hlam,?_⟩
+    change (lam*d).re = ‖d‖
     rw [hm,Complex.ofReal_re]
 
 /-- Euclidean same-depth version: all pairs of eventually approachable
@@ -746,8 +746,8 @@ theorem synchronized_euclidean_collision
       ‖v-u‖ < δ/2 ∧ ‖w-u‖ < δ/2 ∧ ‖v-w‖ < δ ∧
       ‖x-y‖-ε <
         ‖harmonicFill (g n) (r n) v-harmonicFill (g n) (r n) w‖ := by
-  obtain ⟨λ,hλ,hsep⟩ := exists_separating_unit x y
-  simpa only [hsep] using synchronized_directional_collision g r u x y λ hu hλ B
+  obtain ⟨lam,hlam,hsep⟩ := exists_separating_unit x y
+  simpa only [hsep] using synchronized_directional_collision g r u x y lam hu hlam B
     hg hB hx hy δ ε hδ hε
 
 end
@@ -772,27 +772,27 @@ theorem finite_rim_width_bound (g : ℂ → ℂ) (r : ℝ) (u z t : ℂ)
       ‖harmonicFill g r v-harmonicFill g r w‖ ≤ D) :
     ‖harmonicFill g r z-harmonicFill g r t‖ ≤
       D+K*((1-(z*conj u).re)+(1-(t*conj u).re)) := by
-  obtain ⟨λ,hλ,hsep⟩ := exists_separating_unit (harmonicFill g r z) (harmonicFill g r t)
-  let p := supportTest g r λ
-  let q := supportTest g r (-λ)
-  have ha : DiffContOnCl ℂ p (ball 0 1) := support_test_analytic g r λ hg
-  have hb : DiffContOnCl ℂ q (ball 0 1) := support_test_analytic g r (-λ) hg
-  have hp (v : ℂ) : (p v).re = (λ*harmonicFill g r v).re := support_test_re g r λ v
+  obtain ⟨lam,hlam,hsep⟩ := exists_separating_unit (harmonicFill g r z) (harmonicFill g r t)
+  let p := supportTest g r lam
+  let q := supportTest g r (-lam)
+  have ha : DiffContOnCl ℂ p (ball 0 1) := support_test_analytic g r lam hg
+  have hb : DiffContOnCl ℂ q (ball 0 1) := support_test_analytic g r (-lam) hg
+  have hp (v : ℂ) : (p v).re = (lam*harmonicFill g r v).re := support_test_re g r lam v
   have hq (v : ℂ) : (q v).re = -(p v).re := by
     dsimp [q]
     rw [support_test_re,neg_mul,Complex.neg_re,hp]
   have hpr : ∀ v, ‖v‖ = 1 → (p v).re ≤ B := by
     intro v hv
     rw [hp]
-    have hh := Complex.re_le_norm (λ*harmonicFill g r v)
-    rw [norm_mul,hλ,one_mul] at hh
+    have hh := Complex.re_le_norm (lam*harmonicFill g r v)
+    rw [norm_mul,hlam,one_mul] at hh
     exact hh.trans (hB v hv)
   have hqr : ∀ v, ‖v‖ = 1 → (q v).re ≤ B := by
     intro v hv
-    change (supportTest g r (-λ) v).re ≤ B
+    change (supportTest g r (-lam) v).re ≤ B
     rw [support_test_re]
-    have hh := Complex.re_le_norm ((-λ)*harmonicFill g r v)
-    rw [norm_mul,norm_neg,hλ,one_mul] at hh
+    have hh := Complex.re_le_norm ((-lam)*harmonicFill g r v)
+    rw [norm_mul,norm_neg,hlam,one_mul] at hh
     exact hh.trans (hB v hv)
   have htl := real_part_maximum q hb B hqr t ht
   rw [hq] at htl
@@ -815,8 +815,8 @@ theorem finite_rim_width_bound (g : ℂ → ℂ) (r : ℝ) (u z t : ℂ)
         linarith
       have hwd := hwidth v w hv hw hdist
       have hh := Complex.re_le_norm
-        (λ*(harmonicFill g r v-harmonicFill g r w))
-      rw [norm_mul,hλ,one_mul,mul_sub,Complex.sub_re] at hh
+        (lam*(harmonicFill g r v-harmonicFill g r w))
+      rw [norm_mul,hlam,one_mul,mul_sub,Complex.sub_re] at hh
       rw [hq,hp v,hp w]
       linarith
     have hgapq : B ≤ -(p v).re+D+K*(δ/2)^2/2 := by
