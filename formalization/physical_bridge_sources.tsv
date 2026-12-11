@@ -138,6 +138,8 @@ formalization/weighted/DepthGateTower.lean	DEPTH
 formalization/weighted/DepthThreeClosure.lean	METADATA
 formalization/weighted/DepthThreeReal.lean	METADATA
 formalization/weighted/DepthThreeRemainder.lean	METADATA
+formalization/weighted/DyadicFaberOperator.lean	METADATA
+formalization/weighted/DyadicGrunskySidebands.lean	METADATA
 formalization/weighted/FiniteFirstReturnBounds.lean	METADATA
 formalization/weighted/FiniteMarkovCorrelation.lean	FINITE-CORRELATION CLONE-OBSERVABLE RANDOM-CLOCK
 formalization/weighted/FiniteMarkovFibers.lean	REAL-FIBERS
@@ -187,6 +189,7 @@ formalization/weighted/GlobalWindowSecant.lean	METADATA
 formalization/weighted/GlobalWindowSignedChart.lean	METADATA
 formalization/weighted/GlobalWindowThickness.lean	METADATA
 formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
+formalization/weighted/GrunskyResonance.lean	METADATA
 formalization/weighted/KKLMarkedContourGrowth.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
