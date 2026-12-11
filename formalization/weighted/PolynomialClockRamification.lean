@@ -62,15 +62,13 @@ theorem shape_degrees {c d : ℂ} {p u v : P} (hp : 0 < p.natDegree)
 theorem shape_derivative_left {c d : ℂ} {p u v : P} (h : PairShape c d p u v) :
     p.derivative = u*(u+C 2*(X-C c)*u.derivative) := by
   have e := congrArg derivative h.1
-  simp only [derivative_sub, derivative_C, sub_zero, derivative_mul, derivative_X,
-    derivative_pow, one_sub_zero, one_mul, Nat.reduceSub, Nat.cast_ofNat, pow_one] at e
+  simp [derivative_mul,derivative_pow] at e
   linear_combination e
 
 theorem shape_derivative_right {c d : ℂ} {p u v : P} (h : PairShape c d p u v) :
     p.derivative = v*(v+C 2*(X+C c)*v.derivative) := by
   have e := congrArg derivative h.2
-  simp only [derivative_add, derivative_C, add_zero, derivative_mul, derivative_X,
-    derivative_pow, one_mul, Nat.reduceSub, Nat.cast_ofNat, pow_one] at e
+  simp [derivative_mul,derivative_pow] at e
   linear_combination e
 
 /-- The two residual factors are coprime because their two fibers
@@ -82,8 +80,7 @@ theorem shape_coprime {c d : ℂ} {p u v : P} (hd : d ≠ 0)
   have hk : k*(2*d) = 1 := inv_mul_cancel₀ (mul_ne_zero (by norm_num) hd)
   have hkc : C k * (C (2*d) : P) = 1 := by rw [← map_mul,hk,map_one]
   have he : (X+C c)*v^2-(X-C c)*u^2 = C (2*d) := by
-    rw [← h.1, ← h.2, map_mul]
-    norm_num
+    rw [← h.1, ← h.2, show (2*d:ℂ)=d+d by ring,map_add]
     ring
   refine ⟨-(C k*(X-C c)*u), C k*(X+C c)*v, ?_⟩
   calc
@@ -113,7 +110,7 @@ theorem shape_derivative_exhaustion {c d : ℂ} {p u v : P} (hd : d ≠ 0)
   refine ⟨a.coeff 0,?_,?_⟩
   · intro hz
     apply ha0
-    simp [hac,hz]
+    rw [hac,hz,map_zero]
   · rwa [← hac]
 
 theorem shape_critical_values {c d : ℂ} {p u v : P} (hd : d ≠ 0)
@@ -247,7 +244,7 @@ theorem odd_three_edges {c d : ℂ} {A B D E : P}
       have e : (a-b)*c=0 := by linear_combination h1-h2
       exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_right hc)
     have e : b*(1+c)=a^2+d := by simpa [haB,hbD] using edge_eval hbd 1
-    have hs : a*(a-1)=0 := by linear_combination -e+h2+heq
+    have hs : a*(a-1)=0 := by linear_combination -e+h2-heq
     have hone := sub_eq_zero.mp ((mul_eq_zero.mp hs).resolve_left ha)
     simpa [hone] using h1
   · obtain ⟨z,hz,hzder⟩ := shape_has_critical_left (by omega) hB
@@ -262,9 +259,9 @@ theorem odd_three_edges {c d : ℂ} {A B D E : P}
     have him := edge_eval hbd z
     rw [hz] at him
     rcases shape_critical_values hd hnD hD _ hcrit with h' | h'
-    · have e' : d^2=0 := by linear_combination him-h'
+    · have e' : d^2=0 := by linear_combination h'-him
       exact False.elim (pow_ne_zero 2 hd e')
-    · have e' : d*(d+2)=0 := by linear_combination him-h'
+    · have e' : d*(d+2)=0 := by linear_combination h'-him
       have hd2 : d = -2 := eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp e').resolve_left hd)
       have hder := edge_derivative_eval hbd c
       rw [shape_mark hB] at hder

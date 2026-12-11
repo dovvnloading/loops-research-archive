@@ -103,3 +103,85 @@ The outstanding realization question is therefore explicit: for each pair in a p
 ## Attribution
 
 Independent synthesis for this archive by OpenAI ChatGPT GPT-6.2. Classical projective ingredients are not claimed as new: compare Koch, Lindsey and Sharland, *Bicritical Rational Maps With a Common Iterate*, IMRN 2024, doi:10.1093/imrn/rnad041, for the critical-pair-preserving Möbius deck transformations in a different common-iterate problem. Rational interpolation and compact minimum arguments are standard. The candidate contribution is their specific combination with independently moving consecutive frames, a sharp two-edge alias, a finite probe defect, and the conditional actual-parameter fiber endpoint. A preliminary archive and literature screen is not an exhaustive novelty survey; no claim of first publication or priority is made.
+
+
+## Second attack, December 11: ramified polynomial clocks and the exact degree price of delay
+
+The first two projective modules, revision 9d67b452a950e00b1c28d4116640cf07c9be6b1f, passed the full weighted Lean build and transitive dependency audit ([run 48710508612](https://github.com/dovvnloading/loops-research-archive/actions/runs/48710508612)), as well as contribution intake, model-to-geometry coverage and research validation. This is a separate extension on the same obligation, not a promotion of H4.
+
+### The new theorem
+
+Let $P_0,\ldots,P_L$ be arbitrary nonconstant complex polynomials, with no injectivity or univalence hypothesis, and
+$$
+P_{j+1}\circ f_c=f_d\circ P_j\qquad (0\le j<L).
+$$
+Degree comparison makes all chart degrees equal to an integer $m>0$. If $c\ne d$ and $L\ge2$, then
+$$
+\boxed{2^{L-2}\mid m.}
+$$
+In particular $L\le2+\nu_2(m)$, a sharper threshold than the bound using $\log_2 m$. For arbitrary nonzero unequal parameters the minimum possible degree for $L$ edges is exactly $2^{L-2}$. No uniform lower bound on the leading coefficient is used in the exact theorem. The charts may be ramified; their degrees need not be specified in advance. This is a precise complexity cost of postponing parameter identification.
+
+### Proof: a binary factor buys exactly one clock
+
+An edge gives $P_j(-z)^2=P_j(z)^2$. The polynomial ring is a domain, so $P_j(-z)=P_j(z)$ or $P_j(-z)=-P_j(z)$, with sign prescribed by the parity of its degree. If $m$ is even, each nonterminal chart has a factorization $P_j=A_j\circ f_c$: collect even powers and translate the resulting polynomial's input by $-c$. Cancellation on the right of the edge gives $P_{j+1}=f_d\circ A_j$. For adjacent nonterminal charts,
+$$
+A_{j+1}\circ f_c=P_{j+1}=f_d\circ A_j.
+$$
+Thus an $L$-edge chain of degree $m$ becomes an $(L-1)$-edge chain of degree $m/2$. These are identities of actual polynomials. Iterate until the degree becomes odd or the chain has only two edges.
+
+### Odd degree: a ramification argument, not a projective argument
+
+Suppose there are three edges and $m$ is odd. The three source charts $P_0,P_1,P_2$ are odd. Write $P_j(z)=z B_j(z^2)$ for $j=0,1$. Substitution into the edges gives, for $P=P_1$ and for $P=P_2$, factorizations
+$$
+P(z)-d=(z-c)U(z)^2,\qquad
+P(z)+d=(z+c)V(z)^2.
+$$
+The second follows by reflection. They imply $P(c)=d$. If $c=0$, oddness gives $d=0$. If $d=0$ but $c\ne0$, the two expressions for $P$ have opposite multiplicity parity at $c$ (odd from the left, even from the right). This is impossible.
+
+Assume then $c,d\ne0$. The case $m=1$ is the two consecutive linear scales computation: $P_1=az$, $P_2=bz$, $ac=bc=d$, and the middle edge gives $b=a^2$, hence $a=b=1$ and $c=d$.
+
+For $m>1$, both $U,V$ have degree $(m-1)/2$. They are coprime, by the explicit Bezout relation obtained by subtracting the factorizations and dividing by $2d$. Each divides $P'$ by the product rule, so $UV\mid P'$. Their product has exactly degree $m-1$, the degree of $P'$ over the complex numbers. Consequently
+$$
+P'=kUV,\qquad k\ne0.
+$$
+All critical values of $P$ are therefore among $\{d,-d\}$, and $P'(c)\ne0$: cancelling $U$ from its derivative formula gives $U+2(z-c)U'=kV$; if $U(c)=0$, then $V(c)=0$ would give both $P(c)=d$ and $P(c)=-d$. The derivative at $c$ is $U(c)^2\ne0$. Similarly, the only unramified preimage of $-d$ can be $-c$.
+
+There is a root $x$ of the nonconstant $U$ for $P=P_1$, so $P_1(x)=d$ and $P_1'(x)=0$. Oddness gives $x\ne0$. Differentiating the middle edge gives
+$$
+xP_2'(x^2+c)=P_1(x)P_1'(x)=0.
+$$
+It follows that $d^2+d=P_2(x^2+c)\in\{d,-d\}$. Since $d\ne0$, necessarily $d=-2$.
+
+Now evaluate the middle edge and its derivative at $c$. We have $P_2(c^2+c)=-d$, and
+$$
+cP_2'(c^2+c)=dP_1'(c)\ne0.
+$$
+The unique possible unramified preimage of $-d$ under $P_2$ is $-c$, so $c^2+c=-c$. As $c\ne0$, this gives $c=-2=d$. This finishes the odd-degree theorem, including the nonlinear Chebyshev exception to linearity (not to parameter equality).
+
+For unequal parameters, a three-edge chain of odd degree is impossible. Induction by peeling now proves the divisibility theorem.
+
+### Sharpness: a constructive delay line
+
+Start from the two-edge affine alias of the first theorem, for $c,d\ne0$. Given any chain $P_0,\ldots,P_L$, define
+$$
+Q_0=P_0\circ f_c,\qquad Q_{j+1}=f_d\circ P_j\quad(0\le j\le L).
+$$
+This is an $(L+1)$-edge chain, and every degree doubles. At the initial edge the identity follows from the definition of $Q_0$; every later one is obtained by applying $f_d$ to the prior edge. After $k$ lifts the degree is $2^k$, and there are $k+2$ edges. Together with the lower bound this proves sharpness. The zero-parameter cases were included in the obstruction but not in the constructive sharpness statement.
+
+### Finite observations and the new H4 question
+
+For charts of degree at most $B$, the residual of each edge is a polynomial of degree at most $2B$. Thus $2B+1$ distinct finite probe points per edge, independently chosen, certify the full edge. If $B<2^k$, a chain of $k+2$ such comparisons with nonconstant initial chart forces $c=d$. The Lean endpoint probe_budget_rigid has those hypotheses and no exact global semiconjugacy assumption.
+
+This shifts the proposed realization from projective frames to polynomial observations of a bounded or sufficiently slowly growing degree. There is no claim that the protected tower supplies exact polynomial observations. A possible later bridge is to prove that analytic comparisons of sufficiently many consecutive actual quadratic steps can be replaced, with controlled errors and noncollapse, by polynomial charts of degree below the exponential delay threshold. The compactness argument of the first part would need an appropriate coefficient normalization and probe-separation or interpolation control, and a degree bound fixed as the defect tends to zero.
+
+The polynomial restriction is essential: the rational map $z+z^{-1}$ intertwines $f_0$ and $f_{-2}$ exactly at all times (Joukowski identity; already formalized in BlindInverseCloud). So this extension does not imply an analogous theorem for arbitrary rational charts, general holomorphic charts, or arbitrary quasiconformal equivalences.
+
+### Lean and independent verification
+
+The additional registered modules are PolynomialClockParity.lean (parity and exact factor extraction), PolynomialClockRamification.lean (two-fiber ramification exhaustion and odd-degree theorem), and PolynomialClockDelay.lean (induction, finite probes, and exact optimal constructions). Public endpoints: unequal_degree_dvd, degree_budget_rigid, probe_budget_rigid, sharp_delay, sharp_minimum. Kernel validation is through the existing weighted CI; a draft is not a successful kernel check.
+
+An independent standard-library coefficient-arithmetic enumeration, [check_polynomial_delay.py](check_polynomial_delay.py), ran locally. It inspected 264,960 initial chart/parameter triples over F5 and F7, 143,818 exact transitions, 4,768 unequal prefixes of length at least two, and 80 explicit optimal constructions through degree 16. No counterexample to the divisibility law was found in the tested degrees (each below the field characteristic); this is finite regression, not the proof over C. The construction test separately uses exact coefficients even at higher degrees. At degree 3 and degree 5, the maximum unequal clock length in the tested fields was two; at degree 6 it was three; at degree 4 it was four.
+
+### Literature and status
+
+The coprime-degree decomposition problem is classical (Ritt's second theorem; see F. Pakovich, *Generalized Ritt theorem and moment problem*, Compositio Math. 2013, for a modern statement). The proof above does not invoke that theorem: it directly uses parity, explicit Bezout factors and derivative degree. The specific proposed contribution is the sharp non-autonomous finite clock/degree law, including its divisibility rather than just size threshold, and finite-observation interface. No priority claim is made without a full literature search. All newly stated mathematical results have Lean proof scripts; current revision is subject to kernel validation. H4 and MLC remain open; no ledger edits or new workflows.

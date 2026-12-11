@@ -87,13 +87,17 @@ theorem edge_even {c d : ℂ} {p q : P} (hp : p ≠ 0)
   rcases parity_of_edge h with h' | h'
   · exact h'
   · have ho := odd_degree hp h'
-    exact False.elim (by omega : False)
+    rcases he with ⟨a,ha⟩
+    rcases ho with ⟨b,hb⟩
+    omega
 
 theorem edge_odd {c d : ℂ} {p q : P} (hp : p ≠ 0)
     (ho : Odd p.natDegree) (h : Edge c d p q) : OddP p := by
   rcases parity_of_edge h with h' | h'
   · have he := even_degree hp h'
-    exact False.elim (by omega : False)
+    rcases he with ⟨a,ha⟩
+    rcases ho with ⟨b,hb⟩
+    omega
   · exact h'
 
 theorem mirror_coeff (p : P) (n : ℕ) :
@@ -143,9 +147,9 @@ theorem odd_divX_even {p : P} (h : OddP p) : EvenP p.divX := by
     simpa [hz] using X_mul_divX_add p
   have hm := congrArg (fun q : P => q.comp (-X)) hp
   change (X * p.divX).comp (-X) = p.comp (-X) at hm
-  rw [mul_comp, X_comp, h, ← hp] at hm
+  rw [mul_comp, X_comp, h] at hm
   unfold EvenP
-  have he : X * (p.divX.comp (-X) - p.divX) = 0 := by linear_combination -hm
+  have he : X * (p.divX.comp (-X) - p.divX) = 0 := by linear_combination -hm-hp
   exact sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left X_ne_zero)
 
 theorem odd_factor (p : P) (h : OddP p) :
@@ -175,9 +179,12 @@ theorem odd_target_square {c d : ℂ} {p q : P} (h : Edge c d p q)
   refine ⟨a.comp (X-C c), ?_⟩
   apply comp_F_injective c
   have hf : (X-C c).comp (F c) = X^2 := by simp [F]
-  rw [sub_comp, h, C_comp, add_sub_cancel_right, ha, mul_comp, X_comp,
-    pow_comp, comp_assoc, hf]
-  ring
+  calc
+    (q-C d).comp (F c) = p^2 := by rw [sub_comp,h,C_comp,add_sub_cancel_right]
+    _ = (X*a.comp (X^2))^2 := by rw [ha]
+    _ = ((X-C c)*(a.comp (X-C c))^2).comp (F c) := by
+      rw [mul_comp,pow_comp,comp_assoc,hf]
+      ring
 
 /-- The next odd chart has precisely the two square-factor fibers over
 opposite marked values.  No classical decomposition theorem is assumed. -/
@@ -198,11 +205,13 @@ theorem edge_eval {c d : ℂ} {p q : P} (h : Edge c d p q) (z : ℂ) :
 
 theorem edge_derivative_eval {c d : ℂ} {p q : P} (h : Edge c d p q) (z : ℂ) :
     z*q.derivative.eval (z^2+c) = p.eval z*p.derivative.eval z := by
-  have e := congrArg (fun a : P => a.derivative.eval z) h
-  simp only [derivative_comp, F, derivative_add, derivative_C, add_zero,
-    derivative_pow, derivative_X, mul_one, pow_one, eval_mul, eval_comp,
-    eval_add, eval_pow, eval_X, eval_C, eval_natCast] at e
-  linear_combination (1/2:ℂ)*e
+  have e := congrArg derivative h
+  rw [derivative_comp,derivative_add,derivative_C,add_zero,derivative_pow] at e
+  have hf : (F c).derivative = C (2:ℂ)*X := by simp [F,derivative_pow]
+  rw [hf] at e
+  have ev := congrArg (fun a : P => a.eval z) e
+  simp [F,eval_comp] at ev
+  linear_combination (1/2:ℂ)*ev
 
 end
 end PolynomialClockDelay

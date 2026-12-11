@@ -44,7 +44,7 @@ theorem chain_peel {c d : ℂ} {n : ℕ} {p : ℕ → P}
       intro hz
       rw [hz,natDegree_zero] at hdeg
       omega
-    exact even_peel c (p i) (edge_even hnz (hdeg ▸ he) (h i hi))
+    exact even_peel c (p i) (edge_even hnz (by rwa [hdeg]) (h i hi))
   let a : ℕ → P := fun i =>
     if hi : i < n+1 then Classical.choose (hpeel i hi) else 0
   have ha (i : ℕ) (hi : i < n+1) : p i = (a i).comp (F c) := by
