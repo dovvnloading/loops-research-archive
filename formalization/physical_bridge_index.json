@@ -6613,5 +6613,33 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "phase-locked-escape-shells-20261210": {
+    "guide": "contributions/phase_locked_escape_shells_20261210/NOTE.md#phase-locked-escape-shells-20261210",
+    "theorems": {
+      "formalization/weighted/PhaseLockedEscapeShells.lean": [
+        "P_succ",
+        "exterior_step",
+        "exterior_forever",
+        "parameter_le_at_escape",
+        "defect_le_quarter",
+        "correction_bound",
+        "logTail_add",
+        "logTail_bound",
+        "logTail_cauchy",
+        "logTail_limit",
+        "first_escape_shell",
+        "shell_escapes",
+        "realP_cast",
+        "realP_continuous",
+        "raw_alias_all_depths",
+        "tail_iff_collar",
+        "impression_iff",
+        "impression_pair_bound"
+      ]
+    },
+    "obligations": [
+      "MLC"
+    ]
   }
 }
