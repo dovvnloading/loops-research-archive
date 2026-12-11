@@ -6714,6 +6714,32 @@
         "geometric_level_budget",
         "selected_leaf_flow_energy",
         "finite_descendant_entropy_barrier"
+      ],
+      "formalization/weighted/NecklaceArithmeticClock.lean": [
+        "sample_monic_degree",
+        "adjacent_resultant",
+        "int_orbit_eval",
+        "sample_eval",
+        "fixed_defect_step",
+        "fixed_defect_odd",
+        "power_of_two_exact",
+        "adjacent_resultant_dyadic_exact",
+        "residue_zero",
+        "residue_succ",
+        "even_sample_reduction",
+        "residue_monic_degree",
+        "residue_derivative",
+        "residue_separable",
+        "trace_eval_succ",
+        "trace_clock",
+        "trace_frobenius",
+        "trace_root_clock",
+        "trace_iterated_stability",
+        "equivariant_clock_transfer",
+        "adjacent_equivariant_image_small",
+        "roots_at_card",
+        "mem_roots_at",
+        "no_adjacent_equivariant_surjection"
       ]
     },
     "obligations": [

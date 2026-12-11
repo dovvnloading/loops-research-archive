@@ -212,6 +212,7 @@ formalization/weighted/NearTwoInverse.lean	METADATA
 formalization/weighted/NearTwoProduct.lean	METADATA
 formalization/weighted/NearTwoShooting.lean	METADATA
 formalization/weighted/NearTwoTip.lean	METADATA
+formalization/weighted/NecklaceArithmeticClock.lean	METADATA
 formalization/weighted/NecklaceCollarAction.lean	METADATA
 formalization/weighted/NecklaceGenealogy.lean	METADATA
 formalization/weighted/ParabolicArchiveBrackets.lean	PARABOLIC STRAIGHTEN

@@ -368,7 +368,8 @@ theorem holomorphic_image_area (F F' : ℂ → ℂ) (S : Set ℂ)
     (∫⁻ z in S, ENNReal.ofReal (‖F' z‖^2)) = volume (F '' S) := by
   have h := lintegral_abs_det_fderiv_eq_addHaar_image (μ := volume) hS
     (fun z hz => (hd z hz).complexToReal_fderiv) hi
-  simpa [complex_mul_det,abs_of_nonneg (sq_nonneg _)] using h
+  have habs (z : ℂ) : |‖F' z‖^2| = ‖F' z‖^2 := abs_of_nonneg (sq_nonneg _)
+  simpa only [complex_mul_det,habs] using h
 
 def collarSource (n : ℕ) : Set ℂ :=
   ⋃ w : ℂ, ⋃ (_ : ‖w‖ = 1), Metric.ball w (1/(4*((2^n:ℕ):ℝ)))

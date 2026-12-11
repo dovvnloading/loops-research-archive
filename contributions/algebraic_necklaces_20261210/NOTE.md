@@ -147,3 +147,8 @@ The tighter collars are pairwise disjoint at different iteration levels, giving 
 ## Follow-up: actual algebraic genealogy
 
 [GENEALOGY.md](GENEALOGY.md) develops the actual parent–child phase lock at target 16, a finite three-visit physical energy bank, exact reciprocal critical-polynomial secants, and the finite binary descendant entropy barrier. [NecklaceGenealogy.lean](../../formalization/weighted/NecklaceGenealogy.lean) gives explicit proof sources for the algebraic and finite counting/flow theorems. The written global replacement criterion is uniform cancellation of the signed secant sums; no such cancellation is claimed. This is a further partial result, not H4 or MLC closure.
+
+
+## Follow-up: incompatible arithmetic and geometric clocks
+
+[ARITHMETIC_CLOCK.md](ARITHMETIC_CLOCK.md) derives the exact consecutive-level resultant valuation at every target 2^s (s≥2) and the characteristic-two Frobenius obstruction to rational angular parenthood. [NecklaceArithmeticClock.lean](../../formalization/weighted/NecklaceArithmeticClock.lean) gives Lean proof sources for the Sylvester resultant valuation and actual residue-root obstruction; the unramified Galois lift is a written classical argument. No MLC status change.
