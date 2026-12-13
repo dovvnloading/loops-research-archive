@@ -27,7 +27,7 @@ EXPECTED_SVGS = (
     "two-scale-return.svg",
     "complex-return-disks.svg",
 )
-EXPECTED_COUNTS = {"imported": 45, "proved": 322, "open": 117}
+EXPECTED_COUNTS = {"imported": 45, "proved": 323, "open": 116}
 EXPECTED_SOURCE_LOCK = "2026-07-27"
 
 LINK = re.compile(r"!?\[[^\]]+\]\((\./[^)#]+)(?:#[^)]+)?\)")
