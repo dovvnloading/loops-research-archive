@@ -51,7 +51,7 @@ theorem dyn_succ (n : ℕ) :
         (∑ i ∈ range n, dyn (i+1)*dyn (n-i)) -
         (if n=0 then X else 0)) := by
   change stage (n+1) (n+1) = _
-  simp only [stage, if_pos rfl]
+  simp only [stage, if_pos rfl, ite_true]
   rw [stage_agrees n ((n+1)/2) (by omega)]
   have h : (∑ i ∈ range n, stage n (i+1)*stage n (n-i)) =
       ∑ i ∈ range n, dyn (i+1)*dyn (n-i) := by
@@ -196,7 +196,8 @@ theorem leading_deriv :
     (PowerSeries.C (2:ℚ)) * leadingSeries *
       PowerSeries.derivative ℚ leadingSeries = -1 := by
   have h := congrArg (PowerSeries.derivative ℚ) leadingSeries_square
-  have hC : PowerSeries.C (2:ℚ) = (2:PowerSeries ℚ) := by norm_num
+  have hC : PowerSeries.C (2:ℚ) = (2:PowerSeries ℚ) := by
+    rw [← one_add_one_eq_two, map_add, map_one, one_add_one_eq_two]
   rw [hC]
   simpa [PowerSeries.derivative_pow,show (2:ℕ)-1=1 by decide,mul_assoc] using h
 
@@ -233,7 +234,7 @@ theorem top_negative (k : ℕ) : top (k+1)<0 := by
     have hn := mul_neg_of_pos_of_neg hp ih
     have he : top (k+2)<0 := by
       apply neg_of_mul_neg_right ?_ hq.le
-      rw [mul_comm,h]
+      rw [h]
       exact hn
     exact he
 
