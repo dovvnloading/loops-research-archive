@@ -6613,5 +6613,16 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "pin-native-kkl-mci-20261130": {
+    "guide": "contributions/pin_native_kkl_mci_20261130/NOTE.md#pin-native-kkl-mci-20261130",
+    "theorems": {
+      "formalization/weighted/Pin_KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE.lean": [
+        "statement_def"
+      ]
+    },
+    "obligations": [
+      "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE"
+    ]
   }
 }
