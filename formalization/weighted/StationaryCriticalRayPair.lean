@@ -824,7 +824,7 @@ theorem landed_ray_first_exit {X : Type*} [TopologicalSpace X]
     have htA : t ∈ A := ⟨⟨ht.1,le_trans ht.2.le hr.1.2⟩,hn⟩
     exact (not_le_of_gt ht.2) (hleast htA)
   have hrcl : r ∈ closure (Ico (0 : ℝ) r) := by
-    rw [closure_Ico hrpos.ne']
+    rw [closure_Ico hrpos.ne]
     exact ⟨hrpos.le,le_rfl⟩
   have hmemcl : γ r ∈ closure U :=
     ((hc r hrpos.le).mono (fun _ ht => ht.1)).mem_closure hrcl hbefore
@@ -880,12 +880,12 @@ theorem quadratic_collar_cut_pair (c : ℂ) (γ δ : ℝ → ℂ) (W : Set ℂ)
     rw [frontier,hW.interior_eq] at hrfront
     exact hrfront.2
   have hcl : r ∈ closure (Ico (0 : ℝ) r) := by
-    rw [closure_Ico hr.ne']
+    rw [closure_Ico hr.ne]
     exact ⟨hr.le,le_rfl⟩
   have hδneg : ContinuousOn (fun t => -δ t) (Ici 0) := hδc.neg
   have hbefore₁ : MapsTo δ (Ico 0 r) V := by
     intro t ht
-    change f (δ t) ∈ W
+    change δ t ^ 2 + c ∈ W
     rw [hf t ht.1]
     exact hbefore ht
   have hbefore₂ : MapsTo (fun t => -δ t) (Ico 0 r) V := by
@@ -897,7 +897,7 @@ theorem quadratic_collar_cut_pair (c : ℂ) (γ δ : ℝ → ℂ) (W : Set ℂ)
     rw [frontier,hV.interior_eq]
     refine ⟨((hδc r hr.le).mono (fun _ ht => ht.1)).mem_closure hcl hbefore₁,?_⟩
     intro hv
-    change f (δ r) ∈ W at hv
+    change δ r ^ 2 + c ∈ W at hv
     rw [hf r hr.le] at hv
     exact hγout hv
   have hfront₂ : -δ r ∈ frontier V := by
