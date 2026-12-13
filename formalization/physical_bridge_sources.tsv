@@ -349,11 +349,17 @@ formalization/weighted/StationaryRelativeCutpoint.lean	METADATA
 formalization/weighted/TelescopeCollarRecognition.lean	METADATA
 formalization/weighted/TelescopeCompactReturn.lean	CONSTRUCT
 formalization/weighted/TelescopeConformalInverse.lean	CONSTRUCT
+formalization/weighted/TelescopeCyclicCarrierGeometry.lean	METADATA
+formalization/weighted/TelescopeCyclicExhaustion.lean	METADATA
+formalization/weighted/TelescopeCyclicJordan.lean	METADATA
+formalization/weighted/TelescopeCyclicMargins.lean	METADATA
+formalization/weighted/TelescopeCyclicMarkedReturn.lean	METADATA
 formalization/weighted/TelescopeDeckInvolution.lean	CONSTRUCT
 formalization/weighted/TelescopeDeckRigidity.lean	CONSTRUCT
 formalization/weighted/TelescopeMovingDeck.lean	CONSTRUCT
 formalization/weighted/TelescopeParameterReturn.lean	CONSTRUCT
 formalization/weighted/TelescopePathPairing.lean	CONSTRUCT
+formalization/weighted/TelescopePeripheralConstruction.lean	METADATA
 formalization/weighted/TelescopeRamification.lean	METADATA
 formalization/weighted/TelescopeUnbranchedCover.lean	CONSTRUCT
 formalization/weighted/TelescopeUnivalentCollars.lean	CONSTRUCT
