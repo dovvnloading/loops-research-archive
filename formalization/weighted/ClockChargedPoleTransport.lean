@@ -61,8 +61,8 @@ theorem defect_regular_value (c d : ℂ) (M N : Chart) (z : ℂ)
   have hd : (defectChart c d M N).den.eval z≠0 := by
     intro hz
     rw [hz,mul_zero] at hh
-    exact (mul_eq_zero.mp hh).resolve_right hs
-      (numerator_nonzero_at_pole (defectChart c d M N) z hz)
+    exact (numerator_nonzero_at_pole (defectChart c d M N) z hz)
+      ((mul_eq_zero.mp hh).resolve_right hs)
   refine ⟨hd,?_⟩
   rw [cross_eq_error c d M N z hm hn] at hh
   unfold value
@@ -245,7 +245,11 @@ theorem empty_backwards_half_charge (c d : ℂ) (hc : green c 0=0)
     (hL : poles (p L)=∅) :
     ∀ j≤L, poles (p j)=∅ := by
   induction L with
-  | zero => intro j hj; have he : j=0 := by omega; subst j; exact hL
+  | zero =>
+    intro j hj
+    have he : j = 0 := by omega
+    subst j
+    exact hL
   | succ L ih =>
     have hz : (poles (p (L+1))).card=0 := Finset.card_eq_zero.mpr hL
     have hd := h L (by omega)

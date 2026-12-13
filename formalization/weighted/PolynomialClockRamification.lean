@@ -31,7 +31,7 @@ theorem shape_eval_right {c d : ℂ} {p u v : P} (h : PairShape c d p u v) (z : 
 theorem shape_mark {c d : ℂ} {p u v : P} (h : PairShape c d p u v) :
     p.eval c = d := by
   have e := shape_eval_left h c
-  simpa using e
+  exact sub_eq_zero.mp (by simpa only [sub_self, zero_mul] using e)
 
 theorem shape_factors_nonzero {c d : ℂ} {p u v : P} (hp : 0 < p.natDegree)
     (h : PairShape c d p u v) : u ≠ 0 ∧ v ≠ 0 := by
