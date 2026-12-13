@@ -1,9 +1,11 @@
 ---
 ledger: KKL_WAVE_PUSHFORWARD_UNIFORM_PACKET_CONSTANT
 result: partial
-ai: OpenAI ChatGPT GPT-6.2
+ai: OpenAI ChatGPT GPT-6.2 (original argument), OpenAI Codex GPT-6 (validation)
 human_review: none
 ---
+
+<a id="wave-density-collision-20261209"></a>
 
 # Extremal-density collision bounds on actual finite conformal covers
 
@@ -174,7 +176,44 @@ The proof is a written argument; the only analytic tools are smooth conformal ch
 - for exactly repeated rectangles the loss is linear in repeated width, so the old false universal logarithmic claim is not recovered;
 - the stationary gain is conditional on the exact Series hypothesis and actual admissible Wave containment; a pushforward with crossing paths does not magically become a Wave.
 
-No Lean toolchain or authenticated command-line checkout was available in this session (GitHub access was through its connector). The initial written-proof commit passed GitHub Contribution intake (run 48337342833); that is not mathematical review. No Lean kernel check or local full contribution-intake run is claimed. The proof does not rely on numerical experiments.
+### 9. Lean verification of the variational step
+
+[WaveCollisionEnergy.lean](../../formalization/weighted/WaveCollisionEnergy.lean)
+takes the admissible classes as sets in real inner product spaces. The source
+space is complete. The source set must be nonempty and convex and its
+width positive. The file defines width as the infimum of squared norms.
+
+* `width_le_on_closure` extends the lower bound to the closure by continuity.
+* `extremal_support` applies Mathlib's Hilbert projection theorem to the
+  closure and proves (3), including the equality between minimum energy in
+  the closure and the infimum over the original classes.
+* `collision_bounds` requires a pullback `P` taking admissible target
+  classes to admissible source classes, a continuous max-push `B` in the
+  other direction, and the pairing identity with the sheet sum `A`.
+  It proves positivity of the denominator and both bounds in (1), written
+  with the squared norms of the sum and maximum. In the notation of
+  Sections 3 and 4 these are `w + C` and `w - R`. The upper bound uses
+  membership in the target closure. No everywhere-admissible minimizer
+  is required.
+* `collision_deficit` proves (5) from these bounds and nonnegativity of
+  the collision term.
+
+The geometric interpretations of these maps, the change of variables,
+the sheet identities and the almost-everywhere equality criteria use the
+written arguments above. The joint annular extraction is also a written
+argument. The Lean result leaves the stationary uniformity question open.
+
+[The exact endpoint check](check_collision_endpoints.py) uses two target
+cells with one, two or three sheets and all loads in {0, 1, 2}. For every
+nonzero array it compares two different admissible sets with the same
+source energy. A strict half-space realizes the lower infimum and strict
+coordinate bounds realize the upper one. Their minimizing vectors are
+excluded from the admissible sets. The all-zero arrays are handled
+separately, before any division. These are finite examples.
+
+From the repository root run `python -B contributions/wave_density_collision_20261209/check_collision_endpoints.py`.
+From `formalization/weighted/` run `lake build WaveCollisionEnergy`.
+The weighted workflow checks the full package and audits its declarations.
 
 ## Dependencies
 

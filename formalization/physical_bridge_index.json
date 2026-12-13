@@ -6613,5 +6613,19 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "wave-density-collision-20261209": {
+    "guide": "contributions/wave_density_collision_20261209/NOTE.md#wave-density-collision-20261209",
+    "theorems": {
+      "formalization/weighted/WaveCollisionEnergy.lean": [
+        "width_le_on_closure",
+        "extremal_support",
+        "collision_bounds",
+        "collision_deficit"
+      ]
+    },
+    "obligations": [
+      "KKL_WAVE_PUSHFORWARD_UNIFORM_PACKET_CONSTANT"
+    ]
   }
 }
