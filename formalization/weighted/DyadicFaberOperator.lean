@@ -133,8 +133,8 @@ theorem faber_succ (n : ℕ) :
     faber (n+1) = Polynomial.X^(n+1) -
       ∑ j ∈ range (n+1), Polynomial.C (headCoeff (n+1) j)*faber j := by
   change fstage (n+1) (n+1)=_
-  simp only [fstage,if_pos rfl]
-  congr 1
+  simp only [fstage, if_pos rfl, ite_true]
+  apply congrArg (fun p : FP => Polynomial.X^(n+1) - p)
   apply sum_congr rfl
   intro j hj
   rw [fstage_agrees n j (by have := mem_range.mp hj; omega)]
@@ -152,7 +152,7 @@ theorem faber_degree_bound (q : ℕ) : (faber q).natDegree ≤ q := by
         intro j hj
         have hjn : j<n+1 := mem_range.mp hj
         exact (Polynomial.natDegree_C_mul_le _ _).trans ((ih j hjn).trans (by omega))
-      have hx : ((Polynomial.X:FP)^(n+1)).natDegree=n+1 := Polynomial.natDegree_X_pow
+      have hx : ((Polynomial.X:FP)^(n+1)).natDegree=n+1 := Polynomial.natDegree_X_pow (n+1)
       have h := Polynomial.natDegree_sub_le ((Polynomial.X:FP)^(n+1))
         (∑ j ∈ range (n+1), Polynomial.C (headCoeff (n+1) j)*faber j)
       rw [hx] at h
@@ -184,7 +184,8 @@ theorem faber_weighted (q i : ℕ) (hi : i≤q) :
     | succ n =>
       rw [faber_succ,Polynomial.coeff_sub,Polynomial.finsetSum_coeff]
       have hx : (((Polynomial.X:FP)^(n+1)).coeff i).natDegree=0 := by
-        simp [Polynomial.coeff_X_pow]
+        rw [Polynomial.coeff_X_pow]
+        split <;> simp
       have hsum : (∑ j ∈ range (n+1),
           (Polynomial.C (headCoeff (n+1) j)*faber j).coeff i).natDegree ≤ (n+1-i)/2 := by
         apply Polynomial.natDegree_sum_le_of_forall_le
@@ -235,7 +236,7 @@ theorem normEval_scale (q : ℕ) (a : CP) (p : FP) :
   rw [Polynomial.coeff_C_mul,map_mul]
   ring
 
-theorem normEval_shift {p : FP} {q i : ℕ} (hdeg : p.natDegree≤i) (hi : i≤q) :
+theorem normEval_shift {p : FP} {q i : ℕ} (hdeg : p.natDegree ≤ i) (hi : i≤q) :
     normEvalHom q p = PowerSeries.X^(q-i)*normEvalHom i p := by
   change (∑ j ∈ range (q+1), PowerSeries.X^(q-j)*(PowerSeries.C (p.coeff j)*B^j))=
     PowerSeries.X^(q-i)*(∑ j ∈ range (i+1),
@@ -244,14 +245,14 @@ theorem normEval_shift {p : FP} {q i : ℕ} (hdeg : p.natDegree≤i) (hi : i≤q
   have hsum := Finset.sum_subset (f := fun j => PowerSeries.X^(q-j)*
       (PowerSeries.C (p.coeff j)*B^j)) hsub (fun j hj hn => by
         have hj' : i<j := by
-          have hh : ¬ j<i+1 := by simpa using hn
+          have hh : ¬ j < i+1 := by simpa using hn
           omega
         rw [Polynomial.coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hj')]
         simp)
   rw [← hsum,mul_sum]
   apply sum_congr rfl
   intro j hj
-  have hj' : j≤i := by have := mem_range.mp hj; omega
+  have hj' : j ≤ i := by have := mem_range.mp hj; omega
   calc
     _ = PowerSeries.X^(q-i+(i-j))*(PowerSeries.C (p.coeff j)*B^j) := by
       rw [show q-i+(i-j)=q-j by omega]
@@ -329,7 +330,7 @@ theorem response_degree (q m : ℕ) : 2*(responseCoeff q m).natDegree≤q+m :=
 
 /-- No nonnegative spurious Laurent term under multiplication of the clock.
 This is the arithmetic step in F_{qd}^M(c)=F_q^c(P_{n+1}(c)). -/
-theorem lift_gap {q d m : ℕ} (hm : 0<m) (hd : q+1<2*d) :
+theorem lift_gap {q d m : ℕ} (hm : 0 < m) (hd : q+1 < 2*d) :
     (responseCoeff q m).natDegree < m*d := by
   have h := response_degree q m
   have hd' : 1≤d := by omega
@@ -364,13 +365,13 @@ theorem multiple_readout_cut (a : ℕ → ℤ → ℂ) (q : ℕ)
   symm
   apply Finset.sum_subset (range_subset_range.mpr hmK)
   intro i hi hn
-  have hm : m<i+1 := by
-    have hh : ¬ i<m := by simpa using hn
+  have hm : m < i+1 := by
+    have hh : ¬ i < m := by simpa using hn
     omega
   have hz := later_response_zero a q hs hm hd j hc
   push_cast at hz
-  convert hz using 1
-  ring
+  rw [show (m:ℤ)*d+j-((i:ℤ)+1)*d = j+((m:ℤ)-(i+1))*d by ring]
+  exact hz
 
 theorem multiple_band_succ (a : ℕ → ℤ → ℂ) (d m : ℕ) (j : ℤ) :
     multipleReadout a d (m+1) (((m:ℤ)+1)*d+j) =
@@ -394,7 +395,7 @@ theorem multiple_band_limit (a : ℕ → ℤ → ℂ)
     apply (hdecay (i+1)).comp
     apply tendsto_atTop.2
     intro b
-    have hi' : (i:ℤ)<m := by exact_mod_cast mem_range.mp hi
+    have hi' : (i:ℤ) < m := by exact_mod_cast mem_range.mp hi
     filter_upwards [eventually_ge_atTop ((b-j).toNat)] with d hd
     have hdc : ((b-j).toNat:ℤ)≤d := by exact_mod_cast hd
     have hb : b-j≤((b-j).toNat:ℤ) := by omega

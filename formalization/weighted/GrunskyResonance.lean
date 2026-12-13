@@ -12,7 +12,7 @@ from the analytic identification with the Mandelbrot harmonic measure.
 namespace GrunskyResonance
 
 open Finset Filter DyadicFaberOperator
-open scoped BigOperators Topology ENNReal
+open scoped BigOperators Topology ENNReal Classical
 
 noncomputable section
 
@@ -62,7 +62,7 @@ theorem liftPoly_monic_degree (q n : ℕ) :
     rw [liftPoly_expansion]
     have hmon := (orbitQ_monic n).pow (q+1)
     have hd : ((orbitQ n)^(q+1)).natDegree=(q+1)*2^n := by
-      rw [(orbitQ_monic n).natDegree_pow,orbitQ_degree,mul_comm]
+      rw [(orbitQ_monic n).natDegree_pow,orbitQ_degree]
     have hpos : 0<(2:ℕ)^n := by positivity
     have hs : (∑ i ∈ range (q+1),
         (faber (q+1)).coeff i*(orbitQ n)^i).natDegree < (q+1)*2^n := by
@@ -97,7 +97,7 @@ def dilate : PS →ₐ[CP] PS :=
 
 theorem dilate_coeff (f : PS) (n : ℕ) :
     PowerSeries.coeff n (dilate f)=if n%2=0 then PowerSeries.coeff (n/2) f else 0 := by
-  change PowerSeries.coeff n (PowerSeries.substAlgHom _ f)=_
+  unfold dilate
   rw [PowerSeries.coe_substAlgHom,PowerSeries.coeff_subst_X_pow (by decide : (2:ℕ)≠0)]
   by_cases h : n%2=0
   · have hd : 2∣n := Nat.dvd_of_mod_eq_zero h
@@ -106,13 +106,15 @@ theorem dilate_coeff (f : PS) (n : ℕ) :
     simp [h,hd]
 
 theorem B_is_dilate : B=dilate smallB := by
-  ext n
+  apply PowerSeries.ext
+  intro n
   rw [dilate_coeff]
   simp only [B,smallB,PowerSeries.coeff_mk]
 
 theorem smallB_square :
     smallB^2+PowerSeries.C (Polynomial.X:CP)*PowerSeries.X=dilate smallB := by
-  ext k
+  apply PowerSeries.ext
+  intro k
   cases k with
   | zero =>
     simp [smallB,pow_two,PowerSeries.coeff_mul,PowerSeries.coeff_C_mul,
@@ -154,8 +156,8 @@ theorem B_functional : B^2+PowerSeries.C (Polynomial.X:CP)*PowerSeries.X^2=dilat
   have hC (a : CP) : dilate (PowerSeries.C a)=PowerSeries.C a := by
     exact (dilate.commutes a)
   have hX : dilate PowerSeries.X=PowerSeries.X^2 := by
-    change PowerSeries.substAlgHom _ PowerSeries.X=_
-    rw [PowerSeries.coe_substAlgHom,PowerSeries.subst_X]
+    unfold dilate
+    rw [PowerSeries.coe_substAlgHom,PowerSeries.subst_X (.X_pow (by decide : (2:ℕ) ≠ 0))]
   rw [hC,hX] at h
   exact h
 
@@ -169,7 +171,7 @@ def head {I : Type*} (s : Finset I) (x : L2 I) : L2 I :=
 theorem head_energy {I : Type*} (s : Finset I) (x : L2 I) :
     ‖x-head s x‖^2=‖x‖^2-∑ i ∈ s, ‖x i‖^2 := by
   have h := lp.norm_compl_sum_single (p := (2:ℝ≥0∞)) (by norm_num) x s
-  simpa [head,Real.rpow_natCast] using h
+  simpa [head,Real.rpow_two] using h
 
 theorem head_tendsto {I : Type*} (s : Finset I) (u : ℕ → L2 I) (v : L2 I)
     (hc : ∀ i, Tendsto (fun n => u n i) atTop (𝓝 (v i))) :
@@ -223,13 +225,14 @@ theorem strong_of_coordinate_saturation {I : Type*} (u : ℕ → L2 I) (v : L2 I
   rw [dist_eq_norm]
   calc
     ‖u n-v‖ = ‖(u n-head s (u n))+(head s (u n)-head s v)+(head s v-v)‖ := by congr 1; abel
-    _ ≤ ‖u n-head s (u n)‖+‖head s (u n)-head s v‖+‖head s v-v‖ := norm_add₃_le _ _ _
+    _ ≤ ‖u n-head s (u n)‖+‖head s (u n)-head s v‖+‖head s v-v‖ := by
+      exact (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
     _ < ε := by rw [norm_sub_rev (head s v) v]; dsimp [δ] at *; linarith
 
 theorem l2_norm_lower_from_packets {I : Type*} (v : L2 I) (B : ℝ) (hB : 0≤B)
     (h : ∀ s : Finset I, ∑ i ∈ s, ‖v i‖^2≤B^2) : ‖v‖≤B := by
   have hs : HasSum (fun i : I => ‖v i‖^2) (‖v‖^2) := by
-    simpa [Real.rpow_natCast] using lp.hasSum_norm (p := (2:ℝ≥0∞)) (by norm_num) v
+    simpa [Real.rpow_two] using lp.hasSum_norm (p := (2:ℝ≥0∞)) (by norm_num) v
   have he : ‖v‖^2≤B^2 := le_of_tendsto' hs h
   nlinarith [norm_nonneg v]
 
