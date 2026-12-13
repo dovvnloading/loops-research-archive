@@ -129,19 +129,18 @@ theorem two_edge_polynomial_alias (c d : ℂ) (hc : c ≠ 0) (hd : d ≠ 0) :
   · intro i hi
     interval_cases i
     · change (p 1).comp (F c)=(p 0)^2+C d
-      simp only [p,if_pos rfl,if_neg (by decide : (1:ℕ) ≠ 0),mul_comp,
+      simp only [p,if_pos rfl, ite_true, if_neg (by decide : (1:ℕ) ≠ 0),mul_comp,
         C_comp,X_comp]
       unfold F
       linear_combination (X^2)*(hrp.symm)+hscp
     · change (p 2).comp (F c)=(p 1)^2+C d
       simp only [p,if_neg (by decide : (2:ℕ) ≠ 0),
         if_neg (by decide : (2:ℕ) ≠ 1),if_neg (by decide : (1:ℕ) ≠ 0),
-        if_pos rfl,add_comp,mul_comp,C_comp,X_comp]
+        ite_true, add_comp,mul_comp,C_comp,X_comp]
       unfold F
       rw [map_sub,map_mul,map_pow]
       ring
-  · change (p 0).natDegree=1
-    simp [p,natDegree_C_mul hr0]
+  · simp [p,natDegree_C_mul hr0]
 
 /-- Add one exact edge by placing a quadratic input before the initial
 chart and quadratic outputs after each earlier chart. The degree doubles. -/

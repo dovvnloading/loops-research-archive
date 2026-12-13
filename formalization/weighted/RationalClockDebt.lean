@@ -144,12 +144,11 @@ target zero. No cancellation or pole-label assumption is consumed. -/
 theorem rat_edge_den_exact {c d : ℂ} {M N : RationalFrame}
     (h : RatEdge c d M N) : Edge c 0 M.den N.den := by
   obtain ⟨h1,h2⟩ := rat_edge_den_dvd h
-  have hle := dvd_natDegree_le (comp_F_ne_zero c N.monic_den.ne_zero) h2
   have hf : (F c).Monic := by
     unfold F
-    exact monic_X_pow_add_C (by decide : (2:ℕ) ≠ 0)
+    exact monic_X_pow_add_C c (by decide : (2:ℕ) ≠ 0)
   have hm := M.monic_den.pow 2
-  have hn := N.monic_den.comp hf
+  have hn := N.monic_den.comp hf (by rw [F_degree]; decide)
   have he := eq_of_monic_of_dvd_of_natDegree_le hm hn h2
     (dvd_natDegree_le (pow_ne_zero 2 M.monic_den.ne_zero) h1)
   simpa [Edge] using he
