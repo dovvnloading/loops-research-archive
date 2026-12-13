@@ -1,6 +1,6 @@
 ---
 ledger: H3_COERCIVITY
-result:
+result: partial
 ai: OpenAI ChatGPT GPT-6.2
 human_review: none
 ---
@@ -123,7 +123,14 @@ currently imply that all checkpoints belong to this class.
 
 ## Evidence
 
-Candidate before formalization. Closest classical results are the
+The formal statements include `safe_history_below`, `safe_ratio_budget`
+and `selected_relative_budget` in `H3PositiveReturnRadii.lean`, and
+`actual_positive_regular_subdisk` in `H3PositiveReturnBudget.lean`.
+The latter is conditional on the stated positive regular return hypotheses.
+The Lean source is in `formalization/weighted/`. Reproduce with
+`lake build H3PositiveReturnRadii H3PositiveReturnBudget` in that directory.
+
+Closest classical results are the
 holomorphic inverse function theorem, Koebe distortion and pullback
 distortion estimates for univalent maps. Compare the actual finite
 quadratic recurrence and the explicit single finite-sum hypothesis;
@@ -134,10 +141,9 @@ than a hypothesis of pre-existing univalence or a fixed normalized disk.
 
 ## Dependencies
 
-Parent PR #303 and the actual quadratic iterate lemmas in the weighted
-Lean project. This stacked PR is based on the parent contribution branch
-so its own diff is only the new analytic attack. No open ledger row is
-invoked as a proved theorem.
+The inverse graph assembly from #303 is included here alongside the
+actual quadratic iterate lemmas in the weighted Lean project. No open
+ledger row is invoked as a proved theorem.
 
 ## Boundary
 
