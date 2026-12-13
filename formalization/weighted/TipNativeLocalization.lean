@@ -152,8 +152,9 @@ theorem regular_real_axis_lift (c u : ℝ) (n : ℕ) (hz : R c n u=0)
       intro t
       have hs : 0≤(δ t-(c:ℂ)).re ∨ (δ t-(c:ℂ)).im≠0 :=
         (Complex.mem_slitPlane_iff.mp (hslit t)).imp le_of_lt id
-      exact (Complex.continuousAt_sqrt hs).comp
+      have hsδ : ContinuousAt (fun s => δ s - (c:ℂ)) t :=
         (hδ.sub continuous_const).continuousAt
+      exact (Complex.continuousAt_sqrt hs).comp (f := fun s => δ s - (c:ℂ)) hsδ
     have hg0 : g 0=((|u|:ℝ):ℂ) := by
       dsimp [g]
       rw [harg0]

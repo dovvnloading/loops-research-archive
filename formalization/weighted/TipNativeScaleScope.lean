@@ -38,7 +38,7 @@ theorem actual_internal_escape_one :
     change -aTip ≤ P tip 6 ∧ P tip 6 ≤ aTip at hm
     linarith [(source_critical_bounds tip tip_parameter).2.2.1,aTip_spec.2.1,hm.1]
   · intro m hm
-    exact (show 0<m from hm.1)
+    exact hm.1
 
 def ambientAlpha : ℝ := (1-Real.sqrt (1-4*tip))/2
 
@@ -75,7 +75,7 @@ theorem actual_ambient_escape_one :
     change -(-ambientAlpha) ≤ P tip 2 ∧ P tip 2 ≤ -ambientAlpha at hm
     linarith [actual_ambient_radius_range.2,hm.2]
   · intro m hm
-    exact (show 0<m from hm.1)
+    exact hm.1
 
 /-- The reduced dyadic labels of KL Remark 2.1. Their denominator is
 computed from the least escape time, not chosen as an output label.

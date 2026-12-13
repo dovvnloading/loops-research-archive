@@ -95,6 +95,7 @@ formalization/weighted/AtomCutDefect.lean	CUTS CREST
 formalization/weighted/AttachmentDefectLedger.lean	DEFECT
 formalization/weighted/BinaryShiftExactness.lean	METADATA
 formalization/weighted/BinaryShiftPeriodic.lean	METADATA
+formalization/weighted/BlindInverseCloud.lean	METADATA
 formalization/weighted/ChebyshevQuotientRigidity.lean	METADATA
 formalization/weighted/CircularCrestEnergy.lean	METADATA
 formalization/weighted/CircularCrestModulus.lean	METADATA
@@ -123,6 +124,11 @@ formalization/weighted/CrestResponseConstants.lean	ALL-PATHS
 formalization/weighted/CrestResponseLinearization.lean	ALL-PATHS
 formalization/weighted/CriticalReturnRelationStability.lean	METADATA
 formalization/weighted/CylinderCriticalHit.lean	METADATA
+formalization/weighted/DecorationBoundaryAnchor.lean	METADATA
+formalization/weighted/DecorationInteriorReturns.lean	METADATA
+formalization/weighted/DecorationNativePuzzleGate.lean	METADATA
+formalization/weighted/DecorationNeutralReturns.lean	METADATA
+formalization/weighted/DecorationTwoSidedImpressions.lean	METADATA
 formalization/weighted/DepthGateAncestors.lean	DEPTH
 formalization/weighted/DepthGateBase.lean	DEPTH
 formalization/weighted/DepthGateChart.lean	DEPTH
@@ -181,6 +187,7 @@ formalization/weighted/GlobalWindowSecant.lean	METADATA
 formalization/weighted/GlobalWindowSignedChart.lean	METADATA
 formalization/weighted/GlobalWindowThickness.lean	METADATA
 formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
+formalization/weighted/KKLMarkedContourGrowth.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
 formalization/weighted/LimitingCrestArcGates.lean	METADATA
@@ -287,6 +294,7 @@ formalization/weighted/QuadraticComponentConjugacy.lean	METADATA
 formalization/weighted/QuadraticComponentDynamics.lean	METADATA
 formalization/weighted/QuadraticCrestCrossing.lean	METADATA
 formalization/weighted/QuadraticCrestDividedDifference.lean	METADATA
+formalization/weighted/QuadraticCriticalDigitCoefficients.lean	METADATA
 formalization/weighted/QuadraticCriticalFiberCensus.lean	METADATA
 formalization/weighted/QuadraticCriticalTransversality.lean	CRITICAL-TRANSVERSALITY
 formalization/weighted/PhaseMemoryCardinality.lean	CLOCK ENDS
@@ -296,6 +304,12 @@ formalization/weighted/ProtectedCarrierLogic.lean	HULL
 formalization/weighted/QuadraticCriticalTrapping.lean	CONSTRUCT
 formalization/weighted/QuadraticEscapeEndpoint.lean	QUADRATIC-ESCAPE
 formalization/weighted/QuadraticEscapeFullness.lean	METADATA
+formalization/weighted/QuadraticExteriorAnalytic.lean	METADATA
+formalization/weighted/QuadraticExteriorArithmetic.lean	METADATA
+formalization/weighted/QuadraticExteriorBinaryWeights.lean	METADATA
+formalization/weighted/QuadraticExteriorComplex.lean	METADATA
+formalization/weighted/QuadraticExteriorDigitLaw.lean	METADATA
+formalization/weighted/QuadraticExteriorGauss.lean	METADATA
 formalization/weighted/QuadraticInverseOpen.lean	CONSTRUCT
 formalization/weighted/QuadraticMixedSusceptibility.lean	METADATA
 formalization/weighted/QuadraticMixedSusceptibilityMLC.lean	METADATA
@@ -370,6 +384,8 @@ formalization/weighted/ThurstonEvenForgetting.lean	METADATA
 formalization/weighted/ThurstonLosslessFactor.lean	METADATA
 formalization/weighted/ThurstonStrideAlgebra.lean	METADATA
 formalization/weighted/ThurstonStrideFactor.lean	METADATA
+formalization/weighted/TipNativeLocalization.lean	METADATA
+formalization/weighted/TipNativeScaleScope.lean	METADATA
 formalization/weighted/TipNinePhaseCross.lean	METADATA
 formalization/weighted/TipNinePhaseSaturation.lean	METADATA
 formalization/weighted/TwoLevelCollisions.lean	METADATA
@@ -706,5 +722,3 @@ formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
-formalization/weighted/TipNativeLocalization.lean	METADATA
-formalization/weighted/TipNativeScaleScope.lean	METADATA
