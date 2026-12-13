@@ -976,7 +976,7 @@ theorem harmonic_gate_harnack (f : ℂ → ℝ)
     intro ζ hζ
     have hζn : ‖ζ‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hζ
     have hfn : 0 ≤ f ζ := hf0 ζ (by simpa using hζ)
-    simp only [Pi.smul_apply, smul_eq_mul]
+    change L * f ζ ≤ poissonKernel 0 z ζ * f ζ
     rw [diskKernel_eq_mathlib z ζ hζn]
     exact mul_le_mul_of_nonneg_right (disk_kernel_bounds z ζ hζn hz).1 hfn
   have hhigh : Real.circleAverage (poissonKernel 0 z • f) 0 1 ≤
@@ -985,7 +985,7 @@ theorem harmonic_gate_harnack (f : ℂ → ℝ)
     intro ζ hζ
     have hζn : ‖ζ‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hζ
     have hfn : 0 ≤ f ζ := hf0 ζ (by simpa using hζ)
-    simp only [Pi.smul_apply, smul_eq_mul]
+    change poissonKernel 0 z ζ * f ζ ≤ U * f ζ
     rw [diskKernel_eq_mathlib z ζ hζn]
     exact mul_le_mul_of_nonneg_right (disk_kernel_bounds z ζ hζn hz).2 hfn
   rw [hm] at h0
