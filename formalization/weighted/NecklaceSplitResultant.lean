@@ -20,7 +20,7 @@ theorem monic_linear_shift_resultant (f : ℤ[X]) (hf : f.Monic)
     f.resultant (f+C v*X)=v^f.natDegree*(-1:ℤ)^f.natDegree*f.eval 0 := by
   let D := f.natDegree
   have hlin : (C v*X).natDegree≤1 := by
-    exact natDegree_mul_le.trans (by rw [natDegree_C,natDegree_X]; norm_num)
+    exact natDegree_mul_le.trans (by rw [natDegree_C,natDegree_X])
   have hgd : (f+C v*X).natDegree=D :=
     natDegree_add_eq_left_of_natDegree_lt (hlin.trans_lt hd)
   have he : f+C v*X=C v*X+f*1 := by ring
@@ -54,7 +54,7 @@ theorem split_monic_degree (R t : ℤ) (n : ℕ) :
     rw [hm.natDegree_pow,hd,pow_succ,Nat.mul_comm]
   have hlin : (C t*X-C R).natDegree≤1 := by
     have h1 : (C t*X).natDegree≤1 :=
-      natDegree_mul_le.trans (by rw [natDegree_C,natDegree_X]; norm_num)
+      natDegree_mul_le.trans (by rw [natDegree_C,natDegree_X])
     exact (natDegree_sub_le _ _).trans (by rw [natDegree_C]; exact max_le h1 (by decide))
   have hlt : (C t*X-C R).natDegree<(orbitPoly (n+1)^2).natDegree := by
     rw [hdeg]

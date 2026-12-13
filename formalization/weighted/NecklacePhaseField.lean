@@ -69,9 +69,8 @@ theorem root_clock_order (n f : ℕ) (hn : 2 ≤ n)
     simpa using Nat.pow_lt_pow_right (a := 2) (by decide) hg
   have hd : p.natDegree=2^g := by
     dsimp [p]
-    apply natDegree_sub_eq_left_of_natDegree_lt
-    rw [natDegree_X,natDegree_X_pow]
-    exact hgt
+    rw [natDegree_sub_eq_left_of_natDegree_lt (by simpa only [natDegree_X, natDegree_X_pow] using hgt),
+      natDegree_X_pow]
   have hp : p≠0 := by
     intro h
     rw [h,natDegree_zero] at hd
@@ -271,7 +270,7 @@ theorem conjugate_product_lower (x : L) (hi : IsIntegral ℤ x) (hx : x≠0) :
   rw [← hz,← IsScalarTower.algebraMap_apply, norm_prod] at hp
   have hz1 : (1:ℝ)≤‖(z:ℂ)‖ := by
     rw [Complex.norm_intCast]
-    have h : (1:ℤ)≤|z| := by omega
+    have h : (1:ℤ) ≤ |z| := Int.add_one_le_of_lt (abs_pos.mpr hz0)
     exact_mod_cast h
   exact hz1.trans_eq (by simpa using hp)
 
@@ -279,7 +278,7 @@ theorem conjugate_product_lower (x : L) (hi : IsIntegral ℤ x) (hx : x≠0) :
 over all embeddings. This is the field norm, not a multiset assumption. -/
 theorem conjugate_log_lower (x : L) (hi : IsIntegral ℤ x) (hx : x≠0) :
     0≤∑ σ : L →ₐ[ℚ] ℂ, Real.log ‖σ x‖ := by
-  rw [← Real.log_prod (fun σ _ => norm_ne_zero_iff.mpr (map_ne_zero σ hx))]
+  rw [← Real.log_prod (fun σ _ => norm_ne_zero_iff.mpr ((_root_.map_ne_zero σ).mpr hx))]
   exact Real.log_nonneg (conjugate_product_lower L x hi hx)
 
 theorem conjugate_square_energy (x : L) (hi : IsIntegral ℤ x) (hx : x≠0) :
@@ -287,7 +286,7 @@ theorem conjugate_square_energy (x : L) (hi : IsIntegral ℤ x) (hx : x≠0) :
   have h0 := conjugate_log_lower L x hi hx
   have hterm (σ : L →ₐ[ℚ] ℂ) :
       2*Real.log ‖σ x‖≤‖σ x‖^2-1 := by
-    have hp : 0<‖σ x‖ := norm_pos_iff.mpr (map_ne_zero σ hx)
+    have hp : 0<‖σ x‖ := norm_pos_iff.mpr ((_root_.map_ne_zero σ).mpr hx)
     have h := Real.log_le_sub_one_of_pos (pow_pos hp 2)
     rw [Real.log_pow] at h
     norm_num at h
@@ -347,10 +346,10 @@ def meanEnergy {ι : Type*} (I : Finset ι) (z : ι → L)
 
 theorem mean_energy_pos {ι : Type*} (I : Finset ι) (hI : I.Nonempty)
     (z : ι → L) (hne : ∀ i∈I,z i≠0) (σ : L →ₐ[ℚ] ℂ) :
-    0<meanEnergy L I z σ := by
+    0 < meanEnergy L I z σ := by
   unfold meanEnergy
   apply div_pos
-  · exact Finset.sum_pos (fun i hi => pow_pos (norm_pos_iff.mpr (map_ne_zero σ (hne i hi))) 2) hI
+  · exact Finset.sum_pos (fun i hi => pow_pos (norm_pos_iff.mpr ((_root_.map_ne_zero σ).mpr (hne i hi))) 2) hI
   · exact_mod_cast Finset.card_pos.mpr hI
 
 /-- Stronger than a mean-square bound: the sum of logarithms of the
@@ -365,7 +364,7 @@ theorem conjugate_mean_log_budget {ι : Type*} (I : Finset ι)
       (∑ i∈I, Real.log (‖σ (z i)‖^2))≤
         (I.card:ℝ)*Real.log (meanEnergy L I z σ) :=
     log_sum_le_card_log_mean I hI _ (fun i hi =>
-      pow_pos (norm_pos_iff.mpr (map_ne_zero σ (hne i hi))) 2)
+      pow_pos (norm_pos_iff.mpr ((_root_.map_ne_zero σ).mpr (hne i hi))) 2)
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset (L →ₐ[ℚ] ℂ)))
     (fun σ _ => hrow σ)
   rw [← Finset.mul_sum] at hsum
