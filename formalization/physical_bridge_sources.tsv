@@ -101,6 +101,11 @@ formalization/weighted/CircularCrestEnergy.lean	METADATA
 formalization/weighted/CircularCrestModulus.lean	METADATA
 formalization/weighted/CircularParentEnergy.lean	METADATA
 formalization/weighted/CircularParentModulus.lean	METADATA
+formalization/weighted/ClockBasinPoleBudget.lean	METADATA
+formalization/weighted/ClockChargedPoleTransport.lean	METADATA
+formalization/weighted/ClockExteriorApproximation.lean	METADATA
+formalization/weighted/ClockPoleRelocation.lean	METADATA
+formalization/weighted/ClockPrecriticalPoles.lean	METADATA
 formalization/weighted/CloneBounds.lean	CLONE EDGE
 formalization/weighted/ClonePolynomialRoots.lean	CLONE EDGE
 formalization/weighted/CloneRoot.lean	CLONE EDGE
@@ -283,10 +288,15 @@ formalization/weighted/Period27RealMarkov.lean	REAL-MARKOV MARKOV-SPECTRUM
 formalization/weighted/Period27RealUniqueness.lean	CENTER
 formalization/weighted/PhysicalCentralCarrier.lean	CONTOUR-ESCAPE
 formalization/weighted/PhysicalCylinderEscape.lean	CONTOUR-ESCAPE
+formalization/weighted/PolynomialClockDelay.lean	METADATA
+formalization/weighted/PolynomialClockParity.lean	METADATA
+formalization/weighted/PolynomialClockRamification.lean	METADATA
 formalization/weighted/PrimeEndImpressionDecomposition.lean	METADATA
 formalization/weighted/PrimeEndSectorFilters.lean	METADATA
 formalization/weighted/PrimeEndSectorImpressions.lean	METADATA
 formalization/weighted/PrimeEndSectorRank.lean	METADATA
+formalization/weighted/ProjectiveClockCompactness.lean	METADATA
+formalization/weighted/ProjectiveClockHolonomy.lean	METADATA
 formalization/weighted/QuadraticCenterMultiplier.lean	METADATA
 formalization/weighted/QuadraticCenterParameterLocus.lean	METADATA
 formalization/weighted/QuadraticCenterTrapping.lean	METADATA
@@ -324,6 +334,9 @@ formalization/weighted/QuadraticParameterMotion.lean	CONSTRUCT
 formalization/weighted/QuadraticParameterUnivalence.lean	CONSTRUCT
 formalization/weighted/QuadraticTrappingEscape.lean	METADATA
 formalization/weighted/QuadraticUnivalentNeighborhood.lean	CONSTRUCT
+formalization/weighted/RationalClockCancellation.lean	METADATA
+formalization/weighted/RationalClockDebt.lean	METADATA
+formalization/weighted/RationalClockLimit.lean	METADATA
 formalization/weighted/SaturatedTelescope.lean	METADATA
 formalization/weighted/SlitWaveEscape.lean	METADATA
 formalization/weighted/SlitWaveFinite.lean	ALL-PATHS
@@ -718,16 +731,3 @@ formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
-formalization/weighted/ProjectiveClockHolonomy.lean	METADATA
-formalization/weighted/ProjectiveClockCompactness.lean	METADATA
-formalization/weighted/PolynomialClockParity.lean	METADATA
-formalization/weighted/PolynomialClockRamification.lean	METADATA
-formalization/weighted/PolynomialClockDelay.lean	METADATA
-formalization/weighted/RationalClockDebt.lean	METADATA
-formalization/weighted/ClockExteriorApproximation.lean	METADATA
-formalization/weighted/RationalClockCancellation.lean	METADATA
-formalization/weighted/RationalClockLimit.lean	METADATA
-formalization/weighted/ClockPrecriticalPoles.lean	METADATA
-formalization/weighted/ClockBasinPoleBudget.lean	METADATA
-formalization/weighted/ClockChargedPoleTransport.lean	METADATA
-formalization/weighted/ClockPoleRelocation.lean	METADATA

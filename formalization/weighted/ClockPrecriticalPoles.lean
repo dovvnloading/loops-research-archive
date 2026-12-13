@@ -96,12 +96,12 @@ theorem combine_identity (c d a : ℂ) (p q : Pair) (m l M : ℕ)
   have hpM : p.1^2*v^2*(coord a)^M=p.2^2*u^2*(coord a)^(M-2*m) := by
     calc
       _ = (p.1^2*v^2*(coord a)^(2*m))*(coord a)^(M-2*m) := by
-        rw [mul_assoc,←pow_add,Nat.add_sub_of_le hm]
+        rw [mul_assoc (p.1^2*v^2),←pow_add,Nat.add_sub_of_le hm]
       _ = _ := by rw [hp2]
   have hqM : q.1*t*(coord a)^M=q.2*s*(coord a)^(M-l) := by
     calc
       _ = (q.1*t*(coord a)^l)*(coord a)^(M-l) := by
-        rw [mul_assoc,←pow_add,Nat.add_sub_of_le hl]
+        rw [mul_assoc (q.1*t),←pow_add,Nat.add_sub_of_le hl]
       _ = _ := by rw [hq]
   simp only [sumPair,Prod.fst,Prod.snd,localNumerator]
   calc
@@ -193,7 +193,7 @@ theorem weight_bound (c : ℂ) (n : ℕ) (a : ℂ) :
     · simp [poleWeight,ha]
     · rw [poleWeight,if_neg ha]
       have h := ih (a^2+c)
-      rw [pow_succ]
+      rw [pow_succ (2:ℕ) n]
       omega
 
 theorem weight_monotone_step (c : ℂ) (n : ℕ) (a : ℂ) :
@@ -241,7 +241,7 @@ theorem inherited_dominates (c : ℂ) (n : ℕ) (a : ℂ) (ha : a ≠ 0)
 
 theorem zero_weight_dominates (c : ℂ) (hc : c ≠ 0) (n : ℕ) :
     2*poleWeight c (n+1) c < 2*poleWeight c (n+1) 0 := by
-  rw [poleWeight,if_neg hc,poleWeight,if_pos rfl,pow_succ]
+  rw [poleWeight,if_neg hc,poleWeight,if_pos rfl,pow_succ (2:ℕ) n]
   have h := weight_bound c n (c^2+c)
   have hp : 0 < (2:ℕ)^n := pow_pos (by decide) _
   omega
@@ -269,9 +269,9 @@ theorem local_pole_cascade (c d : ℂ) (hc : c ≠ 0) (hcd : c ≠ d)
         have hsum := combine_squared_pole c d 0 _ _ _ _ hp hq
           (zero_weight_dominates c hc n)
         have hm : 0 < 2*poleWeight c (n+1) 0 := by
-          simp only [poleWeight,if_pos rfl,pow_succ]
-          have hp : 0 < (2:ℕ)^n := pow_pos (by decide) _
-          omega
+          rw [poleWeight, if_pos rfl]
+          exact Nat.mul_pos (by decide) (Nat.sub_pos_of_lt
+            (Nat.one_lt_pow (by omega) (by decide)))
         have hdiv := divide_at_zero _ _ hm hsum
         rw [←numDen_step] at hdiv
         have hw : poleWeight c (n+1+1) 0=2*poleWeight c (n+1) 0+1 := by
@@ -322,7 +322,7 @@ theorem weight_first_hit (c a : ℂ) (r n : ℕ) (h : FirstHit c a r) :
         intro j hj
         exact h.2 (j+1) (by omega)
       rw [poleWeight,if_neg ha,ih (a^2+c) r hh]
-      rfl
+      rw [Nat.add_sub_add_right]
 
 theorem weight_zero_of_no_hit (c a : ℂ) (n : ℕ)
     (h : ∀ j<n, orbitFrom c j a ≠ 0) : poleWeight c n a=0 := by

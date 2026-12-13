@@ -184,12 +184,8 @@ theorem odd_target_square {c d : ℂ} {p q : P} (h : Edge c d p q)
   apply comp_F_injective c
   change (q-C d).comp (F c) = ((X-C c)*(a.comp (X-C c))^2).comp (F c)
   have hf : (X-C c).comp (F c) = X^2 := by simp [F]
-  calc
-    (q-C d).comp (F c) = p^2 := by rw [sub_comp,h,C_comp,add_sub_cancel_right]
-    _ = (X*a.comp (X^2))^2 := by rw [ha]
-    _ = ((X-C c)*(a.comp (X-C c))^2).comp (F c) := by
-      rw [mul_comp,pow_comp,comp_assoc,hf]
-      ring
+  rw [sub_comp, h, C_comp, add_sub_cancel_right, ha, mul_comp, pow_comp, comp_assoc, hf]
+  ring
 
 /-- The next odd chart has precisely the two square-factor fibers over
 opposite marked values.  No classical decomposition theorem is assumed. -/

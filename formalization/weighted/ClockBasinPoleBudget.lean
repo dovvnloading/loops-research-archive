@@ -1,3 +1,4 @@
+import Mathlib
 import QuadraticEscape
 
 /-!
@@ -108,7 +109,8 @@ theorem cross_bound_regular (c d : ℂ) (M N : Chart) (z : ℂ) (E : ℝ)
 def approach (a : ℂ) (n : ℕ) : ℂ := a+1/((n:ℂ)+1)
 
 theorem approach_tends (a : ℂ) : Tendsto (approach a) atTop (𝓝 a) := by
-  simpa [approach] using
+  unfold approach
+  simpa using
     (tendsto_const_nhds (x:=a)).add
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜:=ℂ))
 
@@ -158,7 +160,7 @@ theorem cross_zero_at_escape_pole (c d : ℂ) (M N : Chart)
   have hgreen : Continuous (fun z : ℂ => green c z) :=
     QuadraticEscape.escape_continuous.comp (continuous_const.prodMk continuous_id)
   have hEsc : ∀ᶠ n : ℕ in atTop, 0 < green c (approach a n) :=
-    (hgreen.continuousAt.tendsto.comp ht).eventually (gt_mem_nhds ha)
+    (hgreen.continuousAt.tendsto.comp ht).eventually (lt_mem_nhds ha)
   have hNear : ∀ᶠ n : ℕ in atTop, dist (approach a n) a < r :=
     ht.eventually (Metric.ball_mem_nhds a hr)
   have hM := eventually_nonroot M.den M.den_ne_zero a
@@ -192,7 +194,9 @@ theorem pole_pullback (c d : ℂ) (M N : Chart)
   rw [mem_poles,mem_poles]
   by_cases hz : green c z=0
   · have h1 := hm z hz
-    have hf : green c (z^2+c)=0 := by rw [QuadraticEscape.escape_step,hz,mul_zero]
+    have hf : green c (z^2+c)=0 := by
+      unfold green at hz ⊢
+      rw [QuadraticEscape.escape_step,hz,mul_zero]
     have h2 := hn _ hf
     simp [h1,h2]
   · have hEsc : 0 < green c z :=

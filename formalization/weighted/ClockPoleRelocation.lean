@@ -87,7 +87,7 @@ theorem displacement_bound (c d a : ℂ) (hc : ‖c‖≤3) (hd : ‖d‖≤3) (
   | succ n ih =>
     have hz0 : z≠0 := by intro he; rw [he,norm_zero] at hz; norm_num at hz
     have hden := shifted_den_bound a z ha hz
-    have hza : z-a≠0 := by intro he; simp [he] at hden
+    have hza : z-a≠0 := by intro he; rw [he,mul_zero,norm_zero] at hden; norm_num at hden
     have h1 := (ih z hz).1
     have h2 := (ih (z^2+c) (exterior_invariant c z hc hz)).1
     have hs : ‖shifted c d a n z+correction c d n z‖≤2 := by
@@ -346,7 +346,7 @@ theorem shifted_two_cycle_bound (a : ℂ) (ha : ‖a‖≤1/8) (n : ℕ)
       have he := norm_add_le ((-2:ℂ)-(-1)) (shifted (-2) (-1) a n 2)
       have hsub := norm_sub_le ((-2:ℂ)-(-1)+shifted (-2) (-1) a n 2)
         ((shifted (-2) (-1) a n z)^2)
-      norm_num at he
+      rw [show ‖(-2:ℂ)-(-1)‖=1 by norm_num] at he
       linarith
     have hh := norm_add_le (z-a) a
     rw [sub_add_cancel,hzn] at hh
@@ -378,7 +378,7 @@ theorem relocated_critical_blowup (a : ℂ) (ha0 : a≠0) (ha : ‖a‖≤1/8) (
     have hu : 4≤‖u‖ := hlarge.trans ih
     have hv : ‖v‖≤2 := by
       have h := norm_add_le ((-2:ℂ)-(-1)) (shifted (-2) (-1) a (n+1) (-2))
-      norm_num at h
+      rw [show ‖(-2:ℂ)-(-1)‖=1 by norm_num] at h
       exact h.trans (by linarith [shifted_two_cycle_bound a ha (n+1) (-2) (Or.inl rfl)])
     have hsq : ‖u‖^2≤‖v‖+‖v-u^2‖ := calc
       _ = ‖u^2‖ := (norm_pow u 2).symm
@@ -387,6 +387,7 @@ theorem relocated_critical_blowup (a : ℂ) (ha0 : a≠0) (ha : ‖a‖≤1/8) (
     have hnum : ‖u‖≤‖v-u^2‖ := by
       nlinarith [mul_nonneg (show 0≤‖u‖-4 by linarith) (show 0≤‖u‖ by positivity)]
     have hnext : ‖u‖≤‖shifted (-2) (-1) a (n+1+1) 0‖ := by
+      rw [shifted, show (0:ℂ)^2+(-2) = -2 by norm_num]
       change ‖u‖≤‖(v-u^2)/(2*(0-a))‖
       rw [norm_div,hden]
       apply (le_div_iff₀ (by positivity)).mpr
