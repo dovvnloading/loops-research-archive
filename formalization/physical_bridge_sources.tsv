@@ -90,6 +90,7 @@ formalization/weighted/ActualParentSupremum.lean	ALL-PATHS
 formalization/weighted/ActualThreeReturnCylinders.lean	CONTOUR-ESCAPE
 formalization/weighted/ActualThreeReturnExpansion.lean	CONTOUR-ESCAPE
 formalization/weighted/ActualThreeReturnNormalization.lean	CONTOUR-ESCAPE
+formalization/weighted/AlgebraicNecklaces.lean	METADATA
 formalization/weighted/AngularCylinderExpansion.lean	METADATA
 formalization/weighted/AtomCutDefect.lean	CUTS CREST
 formalization/weighted/AttachmentDefectLedger.lean	DEFECT
@@ -211,6 +212,13 @@ formalization/weighted/NearTwoInverse.lean	METADATA
 formalization/weighted/NearTwoProduct.lean	METADATA
 formalization/weighted/NearTwoShooting.lean	METADATA
 formalization/weighted/NearTwoTip.lean	METADATA
+formalization/weighted/NecklaceArithmeticClock.lean	METADATA
+formalization/weighted/NecklaceCollarAction.lean	METADATA
+formalization/weighted/NecklaceGenealogy.lean	METADATA
+formalization/weighted/NecklaceLocalClock.lean	METADATA
+formalization/weighted/NecklacePhaseAlignment.lean	METADATA
+formalization/weighted/NecklacePhaseField.lean	METADATA
+formalization/weighted/NecklaceSplitResultant.lean	METADATA
 formalization/weighted/ParabolicArchiveBrackets.lean	PARABOLIC STRAIGHTEN
 formalization/weighted/ParabolicBranches.lean	PARABOLIC STRAIGHTEN
 formalization/weighted/ParabolicCenterBranch.lean	PARABOLIC STRAIGHTEN
