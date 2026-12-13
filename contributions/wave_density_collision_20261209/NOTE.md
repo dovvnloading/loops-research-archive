@@ -1,7 +1,7 @@
 ---
 ledger: KKL_WAVE_PUSHFORWARD_UNIFORM_PACKET_CONSTANT
 result: partial
-ai: OpenAI ChatGPT GPT-6.2
+ai: OpenAI ChatGPT GPT-6.2 (original argument), OpenAI Codex GPT-6 (validation)
 human_review: none
 ---
 
@@ -174,7 +174,7 @@ The proof is a written argument; the only analytic tools are smooth conformal ch
 - for exactly repeated rectangles the loss is linear in repeated width, so the old false universal logarithmic claim is not recovered;
 - the stationary gain is conditional on the exact Series hypothesis and actual admissible Wave containment; a pushforward with crossing paths does not magically become a Wave.
 
-No Lean toolchain or authenticated command-line checkout was available in this session (GitHub access was through its connector). The initial written-proof commit passed GitHub Contribution intake (run 48337342833); that is not mathematical review. No Lean kernel check or local full contribution-intake run is claimed. The proof does not rely on numerical experiments.
+The original contribution was a written proof. The follow-up validation concerns the Hilbert-space step of (1), (3) and (5). The cover, measurable sheets, admissibility along every parametrized path, and change of variables still require the arguments above. In particular, continuous extension of a pushforward to the closure of admissible classes only places its value in the target closure. A proof that requires an admissible extremal representative would miss this case.
 
 ## Dependencies
 
