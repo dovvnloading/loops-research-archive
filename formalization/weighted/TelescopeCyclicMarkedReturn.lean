@@ -171,6 +171,7 @@ theorem actual_finite_marking (c : ℂ) {n L : ℕ} {r R : ℝ}
   have hcyc := phaseCarrier_cycle c h
   refine ⟨?_,fun j => ⟨(hfin.subset (diff_subset : E j ⊆ P)).isCompact,?_⟩,?_⟩
   · change P \ H n = P \ H 0
+    unfold H
     rw [hcyc.1]
   · exact Set.disjoint_left.mpr fun z hz hze => hze.2 hz
   · intro j hj
@@ -179,6 +180,7 @@ theorem actual_finite_marking (c : ℂ) {n L : ℕ} {r R : ℝ}
     · intro z hz
       rcases hz with hz | hz
       · left
+        unfold H
         rw [← (hcyc.2.2 j hj).2]
         exact ⟨z,hz,rfl⟩
       · right

@@ -294,6 +294,7 @@ formalization/weighted/QuadraticComponentConjugacy.lean	METADATA
 formalization/weighted/QuadraticComponentDynamics.lean	METADATA
 formalization/weighted/QuadraticCrestCrossing.lean	METADATA
 formalization/weighted/QuadraticCrestDividedDifference.lean	METADATA
+formalization/weighted/QuadraticCriticalDigitCoefficients.lean	METADATA
 formalization/weighted/QuadraticCriticalFiberCensus.lean	METADATA
 formalization/weighted/QuadraticCriticalTransversality.lean	CRITICAL-TRANSVERSALITY
 formalization/weighted/PhaseMemoryCardinality.lean	CLOCK ENDS
@@ -303,6 +304,12 @@ formalization/weighted/ProtectedCarrierLogic.lean	HULL
 formalization/weighted/QuadraticCriticalTrapping.lean	CONSTRUCT
 formalization/weighted/QuadraticEscapeEndpoint.lean	QUADRATIC-ESCAPE
 formalization/weighted/QuadraticEscapeFullness.lean	METADATA
+formalization/weighted/QuadraticExteriorAnalytic.lean	METADATA
+formalization/weighted/QuadraticExteriorArithmetic.lean	METADATA
+formalization/weighted/QuadraticExteriorBinaryWeights.lean	METADATA
+formalization/weighted/QuadraticExteriorComplex.lean	METADATA
+formalization/weighted/QuadraticExteriorDigitLaw.lean	METADATA
+formalization/weighted/QuadraticExteriorGauss.lean	METADATA
 formalization/weighted/QuadraticInverseOpen.lean	CONSTRUCT
 formalization/weighted/QuadraticMixedSusceptibility.lean	METADATA
 formalization/weighted/QuadraticMixedSusceptibilityMLC.lean	METADATA
@@ -342,11 +349,17 @@ formalization/weighted/StationaryRelativeCutpoint.lean	METADATA
 formalization/weighted/TelescopeCollarRecognition.lean	METADATA
 formalization/weighted/TelescopeCompactReturn.lean	CONSTRUCT
 formalization/weighted/TelescopeConformalInverse.lean	CONSTRUCT
+formalization/weighted/TelescopeCyclicCarrierGeometry.lean	METADATA
+formalization/weighted/TelescopeCyclicExhaustion.lean	METADATA
+formalization/weighted/TelescopeCyclicJordan.lean	METADATA
+formalization/weighted/TelescopeCyclicMargins.lean	METADATA
+formalization/weighted/TelescopeCyclicMarkedReturn.lean	METADATA
 formalization/weighted/TelescopeDeckInvolution.lean	CONSTRUCT
 formalization/weighted/TelescopeDeckRigidity.lean	CONSTRUCT
 formalization/weighted/TelescopeMovingDeck.lean	CONSTRUCT
 formalization/weighted/TelescopeParameterReturn.lean	CONSTRUCT
 formalization/weighted/TelescopePathPairing.lean	CONSTRUCT
+formalization/weighted/TelescopePeripheralConstruction.lean	METADATA
 formalization/weighted/TelescopeRamification.lean	METADATA
 formalization/weighted/TelescopeUnbranchedCover.lean	CONSTRUCT
 formalization/weighted/TelescopeUnivalentCollars.lean	CONSTRUCT
@@ -711,9 +724,3 @@ formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
-formalization/weighted/TelescopeCyclicMargins.lean	METADATA
-formalization/weighted/TelescopeCyclicJordan.lean	METADATA
-formalization/weighted/TelescopePeripheralConstruction.lean	METADATA
-formalization/weighted/TelescopeCyclicExhaustion.lean	METADATA
-formalization/weighted/TelescopeCyclicCarrierGeometry.lean	METADATA
-formalization/weighted/TelescopeCyclicMarkedReturn.lean	METADATA
