@@ -206,6 +206,7 @@ formalization/weighted/MarkedSlitCompression.lean	ALL-PATHS
 formalization/weighted/MarkedSlitDiskHomotopy.lean	SLIT-CLASSES
 formalization/weighted/MarkedSlitTransport.lean	SLIT-CLASSES
 formalization/weighted/MarkedWaveSuprema.lean	GAIN
+formalization/weighted/NativeMarkedAnchorContinuation.lean	METADATA
 formalization/weighted/NativeWaveGate.lean	CUTS CREST
 formalization/weighted/NearTwoInverse.lean	METADATA
 formalization/weighted/NearTwoProduct.lean	METADATA
@@ -398,6 +399,8 @@ formalization/weighted/UniformCrestSupport.lean	CREST
 formalization/weighted/UniformCrestTransport.lean	CREST
 formalization/weighted/UniformThreeReturn.lean	METADATA
 formalization/weighted/UniformThreeReturnRenormalization.lean	METADATA
+formalization/weighted/VirtualNativeMarkedAuthorization.lean	METADATA
+formalization/weighted/VirtualReachedCylinderAssembly.lean	METADATA
 formalization/weighted/WeightedReturn.lean	CLONE EDGE
 research/frontier/dudko_p44_molecule_20261125/source_lock.py	METADATA
 research/frontier/dudko_p44_molecule_20261125/verify.py	EXPLORATION
