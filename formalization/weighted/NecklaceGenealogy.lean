@@ -238,7 +238,7 @@ sign bit in its predecessor orbit value. No numerical ray label is
 used in this inequality. -/
 theorem predecessor_real_margin (q : ℂ) (n : ℕ)
     (hq : orbit q (n+2)=16) :
-    11≤(orbit q (n+1)).re^2 ∧ 3<|(orbit q (n+1)).re| := by
+    11 ≤ (orbit q (n+1)).re^2 ∧ 3 < |(orbit q (n+1)).re| := by
   have hc := child_parameter_bound q n hq
   have hr : q.re≤5 := (Complex.re_le_norm q).trans hc
   have he : (orbit q (n+1)).re^2-(orbit q (n+1)).im^2+q.re=16 := by
@@ -321,7 +321,9 @@ theorem prefix_fiber_card (s : Finset ℕ) (m k j : ℕ) :
       have h2 := Nat.mod_add_div l a
       rw [hi'] at h1
       rw [hl'] at h2
-      omega)
+      change i % a = l % a at he
+      rw [he] at h1
+      exact h1.symm.trans h2)
   simpa [a] using h
 
 def prefixMass (s : Finset ℕ) (m k j : ℕ) : ℝ :=
@@ -361,9 +363,9 @@ theorem prefix_mass_tail_cap (s : Finset ℕ) (m k r j : ℕ)
     (show 0 ≤ (2:ℝ)^(k+1-r)*(2:ℝ)^r by positivity)
   have hh : ((s.filter (fun i => prefixIndex m k i=j)).card:ℝ)*
       (2:ℝ)^(k+1-r)*(2:ℝ)^r ≤ (s.card:ℝ)*(2:ℝ)^r := by
-    rw [← mul_assoc, hpow] at hmul
-    simpa [mul_comm] using hmul.trans hden
-  have hfinal := (mul_le_mul_iff_right₀ (by positivity : 0 < (2:ℝ)^r)).mp hh
+    rw [← mul_assoc, ← mul_assoc, hpow] at hmul
+    exact hmul.trans (hden.trans_eq (mul_comm _ _))
+  have hfinal := (mul_le_mul_iff_left₀ (by positivity : 0 < (2:ℝ)^r)).mp hh
   unfold prefixMass QuadraticEscape.weight
   rw [one_div,inv_pow,← one_div]
   exact (div_le_div_iff₀ hpos (by positivity)).mpr (by simpa using hfinal)

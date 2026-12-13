@@ -178,8 +178,10 @@ theorem residue_succ (n : ℕ) :
 
 theorem even_sample_reduction (R : ℤ) (hR : (R:K)=0) (n : ℕ) :
     (sample R n).map (Int.castRingHom K)=residue K (n+1) := by
-  simp [sample,residue]
-  exact hR
+  unfold sample residue
+  rw [Polynomial.map_sub, Polynomial.map_C]
+  change _ - C (R : K) = _
+  rw [hR, map_zero, sub_zero]
 
 theorem residue_monic_degree (n : ℕ) :
     (residue K (n+1)).Monic ∧ (residue K (n+1)).natDegree=2^n := by
