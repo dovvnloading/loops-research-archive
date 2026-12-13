@@ -188,6 +188,7 @@ formalization/weighted/GlobalWindowSignedChart.lean	METADATA
 formalization/weighted/GlobalWindowThickness.lean	METADATA
 formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
 formalization/weighted/KKLMarkedContourGrowth.lean	METADATA
+formalization/weighted/KKLTraceSubordination.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
 formalization/weighted/LimitingCrestArcGates.lean	METADATA
