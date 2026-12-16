@@ -9,7 +9,7 @@ The question in [#345](https://github.com/dovvnloading/loops-research-archive/bl
 * **Incidence.** A single terminal cut suffices. Even independently chosen connected marks work provided they follow the critical orbit, miss the root and bound the projection of the carrier by their hull. This gives disjointness for every depth from the bound onward.
 * **Identification.** In the actual Kiwi dendrite the projected little Julia cycle is the **largest** compact connected phase family following the critical mark and avoiding it off phase zero. For a proposal mapping onto itself under the return, equality is equivalent to central reflection symmetry. In particular, being a connected component of the inverse of its own return image in the invariant, onto case suffices. The argument works for arbitrary primitive period. No tuning portrait or sheet count on the proposed family enters.
 
-Neither statement assigns a definition to an unnamed lift. Section 5 separates exactly which conclusions apply to which objects. The eight formal deductions are in [MarkedComponent.lean](../../../MarkedComponent.lean). Analytic and continuum arguments below are written mathematics.
+Neither statement assigns a definition to an unnamed lift. Section 5 separates exactly which conclusions apply to which objects. The ten formal deductions are in [MarkedComponent.lean](../../../MarkedComponent.lean). Analytic and continuum arguments below are written mathematics.
 
 ## 1. Objects and inputs
 
@@ -114,7 +114,7 @@ lean MarkedComponent.lean
 python research/independent_audits/marked_component_identification_20261216/verify_marked.py
 ```
 
-The Lean file checks the capacity implication, root avoidance, pruning, one-step and arbitrary-length backward comparison, the reflection implication, central inverse and backward induction. It takes the topology and dynamics as hypotheses. The Python check exhausts small cyclic words, tests the sharp counting threshold, rederives the period-four angles, and checks the distinction between symmetry and surjectivity on finite examples. Neither verifies the analytic inputs.
+The Lean theorem `terminal_exclusion` combines cyclic injectivity across wraparound, anchor propagation, eventual root fixation and the geometric cut hypotheses to give disjointness. The file checks the capacity implication, root avoidance, pruning, one-step and arbitrary-length backward comparison, the reflection implication, central inverse and backward induction. It takes the topology and dynamics as hypotheses. The Python check exhausts small cyclic words, tests the sharp counting threshold, rederives the period-four angles, and checks the distinction between symmetry and surjectivity on finite examples. Neither verifies the analytic inputs.
 
 **Sources.** Jan Kiwi, [Real laminations and the topological dynamics of complex polynomials](https://doi.org/10.1016/S0001-8708(03)00144-0), Theorem 2, Corollaries 2.15 and 2.18, Theorem 5.12, with the two November audits cited above. Douady and Hubbard, [On the dynamics of polynomial-like mappings](https://www.numdam.org/item/ASENS_1985_4_18_2_287_0/), Theorem 1, for straightening. For the backward-orbit argument, normality on any open set missing all inverse iterates follows by omitting three distinct elements of the backward orbit under every iterate. Such an open set misses the Julia set.
 

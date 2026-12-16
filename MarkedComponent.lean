@@ -147,4 +147,44 @@ theorem backward_tree {A B : Y → Prop} {R : Y → Y} {d : Y}
     rw [shift] at he
     exact back x hx (ih _ (forward x hx) he)
 
+/-- A cyclic block shorter than one full period cannot repeat a label,
+including a block wrapping through zero. -/
+theorem cyclic_block {b P : Nat} (short : b < P) (n i j : Nat)
+    (hi : i ≤ b) (hj : j ≤ b) (h : (n+i)%P = (n+j)%P) : i = j := by
+  have cancel (k : Nat) (hk : k ≤ b) : (P - n%P + (n+k)%P)%P = k := by
+    have hn := Nat.mod_lt n (show 0 < P by omega)
+    rw [← Nat.mod_add_mod n P k, Nat.add_mod_mod, ← Nat.add_assoc,
+      Nat.sub_add_cancel (Nat.le_of_lt hn), Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)]
+  exact (cancel i hi).symm.trans ((congrArg (fun r => (P - n%P + r)%P) h).trans (cancel j hj))
+
+/-- Terminal cut argument with actual cyclic phase indices. The geometry
+enters through the limb, side, connectedness and projection conditions.
+There is no equality hypothesis between the two families of marks. -/
+theorem terminal_exclusion {b P : Nat} {occupied : Nat → Prop}
+    {cont : (Y → Prop) → Prop} {B : Nat → Y → Prop}
+    {a : Nat → X} {p : X → Y} {r : Y} {G : Y → Y}
+    {side : Y → Prop} {limb sheet L T : X → Prop}
+    (short : b < P) (bound : Capacity occupied b)
+    (whole : ∀ n, limb (a n) → occupied (n%P))
+    (stay : ∀ n, sheet (a n) → ∀ i, i ≤ b → limb (a (n+i)))
+    (reflects : ∀ x, side (p x) ↔ sheet x)
+    (cross : ∀ C, cont C → ∀ u v, C u → C v → side u → ¬ side v → C r)
+    (kept : cont (fun y => ¬ side y))
+    (connected : ∀ n, cont (B n))
+    (start : B 0 (p (a 0))) (commutes : ∀ n, G (p (a n)) = p (a (n+1)))
+    (push : ∀ n y, B n y → B (n+1) (G y))
+    (apart : ∀ n y, B n y → B (n+1) y → False)
+    (eventual : G (orbit G r b) = orbit G r b)
+    (projects : ∀ x, T x → hull cont B (p x))
+    (selected : ∀ x, L x → sheet x) :
+    ∀ x, L x → T x → False := by
+  have anchors : ∀ n, B n (p (a n)) := by
+    intro n
+    induction n with
+    | zero => exact start
+    | succ n ih => rw [← commutes]; exact push n _ ih
+  have off := no_anchor (phase := fun k => k%P) bound (cyclic_block short) whole stay
+  exact prune off reflects cross kept connected anchors (misses_root push apart eventual)
+    projects selected
+
 end MarkedComponent

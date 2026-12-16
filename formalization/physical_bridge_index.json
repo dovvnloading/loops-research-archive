@@ -6625,7 +6625,9 @@
         "backward_cross",
         "isolated_reflection",
         "central_inverse",
-        "backward_tree"
+        "backward_tree",
+        "cyclic_block",
+        "terminal_exclusion"
       ]
     },
     "checks": [
