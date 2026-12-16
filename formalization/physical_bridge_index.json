@@ -6613,5 +6613,27 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "marked-component-identification": {
+    "guide": "research/independent_audits/marked_component_identification_20261216/NOTE.md#marked-component-identification",
+    "theorems": {
+      "MarkedComponent.lean": [
+        "no_anchor",
+        "misses_root",
+        "prune",
+        "back_step",
+        "backward_cross",
+        "isolated_reflection",
+        "central_inverse",
+        "backward_tree"
+      ]
+    },
+    "checks": [
+      "research/independent_audits/marked_component_identification_20261216/verify_marked.py"
+    ],
+    "obligations": [
+      "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE",
+      "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
+    ]
   }
 }

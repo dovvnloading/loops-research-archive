@@ -12,6 +12,7 @@ ImmersionMarkFinite.lean	CONTOUR-ESCAPE MARK SELECTED-ESCAPE
 KKLSourceOccurrenceCover.lean	METADATA
 LoopsFormal.lean	CLONE EDGE
 MandelbrotSpectrum.lean	FOURIER UNIFORM-TAIL
+MarkedComponent.lean	METADATA
 NativeMarkSaturation.lean	NATIVE-FINITE
 Paper2Phase.lean	CLOCK ENDS
 Period27Dyadic.lean	CENTER
@@ -718,3 +719,4 @@ formalization/weighted/QuadraticTwinDiscontinuous.lean	METADATA
 formalization/weighted/NativePrimeEndPeriodicRank.lean	METADATA
 formalization/weighted/NativePrimeEndTailRank.lean	METADATA
 formalization/weighted/TelescopeObstacleSynchronization.lean	METADATA
+research/independent_audits/marked_component_identification_20261216/verify_marked.py	METADATA
