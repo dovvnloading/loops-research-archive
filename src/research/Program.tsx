@@ -18,7 +18,7 @@ const questions = [
     ),
     argument:
       'A critical orbit point on the selected side would keep its next b iterates in the critical limb. That would put b + 1 distinct little Julia sets into a limb that holds at most b.',
-    need: 'The projection must preserve this cut. Connected marks must follow the critical orbit, avoid the root and bound the carrier by their hull.',
+    need: 'No projection fiber may cross the cut, even at the root. The connected marks must follow the critical orbit, miss the root and bound the projected carrier by their hull.',
     section: 2,
   },
   {

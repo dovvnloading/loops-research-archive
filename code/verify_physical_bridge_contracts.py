@@ -56,6 +56,10 @@ def declaration_names(text):
 def source_files():
     for directory, children, names in os.walk(ROOT):
         children[:] = [name for name in children if not name.startswith(".")]
+        # The packaged Observatory mirrors the Lean sources under dist/.
+        # Its byte-for-byte coverage is checked by verify_site_integrity.py.
+        if Path(directory) == ROOT and "dist" in children and (ROOT / "dist/health.json").is_file():
+            children.remove("dist")
         for name in names:
             yield (Path(directory) / name).relative_to(ROOT).as_posix()
 
