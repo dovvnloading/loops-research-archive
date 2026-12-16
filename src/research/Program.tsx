@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { REPO, useData } from './common';
 import { polar, portrait } from './portrait';
 import './program.css';
@@ -152,6 +152,48 @@ function Portrait() {
   );
 }
 
+function Cover() {
+  const [plot, setPlot] = useState(false);
+  const image = plot ? 'airplane-27.png' : 'marked-return.webp';
+  const original = plot ? image : 'marked-return.png';
+  const openLabel = plot ? 'Open full escape plot' : 'Open full illustration';
+  return (
+    <figure className="mp-cover">
+      <img
+        fetchPriority="high"
+        width={plot ? 2160 : 1942}
+        height={plot ? 900 : 809}
+        src={'./figs/cover/' + image}
+        alt={
+          plot
+            ? 'Numerical escape plot near the period-27 center of the airplane cascade in the Mandelbrot set.'
+            : 'A miniature Mandelbrot set in black obsidian, fringed with branches of crystalline gold. An illustration based on the period-27 escape plot.'
+        }
+      />
+      <figcaption>
+        <span>Period 27</span>
+        <div role="group" aria-label="Compare the cover with its numerical reference">
+          <button aria-pressed={!plot} onClick={() => setPlot(false)}>
+            Illustration
+          </button>
+          <button aria-pressed={plot} onClick={() => setPlot(true)}>
+            Escape plot
+          </button>
+        </div>
+        <a
+          href={'./figs/cover/' + original}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={openLabel}
+          title={openLabel}
+        >
+          <Maximize2 size={15} />
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
 interface Overview {
   groups: Record<string, string[]>;
   ledger_open_count: number;
@@ -166,7 +208,8 @@ export default function Program() {
   return (
     <div className="mp-program">
       <section className="mp-hero">
-        <div>
+        <Cover />
+        <div className="mp-intro">
           <div className="mp-kicker">
             Quadratic dynamics <span>/</span> MLC remains open
           </div>
@@ -187,39 +230,42 @@ export default function Program() {
             </a>
           </div>
         </div>
-        <Portrait />
       </section>
       <section className="mp-study">
-        <div className="mp-heading">
-          <h2>Which component is marked?</h2>
-          <span>Written result · review open</span>
-        </div>
-        <p>
-          In <a href={REPO + '/pull/329'}>#329</a> two angles return after four doublings. The
-          chords above record those pairings. <a href={REPO + '/pull/345'}>#345</a> asks which
-          physical set the selected inverse reaches. The following argument separates incidence from
-          exact equality for arbitrary primitive periods.
-        </p>
-        <div className="mp-steps">
-          <div role="group" aria-label="Stages of the argument">
-            {questions.map((q, i) => (
-              <button key={q.label} aria-pressed={i === step} onClick={() => setStep(i)}>
-                <span>0{i + 1}</span>
-                {q.label}
-                <ArrowRight size={16} />
-              </button>
-            ))}
+        <div className="mp-argument">
+          <div className="mp-heading">
+            <h2>Which component is marked?</h2>
+            <span>Written result · review open</span>
           </div>
-          <article aria-live="polite">
-            <div className="mp-formula">{item.formula}</div>
-            <h3>{item.result}</h3>
-            <p>{item.argument}</p>
-            <p>{item.need}</p>
-            <a href={proof + '&section=' + item.section}>
-              Read §{item.section} <ArrowRight size={14} />
-            </a>
-          </article>
+          <p>
+            In <a href={REPO + '/pull/329'}>#329</a> two angles return after four doublings. Step
+            through the phases in the circle to follow the pair.{' '}
+            <a href={REPO + '/pull/345'}>#345</a> asks which physical set the selected inverse
+            reaches. The following argument separates incidence from exact equality for arbitrary
+            primitive periods.
+          </p>
+          <div className="mp-steps">
+            <div role="group" aria-label="Stages of the argument">
+              {questions.map((q, i) => (
+                <button key={q.label} aria-pressed={i === step} onClick={() => setStep(i)}>
+                  <span>0{i + 1}</span>
+                  {q.label}
+                  <ArrowRight size={16} />
+                </button>
+              ))}
+            </div>
+            <article aria-live="polite">
+              <div className="mp-formula">{item.formula}</div>
+              <h3>{item.result}</h3>
+              <p>{item.argument}</p>
+              <p>{item.need}</p>
+              <a href={proof + '&section=' + item.section}>
+                Read §{item.section} <ArrowRight size={14} />
+              </a>
+            </article>
+          </div>
         </div>
+        <Portrait />
       </section>
       <section className="mp-branches">
         <div className="mp-heading">

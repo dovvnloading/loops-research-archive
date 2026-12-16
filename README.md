@@ -1,3 +1,7 @@
+[![The period-27 miniature Mandelbrot set interpreted in black obsidian and branching gold](./figs/cover/marked-return.webp)](./figs/cover/marked-return.png)
+
+*The airplane cascade, period 27* · [Numerical reference](./figs/cover/airplane-27.png) · [How the cover was made](./docs/COVER.md)
+
 # A Marked-Width Reduction of Mandelbrot Local Connectivity
 
 **LOOPS** · Matthew Robert Wesney · [Manuscript](./marked_width_mlc_manuscript.pdf) · [Companion papers](./papers/README.md) · [Observatory](https://dovvnloading.github.io/loops-research-archive/) · [Citation](./CITATION.cff)

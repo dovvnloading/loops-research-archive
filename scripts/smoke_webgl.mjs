@@ -221,6 +221,10 @@ async function captureWorkspaces(prefix, populate) {
   }
   await workspace('Research', '.ob-research');
   await until(() => evaluate("!!document.querySelector('.mp-program .mp-portrait')"), 'research project portrait loaded');
+  await until(() => evaluate("document.querySelector('.mp-cover img')?.naturalWidth === 1942"), 'illustration loaded');
+  await uiSnap(prefix + '-cover');
+  await evaluate("document.querySelector('.mp-cover button[aria-pressed=false]').click()");
+  await until(() => evaluate("document.querySelector('.mp-cover img')?.naturalWidth === 2160 && document.querySelector('.mp-cover a').href.endsWith('/airplane-27.png')"), 'numerical reference loaded');
   await evaluate("[...document.querySelectorAll('.ob-workspace-subnav button')].find(el=>el.textContent==='Evidence').click()");
   await until(() => evaluate("!!document.querySelector('.ro-source-bar a code') && !document.querySelector('.ro-load-error')"), 'research inventory loaded');
   await uiSnap(prefix + '-research');

@@ -215,7 +215,7 @@ def main() -> None:
             suffix = Path(name).suffix.lower()
             kind = ("paper" if suffix == ".pdf" else "formalization" if suffix == ".lean" else
                     "certificate" if suffix == ".json" else "verifier" if suffix == ".py" else
-                    "figure" if suffix in {".svg", ".png", ".jpg", ".jpeg"} else "document")
+                    "figure" if suffix in {".svg", ".png", ".jpg", ".jpeg", ".webp"} else "document")
             # Updated application documents remain available locally; an immutable
             # upstream link is used only when its blob matches the packaged file.
             from hashlib import sha1
