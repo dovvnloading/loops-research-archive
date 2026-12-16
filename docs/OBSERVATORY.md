@@ -1,5 +1,11 @@
 # LOOPS Observatory — user and maintainer handoff
 
+The opening page follows a marked quadratic return. Select a phase or use the arrows to double the two angles modulo one. The chords display the combinatorics of the period-four example. Physical landing and the general identification problem require separate arguments.
+
+* **Project** opens the worked comparison and the research questions. **Marked components** renders the [independent audit](../research/independent_audits/marked_component_identification_20261216/NOTE.md) with links to each section, Lean and the finite check.
+* **Research map** connects the PR review to the open dependencies, **Evidence** gives the inventory, and **Ledger & sources** gives the statements and files.
+* **Explore** and `#explore` open the renderer. Links with a saved `s` or legacy `view` query still open the renderer directly. The LOOPS wordmark returns to the project.
+
 This document describes the version 2 application: five connected workspaces for exploring fractals, running numerical experiments, preserving observations, and reading the underlying research. The application is a React and TypeScript client built with Vite. Rendering, experiments, and journal storage run in the browser.
 
 The distinction that matters throughout the application is **an exact description of a view versus a numerical image of that view**. Decimal coordinates can be saved without losing digits. A rendered pixel still comes from finite, rounded arithmetic and a finite iteration budget. Research claims retain the scope of their original sources.
@@ -226,6 +232,8 @@ Remaining representative acceptance checklist:
 - [ ] Reduced-motion behavior, focus visibility, command-palette announcements, text contrast, and screen-reader navigation have been reviewed interactively.
 
 ## 9. Research provenance and deployment
+
+Open **Research → Research map** (`#research?view=synthesis`) for the [comparison of recent findings](RESEARCH_SYNTHESIS.md). The shared prerequisites are computed from the ledger on each build. The [PR review](research_review.json) is a dated editorial snapshot. Search by PR number, target ID or note title. A PR's workflow result describes its recorded head, independently of any decision about the ledger.
 
 The research and the application have related but distinct source histories. The current public research baseline is pinned in [`.openai/research-source.json`](../.openai/research-source.json):
 

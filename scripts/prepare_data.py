@@ -14,6 +14,8 @@ from pathlib import Path
 import subprocess
 from urllib.parse import quote, urlsplit
 
+from research_index import build_index
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "data"
 REPOSITORY = "https://github.com/dovvnloading/loops-research-archive"
@@ -67,6 +69,35 @@ def source_commit() -> str:
         ).strip() or "unversioned"
     except (subprocess.CalledProcessError, FileNotFoundError):
         return "unversioned"
+
+
+def public_data_revision(commit, files, by_name):
+    """Keep ledger URLs usable on a local review branch with new independent work.
+
+    Only use a public ancestor if it contains the same datasets and every
+    resolved evidence file. The catalog compares other files individually.
+    """
+    try:
+        base = subprocess.check_output(
+            ["git", "merge-base", commit, "origin/main"], cwd=ROOT,
+            text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+        if not base or base == commit:
+            return commit
+        changed = set(subprocess.check_output(
+            ["git", "diff", "--name-only", "-z", base, "--"], cwd=ROOT,
+        ).decode().split("\0"))
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return commit
+    if any(path in changed for path, _ in DATASETS.values()):
+        return commit
+    ledger = json.loads((ROOT / "ledger.json").read_text(encoding="utf-8"))
+    for group in ("obligations", "research_updates"):
+        for row in ledger.get(group, []):
+            path, _, _ = resolve_evidence(str(row.get("evidence", "")), files, by_name)
+            if path and path in changed:
+                return commit
+    return base
 
 
 def lossless(value):
@@ -123,7 +154,7 @@ def main() -> None:
     by_name = defaultdict(list)
     for name in sorted(files):
         by_name[Path(name).name].append(name)
-    commit = source_commit()
+    commit = public_data_revision(source_commit(), files, by_name)
     entries = []
     inputs = sha256()
     ledger_counts = None
@@ -199,6 +230,12 @@ def main() -> None:
                             "source_location": "upstream" if pinned else "packaged",
                             "local_url": name})
     write_json(OUTPUT / "catalog.json", {"source_commit": commit, "catalog_revision": catalog_revision, "files": catalog})
+    synthesis = build_index(ROOT, files)
+    urls = {entry["path"]: entry["url"] for entry in catalog}
+    for notes in synthesis["notes"].values():
+        for note in notes:
+            note["url"] = urls[note["path"]]
+    write_json(OUTPUT / "synthesis.json", synthesis)
     write_json(OUTPUT / "manifest.json", {
         "schema": "loops-research-data-v1", "source_repository": REPOSITORY,
         "source_commit": commit, "input_sha256": inputs.hexdigest(),

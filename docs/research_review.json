@@ -1,0 +1,392 @@
+{
+  "as_of": "2026-12-16",
+  "base": 339,
+  "revision": "32f361b3f563df9f02b55e439dfbb1ad254fc8a2",
+  "topics": [
+    {
+      "title": "Carriers and prime ends",
+      "question": "Which physical access does a symbolic address select?",
+      "finding": "Paper 2 gives an address at one scale. The December transport result follows both sides of a ray, so a landing statement can be tested without assuming that an entire puzzle trace selects one end.",
+      "next": "Compare the two selected inverse sheets at the 3/9 tip with the actual ordered sectors. Track each surviving side separately and record the first failure of compatibility.",
+      "targets": {
+        "DIRECT_DECORATION_END_PRIME_END_COFINALITY": [
+          {
+            "number": 346,
+            "state": "merged",
+            "head": "3497b87ab4000503b8fb3584732356735a410e28",
+            "summary": "Two-sided impression transport under a local exterior identity. The whole impression is the union of both sides. General seed and chart realization remain open.",
+            "weighted": "success",
+            "run": 48337197274
+          },
+          {
+            "number": 347,
+            "state": "open",
+            "head": "b4b58dc023343a927600484de2277100ee1d8643",
+            "summary": "Proposes a compact angular–physical correspondence and signed transport. Check the physical trace hypotheses first.",
+            "weighted": "success",
+            "run": 49052645044
+          },
+          {
+            "number": 349,
+            "state": "open",
+            "head": "71fdb2a38f4b37c7bcf8dbe7bb02c00e776ac8f3",
+            "summary": "Builds on #347 with a protected full marked carrier for a real parameter interval and a period-three return.",
+            "weighted": "success",
+            "run": 49052645986
+          },
+          {
+            "number": 350,
+            "state": "draft",
+            "head": "386723860f428d202f28dc24eabbf1ecf84fd6b1",
+            "summary": "Builds on #349 with two selected sixth-iterate inverse sheets and nine phase collars at the 3/9 tip. Check interscale compatibility.",
+            "weighted": "success",
+            "run": 49052647135
+          }
+        ],
+        "VIRTUAL_REACHED_CYLINDER_COMPONENT_EXHAUSTION": [
+          {
+            "number": 308,
+            "state": "draft",
+            "head": "97b6678f838e1a667f7b6d22f08b7d447607da0f",
+            "summary": "Fixed-base continuation and pre-root sheet data. Multi-base authorization and the full list of required branches remain open.",
+            "weighted": "success",
+            "run": 49052604718
+          }
+        ],
+        "H1_CELL_TREE_EXTRACTION": [
+          {
+            "number": 298,
+            "state": "draft",
+            "head": "84409102a6dae7cc26a9746be5fd57b8141a7410",
+            "summary": "Obstructs a finite deterministic quotient with the specified shifts. A finite tree can still have whole edges.",
+            "weighted": "success",
+            "run": 49052651390
+          },
+          {
+            "number": 330,
+            "state": "draft",
+            "head": "e9f3bbcd7523df4ef68a31f5b9e74d6fe2317835",
+            "summary": "Tests the 3/9 physical carrier. Its direct-decoration stages do not automatically qualify as virtual stages.",
+            "weighted": "success",
+            "run": 49052502217
+          }
+        ],
+        "MAPPING_TELESCOPE": [
+          {
+            "number": 333,
+            "state": "draft",
+            "head": "b742f03c85ff80a2e32725553f266e51c2bd5efc",
+            "summary": "Constructs physical cyclic cores and peripheral lifts. The required virtual blocks and prescribed external paths still need identification.",
+            "weighted": "success",
+            "run": 49052502225
+          }
+        ],
+        "VIRTUAL_WAVE_DEMAND_SCHEMA": []
+      }
+    },
+    {
+      "title": "Stationary predecessors",
+      "question": "Does the chosen lift meet the correct marked component?",
+      "finding": "After #337 and #339, a new comparison of #329 and #345 separates terminal exclusion from equality. One preserved cut and a projection bound suffice for the former. In the Kiwi model, the proposed arbitrary-period proof reduces equality to an onto central return and reflection symmetry.",
+      "next": "Verify the cut and hull bound for KKL’s named projection and carrier. Separately check whether the intended mark is an isolated onto return and whether edge interiors lift with all their fibers. Both rows remain open.",
+      "targets": {
+        "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT": [
+          {
+            "number": 329,
+            "state": "draft",
+            "head": "04af8bef25050cf27e76413be2dad224403ea51b",
+            "summary": "Tests identification of the named carrier for a period-four portrait. The complement of that class remains.",
+            "weighted": "success",
+            "run": 49052651914
+          },
+          {
+            "number": 341,
+            "state": "open",
+            "head": "ddf6e37ef8f9e2b16b96c3c616e386478319ee06",
+            "summary": "Proposes nine statements including the continuum lift. The referee rejected the correspondence with the source objects. Recheck the definitions before reuse.",
+            "weighted": "success",
+            "run": 49052693389,
+            "review": 7298784533
+          }
+        ],
+        "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE": [
+          {
+            "number": 345,
+            "state": "open",
+            "head": "b38fca6987eaa7cc6923b609d97dd752017304a3",
+            "summary": "The narrower definition received a negative review. A later written response leaves the Lean module unchanged. Recheck the non-locally-connected model and lift.",
+            "weighted": "success",
+            "run": 49052693032,
+            "review": 7300543671
+          }
+        ],
+        "KKL_STATIONARY_SELECTED_SEPARATOR_REALIZATION": [
+          {
+            "number": 322,
+            "state": "draft",
+            "head": "4cc2127fba48132f0500e2a61648d46cd23a89f2",
+            "summary": "A common landing cut in a preperiodic class still needs the selected collar, access and occurrence.",
+            "weighted": "success",
+            "run": 49052501719
+          }
+        ],
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION": [],
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT": [],
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_DISCONNECTED_ROOT_ONLY": [],
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_COMPLEMENT_MISSED_CONTACT": [
+          {
+            "number": 338,
+            "state": "closed",
+            "head": "d9f63854a2462b74fb68714243ea19ece0d2bb1d",
+            "summary": "The real-slit case excludes missed contact. Every missed contact was already in the complement, so the remaining question was unchanged.",
+            "weighted": "success",
+            "run": 46558245002,
+            "review": 7298552212
+          },
+          {
+            "number": 344,
+            "state": "draft",
+            "head": "d92e3064273139e89ce10ce71720d87364acd44b",
+            "summary": "Investigation checkpoint. Binding the declared end to the selected covering lift remains open."
+          }
+        ],
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H": [],
+        "KKL_STATIONARY_PROOF_USED_PREDECESSOR_SELECTION_DEPTH_H_COMPLEMENT": [
+          {
+            "number": 343,
+            "state": "draft",
+            "head": "3356b7aad98fecdb56e0d2aa759fb68b680b05c9",
+            "summary": "At terminal depth the proposed exclusions still leave missed contact. Check whether the remaining domain is strictly smaller.",
+            "weighted": "success",
+            "run": 49052691513
+          }
+        ],
+        "TERMINAL_NONLC_HUBBARD_CARRIER_PROPER": []
+      }
+    },
+    {
+      "title": "Contour growth and Waves",
+      "question": "When can an interval count or a width estimate be used on an actual return?",
+      "finding": "The finite contour results describe growth. The covering estimate measures how different sheets overlap. They require different inputs, even when they refer to the same return.",
+      "next": "Follow one ordered restriction through the immersion and covering. Check repetition with endpoints and multiplicities intact, then measure the projected family and identify the selected Wave.",
+      "targets": {
+        "KKL_BOUNDED_VISITS_INTERVAL_GROWTH_REPAIR": [
+          {
+            "number": 183,
+            "state": "merged",
+            "head": "a9895b82cc6b68389b92fb4f2baa51a07b7a033d",
+            "summary": "In the substitution model a periodic proper interval exists exactly when a rigid one-atom cycle exists."
+          },
+          {
+            "number": 351,
+            "state": "merged",
+            "head": "b30cb1e246b0f1b5bebfc9b57567ff734760b4aa",
+            "summary": "Formalizes the cyclic start count and growth under rank or escape hypotheses. Realizing the atom images on the native contour remains open.",
+            "weighted": "success",
+            "run": 48536681462
+          },
+          {
+            "number": 340,
+            "state": "closed",
+            "head": "6f4c1ef8ce5cd30e717266ae30f79ea0a41a6f92",
+            "summary": "Locality and a lower inclusion leave equality with the native marked operation unproved.",
+            "weighted": "success",
+            "run": 46257111050,
+            "review": 7295601717
+          }
+        ],
+        "KKL_NATIVE_WAVE_WANDERERS_QUERY_SCHEMA_BOUNDARY_MAP": [
+          {
+            "number": 297,
+            "state": "draft",
+            "head": "f513157ccb520707255a2fa936e8a7d89af3ff53",
+            "summary": "Tests why traces and endpoints alone lose order and homotopy for proper paths. Simple lamination leaves require a separate argument.",
+            "weighted": "success",
+            "run": 49052650837
+          },
+          {
+            "number": 327,
+            "state": "closed",
+            "head": "f6f3de151dfcc64fb523a588642b9f6dd38044bc",
+            "summary": "The finite occurrence inventory omitted the full geometric restrictions and substitutions required by the source.",
+            "weighted": "success",
+            "run": 46577254541,
+            "review": 7301500826
+          }
+        ],
+        "KKL_STATIONARY_TYPED_BOUNDED_DEGREE_PUSHFORWARD": [
+          {
+            "number": 342,
+            "state": "closed",
+            "head": "bae36af1ebec5da73a573c1acd429618e66ed117",
+            "summary": "The remaining witness already had to satisfy the native comparison. The extracted family was never identified with that witness.",
+            "weighted": "success",
+            "run": 46565269467,
+            "review": 7299651787
+          }
+        ],
+        "KKL_WAVE_PUSHFORWARD_UNIFORM_PACKET_CONSTANT": [
+          {
+            "number": 348,
+            "state": "merged",
+            "head": "0900ca223d3a063df13b2fd78b66609c33056f0c",
+            "summary": "Bounds the width of a projected path family using sheet overlap. A separate extraction argument applies in a specified annular class."
+          },
+          {
+            "number": 361,
+            "state": "open",
+            "head": "f4d70f526ce55af1f24318d200afa03eeb4d7b3e",
+            "summary": "Formalizes the Hilbert-space step in #348. The conformal interpretation, annular extraction and uniform stationary estimate require separate arguments.",
+            "weighted": "success",
+            "run": 49054228806
+          }
+        ]
+      }
+    },
+    {
+      "title": "Response and compactness",
+      "question": "What information must survive transport and passage to a limit?",
+      "finding": "A contraction estimate needs a specified observable on the marked carrier. Analytic compactness also needs domains, branches and protected accesses to survive along one subsequence.",
+      "next": "Use the mark-loss example to test any proposed response. For the same normalized branch, derive the inverse-radius budget from calibrated quantities or isolate a sequence where it fails.",
+      "targets": {
+        "DIRECT_DECORATION_TRACE_WELDING_COMPACTNESS": [
+          {
+            "number": 356,
+            "state": "draft",
+            "head": "928fe8865504e61e4d1b2e4d5e1a6c69063d719e",
+            "summary": "Proposes a family losing a physical mark despite strong boundary-energy convergence. Test the scale-resolved tail condition on the actual carriers.",
+            "weighted": "success",
+            "run": 48771396929
+          }
+        ],
+        "H2_RESPONSE_REALIZATION": [
+          {
+            "number": 360,
+            "state": "draft",
+            "head": "6023c68f0224161f2573f0f3a817f7a53a3b6b10",
+            "summary": "Dyadic Faber and Grunsky analysis targets the full exterior operator. Its identification with the marked response is missing. Lean reports errors in GrunskyResonance.lean.",
+            "weighted": "failure",
+            "run": 49053725781
+          }
+        ],
+        "H2_FORWARD_CONTRACTION_CALIBRATION": [
+          {
+            "number": 354,
+            "state": "draft",
+            "head": "3374017aed18e935453c5073915646473aa8d02a",
+            "summary": "Conditional survival and overlap bounds. Identify the geometric gauge, account for bypassed paths and bound the accumulated error.",
+            "weighted": "success",
+            "run": 49052443092
+          }
+        ],
+        "H3_COERCIVITY": [
+          {
+            "number": 309,
+            "state": "draft",
+            "head": "83ee9cd83682c6d0a84c56515906bb15232d4c50",
+            "summary": "Builds normalized inverse disks under an orbit-radius budget. Its derivation from the calibrated potential is open.",
+            "weighted": "success",
+            "run": 49052604810
+          },
+          {
+            "number": 325,
+            "state": "draft",
+            "head": "20203b79df8b7c91334419e4b8ce8f1eb6097e2f",
+            "summary": "Extends the same H3 work with scaled selected components. Review the differences from #309 once, including the positive-return hypotheses.",
+            "weighted": "success",
+            "run": 49052604294
+          }
+        ]
+      }
+    },
+    {
+      "title": "Parameter rigidity",
+      "question": "Which measurements on a tower actually determine the parameter?",
+      "finding": "Complete inverse clouds identify a global quadratic in a restricted chart. The digit law concerns a different observable, the exterior logarithmic derivative. Neither supplies connected neighborhoods in parameter space.",
+      "next": "Try to recover the complete balanced cloud in one controlled normalization. If observations discard leaves or change the chart, document the loss before applying the identification theorem.",
+      "targets": {
+        "H4_RIGIDITY": [
+          {
+            "number": 353,
+            "state": "merged",
+            "head": "000fa448684814738e597a7c484e34d949316b30",
+            "summary": "Three inverse generations suffice for a complete balanced cloud in an unknown similarity chart, up to conjugation if orientation is unknown.",
+            "weighted": "success",
+            "run": 48611369180
+          },
+          {
+            "number": 355,
+            "state": "merged",
+            "head": "57b3b18ca5d28628d74a1baef503ee05c2865604",
+            "summary": "An exact binary denominator law for the normalized logarithmic derivative gives an analytic nonrelation under the stated identification. No boundary modulus follows.",
+            "weighted": "success",
+            "run": 48631220169
+          },
+          {
+            "number": 357,
+            "state": "draft",
+            "head": "0a3cbc26bd353743fad79b33d88427b8b5a7671f",
+            "summary": "Studies recovery from global observations and transport of poles under rational chart changes. Lean reports unresolved implicit arguments in RationalClockLimit.lean.",
+            "weighted": "failure",
+            "run": 49055129031
+          },
+          {
+            "number": 359,
+            "state": "draft",
+            "head": "22f1aa3b513a182f88e2079743490f58af7bdf1c",
+            "summary": "Algebraic necklaces give candidate angular oscillation criteria. Phase control alone supplies no uniform bound on physical distance.",
+            "weighted": "success",
+            "run": 49054115277
+          }
+        ]
+      }
+    },
+    {
+      "title": "Alternative MLC criteria",
+      "question": "Can one control parameter neighborhoods directly?",
+      "finding": "Persistent joins and escape shells ask for control at arbitrarily fine scales. Compare the angular criterion in #359 under Parameter rigidity. Individual finite tests have weaker quantifiers.",
+      "next": "Compare what is held fixed as depth increases. A translation must carry the same angles and physical distances and preserve the order of the scale choices.",
+      "targets": {
+        "MLC": [
+          {
+            "number": 352,
+            "state": "draft",
+            "head": "3169551b014b40b166555873e2226d6a8d64c5b9",
+            "summary": "Persistent joins use two ordered clocks. A single failed finite test cannot refute connectivity. The runner shut down with exit 143, leaving validation incomplete.",
+            "weighted": "failure",
+            "run": 49052502852
+          },
+          {
+            "number": 358,
+            "state": "draft",
+            "head": "29f93be4ae3682eb84e898a5eb24104bfeba9aac",
+            "summary": "Phase-locked escape shells test angular collisions. Proving that the physical oscillation vanishes at all depths remains open.",
+            "weighted": "success",
+            "run": 48797421634
+          }
+        ],
+        "UNIVERSAL_PROTECTED_TOWER_CLOSURE": []
+      }
+    },
+    {
+      "title": "Selected-family experiments",
+      "question": "Which estimates persist as the period or number of returns grows?",
+      "finding": "The tip-family notes compare concrete crests, collars and successive returns. Their records live in the later research updates. These examples test proposed estimates at their own scale.",
+      "next": "Compare the marking, endpoints and normalization before transferring a bound. In particular, a positive unbuffered defect can coexist with zero buffered width.",
+      "targets": {
+        "NOV26_OPEN_CREST_LIMIT": [],
+        "NOV26_OPEN_OPTIMAL_LIMIT": [],
+        "NOV26_OPEN_WINDOW": [],
+        "NOV26_OPEN_SUBSECTOR": [],
+        "NOV26_OPEN_3P_MODULUS": [],
+        "NOV26_OPEN_DEPTH_GATES": [],
+        "NOV26_OPEN_26_TRIPLES": []
+      }
+    }
+  ],
+  "discussion": {
+    "number": 135,
+    "comment": 7748401273,
+    "summary": "Dmitry Redkin’s first preprint claims shrinking for the sequence 1/3, 1/4, 1/5, … studied in #135. The second assumes two analytic estimates. Check the multiplier comparison and the parameter-fiber argument before using either result."
+  }
+}

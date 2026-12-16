@@ -220,6 +220,8 @@ async function captureWorkspaces(prefix, populate) {
     await clickLabel('Close observation details');
   }
   await workspace('Research', '.ob-research');
+  await until(() => evaluate("!!document.querySelector('.mp-program .mp-portrait')"), 'research project portrait loaded');
+  await evaluate("[...document.querySelectorAll('.ob-workspace-subnav button')].find(el=>el.textContent==='Evidence').click()");
   await until(() => evaluate("!!document.querySelector('.ro-source-bar a code') && !document.querySelector('.ro-load-error')"), 'research inventory loaded');
   await uiSnap(prefix + '-research');
 }

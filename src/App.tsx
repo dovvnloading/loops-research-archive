@@ -58,6 +58,30 @@ const ResearchWorkspace = lazy(() =>
 const ResearchOverview = lazy(() =>
   import('./research/ResearchOverview').then((m) => ({ default: m.ResearchOverview })),
 );
+const ResearchSynthesis = lazy(() => import('./research/ResearchSynthesis'));
+const Program = lazy(() => import('./research/Program'));
+const ProofReader = lazy(() => import('./research/ProofReader'));
+const researchTabs = [
+  { id: 'program', label: 'Project' },
+  { id: 'proof', label: 'Marked components' },
+  { id: 'synthesis', label: 'Research map' },
+  { id: 'overview', label: 'Evidence' },
+  { id: 'archive', label: 'Ledger & sources' },
+  { id: 'dynamics', label: 'Dynamics' },
+  { id: 'precision', label: 'Precision' },
+] as const;
+function researchView() {
+  if (location.hash.split('?')[0] === '#contribute') return 'overview';
+  const view = new URLSearchParams(location.hash.split('?')[1]).get('view');
+  return (
+    researchTabs.find((tab) => tab.id === view)?.id ??
+    (['archive', 'papers', 'formal', 'ledger', 'problems'].includes(
+      location.hash.slice(1).split('?')[0],
+    )
+      ? 'archive'
+      : 'program')
+  );
+}
 const MotionStudio = lazy(() =>
   import('./studio/MotionStudio').then((m) => ({ default: m.MotionStudio })),
 );
@@ -69,11 +93,11 @@ type NavigationIntent = {
 };
 type Modal = 'save' | 'export' | 'command' | 'guide' | 'help' | 'about' | 'motion' | null;
 const NAV: { id: StudioWorkspace; label: string }[] = [
+  { id: 'research', label: 'Research' },
   { id: 'explore', label: 'Explore' },
   { id: 'atlas', label: 'Atlas' },
   { id: 'laboratory', label: 'Laboratory' },
   { id: 'journal', label: 'Journal' },
-  { id: 'research', label: 'Research' },
 ];
 const SESSION_KEY = 'loops.observatory.session.v2';
 /** A long exact decimal, shortened for a status readout; the full string stays in the title. */
@@ -118,6 +142,7 @@ function destinationForView(
   };
 }
 const safeWorkspace = (): StudioWorkspace => {
+  if (!location.hash && !location.search) return 'research';
   const hash =
     new URLSearchParams(location.search).get('workspace') || location.hash.slice(1).split('?')[0];
   const aliases: Record<string, StudioWorkspace> = {
@@ -226,9 +251,7 @@ export default function App() {
   );
   const [atlasMode, setAtlasMode] = useState<'places' | 'mathematics'>('places');
   const [tour, setTour] = useState<{ id: string; step: number } | null>(null),
-    [researchTab, setResearchTab] = useState<'overview' | 'archive' | 'dynamics' | 'precision'>(
-      'overview',
-    ),
+    [researchTab, setResearchTab] = useState(researchView),
     [learnOpen, setLearnOpen] = useState(false);
   const viewport = useRef<ViewportHandle>(null),
     precisionViewport = useRef<PrecisionViewportHandle>(null),
@@ -283,13 +306,14 @@ export default function App() {
         setLabInstrument(intent?.instrument ?? 'discovery');
       }
       if (next === 'atlas') setAtlasMode(intent?.atlas ?? 'places');
+      if (next === 'research') setResearchTab('program');
       if (workspace === 'explore') cachedCapture.current = { image: capture(), key: captureKey };
       setWorkspace(next);
       setFocus(false);
       setModal(null);
       const url = new URL(location.href);
       url.searchParams.delete('workspace');
-      url.hash = next === 'explore' ? '' : next;
+      url.hash = next;
       if (url.href !== location.href) history.pushState(null, '', url);
     },
     [workspace, capture, captureKey],
@@ -560,7 +584,11 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [payload]);
   useEffect(() => {
-    const sync = () => setWorkspace(safeWorkspace());
+    const sync = () => {
+      const next = safeWorkspace();
+      setWorkspace(next);
+      if (next === 'research') setResearchTab(researchView());
+    };
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
     return () => {
@@ -683,7 +711,7 @@ export default function App() {
         Skip to workspace
       </a>
       <header className="ob-header">
-        <button className="ob-brand" aria-label="LOOPS home" onClick={() => navigate('explore')}>
+        <button className="ob-brand" aria-label="LOOPS home" onClick={() => navigate('research')}>
           <Wordmark />
         </button>
         <nav aria-label="Main navigation">
@@ -709,12 +737,16 @@ export default function App() {
             <span>Search</span>
             <kbd>{MOD} K</kbd>
           </button>
-          <IconButton label="Export image or session" onClick={() => setModal('export')}>
-            <ArrowDownToLine size={16} />
-          </IconButton>
-          <button className="ob-button ob-record ob-save-button" onClick={openSave}>
-            Save view
-          </button>
+          {workspace !== 'research' && (
+            <>
+              <IconButton label="Export image or session" onClick={() => setModal('export')}>
+                <ArrowDownToLine size={16} />
+              </IconButton>
+              <button className="ob-button ob-record ob-save-button" onClick={openSave}>
+                Save view
+              </button>
+            </>
+          )}
         </div>
       </header>
       <main id="main-workspace" className="ob-main" tabIndex={-1}>
@@ -1149,32 +1181,34 @@ export default function App() {
             }}
           />
         ) : (
-          <div className="ob-research">
+          <div className="ob-research" key={researchTab}>
             <div className="ob-workspace-subnav">
-              {(
-                [
-                  { id: 'overview', label: 'Overview' },
-                  { id: 'archive', label: 'Ledger & source library' },
-                  { id: 'dynamics', label: 'Dynamics workbench' },
-                  { id: 'precision', label: 'Precision studies' },
-                ] as const
-              ).map(({ id, label }) => (
+              {researchTabs.map(({ id, label }) => (
                 <button
                   key={id}
                   className={researchTab === id ? 'active' : ''}
-                  onClick={() => setResearchTab(id)}
+                  aria-current={researchTab === id ? 'page' : undefined}
+                  onClick={() => {
+                    location.hash = id === 'program' ? 'research' : 'research?view=' + id;
+                  }}
                 >
                   {label}
                 </button>
               ))}
             </div>
             <Suspense fallback={<Loading label="Loading the research archive…" />}>
-              {researchTab === 'overview' ? (
+              {researchTab === 'program' ? (
+                <Program />
+              ) : researchTab === 'proof' ? (
+                <ProofReader />
+              ) : researchTab === 'overview' ? (
                 <ResearchOverview
-                  onBrowse={() => setResearchTab('archive')}
+                  onBrowse={() => (location.hash = 'research?view=archive')}
                   onAtlas={() => navigate('atlas', { atlas: 'mathematics' })}
                   onLab={() => navigate('laboratory')}
                 />
+              ) : researchTab === 'synthesis' ? (
+                <ResearchSynthesis />
               ) : (
                 <ResearchWorkspace
                   workspace={researchTab === 'precision' ? 'lab' : researchTab}
