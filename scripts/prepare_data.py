@@ -14,6 +14,8 @@ from pathlib import Path
 import subprocess
 from urllib.parse import quote, urlsplit
 
+from research_index import build_index
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "data"
 REPOSITORY = "https://github.com/dovvnloading/loops-research-archive"
@@ -199,6 +201,12 @@ def main() -> None:
                             "source_location": "upstream" if pinned else "packaged",
                             "local_url": name})
     write_json(OUTPUT / "catalog.json", {"source_commit": commit, "catalog_revision": catalog_revision, "files": catalog})
+    synthesis = build_index(ROOT, files)
+    urls = {entry["path"]: entry["url"] for entry in catalog}
+    for notes in synthesis["notes"].values():
+        for note in notes:
+            note["url"] = urls[note["path"]]
+    write_json(OUTPUT / "synthesis.json", synthesis)
     write_json(OUTPUT / "manifest.json", {
         "schema": "loops-research-data-v1", "source_repository": REPOSITORY,
         "source_commit": commit, "input_sha256": inputs.hexdigest(),

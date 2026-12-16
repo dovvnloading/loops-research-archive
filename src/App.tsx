@@ -58,6 +58,18 @@ const ResearchWorkspace = lazy(() =>
 const ResearchOverview = lazy(() =>
   import('./research/ResearchOverview').then((m) => ({ default: m.ResearchOverview })),
 );
+const ResearchSynthesis = lazy(() => import('./research/ResearchSynthesis'));
+const researchTabs = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'synthesis', label: 'Synthesis' },
+  { id: 'archive', label: 'Ledger & source library' },
+  { id: 'dynamics', label: 'Dynamics workbench' },
+  { id: 'precision', label: 'Precision studies' },
+] as const;
+function researchView() {
+  const view = new URLSearchParams(location.hash.split('?')[1]).get('view');
+  return researchTabs.find((tab) => tab.id === view)?.id ?? 'overview';
+}
 const MotionStudio = lazy(() =>
   import('./studio/MotionStudio').then((m) => ({ default: m.MotionStudio })),
 );
@@ -226,9 +238,7 @@ export default function App() {
   );
   const [atlasMode, setAtlasMode] = useState<'places' | 'mathematics'>('places');
   const [tour, setTour] = useState<{ id: string; step: number } | null>(null),
-    [researchTab, setResearchTab] = useState<'overview' | 'archive' | 'dynamics' | 'precision'>(
-      'overview',
-    ),
+    [researchTab, setResearchTab] = useState(researchView),
     [learnOpen, setLearnOpen] = useState(false);
   const viewport = useRef<ViewportHandle>(null),
     precisionViewport = useRef<PrecisionViewportHandle>(null),
@@ -283,6 +293,7 @@ export default function App() {
         setLabInstrument(intent?.instrument ?? 'discovery');
       }
       if (next === 'atlas') setAtlasMode(intent?.atlas ?? 'places');
+      if (next === 'research') setResearchTab('overview');
       if (workspace === 'explore') cachedCapture.current = { image: capture(), key: captureKey };
       setWorkspace(next);
       setFocus(false);
@@ -560,7 +571,11 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [payload]);
   useEffect(() => {
-    const sync = () => setWorkspace(safeWorkspace());
+    const sync = () => {
+      const next = safeWorkspace();
+      setWorkspace(next);
+      if (next === 'research') setResearchTab(researchView());
+    };
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
     return () => {
@@ -1151,18 +1166,13 @@ export default function App() {
         ) : (
           <div className="ob-research">
             <div className="ob-workspace-subnav">
-              {(
-                [
-                  { id: 'overview', label: 'Overview' },
-                  { id: 'archive', label: 'Ledger & source library' },
-                  { id: 'dynamics', label: 'Dynamics workbench' },
-                  { id: 'precision', label: 'Precision studies' },
-                ] as const
-              ).map(({ id, label }) => (
+              {researchTabs.map(({ id, label }) => (
                 <button
                   key={id}
                   className={researchTab === id ? 'active' : ''}
-                  onClick={() => setResearchTab(id)}
+                  onClick={() => {
+                    location.hash = id === 'overview' ? 'research' : 'research?view=' + id;
+                  }}
                 >
                   {label}
                 </button>
@@ -1171,10 +1181,12 @@ export default function App() {
             <Suspense fallback={<Loading label="Loading the research archive…" />}>
               {researchTab === 'overview' ? (
                 <ResearchOverview
-                  onBrowse={() => setResearchTab('archive')}
+                  onBrowse={() => (location.hash = 'research?view=archive')}
                   onAtlas={() => navigate('atlas', { atlas: 'mathematics' })}
                   onLab={() => navigate('laboratory')}
                 />
+              ) : researchTab === 'synthesis' ? (
+                <ResearchSynthesis />
               ) : (
                 <ResearchWorkspace
                   workspace={researchTab === 'precision' ? 'lab' : researchTab}

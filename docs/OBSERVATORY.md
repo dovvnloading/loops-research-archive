@@ -227,6 +227,8 @@ Remaining representative acceptance checklist:
 
 ## 9. Research provenance and deployment
 
+Open **Research → Synthesis** (`#research?view=synthesis`) for the [comparison of recent findings](RESEARCH_SYNTHESIS.md). The shared prerequisites are computed from the ledger on each build. The [PR review](research_review.json) is a dated editorial snapshot. Search by PR number, target ID or note title. A PR's workflow result describes its recorded head, independently of any decision about the ledger.
+
 The research and the application have related but distinct source histories. The current public research baseline is pinned in [`.openai/research-source.json`](../.openai/research-source.json):
 
 ```json
