@@ -1,4 +1,5 @@
 node_modules/
+/.lake/build/
 dist/
 .sites-runtime/
 *.tsbuildinfo

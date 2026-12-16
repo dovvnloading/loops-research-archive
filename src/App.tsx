@@ -71,10 +71,11 @@ const researchTabs = [
   { id: 'precision', label: 'Precision' },
 ] as const;
 function researchView() {
+  if (location.hash.split('?')[0] === '#contribute') return 'overview';
   const view = new URLSearchParams(location.hash.split('?')[1]).get('view');
   return (
     researchTabs.find((tab) => tab.id === view)?.id ??
-    (['archive', 'papers', 'formal', 'ledger', 'problems', 'contribute'].includes(
+    (['archive', 'papers', 'formal', 'ledger', 'problems'].includes(
       location.hash.slice(1).split('?')[0],
     )
       ? 'archive'
