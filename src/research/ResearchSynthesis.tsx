@@ -84,8 +84,13 @@ function PullEntry({ pull }: { pull: Pull }) {
 }
 
 function Synthesis({ index, ledger }: { index: Index; ledger: Ledger }) {
-  const [page, setPage] = useState(-1);
-  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(() => {
+    const n = Number(new URLSearchParams(location.hash.split('?')[1]).get('topic') ?? -1);
+    return Number.isInteger(n) && index.topics[n] ? n : -1;
+  });
+  const [query, setQuery] = useState(
+    () => new URLSearchParams(location.hash.split('?')[1]).get('q') ?? '',
+  );
   const { topics, states, groups, discussion } = index;
   const current = topics[page];
   const rows = new Map(
@@ -247,6 +252,11 @@ function Synthesis({ index, ledger }: { index: Index; ledger: Ledger }) {
             <>
               <h2>{current.question}</h2>
               <p>{current.finding}</p>
+              {current.targets.KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE && (
+                <a className="ob-link" href="#research?view=proof">
+                  Read the marked-component argument →
+                </a>
+              )}
               <p>
                 <strong>Next test</strong> · {current.next}
               </p>

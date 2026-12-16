@@ -6,7 +6,11 @@ The most useful organizing question for LOOPS is whether we can follow the **sam
 
 **Start with the two shared constructions below.** Keep the companion papers, finite examples, counterexamples and alternative parameter criteria available as results in their own right. The [marked-width reduction](../research/mlc_unified/mlc_closure_proposition.md) is conditional. Mandelbrot local connectivity (MLC) remains open.
 
-In the Observatory, open **Research → Synthesis**. Expand a target for the ledger statement, search a PR number to find the related notes, or choose a topic to see the result and its next test. The [ledger](../ledger.json) controls mathematical status. The [dated review](research_review.json) records what was in each PR at the time of inspection.
+In the Observatory, open **Research → Research map**. Expand a target for the ledger statement, search a PR number to find the related notes, or choose a topic to see the result and its next test. The [ledger](../ledger.json) controls mathematical status. The [dated review](research_review.json) records what was in each PR at the time of inspection.
+
+## First worked connection
+
+The [marked-component comparison](../research/independent_audits/marked_component_identification_20261216/NOTE.md) follows the same component through #329 and #345. In the straightened polynomial setting, a single preserved cut and a bound on the projection of the carrier suffice for terminal exclusion. The stronger equality question reduces in the Kiwi dendrite to testing the central return for surjectivity and reflection symmetry. [Lean deductions](../MarkedComponent.lean) check the discrete steps under stated assumptions. The identification with the precise source lift and independent review remain open. Start at **Research → Marked components** for the argument and **Research → Research map → Stationary predecessors** for the PR evidence.
 
 ## Where effort can pay off twice
 
@@ -33,7 +37,7 @@ For a concrete comparison, use [#308](https://github.com/dovvnloading/loops-rese
 
 The [stationary two-path step](../research/mlc_unified/qa_native_kkl_stationary_2026-07-26.md#gate-n2-pointwise-two-path-break) needs retained portions of one occurrence at the specified stopping horizon. Work back through [noncollision](../research/mlc_unified/kkl_stationary_tsnc_source_reduction.md) to [the incoming window](../research/mlc_unified/kkl_stationary_n2_incoming_window_anchor.md) and [the selected predecessor](../research/mlc_unified/kkl_stationary_n2_selected_predecessor_endpoint.md).
 
-The first test I recommend is the **marked lift**. Compare [#329](https://github.com/dovvnloading/loops-research-archive/pull/329) and [#345](https://github.com/dovvnloading/loops-research-archive/pull/345) on the named projection and the selected continuum. For each selected depth, identify the full preimage of the model continuum with the actual predecessor and verify where the marked small Julia set projects. A different monotone projection with singleton periodic fibers does not establish those identities. Keep the period-four case separate from arbitrary portraits.
+The [comparison of #329 and #345](../research/independent_audits/marked_component_identification_20261216/NOTE.md) now isolates two source questions. Does the named carrier project into a hull whose marks avoid the terminal root? For the stronger statement, is the central mark an onto isolated return and does the chosen lift take every fiber? The period-four portrait illustrates the question. The arbitrary-period deductions use the geometric hypotheses in the note.
 
 Then test the endpoint on that sheet. [#339](https://github.com/dovvnloading/loops-research-archive/pull/339) recorded the disconnected root-only case. [#344](https://github.com/dovvnloading/loops-research-archive/pull/344) concerns missed contact at strict prefixes and [#343](https://github.com/dovvnloading/loops-research-archive/pull/343) concerns terminal depth. The [#338 review](https://github.com/dovvnloading/loops-research-archive/pull/338#issuecomment-7298552212) explains the trap. Proving that real slits never miss contact leaves every possible missed contact in the complement. A useful reduction must actually settle part of the disputed domain.
 

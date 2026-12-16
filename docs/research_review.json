@@ -87,8 +87,8 @@
     {
       "title": "Stationary predecessors",
       "question": "Does the chosen lift meet the correct marked component?",
-      "finding": "The ledger records the disconnected root-only case after #337 and #339. A geometric lift, a marked component and contact with the selected sheet still have to agree on the very same restriction.",
-      "next": "Fix the original projection and marked continua before proving incidence. Split strict prefixes from terminal depth. Check that any proposed case removes a possible missed contact.",
+      "finding": "After #337 and #339, a new comparison of #329 and #345 separates terminal exclusion from equality. One preserved cut and a projection bound suffice for the former. In the Kiwi model, the proposed arbitrary-period proof reduces equality to an onto central return and reflection symmetry.",
+      "next": "Verify the cut and hull bound for KKL’s named projection and carrier. Separately check whether the intended mark is an isolated onto return and whether edge interiors lift with all their fibers. Both rows remain open.",
       "targets": {
         "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT": [
           {

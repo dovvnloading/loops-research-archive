@@ -86,7 +86,7 @@ def build_index(root, files):
     endpoints = sorted(k for k in shared if not (ledger.downstream(k) & shared))
     return {
         **review, "notes": notes, "note_count": len(paths), "states": states,
-        "mlc": sorted(mlc), "open_count": len(mlc & opened),
+        "mlc": sorted(mlc), "open_count": len(mlc & opened), "ledger_open_count": len(opened),
         "groups": {label: sorted(keys) for label, keys in groups.items()},
         "endpoints": endpoints,
         "ready": sorted(ready & mlc),

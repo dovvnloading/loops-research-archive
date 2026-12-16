@@ -41,6 +41,7 @@ test('the synthesis partitions the open MLC inputs once, through conditional row
       .filter((id) => all.has(id))
       .sort(),
   );
+  assert.equal(index.ledger_open_count, [...rows.keys()].filter(opened).length);
   assert.equal(index.open_count, [...all].filter(opened).length);
 });
 
