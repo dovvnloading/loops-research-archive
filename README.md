@@ -1,6 +1,6 @@
-[![The period-27 miniature Mandelbrot set interpreted in black obsidian and branching gold](./figs/cover/marked-return.webp)](./figs/cover/marked-return.png)
+[![Five graduated rings trace four inverse doublings. Two of the sixteen final intervals lie inside the marked arc.](./figs/cover/four-doublings.webp)](./figs/cover/four-doublings.png)
 
-*The airplane cascade, period 27* · [Numerical reference](./figs/cover/airplane-27.png) · [How the cover was made](./docs/COVER.md)
+*Four inverse doublings* · [Read the rings](./docs/COVER.md) · [Scene and exact arithmetic](./code/return_instrument.py)
 
 # A Marked-Width Reduction of Mandelbrot Local Connectivity
 
