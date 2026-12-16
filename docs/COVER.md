@@ -1,40 +1,53 @@
-# The airplane cascade, period 27
+# Four inverse doublings
 
-[Full illustration](../figs/cover/marked-return.png) · [Numerical escape plot](../figs/cover/airplane-27.png) · [Plot source](../scripts/return_plate.mjs)
+[![Five graduated rings with gold threads ending beside marks 3 and 4](../figs/cover/four-doublings.webp)](../figs/cover/four-doublings.png)
 
-The cover shows a miniature Mandelbrot set in the parameter plane. Its large central lobe, adjacent disk and smaller satellites repeat a familiar shape deep in the region studied in the [period-27 tuning example](../research/independent_audits/period27_center_tuning_identification_20261106.md). The research asks which features can still be identified after a return. The separate period-four diagram below the cover follows a pair of angles through that question.
+Start with the **front ring**. Its numbers count fifteenths of a turn. The gold bracket runs from 3 to 4 and spans sixteen tick spaces. Only two of the sixteen colored intervals lie inside that bracket. One touches its left endpoint, the other its right.
 
-Select **Escape plot** on the [Observatory](https://dovvnloading.github.io/loops-research-archive/) cover to compare the artwork with the numerical reference. The expand icon opens the selected image at full resolution.
+Follow the gold threads toward the back. At each ring, an angle doubles modulo one. Both highlighted intervals eventually cover the entire original arc on the far ring. The blue threads trace the other choices. Read from back to front, the rings show one arc and its two, four, eight and sixteen preimages.
 
-## Numerical reference
+## Why these two intervals?
 
-The [airplane preset](../src/studio/destinations.ts) supplies the rounded real parameter $c_* = -1.786429858055761$. The image zooms in further. Its vertical span is $0.000016$ and the real axis lies halfway down. To leave room for the filament on the left, the plot puts $c_*$ at 76.5% of the width. For a 2160 by 900 raster let $h = 0.000016/900$. Pixel centers $(x,y)$ measured from the upper left sample
+The [period-four portrait](../src/research/portrait.ts) in the [Observatory](https://dovvnloading.github.io/loops-research-archive/#research) follows the endpoints of the arc $I=[3/15,4/15]$ under $D(t)=2t \pmod 1$. In fifteenths of a turn, the ordered pair runs through
 
 $$
-c = c_* + h(x-0.765\cdot2160) + i h(450-y).
+(3,4)\to(6,8)\to(12,1)\to(9,2)\to(3,4).
 $$
 
-Starting at $z_0=0$, the plot computes $z_{n+1}=z_n^2+c$ and its parameter derivative $D_{n+1}=2z_nD_n+1$, with $D_0=0$. Samples escaping beyond radius 256 within 4096 iterations are shaded with the exterior distance estimate $|z_n|\log|z_n|/|D_n|$ and the direction of $z_n/D_n$. Black pixels mean the sample did not escape within the budget. Floating-point arithmetic and a finite escape time cannot certify membership or local connectivity.
+The endpoints return after four steps. What happens to the points between them? Since $D^4(t)=16t\pmod 1$, the sixteen inverse intervals are
 
-Regenerate the plot using Node.js 24 from the repository root.
+$$
+I_k=\left[\frac{3+15k}{240},\frac{4+15k}{240}\right],
+\qquad 0\le k<16.
+$$
+
+Containment in $I=[48/240,64/240]$ requires $3+15k\ge 48$ and $4+15k\le64$. Thus $k=3$ or $4$. In units of one tick, the two intervals are **[48, 49]** and **[63, 64]**. Together they occupy one eighth of the original arc. The fraction measures angular length. It gives no estimate of conformal width.
+
+The [comparison of #329 and #345](../research/independent_audits/marked_component_identification_20261216/NOTE.md) asks what would identify an actual marked component. This calculation describes the angle example in #329. Identifying the physical lift in #345 requires further hypotheses.
+
+## How to reproduce the figure
+
+[Scene source](../code/return_instrument.py) · [Project verifier](../research/independent_audits/marked_component_identification_20261216/verify_marked.py) · [Full-resolution PNG](../figs/cover/four-doublings.png)
+
+The script uses rational arithmetic to place every interval on a scale of 240 divisions. Each thread joins a sample to its double on the neighboring ring. The curves between rings, ring sizes, perspective, materials and light are design choices. Crossings in this view carry no incidence information. The rings depict discrete steps only.
+
+Run the arithmetic checks with standard Python from the repository root.
 
 ```sh
-node scripts/return_plate.mjs airplane-27.png
+python -B code/return_instrument.py --check
+python -B research/independent_audits/marked_component_identification_20261216/verify_marked.py
 ```
 
-## Illustration
+Render the scene with Blender 5.2.1 and Cycles. The published PNG used 384 samples per pixel with OptiX. Omit the final `optix` argument to render on the CPU. Small pixel differences can arise across devices.
 
-The built-in OpenAI image generation tool used this plot as its composition reference. The black glass, crystalline gold, reflections, lighting and fine surface structure are artistic. Consult the computed plate for the sampled geometry. The [WebP](../figs/cover/marked-return.webp) is a web encoding of the full-size illustrated PNG.
+```sh
+blender --background --factory-startup --python-exit-code 1 --python code/return_instrument.py -- four-doublings.png 2880 384 optix
+```
 
-<details>
-<summary>Generation prompt</summary>
+The website uses a WebP copy. To encode it with sharp 0.35.6 installed, run the following from the directory containing the PNG.
 
-> Use case: style-transfer. Create an exceptionally realistic, cinematic fine-art macro photograph for the full-width masthead of a serious mathematical research project. Reference image 1 is a numerical rendering of the actual period-27 miniature Mandelbrot set. Re-create this as a breathtaking real geological specimen in deep three-dimensional relief, photographed straight down by a superb macro lens. Change the material and light while respecting the computational map.
->
-> Composition: panoramic 2.4:1 landscape, edge-to-edge. Keep the exact orientation, planar silhouette, sizes and positions of the reference. The single dark, sideways heart-shaped cardioid on the RIGHT has a sharp cusp facing right and a round bulb touching its back on the left. Its axis and the tiny bulbs lie along the horizontal midline. Carefully retain its delicate miniature satellites, the true pinched contacts and the branching self-similar veins spreading from the horizontal seam. No rotation or tilt, no lettering.
->
-> Materials: imagine a slice of dark volcanic obsidian with astonishingly intricate dendrites of real crystalline native gold, like the rarest mineral specimen seen under a microscope. The black areas become deep, smooth, dark mirror-like obsidian with a subtle smoky blue reflection across part of its surface. The warm branching detail becomes incredibly fine textured raised gold dendrites with microfacets cresting in bright, narrow highlights; the gaps are cavernous dark petrol-blue stone and shadowed graphite ridges with tactile roughness. Show many scales of filigree and shadow, individually resolved mineral grains, tiny rifts and cool caustics. A raking beam of warm natural light from the upper right reveals a world of immense depth at the boundary of the main cardioid. Rich velvety blacks. Restrained highlights only on the sharp edges, breathtaking photographic realism.
->
-> Lighting and placement: the finest and brightest intricate action is on the right two thirds. Allow the entire left third to fall away into very dark, low-contrast shadow, with faint diminishing traces of the repeating spine still there. It will sit behind live typography. A single continuous photographed surface. No text, borders, icons, diagrams, extraneous objects, stars, space, glowing outlines, graphic flatness, fake lens flares, garish orange, stylized trees or foliage. The result should look like an extraordinary real macro photograph on the cover of a scientific journal.
+```sh
+node -e "require('sharp')('four-doublings.png').webp({quality:95,effort:6,smartSubsample:true}).toFile('four-doublings.webp').then(console.log)"
+```
 
-</details>
+OpenAI Codex wrote the scene code. Blender computed the image from geometry, materials and lights, with denoising disabled. No image model or input artwork was used for this figure.

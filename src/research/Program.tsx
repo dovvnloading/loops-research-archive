@@ -153,39 +153,25 @@ function Portrait() {
 }
 
 function Cover() {
-  const [plot, setPlot] = useState(false);
-  const image = plot ? 'airplane-27.png' : 'marked-return.webp';
-  const original = plot ? image : 'marked-return.png';
-  const openLabel = plot ? 'Open full escape plot' : 'Open full illustration';
   return (
     <figure className="mp-cover">
       <img
         fetchPriority="high"
-        width={plot ? 2160 : 1942}
-        height={plot ? 900 : 809}
-        src={'./figs/cover/' + image}
-        alt={
-          plot
-            ? 'Numerical escape plot near the period-27 center of the airplane cascade in the Mandelbrot set.'
-            : 'A miniature Mandelbrot set in black obsidian, fringed with branches of crystalline gold. An illustration based on the period-27 escape plot.'
-        }
+        width={2880}
+        height={1200}
+        src="./figs/cover/four-doublings.webp"
+        alt="Five graduated rings show one marked arc and its 2, 4, 8 and 16 preimages under doubling. Gold threads trace the two final intervals inside the original mark."
       />
       <figcaption>
-        <span>Period 27</span>
-        <div role="group" aria-label="Compare the cover with its numerical reference">
-          <button aria-pressed={!plot} onClick={() => setPlot(false)}>
-            Illustration
-          </button>
-          <button aria-pressed={plot} onClick={() => setPlot(true)}>
-            Escape plot
-          </button>
-        </div>
+        <a href={REPO + '/blob/main/docs/COVER.md'} target="_blank" rel="noreferrer">
+          Read the rings <ArrowUpRight size={15} />
+        </a>
         <a
-          href={'./figs/cover/' + original}
+          href="./figs/cover/four-doublings.png"
           target="_blank"
           rel="noreferrer"
-          aria-label={openLabel}
-          title={openLabel}
+          aria-label="Open the full resolution illustration of four inverse doublings"
+          title="Open full resolution"
         >
           <Maximize2 size={15} />
         </a>
