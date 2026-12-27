@@ -224,6 +224,7 @@ formalization/weighted/MarkedSlitCompression.lean	ALL-PATHS
 formalization/weighted/MarkedSlitDiskHomotopy.lean	SLIT-CLASSES
 formalization/weighted/MarkedSlitTransport.lean	SLIT-CLASSES
 formalization/weighted/MarkedWaveSuprema.lean	GAIN
+formalization/weighted/MultiplierMargin.lean	METADATA
 formalization/weighted/MultiplierTransversality.lean	METADATA
 formalization/weighted/NativeWaveGate.lean	CUTS CREST
 formalization/weighted/NearTwoInverse.lean	METADATA
@@ -304,6 +305,7 @@ formalization/weighted/PeriodicRayLanding.lean	METADATA
 formalization/weighted/PhysicalCentralCarrier.lean	CONTOUR-ESCAPE
 formalization/weighted/PhysicalCylinderEscape.lean	CONTOUR-ESCAPE
 formalization/weighted/PortraitRigidity.lean	METADATA
+formalization/weighted/PowerSatellites.lean	METADATA
 formalization/weighted/PrimeEndImpressionDecomposition.lean	METADATA
 formalization/weighted/PrimeEndSectorFilters.lean	METADATA
 formalization/weighted/PrimeEndSectorImpressions.lean	METADATA
