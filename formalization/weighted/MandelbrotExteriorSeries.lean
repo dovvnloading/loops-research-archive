@@ -225,7 +225,7 @@ theorem IsExteriorMap.eqOn {Φ Ψ : ℂ → ℂ} (h : IsExteriorMap Φ) (k : IsE
 /-- **The archive's exterior series is the Taylor series of the exterior map's logarithmic
 derivative.** -/
 theorem taylor_logDerivative {Φ : ℂ → ℂ} (h : IsExteriorMap Φ) :
-    Taylor (logDerivative Φ) = complexExterior := by
+    Taylor (logDerivative Φ) = QuadraticExteriorComplex.complexExterior := by
   obtain ⟨r, hr, h1, h2⟩ := normalizedJet_tendsto h
   exact Taylor_limit Metric.isOpen_ball (Metric.mem_ball_self hr) h1 h2
 
