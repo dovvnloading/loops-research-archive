@@ -7161,5 +7161,26 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "repelling-points-land-20261227": {
+    "guide": "contributions/repelling_points_land_20261227/NOTE.md#repelling-points-land-20261227",
+    "theorems": {
+      "formalization/weighted/RepellingLanding.lean": [
+        "exists_poly_conj",
+        "exists_majorant",
+        "escape_le_of_circle",
+        "escape_le_circleAverage",
+        "tendsto_circle_share",
+        "exists_returning_piece",
+        "exists_contracting_branch",
+        "escape_eq_zero_of_periodic",
+        "exists_basin_near",
+        "lift_unique",
+        "lands_of_repelling"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
