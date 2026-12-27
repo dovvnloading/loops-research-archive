@@ -6660,6 +6660,7 @@
     "guide": "contributions/mandelbrot_connected_20261227/NOTE.md#mandelbrot-connected-20261227",
     "theorems": {
       "formalization/weighted/MandelbrotConnected.lean": [
+        "continuous_escape_right",
         "isPreconnected_preimage_quadratic",
         "lt_norm_step",
         "isPreconnected_sublevel",

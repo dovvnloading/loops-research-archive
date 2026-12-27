@@ -24,6 +24,10 @@ open Set Filter Topology QuadraticEscape
 
 namespace MandelbrotConnected
 
+/-- For a fixed parameter the escape rate is continuous in the starting point. -/
+theorem continuous_escape_right (c : ℂ) : Continuous fun w => escape c w := by
+  simpa only [Function.comp_def] using escape_continuous.comp (Continuous.prodMk_right c)
+
 /-- If `K` is connected and contains the critical value `c`, then its preimage under
 `z ↦ z ^ 2 + c` is connected. -/
 theorem isPreconnected_preimage_quadratic {c : ℂ} {K : Set ℂ} (hK : IsPreconnected K)
@@ -413,7 +417,6 @@ theorem mem_slitPlane_of_near_one {w : ℂ} (h : ‖w - 1‖ < 1) : w ∈ Comple
   simp only [Complex.sub_re, Complex.one_re] at this
   linarith
 
-set_option maxHeartbeats 1000000 in
 /-- Outside a sublevel set of the escape rate that contains the critical point,
 `orbit c n z / z ^ 2 ^ n` has a continuous logarithm, equal to the principal one far out. -/
 theorem exists_normalized_log {c : ℂ} {s ρ : ℝ} {n : ℕ} (hc : ‖c‖ ≤ 4) (h0 : escape c 0 < s)
@@ -426,7 +429,7 @@ theorem exists_normalized_log {c : ℂ} {s ρ : ℝ} {n : ℕ} (hc : ‖c‖ ≤
   obtain ⟨N, R, hR, hcR, hN1, hN2⟩ := exists_iterate_level (c := c) (escape_nonneg c 0) hb1
   have hcont : Continuous fun w => orbit c N w :=
     (orbit_continuous N).comp (Continuous.prodMk_right c)
-  have hesc : Continuous fun w => escape c w := escape_continuous.comp (Continuous.prodMk_right c)
+  have hesc : Continuous fun w => escape c w := continuous_escape_right c
   set D : Set ℂ := {z | ‖orbit c N z‖ ≤ R} with hD
   have hDpre : IsPreconnected D := isPreconnected_sublevel hR hcR N (hN1 0 le_rfl)
   have hD0 : (0 : ℂ) ∈ D := hN1 0 le_rfl
@@ -450,7 +453,7 @@ theorem exists_normalized_log {c : ℂ} {s ρ : ℝ} {n : ℕ} (hc : ‖c‖ ≤
     intro a ha z hz
     by_contra hcon
     refine Set.disjoint_left.1 hd (Metric.mem_thickening_iff.2 ⟨a, ha, ?_⟩)
-      (Metric.self_subset_thickening hd0 _ (le_of_lt hz))
+      (Metric.self_subset_thickening hd0 _ (show s ≤ escape c z from le_of_lt hz))
     rw [dist_eq_norm]; exact not_le.1 hcon
   obtain ⟨m, hm1, hm2⟩ := exists_roots c n
   have hmD : ∀ a ∈ m, a ∈ D := by
@@ -511,7 +514,6 @@ theorem exists_normalized_log {c : ℂ} {s ρ : ℝ} {n : ℕ} (hc : ‖c‖ ≤
     filter_upwards [eventually_ge_atTop (1 : ℝ)] with t ht using (hconst t ht).symm
   exact sub_eq_zero.1 this
 
-set_option maxHeartbeats 1000000 in
 /-- On the complement of the Mandelbrot set, `orbit c n c / c ^ 2 ^ n` has a continuous
 logarithm. In other words, the winding number of the `n`-th iterate of the critical value
 along a loop of escaping parameters is `2 ^ n` times that of the parameter. -/
@@ -545,7 +547,7 @@ theorem exists_parameter_log (n : ℕ) : ∃ L : ℂ → ℂ,
   refine ContinuousAt.continuousWithinAt ?_
   obtain ⟨la1, la2, la3⟩ := hl a ha.1 ha.2
   set s := 3 / 4 * parameterEscape a with hs
-  have hea : Continuous fun w => escape a w := escape_continuous.comp (Continuous.prodMk_right a)
+  have hea : Continuous fun w => escape a w := continuous_escape_right a
   have hnear : ∀ᶠ c in 𝓝 a, s < escape a c :=
     (isOpen_lt continuous_const hea).mem_nhds (hself a ha.2)
   obtain ⟨r, hr0, hr⟩ := Metric.nhds_basis_closedBall.mem_iff.1 hnear
