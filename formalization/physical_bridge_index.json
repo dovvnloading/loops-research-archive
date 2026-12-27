@@ -6655,5 +6655,185 @@
     "obligations": [
       "MLC"
     ]
+  },
+  "mandelbrot-connected-20261227": {
+    "guide": "contributions/mandelbrot_connected_20261227/NOTE.md#mandelbrot-connected-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotConnected.lean": [
+        "continuous_escape_right",
+        "isPreconnected_preimage_quadratic",
+        "lt_norm_step",
+        "isPreconnected_sublevel",
+        "parameterEscape_le_escape",
+        "escape_of_orbit_eq_zero",
+        "exists_iterate_level",
+        "exists_escape_path",
+        "eq_zero_of_exp_eq_one",
+        "eq_of_exp_eq_one",
+        "HasLog.mul",
+        "hasLog_ratio",
+        "hasLog_factor",
+        "hasLog_multiset",
+        "exists_roots",
+        "exists_far",
+        "tendsto_ratio",
+        "mem_slitPlane_of_near_one",
+        "exists_normalized_log",
+        "exists_parameter_log",
+        "card_eq_zero_of_log",
+        "exists_parameter_roots",
+        "orbit_ne_zero_of_split",
+        "isPreconnected_parameterEscape_zero",
+        "mandelbrot_isConnected"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "cutpoint-separation-20261226": {
+    "guide": "contributions/cutpoint_separation_20261226/NOTE.md#cutpoint-separation-20261226",
+    "theorems": {
+      "formalization/weighted/CutpointSeparation.lean": [
+        "separated_iff_cutFiber_eq",
+        "isPreconnected_inter_compl",
+        "isPreconnected_inter_singleton",
+        "isPreconnected_biInter_compl",
+        "exists_connected_nhds_subset_of_cuts",
+        "exists_connected_nhds_subset",
+        "hasBasis_connected_nhds",
+        "separated_of_cuts",
+        "not_separated_of_mem_uncut",
+        "exists_shrinking_connected_nhds",
+        "mandelbrot_shrinking_connected_nhds",
+        "realOrbit_abs_le",
+        "orbit_ofReal",
+        "ofReal_mem_mandelbrot",
+        "neg_two_mem",
+        "norm_le_two",
+        "neg_two_lt_re",
+        "escape_neg_two_pos",
+        "eventually_escape_off_real_line",
+        "exists_real_parameter",
+        "exists_orbit_off_real_line",
+        "exists_vertical_cut",
+        "separated_neg_two",
+        "neg_two_shrinking_connected_nhds"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "connected-neighborhoods-at-tip-20261227": {
+    "guide": "contributions/connected_neighborhoods_at_tip_20261227/NOTE.md#connected-neighborhoods-at-tip-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotTip.lean": [
+        "shrinking_connected_nhds_of_separated",
+        "neg_two_shrinking_connected_nhds"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "mandelbrot-exterior-20261227": {
+    "guide": "contributions/mandelbrot_exterior_20261227/NOTE.md#mandelbrot-exterior-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotExterior.lean": [
+        "norm_orbit_lower",
+        "log_le_parameterEscape",
+        "norm_le_three_of_zero",
+        "tendsto_parameterEscape",
+        "differentiable_critical",
+        "exists_unbounded",
+        "eq_zero_of_log",
+        "exists_parameter_factors",
+        "ne_zero_of_escape",
+        "orbit_ne_zero",
+        "eventually_level",
+        "exists_level_log",
+        "exists_log",
+        "differentiableAt_of_exp",
+        "ratio_le_of_far",
+        "exists_ratio_le",
+        "tendsto_ratio_zero",
+        "continuous_critical",
+        "log_step_level",
+        "exists_limit_log",
+        "isOpen_escaping",
+        "dslope_symm",
+        "eq_of_dslope_eq_zero",
+        "exists_injOn_nhds",
+        "injective_near_infinity",
+        "not_eventually_const",
+        "frequently_escape_lt",
+        "collision_propagates",
+        "eventually_dslope_ne_zero",
+        "dslope_ne_zero",
+        "isPreconnected_outside",
+        "surjOn_outside",
+        "exists_uniformization",
+        "compl_mandelbrot",
+        "mandelbrot_exterior_uniformization"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "landing-ray-pairs-20261227": {
+    "guide": "contributions/landing_ray_pairs_20261227/NOTE.md#landing-ray-pairs-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotRays.lean": [
+        "HasLog.inv'",
+        "hasLog_of_component",
+        "exists_isInverseMap",
+        "IsInverseMap.continuousAt",
+        "IsInverseMap.escape_pos",
+        "norm_ray",
+        "IsInverseMap.continuousOn_ray",
+        "IsInverseMap.escape_ray",
+        "IsInverseMap.tendsto_ray",
+        "IsInverseMap.landing_mem",
+        "IsInverseMap.isClosed_ray",
+        "IsInverseMap.isClosed_rayPair",
+        "norm_log_le",
+        "mem_slitPlane_near",
+        "IsInverseMap.not_hasLog",
+        "angle_eq",
+        "norm_rotate",
+        "IsInverseMap.isPreconnected_sector",
+        "IsInverseMap.sector_ne_ray",
+        "IsInverseMap.rays_separate",
+        "IsInverseMap.landing_cuts",
+        "mem_mandelbrot_iff",
+        "exists_inverse_of_exterior_map",
+        "cutFrom_of_rayPair",
+        "shrinking_connected_nhds_of_rayPairs"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "exterior-series-identified-20261227": {
+    "guide": "contributions/exterior_series_identified_20261227/NOTE.md#exterior-series-identified-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotExteriorSeries.lean": [
+        "exterior_map_unique",
+        "exists_jet_limit",
+        "orbit_critical",
+        "IsExteriorMap.norm_eq",
+        "normalizedJet_tendsto",
+        "exists_isExteriorMap",
+        "IsExteriorMap.eqOn",
+        "taylor_logDerivative",
+        "logDerivative_no_relation"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
