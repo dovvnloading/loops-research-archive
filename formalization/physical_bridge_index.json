@@ -6983,5 +6983,32 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "portrait-rigidity-20261227": {
+    "guide": "contributions/portrait_rigidity_20261227/NOTE.md#portrait-rigidity-20261227",
+    "theorems": {
+      "formalization/weighted/PortraitRigidity.lean": [
+        "component_meets_boundary",
+        "exists_connected_nhds_of_finiteCut",
+        "eval_iter",
+        "iter_monic",
+        "fixedPoly_monic",
+        "eval_fixedPoly",
+        "eval_derivative_fixedPoly",
+        "disc_eval_ne_zero_iff",
+        "mem_tangent_iff",
+        "disc_ne_zero",
+        "tangent_finite",
+        "mem_bounded",
+        "finiteCut_of_toldApart",
+        "shrinking_connected_nhds_of_toldApart",
+        "connected_subset_portraitClass",
+        "toldApart_all_iff",
+        "shrinking_connected_nhds_of_portraitClass"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
