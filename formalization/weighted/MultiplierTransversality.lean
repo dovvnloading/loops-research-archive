@@ -4,19 +4,21 @@ import QuadraticCenterMultiplier
 /-!
 # The multiplier of a cycle never stalls on the closed unit disc
 
-Follow a cycle of exact period `P` of `z ^ 2 + c` as the parameter `c` moves.  If its multiplier `λ`
-has modulus at most one and `λ ≠ 1`, then `dλ/dc ≠ 0` (`multiplier_transverse_closed`).  So the
-multiplier is a local coordinate in the parameter plane at every such cycle.
+1. `multiplier_transverse_closed`: follow a cycle of exact period `P` of `z ^ 2 + c` as the parameter
+   `c` moves.  If its multiplier `λ` has modulus at most one and `λ ≠ 1`, then `dλ/dc ≠ 0`.
+2. `cycle_unique`: `z ^ 2 + c` has at most one cycle whose multiplier `λ` satisfies `|λ| ≤ 1`,
+   `λ ≠ 0`, `λ ≠ 1`.
 
-The proof uses the function `Q(z) = ∑ 1 / (z - bᵢ) ^ 2 + aᵢ / (z - bᵢ)` on the cycle `b₀, b₁, …`, with
-the coefficients fixed by `aᵢ₊₁ = aᵢ / (2 bᵢ) - 1 / (2 bᵢ ^ 2)`.
+The proof uses the function `Q(z) = ∑ βᵢ / (z - bᵢ) ^ 2 + aᵢ / (z - bᵢ)`, where the points `bᵢ` form
+one cycle or two, `βᵢ` is constant on each cycle, and the coefficients `aᵢ` are fixed by
+`a' = aᵢ / (2 bᵢ) - βᵢ / (2 bᵢ ^ 2)`, with `a'` the coefficient at the image of `bᵢ`.
 
-1. `Data.push`: if `∑ aᵢ = 0`, then summing `Q / (2 z) ^ 2` over the two preimages gives back `Q`.
-2. `Data.sum_eq`: `∑ aᵢ` is the logarithmic derivative of the multiplier.
-3. `Data.integral_defect_le`: the mass of `|Q|` that is lost in this summation is at most
-   `4 π log⁺ |λ|` (counted in the source plane, where it appears twice).
-4. `Data.sum_ne_zero`: for `|λ| ≤ 1` nothing is lost, so `Q (-z) / Q z` is real, hence constant near
-   the cycle, hence zero, which is impossible.  So `∑ aᵢ ≠ 0`.
+* `Marks.push`: if `∑ aᵢ = 0`, then summing `Q / (2 z) ^ 2` over the two preimages gives back `Q`.
+* `sum_coef_eq`: for one cycle with `β = 1`, `∑ aᵢ` is the logarithmic derivative of the multiplier.
+* `Marks.integral_defect_le`: a bound for the mass of `|Q|` that is lost in this summation.  It is zero
+  if the multipliers have modulus at most one.
+* `Marks.beta_eq_zero`: then `Q (-z) / Q z` is real, hence constant near each `bᵢ`, hence zero.  So all
+  `βᵢ` vanish.
 
 At multiplier zero the archive's `center_multiplier_derivative_ne_zero` is used instead.
 -/
@@ -24,79 +26,6 @@ At multiplier zero the archive's `center_multiplier_derivative_ne_zero` is used 
 open Set Filter Topology QuadraticEscape MeasureTheory Metric
 namespace Transversality
 open RayLanding JuliaExterior MandelbrotConnected PortraitRigidity FastSatellites AttractingParameters
-
-/-- Pushing the principal parts forward by `w ↦ w ^ 2 + c`. -/
-theorem push_simple {b c w : ℂ} (hw : w ≠ 0) (hb : b ≠ 0) (h1 : w ≠ b) (h2 : w ≠ -b) :
-    (1 / (w - b) + 1 / (-w - b)) / (2 * w) ^ 2 =
-      1 / (2 * b) * (1 / (w ^ 2 + c - (b ^ 2 + c)) - 1 / (w ^ 2 + c - c)) := by
-  have k1 : w - b ≠ 0 := sub_ne_zero.2 h1
-  have k2 : -w - b ≠ 0 := fun h => h2 (by linear_combination -h)
-  have k3 : w ^ 2 + c - (b ^ 2 + c) ≠ 0 := by
-    intro h; apply mul_ne_zero k1 k2; linear_combination -h
-  have k4 : w ^ 2 + c - c ≠ 0 := by rw [add_sub_cancel_right]; exact pow_ne_zero _ hw
-  field_simp
-  ring
-
-theorem push_double {b c w : ℂ} (hw : w ≠ 0) (hb : b ≠ 0) (h1 : w ≠ b) (h2 : w ≠ -b) :
-    (1 / (w - b) ^ 2 + 1 / (-w - b) ^ 2) / (2 * w) ^ 2 =
-      1 / (w ^ 2 + c - (b ^ 2 + c)) ^ 2 -
-        1 / (2 * b ^ 2) * (1 / (w ^ 2 + c - (b ^ 2 + c)) - 1 / (w ^ 2 + c - c)) := by
-  have k1 : w - b ≠ 0 := sub_ne_zero.2 h1
-  have k2 : -w - b ≠ 0 := fun h => h2 (by linear_combination -h)
-  have k3 : w ^ 2 + c - (b ^ 2 + c) ≠ 0 := by
-    intro h; apply mul_ne_zero k1 k2; linear_combination -h
-  have k4 : w ^ 2 + c - c ≠ 0 := by rw [add_sub_cancel_right]; exact pow_ne_zero _ hw
-  field_simp
-  ring
-
-/-- The quadratic differential attached to a cycle `b` and simple coefficients `a`. -/
-noncomputable def diff (P : ℕ) (a b : ℕ → ℂ) (z : ℂ) : ℂ :=
-  ∑ i ∈ Finset.range P, (1 / (z - b i) ^ 2 + a i / (z - b i))
-
-/-- A cycle with simple coefficients that make its differential invariant up to a pole at `c`. -/
-structure Data (c : ℂ) (P : ℕ) (a b : ℕ → ℂ) : Prop where
-  hP : 0 < P
-  step : ∀ i, b (i + 1) = b i ^ 2 + c
-  per : b P = b 0
-  inj : ∀ i < P, ∀ j < P, b i = b j → i = j
-  ne : ∀ i, b i ≠ 0
-  coef : ∀ i, a (i + 1) = a i / (2 * b i) - 1 / (2 * b i ^ 2)
-  aper : a P = a 0
-
-theorem sum_shift {P : ℕ} {g : ℕ → ℂ} (h : g P = g 0) :
-    ∑ i ∈ Finset.range P, g (i + 1) = ∑ i ∈ Finset.range P, g i := by
-  have h1 := Finset.sum_range_succ g P
-  have h2 := Finset.sum_range_succ' g P
-  rw [h1, h] at h2
-  exact (add_right_cancel h2).symm
-
-/-- The differential is invariant under pushing forward, if the simple coefficients add up to zero. -/
-theorem Data.push {c : ℂ} {P : ℕ} {a b : ℕ → ℂ} (h : Data c P a b)
-    (h0 : ∑ i ∈ Finset.range P, a i = 0) {w : ℂ} (hw : w ≠ 0)
-    (h1 : ∀ i, w ≠ b i) (h2 : ∀ i, w ≠ -b i) :
-    (diff P a b w + diff P a b (-w)) / (2 * w) ^ 2 = diff P a b (w ^ 2 + c) := by
-  have e1 : (diff P a b w + diff P a b (-w)) / (2 * w) ^ 2 =
-      ∑ i ∈ Finset.range P, (1 / (w ^ 2 + c - b (i + 1)) ^ 2 +
-        a (i + 1) * (1 / (w ^ 2 + c - b (i + 1))) - a (i + 1) * (1 / (w ^ 2 + c - c))) := by
-    rw [diff, diff, ← Finset.sum_add_distrib, Finset.sum_div]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have k1 := push_simple (c := c) hw (h.ne i) (h1 i) (h2 i)
-    have k2 := push_double (c := c) hw (h.ne i) (h1 i) (h2 i)
-    rw [← h.step i] at k1 k2
-    have hb := h.ne i
-    have e2 : (1 / (w - b i) ^ 2 + a i / (w - b i) + (1 / (-w - b i) ^ 2 + a i / (-w - b i))) /
-        (2 * w) ^ 2 = (1 / (w - b i) ^ 2 + 1 / (-w - b i) ^ 2) / (2 * w) ^ 2 +
-          a i * ((1 / (w - b i) + 1 / (-w - b i)) / (2 * w) ^ 2) := by ring
-    rw [e2, k1, k2, h.coef i]
-    generalize 1 / (w ^ 2 + c - b (i + 1)) ^ 2 = A
-    generalize 1 / (w ^ 2 + c - b (i + 1)) = B
-    generalize 1 / (w ^ 2 + c - c) = C
-    ring
-  rw [e1, Finset.sum_sub_distrib, ← Finset.sum_mul,
-    sum_shift h.aper, h0, zero_mul, sub_zero,
-    sum_shift (g := fun i => 1 / (w ^ 2 + c - b i) ^ 2 + a i * (1 / (w ^ 2 + c - b i)))
-      (by simp only [h.per, h.aper]), diff]
-  exact Finset.sum_congr rfl fun i _ => by ring
 
 theorem integral_image {f f' : ℂ → ℂ} {s : Set ℂ} (hs : MeasurableSet s)
     (hf : ∀ z ∈ s, HasDerivAt f (f' z) z) (hi : InjOn f s) (g : ℂ → ℝ) :
@@ -205,20 +134,20 @@ theorem integral_preimage (c : ℂ) {A : Set ℂ} (hA : MeasurableSet A) {g : �
   · exact hg.mono_set inter_subset_left
   · exact hg.mono_set inter_subset_left
 
-theorem integral_ring {s r C : ℝ} (hs : 0 < s) (hsr : s ≤ r) :
-    ∫ z in {z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}, (1 / ‖z‖ ^ 2 + C / ‖z‖) =
-      2 * Real.pi * (Real.log (r / s) + C * (r - s)) := by
+theorem integral_ring {s r B C : ℝ} (hs : 0 < s) (hsr : s ≤ r) :
+    ∫ z in {z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}, (B / ‖z‖ ^ 2 + C / ‖z‖) =
+      2 * Real.pi * (B * Real.log (r / s) + C * (r - s)) := by
   have hm : MeasurableSet {z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r} :=
     (measurableSet_le measurable_const measurable_norm).inter
       (measurableSet_lt measurable_norm measurable_const)
   rw [← integral_indicator hm]
-  have e1 : ({z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}.indicator fun z => 1 / ‖z‖ ^ 2 + C / ‖z‖) =
-      fun z : ℂ => (Ico s r).indicator (fun x => 1 / x ^ 2 + C / x) ‖z‖ := by
+  have e1 : ({z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}.indicator fun z => B / ‖z‖ ^ 2 + C / ‖z‖) =
+      fun z : ℂ => (Ico s r).indicator (fun x => B / x ^ 2 + C / x) ‖z‖ := by
     ext z; simp only [indicator, mem_setOf_eq, mem_Ico]
-  rw [e1, integral_fun_norm_addHaar volume (fun x => (Ico s r).indicator (fun x => 1 / x ^ 2 + C / x) x)]
+  rw [e1, integral_fun_norm_addHaar volume (fun x => (Ico s r).indicator (fun x => B / x ^ 2 + C / x) x)]
   have e2 : ∀ y ∈ Ioi (0 : ℝ), y ^ (Module.finrank ℝ ℂ - 1) •
-      (Ico s r).indicator (fun x => 1 / x ^ 2 + C / x) y =
-        (Ico s r).indicator (fun x => 1 / x + C) y := by
+      (Ico s r).indicator (fun x => B / x ^ 2 + C / x) y =
+        (Ico s r).indicator (fun x => B * (1 / x) + C) y := by
     intro y hy
     have hy' : y ≠ 0 := ne_of_gt hy
     simp only [Complex.finrank_real_complex, Nat.add_one_sub_one, pow_one, smul_eq_mul, indicator]
@@ -228,31 +157,92 @@ theorem integral_ring {s r C : ℝ} (hs : 0 < s) (hsr : s ≤ r) :
   rw [setIntegral_congr_fun measurableSet_Ioi e2, setIntegral_indicator measurableSet_Ico]
   have e3 : Ioi (0 : ℝ) ∩ Ico s r = Ico s r :=
     inter_eq_right.2 fun x hx => lt_of_lt_of_le hs hx.1
-  have e4 : ∫ x in Ico s r, (1 / x + C) = Real.log (r / s) + C * (r - s) := by
+  have e4 : ∫ x in Ico s r, (B * (1 / x) + C) = B * Real.log (r / s) + C * (r - s) := by
     rw [integral_Ico_eq_integral_Ioc, ← intervalIntegral.integral_of_le hsr,
       intervalIntegral.integral_add]
-    · rw [integral_one_div_of_pos hs (hs.trans_le hsr)]; simp [mul_comm]
+    · rw [intervalIntegral.integral_const_mul, integral_one_div_of_pos hs (hs.trans_le hsr)]; simp [mul_comm]
     · apply ContinuousOn.intervalIntegrable
       rw [uIcc_of_le hsr]
-      exact continuousOn_const.div continuousOn_id fun x hx => ne_of_gt (hs.trans_le hx.1)
+      exact continuousOn_const.mul (continuousOn_const.div continuousOn_id fun x hx => ne_of_gt (hs.trans_le hx.1))
     · exact intervalIntegrable_const
   rw [e3, e4]
   simp [Measure.real, Complex.volume_ball]
   ring
 
-section
-variable {c : ℂ} {P : ℕ} {a b : ℕ → ℂ}
+/-- Pushing the principal parts forward by `w ↦ w ^ 2 + c`. -/
+theorem push_simple {b c w : ℂ} (hw : w ≠ 0) (hb : b ≠ 0) (h1 : w ≠ b) (h2 : w ≠ -b) :
+    (1 / (w - b) + 1 / (-w - b)) / (2 * w) ^ 2 =
+      1 / (2 * b) * (1 / (w ^ 2 + c - (b ^ 2 + c)) - 1 / (w ^ 2 + c - c)) := by
+  have k1 : w - b ≠ 0 := sub_ne_zero.2 h1
+  have k2 : -w - b ≠ 0 := fun h => h2 (by linear_combination -h)
+  have k3 : w ^ 2 + c - (b ^ 2 + c) ≠ 0 := by
+    intro h; apply mul_ne_zero k1 k2; linear_combination -h
+  have k4 : w ^ 2 + c - c ≠ 0 := by rw [add_sub_cancel_right]; exact pow_ne_zero _ hw
+  field_simp
+  ring
 
-theorem Data.near (h : Data c P a b) {i : ℕ} (hi : i < P) :
+theorem push_double {b c w : ℂ} (hw : w ≠ 0) (hb : b ≠ 0) (h1 : w ≠ b) (h2 : w ≠ -b) :
+    (1 / (w - b) ^ 2 + 1 / (-w - b) ^ 2) / (2 * w) ^ 2 =
+      1 / (w ^ 2 + c - (b ^ 2 + c)) ^ 2 -
+        1 / (2 * b ^ 2) * (1 / (w ^ 2 + c - (b ^ 2 + c)) - 1 / (w ^ 2 + c - c)) := by
+  have k1 : w - b ≠ 0 := sub_ne_zero.2 h1
+  have k2 : -w - b ≠ 0 := fun h => h2 (by linear_combination -h)
+  have k3 : w ^ 2 + c - (b ^ 2 + c) ≠ 0 := by
+    intro h; apply mul_ne_zero k1 k2; linear_combination -h
+  have k4 : w ^ 2 + c - c ≠ 0 := by rw [add_sub_cancel_right]; exact pow_ne_zero _ hw
+  field_simp
+  ring
+
+/-- The function with double poles of coefficient `β i` and simple poles of coefficient `a i`. -/
+noncomputable def diff {ι : Type*} [Fintype ι] (β a b : ι → ℂ) (z : ℂ) : ℂ :=
+  ∑ i, (β i / (z - b i) ^ 2 + a i / (z - b i))
+
+/-- Finitely many points that `z ↦ z ^ 2 + c` permutes, with coefficients that make the function
+`diff β a b` invariant up to a pole at `c`. -/
+structure Marks {ι : Type*} (c : ℂ) (σ : Equiv.Perm ι) (β a b : ι → ℂ) : Prop where
+  inj : Function.Injective b
+  step : ∀ i, b (σ i) = b i ^ 2 + c
+  ne : ∀ i, b i ≠ 0
+  beta : ∀ i, β (σ i) = β i
+  coef : ∀ i, a (σ i) = a i / (2 * b i) - β i / (2 * b i ^ 2)
+
+
+section
+
+variable {ι : Type*} [Fintype ι] {c : ℂ} {σ : Equiv.Perm ι} {β a b : ι → ℂ}
+
+/-- The function is invariant under pushing forward, if the simple coefficients add up to zero. -/
+theorem Marks.push (h : Marks c σ β a b) (h0 : ∑ i, a i = 0) {w : ℂ} (hw : w ≠ 0)
+    (h1 : ∀ i, w ≠ b i) (h2 : ∀ i, w ≠ -b i) :
+    (diff β a b w + diff β a b (-w)) / (2 * w) ^ 2 = diff β a b (w ^ 2 + c) := by
+  have e1 : (diff β a b w + diff β a b (-w)) / (2 * w) ^ 2 =
+      ∑ i, (β (σ i) / (w ^ 2 + c - b (σ i)) ^ 2 +
+        a (σ i) / (w ^ 2 + c - b (σ i)) - a (σ i) * (1 / (w ^ 2 + c - c))) := by
+    rw [diff, diff, ← Finset.sum_add_distrib, Finset.sum_div]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have k1 := push_simple (c := c) hw (h.ne i) (h1 i) (h2 i)
+    have k2 := push_double (c := c) hw (h.ne i) (h1 i) (h2 i)
+    rw [← h.step i] at k1 k2
+    have hb := h.ne i
+    have e2 : (β i / (w - b i) ^ 2 + a i / (w - b i) + (β i / (-w - b i) ^ 2 + a i / (-w - b i))) /
+        (2 * w) ^ 2 = β i * ((1 / (w - b i) ^ 2 + 1 / (-w - b i) ^ 2) / (2 * w) ^ 2) +
+          a i * ((1 / (w - b i) + 1 / (-w - b i)) / (2 * w) ^ 2) := by ring
+    rw [e2, k1, k2, h.coef i, h.beta i]
+    ring
+  rw [e1, Finset.sum_sub_distrib, ← Finset.sum_mul, Equiv.sum_comp σ a, h0, zero_mul, sub_zero,
+    Equiv.sum_comp σ fun i => β i / (w ^ 2 + c - b i) ^ 2 + a i / (w ^ 2 + c - b i), diff]
+
+theorem Marks.near (h : Marks c σ β a b) (i : ι) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ z, z ≠ b i → ‖z - b i‖ < r →
-      ‖diff P a b z‖ ≤ 1 / ‖z - b i‖ ^ 2 + C / ‖z - b i‖ := by
-  set g : ℂ → ℂ := fun z => ∑ j ∈ (Finset.range P).erase i, (1 / (z - b j) ^ 2 + a j / (z - b j))
+      ‖diff β a b z‖ ≤ ‖β i‖ / ‖z - b i‖ ^ 2 + C / ‖z - b i‖ := by
+  classical
+  set g : ℂ → ℂ := fun z => ∑ j ∈ Finset.univ.erase i, (β j / (z - b j) ^ 2 + a j / (z - b j))
   have hg : ContinuousAt g (b i) := by
     refine tendsto_finsetSum _ fun j hj => ?_
-    rw [Finset.mem_erase, Finset.mem_range] at hj
-    have hne : b i - b j ≠ 0 := sub_ne_zero.2 fun e => hj.1 (h.inj i hi j hj.2 e).symm
+    rw [Finset.mem_erase] at hj
+    have hne : b i - b j ≠ 0 := sub_ne_zero.2 fun e => hj.1 (h.inj e).symm
     have h0 : ContinuousAt (fun z => z - b j) (b i) := by fun_prop
-    have h1 : ContinuousAt (fun z => 1 / (z - b j) ^ 2) (b i) :=
+    have h1 : ContinuousAt (fun z => β j / (z - b j) ^ 2) (b i) :=
       ContinuousAt.div continuousAt_const (h0.pow 2) (pow_ne_zero _ hne)
     have h2 : ContinuousAt (fun z => a j / (z - b j)) (b i) :=
       ContinuousAt.div continuousAt_const h0 hne
@@ -267,22 +257,22 @@ theorem Data.near (h : Data c P a b) {i : ℕ} (hi : i < P) :
   have hz0 : 0 < ‖z - b i‖ := norm_pos_iff.2 (sub_ne_zero.2 hz)
   have hz1 : ‖z - b i‖ < 1 := hzr.trans (hr.trans_le (min_le_right _ _))
   have hgz := (h2 (y := z) (by rw [dist_eq_norm]; exact hzr.trans (hr.trans_le (min_le_left _ _)))).le
-  have e1 : diff P a b z = (1 / (z - b i) ^ 2 + a i / (z - b i)) + g z := by
-    rw [diff, ← Finset.add_sum_erase _ _ (Finset.mem_range.2 hi)]
+  have e1 : diff β a b z = (β i / (z - b i) ^ 2 + a i / (z - b i)) + g z := by
+    rw [diff, ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
   rw [e1]
-  have k1 : ‖(1 : ℂ) / (z - b i) ^ 2‖ = 1 / ‖z - b i‖ ^ 2 := by simp
+  have k1 : ‖β i / (z - b i) ^ 2‖ = ‖β i‖ / ‖z - b i‖ ^ 2 := by rw [norm_div, norm_pow]
   have k2 : ‖a i / (z - b i)‖ = ‖a i‖ / ‖z - b i‖ := norm_div _ _
   have k3 : ‖g z‖ ≤ (‖g (b i)‖ + 1) / ‖z - b i‖ := by
     rw [le_div_iff₀ hz0]
     nlinarith [norm_nonneg (g z), norm_nonneg (g (b i))]
-  calc _ ≤ ‖(1 : ℂ) / (z - b i) ^ 2‖ + ‖a i / (z - b i)‖ + ‖g z‖ := norm_add₃_le
+  calc _ ≤ ‖β i / (z - b i) ^ 2‖ + ‖a i / (z - b i)‖ + ‖g z‖ := norm_add₃_le
     _ ≤ _ := by rw [k1, k2, add_div]; linarith
 
-theorem integral_ring_le {u : ℂ} {s r C : ℝ} (hs : 0 < s) (hr : 0 < r) (hC : 0 ≤ C) {g : ℂ → ℝ}
-    (hg : ∀ z, s ≤ ‖z - u‖ → ‖z - u‖ < r → g z ≤ 1 / ‖z - u‖ ^ 2 + C / ‖z - u‖)
+theorem integral_ring_le {u : ℂ} {s r B C : ℝ} (hs : 0 < s) (hr : 0 < r) (hB : 0 ≤ B) (hC : 0 ≤ C) {g : ℂ → ℝ}
+    (hg : ∀ z, s ≤ ‖z - u‖ → ‖z - u‖ < r → g z ≤ B / ‖z - u‖ ^ 2 + C / ‖z - u‖)
     (hgm : Measurable g) (hg0 : ∀ z, 0 ≤ g z) :
     IntegrableOn g {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ < r} ∧ ∫ z in {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ < r}, g z ≤
-      2 * Real.pi * (max 0 (Real.log (r / s)) + C * r) := by
+      2 * Real.pi * (B * max 0 (Real.log (r / s)) + C * r) := by
   have hpi := Real.pi_pos
   rcases lt_or_ge r s with h | h
   · have : {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ < r} = ∅ := by
@@ -294,7 +284,7 @@ theorem integral_ring_le {u : ℂ} {s r C : ℝ} (hs : 0 < s) (hr : 0 < r) (hC :
   have hm : MeasurableSet {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ < r} :=
     (measurableSet_le measurable_const hn.measurable).inter
       (measurableSet_lt hn.measurable measurable_const)
-  have hcont : IntegrableOn (fun z => 1 / ‖z - u‖ ^ 2 + C / ‖z - u‖)
+  have hcont : IntegrableOn (fun z => B / ‖z - u‖ ^ 2 + C / ‖z - u‖)
       {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ < r} := by
     have hK : IsCompact {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ ≤ r} := by
       refine (isCompact_closedBall u r).of_isClosed_subset ?_ fun z hz => ?_
@@ -313,11 +303,11 @@ theorem integral_ring_le {u : ℂ} {s r C : ℝ} (hs : 0 < s) (hr : 0 < r) (hC :
       rw [Real.norm_of_nonneg (hg0 z)]; exact hg z hz.1 hz.2
   refine ⟨hi, ?_⟩
   refine (setIntegral_mono_on hi hcont hm fun z hz => hg z hz.1 hz.2).trans ?_
-  have e1 : ∫ z in {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ < r}, (1 / ‖z - u‖ ^ 2 + C / ‖z - u‖) =
-      ∫ z in {z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}, (1 / ‖z‖ ^ 2 + C / ‖z‖) := by
+  have e1 : ∫ z in {z : ℂ | s ≤ ‖z - u‖ ∧ ‖z - u‖ < r}, (B / ‖z - u‖ ^ 2 + C / ‖z - u‖) =
+      ∫ z in {z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}, (B / ‖z‖ ^ 2 + C / ‖z‖) := by
     have := (measurePreserving_sub_right (volume : Measure ℂ) u).setIntegral_preimage_emb
       (MeasurableEquiv.subRight u).measurableEmbedding
-      (fun z => 1 / ‖z‖ ^ 2 + C / ‖z‖) {z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}
+      (fun z => B / ‖z‖ ^ 2 + C / ‖z‖) {z : ℂ | s ≤ ‖z‖ ∧ ‖z‖ < r}
     exact this
   rw [e1, integral_ring hs h]
   have := le_max_right 0 (Real.log (r / s))
@@ -325,42 +315,30 @@ theorem integral_ring_le {u : ℂ} {s r C : ℝ} (hs : 0 < s) (hr : 0 < r) (hC :
   linarith
 
 /-- The mass lost by the differential under pushing forward, seen in the source plane. -/
-noncomputable def defect (P : ℕ) (a b : ℕ → ℂ) (c z : ℂ) : ℝ :=
-  ‖diff P a b z‖ + ‖diff P a b (-z)‖ - ‖2 * z‖ ^ 2 * ‖diff P a b (z ^ 2 + c)‖
+noncomputable def defect (β a b : ι → ℂ) (c z : ℂ) : ℝ :=
+  ‖diff β a b z‖ + ‖diff β a b (-z)‖ - ‖2 * z‖ ^ 2 * ‖diff β a b (z ^ 2 + c)‖
 
-theorem Data.defect_nonneg (h : Data c P a b) (h0 : ∑ i ∈ Finset.range P, a i = 0) {z : ℂ}
-    (hz : ∀ i, z ^ 2 + c ≠ b i) : 0 ≤ defect P a b c z := by
+theorem Marks.defect_nonneg (h : Marks c σ β a b) (h0 : ∑ i, a i = 0) {z : ℂ}
+    (hz : ∀ i, z ^ 2 + c ≠ b i) : 0 ≤ defect β a b c z := by
   rcases eq_or_ne z 0 with rfl | hz0
   · simp [defect]
-  have h1 := h.push h0 hz0 (fun i e => hz (i + 1) (by rw [h.step, e]))
-    (fun i e => hz (i + 1) (by rw [h.step, e, neg_sq]))
+  have h1 := h.push h0 hz0 (fun i e => hz (σ i) (by rw [h.step, e]))
+    (fun i e => hz (σ i) (by rw [h.step, e, neg_sq]))
   have h2 : (2 * z) ^ 2 ≠ 0 := pow_ne_zero _ (mul_ne_zero two_ne_zero hz0)
   rw [div_eq_iff h2] at h1
-  have h3 : ‖2 * z‖ ^ 2 * ‖diff P a b (z ^ 2 + c)‖ = ‖diff P a b z + diff P a b (-z)‖ := by
-    rw [h1, norm_mul (diff P a b (z ^ 2 + c)), norm_pow, mul_comm]
+  have h3 : ‖2 * z‖ ^ 2 * ‖diff β a b (z ^ 2 + c)‖ = ‖diff β a b z + diff β a b (-z)‖ := by
+    rw [h1, norm_mul (diff β a b (z ^ 2 + c)), norm_pow, mul_comm]
   rw [defect, h3]
-  linarith [norm_add_le (diff P a b z) (diff P a b (-z))]
+  linarith [norm_add_le (diff β a b z) (diff β a b (-z))]
 
-theorem Data.exists_index (h : Data c P a b) (i : ℕ) : ∃ j < P, b i = b j := by
-  have hp : ∀ i, b (i + P) = b i := by
-    intro i; induction i with
-    | zero => rw [zero_add]; exact h.per
-    | succ n ih => rw [show n + 1 + P = n + P + 1 by ring, h.step, ih, ← h.step]
-  induction i using Nat.strong_induction_on with
-  | _ i ih =>
-    rcases lt_or_ge i P with hi | hi
-    · exact ⟨i, hi, rfl⟩
-    · obtain ⟨j, hj, e⟩ := ih (i - P) (Nat.sub_lt (h.hP.trans_le hi) h.hP)
-      exact ⟨j, hj, by rw [← e, ← hp (i - P), Nat.sub_add_cancel hi]⟩
-
-theorem continuousOn_diff {s : Set ℂ} (hs : ∀ z ∈ s, ∀ i < P, z ≠ b i) :
-    ContinuousOn (diff P a b) s := by
-  refine continuousOn_finsetSum _ fun i hi => ?_
-  have : ∀ z ∈ s, z - b i ≠ 0 := fun z hz => sub_ne_zero.2 (hs z hz i (Finset.mem_range.1 hi))
+theorem continuousOn_diff {s : Set ℂ} (hs : ∀ z ∈ s, ∀ i, z ≠ b i) :
+    ContinuousOn (diff β a b) s := by
+  refine continuousOn_finsetSum _ fun i _ => ?_
+  have : ∀ z ∈ s, z - b i ≠ 0 := fun z hz => sub_ne_zero.2 (hs z hz i)
   exact (continuousOn_const.div (by fun_prop) fun z hz => pow_ne_zero _ (this z hz)).add
     (continuousOn_const.div (by fun_prop) this)
 
-theorem measurable_diff : Measurable (diff P a b) := by
+theorem measurable_diff : Measurable (diff β a b) := by
   unfold diff
   exact Finset.measurable_sum _ fun i _ => by fun_prop
 
@@ -384,51 +362,33 @@ theorem integral_biUnion_le {ι : Type*} (s : Finset ι) {S : ι → Set ℂ} {g
       setIntegral_mono_set h1 (Eventually.of_forall hg0) (LE.le.eventuallyLE sdiff_subset)
     linarith
 
-end
+/-- The part of a large disc that is far from the marks, measured with weights. -/
+def far (v : ι → ℝ) (b : ι → ℂ) (t : ℝ) : Set ℂ :=
+  {w | ‖w‖ ≤ 1 / t ∧ ∀ i ∈ (Finset.univ : Finset ι), t * v i ≤ ‖w - b i‖}
 
-section
-variable {c : ℂ} {P : ℕ} {a b : ℕ → ℂ}
-
-/-- The sizes of the discs removed around the points of the cycle. -/
-noncomputable def wt (b : ℕ → ℂ) (i : ℕ) : ℝ := ∏ j ∈ Finset.range i, ‖2 * b j‖
-
-noncomputable def nxt (P : ℕ) (b : ℕ → ℂ) (i : ℕ) : ℝ := if i + 1 = P then 1 else wt b (i + 1)
-
-theorem Data.wt_pos (h : Data c P a b) (i : ℕ) : 0 < wt b i :=
-  Finset.prod_pos fun j _ => norm_pos_iff.2 (mul_ne_zero two_ne_zero (h.ne j))
-
-theorem Data.nxt_pos (h : Data c P a b) (i : ℕ) : 0 < nxt P b i := by
-  unfold nxt; split_ifs
-  · exact one_pos
-  · exact h.wt_pos _
-
-def far (P : ℕ) (b : ℕ → ℂ) (t : ℝ) : Set ℂ :=
-  {w | ‖w‖ ≤ 1 / t ∧ ∀ i ∈ Finset.range P, t * wt b i ≤ ‖w - b i‖}
-
-theorem isCompact_far (P : ℕ) (b : ℕ → ℂ) (t : ℝ) : IsCompact (far P b t) := by
+theorem isCompact_far (v : ι → ℝ) (b : ι → ℂ) (t : ℝ) : IsCompact (far v b t) := by
   refine (isCompact_closedBall (0 : ℂ) (1 / t)).of_isClosed_subset ?_ fun w hw => ?_
   · refine (isClosed_le continuous_norm continuous_const).inter ?_
-    have : {w : ℂ | ∀ i ∈ Finset.range P, t * wt b i ≤ ‖w - b i‖} =
-        ⋂ i ∈ Finset.range P, {w : ℂ | t * wt b i ≤ ‖w - b i‖} := by ext w; simp
-    show IsClosed {w : ℂ | ∀ i ∈ Finset.range P, t * wt b i ≤ ‖w - b i‖}
+    have : {w : ℂ | ∀ i ∈ (Finset.univ : Finset ι), t * v i ≤ ‖w - b i‖} =
+        ⋂ i ∈ (Finset.univ : Finset ι), {w : ℂ | t * v i ≤ ‖w - b i‖} := by ext w; simp
+    show IsClosed {w : ℂ | ∀ i ∈ (Finset.univ : Finset ι), t * v i ≤ ‖w - b i‖}
     rw [this]
     exact isClosed_biInter fun i _ => isClosed_le continuous_const
       (by fun_prop : Continuous fun w : ℂ => ‖w - b i‖)
   · rw [mem_closedBall_zero_iff]; exact hw.1
 
-theorem Data.far_ne (h : Data c P a b) {t : ℝ} (ht : 0 < t) {w : ℂ} (hw : w ∈ far P b t) (i : ℕ) :
-    w ≠ b i := by
-  obtain ⟨j, hj, e⟩ := h.exists_index i
+theorem far_ne {v : ι → ℝ} (hv : ∀ i, 0 < v i) {t : ℝ} (ht : 0 < t) {w : ℂ}
+    (hw : w ∈ far v b t) (i : ι) : w ≠ b i := by
   rintro rfl
-  have := hw.2 j (Finset.mem_range.2 hj)
-  rw [e, sub_self, norm_zero] at this
-  exact absurd this (not_le.2 (mul_pos ht (h.wt_pos j)))
+  have := hw.2 i (Finset.mem_univ i)
+  rw [sub_self, norm_zero] at this
+  exact absurd this (not_le.2 (mul_pos ht (hv i)))
 
-theorem Data.sub_rings (h : Data c P a b) {t : ℝ} (ht : 0 < t) (ht1 : t * (1 + ‖c‖) ≤ 1) :
-    (fun z => z ^ 2 + c) ⁻¹' far P b t \ far P b t ⊆ ⋃ i ∈ Finset.range P,
-      {z : ℂ | t * nxt P b i / (2 * ‖b i‖ + t * wt b i) ≤ ‖z - b i‖ ∧ ‖z - b i‖ < t * wt b i} := by
+theorem Marks.sub_rings (h : Marks c σ β a b) {v : ι → ℝ} (hv : ∀ i, 0 < v i) {t : ℝ} (ht : 0 < t) (ht1 : t * (1 + ‖c‖) ≤ 1) :
+    (fun z => z ^ 2 + c) ⁻¹' far v b t \ far v b t ⊆ ⋃ i ∈ (Finset.univ : Finset ι),
+      {z : ℂ | t * v (σ i) / (2 * ‖b i‖ + t * v i) ≤ ‖z - b i‖ ∧ ‖z - b i‖ < t * v i} := by
   rintro z ⟨h1, h2⟩
-  have h1' : z ^ 2 + c ∈ far P b t := h1
+  have h1' : z ^ 2 + c ∈ far v b t := h1
   have hz : ‖z‖ ≤ 1 / t := by
     by_contra hlt
     push Not at hlt
@@ -444,54 +404,43 @@ theorem Data.sub_rings (h : Data c P a b) {t : ℝ} (ht : 0 < t) (ht1 : t * (1 +
       have k3 : t * (1 + ‖c‖ * t) ≤ 1 := (mul_le_mul_of_nonneg_left k2 ht.le).trans ht1
       nlinarith
     linarith
-  have h3 : ∃ i ∈ Finset.range P, ‖z - b i‖ < t * wt b i := by
+  have h3 : ∃ i ∈ (Finset.univ : Finset ι), ‖z - b i‖ < t * v i := by
     by_contra hn
     push Not at hn
     exact h2 ⟨hz, hn⟩
   obtain ⟨i, hi, hlt⟩ := h3
   refine mem_iUnion₂.2 ⟨i, hi, ?_, hlt⟩
-  have h4 : t * nxt P b i ≤ ‖z ^ 2 + c - b (i + 1)‖ := by
-    unfold nxt; split_ifs with e
-    · have := h1'.2 0 (Finset.mem_range.2 h.hP)
-      rw [e, h.per]
-      simpa [wt] using this
-    · exact h1'.2 (i + 1) (Finset.mem_range.2 (by have := Finset.mem_range.1 hi; omega))
-  have hp : 0 < 2 * ‖b i‖ + t * wt b i := by
-    have := norm_nonneg (b i); have := mul_pos ht (h.wt_pos i); linarith
+  have h4 : t * v (σ i) ≤ ‖z ^ 2 + c - b (σ i)‖ := h1'.2 (σ i) (Finset.mem_univ _)
+  have hp : 0 < 2 * ‖b i‖ + t * v i := by
+    have := norm_nonneg (b i); have := mul_pos ht (hv i); linarith
   rw [div_le_iff₀ hp]
-  have h5 : z ^ 2 + c - b (i + 1) = (z - b i) * (z + b i) := by rw [h.step]; ring
+  have h5 : z ^ 2 + c - b (σ i) = (z - b i) * (z + b i) := by rw [h.step]; ring
   rw [h5, norm_mul] at h4
-  have h6 : ‖z + b i‖ ≤ 2 * ‖b i‖ + t * wt b i := by
+  have h6 : ‖z + b i‖ ≤ 2 * ‖b i‖ + t * v i := by
     calc ‖z + b i‖ = ‖(z - b i) + 2 * b i‖ := by congr 1; ring
       _ ≤ ‖z - b i‖ + ‖2 * b i‖ := norm_add_le _ _
       _ ≤ _ := by rw [norm_mul, Complex.norm_two]; linarith
   exact h4.trans (by gcongr)
 
-theorem Data.integral_defect_far (h : Data c P a b) (h0 : ∑ i ∈ Finset.range P, a i = 0) :
-    ∃ C : ℝ, ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ K ⊆ (fun z => z ^ 2 + c) ⁻¹' far P b t, 
-      ∫ z in K, defect P a b c z ≤ 2 * ∑ i ∈ Finset.range P, 2 * Real.pi *
-        (max 0 (Real.log (wt b i * (2 * ‖b i‖ + t * wt b i) / nxt P b i)) + C * (t * wt b i)) := by
-  have h1 : ∀ i, ∃ C : ℝ, i < P → 0 ≤ C ∧ ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ z, z ≠ b i → ‖z - b i‖ < r →
-      ‖diff P a b z‖ ≤ 1 / ‖z - b i‖ ^ 2 + C / ‖z - b i‖ := by
-    intro i
-    rcases lt_or_ge i P with hi | hi
-    · obtain ⟨C, hC⟩ := h.near hi; exact ⟨C, fun _ => hC⟩
-    · exact ⟨0, fun h => absurd h (not_lt.2 hi)⟩
-  choose C hC using h1
-  have hle : ∀ i ∈ Finset.range P, C i ≤ ∑ j ∈ Finset.range P, C j := fun i hi =>
-    Finset.single_le_sum (fun j hj => (hC j (Finset.mem_range.1 hj)).1) hi
-  refine ⟨∑ i ∈ Finset.range P, C i, ?_⟩
-  have h2 : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ i ∈ Finset.range P, ∀ z, z ≠ b i → ‖z - b i‖ < t * wt b i →
-      ‖diff P a b z‖ ≤ 1 / ‖z - b i‖ ^ 2 + C i / ‖z - b i‖ := by
+theorem Marks.integral_defect_far (h : Marks c σ β a b) (h0 : ∑ i, a i = 0)
+    {v : ι → ℝ} (hv : ∀ i, 0 < v i) : ∃ C : ℝ, ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ K ⊆ (fun z => z ^ 2 + c) ⁻¹' far v b t, 
+      ∫ z in K, defect β a b c z ≤ 2 * ∑ i, 2 * Real.pi *
+        (‖β i‖ * max 0 (Real.log (v i * (2 * ‖b i‖ + t * v i) / v (σ i))) + C * (t * v i)) := by
+  choose C hC using h.near
+  have hle : ∀ i, C i ≤ ∑ j, C j := fun i =>
+    Finset.single_le_sum (fun j _ => (hC j).1) (Finset.mem_univ i)
+  refine ⟨∑ i, C i, ?_⟩
+  have h2 : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ i ∈ (Finset.univ : Finset ι), ∀ z, z ≠ b i → ‖z - b i‖ < t * v i →
+      ‖diff β a b z‖ ≤ ‖β i‖ / ‖z - b i‖ ^ 2 + C i / ‖z - b i‖ := by
     rw [Finset.eventually_all]
-    intro i hi
-    have : Tendsto (fun t : ℝ => t * wt b i) (𝓝[>] 0) (𝓝[>] 0) := by
+    intro i _
+    have : Tendsto (fun t : ℝ => t * v i) (𝓝[>] 0) (𝓝[>] 0) := by
       refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-      · have : Tendsto (fun t : ℝ => t * wt b i) (𝓝 0) (𝓝 (0 * wt b i)) :=
+      · have : Tendsto (fun t : ℝ => t * v i) (𝓝 0) (𝓝 (0 * v i)) :=
           tendsto_id.mul_const _
         rw [zero_mul] at this; exact this.mono_left nhdsWithin_le_nhds
-      · filter_upwards [self_mem_nhdsWithin] with t ht using mul_pos ht (h.wt_pos i)
-    exact this.eventually (hC i (Finset.mem_range.1 hi)).2
+      · filter_upwards [self_mem_nhdsWithin] with t ht using mul_pos ht (hv i)
+    exact this.eventually (hC i).2
   have h3 : ∀ᶠ t : ℝ in 𝓝[>] 0, t * (1 + ‖c‖) ≤ 1 := by
     have : Tendsto (fun t : ℝ => t * (1 + ‖c‖)) (𝓝 0) (𝓝 (0 * (1 + ‖c‖))) := tendsto_id.mul_const _
     rw [zero_mul] at this
@@ -500,8 +449,8 @@ theorem Data.integral_defect_far (h : Data c P a b) (h0 : ∑ i ∈ Finset.range
   have ht' : 0 < t := ht
   set f : ℂ → ℂ := fun z => z ^ 2 + c with hf
   have hfc : Continuous f := by fun_prop
-  set A := far P b t
-  have hA : IsCompact A := isCompact_far P b t
+  set A := far v b t
+  have hA : IsCompact A := isCompact_far v b t
   have hAm : MeasurableSet A := hA.isClosed.measurableSet
   have hBc : IsCompact (f ⁻¹' A) := by
     refine (isCompact_closedBall (0 : ℂ) (1 / t + ‖c‖ + 1)).of_isClosed_subset
@@ -513,170 +462,143 @@ theorem Data.integral_defect_far (h : Data c P a b) (h0 : ∑ i ∈ Finset.range
     nlinarith [norm_nonneg z, norm_nonneg c, one_div_pos.2 ht', sq_nonneg (‖z‖ - 1)]
   have hBm : MeasurableSet (f ⁻¹' A) := hBc.isClosed.measurableSet
   have ne1 : ∀ z ∈ f ⁻¹' A, ∀ i, z ≠ b i := fun z hz i e =>
-    h.far_ne ht' hz (i + 1) (by rw [h.step, e])
+    far_ne hv ht' hz (σ i) (by rw [h.step, e])
   have ne2 : ∀ z ∈ f ⁻¹' A, ∀ i, -z ≠ b i := fun z hz i e =>
-    h.far_ne ht' hz (i + 1) (by rw [h.step, ← e]; simp [hf])
-  have c1 : ContinuousOn (fun z => ‖diff P a b z‖) (f ⁻¹' A) :=
-    (continuousOn_diff fun z hz i _ => ne1 z hz i).norm
-  have c2 : ContinuousOn (fun z => ‖diff P a b (-z)‖) (f ⁻¹' A) :=
-    ((continuousOn_diff (s := {z | ∀ i, z ≠ b i}) fun z hz i _ => hz i).comp
+    far_ne hv ht' hz (σ i) (by rw [h.step, ← e]; simp [hf])
+  have c1 : ContinuousOn (fun z => ‖diff β a b z‖) (f ⁻¹' A) :=
+    (continuousOn_diff fun z hz i => ne1 z hz i).norm
+  have c2 : ContinuousOn (fun z => ‖diff β a b (-z)‖) (f ⁻¹' A) :=
+    ((continuousOn_diff (s := {z | ∀ i, z ≠ b i}) fun z hz i => hz i).comp
       continuousOn_neg fun z hz => ne2 z hz).norm
-  have c0 : ContinuousOn (fun z => ‖diff P a b z‖) A :=
-    (continuousOn_diff fun z hz i _ => h.far_ne ht' hz i).norm
-  have c3 : ContinuousOn (fun z => ‖2 * z‖ ^ 2 * ‖diff P a b (z ^ 2 + c)‖) (f ⁻¹' A) :=
+  have c0 : ContinuousOn (fun z => ‖diff β a b z‖) A :=
+    (continuousOn_diff fun z hz i => far_ne hv ht' hz i).norm
+  have c3 : ContinuousOn (fun z => ‖2 * z‖ ^ 2 * ‖diff β a b (z ^ 2 + c)‖) (f ⁻¹' A) :=
     (by fun_prop : Continuous fun z : ℂ => ‖2 * z‖ ^ 2).continuousOn.mul
       (c0.comp hfc.continuousOn fun z hz => hz)
   have i1 := c1.integrableOn_compact (μ := volume) hBc
   have i2 := c2.integrableOn_compact (μ := volume) hBc
   have i3 := c3.integrableOn_compact (μ := volume) hBc
   have i0 := c0.integrableOn_compact (μ := volume) hA
-  have e3 : ∫ z in f ⁻¹' A, ‖2 * z‖ ^ 2 * ‖diff P a b (z ^ 2 + c)‖ =
-      2 * ∫ w in A, ‖diff P a b w‖ :=
-    integral_preimage c hAm (g := fun w => ‖diff P a b w‖) i3
-  have e2 : ∫ z in f ⁻¹' A, ‖diff P a b (-z)‖ = ∫ z in f ⁻¹' A, ‖diff P a b z‖ := by
+  have e3 : ∫ z in f ⁻¹' A, ‖2 * z‖ ^ 2 * ‖diff β a b (z ^ 2 + c)‖ =
+      2 * ∫ w in A, ‖diff β a b w‖ :=
+    integral_preimage c hAm (g := fun w => ‖diff β a b w‖) i3
+  have e2 : ∫ z in f ⁻¹' A, ‖diff β a b (-z)‖ = ∫ z in f ⁻¹' A, ‖diff β a b z‖ := by
     have := (Measure.measurePreserving_neg (volume : Measure ℂ)).setIntegral_preimage_emb
-      (MeasurableEquiv.neg ℂ).measurableEmbedding (fun z => ‖diff P a b z‖) (f ⁻¹' A)
+      (MeasurableEquiv.neg ℂ).measurableEmbedding (fun z => ‖diff β a b z‖) (f ⁻¹' A)
     have hs : (Neg.neg ⁻¹' (f ⁻¹' A) : Set ℂ) = f ⁻¹' A := by
       ext z; simp only [mem_preimage, hf, neg_sq]
     rw [hs] at this
     exact this
-  have hd : IntegrableOn (defect P a b c) (f ⁻¹' A) := (i1.add i2).sub i3
-  have s1 : ∫ z in K, defect P a b c z ≤ ∫ z in f ⁻¹' A, defect P a b c z := by
+  have hd : IntegrableOn (defect β a b c) (f ⁻¹' A) := (i1.add i2).sub i3
+  have s1 : ∫ z in K, defect β a b c z ≤ ∫ z in f ⁻¹' A, defect β a b c z := by
     refine setIntegral_mono_set hd ?_ (LE.le.eventuallyLE hK)
     rw [EventuallyLE, ae_restrict_iff' hBm]
-    exact Eventually.of_forall fun z hz => h.defect_nonneg h0 fun i => h.far_ne ht' hz i
-  have s2 : ∫ z in f ⁻¹' A, defect P a b c z =
-      2 * ((∫ z in f ⁻¹' A, ‖diff P a b z‖) - ∫ w in A, ‖diff P a b w‖) := by
-    have : ∫ z in f ⁻¹' A, defect P a b c z = ((∫ z in f ⁻¹' A, ‖diff P a b z‖) +
-        ∫ z in f ⁻¹' A, ‖diff P a b (-z)‖) -
-          ∫ z in f ⁻¹' A, ‖2 * z‖ ^ 2 * ‖diff P a b (z ^ 2 + c)‖ := by
+    exact Eventually.of_forall fun z hz => h.defect_nonneg h0 fun i => far_ne hv ht' hz i
+  have s2 : ∫ z in f ⁻¹' A, defect β a b c z =
+      2 * ((∫ z in f ⁻¹' A, ‖diff β a b z‖) - ∫ w in A, ‖diff β a b w‖) := by
+    have : ∫ z in f ⁻¹' A, defect β a b c z = ((∫ z in f ⁻¹' A, ‖diff β a b z‖) +
+        ∫ z in f ⁻¹' A, ‖diff β a b (-z)‖) -
+          ∫ z in f ⁻¹' A, ‖2 * z‖ ^ 2 * ‖diff β a b (z ^ 2 + c)‖ := by
       rw [← integral_add i1 i2]
       exact integral_sub (i1.add i2) i3
     rw [this, e2, e3]; ring
-  have s3 : ∫ z in f ⁻¹' A, ‖diff P a b z‖ ≤
-      (∫ z in f ⁻¹' A \ A, ‖diff P a b z‖) + ∫ w in A, ‖diff P a b w‖ := by
+  have s3 : ∫ z in f ⁻¹' A, ‖diff β a b z‖ ≤
+      (∫ z in f ⁻¹' A \ A, ‖diff β a b z‖) + ∫ w in A, ‖diff β a b w‖ := by
     rw [← integral_inter_add_sdiff hAm i1, add_comm]
-    have : ∫ z in f ⁻¹' A ∩ A, ‖diff P a b z‖ ≤ ∫ w in A, ‖diff P a b w‖ :=
+    have : ∫ z in f ⁻¹' A ∩ A, ‖diff β a b z‖ ≤ ∫ w in A, ‖diff β a b w‖ :=
       setIntegral_mono_set i0 (Eventually.of_forall fun _ => norm_nonneg _)
         (LE.le.eventuallyLE inter_subset_right)
     linarith
-  have hmeas : Measurable fun z => ‖diff P a b z‖ := measurable_diff.norm
-  have ring : ∀ i ∈ Finset.range P, _ := fun i hi =>
-    integral_ring_le (u := b i) (s := t * nxt P b i / (2 * ‖b i‖ + t * wt b i)) (r := t * wt b i)
-      (C := ∑ j ∈ Finset.range P, C j) (g := fun z => ‖diff P a b z‖)
-      (by have := h.nxt_pos i; have := h.wt_pos i; positivity)
-      (mul_pos ht' (h.wt_pos i))
-      (((hC i (Finset.mem_range.1 hi)).1).trans (hle i hi))
+  have hmeas : Measurable fun z => ‖diff β a b z‖ := measurable_diff.norm
+  have ring : ∀ i ∈ (Finset.univ : Finset ι), _ := fun i hi =>
+    integral_ring_le (u := b i) (s := t * v (σ i) / (2 * ‖b i‖ + t * v i)) (r := t * v i)
+      (C := ∑ j, C j) (B := ‖β i‖) (g := fun z => ‖diff β a b z‖)
+      (by have := hv (σ i); have := hv i; positivity)
+      (mul_pos ht' (hv i)) (norm_nonneg _)
+      ((hC i).1.trans (hle i))
       (fun z hz1 hz2 => by
         have hz0 : 0 < ‖z - b i‖ := lt_of_lt_of_le
-          (by have := h.nxt_pos i; have := h.wt_pos i; positivity) hz1
+          (by have := hv (σ i); have := hv i; positivity) hz1
         refine (ht2 i hi z (sub_ne_zero.1 (norm_pos_iff.1 hz0)) hz2).trans ?_
-        have := hle i hi
+        have := hle i
         gcongr)
       hmeas (fun _ => norm_nonneg _)
-  have hRm : ∀ i ∈ Finset.range P, MeasurableSet {z : ℂ |
-      t * nxt P b i / (2 * ‖b i‖ + t * wt b i) ≤ ‖z - b i‖ ∧ ‖z - b i‖ < t * wt b i} := by
+  have hRm : ∀ i ∈ (Finset.univ : Finset ι), MeasurableSet {z : ℂ |
+      t * v (σ i) / (2 * ‖b i‖ + t * v i) ≤ ‖z - b i‖ ∧ ‖z - b i‖ < t * v i} := by
     intro i _
     have hn : Continuous fun z : ℂ => ‖z - b i‖ := by fun_prop
     exact (measurableSet_le measurable_const hn.measurable).inter
       (measurableSet_lt hn.measurable measurable_const)
-  obtain ⟨u1, u2⟩ := integral_biUnion_le (Finset.range P) (g := fun z => ‖diff P a b z‖)
+  obtain ⟨u1, u2⟩ := integral_biUnion_le (Finset.univ : Finset ι) (g := fun z => ‖diff β a b z‖)
     (fun _ => norm_nonneg _) hRm fun i hi => (ring i hi).1
-  have s4 : ∫ z in f ⁻¹' A \ A, ‖diff P a b z‖ ≤ _ :=
+  have s4 : ∫ z in f ⁻¹' A \ A, ‖diff β a b z‖ ≤ _ :=
     (setIntegral_mono_set u1 (Eventually.of_forall fun _ => norm_nonneg _)
-      (LE.le.eventuallyLE (h.sub_rings ht' ht3))).trans u2
+      (LE.le.eventuallyLE (h.sub_rings hv ht' ht3))).trans u2
   have s5 := s4.trans (Finset.sum_le_sum fun i hi => (ring i hi).2)
-  have e5 : ∀ i, t * wt b i / (t * nxt P b i / (2 * ‖b i‖ + t * wt b i)) =
-      wt b i * (2 * ‖b i‖ + t * wt b i) / nxt P b i := by
+  have e5 : ∀ i, t * v i / (t * v (σ i) / (2 * ‖b i‖ + t * v i)) =
+      v i * (2 * ‖b i‖ + t * v i) / v (σ i) := by
     intro i
-    have := (h.nxt_pos i).ne'; have := (h.wt_pos i).ne'
-    have : 2 * ‖b i‖ + t * wt b i ≠ 0 := by
-      have := h.wt_pos i; positivity
+    have := (hv (σ i)).ne'; have := (hv i).ne'
+    have : 2 * ‖b i‖ + t * v i ≠ 0 := by
+      have := hv i; positivity
     field_simp
   simp only [e5] at s5
   linarith
 
-end
-
-section
-variable {c : ℂ} {P : ℕ} {a b : ℕ → ℂ}
-
-theorem Data.ratio (h : Data c P a b) {i : ℕ} (_ : i < P) :
-    wt b i * (2 * ‖b i‖ + 0 * wt b i) / nxt P b i =
-      if i + 1 = P then ‖∏ j ∈ Finset.range P, 2 * b j‖ else 1 := by
-  have e : wt b i * (2 * ‖b i‖ + 0 * wt b i) = wt b (i + 1) := by
-    rw [wt, wt, Finset.prod_range_succ, norm_mul, Complex.norm_two]; ring
-  rw [e, nxt]
-  split_ifs with hP
-  · rw [div_one, hP, wt, norm_prod]
-  · exact div_self (h.wt_pos _).ne'
-
-/-- **The total mass lost by the differential is at most `4 π log⁺ |λ|`** (counted in the source
-plane, where it appears twice). -/
-theorem Data.integral_defect_le (h : Data c P a b) (h0 : ∑ i ∈ Finset.range P, a i = 0)
-    {K : Set ℂ} (hK : IsCompact K) (hKb : ∀ z ∈ K, ∀ i, z ^ 2 + c ≠ b i) :
-    ∫ z in K, defect P a b c z ≤
-      4 * Real.pi * max 0 (Real.log ‖∏ j ∈ Finset.range P, 2 * b j‖) := by
-  obtain ⟨C, hC⟩ := h.integral_defect_far h0
-  have hsub : ∀ᶠ t : ℝ in 𝓝[>] 0, K ⊆ (fun z => z ^ 2 + c) ⁻¹' far P b t := by
+/-- **A bound for the total mass that is lost** (counted in the source plane, where it appears
+twice).  The weights `v` are arbitrary. -/
+theorem Marks.integral_defect_le (h : Marks c σ β a b) (h0 : ∑ i, a i = 0)
+    {v : ι → ℝ} (hv : ∀ i, 0 < v i) {K : Set ℂ} (hK : IsCompact K) (hKb : ∀ z ∈ K, ∀ i, z ^ 2 + c ≠ b i) :
+    ∫ z in K, defect β a b c z ≤
+      4 * Real.pi * ∑ i, ‖β i‖ * max 0 (Real.log (2 * ‖b i‖ * v i / v (σ i))) := by
+  obtain ⟨C, hC⟩ := h.integral_defect_far h0 hv
+  have hsub : ∀ᶠ t : ℝ in 𝓝[>] 0, K ⊆ (fun z => z ^ 2 + c) ⁻¹' far v b t := by
     have hcomp : IsCompact ((fun z => z ^ 2 + c) '' K) := hK.image (by fun_prop)
     obtain ⟨M, hM⟩ := hcomp.isBounded.exists_norm_le
     have k1 : ∀ᶠ t : ℝ in 𝓝[>] 0, M ≤ 1 / t := by
       have := tendsto_inv_nhdsGT_zero (𝕜 := ℝ)
       filter_upwards [this.eventually_ge_atTop M] with t ht
       rwa [one_div]
-    have k2 : ∀ i ∈ Finset.range P, ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ z ∈ K, t * wt b i ≤ ‖z ^ 2 + c - b i‖ := by
+    have k2 : ∀ i ∈ (Finset.univ : Finset ι), ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ z ∈ K, t * v i ≤ ‖z ^ 2 + c - b i‖ := by
       intro i _
       rcases K.eq_empty_or_nonempty with rfl | hne
       · simp
       obtain ⟨z0, hz0, hmin⟩ := hK.exists_isMinOn hne
         (f := fun z => ‖z ^ 2 + c - b i‖) (by fun_prop)
       have hpos : 0 < ‖z0 ^ 2 + c - b i‖ := norm_pos_iff.2 (sub_ne_zero.2 (hKb z0 hz0 i))
-      have : Tendsto (fun t : ℝ => t * wt b i) (𝓝 0) (𝓝 (0 * wt b i)) := tendsto_id.mul_const _
+      have : Tendsto (fun t : ℝ => t * v i) (𝓝 0) (𝓝 (0 * v i)) := tendsto_id.mul_const _
       rw [zero_mul] at this
       filter_upwards [nhdsWithin_le_nhds (this.eventually (ge_mem_nhds hpos))] with t ht z hz
       exact le_trans ht (hmin hz)
     filter_upwards [k1, (Finset.eventually_all _).2 k2] with t h1 h2 z hz
     exact ⟨(hM _ (mem_image_of_mem _ hz)).trans h1, fun i hi => h2 i hi z hz⟩
   have hev := (hC.and hsub).mono fun t ht => ht.1 K ht.2
-  have hlim : Tendsto (fun t : ℝ => 2 * ∑ i ∈ Finset.range P, 2 * Real.pi *
-      (max 0 (Real.log (wt b i * (2 * ‖b i‖ + t * wt b i) / nxt P b i)) + C * (t * wt b i)))
-      (𝓝[>] 0) (𝓝 (2 * ∑ i ∈ Finset.range P, 2 * Real.pi *
-      (max 0 (Real.log (wt b i * (2 * ‖b i‖ + 0 * wt b i) / nxt P b i)) + C * (0 * wt b i)))) := by
+  have hlim : Tendsto (fun t : ℝ => 2 * ∑ i, 2 * Real.pi *
+      (‖β i‖ * max 0 (Real.log (v i * (2 * ‖b i‖ + t * v i) / v (σ i))) + C * (t * v i)))
+      (𝓝[>] 0) (𝓝 (2 * ∑ i, 2 * Real.pi *
+      (‖β i‖ * max 0 (Real.log (v i * (2 * ‖b i‖ + 0 * v i) / v (σ i))) + C * (0 * v i)))) := by
     refine Tendsto.mono_left ?_ nhdsWithin_le_nhds
-    refine (tendsto_finsetSum _ fun i hi => ?_).const_mul _
+    refine (tendsto_finsetSum _ fun i _ => ?_).const_mul _
     refine Tendsto.const_mul _ ?_
-    have hc1 : ContinuousAt (fun t : ℝ => wt b i * (2 * ‖b i‖ + t * wt b i) / nxt P b i) 0 := by
+    have hc1 : ContinuousAt (fun t : ℝ => v i * (2 * ‖b i‖ + t * v i) / v (σ i)) 0 := by
       fun_prop
-    have hne : wt b i * (2 * ‖b i‖ + 0 * wt b i) / nxt P b i ≠ 0 := by
-      have h1 := h.wt_pos i
+    have hne : v i * (2 * ‖b i‖ + 0 * v i) / v (σ i) ≠ 0 := by
+      have h1 := hv i
       have h2 := norm_pos_iff.2 (h.ne i)
-      have h3 := h.nxt_pos i
+      have h3 := hv (σ i)
       rw [zero_mul, add_zero]; positivity
     have hc2 : ContinuousAt (fun t : ℝ =>
-        max 0 (Real.log (wt b i * (2 * ‖b i‖ + t * wt b i) / nxt P b i))) 0 :=
+        max 0 (Real.log (v i * (2 * ‖b i‖ + t * v i) / v (σ i)))) 0 :=
       continuousAt_const.max (hc1.log hne)
-    have hc3 : ContinuousAt (fun t : ℝ => C * (t * wt b i)) 0 := by fun_prop
-    exact hc2.add hc3
+    have hc3 : ContinuousAt (fun t : ℝ => C * (t * v i)) 0 := by fun_prop
+    exact (hc2.const_mul _).add hc3
   refine (ge_of_tendsto hlim hev).trans (le_of_eq ?_)
-  have e : ∀ i ∈ Finset.range P, 2 * Real.pi *
-      (max 0 (Real.log (wt b i * (2 * ‖b i‖ + 0 * wt b i) / nxt P b i)) + C * (0 * wt b i)) =
-      if i = P - 1 then 2 * Real.pi * max 0 (Real.log ‖∏ j ∈ Finset.range P, 2 * b j‖) else 0 := by
-    intro i hi
-    rw [h.ratio (Finset.mem_range.1 hi)]
-    have := h.hP
-    by_cases hi1 : i + 1 = P
-    · rw [if_pos hi1, if_pos (by omega)]; ring
-    · rw [if_neg hi1, if_neg (by omega)]; simp
-  rw [Finset.sum_congr rfl e, Finset.sum_ite_eq' , if_pos (Finset.mem_range.2 (by have := h.hP; omega))]
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [show v i * (2 * ‖b i‖ + 0 * v i) / v (σ i) = 2 * ‖b i‖ * v i / v (σ i) by ring]
   ring
 
-end
-
-section
-variable {c : ℂ} {P : ℕ} {a b : ℕ → ℂ}
-
-theorem analyticOnNhd_diff : AnalyticOnNhd ℂ (diff P a b) (range b)ᶜ := by
+theorem analyticOnNhd_diff : AnalyticOnNhd ℂ (diff β a b) (range b)ᶜ := by
   intro z hz
   have : ∀ i, z - b i ≠ 0 := fun i => sub_ne_zero.2 fun e => hz ⟨i, e.symm⟩
   unfold diff
@@ -685,107 +607,93 @@ theorem analyticOnNhd_diff : AnalyticOnNhd ℂ (diff P a b) (range b)ᶜ := by
   exact (analyticAt_const.div (h1.pow 2) (pow_ne_zero _ (this i))).add
     (analyticAt_const.div h1 (this i))
 
-theorem Data.finite_range (h : Data c P a b) : (range b).Finite := by
-  refine ((Finset.range P).finite_toSet.image b).subset ?_
-  rintro _ ⟨i, rfl⟩
-  obtain ⟨j, hj, e⟩ := h.exists_index i
-  exact ⟨j, Finset.mem_coe.2 (Finset.mem_range.2 hj), e.symm⟩
-
-theorem Data.neg_notMem (h : Data c P a b) (i : ℕ) : -b i ∉ range b := by
+omit [Fintype ι] in
+theorem Marks.neg_notMem (h : Marks c σ β a b) (i : ι) : -b i ∉ range b := by
   rintro ⟨j, e⟩
-  obtain ⟨i', hi', ei⟩ := h.exists_index i
-  obtain ⟨j', hj', ej⟩ := h.exists_index j
-  rw [ei] at e
-  rw [ej] at e
-  have h1 : b (i' + 1) = b (j' + 1) := by rw [h.step, h.step, e, neg_sq]
-  have h2 : i' = j' := by
-    have k : ∀ n < P, ∃ m < P, b (n + 1) = b m ∧ (m = n + 1 ∨ (n + 1 = P ∧ m = 0)) := by
-      intro n hn
-      rcases lt_or_ge (n + 1) P with h3 | h3
-      · exact ⟨n + 1, h3, rfl, Or.inl rfl⟩
-      · have : n + 1 = P := by omega
-        exact ⟨0, h.hP, by rw [this, h.per], Or.inr ⟨this, rfl⟩⟩
-    obtain ⟨m, hm, e1, h3⟩ := k i' hi'
-    obtain ⟨n, hn, e2, h4⟩ := k j' hj'
-    have := h.inj m hm n hn (by rw [← e1, ← e2, h1])
-    omega
-  rw [h2] at e
-  exact h.ne j' (by linear_combination e / 2)
+  have h1 : b (σ i) = b (σ j) := by rw [h.step, h.step, e, neg_sq]
+  have h2 := σ.injective (h.inj h1)
+  rw [← h2] at e
+  exact h.ne i (by linear_combination e / 2)
 
 /-- The differential multiplied by the square of the distance to a point of the cycle. -/
-theorem Data.exists_factor (h : Data c P a b) : ∃ g : ℂ → ℂ, AnalyticAt ℂ g (b 0) ∧ g (b 0) = 1 ∧
-    ∀ᶠ z in 𝓝[≠] (b 0), (z - b 0) ^ 2 * diff P a b z = g z := by
-  set r : ℂ → ℂ := fun z => ∑ j ∈ (Finset.range P).erase 0, (1 / (z - b j) ^ 2 + a j / (z - b j))
-  have hr : AnalyticAt ℂ r (b 0) := by
+theorem Marks.exists_factor (h : Marks c σ β a b) (k : ι) : ∃ g : ℂ → ℂ, AnalyticAt ℂ g (b k) ∧ g (b k) = β k ∧
+    ∀ᶠ z in 𝓝[≠] (b k), (z - b k) ^ 2 * diff β a b z = g z := by
+  classical
+  set r : ℂ → ℂ := fun z => ∑ j ∈ Finset.univ.erase k, (β j / (z - b j) ^ 2 + a j / (z - b j))
+  have hr : AnalyticAt ℂ r (b k) := by
     refine Finset.analyticAt_fun_sum _ fun j hj => ?_
-    rw [Finset.mem_erase, Finset.mem_range] at hj
-    have hne : b 0 - b j ≠ 0 := sub_ne_zero.2 fun e => hj.1 (h.inj 0 h.hP j hj.2 e).symm
-    have h1 : AnalyticAt ℂ (fun z => z - b j) (b 0) := analyticAt_id.sub analyticAt_const
+    rw [Finset.mem_erase] at hj
+    have hne : b k - b j ≠ 0 := sub_ne_zero.2 fun e => hj.1 (h.inj e).symm
+    have h1 : AnalyticAt ℂ (fun z => z - b j) (b k) := analyticAt_id.sub analyticAt_const
     exact (analyticAt_const.div (h1.pow 2) (pow_ne_zero _ hne)).add
       (analyticAt_const.div h1 hne)
-  have h1 : AnalyticAt ℂ (fun z => z - b 0) (b 0) := analyticAt_id.sub analyticAt_const
-  refine ⟨fun z => 1 + a 0 * (z - b 0) + (z - b 0) ^ 2 * r z,
+  have h1 : AnalyticAt ℂ (fun z => z - b k) (b k) := analyticAt_id.sub analyticAt_const
+  refine ⟨fun z => β k + a k * (z - b k) + (z - b k) ^ 2 * r z,
     (analyticAt_const.add (analyticAt_const.mul h1)).add ((h1.pow 2).mul hr), by simp, ?_⟩
   filter_upwards [self_mem_nhdsWithin] with z hz
-  have hz' : z - b 0 ≠ 0 := sub_ne_zero.2 hz
-  rw [diff, ← Finset.add_sum_erase _ _ (Finset.mem_range.2 h.hP)]
-  show (z - b 0) ^ 2 * (1 / (z - b 0) ^ 2 + a 0 / (z - b 0) + r z) = _
+  have hz' : z - b k ≠ 0 := sub_ne_zero.2 hz
+  rw [diff, ← Finset.add_sum_erase _ _ (Finset.mem_univ k)]
+  show (z - b k) ^ 2 * (β k / (z - b k) ^ 2 + a k / (z - b k) + r z) = _
   field_simp
 
-theorem continuousOn_defect : ContinuousOn (defect P a b c) {z | ∀ i, z ^ 2 + c ≠ b i ∧ z ≠ b i ∧ -z ≠ b i} := by
-  have h1 : ContinuousOn (diff P a b) {z | ∀ i, z ≠ b i} :=
-    continuousOn_diff fun z hz i _ => hz i
+theorem continuousOn_defect : ContinuousOn (defect β a b c) {z | ∀ i, z ^ 2 + c ≠ b i ∧ z ≠ b i ∧ -z ≠ b i} := by
+  have h1 : ContinuousOn (diff β a b) {z | ∀ i, z ≠ b i} :=
+    continuousOn_diff fun z hz i => hz i
   refine ContinuousOn.sub (ContinuousOn.add (h1.mono fun z hz i => (hz i).2.1).norm
     (h1.comp continuousOn_neg fun z hz i => (hz i).2.2).norm) ?_
   exact (by fun_prop : Continuous fun z : ℂ => ‖2 * z‖ ^ 2).continuousOn.mul
     (h1.comp (by fun_prop : Continuous fun z : ℂ => z ^ 2 + c).continuousOn fun z hz i => (hz i).1).norm
 
-/-- If the multiplier has modulus at most one, no mass is lost anywhere. -/
-theorem Data.defect_eq_zero (h : Data c P a b) (h0 : ∑ i ∈ Finset.range P, a i = 0)
-    (hl : ‖∏ j ∈ Finset.range P, 2 * b j‖ ≤ 1) {z : ℂ} (hz : ∀ i, z ^ 2 + c ≠ b i) :
-    defect P a b c z = 0 := by
+/-- If the weights do not grow along the marks, no mass is lost anywhere. -/
+theorem Marks.defect_eq_zero (h : Marks c σ β a b) (h0 : ∑ i, a i = 0)
+    {v : ι → ℝ} (hv : ∀ i, 0 < v i)
+    (hl : ∀ i, 2 * ‖b i‖ * v i ≤ v (σ i)) {z : ℂ} (hz : ∀ i, z ^ 2 + c ≠ b i) :
+    defect β a b c z = 0 := by
   set U := {z | ∀ i, z ^ 2 + c ≠ b i} with hU
   have hUe : U = ((fun z => z ^ 2 + c) ⁻¹' range b)ᶜ := by
     ext z; simp [hU, eq_comm]
   have hUo : IsOpen U := by
     rw [hUe]
-    exact (h.finite_range.isClosed.preimage (by fun_prop)).isOpen_compl
-  have hcont : ContinuousOn (defect P a b c) U := continuousOn_defect.mono fun z hz i =>
-    ⟨hz i, fun e => hz (i + 1) (by rw [h.step, e]), fun e => hz (i + 1) (by rw [h.step, ← e, neg_sq])⟩
+    exact ((finite_range b).isClosed.preimage (by fun_prop)).isOpen_compl
+  have hcont : ContinuousOn (defect β a b c) U := continuousOn_defect.mono fun z hz i =>
+    ⟨hz i, fun e => hz (σ i) (by rw [h.step, e]), fun e => hz (σ i) (by rw [h.step, ← e, neg_sq])⟩
   obtain ⟨r, hr, hsub⟩ := Metric.nhds_basis_closedBall.mem_iff.1 (hUo.mem_nhds hz)
   have hK := isCompact_closedBall z r
-  have h1 := h.integral_defect_le h0 hK fun w hw => hsub hw
-  have hlog : max 0 (Real.log ‖∏ j ∈ Finset.range P, 2 * b j‖) = 0 :=
-    max_eq_left (Real.log_nonpos (norm_nonneg _) hl)
+  have h1 := h.integral_defect_le h0 hv hK fun w hw => hsub hw
+  have hlog : ∑ i, ‖β i‖ * max 0 (Real.log (2 * ‖b i‖ * v i / v (σ i))) = 0 := by
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [max_eq_left (Real.log_nonpos (div_nonneg (mul_nonneg (by positivity) (hv i).le) (hv _).le)
+      ((div_le_one (hv _)).2 (hl i))), mul_zero]
   rw [hlog, mul_zero] at h1
-  have hnn : ∀ w ∈ closedBall z r, 0 ≤ defect P a b c w := fun w hw => h.defect_nonneg h0 (hsub hw)
-  have hint : IntegrableOn (defect P a b c) (closedBall z r) :=
+  have hnn : ∀ w ∈ closedBall z r, 0 ≤ defect β a b c w := fun w hw => h.defect_nonneg h0 (hsub hw)
+  have hint : IntegrableOn (defect β a b c) (closedBall z r) :=
     (hcont.mono hsub).integrableOn_compact hK
-  have h2 : ∫ w in closedBall z r, defect P a b c w = 0 :=
+  have h2 : ∫ w in closedBall z r, defect β a b c w = 0 :=
     le_antisymm h1 (setIntegral_nonneg measurableSet_closedBall hnn)
   rw [setIntegral_eq_zero_iff_of_nonneg_ae
     ((ae_restrict_iff' measurableSet_closedBall).2 (Eventually.of_forall hnn)) hint] at h2
-  have h3 : defect P a b c =ᵐ[volume.restrict (ball z r)] fun _ => 0 :=
+  have h3 : defect β a b c =ᵐ[volume.restrict (ball z r)] fun _ => 0 :=
     ae_mono (Measure.restrict_mono ball_subset_closedBall le_rfl) h2
   exact Measure.eqOn_open_of_ae_eq h3 isOpen_ball
     (hcont.mono (ball_subset_closedBall.trans hsub)) continuousOn_const (mem_ball_self hr)
 
-/-- **There is no invariant differential on a cycle whose multiplier has modulus at most one.** -/
-theorem Data.sum_ne_zero (h : Data c P a b)
-    (hl : ‖∏ j ∈ Finset.range P, 2 * b j‖ ≤ 1) : ∑ i ∈ Finset.range P, a i ≠ 0 := by
-  intro h0
-  obtain ⟨g, hg, hg1, hgQ⟩ := h.exists_factor
-  have hneg : AnalyticAt ℂ (fun z => diff P a b (-z)) (b 0) :=
-    (analyticOnNhd_diff _ (h.neg_notMem 0)).comp_of_eq analyticAt_id.neg rfl
-  set φ : ℂ → ℂ := fun z => (z - b 0) ^ 2 * diff P a b (-z) / g z with hφ
-  have hφa : AnalyticAt ℂ φ (b 0) :=
-    (((analyticAt_id.sub analyticAt_const).pow 2).mul hneg).div hg (by rw [hg1]; exact one_ne_zero)
-  have hφ0 : φ (b 0) = 0 := by simp [hφ]
-  have hgne : ∀ᶠ z in 𝓝 (b 0), g z ≠ 0 :=
-    hg.continuousAt.eventually_ne (by rw [hg1]; exact one_ne_zero)
-  have hoff : ∀ᶠ z in 𝓝[≠] (b 0), ∀ i, z ^ 2 + c ≠ b i := by
+/-- **There is no invariant function of this kind on cycles whose multipliers have modulus at most
+one**: all the double coefficients must vanish. -/
+theorem Marks.beta_eq_zero (h : Marks c σ β a b) (h0 : ∑ i, a i = 0) {v : ι → ℝ}
+    (hv : ∀ i, 0 < v i) (hl : ∀ i, 2 * ‖b i‖ * v i ≤ v (σ i)) (k : ι) : β k = 0 := by
+  by_contra hk
+  obtain ⟨g, hg, hg1, hgQ⟩ := h.exists_factor k
+  have hneg : AnalyticAt ℂ (fun z => diff β a b (-z)) (b k) :=
+    (analyticOnNhd_diff _ (h.neg_notMem k)).comp_of_eq analyticAt_id.neg rfl
+  set φ : ℂ → ℂ := fun z => (z - b k) ^ 2 * diff β a b (-z) / g z with hφ
+  have hφa : AnalyticAt ℂ φ (b k) :=
+    (((analyticAt_id.sub analyticAt_const).pow 2).mul hneg).div hg (by rw [hg1]; exact hk)
+  have hφ0 : φ (b k) = 0 := by simp [hφ]
+  have hgne : ∀ᶠ z in 𝓝 (b k), g z ≠ 0 :=
+    hg.continuousAt.eventually_ne (by rw [hg1]; exact hk)
+  have hoff : ∀ᶠ z in 𝓝[≠] (b k), ∀ i, z ^ 2 + c ≠ b i := by
     have hf : ((fun z : ℂ => z ^ 2 + c) ⁻¹' range b).Finite := by
-      refine h.finite_range.preimage' fun w _ => ?_
+      refine (finite_range b).preimage' fun w _ => ?_
       have : {z : ℂ | z ^ 2 + c = w} ⊆ (Polynomial.X ^ 2 + Polynomial.C (c - w) : Polynomial ℂ).rootSet ℂ := by
         intro z hz
         have hne : (Polynomial.X ^ 2 + Polynomial.C (c - w) : Polynomial ℂ) ≠ 0 :=
@@ -795,44 +703,44 @@ theorem Data.sum_ne_zero (h : Data c P a b)
         simp [← this]
       exact (Polynomial.rootSet_finite _ _).subset this
     have := hf.isClosed.isOpen_compl
-    have h2 : ∀ᶠ z in 𝓝[≠] (b 0), z ∉ ((fun z : ℂ => z ^ 2 + c) ⁻¹' range b) \ {b 0} := by
+    have h2 : ∀ᶠ z in 𝓝[≠] (b k), z ∉ ((fun z : ℂ => z ^ 2 + c) ⁻¹' range b) \ {b k} := by
       refine nhdsWithin_le_nhds ((hf.subset sdiff_subset).isClosed.isOpen_compl.mem_nhds ?_)
       simp
     filter_upwards [h2, self_mem_nhdsWithin] with z hz hz1 i e
     exact hz ⟨⟨i, e.symm⟩, hz1⟩
-  have hreal : ∀ᶠ z in 𝓝[≠] (b 0), ∃ t : ℝ, 0 ≤ t ∧ φ z = t := by
+  have hreal : ∀ᶠ z in 𝓝[≠] (b k), ∃ t : ℝ, 0 ≤ t ∧ φ z = t := by
     filter_upwards [hoff, hgQ, nhdsWithin_le_nhds hgne, self_mem_nhdsWithin] with z hz h1 h2 h3
-    have hz0 : z - b 0 ≠ 0 := sub_ne_zero.2 h3
-    have hQ : diff P a b z ≠ 0 := by
+    have hz0 : z - b k ≠ 0 := sub_ne_zero.2 h3
+    have hQ : diff β a b z ≠ 0 := by
       intro e; rw [e, mul_zero] at h1; exact h2 h1.symm
     have hzz : z ≠ 0 := by
       rintro rfl
-      have hd := h.defect_eq_zero h0 hl hz
+      have hd := h.defect_eq_zero h0 hv hl hz
       simp only [defect, neg_zero, mul_zero, norm_zero] at hd
       have := norm_pos_iff.2 hQ
       nlinarith
-    have hd := h.defect_eq_zero h0 hl hz
-    have hp := h.push h0 hzz (fun i e => hz (i + 1) (by rw [h.step, e]))
-      (fun i e => hz (i + 1) (by rw [h.step, e, neg_sq]))
+    have hd := h.defect_eq_zero h0 hv hl hz
+    have hp := h.push h0 hzz (fun i e => hz (σ i) (by rw [h.step, e]))
+      (fun i e => hz (σ i) (by rw [h.step, e, neg_sq]))
     rw [div_eq_iff (pow_ne_zero _ (mul_ne_zero two_ne_zero hzz))] at hp
-    have h4 : ‖diff P a b z + diff P a b (-z)‖ = ‖diff P a b z‖ + ‖diff P a b (-z)‖ := by
-      rw [hp, norm_mul (diff P a b (z ^ 2 + c)), norm_pow]
+    have h4 : ‖diff β a b z + diff β a b (-z)‖ = ‖diff β a b z‖ + ‖diff β a b (-z)‖ := by
+      rw [hp, norm_mul (diff β a b (z ^ 2 + c)), norm_pow]
       rw [defect] at hd; linarith
     obtain ⟨t, ht, e⟩ := (sameRay_iff_norm_add.2 h4).exists_nonneg_left hQ
     refine ⟨t, ht, ?_⟩
-    have e' : diff P a b (-z) = t * diff P a b z := by rw [← e]; simp
-    show (z - b 0) ^ 2 * diff P a b (-z) / g z = t
+    have e' : diff β a b (-z) = t * diff β a b z := by rw [← e]; simp
+    show (z - b k) ^ 2 * diff β a b (-z) / g z = t
     rw [e', ← h1]
     field_simp
-  have hconst : ∀ᶠ z in 𝓝 (b 0), φ z = 0 := by
+  have hconst : ∀ᶠ z in 𝓝 (b k), φ z = 0 := by
     rcases hφa.eventually_constant_or_nhds_le_map_nhds with h1 | h1
     · filter_upwards [h1] with z hz; rw [hz, hφ0]
     · exfalso
       rw [hφ0] at h1
-      have hreal' : ∀ᶠ z in 𝓝 (b 0), (φ z).im = 0 := by
+      have hreal' : ∀ᶠ z in 𝓝 (b k), (φ z).im = 0 := by
         rw [eventually_nhdsWithin_iff] at hreal
         filter_upwards [hreal] with z hz
-        by_cases e : z = b 0
+        by_cases e : z = b k
         · rw [e, hφ0]; rfl
         · obtain ⟨t, -, ht⟩ := hz e; rw [ht]; exact Complex.ofReal_im t
       have h2 : ∀ᶠ w in 𝓝 (0 : ℂ), w.im = 0 := h1 hreal'
@@ -841,33 +749,33 @@ theorem Data.sum_ne_zero (h : Data c P a b)
         rw [dist_zero_right, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
           Real.norm_of_nonneg (by linarith)]; linarith)
       simp at this; linarith
-  have hzero : ∀ᶠ z in 𝓝[≠] (b 0), diff P a b (-z) = 0 := by
+  have hzero : ∀ᶠ z in 𝓝[≠] (b k), diff β a b (-z) = 0 := by
     filter_upwards [nhdsWithin_le_nhds hconst, nhdsWithin_le_nhds hgne, self_mem_nhdsWithin]
       with z h1 h2 h3
-    have hz0 : z - b 0 ≠ 0 := sub_ne_zero.2 h3
+    have hz0 : z - b k ≠ 0 := sub_ne_zero.2 h3
     rcases div_eq_zero_iff.1 h1 with h4 | h4
     · exact (mul_eq_zero.1 h4).resolve_left (pow_ne_zero _ hz0)
     · exact absurd h4 h2
   have hconn : IsPreconnected (range b)ᶜ :=
-    (h.finite_range.countable.isConnected_compl_of_one_lt_rank (by
+    ((finite_range b).countable.isConnected_compl_of_one_lt_rank (by
       rw [Complex.rank_real_complex]; norm_num)).isPreconnected
-  have hz1 : ∀ᶠ z in 𝓝 (-b 0), diff P a b z = 0 := by
-    have h1 : ∀ᶠ z in 𝓝[≠] (-b 0), diff P a b z = 0 := by
-      have : Tendsto (fun z : ℂ => -z) (𝓝[≠] (-b 0)) (𝓝[≠] (b 0)) := by
+  have hz1 : ∀ᶠ z in 𝓝 (-b k), diff β a b z = 0 := by
+    have h1 : ∀ᶠ z in 𝓝[≠] (-b k), diff β a b z = 0 := by
+      have : Tendsto (fun z : ℂ => -z) (𝓝[≠] (-b k)) (𝓝[≠] (b k)) := by
         refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-        · have : Tendsto (fun z : ℂ => -z) (𝓝 (-b 0)) (𝓝 (- -b 0)) := continuous_neg.tendsto _
+        · have : Tendsto (fun z : ℂ => -z) (𝓝 (-b k)) (𝓝 (- -b k)) := continuous_neg.tendsto _
           rw [neg_neg] at this; exact this.mono_left nhdsWithin_le_nhds
         · filter_upwards [self_mem_nhdsWithin] with z hz e
           exact hz (by rw [mem_singleton_iff] at e ⊢; rw [← e, neg_neg])
       filter_upwards [this.eventually hzero] with z hz
       rwa [neg_neg] at hz
-    exact (analyticOnNhd_diff _ (h.neg_notMem 0)).frequently_zero_iff_eventually_zero.1 h1.frequently
+    exact (analyticOnNhd_diff _ (h.neg_notMem k)).frequently_zero_iff_eventually_zero.1 h1.frequently
   have hall := analyticOnNhd_diff.eqOn_zero_of_preconnected_of_eventuallyEq_zero hconn
-    (h.neg_notMem 0) hz1
-  have hlast : ∀ᶠ z in 𝓝[≠] (b 0), False := by
+    (h.neg_notMem k) hz1
+  have hlast : ∀ᶠ z in 𝓝[≠] (b k), False := by
     filter_upwards [hoff, hgQ, nhdsWithin_le_nhds hgne] with z hz h1 h2
-    have : diff P a b z = 0 := hall (by
-      rintro ⟨i, e⟩; exact hz (i + 1) (by rw [h.step, e]))
+    have : diff β a b z = 0 := hall (by
+      rintro ⟨i, e⟩; exact hz (σ i) (by rw [h.step, e]))
     rw [this, mul_zero] at h1; exact h2 h1.symm
   exact hlast.exists.elim fun _ h => h
 
@@ -880,67 +788,127 @@ theorem deriv_orbit_eq_prod (c y : ℂ) (n : ℕ) :
   | zero => rw [Finset.range_zero, Finset.prod_empty]; exact (hasDerivAt_id y).deriv
   | succ n ih => rw [deriv_orbit_succ, ih, Finset.prod_range_succ]; ring
 
+/-- `y` has exact period `P` under `f_c`. -/
+def Exact (P : ℕ) (c y : ℂ) : Prop := orbit c P y = y ∧ ∀ i, 0 < i → i < P → orbit c i y ≠ y
+
+theorem Exact.inj {P : ℕ} {c y : ℂ} (h : Exact P c y) :
+    ∀ i < P, ∀ j < P, orbit c i y = orbit c j y → i = j := by
+  have key : ∀ i j, i < j → j < P → orbit c i y ≠ orbit c j y := by
+    intro i j hij hj e
+    apply h.2 (P - j + i) (by omega) (by omega)
+    have : orbit c (P - j + j) y = y := by rw [Nat.sub_add_cancel hj.le, h.1]
+    rw [orbit_add'] at this ⊢
+    rw [e]; exact this
+  intro i hi j hj e
+  rcases lt_trichotomy i j with h | h | h
+  · exact absurd e (key i j h hj)
+  · exact h
+  · exact absurd e.symm (key j i h hi)
+
 /-- The simple coefficients exist as soon as the multiplier is not one. -/
-theorem exists_data {P : ℕ} (hP : 0 < P) {c y : ℂ} (hy : orbit c P y = y)
-    (hmin : ∀ i, 0 < i → i < P → orbit c i y ≠ y) (h0 : ∀ i < P, orbit c i y ≠ 0)
-    (h1 : deriv (orbit c P) y ≠ 1) : ∃ a, Data c P a fun i => orbit c i y := by
+theorem exists_coef {P : ℕ} {c y : ℂ} (h0 : ∀ i < P, orbit c i y ≠ 0)
+    (h1 : deriv (orbit c P) y ≠ 1) : ∃ a : ℕ → ℂ, a P = a 0 ∧
+      ∀ i, a (i + 1) = a i / (2 * orbit c i y) - 1 / (2 * orbit c i y ^ 2) := by
   set b : ℕ → ℂ := fun i => orbit c i y with hb
-  have hne : ∀ i, b i ≠ 0 := by
-    intro i
-    have : b i = b (i % P) := by
-      show orbit c i y = orbit c (i % P) y
-      conv_lhs => rw [← Nat.mod_add_div i P, orbit_add', orbit_mul_of_fixed hy]
-    rw [this]; exact h0 _ (Nat.mod_lt _ hP)
   set s : ℂ → ℕ → ℂ := fun x n => Nat.rec x (fun i u => u / (2 * b i) - 1 / (2 * b i ^ 2)) n with hs
   have hs1 : ∀ x n, s x (n + 1) = s x n / (2 * b n) - 1 / (2 * b n ^ 2) := fun x n => rfl
-  have hlin : ∀ x n, s x n = s 0 n + x / ∏ j ∈ Finset.range n, 2 * b j := by
-    intro x n
+  have hlin : ∀ x n, n ≤ P → s x n = s 0 n + x / ∏ j ∈ Finset.range n, 2 * b j := by
+    intro x n hn
     induction n with
     | zero => simp [hs]
     | succ n ih =>
       have hp : ∏ j ∈ Finset.range n, 2 * b j ≠ 0 :=
-        Finset.prod_ne_zero_iff.2 fun j _ => mul_ne_zero two_ne_zero (hne j)
-      rw [hs1, hs1, ih, Finset.prod_range_succ]
-      have := hne n
+        Finset.prod_ne_zero_iff.2 fun j hj => mul_ne_zero two_ne_zero
+          (h0 j (by have := Finset.mem_range.1 hj; omega))
+      rw [hs1, hs1, ih (by omega), Finset.prod_range_succ]
+      have : b n ≠ 0 := h0 n (by omega)
       field_simp
       ring
   set L := ∏ j ∈ Finset.range P, 2 * b j with hL
-  have hL0 : L ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => mul_ne_zero two_ne_zero (hne j)
+  have hL0 : L ≠ 0 := Finset.prod_ne_zero_iff.2 fun j hj =>
+    mul_ne_zero two_ne_zero (h0 j (Finset.mem_range.1 hj))
   have hL1 : L - 1 ≠ 0 := sub_ne_zero.2 (by rwa [deriv_orbit_eq_prod] at h1)
-  refine ⟨s (s 0 P * L / (L - 1)), hP, fun i => rfl, hy, ?_, hne, fun i => hs1 _ i, ?_⟩
-  · have key : ∀ i j, i < j → j < P → b i ≠ b j := by
-      intro i j hij hj e
-      apply hmin (P - j + i) (by omega) (by omega)
-      have : orbit c (P - j + j) y = y := by rw [Nat.sub_add_cancel hj.le, hy]
-      rw [orbit_add'] at this ⊢
-      show orbit c (P - j) (b i) = y
-      rw [e]; exact this
-    intro i hi j hj e
-    rcases lt_trichotomy i j with h | h | h
-    · exact absurd e (key i j h hj)
-    · exact h
-    · exact absurd e.symm (key j i h hi)
-  · rw [hlin]
-    show s 0 P + s 0 P * L / (L - 1) / L = s 0 P * L / (L - 1)
-    field_simp
-    ring
+  refine ⟨s (s 0 P * L / (L - 1)), ?_, fun i => hs1 _ i⟩
+  rw [hlin _ _ le_rfl]
+  show s 0 P + s 0 P * L / (L - 1) / L = s 0 P * L / (L - 1)
+  field_simp
+  ring
+
+theorem val_finRotate {n : ℕ} (i : Fin (n + 1)) :
+    ((finRotate (n + 1) i : Fin (n + 1)) : ℕ) = if (i : ℕ) = n then 0 else (i : ℕ) + 1 := by
+  rw [finRotate_apply, Fin.val_add_one]
+  simp only [Fin.ext_iff, Fin.val_last]
+
+/-- A cycle gives marks. -/
+theorem exists_marks {n : ℕ} {c y : ℂ} (hy : Exact (n + 1) c y)
+    (h0 : ∀ i < n + 1, orbit c i y ≠ 0) (h1 : deriv (orbit c (n + 1)) y ≠ 1) :
+    ∃ a : ℕ → ℂ, (a (n + 1) = a 0 ∧
+      ∀ i, a (i + 1) = a i / (2 * orbit c i y) - 1 / (2 * orbit c i y ^ 2)) ∧
+      Marks c (finRotate (n + 1)) (fun _ => 1) (fun i : Fin (n + 1) => a i)
+        fun i : Fin (n + 1) => orbit c i y := by
+  obtain ⟨a, ha, ha'⟩ := exists_coef h0 h1
+  refine ⟨a, ⟨ha, ha'⟩, fun i j e => Fin.ext (hy.inj i i.2 j j.2 e), fun i => ?_, fun i => h0 i i.2,
+    fun _ => rfl, fun i => ?_⟩
+  · simp only [val_finRotate]
+    split_ifs with h
+    · rw [h]; exact hy.1.symm
+    · rfl
+  · simp only [val_finRotate]
+    split_ifs with h
+    · rw [h, ← ha, ha']
+    · exact ha' i
+
+/-- Weights along a cycle that grow only at the last point, by the modulus of the multiplier. -/
+theorem weights {n : ℕ} {c y : ℂ} (h0 : ∀ i < n + 1, orbit c i y ≠ 0)
+    (hl : ‖deriv (orbit c (n + 1)) y‖ ≤ 1) :
+    ∃ v : Fin (n + 1) → ℝ, (∀ i, 0 < v i) ∧
+      ∀ i : Fin (n + 1), 2 * ‖orbit c i y‖ * v i ≤ v (finRotate (n + 1) i) := by
+  refine ⟨fun i => ∏ j ∈ Finset.range i, ‖2 * orbit c j y‖, fun i => ?_, fun i => ?_⟩
+  · refine Finset.prod_pos fun j hj => norm_pos_iff.2 (mul_ne_zero two_ne_zero (h0 j ?_))
+    have := Finset.mem_range.1 hj; omega
+  · have e : 2 * ‖orbit c i y‖ * ∏ j ∈ Finset.range i, ‖2 * orbit c j y‖ =
+        ∏ j ∈ Finset.range (i + 1), ‖2 * orbit c j y‖ := by
+      rw [Finset.prod_range_succ, norm_mul 2 (orbit c i y), Complex.norm_two]; ring
+    rw [e]
+    simp only [val_finRotate]
+    split_ifs with h
+    · rw [h, ← norm_prod, ← deriv_orbit_eq_prod, Finset.range_zero, Finset.prod_empty]; exact hl
+    · exact le_rfl
+
+theorem sum_shift {P : ℕ} {g : ℕ → ℂ} (h : g P = g 0) :
+    ∑ i ∈ Finset.range P, g (i + 1) = ∑ i ∈ Finset.range P, g i := by
+  have h1 := Finset.sum_range_succ g P
+  have h2 := Finset.sum_range_succ' g P
+  rw [h1, h] at h2
+  exact (add_right_cancel h2).symm
 
 /-- The sum of the simple coefficients is the logarithmic derivative of the multiplier. -/
-theorem Data.sum_eq {c : ℂ} {P : ℕ} {a b s : ℕ → ℂ} (h : Data c P a b)
+theorem sum_coef_eq {P : ℕ} {a b s : ℕ → ℂ} (hb : ∀ i < P, b i ≠ 0) (haP : a P = a 0)
+    (ha : ∀ i, a (i + 1) = a i / (2 * b i) - 1 / (2 * b i ^ 2))
     (hs : ∀ i, s (i + 1) = 2 * b i * s i + 1) (hsP : s P = s 0) :
     ∑ i ∈ Finset.range P, a i = ∑ i ∈ Finset.range P, s i / b i := by
-  have h1 : ∀ i, a i * s i = s i / b i + a (i + 1) * s (i + 1) - a (i + 1) := by
-    intro i
-    have := h.ne i
-    rw [h.coef, hs]; field_simp; ring
-  have h2 := sum_shift (P := P) (g := fun i => a i * s i) (by simp only [hsP, h.aper])
-  have h3 := sum_shift (P := P) h.aper
+  have h1 : ∀ i ∈ Finset.range P, a i * s i = s i / b i + a (i + 1) * s (i + 1) - a (i + 1) := by
+    intro i hi
+    have := hb i (Finset.mem_range.1 hi)
+    rw [ha, hs]; field_simp; ring
+  have h2 := sum_shift (P := P) (g := fun i => a i * s i) (by simp only [hsP, haP])
+  have h3 := sum_shift (P := P) haP
   have h4 : ∑ i ∈ Finset.range P, a i * s i = ∑ i ∈ Finset.range P, s i / b i +
       ∑ i ∈ Finset.range P, a (i + 1) * s (i + 1) - ∑ i ∈ Finset.range P, a (i + 1) := by
     rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _ => h1 i
+    exact Finset.sum_congr rfl h1
   rw [h2, h3] at h4
   linear_combination h4
+
+/-- On a cycle whose multiplier has modulus at most one the simple coefficients do not add up to
+zero. -/
+theorem sum_coef_ne_zero {n : ℕ} {c y : ℂ} (h0 : ∀ i < n + 1, orbit c i y ≠ 0)
+    (hl : ‖deriv (orbit c (n + 1)) y‖ ≤ 1) {a : ℕ → ℂ}
+    (h : Marks c (finRotate (n + 1)) (fun _ => 1) (fun i : Fin (n + 1) => a i)
+        fun i : Fin (n + 1) => orbit c i y) : ∑ i : Fin (n + 1), a i ≠ 0 := by
+  intro hs
+  obtain ⟨v, hv, hv'⟩ := weights h0 hl
+  exact one_ne_zero (h.beta_eq_zero hs hv hv' 0)
 
 theorem hasDerivAt_moving_orbit {ζ : ℂ → ℂ} {c : ℂ} (hζ : DifferentiableAt ℂ ζ c) :
     ∃ s : ℕ → ℂ, (∀ i, HasDerivAt (fun w => orbit w i (ζ w)) (s i) c) ∧
@@ -965,27 +933,91 @@ theorem multiplier_transverse {P : ℕ} (hP : 0 < P) {c : ℂ} {ζ : ℂ → ℂ
     (hd : HasDerivAt (fun w => deriv (orbit w P) (ζ w)) d c) : d ≠ 0 := by
   have hy : orbit c P (ζ c) = ζ c := hfix.self_of_nhds
   have hne := orbit_ne_zero_of_deriv h0
-  obtain ⟨a, h⟩ := exists_data hP hy hmin hne h1
+  obtain ⟨n, rfl⟩ : ∃ n, P = n + 1 := ⟨P - 1, by omega⟩
+  obtain ⟨a, ⟨haP, ha⟩, h⟩ := exists_marks ⟨hy, hmin⟩ hne h1
   obtain ⟨s, hs, hs1⟩ := hasDerivAt_moving_orbit hζ
-  have hsP : s P = s 0 := by
-    have h2 : (fun w => orbit w P (ζ w)) =ᶠ[𝓝 c] fun w => orbit w 0 (ζ w) := hfix
-    exact (hs P).unique ((hs 0).congr_of_eventuallyEq h2)
-  have h2 : HasDerivAt (fun w => deriv (orbit w P) (ζ w))
-      (∑ i ∈ Finset.range P, (∏ j ∈ (Finset.range P).erase i, 2 * orbit c j (ζ c)) • (2 * s i)) c := by
-    have := HasDerivAt.fun_finsetProd (u := Finset.range P)
+  have hsP : s (n + 1) = s 0 := by
+    have h2 : (fun w => orbit w (n + 1) (ζ w)) =ᶠ[𝓝 c] fun w => orbit w 0 (ζ w) := hfix
+    exact (hs (n + 1)).unique ((hs 0).congr_of_eventuallyEq h2)
+  have h2 : HasDerivAt (fun w => deriv (orbit w (n + 1)) (ζ w))
+      (∑ i ∈ Finset.range (n + 1), (∏ j ∈ (Finset.range (n + 1)).erase i, 2 * orbit c j (ζ c)) • (2 * s i)) c := by
+    have := HasDerivAt.fun_finsetProd (u := Finset.range (n + 1))
       (f := fun j w => 2 * orbit w j (ζ w)) (f' := fun j => 2 * s j) (x := c)
       fun i _ => (hs i).const_mul 2
     refine this.congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
-    exact deriv_orbit_eq_prod w (ζ w) P
-  have h3 : d = deriv (orbit c P) (ζ c) * ∑ i ∈ Finset.range P, a i := by
-    rw [hd.unique h2, h.sum_eq hs1 hsP, Finset.mul_sum, deriv_orbit_eq_prod]
+    exact deriv_orbit_eq_prod w (ζ w) (n + 1)
+  have h3 : d = deriv (orbit c (n + 1)) (ζ c) * ∑ i ∈ Finset.range (n + 1), a i := by
+    rw [hd.unique h2, sum_coef_eq hne haP ha hs1 hsP, Finset.mul_sum, deriv_orbit_eq_prod]
     refine Finset.sum_congr rfl fun i hi => ?_
-    have := h.ne i
+    have := hne i (Finset.mem_range.1 hi)
     rw [← Finset.mul_prod_erase _ _ hi, smul_eq_mul]
     field_simp
   rw [h3]
-  refine mul_ne_zero h0 (h.sum_ne_zero ?_)
-  rwa [deriv_orbit_eq_prod] at hl
+  refine mul_ne_zero h0 ?_
+  rw [← Fin.sum_univ_eq_sum_range a (n + 1)]
+  exact sum_coef_ne_zero hne hl h
+
+/-- **A quadratic polynomial has at most one cycle whose multiplier has modulus at most one** and is
+neither zero nor one. -/
+theorem cycle_unique {P Q : ℕ} (hP : 0 < P) (hQ : 0 < Q) {c y z : ℂ} (hy : Exact P c y)
+    (hz : Exact Q c z) (hl : ‖deriv (orbit c P) y‖ ≤ 1) (hl' : ‖deriv (orbit c Q) z‖ ≤ 1)
+    (h1 : deriv (orbit c P) y ≠ 1) (h1' : deriv (orbit c Q) z ≠ 1)
+    (h0 : deriv (orbit c P) y ≠ 0) (h0' : deriv (orbit c Q) z ≠ 0) : ∃ i < P, orbit c i y = z := by
+  by_contra hcon
+  push Not at hcon
+  have hne := orbit_ne_zero_of_deriv h0
+  have hne' := orbit_ne_zero_of_deriv h0'
+  obtain ⟨n, rfl⟩ : ∃ n, P = n + 1 := ⟨P - 1, by omega⟩
+  obtain ⟨m, rfl⟩ : ∃ m, Q = m + 1 := ⟨Q - 1, by omega⟩
+  have hdis : ∀ (i : Fin (n + 1)) (j : Fin (m + 1)), orbit c i y ≠ orbit c j z := by
+    intro i j e
+    have e1 : orbit c (m + 1 - j + i) y = z := by
+      rw [orbit_add', e, ← orbit_add', Nat.sub_add_cancel j.2.le, hz.1]
+    refine hcon ((m + 1 - j + i) % (n + 1)) (Nat.mod_lt _ hP) ?_
+    rw [← e1]
+    conv_rhs => rw [← Nat.mod_add_div (m + 1 - j + i) (n + 1), orbit_add',
+      orbit_mul_of_fixed hy.1]
+  obtain ⟨a, -, h⟩ := exists_marks hy hne h1
+  obtain ⟨a', -, h'⟩ := exists_marks hz hne' h1'
+  obtain ⟨v, hv, hv'⟩ := weights hne hl
+  obtain ⟨v', hv1, hv1'⟩ := weights hne' hl'
+  have hs := sum_coef_ne_zero hne hl h
+  have hs' := sum_coef_ne_zero hne' hl' h'
+  set s := ∑ i : Fin (n + 1), a i
+  set s' := ∑ i : Fin (m + 1), a' i
+  have hm : Marks c (Equiv.sumCongr (finRotate (n + 1)) (finRotate (m + 1)))
+      (Sum.elim (fun _ => s') fun _ => -s)
+      (Sum.elim (fun i : Fin (n + 1) => s' * a i) fun i : Fin (m + 1) => -s * a' i)
+      (Sum.elim (fun i : Fin (n + 1) => orbit c i y) fun i : Fin (m + 1) => orbit c i z) := by
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · exact Function.Injective.sumElim h.inj h'.inj hdis
+    · rintro (i | i)
+      · exact h.step i
+      · exact h'.step i
+    · rintro (i | i)
+      · exact h.ne i
+      · exact h'.ne i
+    · rintro (i | i) <;> rfl
+    · rintro (i | i)
+      · have := h.coef i
+        simp only [Equiv.sumCongr_apply, Sum.map_inl, Sum.elim_inl] at this ⊢
+        rw [this]; ring
+      · have := h'.coef i
+        simp only [Equiv.sumCongr_apply, Sum.map_inr, Sum.elim_inr] at this ⊢
+        rw [this]; ring
+  have h0s : ∑ i, Sum.elim (fun i : Fin (n + 1) => s' * a i) (fun i : Fin (m + 1) => -s * a' i) i
+      = 0 := by
+    rw [Fintype.sum_sum_type]
+    simp only [Sum.elim_inl, Sum.elim_inr, ← Finset.mul_sum]
+    show s' * s + -s * s' = 0
+    ring
+  refine hs' (hm.beta_eq_zero h0s (v := Sum.elim v v') ?_ ?_ (Sum.inl 0))
+  · rintro (i | i)
+    · exact hv i
+    · exact hv1 i
+  · rintro (i | i)
+    · exact hv' i
+    · exact hv1' i
 
 theorem returnOrbit_eq (c z : ℂ) (n : ℕ) :
     LoopsQuadraticTransversality.returnOrbit c z n = orbit c n z := by
