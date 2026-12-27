@@ -45,8 +45,8 @@ theorem isPreconnected_preimage_quadratic {c : ℂ} {K : Set ℂ} (hK : IsPrecon
     rintro u v hu hv hsu hsv hcov ⟨x, hxK, hxu⟩ ⟨y, hyK, hyv⟩
     have hcov' : K ⊆ (fun z : ℂ => z ^ 2 + c) '' u ∪ (fun z : ℂ => z ^ 2 + c) '' v := by
       intro k hk
-      obtain ⟨z, hz⟩ := IsSquare.exists_sq (k - c) (IsAlgClosed.isSquare (k - c)) 
-      have hzk : z ^ 2 + c = k := by rw [← hz]; ring
+      obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq (k - c) two_pos
+      have hzk : z ^ 2 + c = k := by rw [hz]; ring
       have : z ∈ {z : ℂ | z ^ 2 + c ∈ K} := by simpa [hzk] using hk
       rcases hcov this with h | h
       · exact Or.inl ⟨z, h, hzk⟩
@@ -96,7 +96,8 @@ theorem isPreconnected_preimage_quadratic {c : ℂ} {K : Set ℂ} (hK : IsPrecon
 theorem lt_norm_step {c w : ℂ} {R : ℝ} (hR : 2 ≤ R) (hc : ‖c‖ ≤ R) (hw : R < ‖w‖) :
     R < ‖w ^ 2 + c‖ := by
   have h1 : ‖w ^ 2‖ ≤ ‖w ^ 2 + c‖ + ‖c‖ := by
-    simpa using norm_sub_le (w ^ 2 + c) c
+    have h := norm_sub_le (w ^ 2 + c) c
+    rwa [add_sub_cancel_right] at h
   rw [norm_pow] at h1
   nlinarith
 
@@ -132,9 +133,11 @@ theorem parameterEscape_le_escape {c z : ℂ} (hc : ‖c‖ ≤ 4) (hz : 6 ≤ �
     | succ n ih =>
       obtain ⟨h1, h2⟩ := ih
       have h3 : ‖orbit c (n + 1) c‖ ≤ ‖orbit c n c‖ ^ 2 + ‖c‖ := by
-        simpa [orbit] using norm_add_le (orbit c n c ^ 2) c
+        have h := norm_add_le (orbit c n c ^ 2) c
+        rwa [norm_pow] at h
       have h4 : ‖orbit c n z‖ ^ 2 ≤ ‖orbit c (n + 1) z‖ + ‖c‖ := by
-        simpa [orbit] using norm_sub_le (orbit c n z ^ 2 + c) c
+        have h := norm_sub_le (orbit c n z ^ 2 + c) c
+        rwa [add_sub_cancel_right, norm_pow] at h
       have h5 := norm_nonneg (orbit c n c)
       constructor <;> nlinarith
   refine le_of_tendsto_of_tendsto' (escape_tendsto c c) (escape_tendsto c z) fun n => ?_
@@ -306,7 +309,7 @@ theorem hasLog_ratio {Ω : Set ℂ} {a b : ℂ} {d : ℝ} (hd : ∀ z ∈ Ω, d 
       simpa [div_eq_mul_inv] using (tendsto_inv₀_cobounded.comp h2).const_mul (b - a)
     have h3 : Tendsto (fun z : ℂ => 1 - (b - a) / (z - a)) (Bornology.cobounded ℂ) (𝓝 1) := by
       simpa using h1.const_sub 1
-    have h4 := (Complex.continuousAt_clog (x := 1) (by simp)).tendsto.comp h3
+    have h4 := (continuousAt_clog (x := 1) (by simp)).tendsto.comp h3
     rw [Complex.log_one] at h4
     exact h4.mono_left inf_le_left
 
@@ -354,7 +357,7 @@ theorem exists_roots (c : ℂ) (n : ℕ) : ∃ m : Multiset ℂ, Multiset.card m
       Multiset.map_map, ← Multiset.prod_map_mul]
     refine congrArg _ (Multiset.map_congr rfl fun a _ => ?_)
     simp only [Function.comp]
-    linear_combination -(hr a)
+    linear_combination (hr a)
 
 /-- Away from the origin the iterates look like their leading term, uniformly in `c`. -/
 theorem exists_far (n : ℕ) : ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∃ ρ : ℝ, 6 ≤ ρ ∧ ∀ c z : ℂ, ‖c‖ ≤ 4 →
@@ -410,6 +413,7 @@ theorem mem_slitPlane_of_near_one {w : ℂ} (h : ‖w - 1‖ < 1) : w ∈ Comple
   simp only [Complex.sub_re, Complex.one_re] at this
   linarith
 
+set_option maxHeartbeats 1000000 in
 /-- Outside a sublevel set of the escape rate that contains the critical point,
 `orbit c n z / z ^ 2 ^ n` has a continuous logarithm, equal to the principal one far out. -/
 theorem exists_normalized_log {c : ℂ} {s ρ : ℝ} {n : ℕ} (hc : ‖c‖ ≤ 4) (h0 : escape c 0 < s)
@@ -493,7 +497,7 @@ theorem exists_normalized_log {c : ℂ} {s ρ : ℝ} {n : ℕ} (hc : ‖c‖ ≤
     have h1 : Tendsto (fun t : ℝ => l ((t : ℂ) * z)) atTop (𝓝 0) := by
       refine hl3.comp (tendsto_inf.2 ⟨hcob, tendsto_principal.2 ?_⟩)
       filter_upwards [eventually_ge_atTop (1 : ℝ)] with t ht using hrayΩ t ht
-    have h2 := (Complex.continuousAt_clog (x := 1) (by simp)).tendsto.comp
+    have h2 := (continuousAt_clog (x := 1) (by simp)).tendsto.comp
       ((tendsto_ratio hc n).comp hcob)
     rw [Complex.log_one] at h2
     simpa using h1.sub h2
@@ -507,6 +511,7 @@ theorem exists_normalized_log {c : ℂ} {s ρ : ℝ} {n : ℕ} (hc : ‖c‖ ≤
     filter_upwards [eventually_ge_atTop (1 : ℝ)] with t ht using (hconst t ht).symm
   exact sub_eq_zero.1 this
 
+set_option maxHeartbeats 1000000 in
 /-- On the complement of the Mandelbrot set, `orbit c n c / c ^ 2 ^ n` has a continuous
 logarithm. In other words, the winding number of the `n`-th iterate of the critical value
 along a loop of escaping parameters is `2 ^ n` times that of the parameter. -/
@@ -704,7 +709,7 @@ theorem exists_parameter_roots (n : ℕ) : ∃ m : Multiset ℂ,
     | succ n ih =>
       obtain ⟨p, h1, h2, h3⟩ := ih
       have hd : (X : ℂ[X]).degree < (p ^ 2).degree := by
-        rw [degree_X, (h1.pow 2).degree_eq_natDegree, natDegree_pow, h2] 
+        rw [degree_X, degree_eq_natDegree (h1.pow 2).ne_zero, natDegree_pow, h2] 
         have : 1 < 2 * 2 ^ n := by have := Nat.one_le_two_pow (n := n); omega
         exact_mod_cast this
       refine ⟨p ^ 2 + X, (h1.pow 2).add_of_left hd, ?_, fun c => by simp [orbit, h3]⟩
@@ -834,8 +839,12 @@ theorem orbit_ne_zero_of_split {A B : Set ℂ} (hA : IsCompact A) (hB : IsClosed
             (by change 2 * δ / 3 < Metric.infDist c A; linarith [not_lt.1 hc'])
         refine ContinuousAt.congr (f := fun _ => (0 : ℂ)) continuousAt_const
           (h1.mono fun x hx => by simp [hχ0 x hx])
-  obtain ⟨E, hE1, hE2⟩ := Complex.exists_continuousOn_eqOn_exp_comp (U := (univ : Set ℂ))
-    (isSimplyConnected_univ_iff.2 inferInstance) isOpen_univ hψc.continuousOn
+  have hsc : IsSimplyConnected (univ : Set ℂ) := by
+    have := (convex_univ (𝕜 := ℝ) (E := ℂ)).contractibleSpace univ_nonempty
+    change SimplyConnectedSpace (univ : Set ℂ)
+    infer_instance
+  obtain ⟨E, hE1, hE2⟩ := Complex.exists_continuousOn_eqOn_exp_comp hsc isOpen_univ
+    hψc.continuousOn
     (by rintro ⟨c, -, hc⟩; exact hψ0 c hc)
   have hE1' : Continuous E := continuousOn_univ.1 hE1
   have hcard : Multiset.card mA = 0 := by

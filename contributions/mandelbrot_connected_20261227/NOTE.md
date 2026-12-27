@@ -1,37 +1,47 @@
 ---
 ledger: H4_RIGIDITY
-result: REPLACE with one of closes | partial | counterexample | obstruction | correction | evidence
-ai: REPLACE with the AI system and model that did the work, or none
-human_review: REPLACE with what a person checked, or none
+result: partial
+ai: Claude (Anthropic), through Claude Code; it found the argument given here, wrote the Lean proof and this note
+human_review: none
 ---
 
 <a id="mandelbrot-connected-20261227"></a>
 
-# REPLACE with a title that says what is shown
+# The Mandelbrot set is connected
 
 Ledger statement being addressed:
 
-> Controlled marked towers yield connected relative parameter neighborhoods forming a basis at the parameter with diameters tending to zero, either directly or through a precisely applicable trivial-fiber theorem. Referee decision, PR #288: route dead (obligation remains open). For every quadratic center of f_c(z)=z^2+c of exact critical period 2m ≥ 6, let sigma be the ordinary local Thurston pullback in the full marked moduli chart normalized at the critical point, critical value and infinity, and let F(x)=(x_{2j}/x_2)_{0 ≤ j < m} forget the odd cycle marks and normalize the retained ones. There is no set-theoretic function H on the retained coordinates satisfying F ∘ sigma^2 = H ∘ F on an open neighborhood of the center marking. The literal period-halving rigidity route via this two-step descent without extra marking data is dead; no other route or ledger status is changed. Evidence: formalization/weighted/ThurstonEvenForgetting.lean (ThurstonEvenForgetting.actual_center_fixed, ThurstonEvenForgetting.rescaled_valid_eventually and ThurstonEvenForgetting.no_factor_on_open_marked_chart); contributions/h4_thurston_even_forgetting_20261128/NOTE.md. Referee decision, PR #292: route dead (obligation remains open). For every quadratic center of exact critical period 2m ≥ 6, let sigma be ordinary local Thurston pullback in the full marked moduli chart normalized at the critical point, critical value and infinity, and let F(x)=(x_{2j}/x_2)_{0 ≤ j < m}. For any open neighborhood U of the center marking on which the local branch is defined, any set S and any functions E:U→S, D:S→C^m, H:S→S satisfying D(E(x))=F(x) on U and E(sigma^2 x)=H(E(x)) whenever x,sigma^2 x are in U, there is an open neighborhood V contained in U of the center marking on which E is injective on the full finite marking. The period-halving rigidity route via a genuinely lossy deterministic augmentation preserving this normalized even-mark readout is dead, including retention of the normalization scale alone; no other route or ledger status is changed. Evidence: formalization/weighted/ThurstonLosslessFactor.lean (retained_word_recovers_full_marking and equal_factor_states_force_same_marking); contributions/h4_thurston_lossless_factor_20261128/NOTE.md. Referee: https://github.com/dovvnloading/loops-research-archive/pull/292#issuecomment-7248550509. Referee decision, PR #296: route dead (obligation remains open). For every integer stride r ≥ 3 and integer m > 2^(r-1), at every quadratic center of f_c(z)=z^2+c of exact critical period rm, let sigma be the ordinary local Thurston pullback on the full marked moduli chart normalized at the critical point, critical value and infinity, and let F_r(x)=(x_{rj}/x_r)_{0 ≤ j < m}. For any open neighborhood U of the center marking on which sigma^r is defined, any set S, and any functions E:U→S, D:S→C^m, H:S→S satisfying D(E(x))=F_r(x) on U and E(sigma^r x)=H(E(x)) whenever x,sigma^r x are in U, there exists an open neighborhood V contained in U of the center marking on which E is injective on the full finite marking. The higher-stride rigidity route via a genuinely locally lossy deterministic factor of ordinary r-fold pullback preserving this normalized cyclic stride readout is dead in that range. The stride-two case was already recorded in #292; no other route or ledger status is changed. Evidence: formalization/weighted/ThurstonStrideAlgebra.lean (ThurstonStride.blockPoly_scaled_rigidity); formalization/weighted/ThurstonStrideFactor.lean (ThurstonStride.stride_polynomial_identity, ThurstonStride.stride_recovers_coefficients, ThurstonStride.stride_word_recovers_marking, ThurstonStride.stride_factor_lossless and ThurstonStride.actual_center_cycle); contributions/h4_thurston_stride_rigidity_20261128/NOTE.md. The finite cover results and center normalization are Lean-checked; the local ordinary Thurston chart identification and neighborhood shrinking are written mathematics. Referee: https://github.com/dovvnloading/loops-research-archive/pull/296#issuecomment-7249439868.
+> Controlled marked towers yield connected relative parameter neighborhoods forming a basis at the parameter with diameters tending to zero, either directly or through a precisely applicable trivial-fiber theorem.
 
 ## Claim
 
-REPLACE with one precise sentence: what this contribution establishes, with every hypothesis.
+This archive's Mandelbrot set \(\mathcal M\), `QuadraticTwinMLC.mandelbrot`, is connected. There are no hypotheses.
+
+Why this row needs it: every way from cuts of \(\mathcal M\) at single points to connected relative neighborhoods starts from a connected \(\mathcal M\). The three unmerged branches of 26 December on the last step of this row take it as the hypothesis `hconn` or do not reach neighborhoods at all, and nothing in the archive proved it.
 
 ## Evidence
 
-REPLACE with the full argument, construction, or source comparison. Number the steps. For a
-computation, give the exact command, what it checks, and why that implies the claim. For Lean,
-name the file and the theorem names.
+The theorem is `mandelbrot_isConnected` in [MandelbrotConnected.lean](../../formalization/weighted/MandelbrotConnected.lean). Notation: \(f_c(z)=z^2+c\); \(G_c\) is the archive's escape rate, `QuadraticEscape.escape`; \(Q_n(c)=f_c^n(c)\), a monic polynomial in \(c\) of degree \(2^n\). A parameter lies in \(\mathcal M\) exactly when \(G_c(c)=0\), and \(G_c(c)=2G_c(0)\).
+
+1. **Preimages stay connected** (`isPreconnected_preimage_quadratic`). If \(K\) is connected and \(c\in K\), then \(f_c^{-1}(K)\) is connected. Suppose two disjoint relatively open sets \(u\ni 0\) and \(v\) cover it, with \(v\) not empty. The sets \(u\cap(-u)\) and \(v\cup(-v)\) are symmetric and also cover it. Their images under the open map \(f_c\) cover \(K\), so they share a point of \(K\), and by symmetry the two sets share a point. That contradicts disjointness.
+2. **Sublevel sets** (`isPreconnected_sublevel`, `exists_iterate_level`). So \(\{|f_c^N|\le R\}\) is connected as long as \(|f_c^N(0)|\le R\), with \(R\ge\max(2,|c|)\). Between any two levels \(a<b\) of \(G_c\) with \(a\ge G_c(0)\) there is such a set. It contains \(0\) and every zero of every iterate, because \(f_c^n(\zeta)=0\) gives \(G_c(\zeta)\le G_c(0)\) (`escape_of_orbit_eq_zero`).
+3. **A logarithm in the dynamical plane** (`hasLog_factor`, `hasLog_multiset`, `exists_normalized_log`). Let \(s>G_c(0)\). The function \(z\mapsto(z-\zeta)/z\) has a continuous logarithm on \(\{G_c>s\}\) that vanishes at infinity: move \(\zeta\) to \(0\) inside the connected set of step 2, which stays at a positive distance. Multiplying over the zeros of \(f_c^n\), the function \(f_c^n(z)/z^{2^n}\) has one too, and it equals the principal logarithm for large \(|z|\).
+4. **A logarithm in the parameter plane** (`exists_escape_path`, `exists_parameter_log`). For \(c\notin\mathcal M\) the critical value satisfies \(G_c(c)=2G_c(0)\), so the logarithm of step 3 can be evaluated at \(z=c\). By the maximum principle \(c\) is joined to the far region by a path on which \(G_c>s\). On such a path the logarithms for nearby parameters are compared, and they agree at the far end. So the value at \(z=c\) is continuous in \(c\), and \(Q_n(c)/c^{2^n}\) has a continuous logarithm on \(\mathbb C\setminus\mathcal M\) (for \(|c|<4\)).
+5. **Counting zeros** (`card_eq_zero_of_log`, `orbit_ne_zero_of_split`). Suppose \(\mathcal M=A\sqcup B\) with both closed and \(0\in B\). Write \(Q_n=Z\cdot u\), where \(Z\) has the zeros in \(A\). Cut off the logarithm of step 4 outside a neighborhood of \(A\). This gives a function without zeros on the whole plane that equals \(1/Z\) far away. It has a continuous logarithm because the plane is simply connected. So \(Z\) has one on a large circle, and hence \(\deg Z=0\): no iterate \(Q_n\) vanishes in \(A\).
+6. **End** (`isPreconnected_parameterEscape_zero`). Let \(V\) be a neighborhood of \(A\) that misses \(B\). For large \(n\), \(|Q_n|>5\) on \(\partial V\), and \(1/Q_n\) is holomorphic near \(\overline V\). By the maximum principle \(|Q_n|\ge5\) on \(A\). But \(|Q_n(a)|\le1+|a|\le4\) for \(a\in\mathcal M\). So \(A\) is empty.
+
+To compile it: `(cd formalization/weighted && lake build MandelbrotConnected)`. The Lean workflow on the pull request also checks the axioms.
 
 ## Dependencies
 
-REPLACE with every ledger ID and every outside theorem this uses (author, paper, theorem number).
+No ledger row. From this archive: `QuadraticEscape` (the escape rate, its functional equation and its joint continuity) and `QuadraticTwinMLC` (the set, and \(|c|\le3\) on it). From Mathlib: the open mapping theorem, the maximum modulus principle, factorization of polynomials over \(\mathbb C\), and continuous logarithms on simply connected sets.
 
 ## Boundary
 
-REPLACE with what this does not establish, and which part of the ledger statement stays open.
-If you believe the ledger row's status should change, say so here and why; do not edit ledger.json.
+- This is one input to the last step of `H4_RIGIDITY`. It proves none of H1 to H4 and it does not prove MLC. A connected compact set need not be locally connected.
+- It gives no parameter rays, no small copies and no cut points of \(\mathcal M\).
+- `H4_RIGIDITY` should stay open. If the maintainer wants a separate ledger row for the connectedness of \(\mathcal M\), this file proves it.
 
 ## Attribution
 
-REPLACE with credit for imported mathematics and earlier work in this archive that this builds on.
+That \(\mathcal M\) is connected is a theorem of Adrien Douady and John H. Hubbard. The usual proof constructs a conformal map of the complement; the proof here counts zeros instead. No other formalization was used.
