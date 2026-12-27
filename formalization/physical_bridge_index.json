@@ -6661,6 +6661,7 @@
     "theorems": {
       "formalization/weighted/DisjointDiscShrinking.lean": [
         "sum_sq_radius_le",
+        "finite_large_radius",
         "card_mul_sq_le",
         "finite_large_diam",
         "tendsto_diam_cofinite",
@@ -6669,6 +6670,8 @@
         "subsingleton_iInter_of_tendsto",
         "tendsto_diam_of_frequently_bounded_shape",
         "pairwiseDisjoint_of_subset_sdiff",
+        "tendsto_diam_of_room",
+        "tendsto_diam_of_room_around_next",
         "exists_disc_avoiding",
         "exists_boundedShape_of_tendsto",
         "tendsto_diam_iff_exists_disjoint_discs",

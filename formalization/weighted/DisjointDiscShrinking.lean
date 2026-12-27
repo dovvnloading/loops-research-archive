@@ -3,7 +3,7 @@ import QuadraticTwinMLC
 /-!
 # Disjoint discs of bounded shape force diameters to zero
 
-This is the area step behind the words "with diameters tending to zero" in `H4_RIGIDITY`.
+This file treats only the words "with diameters tending to zero" in `H4_RIGIDITY`.
 
 Let `C n` be plane sets inside one bounded set.  Suppose that for infinitely many `n` the set
 `C n` contains an open disc of radius `r n > 0`, that these discs are pairwise disjoint, and
@@ -11,15 +11,16 @@ that `diam (C n) ≤ K * r n`.  The discs have finite total area, so the diamete
 `n` tend to zero.  If the sets are also nested, all diameters tend to zero and the
 intersection has at most one point.
 
-For nested bounded measurable sets there are two area versions.  No disc and no constant `K` is
-needed if `∑ area (C n \ C (n + 1)) / diam (C n) ^ 2` diverges.  If the terms of that sum are at
-least `c > 0` at `k + 1` levels, then after those levels the squared diameter is at most
-`(1 - c / π) ^ k * area (C 0) / c`.
+For nested sets less is enough.  The disc in `C n` only has to be comparable with some set of the
+sequence, which may come later: `diam (C m) ≤ K * r n` for some `m` depending on `n`.  So it is
+enough that infinitely many rings `C n \ C (n + 1)` contain a disc of radius at least
+`diam (C (n + 1)) / K`, whatever the shape of `C n`.  For measurable sets the areas of the rings
+can replace the discs, and there is a geometric rate.
 
 **What is not proved.**  The bound `diam (C n) ≤ K * r n` at infinitely many levels is the hard
 dynamical input.  Here it is a hypothesis, the last field of `BoundedShapeOn`.  Nothing in this
-file proves it, or its area version, for puzzle pieces, renormalization domains or parameter
-pieces.  `shape_bound_needed` shows that the conclusion can fail without it.
+file proves it, or one of its weaker versions, for puzzle pieces, renormalization domains or
+parameter pieces.  `shape_bound_needed` shows that the conclusion can fail without it.
 
 The disjointness of the discs is an input too.  `disjoint_discs_needed` shows that the conclusion
 can fail without it.  By `tendsto_diam_iff_exists_disjoint_discs`, once infinitely many levels of
@@ -67,6 +68,29 @@ theorem sum_sq_radius_le {ι : Type*} (F : Finset ι) (a : ι → ℂ) (r : ι �
         measureReal_mono (Set.iUnion₂_subset hdisc) measure_closedBall_lt_top.ne
       _ = R ^ 2 * Real.pi := area_closedBall z hR
   exact le_of_mul_le_mul_right hmul Real.pi_pos
+
+/-- Of pairwise disjoint discs in a bounded set, only finitely many have radius at least a given
+`ε > 0`. -/
+theorem finite_large_radius {ι : Type*} {a : ι → ℂ} {r : ι → ℝ} {S : Set ι} {B : Set ℂ}
+    (hB : Bornology.IsBounded B) (hdisc : ∀ i ∈ S, Metric.ball (a i) (r i) ⊆ B)
+    (hdisj : S.PairwiseDisjoint fun i => Metric.ball (a i) (r i)) {ε : ℝ} (hε : 0 < ε) :
+    {i | i ∈ S ∧ ε ≤ r i}.Finite := by
+  obtain ⟨R, hR, hBR⟩ := hB.subset_closedBall_lt 0 0
+  by_contra hinf
+  obtain ⟨N, hN⟩ := exists_nat_gt (R ^ 2 / ε ^ 2)
+  obtain ⟨F, hFsub, hFcard⟩ := Set.Infinite.exists_subset_card_eq hinf N
+  have hF : ∀ i ∈ F, i ∈ S ∧ ε ≤ r i := fun i hi => hFsub (Finset.mem_coe.2 hi)
+  have hsum : ∑ i ∈ F, r i ^ 2 ≤ R ^ 2 :=
+    sum_sq_radius_le F a r 0 hR.le (fun i hi => hε.le.trans (hF i hi).2)
+      (fun i hi => (hdisc i (hF i hi).1).trans hBR)
+      (hdisj.subset fun i hi => (hF i (Finset.mem_coe.1 hi)).1)
+  have hle : (N : ℝ) * ε ^ 2 ≤ R ^ 2 := by
+    calc
+      (N : ℝ) * ε ^ 2 = ∑ _i ∈ F, ε ^ 2 := by rw [Finset.sum_const, nsmul_eq_mul, hFcard]
+      _ ≤ ∑ i ∈ F, r i ^ 2 :=
+        Finset.sum_le_sum fun i hi => pow_le_pow_left₀ hε.le (hF i hi).2 2
+      _ ≤ R ^ 2 := hsum
+  exact absurd ((div_lt_iff₀ (pow_pos hε 2)).1 hN) (not_lt.2 hle)
 
 /-! ## Discs of bounded shape -/
 
@@ -207,6 +231,58 @@ theorem pairwiseDisjoint_of_subset_sdiff {C : ℕ → Set ℂ} {a : ℕ → ℂ}
   rcases lt_or_gt_of_ne hmn with hlt' | hgt
   · exact hlt m hm n hn hlt'
   · exact (hlt n hn m hm hgt).symm
+
+/-! ## Nested sets: room instead of shape -/
+
+/-- **Room version.**  Let `C n` be nested and bounded.  Let `C n` contain a disc of radius
+`r n > 0` for every `n` in an infinite set `S`, with these discs pairwise disjoint, and let
+`diam (C m) ≤ K * r n` for some `m` depending on `n`.  Then all diameters tend to zero and the
+intersection has at most one point.
+
+For `m = n` this is the shape bound.  A larger `m` asks for less. -/
+theorem tendsto_diam_of_room {C : ℕ → Set ℂ} {a : ℕ → ℂ} {r : ℕ → ℝ} {K : ℝ} {S : Set ℕ}
+    (hS : S.Infinite) (hC : Antitone C) (hC0 : Bornology.IsBounded (C 0))
+    (hr : ∀ n ∈ S, 0 < r n) (hdisc : ∀ n ∈ S, Metric.ball (a n) (r n) ⊆ C n)
+    (hdisj : S.PairwiseDisjoint fun n => Metric.ball (a n) (r n))
+    (hroom : ∀ n ∈ S, ∃ m, Metric.diam (C m) ≤ K * r n) :
+    Tendsto (fun n => Metric.diam (C n)) atTop (𝓝 0) ∧ (⋂ n, C n).Subsingleton := by
+  have hsub : ∀ i j : ℕ, i ≤ j → C j ⊆ C i := fun i j hij => hC hij
+  have hbdd : ∀ n, Bornology.IsBounded (C n) := fun n =>
+    hC0.subset (hsub 0 n (Nat.zero_le n))
+  have hlim : Tendsto (fun n => Metric.diam (C n)) atTop (𝓝 0) := by
+    refine Metric.tendsto_atTop.2 fun ε hε => ?_
+    have hK : 0 < |K| + 1 := by linarith [abs_nonneg K]
+    have hKle : K ≤ |K| + 1 := by linarith [le_abs_self K]
+    have hfin := finite_large_radius (a := a) (r := r) (S := S) hC0
+      (fun n hn => (hdisc n hn).trans (hsub 0 n (Nat.zero_le n))) hdisj (div_pos hε hK)
+    obtain ⟨n, hnS, hn⟩ : ∃ n ∈ S, r n < ε / (|K| + 1) := by
+      by_contra hnone
+      refine hS (hfin.subset fun n hnS => ⟨hnS, not_lt.1 fun hlt => ?_⟩)
+      exact hnone ⟨n, hnS, hlt⟩
+    obtain ⟨m, hm⟩ := hroom n hnS
+    refine ⟨m, fun k hmk => ?_⟩
+    change dist (Metric.diam (C k)) 0 < ε
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg Metric.diam_nonneg]
+    calc
+      Metric.diam (C k) ≤ Metric.diam (C m) := Metric.diam_mono (hsub m k hmk) (hbdd m)
+      _ ≤ K * r n := hm
+      _ ≤ (|K| + 1) * r n := mul_le_mul_of_nonneg_right hKle (hr n hnS).le
+      _ < ε := (lt_div_iff₀' hK).1 hn
+  exact ⟨hlim, subsingleton_iInter_of_tendsto hbdd hlim⟩
+
+/-- **Room around the next set.**  Let `C n` be nested and bounded.  If infinitely many rings
+`C n \ C (n + 1)` contain a disc of radius `r n > 0` with `diam (C (n + 1)) ≤ K * r n`, then all
+diameters tend to zero and the intersection has at most one point.  Nothing is asked about the
+shape of `C n`.
+
+For pieces coming from dynamics this is still a hard input.  It is assumed here. -/
+theorem tendsto_diam_of_room_around_next {C : ℕ → Set ℂ} {a : ℕ → ℂ} {r : ℕ → ℝ} {K : ℝ}
+    {S : Set ℕ} (hS : S.Infinite) (hC : Antitone C) (hC0 : Bornology.IsBounded (C 0))
+    (hr : ∀ n ∈ S, 0 < r n) (hdisc : ∀ n ∈ S, Metric.ball (a n) (r n) ⊆ C n \ C (n + 1))
+    (hroom : ∀ n ∈ S, Metric.diam (C (n + 1)) ≤ K * r n) :
+    Tendsto (fun n => Metric.diam (C n)) atTop (𝓝 0) ∧ (⋂ n, C n).Subsingleton :=
+  tendsto_diam_of_room (a := a) (r := r) hS hC hC0 hr (fun n hn _ hx => (hdisc n hn hx).1)
+    (pairwiseDisjoint_of_subset_sdiff hC hdisc) fun n hn => ⟨n + 1, hroom n hn⟩
 
 /-! ## Disjoint discs are needed, and they are all that is needed -/
 
@@ -364,20 +440,22 @@ private theorem sum_area_sdiff {C : ℕ → Set ℂ} (hC : Antitone C)
     rw [Finset.sum_range_succ]
     linarith
 
-/-- **Area test.**  Let `C n` be nested bounded measurable plane sets.  If
-`∑ area (C n \ C (n + 1)) / diam (C n) ^ 2` diverges, then all diameters tend to zero and the
-intersection has at most one point.  No disc and no uniform constant is needed.
+/-- **Area test.**  Let `C n` be nested bounded measurable plane sets, and let `m n` be any choice
+of indices.  If `∑ area (C n \ C (n + 1)) / diam (C (m n)) ^ 2` diverges, then all diameters tend
+to zero and the intersection has at most one point.  With `m n = n` each ring is compared with the
+set it lies in, and with `m n = n + 1` it is compared with the set inside it.  No disc and no
+uniform constant is needed.
 
 For pieces coming from dynamics the divergence is the hard input.  It is assumed here. -/
 theorem tendsto_diam_of_not_summable_area {C : ℕ → Set ℂ} (hC : Antitone C)
-    (hmeas : ∀ n, MeasurableSet (C n)) (hC0 : Bornology.IsBounded (C 0))
-    (hsum : ¬Summable fun n => volume.real (C n \ C (n + 1)) / Metric.diam (C n) ^ 2) :
+    (hmeas : ∀ n, MeasurableSet (C n)) (hC0 : Bornology.IsBounded (C 0)) (m : ℕ → ℕ)
+    (hsum : ¬Summable fun n => volume.real (C n \ C (n + 1)) / Metric.diam (C (m n)) ^ 2) :
     Tendsto (fun n => Metric.diam (C n)) atTop (𝓝 0) ∧ (⋂ n, C n).Subsingleton := by
-  have hsub : ∀ m n : ℕ, m ≤ n → C n ⊆ C m := fun m n hmn => hC hmn
+  have hsub : ∀ i j : ℕ, i ≤ j → C j ⊆ C i := fun i j hij => hC hij
   have hbdd : ∀ n, Bornology.IsBounded (C n) := fun n =>
     hC0.subset (hsub 0 n (Nat.zero_le n))
-  have hanti : Antitone fun n => Metric.diam (C n) := fun m n hmn =>
-    Metric.diam_mono (hsub m n hmn) (hbdd m)
+  have hanti : Antitone fun n => Metric.diam (C n) := fun i j hij =>
+    Metric.diam_mono (hsub i j hij) (hbdd i)
   have hbelow : BddBelow (Set.range fun n => Metric.diam (C n)) := by
     refine ⟨0, ?_⟩
     rintro _ ⟨n, rfl⟩
@@ -397,10 +475,10 @@ theorem tendsto_diam_of_not_summable_area {C : ℕ → Set ℂ} (hC : Antitone C
       have hnonneg : 0 ≤ volume.real (C n) := measureReal_nonneg
       linarith
     calc
-      ∑ i ∈ Finset.range n, volume.real (C i \ C (i + 1)) / Metric.diam (C i) ^ 2 ≤
+      ∑ i ∈ Finset.range n, volume.real (C i \ C (i + 1)) / Metric.diam (C (m i)) ^ 2 ≤
           ∑ i ∈ Finset.range n, volume.real (C i \ C (i + 1)) / δ ^ 2 :=
         Finset.sum_le_sum fun i _ => div_le_div_of_nonneg_left measureReal_nonneg
-          (pow_pos hpos 2) (pow_le_pow_left₀ hpos.le (hδle i) 2)
+          (pow_pos hpos 2) (pow_le_pow_left₀ hpos.le (hδle (m i)) 2)
       _ = (∑ i ∈ Finset.range n, volume.real (C i \ C (i + 1))) / δ ^ 2 :=
         (Finset.sum_div _ _ _).symm
       _ ≤ volume.real (C 0) / δ ^ 2 := div_le_div_of_nonneg_right htotal (sq_nonneg δ)
@@ -408,8 +486,8 @@ theorem tendsto_diam_of_not_summable_area {C : ℕ → Set ℂ} (hC : Antitone C
   exact ⟨hlim, subsingleton_iInter_of_tendsto hbdd hlim⟩
 
 /-- A disc of radius `s` inside `E` and the bound `diam A ≤ K * s` give the area bound with
-constant `π / K ^ 2`.  With `A = C n` and `E = C n \ C (n + 1)` this says that the area input
-follows from the disc input whenever the disc avoids the next set. -/
+constant `π / K ^ 2`.  With `E = C n \ C (n + 1)` and `A = C (n + 1)`, room around the next set
+gives the hypothesis of `diam_sq_le_geometric`. -/
 theorem area_bound_of_disc {A E : Set ℂ} (hE : Bornology.IsBounded E) {w : ℂ} {s K : ℝ}
     (hK : 0 < K) (hs : 0 ≤ s) (hdisc : Metric.ball w s ⊆ E)
     (hdiam : Metric.diam A ≤ K * s) :
@@ -425,42 +503,41 @@ theorem area_bound_of_disc {A E : Set ℂ} (hE : Bornology.IsBounded E) {w : ℂ
     _ = volume.real (Metric.ball w s) := (area_ball w hs).symm
     _ ≤ volume.real E := measureReal_mono hdisc hE.measure_lt_top.ne
 
-/-- **Geometric rate.**  Let `C n` be nested bounded measurable plane sets, let `0 < c ≤ π`, and
-let `C (s j) \ C (s j + 1)` have area at least `c * diam (C (s j)) ^ 2` at the `k + 1` levels
-`s 0 < s 1 < … < s k`.  From level `s k` on, the squared diameter is at most
-`(1 - c / π) ^ k * area (C 0) / c`.  The constants are not optimal. -/
+/-- **Geometric rate.**  Let `C n` be nested bounded measurable plane sets, let `c > 0`, and let
+the ring `C (s j) \ C (s j + 1)` have area at least `c * diam (C (s j + 1)) ^ 2` at the `k + 1`
+levels `s 0 < s 1 < … < s k`.  After level `s k` the squared diameter is at most
+`area (C 0) / (c * (1 + c / π) ^ k)`.  The constants are not optimal. -/
 theorem diam_sq_le_geometric {C : ℕ → Set ℂ} (hC : Antitone C)
     (hmeas : ∀ n, MeasurableSet (C n)) (hC0 : Bornology.IsBounded (C 0)) {c : ℝ} (hc : 0 < c)
-    (hcpi : c ≤ Real.pi) {s : ℕ → ℕ} (hs : StrictMono s) {k n : ℕ}
-    (harea : ∀ j ≤ k, c * Metric.diam (C (s j)) ^ 2 ≤ volume.real (C (s j) \ C (s j + 1)))
-    (hkn : s k ≤ n) :
-    Metric.diam (C n) ^ 2 ≤ (1 - c / Real.pi) ^ k * (volume.real (C 0) / c) := by
-  have hsub : ∀ m n : ℕ, m ≤ n → C n ⊆ C m := fun m n hmn => hC hmn
+    {s : ℕ → ℕ} (hs : StrictMono s) {k n : ℕ}
+    (harea : ∀ j ≤ k, c * Metric.diam (C (s j + 1)) ^ 2 ≤ volume.real (C (s j) \ C (s j + 1)))
+    (hkn : s k < n) :
+    Metric.diam (C n) ^ 2 ≤ volume.real (C 0) / (c * (1 + c / Real.pi) ^ k) := by
+  have hsub : ∀ i j : ℕ, i ≤ j → C j ⊆ C i := fun i j hij => hC hij
   have hbdd : ∀ n, Bornology.IsBounded (C n) := fun n =>
     hC0.subset (hsub 0 n (Nat.zero_le n))
-  have hq : 0 ≤ 1 - c / Real.pi := by
-    rw [sub_nonneg, div_le_one Real.pi_pos]
-    exact hcpi
+  have hq : 0 < 1 + c / Real.pi := add_pos zero_lt_one (div_pos hc Real.pi_pos)
   have hstep : ∀ j, j ≤ k →
-      volume.real (C (s j + 1)) ≤ (1 - c / Real.pi) * volume.real (C (s j)) := by
+      (1 + c / Real.pi) * volume.real (C (s j + 1)) ≤ volume.real (C (s j)) := by
     intro j hjk
     have hsplit := area_split (hsub (s j) (s j + 1) (Nat.le_succ _)) (hmeas (s j + 1))
       (hbdd (s j))
-    have hfrac : c / Real.pi * volume.real (C (s j)) ≤ c * Metric.diam (C (s j)) ^ 2 := by
+    have hfrac : c / Real.pi * volume.real (C (s j + 1)) ≤
+        c * Metric.diam (C (s j + 1)) ^ 2 := by
       calc
-        c / Real.pi * volume.real (C (s j)) ≤
-            c / Real.pi * (Real.pi * Metric.diam (C (s j)) ^ 2) :=
-          mul_le_mul_of_nonneg_left (area_le_diam_sq (hbdd (s j)))
+        c / Real.pi * volume.real (C (s j + 1)) ≤
+            c / Real.pi * (Real.pi * Metric.diam (C (s j + 1)) ^ 2) :=
+          mul_le_mul_of_nonneg_left (area_le_diam_sq (hbdd (s j + 1)))
             (div_nonneg hc.le Real.pi_pos.le)
-        _ = c * Metric.diam (C (s j)) ^ 2 := by
+        _ = c * Metric.diam (C (s j + 1)) ^ 2 := by
           rw [← mul_assoc, div_mul_cancel₀ _ Real.pi_ne_zero]
-    have hexpand : (1 - c / Real.pi) * volume.real (C (s j)) =
-        volume.real (C (s j)) - c / Real.pi * volume.real (C (s j)) := by ring
+    have hexpand : (1 + c / Real.pi) * volume.real (C (s j + 1)) =
+        volume.real (C (s j + 1)) + c / Real.pi * volume.real (C (s j + 1)) := by ring
     have hj := harea j hjk
     rw [hexpand]
     linarith
   have hind : ∀ j, j ≤ k →
-      volume.real (C (s j)) ≤ (1 - c / Real.pi) ^ j * volume.real (C 0) := by
+      (1 + c / Real.pi) ^ j * volume.real (C (s j)) ≤ volume.real (C 0) := by
     intro j
     induction j with
     | zero =>
@@ -472,22 +549,29 @@ theorem diam_sq_le_geometric {C : ℕ → Set ℂ} (hC : Antitone C)
       have hjk' : j ≤ k := Nat.le_of_succ_le hjk
       have hlt : s j < s (j + 1) := hs (Nat.lt_succ_self j)
       have hnext : s j + 1 ≤ s (j + 1) := Nat.succ_le_of_lt hlt
+      have hmono : volume.real (C (s (j + 1))) ≤ volume.real (C (s j + 1)) :=
+        measureReal_mono (hsub _ _ hnext) (hbdd _).measure_lt_top.ne
       calc
-        volume.real (C (s (j + 1))) ≤ volume.real (C (s j + 1)) :=
-          measureReal_mono (hsub _ _ hnext) (hbdd _).measure_lt_top.ne
-        _ ≤ (1 - c / Real.pi) * volume.real (C (s j)) := hstep j hjk'
-        _ ≤ (1 - c / Real.pi) * ((1 - c / Real.pi) ^ j * volume.real (C 0)) :=
-          mul_le_mul_of_nonneg_left (ih hjk') hq
-        _ = (1 - c / Real.pi) ^ (j + 1) * volume.real (C 0) := by ring
+        (1 + c / Real.pi) ^ (j + 1) * volume.real (C (s (j + 1))) ≤
+            (1 + c / Real.pi) ^ (j + 1) * volume.real (C (s j + 1)) :=
+          mul_le_mul_of_nonneg_left hmono (pow_pos hq _).le
+        _ = (1 + c / Real.pi) ^ j * ((1 + c / Real.pi) * volume.real (C (s j + 1))) := by ring
+        _ ≤ (1 + c / Real.pi) ^ j * volume.real (C (s j)) :=
+          mul_le_mul_of_nonneg_left (hstep j hjk') (pow_pos hq _).le
+        _ ≤ volume.real (C 0) := ih hjk'
   have hring : volume.real (C (s k) \ C (s k + 1)) ≤ volume.real (C (s k)) :=
     measureReal_mono (fun x hx => hx.1) (hbdd (s k)).measure_lt_top.ne
-  have hsmall : c * Metric.diam (C (s k)) ^ 2 ≤ (1 - c / Real.pi) ^ k * volume.real (C 0) :=
-    ((harea k le_rfl).trans hring).trans (hind k le_rfl)
+  have hdiam : Metric.diam (C n) ≤ Metric.diam (C (s k + 1)) :=
+    Metric.diam_mono (hsub _ _ (Nat.succ_le_of_lt hkn)) (hbdd _)
+  have hsq : c * Metric.diam (C n) ^ 2 ≤ c * Metric.diam (C (s k + 1)) ^ 2 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ Metric.diam_nonneg hdiam 2) hc.le
+  rw [le_div_iff₀ (mul_pos hc (pow_pos hq k))]
   calc
-    Metric.diam (C n) ^ 2 ≤ Metric.diam (C (s k)) ^ 2 :=
-      pow_le_pow_left₀ Metric.diam_nonneg (Metric.diam_mono (hsub _ _ hkn) (hbdd _)) 2
-    _ ≤ (1 - c / Real.pi) ^ k * volume.real (C 0) / c := (le_div_iff₀' hc).2 hsmall
-    _ = (1 - c / Real.pi) ^ k * (volume.real (C 0) / c) := by rw [mul_div_assoc]
+    Metric.diam (C n) ^ 2 * (c * (1 + c / Real.pi) ^ k) =
+        (1 + c / Real.pi) ^ k * (c * Metric.diam (C n) ^ 2) := by ring
+    _ ≤ (1 + c / Real.pi) ^ k * volume.real (C (s k)) :=
+      mul_le_mul_of_nonneg_left ((hsq.trans (harea k le_rfl)).trans hring) (pow_pos hq k).le
+    _ ≤ volume.real (C 0) := hind k le_rfl
 
 /-! ## Three examples -/
 
