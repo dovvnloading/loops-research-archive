@@ -6951,6 +6951,7 @@
         "contDiff_orbit",
         "expands",
         "ray_uniform",
+        "landing_uniform",
         "landing_stable",
         "together_locally_constant",
         "tangent_separates",
@@ -7031,6 +7032,48 @@
         "eq_of_mixed_unbounded",
         "shrinking_connected_nhds_of_mixed_unbounded",
         "not_converges_of_bounded_products"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "limbs-near-cardioid-20261227": {
+    "guide": "contributions/limbs_near_cardioid_20261227/NOTE.md#limbs-near-cardioid-20261227",
+    "theorems": {
+      "formalization/weighted/LimbEstimate.lean": [
+        "le_area_image",
+        "length_area_sum",
+        "ray_log",
+        "drift",
+        "drift_arith",
+        "ray_separated",
+        "multiplier_inequality",
+        "Lands.iterate",
+        "orbit_of_fixed",
+        "deriv_orbit_of_fixed",
+        "directions_injective",
+        "norm_fixed_le",
+        "log_near",
+        "strip_convex",
+        "strip_isOpen",
+        "mem_strip_of_im",
+        "strip_shift",
+        "lower_isPreconnected",
+        "HasDrift.unique",
+        "HasDrift.square",
+        "HasDrift.iterate",
+        "near_linear",
+        "ray_close",
+        "ofReal_mem_strip",
+        "exp_ofReal_ray",
+        "drift_continuous",
+        "exists_drift",
+        "root_estimate",
+        "multiplier_near_root",
+        "dist_cardioid",
+        "limb_near_cardioid",
+        "limb_diameter"
       ]
     },
     "obligations": [
