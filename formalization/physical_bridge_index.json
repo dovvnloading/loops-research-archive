@@ -7237,5 +7237,40 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "component-edges-20261227": {
+    "guide": "contributions/component_edges_20261227/NOTE.md#component-edges-20261227",
+    "theorems": {
+      "formalization/weighted/ComponentEdges.lean": [
+        "exists_zero_of_sides",
+        "linear_bound",
+        "ray_ne",
+        "meeting_approx",
+        "exists_meeting",
+        "no_faster_turn",
+        "drift_eq_of_common_point",
+        "HasDrift.mul",
+        "rate_unique",
+        "exists_connected_to_boundary",
+        "exists_connected_side",
+        "exists_rooted",
+        "Rooted.unique",
+        "Rooted.near",
+        "Rooted.near_circle",
+        "Rooted.eventually",
+        "rooted_constant",
+        "exists_analytic_motion",
+        "multiplier_not_constant",
+        "exists_small_pieces",
+        "bounded_isClosed",
+        "exists_bridge",
+        "exists_connected_nhds_of_irrational",
+        "shrinking_connected_nhds_of_nonrepelling",
+        "exists_edge_parameter"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
