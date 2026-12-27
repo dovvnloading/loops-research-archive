@@ -7124,5 +7124,42 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "fast-satellites-20261227": {
+    "guide": "contributions/fast_satellites_20261227/NOTE.md#fast-satellites-20261227",
+    "theorems": {
+      "formalization/weighted/FastSatellites.lean": [
+        "exists_far_point",
+        "exists_direction",
+        "small_on_connected",
+        "natDegree_le_of_growth",
+        "HasDrift.step",
+        "HasDrift.along",
+        "orbit_add'",
+        "orbit_mul_of_fixed",
+        "deriv_orbit_mul_of_fixed",
+        "deriv_orbit_succ",
+        "orbit_ne_zero_of_deriv",
+        "directions_injective_mul",
+        "multiplier_near_satellite_root",
+        "norm_periodic_le",
+        "norm_multiplier_le",
+        "eval_multiplierPoly",
+        "norm_eval_multiplierPoly_le",
+        "norm_eval_multiplierPoly_small",
+        "natDegree_multiplierPoly_le",
+        "one_le_eval_multiplierPoly_zero",
+        "diameter_of_near_multiplier",
+        "continuous_deriv_orbit",
+        "fixed_of_together",
+        "attached_stable",
+        "isPiece_attached",
+        "exists_small_connected_nhds",
+        "shrinking_connected_nhds_of_fastSatellite"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
