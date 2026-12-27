@@ -114,6 +114,7 @@ formalization/weighted/CollarShellMetric.lean	METADATA
 formalization/weighted/CollarStraightLength.lean	METADATA
 formalization/weighted/CompactObstacleRemainder.lean	METADATA
 formalization/weighted/ConnectedBinaryCoding.lean	METADATA
+formalization/weighted/CopyShapeRoute.lean	METADATA
 formalization/weighted/CrestConformalModulus.lean	METADATA
 formalization/weighted/CrestEndpointQuantitative.lean	ALL-PATHS
 formalization/weighted/CrestFirstExit.lean	METADATA
@@ -140,6 +141,7 @@ formalization/weighted/DepthGateTower.lean	DEPTH
 formalization/weighted/DepthThreeClosure.lean	METADATA
 formalization/weighted/DepthThreeReal.lean	METADATA
 formalization/weighted/DepthThreeRemainder.lean	METADATA
+formalization/weighted/DisjointDiscShrinking.lean	METADATA
 formalization/weighted/FiniteFirstReturnBounds.lean	METADATA
 formalization/weighted/FiniteMarkovCorrelation.lean	FINITE-CORRELATION CLONE-OBSERVABLE RANDOM-CLOCK
 formalization/weighted/FiniteMarkovFibers.lean	REAL-FIBERS

@@ -7079,5 +7079,50 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "disjoint-disc-shrinking-20261226": {
+    "guide": "contributions/disjoint_disc_shrinking_20261226/NOTE.md#disjoint-disc-shrinking-20261226",
+    "theorems": {
+      "formalization/weighted/DisjointDiscShrinking.lean": [
+        "sum_sq_radius_le",
+        "finite_large_radius",
+        "card_mul_sq_le",
+        "finite_large_diam",
+        "tendsto_diam_cofinite",
+        "tendsto_diam_along",
+        "tendsto_diam_of_antitone",
+        "subsingleton_iInter_of_tendsto",
+        "tendsto_diam_of_frequently_bounded_shape",
+        "pairwiseDisjoint_of_subset_sdiff",
+        "tendsto_diam_of_room",
+        "tendsto_diam_of_room_around_next",
+        "exists_disc_avoiding",
+        "exists_boundedShape_of_tendsto",
+        "tendsto_diam_iff_exists_disjoint_discs",
+        "tendsto_diam_of_not_summable_area",
+        "area_bound_of_disc",
+        "diam_sq_le_geometric",
+        "exists_shrinking_model",
+        "shape_bound_needed",
+        "disjoint_discs_needed",
+        "connected_basis_of_tendsto_diam",
+        "connected_basis_of_boundedShape"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "copy-shape-route-20261227": {
+    "guide": "contributions/copy_shape_route_20261227/NOTE.md#copy-shape-route-20261227",
+    "theorems": {
+      "formalization/weighted/CopyShapeRoute.lean": [
+        "tendsto_diam",
+        "shrinking_connected_nhds_of_boundedShape"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
