@@ -6655,5 +6655,39 @@
     "obligations": [
       "MLC"
     ]
+  },
+  "mandelbrot-connected-20261227": {
+    "guide": "contributions/mandelbrot_connected_20261227/NOTE.md#mandelbrot-connected-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotConnected.lean": [
+        "isPreconnected_preimage_quadratic",
+        "lt_norm_step",
+        "isPreconnected_sublevel",
+        "parameterEscape_le_escape",
+        "escape_of_orbit_eq_zero",
+        "exists_iterate_level",
+        "exists_escape_path",
+        "eq_zero_of_exp_eq_one",
+        "eq_of_exp_eq_one",
+        "HasLog.mul",
+        "hasLog_ratio",
+        "hasLog_factor",
+        "hasLog_multiset",
+        "exists_roots",
+        "exists_far",
+        "tendsto_ratio",
+        "mem_slitPlane_of_near_one",
+        "exists_normalized_log",
+        "exists_parameter_log",
+        "card_eq_zero_of_log",
+        "exists_parameter_roots",
+        "orbit_ne_zero_of_split",
+        "isPreconnected_parameterEscape_zero",
+        "mandelbrot_isConnected"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
