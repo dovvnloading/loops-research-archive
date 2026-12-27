@@ -3,7 +3,7 @@ import MandelbrotConnected
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 /-!
-# What is left of local connectivity: periodic rays must tell parameters apart
+# Small connected neighborhoods from periodic rays
 
 1. `exists_connected_nhds_of_finiteCut`: in a compact connected Hausdorff space, if finite sets
    cut every other point from `c`, then `c` has arbitrarily small connected neighborhoods.
@@ -313,7 +313,7 @@ theorem finiteCut_of_toldApart {c x : QuadraticTwinMLC.mandelbrot} (h : ToldApar
     tauto
   · tauto
 
-/-- **What is left of local connectivity at `c`.**  If periodic rays tell `c` apart from every
+/-- **Neighborhoods from periodic rays.**  If periodic rays tell `c` apart from every
 other parameter of the Mandelbrot set, then `c` has a decreasing basis of connected
 neighborhoods whose diameters tend to zero. -/
 theorem shrinking_connected_nhds_of_toldApart (c : QuadraticTwinMLC.mandelbrot)

@@ -7,7 +7,7 @@ human_review: none
 
 <a id="portrait-rigidity-20261227"></a>
 
-# Small connected neighborhoods from periodic rays, and the one input that is left
+# Small connected neighborhoods from periodic rays
 
 Ledger statement being addressed:
 
@@ -21,7 +21,7 @@ Let \(\mathcal M\) be this archive's Mandelbrot set and \(f_c(z)=z^2+c\). Call a
 2. **Conditional.** If the class of \(c\) is \(\{c\}\), then \(c\) has a decreasing basis of connected relative neighborhoods in \(\mathcal M\) whose diameters tend to zero.
 3. **Proved, and it limits the method.** A connected subset of \(\mathcal M\) that contains \(c\) and no tangent parameter, for any period, lies in the class of \(c\).
 
-How this maps to the row: statement 2 is a trivial-fiber theorem in the sense of the row, and it applies to this archive's set with one input.
+How this maps to the row: statement 2 is a trivial-fiber theorem in the sense of the row, and it applies to this archive's set. Its hypothesis is an input that the archive does not have at any parameter.
 
 | Step of the row | Status here |
 | --- | --- |
@@ -51,7 +51,9 @@ No ledger row. From this archive: `FirstMandelbrotCut`, whose packet comes befor
 
 ## Boundary
 
-- It is not shown for any parameter that its class is a single point. That input is the hard part of the row, and `H4_RIGIDITY` and MLC stay open.
+- It is not shown for any parameter that its class is a single point. For infinitely renormalizable parameters that is the heart of the conjecture, not a remaining detail.
+- For the other parameters outside the closures of hyperbolic components it is a theorem of Jean-Christophe Yoccoz, which this archive cites and does not prove.
+- `H4_RIGIDITY` and MLC stay open.
 - The input fails at parameters inside a hyperbolic component, and at boundary points of one. Local connectivity there needs other arguments: it is trivial at interior points of \(\mathcal M\).
 - Statement 3 shows that more cuts of the same kind cannot supply the input. It has to come from estimates on the small copies.
 - The reading of the last table row for infinitely renormalizable \(c\) is the classical picture and is not formalized here. This archive has no construction of the small copies as subsets of \(\mathcal M\).
