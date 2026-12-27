@@ -6939,5 +6939,49 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "first-mandelbrot-cut-20261227": {
+    "guide": "contributions/first_mandelbrot_cut_20261227/NOTE.md#first-mandelbrot-cut-20261227",
+    "theorems": {
+      "formalization/weighted/FirstMandelbrotCut.lean": [
+        "Lands.unique",
+        "Lands.escape_eq_zero",
+        "Lands.fixed",
+        "Lands.repelling",
+        "contDiff_orbit",
+        "expands",
+        "ray_uniform",
+        "landing_stable",
+        "together_locally_constant",
+        "tangent_separates",
+        "orbit_conj",
+        "escape_conj",
+        "conj_mem_bounded",
+        "conj_mem_basin",
+        "phi_conj",
+        "psi_conj",
+        "ray_conj",
+        "Lands.conj",
+        "third_cube",
+        "norm_third",
+        "third_period",
+        "third_conj",
+        "third_ne",
+        "norm_conj_third",
+        "conj_third_period",
+        "third_lands_re",
+        "deriv_orbit_two",
+        "orbit_two_fixed",
+        "tangent_two",
+        "conj_quarter",
+        "third_locally_constant",
+        "third_together",
+        "third_not_together",
+        "cutFrom_three_quarters"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }

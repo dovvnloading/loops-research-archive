@@ -144,6 +144,7 @@ formalization/weighted/FiniteFirstReturnBounds.lean	METADATA
 formalization/weighted/FiniteMarkovCorrelation.lean	FINITE-CORRELATION CLONE-OBSERVABLE RANDOM-CLOCK
 formalization/weighted/FiniteMarkovFibers.lean	REAL-FIBERS
 formalization/weighted/FiniteThreeReturnCollars.lean	METADATA
+formalization/weighted/FirstMandelbrotCut.lean	METADATA
 formalization/weighted/FullCloneCharpoly.lean	CLONE EDGE
 formalization/weighted/FullCloneCorrelation.lean	CLONE-OBSERVABLE
 formalization/weighted/FullCloneEigen.lean	CLONE EDGE
