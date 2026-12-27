@@ -6637,5 +6637,23 @@
       "KKL_STATIONARY_SELECTED_PREDECESSOR_MARKED_COMPONENT_INCIDENCE",
       "KKL_STATIONARY_NONLC_SELECTED_GEOMETRIC_CONTINUUM_LIFT"
     ]
+  },
+  "mandelbrot-standard-form-20261226": {
+    "guide": "contributions/mandelbrot_standard_form_20261226/NOTE.md#mandelbrot-standard-form-20261226",
+    "theorems": {
+      "formalization/weighted/MandelbrotStandardForm.lean": [
+        "orbit_eq_iterate",
+        "mem_mandelbrot_iff",
+        "mandelbrot_eq_bounded_orbit",
+        "locallyConnectedSpace_iff_bounded_orbit",
+        "locallyConnectedAt_of",
+        "exists_shrinking_connected_basis_of",
+        "exists_connected_nhds_subset_of_shrinking",
+        "locallyConnectedSpace_iff_shrinking_connected_nhds"
+      ]
+    },
+    "obligations": [
+      "MLC"
+    ]
   }
 }
