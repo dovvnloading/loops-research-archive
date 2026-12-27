@@ -6655,5 +6655,39 @@
     "obligations": [
       "MLC"
     ]
+  },
+  "cutpoint-separation-20261226": {
+    "guide": "contributions/cutpoint_separation_20261226/NOTE.md#cutpoint-separation-20261226",
+    "theorems": {
+      "formalization/weighted/CutpointSeparation.lean": [
+        "separated_iff_cutFiber_eq",
+        "isPreconnected_inter_compl",
+        "isPreconnected_inter_singleton",
+        "isPreconnected_biInter_compl",
+        "exists_connected_nhds_subset_of_cuts",
+        "exists_connected_nhds_subset",
+        "hasBasis_connected_nhds",
+        "separated_of_cuts",
+        "not_separated_of_mem_uncut",
+        "exists_shrinking_connected_nhds",
+        "mandelbrot_shrinking_connected_nhds",
+        "realOrbit_abs_le",
+        "orbit_ofReal",
+        "ofReal_mem_mandelbrot",
+        "neg_two_mem",
+        "norm_le_two",
+        "neg_two_lt_re",
+        "escape_neg_two_pos",
+        "eventually_escape_off_real_line",
+        "exists_real_parameter",
+        "exists_orbit_off_real_line",
+        "exists_vertical_cut",
+        "separated_neg_two",
+        "neg_two_shrinking_connected_nhds"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
