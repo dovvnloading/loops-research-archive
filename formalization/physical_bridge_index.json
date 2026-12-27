@@ -7323,5 +7323,44 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "uniform-multiplier-chart-20261227": {
+    "guide": "contributions/uniform_multiplier_chart_20261227/NOTE.md#uniform-multiplier-chart-20261227",
+    "theorems": {
+      "formalization/weighted/UniformMultiplierChart.lean": [
+        "continuous_mult",
+        "continuous_orbit₂",
+        "exists_motion",
+        "analyticAt_mult",
+        "ne_one_of_near",
+        "isClosed_curve",
+        "isCompact_curve",
+        "NoStall.local",
+        "NoStall.exists_injOn",
+        "NoStall.image_mem",
+        "NoStall.covering",
+        "NoStall.exists_chart",
+        "deriv_le_of_area",
+        "nearly_constant",
+        "norm_le_four",
+        "norm_le_three_of_attracting",
+        "mem_attrExact",
+        "finite_large_attrExact",
+        "Margin.noStall",
+        "Margin.shrink",
+        "isOpen_component",
+        "attachedCurve.near",
+        "attachedCurve.persists",
+        "attachedCurve.of_closure",
+        "attachedCurve.mult_eq",
+        "no_cycle_at_zero",
+        "finite_exceptional",
+        "attachedCurve.exists_connected",
+        "shrinking_connected_nhds_of_margin"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
