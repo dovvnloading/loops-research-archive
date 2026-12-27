@@ -6816,5 +6816,24 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "exterior-series-identified-20261227": {
+    "guide": "contributions/exterior_series_identified_20261227/NOTE.md#exterior-series-identified-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotExteriorSeries.lean": [
+        "exterior_map_unique",
+        "exists_jet_limit",
+        "orbit_critical",
+        "IsExteriorMap.norm_eq",
+        "normalizedJet_tendsto",
+        "exists_isExteriorMap",
+        "IsExteriorMap.eqOn",
+        "taylor_logDerivative",
+        "logDerivative_no_relation"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
