@@ -124,6 +124,7 @@ formalization/weighted/CrestResponseArithmetic.lean	ALL-PATHS
 formalization/weighted/CrestResponseConstants.lean	ALL-PATHS
 formalization/weighted/CrestResponseLinearization.lean	ALL-PATHS
 formalization/weighted/CriticalReturnRelationStability.lean	METADATA
+formalization/weighted/CutpointSeparation.lean	METADATA
 formalization/weighted/CylinderCriticalHit.lean	METADATA
 formalization/weighted/DecorationBoundaryAnchor.lean	METADATA
 formalization/weighted/DecorationInteriorReturns.lean	METADATA
@@ -205,6 +206,7 @@ formalization/weighted/LimitingCrestSharpCoefficient.lean	METADATA
 formalization/weighted/LocalizationSheetKernel.lean	COVER-FIBER SHEETS CONNECTOR
 formalization/weighted/MandelbrotConnected.lean	METADATA
 formalization/weighted/MandelbrotStandardForm.lean	METADATA
+formalization/weighted/MandelbrotTip.lean	METADATA
 formalization/weighted/MarkedSlitCompression.lean	ALL-PATHS
 formalization/weighted/MarkedSlitDiskHomotopy.lean	SLIT-CLASSES
 formalization/weighted/MarkedSlitTransport.lean	SLIT-CLASSES
