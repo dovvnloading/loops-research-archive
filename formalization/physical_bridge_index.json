@@ -6655,5 +6655,42 @@
     "obligations": [
       "MLC"
     ]
+  },
+  "cut-point-nest-20261226": {
+    "guide": "contributions/cut_point_nest_20261226/NOTE.md#cut-point-nest-20261226",
+    "theorems": {
+      "formalization/weighted/CutPointNest.lean": [
+        "isPreconnected_union_of_separated_compl",
+        "isPreconnected_compl_connectedComponentIn",
+        "mem_connectedComponentIn_of_mem_closure",
+        "isClosed_insert_connectedComponentIn",
+        "connectedComponentIn_mem_nhds_of_separated",
+        "exists_relClopen_of_component_subset",
+        "isPreconnected_inter_insert",
+        "traceNhd_univ",
+        "traceNhd_inter",
+        "exists_traceNhd_disjoint_compact",
+        "exists_closed_connected_nhds_of_traceNhd",
+        "cutPointSeparates_of_open_pieces",
+        "traceNhd_insert_connectedComponentIn",
+        "exists_closed_connected_nhds_subset",
+        "hasBasis_closed_connected_nhds_of_nest",
+        "locallyConnectedSpace_of_cutPoints",
+        "isPreconnected_inter_compl_of_frontier",
+        "traceNhd_compl_of_frontier",
+        "exists_closed_connected_nhds_subset_of_frontier",
+        "cutPointSeparates_of_frontier",
+        "tendsto_diam_of_hasAntitoneBasis",
+        "exists_shrinking_basis_of_hasBasis",
+        "exists_frontier_cut_of_planeCut",
+        "mandelbrot_connected_nhds_subset_of_planeCuts",
+        "mandelbrot_shrinking_basis_of_trivial_fiber",
+        "mandelbrot_shrinking_basis_of_nest",
+        "mandelbrot_shrinking_basis_of_component_nest"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
