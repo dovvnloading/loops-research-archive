@@ -657,6 +657,7 @@ theorem one_le_multiplier : 1 ≤ ‖deriv (orbit c n) y‖ := by
   have h4 : ray c e s = y := sub_eq_zero.1 (norm_eq_zero.1 (le_antisymm h3 (norm_nonneg _)))
   exact psi_not_mem hc (one_lt_exp_mul he (by rw [Complex.ofReal_re]; exact hs0)) hy0 h4
 
+omit hper hfix hy0 in
 /-- The ray approaches its landing point uniformly in the sector `0 ≤ arg ζ ≤ 1`. -/
 theorem ray_sector_tendsto {ε : ℝ} (hε : 0 < ε) : ∃ a : ℝ, ∀ u : ℂ, u.re ≤ a →
     u.im ∈ Icc (0 : ℝ) 1 → ‖ray c e (Complex.exp u) - y‖ < ε := by
@@ -737,7 +738,7 @@ theorem multiplier_eq_one (hn : 0 < n) (hl : ‖deriv (orbit c n) y‖ = 1) :
     have hd := (differentiable_orbit c n y).hasDerivAt
     have h1 := (hasDerivAt_iff_isLittleO.1 hd).def hη
     obtain ⟨ε, hε, h2⟩ := Metric.eventually_nhds_iff.1 h1
-    obtain ⟨a, ha⟩ := ray_sector_tendsto hc he hper hfix hy0 hy hε
+    obtain ⟨a, ha⟩ := ray_sector_tendsto hc he hy hε
     refine ⟨a, fun u hu hv => ?_⟩
     have h3 : ‖g (ray c e (Complex.exp u)) - g y - (ray c e (Complex.exp u) - y) • lam‖ ≤
         η * ‖ray c e (Complex.exp u) - y‖ := h2 (by rw [dist_eq_norm]; exact ha u hu hv)

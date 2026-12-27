@@ -123,11 +123,12 @@ theorem ray_uniform {c₀ e : ℂ} (hc₀ : c₀ ∈ bounded) (he : ‖e‖ = 1)
       exact this.tendsto (c₀, s)
     exact h3.eventually h2
 
-/-- **Landing at a repelling point persists**, and the landing point moves continuously. -/
-theorem landing_stable {c₀ e y₀ : ℂ} (hc₀ : c₀ ∈ bounded) (he : ‖e‖ = 1) {n : ℕ} (hn : 0 < n)
+/-- Near a parameter where a periodic ray lands at a repelling point, the low part of the ray stays
+close to that point, uniformly in the parameter. -/
+theorem landing_uniform {c₀ e y₀ : ℂ} (hc₀ : c₀ ∈ bounded) (he : ‖e‖ = 1) {n : ℕ} (hn : 0 < n)
     (hper : e ^ 2 ^ n = e) (hy₀ : Lands c₀ e y₀) (hl : 1 < ‖deriv (orbit c₀ n) y₀‖)
     {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ c in 𝓝[bounded] c₀, ∃ y, ‖y - y₀‖ < ε ∧ Lands c e y := by
+    ∃ x > 0, ∀ᶠ c in 𝓝[bounded] c₀, ∀ s : ℝ, 0 < s → s ≤ x → ‖ray c e s - y₀‖ < ε := by
   have hfix := hy₀.fixed hc₀ he hper
   obtain ⟨q, hq, r₀, hr₀, hexp⟩ := expands hl
   set r := min ε r₀ / 2 with hr
@@ -155,6 +156,7 @@ theorem landing_stable {c₀ e y₀ : ℂ} (hc₀ : c₀ ∈ bounded) (he : ‖e
   have h3 : ∀ᶠ c in 𝓝[bounded] c₀, ‖c - c₀‖ < r₀ :=
     Filter.Eventually.filter_mono nhdsWithin_le_nhds
       (Filter.mem_of_superset (Metric.ball_mem_nhds c₀ hr₀) fun c hc => mem_ball_iff_norm.1 hc)
+  refine ⟨x, hx0, ?_⟩
   filter_upwards [h1, h2, h3, self_mem_nhdsWithin] with c h1 h2 h3 hc
   have hcontr : ∀ s : ℝ, 0 < s → ‖ray c e ((d * s : ℝ) : ℂ) - y₀‖ < r → ‖ray c e s - y₀‖ < r₀ →
       ‖ray c e s - y₀‖ < r := by
@@ -205,17 +207,26 @@ theorem landing_stable {c₀ e y₀ : ℂ} (hc₀ : c₀ ∈ bounded) (he : ‖e
           _ ≤ x := div_le_self hx0.le (one_le_pow₀ hd1.le)
       have := hcontr u hu0 (ih _ ⟨hup u (ht.1.trans hu.1), hdu⟩) (by rw [hur]; exact hrr)
       exact absurd hur this.ne
-  obtain ⟨y, -, -, hy⟩ := ray_lands hc he hn hper
-  refine ⟨y, lt_of_le_of_lt ?_ hrε, hy⟩
-  refine le_of_tendsto ((hy.sub_const y₀).norm) ?_
-  filter_upwards [Ioo_mem_nhdsGT hx0] with s hs
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (div_pos hs.1 hx0) (inv_lt_one_of_one_lt₀ hd1)
-  refine (hall k s ⟨?_, hs.2.le⟩).le
+  intro s hs0 hsx
+  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (div_pos hs0 hx0) (inv_lt_one_of_one_lt₀ hd1)
+  refine (hall k s ⟨?_, hsx⟩).trans hrε
   rw [inv_pow, lt_div_iff₀ hx0, inv_mul_eq_div] at hk
   refine le_trans ?_ hk.le
   gcongr
   · exact hd1.le
   · omega
+
+/-- **Landing at a repelling point persists**, and the landing point moves continuously. -/
+theorem landing_stable {c₀ e y₀ : ℂ} (hc₀ : c₀ ∈ bounded) (he : ‖e‖ = 1) {n : ℕ} (hn : 0 < n)
+    (hper : e ^ 2 ^ n = e) (hy₀ : Lands c₀ e y₀) (hl : 1 < ‖deriv (orbit c₀ n) y₀‖)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ c in 𝓝[bounded] c₀, ∃ y, ‖y - y₀‖ < ε ∧ Lands c e y := by
+  obtain ⟨x, hx0, hx⟩ := landing_uniform hc₀ he hn hper hy₀ hl (half_pos hε)
+  filter_upwards [hx, self_mem_nhdsWithin] with c h hc
+  obtain ⟨y, -, -, hy⟩ := ray_lands hc he hn hper
+  refine ⟨y, lt_of_le_of_lt ?_ (half_lt_self hε), hy⟩
+  refine le_of_tendsto ((hy.sub_const y₀).norm) ?_
+  filter_upwards [Ioo_mem_nhdsGT hx0] with s hs using (h s hs.1 hs.2.le).le
 
 /-- **The pattern in which periodic rays land together is locally constant** away from the
 parameters with a fixed point of multiplier one. -/
