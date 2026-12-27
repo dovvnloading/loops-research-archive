@@ -209,6 +209,7 @@ formalization/weighted/LocalizationSheetKernel.lean	COVER-FIBER SHEETS CONNECTOR
 formalization/weighted/MandelbrotConnected.lean	METADATA
 formalization/weighted/MandelbrotExterior.lean	METADATA
 formalization/weighted/MandelbrotExteriorSeries.lean	METADATA
+formalization/weighted/MandelbrotFibers.lean	METADATA
 formalization/weighted/MandelbrotRays.lean	METADATA
 formalization/weighted/MandelbrotStandardForm.lean	METADATA
 formalization/weighted/MandelbrotTip.lean	METADATA

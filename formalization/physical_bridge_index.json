@@ -7010,5 +7010,31 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "connected-fibers-20261227": {
+    "guide": "contributions/connected_fibers_20261227/NOTE.md#connected-fibers-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotFibers.lean": [
+        "finiteCut_iff",
+        "isPiece_univ",
+        "IsPiece.inter",
+        "IsPiece.exists_connected",
+        "finiteFiber_isPreconnected",
+        "self_mem_finiteFiber",
+        "mem_fiber_self",
+        "fiber_subset_portraitClass",
+        "fiber_isPreconnected",
+        "fiber_eq_singleton_of_isolated",
+        "shrinking_connected_nhds_of_fiber",
+        "shrinking_connected_nhds_of_mixed_susceptibility",
+        "shrinking_connected_nhds_of_mixed_growth",
+        "eq_of_mixed_unbounded",
+        "shrinking_connected_nhds_of_mixed_unbounded",
+        "not_converges_of_bounded_products"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
