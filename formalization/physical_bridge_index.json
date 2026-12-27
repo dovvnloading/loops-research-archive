@@ -6690,5 +6690,50 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "mandelbrot-exterior-20261227": {
+    "guide": "contributions/mandelbrot_exterior_20261227/NOTE.md#mandelbrot-exterior-20261227",
+    "theorems": {
+      "formalization/weighted/MandelbrotExterior.lean": [
+        "norm_orbit_lower",
+        "log_le_parameterEscape",
+        "norm_le_three_of_zero",
+        "tendsto_parameterEscape",
+        "differentiable_critical",
+        "exists_unbounded",
+        "eq_zero_of_log",
+        "exists_parameter_factors",
+        "ne_zero_of_escape",
+        "orbit_ne_zero",
+        "eventually_level",
+        "exists_level_log",
+        "exists_log",
+        "differentiableAt_of_exp",
+        "ratio_le_of_far",
+        "exists_ratio_le",
+        "tendsto_ratio_zero",
+        "continuous_critical",
+        "log_step_level",
+        "exists_limit_log",
+        "isOpen_escaping",
+        "dslope_symm",
+        "eq_of_dslope_eq_zero",
+        "exists_injOn_nhds",
+        "injective_near_infinity",
+        "not_eventually_const",
+        "frequently_escape_lt",
+        "collision_propagates",
+        "eventually_dslope_ne_zero",
+        "dslope_ne_zero",
+        "isPreconnected_outside",
+        "surjOn_outside",
+        "exists_uniformization",
+        "compl_mandelbrot",
+        "mandelbrot_exterior_uniformization"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
