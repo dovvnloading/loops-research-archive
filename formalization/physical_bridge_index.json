@@ -6686,6 +6686,7 @@
         "mandelbrot_connected_nhds_subset_of_planeCuts",
         "mandelbrot_shrinking_basis_of_trivial_fiber",
         "mandelbrot_shrinking_basis_of_nest",
+        "mandelbrot_shrinking_basis_of_small_diameters",
         "mandelbrot_shrinking_basis_of_component_nest"
       ]
     },

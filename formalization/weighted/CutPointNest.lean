@@ -182,8 +182,8 @@ theorem connectedComponentIn_mem_nhds_of_separated [PreconnectedSpace X] {c p q 
 
 /-! ### Connected traces -/
 
-/-- In a compact set `K`, a component that lies in an open set `W` lies in a relatively
-clopen subset of `K` that is still inside `W`. -/
+/-- Let the component of `z` in a compact set `K` lie in an open set `W`.  Then some
+relatively clopen subset of `K` contains `z` and lies in `W`. -/
 theorem exists_relClopen_of_component_subset [T2Space X] {K W : Set X} (hK : IsCompact K)
     (hW : IsOpen W) {z : X} (hz : z ∈ K) (hsub : connectedComponentIn K z ⊆ W) :
     ∃ O G : Set X, IsClosed O ∧ IsOpen G ∧ z ∈ O ∧ O ⊆ W ∧ O = K ∩ G := by
@@ -714,6 +714,24 @@ theorem mandelbrot_shrinking_basis_of_nest
     exact hall ⟨n, hn⟩
   obtain ⟨n, hn⟩ := hex
   exact hcut n x hx hn
+
+/-- The nest in terms of diameters.  Let `C n` be subsets of the Mandelbrot set that contain
+`c` and whose diameters tend to zero.  Suppose that every parameter outside some `C n` can be
+cut off from `c`.  Then `c` has the shrinking connected neighborhood basis. -/
+theorem mandelbrot_shrinking_basis_of_small_diameters
+    (hconn : IsConnected QuadraticTwinMLC.mandelbrot) (c : QuadraticTwinMLC.mandelbrot)
+    (C : ℕ → Set ℂ) (hsub : ∀ n, C n ⊆ QuadraticTwinMLC.mandelbrot)
+    (hmem : ∀ n, (c : ℂ) ∈ C n)
+    (hcut : ∀ n, ∀ x ∈ QuadraticTwinMLC.mandelbrot, x ∉ C n → PlaneCut (c : ℂ) x)
+    (hdiam : Tendsto (fun n => Metric.diam (C n)) atTop (𝓝 0)) :
+    ∃ V : ℕ → Set QuadraticTwinMLC.mandelbrot,
+      (∀ n, V n ∈ 𝓝 c ∧ IsClosed (V n) ∧ IsConnected (V n)) ∧
+      (𝓝 c).HasAntitoneBasis V ∧ Tendsto (fun n => Metric.diam (V n)) atTop (𝓝 0) := by
+  refine mandelbrot_shrinking_basis_of_nest hconn c C hcut fun x _ hx => ?_
+  have hle : ∀ n, dist x (c : ℂ) ≤ Metric.diam (C n) := fun n =>
+    Metric.dist_le_diam_of_mem
+      (QuadraticTwinMLC.mandelbrot_isCompact.isBounded.subset (hsub n)) (hx n) (hmem n)
+  exact dist_le_zero.mp (ge_of_tendsto' hdiam hle)
 
 /-- The same conclusion from the weaker separation by components, for sets `C n` inside the
 Mandelbrot set. -/

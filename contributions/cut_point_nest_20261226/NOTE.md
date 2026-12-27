@@ -38,7 +38,7 @@ All theorems are in [CutPointNest.lean](../../formalization/weighted/CutPointNes
 3. **Intersections stay connected.** Add \(p\) to the component of \(c\) in step 2. The result is closed and meets every closed connected set through \(c\) in a connected set (`isPreconnected_inter_insert`). This property passes to finite intersections (`traceNhd_inter`).
 4. **Compactness.** Let \(U\) be an open set around \(c\) and \(x\notin U\). Take \(p\) that separates \(x\) from \(c\), then \(q\) that separates \(p\) from \(c\). The set in step 3 does not contain \(x\). Finitely many of these sets have their intersection inside \(U\), and that intersection is a closed connected neighborhood of \(c\) (`exists_closed_connected_nhds_subset`, `hasBasis_closed_connected_nhds_of_nest`).
 5. **Local form.** If the separation is by open sets with at most one frontier point, the complements of these sets have the property in step 3 directly. Only the points outside \(U\) are then used (`exists_closed_connected_nhds_subset_of_frontier`).
-6. **The Mandelbrot set.** `mandelbrot_shrinking_basis_of_nest` is the claim with conditions 1 to 3. `mandelbrot_shrinking_basis_of_trivial_fiber` is the case of a trivial fiber, and `mandelbrot_connected_nhds_subset_of_planeCuts` is the version without condition 3. `mandelbrot_shrinking_basis_of_component_nest` uses the weaker separation by components.
+6. **The Mandelbrot set.** `mandelbrot_shrinking_basis_of_nest` is the claim with conditions 1 to 3. `mandelbrot_shrinking_basis_of_trivial_fiber` is the case of a trivial fiber, and `mandelbrot_connected_nhds_subset_of_planeCuts` is the version without condition 3. `mandelbrot_shrinking_basis_of_small_diameters` replaces condition 3 by diameters of the \(C_n\) that tend to zero, and `mandelbrot_shrinking_basis_of_component_nest` uses the weaker separation by components.
 
 Separation by components is the weakest reading of "\(p\) separates \(x\) from \(c\)". `cutPointSeparates_of_open_pieces` and `cutPointSeparates_of_frontier` show that the usual stronger readings imply it. As a check, `locallyConnectedSpace_of_cutPoints` recovers a classical fact: a compact connected Hausdorff space in which any two points are separated by a third is locally connected.
 
@@ -55,7 +55,7 @@ The theorems use no ledger row and no outside theorem beyond Mathlib. The file i
 | F0. \(\mathcal M\) is connected. | `hconn` | Theorem of Douady and Hubbard. Not formalized in this archive. |
 | F1. \(c\) lies in a sequence of small copies \(\mathcal M_n\). | the sequence `C` | Known, from Douady and Hubbard's theory of small copies. Not formalized here. |
 | F2. For every \(n\) and every \(x\in\mathcal M\setminus\mathcal M_n\) there is a point \(p\in\mathcal M_n\), different from \(c\), where two parameter rays land that, together with \(p\), separate \(x\) from \(c\). | `hcut` | Known, see below. Not formalized here. |
-| F3. \(\bigcap_n\mathcal M_n=\{c\}\). | `hinter` | **Open in general.** |
+| F3. \(\bigcap_n\mathcal M_n=\{c\}\), or that the diameters of the \(\mathcal M_n\) tend to zero. | `hinter` or `hdiam` | **Open in general.** |
 
 About F2:
 
@@ -72,7 +72,7 @@ So F3 is the only part that would have to come from `H1_MARKED_CONSTRUCTION`, `M
 - This proves local connectivity at no parameter. It proves none of H1 to H4 and it does not prove MLC. No ledger status should change.
 - F0 to F2 are quoted from memory. Their wording was not compared with the papers, and they would need a source check before a ledger row could rest on them.
 - Without F3 the theorem gives less: by F0 to F2, every open set around \(\bigcap_n\mathcal M_n\) contains a connected relative neighborhood of \(c\).
-- The converse is not claimed. Local connectivity at \(c\) is not shown to imply F3.
+- The converse is not claimed, and it fails for general spaces. Take the comb \(\{0\}\times[0,1]\,\cup\,[0,1]\times\{0\}\,\cup\,\bigcup_{n\ge1}\{1/n\}\times[0,1]\), let \(c\) be its corner, and let \(C_n\) be the part with first coordinate at most \(1/n\). The points outside \(C_n\) are separated from \(c\) by points of the base, and \(c\) has small connected neighborhoods, but \(\bigcap_n C_n\) is a whole segment.
 - The neighborhoods are closed and connected. Open connected neighborhoods cannot be promised from hypotheses at one point: the infinite broom satisfies them at its limit point and has no small open connected neighborhood there.
 - Connectedness of \(X\) cannot be dropped. The set \(\{0\}\cup\{1/n:n\ge1\}\) with \(c=0\) satisfies the other hypotheses.
 
