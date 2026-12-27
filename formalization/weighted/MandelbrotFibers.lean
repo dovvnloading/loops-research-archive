@@ -72,15 +72,15 @@ theorem IsPiece.inter {c : X} {U V : Set X} (hU : IsPiece c U) (hV : IsPiece c V
   · exact Or.inr ⟨h2, fun h' => hy' ⟨h, h'⟩⟩
   · exact Or.inl ⟨h1, h⟩
 
-/-- Every piece contains one with connected closure. -/
-theorem IsPiece.exists_connected [T2Space X] [CompactSpace X] [PreconnectedSpace X] {c : X}
+/-- Every piece contains one with connected closure, whose boundary lies in the old boundary. -/
+theorem IsPiece.exists_connected_boundary [T2Space X] [CompactSpace X] [PreconnectedSpace X] {c : X}
     {W : Set X} (hW : IsPiece c W) :
-    ∃ U ⊆ W, IsPiece c U ∧ IsPreconnected (closure U) := by
+    ∃ U ⊆ W, IsPiece c U ∧ IsPreconnected (closure U) ∧ closure U \ U ⊆ closure W \ W := by
   obtain ⟨hWo, hcW, hfin⟩ := hW
   rcases (closure W \ W).eq_empty_or_nonempty with he | hne
   · have hcl : IsClosed W := isClosed_of_closure_subset (sdiff_eq_empty.1 he)
     have huniv : W = univ := IsClopen.eq_univ ⟨hcl, hWo⟩ ⟨c, hcW⟩
-    refine ⟨W, subset_rfl, ⟨hWo, hcW, hfin⟩, ?_⟩
+    refine ⟨W, subset_rfl, ⟨hWo, hcW, hfin⟩, ?_, subset_rfl⟩
     rw [huniv, closure_univ]; exact isPreconnected_univ
   · set c' : closure W := ⟨c, subset_closure hcW⟩ with hc'
     have hB : {b : closure W | (b : X) ∉ W}.Finite :=
@@ -124,13 +124,21 @@ theorem IsPiece.exists_connected [T2Space X] [CompactSpace X] [PreconnectedSpace
         intro G hG hyG
         obtain ⟨w, ⟨hwG, hwO⟩, hwW⟩ := mem_closure_iff.1 y.2 (G ∩ O) (hG.inter hO) ⟨hyG, hyO⟩
         exact ⟨w, hwG, hwW, hwO⟩
-    refine ⟨W ∩ O, inter_subset_left, ⟨hWo.inter hO, ⟨hcW, hcO⟩, hfin.subset ?_⟩, ?_⟩
-    · rintro y ⟨hy, hy'⟩
+    have hsub : closure (W ∩ O) \ (W ∩ O) ⊆ closure W \ W := by
+      rintro y ⟨hy, hy'⟩
       rw [hcl] at hy
       obtain ⟨z, hz, rfl⟩ := hy
       exact ⟨z.2, fun h => hy' ⟨h, (hKO z z.2).2 hz⟩⟩
-    · rw [hcl]
-      exact isPreconnected_connectedComponent.image _ continuous_subtype_val.continuousOn
+    refine ⟨W ∩ O, inter_subset_left, ⟨hWo.inter hO, ⟨hcW, hcO⟩, hfin.subset hsub⟩, ?_, hsub⟩
+    rw [hcl]
+    exact isPreconnected_connectedComponent.image _ continuous_subtype_val.continuousOn
+
+/-- Every piece contains one with connected closure. -/
+theorem IsPiece.exists_connected [T2Space X] [CompactSpace X] [PreconnectedSpace X] {c : X}
+    {W : Set X} (hW : IsPiece c W) :
+    ∃ U ⊆ W, IsPiece c U ∧ IsPreconnected (closure U) := by
+  obtain ⟨U, h1, h2, h3, -⟩ := hW.exists_connected_boundary
+  exact ⟨U, h1, h2, h3⟩
 
 /-- The points that no finite set cuts from `c`. -/
 def finiteFiber (c : X) : Set X := {x | ¬FiniteCut c x}

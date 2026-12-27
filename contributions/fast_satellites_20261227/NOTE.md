@@ -46,7 +46,7 @@ No ledger row. From this archive: `LimbEstimate`, `FirstMandelbrotCut`, `Portrai
 
 ## Boundary
 
-- **No parameter is shown to satisfy the hypothesis for every \(\varepsilon\).** Until that is proved, the theorem might be about no parameter at all. Constructing one needs rays that land at a given repelling point, which this archive does not have.
+- **No parameter is shown here to satisfy the hypothesis for every \(\varepsilon\).** By this packet alone the theorem might be about no parameter at all. The later packet `fast_satellites_exist_20261227` constructs such parameters.
 - (F) asks for growth far beyond "the ratios are unbounded". Satellite copies with unbounded but slower ratios are not covered. Neither are bounded ratios, nor primitive copies.
 - The small copies, bound (S) of PR 376, Yoccoz's theorem, `H4_RIGIDITY` and MLC stay open.
 

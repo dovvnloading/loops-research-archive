@@ -94,6 +94,7 @@ formalization/weighted/ActualThreeReturnNormalization.lean	CONTOUR-ESCAPE
 formalization/weighted/AngularCylinderExpansion.lean	METADATA
 formalization/weighted/AtomCutDefect.lean	CUTS CREST
 formalization/weighted/AttachmentDefectLedger.lean	DEFECT
+formalization/weighted/AttractingParameters.lean	METADATA
 formalization/weighted/BinaryShiftExactness.lean	METADATA
 formalization/weighted/BinaryShiftPeriodic.lean	METADATA
 formalization/weighted/BlindInverseCloud.lean	METADATA
@@ -142,6 +143,7 @@ formalization/weighted/DepthThreeClosure.lean	METADATA
 formalization/weighted/DepthThreeReal.lean	METADATA
 formalization/weighted/DepthThreeRemainder.lean	METADATA
 formalization/weighted/DisjointDiscShrinking.lean	METADATA
+formalization/weighted/FastSatelliteParameters.lean	METADATA
 formalization/weighted/FastSatellites.lean	METADATA
 formalization/weighted/FiniteFirstReturnBounds.lean	METADATA
 formalization/weighted/FiniteMarkovCorrelation.lean	FINITE-CORRELATION CLONE-OBSERVABLE RANDOM-CLOCK

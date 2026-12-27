@@ -7019,6 +7019,7 @@
         "finiteCut_iff",
         "isPiece_univ",
         "IsPiece.inter",
+        "IsPiece.exists_connected_boundary",
         "IsPiece.exists_connected",
         "finiteFiber_isPreconnected",
         "self_mem_finiteFiber",
@@ -7144,6 +7145,8 @@
         "multiplier_near_satellite_root",
         "norm_periodic_le",
         "norm_multiplier_le",
+        "eval_multiplierPoly_roots",
+        "mem_roots_fixedPoly",
         "eval_multiplierPoly",
         "norm_eval_multiplierPoly_le",
         "norm_eval_multiplierPoly_small",
@@ -7154,6 +7157,7 @@
         "fixed_of_together",
         "attached_stable",
         "isPiece_attached",
+        "exists_small_piece",
         "exists_small_connected_nhds",
         "shrinking_connected_nhds_of_fastSatellite"
       ]
@@ -7177,6 +7181,57 @@
         "exists_basin_near",
         "lift_unique",
         "lands_of_repelling"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
+  },
+  "fast-satellites-exist-20261227": {
+    "guide": "contributions/fast_satellites_exist_20261227/NOTE.md#fast-satellites-exist-20261227",
+    "theorems": {
+      "formalization/weighted/AttractingParameters.lean": [
+        "exists_branch_step",
+        "orbit_one",
+        "orbit_succ'",
+        "exists_trap",
+        "trap_iterate",
+        "critical_tendsto",
+        "mem_bounded_of_attracting",
+        "deriv_along_cycle",
+        "attracting_unique",
+        "natDegree_multiplierPoly_le_any",
+        "eval_le_of_no_root",
+        "exists_near_multiplier",
+        "sum_inv_multiplier",
+        "exists_attracting_of_near_one",
+        "exists_motion",
+        "attr_subset_bounded",
+        "attracting_persists",
+        "isOpen_attr",
+        "limit_param",
+        "not_mem_bounded_three",
+        "multiplierPoly_three_ne",
+        "exists_multiplier_in_component",
+        "closure_component_subset",
+        "norm_le_two_of_bounded",
+        "exists_multiplier_in_closure",
+        "attr_disjoint_tangent"
+      ],
+      "formalization/weighted/FastSatelliteParameters.lean": [
+        "satellite_inequality",
+        "exists_fast_near",
+        "exists_primitive_seq",
+        "fast_bound_mono",
+        "FastAt.mono",
+        "Stage.closure_component",
+        "angle_infinite",
+        "Stage.next",
+        "Stage.exists_fastSatellite",
+        "zero_mem_mandelbrot",
+        "stage_univ",
+        "not_attr_of_fastSatellite",
+        "exists_fastSatellite"
       ]
     },
     "obligations": [

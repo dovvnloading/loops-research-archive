@@ -474,32 +474,40 @@ in the parameter `c`. -/
 noncomputable def multiplierPoly (P : ℕ) (ω : ℂ) : ℂ[X] :=
   (fixedPoly P).resultant (derivative (fixedPoly P) + C (C (1 - ω))) (2 ^ P) (2 ^ P)
 
-theorem eval_multiplierPoly {P : ℕ} (hP : 0 < P) (ω c : ℂ) :
-    ∃ s : Multiset ℂ, s.card = 2 ^ P ∧ (∀ z, z ∈ s ↔ orbit c P z = z) ∧
-      (multiplierPoly P ω).eval c = (s.map fun z => deriv (orbit c P) z - ω).prod := by
+theorem eval_multiplierPoly_roots {P : ℕ} (hP : 0 < P) (ω c : ℂ) :
+    (multiplierPoly P ω).eval c = (((fixedPoly P).map (evalRingHom c)).roots.map
+      fun z => deriv (orbit c P) z - ω).prod := by
   set p := (fixedPoly P).map (evalRingHom c) with hp
   have hm := fixedPoly_monic hP
   have hpm : p.Monic := hm.1.map _
   have hpd : p.natDegree = 2 ^ P := by rw [hp, hm.1.natDegree_map, hm.2]
-  refine ⟨p.roots, ?_, fun z => ?_, ?_⟩
-  · rw [← hpd]; exact (IsAlgClosed.splits p).natDegree_eq_card_roots.symm
-  · rw [mem_roots hpm.ne_zero, IsRoot, hp, eval_fixedPoly, sub_eq_zero]
-  · have h1 : (multiplierPoly P ω).eval c =
-        p.resultant (derivative p + C (1 - ω)) (2 ^ P) (2 ^ P) := by
-      have := resultant_map_map (fixedPoly P) (derivative (fixedPoly P) + C (C (1 - ω)))
-        (2 ^ P) (2 ^ P) (evalRingHom c)
-      rw [Polynomial.map_add, map_C, ← derivative_map] at this
-      rw [multiplierPoly, ← coe_evalRingHom, ← this, coe_evalRingHom, eval_C]
-    have h2 : (derivative p + C (1 - ω)).natDegree ≤ 2 ^ P := by
-      refine (natDegree_add_le _ _).trans (max_le ?_ (by simp))
-      exact (natDegree_derivative_le p).trans (by omega)
-    rw [h1]
-    conv_lhs => rw [← hpd]
-    rw [hpd, ← hpd, resultant_eq_prod_eval _ _ _ (by rw [hpd]; exact h2) (IsAlgClosed.splits p),
-      hpm.leadingCoeff, one_pow, one_mul]
-    congr 1
-    refine Multiset.map_congr rfl fun z _ => ?_
-    rw [eval_add, eval_C, hp, eval_derivative_fixedPoly]; ring
+  have h1 : (multiplierPoly P ω).eval c =
+      p.resultant (derivative p + C (1 - ω)) (2 ^ P) (2 ^ P) := by
+    have := resultant_map_map (fixedPoly P) (derivative (fixedPoly P) + C (C (1 - ω)))
+      (2 ^ P) (2 ^ P) (evalRingHom c)
+    rw [Polynomial.map_add, map_C, ← derivative_map] at this
+    rw [multiplierPoly, ← coe_evalRingHom, ← this, coe_evalRingHom, eval_C]
+  have h2 : (derivative p + C (1 - ω)).natDegree ≤ 2 ^ P := by
+    refine (natDegree_add_le _ _).trans (max_le ?_ (by simp))
+    exact (natDegree_derivative_le p).trans (by omega)
+  rw [h1]
+  conv_lhs => rw [← hpd]
+  rw [hpd, ← hpd, resultant_eq_prod_eval _ _ _ (by rw [hpd]; exact h2) (IsAlgClosed.splits p),
+    hpm.leadingCoeff, one_pow, one_mul]
+  congr 1
+  refine Multiset.map_congr rfl fun z _ => ?_
+  rw [eval_add, eval_C, hp, eval_derivative_fixedPoly]; ring
+
+theorem mem_roots_fixedPoly {P : ℕ} (hP : 0 < P) (c z : ℂ) :
+    z ∈ ((fixedPoly P).map (evalRingHom c)).roots ↔ orbit c P z = z := by
+  rw [mem_roots ((fixedPoly_monic hP).1.map _).ne_zero, IsRoot, eval_fixedPoly, sub_eq_zero]
+
+theorem eval_multiplierPoly {P : ℕ} (hP : 0 < P) (ω c : ℂ) :
+    ∃ s : Multiset ℂ, s.card = 2 ^ P ∧ (∀ z, z ∈ s ↔ orbit c P z = z) ∧
+      (multiplierPoly P ω).eval c = (s.map fun z => deriv (orbit c P) z - ω).prod := by
+  refine ⟨_, ?_, mem_roots_fixedPoly hP c, eval_multiplierPoly_roots hP ω c⟩
+  rw [← (IsAlgClosed.splits _).natDegree_eq_card_roots, (fixedPoly_monic hP).1.natDegree_map,
+    (fixedPoly_monic hP).2]
 
 theorem norm_eval_multiplierPoly_le {P : ℕ} (hP : 0 < P) {ω c : ℂ} (hω : ‖ω‖ = 1) {s : ℝ}
     (hs : 0 ≤ s) (hcs : ‖c‖ ≤ s ^ 2) :
@@ -729,10 +737,13 @@ theorem attached_stable {c₀ y₀ β₀ : ℂ} (hc₀ : c₀ ∈ bounded) (hy�
 
 include hP hq he hper hmin in
 /-- **The parameters attached to one root of unity form a piece of the Mandelbrot set**: an open
-set whose boundary is finite. -/
+set whose boundary consists of parameters with a multiplier one, so it is finite. -/
 theorem isPiece_attached {c : QuadraticTwinMLC.mandelbrot} {ω : ℂ}
     (hc : Attached P q e ω c) :
-    IsPiece c {x : QuadraticTwinMLC.mandelbrot | Attached P q e ω x} := by
+    IsPiece c {x : QuadraticTwinMLC.mandelbrot | Attached P q e ω x} ∧
+      closure {x : QuadraticTwinMLC.mandelbrot | Attached P q e ω x} \
+        {x : QuadraticTwinMLC.mandelbrot | Attached P q e ω x} ⊆
+          Subtype.val ⁻¹' tangent (P * q) := by
   have hn : 0 < P * q := Nat.mul_pos hP hq
   have hEq : QuadraticTwinMLC.mandelbrot = bounded := QuadraticTwinMLC.mandelbrot_eq_zero_escape
   have hstab : ∀ x : QuadraticTwinMLC.mandelbrot, ∀ y β, Lands (x : ℂ) e y →
@@ -748,12 +759,13 @@ theorem isPiece_attached {c : QuadraticTwinMLC.mandelbrot} {ω : ℂ}
     obtain ⟨β', hβ', -⟩ := exists_drift (mem_bounded w) he hper hy'
     obtain ⟨k1, k2, k3⟩ := hw y' β' hy' hβ'
     exact ⟨y', β', hy', k1, k2, hβ', k3⟩
-  refine ⟨isOpen_iff_mem_nhds.2 ?_, hc, ?_⟩
-  · rintro x ⟨y, β, hy, hfix, hl, hβ, rfl⟩
+  suffices h : closure {x : QuadraticTwinMLC.mandelbrot | Attached P q e ω x} \
+      {x : QuadraticTwinMLC.mandelbrot | Attached P q e ω x} ⊆ Subtype.val ⁻¹' tangent (P * q) by
+    refine ⟨⟨isOpen_iff_mem_nhds.2 ?_, hc, ((tangent_finite hn).preimage
+      Subtype.val_injective.injOn).subset h⟩, h⟩
+    rintro x ⟨y, β, hy, hfix, hl, hβ, rfl⟩
     exact hstab x y β hy hfix hl hβ
-  · refine Set.Finite.subset
-      ((tangent_finite hn).preimage (Subtype.val_injective (p := (· ∈ QuadraticTwinMLC.mandelbrot))).injOn) ?_
-    rintro x ⟨hx, hxU⟩
+  · rintro x ⟨hx, hxU⟩
     change (x : ℂ) ∈ tangent (P * q)
     by_contra hxT
     refine hxU ?_
@@ -786,19 +798,23 @@ theorem isPiece_attached {c : QuadraticTwinMLC.mandelbrot} {ω : ℂ}
     exact ⟨y, β, hy, hfix, hl, hβ, m5.symm.trans k5⟩
 
 include hP hq he hper hmin in
-/-- **Small connected neighborhoods at a fast satellite step.** -/
-theorem exists_small_connected_nhds {c : QuadraticTwinMLC.mandelbrot} {y : ℂ}
+/-- **A small piece at a fast satellite step.**  All its parameters are attached to the same root
+of unity. -/
+theorem exists_small_piece {c : QuadraticTwinMLC.mandelbrot} {y : ℂ}
     (hy : Lands (c : ℂ) e y) (hfix : orbit (c : ℂ) P y = y)
     (hl : 1 < ‖deriv (orbit (c : ℂ) P) y‖) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
     (hfast : 12 * P * (360 * (P * 2 ^ (P - 1)) / ε) ^ (P * 2 ^ (P - 1)) < q) :
-    ∃ N ∈ 𝓝 c, IsConnected N ∧ ∀ x ∈ N, ‖(x : ℂ) - c‖ ≤ ε := by
+    ∃ (U : Set QuadraticTwinMLC.mandelbrot) (ω : ℂ), IsPiece c U ∧ IsPreconnected (closure U) ∧
+      (∀ x ∈ U, Attached P q e ω x) ∧ closure U \ U ⊆ Subtype.val ⁻¹' tangent (P * q) ∧
+      ∀ x ∈ closure U, ‖(x : ℂ) - c‖ ≤ ε := by
   have hcb := mem_bounded c
   obtain ⟨β, hβ, -⟩ := exists_drift hcb he hper hy
   set ω := deriv (orbit (c : ℂ) P) y / Complex.exp (β / q) with hω
   have hatt : Attached P q e ω c := ⟨y, β, hy, hfix, hl, hβ, rfl⟩
   haveI : PreconnectedSpace QuadraticTwinMLC.mandelbrot :=
     Subtype.preconnectedSpace MandelbrotConnected.mandelbrot_isConnected.isPreconnected
-  obtain ⟨U, hUW, hU, hUc⟩ := (isPiece_attached hP hq he hper hmin hatt).exists_connected
+  obtain ⟨hpiece, hbdry⟩ := isPiece_attached hP hq he hper hmin hatt
+  obtain ⟨U, hUW, hU, hUc, hUb⟩ := hpiece.exists_connected_boundary
   have hωq := (multiplier_near_satellite_root hcb hP hq hfix he hper hmin hy hβ).1
   have hω1 : ‖ω‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hωq hq.ne'
   have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
@@ -825,8 +841,7 @@ theorem exists_small_connected_nhds {c : QuadraticTwinMLC.mandelbrot} {y : ℂ}
     have k6 := (multiplier_near_satellite_root (mem_bounded x) hP hq k2 he hper hmin k1 k4).2 h6
     rw [k5] at k6
     exact norm_eval_multiplierPoly_small hP hω1 (CutpointSeparation.norm_le_two x.2) k2 k6
-  refine ⟨closure U, Filter.mem_of_superset (hU.1.mem_nhds hU.2.1) subset_closure,
-    ⟨⟨c, subset_closure hU.2.1⟩, hUc⟩, fun x hx => ?_⟩
+  refine ⟨U, ω, hU, hUc, fun x hx => hUW hx, hUb.trans hbdry, fun x hx => ?_⟩
   have hfin := diameter_of_near_multiplier (P := P) hP hω1 (S := Subtype.val '' closure U)
     (hUc.image _ continuous_subtype_val.continuousOn)
     (by rintro _ ⟨x, -, rfl⟩; exact CutpointSeparation.norm_le_two x.2)
@@ -840,6 +855,18 @@ theorem exists_small_connected_nhds {c : QuadraticTwinMLC.mandelbrot} {y : ℂ}
     (x := (c : ℂ)) (y := x) ⟨c, subset_closure hU.2.1, rfl⟩ ⟨x, hx, rfl⟩
   refine hfin.trans (le_of_eq ?_)
   rw [← hD]; field_simp
+
+include hP hq he hper hmin in
+/-- **Small connected neighborhoods at a fast satellite step.** -/
+theorem exists_small_connected_nhds {c : QuadraticTwinMLC.mandelbrot} {y : ℂ}
+    (hy : Lands (c : ℂ) e y) (hfix : orbit (c : ℂ) P y = y)
+    (hl : 1 < ‖deriv (orbit (c : ℂ) P) y‖) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
+    (hfast : 12 * P * (360 * (P * 2 ^ (P - 1)) / ε) ^ (P * 2 ^ (P - 1)) < q) :
+    ∃ N ∈ 𝓝 c, IsConnected N ∧ ∀ x ∈ N, ‖(x : ℂ) - c‖ ≤ ε := by
+  obtain ⟨U, -, hU, hUc, -, -, hUs⟩ :=
+    exists_small_piece hP hq he hper hmin hy hfix hl hε hε1 hfast
+  exact ⟨closure U, Filter.mem_of_superset (hU.1.mem_nhds hU.2.1) subset_closure,
+    ⟨⟨c, subset_closure hU.2.1⟩, hUc⟩, hUs⟩
 
 end
 
