@@ -7272,5 +7272,55 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "multiplier-transversality-20261227": {
+    "guide": "contributions/multiplier_transversality_20261227/NOTE.md#multiplier-transversality-20261227",
+    "theorems": {
+      "formalization/weighted/MultiplierTransversality.lean": [
+        "push_simple",
+        "push_double",
+        "sum_shift",
+        "Data.push",
+        "integral_image",
+        "volume_slit",
+        "integral_preimage",
+        "integral_ring",
+        "Data.near",
+        "integral_ring_le",
+        "Data.defect_nonneg",
+        "Data.exists_index",
+        "continuousOn_diff",
+        "measurable_diff",
+        "integral_biUnion_le",
+        "Data.wt_pos",
+        "Data.nxt_pos",
+        "isCompact_far",
+        "Data.far_ne",
+        "Data.sub_rings",
+        "Data.integral_defect_far",
+        "Data.ratio",
+        "Data.integral_defect_le",
+        "analyticOnNhd_diff",
+        "Data.finite_range",
+        "Data.neg_notMem",
+        "Data.exists_factor",
+        "continuousOn_defect",
+        "Data.defect_eq_zero",
+        "Data.sum_ne_zero",
+        "deriv_orbit_eq_prod",
+        "exists_data",
+        "Data.sum_eq",
+        "hasDerivAt_moving_orbit",
+        "multiplier_transverse",
+        "returnOrbit_eq",
+        "returnMultiplier_eq",
+        "critOrbit_eq",
+        "deriv_orbit_step",
+        "multiplier_transverse_closed"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }
