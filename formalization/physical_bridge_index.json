@@ -7036,5 +7036,29 @@
     "obligations": [
       "H4_RIGIDITY"
     ]
+  },
+  "limbs-near-cardioid-20261227": {
+    "guide": "contributions/limbs_near_cardioid_20261227/NOTE.md#limbs-near-cardioid-20261227",
+    "theorems": {
+      "formalization/weighted/LimbEstimate.lean": [
+        "le_area_image",
+        "length_area_sum",
+        "ray_log",
+        "drift",
+        "drift_arith",
+        "ray_separated",
+        "multiplier_inequality",
+        "Lands.iterate",
+        "orbit_of_fixed",
+        "deriv_orbit_of_fixed",
+        "directions_injective",
+        "norm_fixed_le",
+        "multiplier_near_root",
+        "limb_near_cardioid"
+      ]
+    },
+    "obligations": [
+      "H4_RIGIDITY"
+    ]
   }
 }

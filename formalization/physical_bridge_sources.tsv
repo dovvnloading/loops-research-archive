@@ -193,6 +193,7 @@ formalization/weighted/GraphWeightedBridge.lean	CLONE EDGE
 formalization/weighted/JuliaExterior.lean	METADATA
 formalization/weighted/KKLMarkedContourGrowth.lean	METADATA
 formalization/weighted/LeastSaturatedCarrier.lean	METADATA
+formalization/weighted/LimbEstimate.lean	METADATA
 formalization/weighted/LimbInsertionHolonomy.lean	CUTS CREST
 formalization/weighted/LimitingCrestArcGates.lean	METADATA
 formalization/weighted/LimitingCrestCoefficient.lean	METADATA
